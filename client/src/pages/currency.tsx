@@ -5,9 +5,11 @@ import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-
 import { useTheme } from "@/components/theme-provider";
 import { PageHeader } from "@/components/page-header";
 
-interface CurrencyFavorites {
-  exchangeLocations: string[];
-  atmCards: string[];
+interface SavedItem {
+  id: string;
+  name: string;
+  type: "spot" | "place";
+  category?: string;
 }
 
 export default function Currency() {
@@ -23,27 +25,29 @@ export default function Currency() {
     refetch,
   } = useCurrency();
 
-  const [favorites, setFavorites] = useState<CurrencyFavorites>(() => {
-    const saved = localStorage.getItem("currencyFavorites");
-    return saved ? JSON.parse(saved) : { exchangeLocations: [], atmCards: [] };
+  const [savedItems, setSavedItems] = useState<SavedItem[]>(() => {
+    const saved = localStorage.getItem("savedItems");
+    return saved ? JSON.parse(saved) : [];
   });
 
   useEffect(() => {
-    localStorage.setItem("currencyFavorites", JSON.stringify(favorites));
-  }, [favorites]);
+    localStorage.setItem("savedItems", JSON.stringify(savedItems));
+  }, [savedItems]);
 
-  const toggleFavorite = (type: 'exchangeLocations' | 'atmCards', id: string) => {
-    setFavorites(prev => {
-      const list = prev[type];
-      const newList = list.includes(id) 
-        ? list.filter(item => item !== id)
-        : [...list, id];
-      return { ...prev, [type]: newList };
+  const toggleFavorite = (type: 'exchangeLocations' | 'atmCards', id: string, name: string) => {
+    setSavedItems(prev => {
+      const exists = prev.some(item => item.id === id);
+      if (exists) {
+        return prev.filter(item => item.id !== id);
+      } else {
+        const category = type === 'exchangeLocations' ? '환전소' : 'ATM';
+        return [...prev, { id, name, type: 'place', category }];
+      }
     });
   };
 
-  const isFavorite = (type: 'exchangeLocations' | 'atmCards', id: string) => {
-    return favorites[type].includes(id);
+  const isFavorite = (id: string) => {
+    return savedItems.some(item => item.id === id);
   };
 
   const openMap = (url: string) => {
@@ -198,14 +202,14 @@ export default function Currency() {
                     className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/30 flex items-center justify-center border-none cursor-pointer"
                     onClick={(e) => {
                       e.stopPropagation();
-                      toggleFavorite('exchangeLocations', location.id);
+                      toggleFavorite('exchangeLocations', `exchange-${location.id}`, location.name);
                     }}
                     data-testid={`favorite-exchange-${location.id}`}
                   >
                     <Heart 
                       className="w-5 h-5" 
-                      fill={isFavorite('exchangeLocations', location.id) ? "#FF6B6B" : "none"}
-                      stroke={isFavorite('exchangeLocations', location.id) ? "#FF6B6B" : "white"}
+                      fill={isFavorite(`exchange-${location.id}`) ? "#FF6B6B" : "none"}
+                      stroke={isFavorite(`exchange-${location.id}`) ? "#FF6B6B" : "white"}
                     />
                   </button>
                 </div>
@@ -258,14 +262,14 @@ export default function Currency() {
                     className="w-8 h-8 flex items-center justify-center border-none bg-transparent cursor-pointer flex-shrink-0"
                     onClick={(e) => {
                       e.stopPropagation();
-                      toggleFavorite('atmCards', card.id);
+                      toggleFavorite('atmCards', `atm-${card.id}`, card.name.replace('\n', ' '));
                     }}
                     data-testid={`favorite-atm-${card.id}`}
                   >
                     <Heart 
                       className="w-5 h-5" 
-                      fill={isFavorite('atmCards', card.id) ? "#FF6B6B" : "none"}
-                      stroke={isFavorite('atmCards', card.id) ? "#FF6B6B" : "#AAA"}
+                      fill={isFavorite(`atm-${card.id}`) ? "#FF6B6B" : "none"}
+                      stroke={isFavorite(`atm-${card.id}`) ? "#FF6B6B" : "#AAA"}
                     />
                   </button>
                 </div>
