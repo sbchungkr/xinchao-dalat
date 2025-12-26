@@ -1,119 +1,228 @@
-import { Cloud, Sun, CloudRain, Thermometer, Droplets, Wind } from "lucide-react";
+import { RefreshCw, Clock, Droplets, Wind } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { useWeather } from "@/hooks/useWeather";
+import { WeatherData, ForecastDay, WEATHER_ICON_COLORS, getLocalTime, WeatherIconName } from "@/lib/weather-data";
+
+interface WeatherIconProps {
+  icon: WeatherIconName;
+  size?: number;
+  color?: string;
+}
+
+const WeatherIcon = ({ icon, size = 32, color }: WeatherIconProps) => {
+  const iconColor = color || WEATHER_ICON_COLORS[icon] || '#5DBDBD';
+  
+  const iconPaths: Record<string, JSX.Element> = {
+    "sunny-outline": (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2">
+        <circle cx="12" cy="12" r="5" />
+        <line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+        <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+      </svg>
+    ),
+    "partly-sunny-outline": (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2">
+        <path d="M12 2v2M4.93 4.93l1.41 1.41M2 12h2M4.93 19.07l1.41-1.41" />
+        <circle cx="12" cy="10" r="4" />
+        <path d="M18 14a4 4 0 0 0-7.46-2" />
+        <path d="M9 17a4 4 0 0 0 8 0H9z" />
+      </svg>
+    ),
+    "cloudy-outline": (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2">
+        <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+      </svg>
+    ),
+    "cloud-outline": (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2">
+        <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+      </svg>
+    ),
+    "rainy-outline": (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2">
+        <path d="M16 13v8M8 13v8M12 15v8" />
+        <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+      </svg>
+    ),
+    "snow-outline": (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2">
+        <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+        <line x1="8" y1="16" x2="8.01" y2="16" /><line x1="12" y1="18" x2="12.01" y2="18" />
+        <line x1="16" y1="16" x2="16.01" y2="16" /><line x1="10" y1="20" x2="10.01" y2="20" />
+        <line x1="14" y1="20" x2="14.01" y2="20" />
+      </svg>
+    ),
+    "thunderstorm-outline": (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2">
+        <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+        <polyline points="13 11 11 15 14 15 12 19" />
+      </svg>
+    ),
+  };
+
+  return iconPaths[icon] || iconPaths["cloudy-outline"];
+};
 
 export default function Weather() {
   const { primaryColor } = useTheme();
-  
-  const danangWeather = {
-    temp: 28,
-    condition: "맑음",
-    humidity: 75,
-    wind: 12,
-    forecast: [
-      { day: "오늘", high: 30, low: 24, icon: Sun },
-      { day: "내일", high: 29, low: 23, icon: Cloud },
-      { day: "모레", high: 27, low: 22, icon: CloudRain },
-      { day: "글피", high: 28, low: 23, icon: Sun },
-      { day: "5일 후", high: 29, low: 24, icon: Cloud },
-    ]
-  };
+  const { weather, danangForecast, loading, error, currentTime, refetch } = useWeather();
 
-  const koreaWeather = {
-    temp: 2,
-    condition: "흐림",
-    humidity: 55,
-  };
+  const renderCompactCard = (data: WeatherData, index: number) => (
+    <div 
+      key={index} 
+      className="flex-1 bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
+      data-testid={`card-weather-${data.location}`}
+    >
+      <div className="mb-2">
+        <div className="flex justify-between items-center">
+          <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{data.location}</span>
+          <div className="flex items-center gap-1">
+            <Clock className="w-3 h-3" style={{ color: primaryColor }} />
+            <span className="text-xs font-semibold" style={{ color: primaryColor }}>
+              {getLocalTime(data.timezone, currentTime)}
+            </span>
+          </div>
+        </div>
+        <span className="text-xs text-[#666666] dark:text-[#999999]">{data.country}</span>
+      </div>
+      <div className="flex items-center gap-1 mb-0.5">
+        <WeatherIcon icon={data.icon} size={32} />
+        <span className="text-2xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{data.temp}°C</span>
+      </div>
+      <span className="text-sm text-[#666666] dark:text-[#999999] block mb-2">{data.condition}</span>
+      <div className="flex gap-3">
+        <div className="flex items-center gap-1">
+          <Droplets className="w-3 h-3 text-[#666666]" />
+          <span className="text-xs text-[#666666] dark:text-[#999999]">{data.humidity}%</span>
+        </div>
+        <div className="flex items-center gap-1">
+          <Wind className="w-3 h-3 text-[#666666]" />
+          <span className="text-xs text-[#666666] dark:text-[#999999]">{data.windSpeed}km/h</span>
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderDanangCard = (data: WeatherData) => (
+    <div 
+      className="rounded-2xl p-4 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] text-white"
+      style={{ backgroundColor: primaryColor }}
+      data-testid="card-danang-main"
+    >
+      <div className="flex justify-between items-start mb-2">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="text-xl font-bold">{data.location}</span>
+            <div className="flex items-center gap-1">
+              <Clock className="w-3 h-3 text-white/90" />
+              <span className="text-sm font-semibold text-white/90">{getLocalTime(data.timezone, currentTime)}</span>
+            </div>
+          </div>
+          <span className="text-sm text-white/80">{data.country}</span>
+        </div>
+        <div className="text-right">
+          <span className="text-sm text-white/80">습도</span>
+          <p className="text-xl font-bold">{data.humidity}%</p>
+        </div>
+      </div>
+      <div className="mb-1">
+        <div className="flex items-center mb-1">
+          <WeatherIcon icon={data.icon} size={40} color={WEATHER_ICON_COLORS[data.icon]} />
+          <span className="text-4xl font-bold ml-2">{data.temp}°C</span>
+        </div>
+        <span className="text-sm text-white/80">{data.condition}</span>
+      </div>
+      <div className="flex justify-between items-center mt-2">
+        <div className="flex items-center gap-1">
+          <Wind className="w-3 h-3 text-white/70" />
+          <span className="text-sm text-white/80">바람: {data.windSpeed} km/h</span>
+        </div>
+        <span className="text-sm text-white/80">업데이트: {data.lastUpdated}</span>
+      </div>
+    </div>
+  );
+
+  const renderForecastSection = () => (
+    <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-forecast">
+      <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] block mb-3">다낭 7일 예보</span>
+      <div className="flex flex-col">
+        {danangForecast.map((day: ForecastDay, index: number) => (
+          <div
+            key={day.date}
+            className={`flex items-center py-2 ${index < danangForecast.length - 1 ? 'border-b border-[#F0F0F0] dark:border-[#404244]' : ''}`}
+          >
+            <span className={`w-20 text-sm font-medium ${index === 0 ? 'text-[#FF4444] font-bold' : 'text-[#1A1A1A] dark:text-[#ECEDEE]'}`}>
+              {day.dayName}
+            </span>
+            <div className="flex-1 flex items-center gap-2">
+              <WeatherIcon icon={day.icon} size={24} />
+              <span className="text-sm text-[#999999]">{day.condition}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-[#666666] dark:text-[#999999]">{day.tempMin}°</span>
+              <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{day.tempMax}°</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <PageHeader 
-        title="실시간 날씨"
-        subtitle="다낭 vs 한국 날씨 비교"
-        icon={Cloud}
-      />
-
-      <main className="px-4 py-4 max-w-lg mx-auto">
-        <div className="grid grid-cols-2 gap-3 mb-4">
-          <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-danang-weather">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB]">다낭</span>
-              <span 
-                className="text-xs px-2 py-0.5 rounded-full text-white"
-                style={{ backgroundColor: primaryColor }}
-              >
-                현지
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Sun className="w-10 h-10 text-[#FFC107]" />
-              <div>
-                <span className="text-3xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{danangWeather.temp}</span>
-                <span className="text-xl text-[#666666] dark:text-[#BBBBBB]">°C</span>
-              </div>
-            </div>
-            <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1">{danangWeather.condition}</p>
-          </div>
-
-          <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-korea-weather">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB]">서울</span>
-              <span className="text-xs bg-[#4A90D9]/20 text-[#4A90D9] px-2 py-0.5 rounded-full">한국</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Cloud className="w-10 h-10 text-[#999999]" />
-              <div>
-                <span className="text-3xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{koreaWeather.temp}</span>
-                <span className="text-xl text-[#666666] dark:text-[#BBBBBB]">°C</span>
-              </div>
-            </div>
-            <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1">{koreaWeather.condition}</p>
-          </div>
+    <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
+      <div className="px-4 py-4 max-w-lg mx-auto">
+        <div className="flex justify-between items-center mb-4">
+          <span className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">날씨 비교</span>
+          <button
+            className="w-10 h-10 rounded-full flex items-center justify-center transition-opacity"
+            onClick={refetch}
+            disabled={loading}
+            style={{ backgroundColor: `${primaryColor}15` }}
+            data-testid="button-refresh"
+          >
+            {loading ? (
+              <div 
+                className="w-5 h-5 border-2 rounded-full animate-spin"
+                style={{ borderColor: '#E6E6E6', borderTopColor: primaryColor }}
+              />
+            ) : (
+              <RefreshCw className="w-5 h-5" style={{ color: primaryColor }} />
+            )}
+          </button>
         </div>
 
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] mb-4">
-          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">다낭 상세 날씨</h3>
-          <div className="grid grid-cols-3 gap-3">
-            <div className="text-center p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-              <Thermometer className="w-5 h-5 mx-auto mb-1" style={{ color: primaryColor }} />
-              <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">체감</p>
-              <p className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">30°C</p>
-            </div>
-            <div className="text-center p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-              <Droplets className="w-5 h-5 mx-auto mb-1" style={{ color: primaryColor }} />
-              <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">습도</p>
-              <p className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{danangWeather.humidity}%</p>
-            </div>
-            <div className="text-center p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-              <Wind className="w-5 h-5 mx-auto mb-1" style={{ color: primaryColor }} />
-              <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">바람</p>
-              <p className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{danangWeather.wind}km/h</p>
-            </div>
+        {loading && weather.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-20">
+            <div 
+              className="w-10 h-10 border-3 rounded-full animate-spin mb-3"
+              style={{ borderColor: '#E6E6E6', borderTopColor: primaryColor }}
+            />
+            <span className="text-sm text-[#666666]">날씨 정보 로드 중...</span>
           </div>
-        </div>
-
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
-          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">5일 예보</h3>
-          <div className="space-y-2">
-            {danangWeather.forecast.map((day, idx) => {
-              const Icon = day.icon;
-              return (
-                <div 
-                  key={idx}
-                  className="flex items-center justify-between py-2 border-b border-[#E0E0E0] dark:border-[#404244] last:border-0"
-                >
-                  <span className="text-[#666666] dark:text-[#BBBBBB] w-16">{day.day}</span>
-                  <Icon className="w-6 h-6" style={{ color: primaryColor }} />
-                  <div className="text-right">
-                    <span className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{day.high}°</span>
-                    <span className="text-[#999999] ml-2">{day.low}°</span>
-                  </div>
-                </div>
-              );
-            })}
+        ) : error ? (
+          <div className="text-center py-10 text-[#E53935]">
+            <p>{error}</p>
+            <button 
+              onClick={refetch}
+              className="mt-3 px-4 py-2 rounded-lg text-white"
+              style={{ backgroundColor: primaryColor }}
+            >
+              다시 시도
+            </button>
           </div>
-        </div>
-      </main>
+        ) : (
+          <>
+            <div className="flex gap-2 mb-3">
+              {weather.slice(0, 2).map((data, index) => renderCompactCard(data, index))}
+            </div>
+            {weather[2] && renderDanangCard(weather[2])}
+            {danangForecast.length > 0 && renderForecastSection()}
+          </>
+        )}
+      </div>
     </div>
   );
 }
