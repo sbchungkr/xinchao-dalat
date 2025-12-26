@@ -1,0 +1,376 @@
+/* SmartGuide DaNang v2.0 - 날씨 페이지 스타일 */
+/* React + Vite 웹앱용 */
+
+.weather-page {
+  min-height: 100vh;
+  background-color: var(--color-background-secondary, #F0F0F0);
+  padding: var(--spacing-lg, 16px);
+  font-family: var(--font-family-sans, 'Noto Sans KR', sans-serif);
+}
+
+[data-theme="dark"] .weather-page {
+  background-color: var(--color-background-secondary, #353739);
+}
+
+/* 헤더 */
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg, 16px);
+}
+
+.weather-header-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-primary, #1A1A1A);
+}
+
+[data-theme="dark"] .weather-header-title {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+.refresh-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background-color: rgba(93, 189, 189, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.refresh-button:hover {
+  opacity: 0.8;
+}
+
+.refresh-button:active {
+  opacity: 0.6;
+}
+
+.refresh-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* 로딩 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-background-tertiary, #E6E6E6);
+  border-top-color: var(--color-primary, #5DBDBD);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: var(--spacing-md, 12px);
+  color: var(--color-text-secondary, #666666);
+  font-size: 14px;
+}
+
+/* 에러 */
+.error-container {
+  text-align: center;
+  padding: 40px;
+  color: #E53935;
+}
+
+/* 컴팩트 카드 (서울, 부산) */
+.compact-cards-row {
+  display: flex;
+  gap: var(--spacing-sm, 8px);
+  margin-bottom: var(--spacing-md, 12px);
+}
+
+.compact-card {
+  flex: 1;
+  background-color: var(--color-background-root, #FFFFFF);
+  border-radius: var(--radius-md, 16px);
+  padding: var(--spacing-md, 12px);
+  box-shadow: var(--shadow-card, 0px 2px 4px rgba(0, 0, 0, 0.08));
+}
+
+[data-theme="dark"] .compact-card {
+  background-color: var(--color-background-root, #1A1A1A);
+}
+
+.compact-header {
+  margin-bottom: var(--spacing-sm, 8px);
+}
+
+.compact-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.compact-location {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-primary, #1A1A1A);
+}
+
+[data-theme="dark"] .compact-location {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+.compact-time-container {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.compact-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary, #5DBDBD);
+}
+
+.compact-country {
+  font-size: 12px;
+  color: var(--color-text-secondary, #666666);
+  margin-top: 1px;
+}
+
+.compact-body {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs, 4px);
+  margin-bottom: 2px;
+}
+
+.compact-temp {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text-primary, #1A1A1A);
+}
+
+[data-theme="dark"] .compact-temp {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+.compact-condition {
+  font-size: 13px;
+  color: var(--color-text-secondary, #666666);
+  margin-bottom: var(--spacing-sm, 8px);
+}
+
+.compact-details {
+  display: flex;
+  gap: var(--spacing-md, 12px);
+}
+
+.compact-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.compact-detail-text {
+  font-size: 11px;
+  color: var(--color-text-secondary, #666666);
+}
+
+/* 다낭 카드 (메인) */
+.danang-card {
+  border-radius: var(--radius-lg, 20px);
+  padding: var(--spacing-lg, 16px);
+  margin-bottom: var(--spacing-md, 12px);
+  box-shadow: var(--shadow-card, 0px 2px 4px rgba(0, 0, 0, 0.08));
+  color: #FFFFFF;
+}
+
+.danang-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-sm, 8px);
+}
+
+.danang-header-top {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 8px);
+}
+
+.danang-time-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.danang-time {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.danang-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.danang-subtext {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 2px;
+}
+
+.humidity-container {
+  text-align: right;
+}
+
+.danang-card-body {
+  margin-bottom: var(--spacing-xs, 4px);
+}
+
+.temp-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-xs, 4px);
+}
+
+.danang-temp {
+  font-size: 36px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-left: var(--spacing-sm, 8px);
+}
+
+.wind-update-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--spacing-sm, 8px);
+}
+
+.wind-container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs, 4px);
+}
+
+/* 7일 예보 섹션 */
+.forecast-section {
+  background-color: var(--color-background-root, #FFFFFF);
+  border-radius: var(--radius-lg, 20px);
+  padding: var(--spacing-lg, 16px);
+  margin-bottom: var(--spacing-md, 12px);
+  box-shadow: var(--shadow-card, 0px 2px 4px rgba(0, 0, 0, 0.08));
+}
+
+[data-theme="dark"] .forecast-section {
+  background-color: var(--color-background-root, #1A1A1A);
+}
+
+.forecast-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-primary, #1A1A1A);
+  margin-bottom: var(--spacing-md, 12px);
+}
+
+[data-theme="dark"] .forecast-title {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+.forecast-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.forecast-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-sm, 8px) 0;
+}
+
+.forecast-item-border {
+  border-bottom: 1px solid #F0F0F0;
+}
+
+[data-theme="dark"] .forecast-item-border {
+  border-bottom-color: var(--color-background-tertiary, #404244);
+}
+
+.forecast-day {
+  width: 75px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary, #1A1A1A);
+}
+
+[data-theme="dark"] .forecast-day {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+.forecast-day.today {
+  color: #FF4444;
+  font-weight: 700;
+}
+
+.forecast-icon-condition {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 8px);
+}
+
+.forecast-condition {
+  font-size: 13px;
+  color: var(--color-text-tertiary, #999999);
+}
+
+.forecast-temps {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 8px);
+}
+
+.forecast-temp-min {
+  font-size: 14px;
+  color: var(--color-text-secondary, #666666);
+}
+
+.forecast-temp-max {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary, #1A1A1A);
+}
+
+[data-theme="dark"] .forecast-temp-max {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+/* 반응형 - 태블릿 */
+@media (min-width: 768px) {
+  .weather-page {
+    padding: var(--spacing-xl, 20px) var(--spacing-3xl, 32px);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+}
+
+/* 반응형 - 데스크탑 */
+@media (min-width: 1024px) {
+  .weather-page {
+    padding: var(--spacing-2xl, 24px) var(--spacing-4xl, 40px);
+  }
+}
