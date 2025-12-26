@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 type Theme = "light" | "dark" | "system";
-type AppColor = "auto" | "turquoise" | "pink" | "lightblue" | "lavender" | "coral" | "khaki" | "orange" | "navy" | "mint" | "darkgray";
+type AppColor = "auto" | "teal" | "pink" | "blue" | "purple" | "coral" | "khaki" | "orange" | "navy" | "mint" | "charcoal";
 
 type ThemeContextType = {
   theme: Theme;
@@ -12,18 +12,18 @@ type ThemeContextType = {
   primaryColor: string;
 };
 
-const colorMap: Record<AppColor, string> = {
-  auto: "#5DBDBD",
-  turquoise: "#5DBDBD",
-  pink: "#F06292",
-  lightblue: "#4FC3F7",
-  lavender: "#B39DDB",
-  coral: "#FF8A65",
-  khaki: "#795548",
-  orange: "#FFA726",
-  navy: "#3949AB",
-  mint: "#4DB6AC",
-  darkgray: "#546E7A"
+const colorMap: Record<AppColor, { primary: string; light: string; dark: string }> = {
+  auto: { primary: "#5DBDBD", light: "#7DD4D4", dark: "#4AA3A3" },
+  teal: { primary: "#5DBDBD", light: "#7DD4D4", dark: "#4AA3A3" },
+  pink: { primary: "#F5A3B5", light: "#F8BDC9", dark: "#E08A9C" },
+  blue: { primary: "#87CEEB", light: "#A8DCF0", dark: "#6BB8D9" },
+  purple: { primary: "#B19CD9", light: "#C7B5E3", dark: "#9A82C9" },
+  coral: { primary: "#FF7F7F", light: "#FFA5A5", dark: "#E66767" },
+  khaki: { primary: "#8B9A6B", light: "#A8B78C", dark: "#6E7A54" },
+  orange: { primary: "#FFA54F", light: "#FFBE7A", dark: "#E68A3C" },
+  navy: { primary: "#5B7AA2", light: "#7A96B8", dark: "#466285" },
+  mint: { primary: "#98D7C2", light: "#B5E4D4", dark: "#7BC4AD" },
+  charcoal: { primary: "#4A4A4A", light: "#6B6B6B", dark: "#333333" }
 };
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -41,10 +41,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [appColor, setAppColorState] = useState<AppColor>(() => {
     if (typeof window !== "undefined") {
       const stored = localStorage.getItem("appColor") as AppColor;
-      if (stored) return stored;
-      return "turquoise";
+      if (stored && stored in colorMap) return stored;
+      return "teal";
     }
-    return "turquoise";
+    return "teal";
   });
 
   const getResolvedTheme = (): "light" | "dark" => {
@@ -64,10 +64,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    const color = appColor === "auto" 
+    const colorSet = appColor === "auto" 
       ? Object.values(colorMap)[Math.floor(Math.random() * (Object.keys(colorMap).length - 1)) + 1]
       : colorMap[appColor];
-    root.style.setProperty("--primary-color", color);
+    root.style.setProperty("--primary-color", colorSet.primary);
     localStorage.setItem("appColor", appColor);
   }, [appColor]);
 
@@ -84,8 +84,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   };
 
   const primaryColor = appColor === "auto" 
-    ? colorMap.turquoise 
-    : colorMap[appColor];
+    ? colorMap.teal.primary 
+    : colorMap[appColor].primary;
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme, toggleTheme, appColor, setAppColor, primaryColor }}>

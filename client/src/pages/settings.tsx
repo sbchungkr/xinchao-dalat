@@ -3,17 +3,17 @@ import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 
 const themeColors = [
-  { id: "auto", name: "자동", color: "linear-gradient(135deg, #5DBDBD 25%, #F06292 25%, #F06292 50%, #FFA726 50%, #FFA726 75%, #3949AB 75%)" },
-  { id: "turquoise", name: "청록색", color: "#5DBDBD" },
-  { id: "pink", name: "핑크색", color: "#F06292" },
-  { id: "lightblue", name: "연파랑", color: "#4FC3F7" },
-  { id: "lavender", name: "연보라", color: "#B39DDB" },
-  { id: "coral", name: "코랄색", color: "#FF8A65" },
-  { id: "khaki", name: "카키색", color: "#795548" },
-  { id: "orange", name: "오렌지", color: "#FFA726" },
-  { id: "navy", name: "네이비", color: "#3949AB" },
-  { id: "mint", name: "민트색", color: "#4DB6AC" },
-  { id: "darkgray", name: "진회색", color: "#546E7A" }
+  { id: "auto", name: "자동", color: "linear-gradient(135deg, #5DBDBD 25%, #F5A3B5 25%, #F5A3B5 50%, #FFA54F 50%, #FFA54F 75%, #5B7AA2 75%)" },
+  { id: "teal", name: "청록색", color: "#5DBDBD" },
+  { id: "pink", name: "핑크색", color: "#F5A3B5" },
+  { id: "blue", name: "연파랑", color: "#87CEEB" },
+  { id: "purple", name: "연보라", color: "#B19CD9" },
+  { id: "coral", name: "코랄색", color: "#FF7F7F" },
+  { id: "khaki", name: "카키색", color: "#8B9A6B" },
+  { id: "orange", name: "오렌지", color: "#FFA54F" },
+  { id: "navy", name: "네이비", color: "#5B7AA2" },
+  { id: "mint", name: "민트색", color: "#98D7C2" },
+  { id: "charcoal", name: "진회색", color: "#4A4A4A" }
 ] as const;
 
 const displayModes = [
