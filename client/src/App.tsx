@@ -4,23 +4,32 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
+import { BottomTabNav } from "@/components/bottom-tab-nav";
 import Home from "@/pages/home";
-import Attractions from "@/pages/attractions";
-import Restaurants from "@/pages/restaurants";
-import Accommodations from "@/pages/accommodations";
-import Transport from "@/pages/transport";
+import MyList from "@/pages/my-list";
+import Search from "@/pages/search";
+import Translator from "@/pages/translator";
+import Settings from "@/pages/settings";
+import Spots from "@/pages/spots";
+import Places from "@/pages/places";
+import Checklist from "@/pages/checklist";
+import Phrases from "@/pages/phrases";
+import TravelTips from "@/pages/travel-tips";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/attractions" component={Attractions} />
-      <Route path="/restaurants" component={Restaurants} />
-      <Route path="/accommodations" component={Accommodations} />
-      <Route path="/transport" component={Transport} />
+      <Route path="/my-list" component={MyList} />
+      <Route path="/search" component={Search} />
+      <Route path="/translator" component={Translator} />
+      <Route path="/settings" component={Settings} />
+      <Route path="/spots" component={Spots} />
+      <Route path="/places" component={Places} />
+      <Route path="/checklist" component={Checklist} />
+      <Route path="/phrases" component={Phrases} />
+      <Route path="/travel-tips" component={TravelTips} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -31,12 +40,9 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <TooltipProvider>
-          <div className="min-h-screen flex flex-col">
-            <Header />
-            <div className="flex-1">
-              <Router />
-            </div>
-            <Footer />
+          <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A]">
+            <Router />
+            <BottomTabNav />
           </div>
           <Toaster />
         </TooltipProvider>

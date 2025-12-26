@@ -1,0 +1,135 @@
+{
+  "categories": ["전체", "호텔", "식당", "카페", "마사지", "쇼핑", "아파트", "약국", "바이크렌탈", "클럽", "주점", "마트"],
+  "places": [
+    {
+      "id": "1",
+      "name": "헤라 스파 & 마사지",
+      "category": "마사지",
+      "rating": 4.7,
+      "reviews": "520개 리뷰",
+      "description": "한국식 서비스의 프리미엄 스파 경험",
+      "address": "Da Nang, Vietnam",
+      "image": "hera-spa.jpg"
+    },
+    {
+      "id": "2",
+      "name": "하이산꽌 레스토랑",
+      "category": "식당",
+      "rating": 4.5,
+      "reviews": "1.2천개 리뷰",
+      "description": "바다 전망과 함께하는 신선한 해산물",
+      "address": "Da Nang, Vietnam",
+      "image": "hai-san-quan.jpg"
+    },
+    {
+      "id": "3",
+      "name": "퓨전 스위트 다낭",
+      "category": "호텔",
+      "rating": 4.6,
+      "reviews": "890개 리뷰",
+      "description": "스파가 포함된 모던 비치프론트 호텔",
+      "address": "Da Nang, Vietnam",
+      "image": "fusion-suites.jpg"
+    },
+    {
+      "id": "4",
+      "name": "43 팩토리 커피",
+      "category": "카페",
+      "rating": 4.8,
+      "reviews": "650개 리뷰",
+      "description": "인더스트리얼 분위기의 스페셜티 커피",
+      "address": "Da Nang, Vietnam",
+      "image": "43-factory.jpg"
+    },
+    {
+      "id": "5",
+      "name": "한시장",
+      "category": "쇼핑",
+      "rating": 4.2,
+      "reviews": "2.1천개 리뷰",
+      "description": "기념품과 현지 특산품이 가득한 전통시장",
+      "address": "Da Nang, Vietnam",
+      "image": "han-market-shopping.jpg"
+    },
+    {
+      "id": "6",
+      "name": "마담란 레스토랑",
+      "category": "식당",
+      "rating": 4.4,
+      "reviews": "980개 리뷰",
+      "description": "우아한 분위기의 정통 베트남 요리",
+      "address": "Da Nang, Vietnam",
+      "image": "madame-lan.jpg"
+    },
+    {
+      "id": "7",
+      "name": "다낭 스카이라인 아파트",
+      "category": "아파트",
+      "rating": 4.5,
+      "reviews": "320개 리뷰",
+      "description": "장기 거주자를 위한 모던 아파트",
+      "address": "Da Nang, Vietnam",
+      "image": "skyline-apartment.jpg"
+    },
+    {
+      "id": "8",
+      "name": "파마시티 약국",
+      "category": "약국",
+      "rating": 4.3,
+      "reviews": "180개 리뷰",
+      "description": "한국어 가능한 직원이 있는 약국",
+      "address": "Da Nang, Vietnam",
+      "image": "pharmacy.jpg"
+    },
+    {
+      "id": "9",
+      "name": "JP Motors Rental Shop",
+      "category": "바이크렌탈",
+      "rating": 4.6,
+      "reviews": "450개 리뷰",
+      "description": "합리적인 가격의 바이크 렌탈 서비스",
+      "address": "35 Phan Tôn, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "image": "jp-motors.jpg"
+    },
+    {
+      "id": "10",
+      "name": "스카이36 클럽",
+      "category": "클럽",
+      "rating": 4.4,
+      "reviews": "720개 리뷰",
+      "description": "다낭 최고층 루프탑 나이트클럽",
+      "address": "Da Nang, Vietnam",
+      "image": "sky36.jpg"
+    },
+    {
+      "id": "11",
+      "name": "한인타운 포차",
+      "category": "주점",
+      "rating": 4.2,
+      "reviews": "280개 리뷰",
+      "description": "한국식 포장마차 분위기의 주점",
+      "address": "Da Nang, Vietnam",
+      "image": "korean-bar.jpg"
+    },
+    {
+      "id": "12",
+      "name": "Go마트 다낭점",
+      "category": "마트",
+      "rating": 4.5,
+      "reviews": "1.5천개 리뷰",
+      "description": "생필품부터 기념품까지 한번에",
+      "address": "Da Nang, Vietnam",
+      "image": "go-mart.jpg"
+    },
+    {
+      "id": "13",
+      "name": "롯데마트 다낭점",
+      "category": "마트",
+      "rating": 4.6,
+      "reviews": "980개 리뷰",
+      "description": "한국 식품과 생필품이 가득한 마트",
+      "address": "Da Nang, Vietnam",
+      "image": "lotte-mart.jpg"
+    }
+  ]
+}
