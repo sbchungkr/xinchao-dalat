@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { MapPin, Heart, ExternalLink } from "lucide-react";
+import { Link } from "wouter";
+import { MapPin, Heart } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import spotsData from "@/data/spots.json";
@@ -66,15 +67,23 @@ export default function Spots() {
       <main className="px-4 py-4 max-w-lg mx-auto">
         <div className="grid grid-cols-2 gap-3">
           {filteredSpots.map((spot) => (
-            <div 
+            <Link 
               key={spot.id}
-              className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
+              href={`/spots/${spot.id}`}
+              className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden block hover-elevate active-elevate-2"
               data-testid={`card-spot-${spot.id}`}
             >
-              <div className="relative h-28 bg-gradient-to-br from-[#5DBDBD]/20 to-[#7DD4D4]/20">
+              <div 
+                className="relative h-28"
+                style={{ background: `linear-gradient(135deg, ${primaryColor}30, ${primaryColor}15)` }}
+              >
                 <button
-                  onClick={() => toggleFavorite(spot.id, spot.name)}
-                  className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/80 dark:bg-black/50 flex items-center justify-center"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toggleFavorite(spot.id, spot.name);
+                  }}
+                  className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/80 dark:bg-black/50 flex items-center justify-center z-10"
                   data-testid={`button-favorite-${spot.id}`}
                 >
                   <Heart 
@@ -94,23 +103,11 @@ export default function Spots() {
                 <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-sm mb-1 line-clamp-1">
                   {spot.name}
                 </h3>
-                <p className="text-xs text-[#666666] dark:text-[#BBBBBB] line-clamp-2 mb-2">
+                <p className="text-xs text-[#666666] dark:text-[#BBBBBB] line-clamp-2">
                   {spot.description}
                 </p>
-                {spot.mapUrl && (
-                  <a
-                    href={spot.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium"
-                    style={{ color: primaryColor }}
-                  >
-                    <ExternalLink className="w-3 h-3" />
-                    지도 보기
-                  </a>
-                )}
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </main>

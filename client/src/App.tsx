@@ -11,6 +11,7 @@ import Search from "@/pages/search";
 import Translator from "@/pages/translator";
 import Settings from "@/pages/settings";
 import Spots from "@/pages/spots";
+import SpotDetail from "@/pages/spot-detail";
 import Places from "@/pages/places";
 import Checklist from "@/pages/checklist";
 import Phrases from "@/pages/phrases";
@@ -33,6 +34,7 @@ function Router() {
       <Route path="/translator" component={Translator} />
       <Route path="/settings" component={Settings} />
       <Route path="/spots" component={Spots} />
+      <Route path="/spots/:id" component={SpotDetail} />
       <Route path="/places" component={Places} />
       <Route path="/checklist" component={Checklist} />
       <Route path="/phrases" component={Phrases} />

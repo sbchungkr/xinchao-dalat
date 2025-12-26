@@ -1,0 +1,232 @@
+/* SmartGuide DaNang v2.0 - 관광지 상세 페이지 스타일 */
+/* React + Vite 웹앱용 */
+
+.spot-detail-page {
+  min-height: 100vh;
+  background-color: var(--color-background-secondary, #F0F0F0);
+  font-family: var(--font-family-sans, 'Noto Sans KR', sans-serif);
+}
+
+[data-theme="dark"] .spot-detail-page {
+  background-color: var(--color-background-secondary, #353739);
+}
+
+/* 히어로 이미지 */
+.spot-hero-image {
+  position: relative;
+  height: 250px;
+}
+
+.spot-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spot-detail-favorite-button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.spot-detail-favorite-button:hover {
+  opacity: 0.8;
+}
+
+/* 뒤로가기 버튼 */
+.spot-back-button {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.spot-back-button:hover {
+  opacity: 0.8;
+}
+
+/* 콘텐츠 카드 */
+.spot-content-card {
+  background-color: var(--color-background-root, #FFFFFF);
+  border-radius: var(--radius-lg, 20px);
+  margin-top: -20px;
+  margin-left: var(--spacing-lg, 16px);
+  margin-right: var(--spacing-lg, 16px);
+  padding: var(--spacing-xl, 20px);
+  box-shadow: var(--shadow-card, 0px 2px 4px rgba(0, 0, 0, 0.08));
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="dark"] .spot-content-card {
+  background-color: var(--color-background-root, #1A1A1A);
+}
+
+.spot-detail-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary, #1A1A1A);
+  margin-bottom: var(--spacing-md, 12px);
+}
+
+[data-theme="dark"] .spot-detail-name {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+.spot-detail-description {
+  font-size: 15px;
+  color: var(--color-text-secondary, #666666);
+  line-height: 22px;
+  margin-bottom: var(--spacing-xl, 20px);
+}
+
+/* 주요 포인트 섹션 */
+.spot-info-section {
+  margin-bottom: var(--spacing-xl, 20px);
+}
+
+.spot-section-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-primary, #1A1A1A);
+  margin-bottom: var(--spacing-md, 12px);
+}
+
+[data-theme="dark"] .spot-section-title {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+.spot-highlights-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm, 8px);
+}
+
+.spot-highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+}
+
+.spot-highlight-text {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* 상세 정보 섹션 */
+.spot-details-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md, 12px);
+}
+
+.spot-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md, 12px);
+}
+
+.spot-detail-text {
+  flex: 1;
+  font-size: 14px;
+  color: var(--color-text-secondary, #666666);
+  line-height: 20px;
+}
+
+/* 액션 버튼 */
+.spot-action-buttons {
+  display: flex;
+  gap: var(--spacing-md, 12px);
+  margin: var(--spacing-xl, 20px) var(--spacing-lg, 16px);
+  padding-bottom: var(--spacing-xl, 20px);
+}
+
+.spot-map-view-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm, 8px);
+  padding: var(--spacing-lg, 16px);
+  border-radius: var(--radius-md, 16px);
+  background-color: var(--color-background-root, #FFFFFF);
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-card, 0px 2px 4px rgba(0, 0, 0, 0.08));
+  transition: opacity 0.15s ease;
+}
+
+[data-theme="dark"] .spot-map-view-button {
+  background-color: var(--color-background-root, #1A1A1A);
+}
+
+.spot-map-view-button:hover {
+  opacity: 0.8;
+}
+
+.spot-map-view-button-text {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.spot-directions-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm, 8px);
+  padding: var(--spacing-lg, 16px);
+  border-radius: var(--radius-md, 16px);
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.spot-directions-button:hover {
+  opacity: 0.8;
+}
+
+.spot-directions-button-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* 반응형 */
+@media (min-width: 768px) {
+  .spot-detail-page {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .spot-hero-image {
+    height: 350px;
+  }
+  
+  .spot-content-card {
+    margin-left: var(--spacing-xl, 20px);
+    margin-right: var(--spacing-xl, 20px);
+    padding: var(--spacing-2xl, 24px);
+  }
+}
