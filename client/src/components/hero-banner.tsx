@@ -1,18 +1,18 @@
 import { useState, useEffect, useCallback } from "react";
 import { useTheme } from "@/components/theme-provider";
 
-import heroImage1 from "@assets/stock_images/da_nang_vietnam_city_ba4c7cad.jpg";
-import heroImage2 from "@assets/stock_images/da_nang_vietnam_beac_2b9b0fe1.jpg";
-import heroImage3 from "@assets/stock_images/da_nang_vietnam_beac_057867ec.jpg";
-import heroImage4 from "@assets/stock_images/da_nang_vietnam_drag_99c99a36.jpg";
-import heroImage5 from "@assets/stock_images/da_nang_vietnam_drag_97314d17.jpg";
+import heroImage1 from "@assets/Banahills_1766758965097.jpg";
+import heroImage2 from "@assets/2_142084_02_1766758965096.jpg";
+import heroImage3 from "@assets/2_24360_1766758965095.png";
+import heroImage4 from "@assets/2_142798_02_1766758965097.png";
+import heroImage5 from "@assets/Sealion_1766758965098.png";
 
 const bannerImages = [
-  { src: heroImage1, alt: "Da Nang cityscape" },
-  { src: heroImage2, alt: "Da Nang beach sunset" },
-  { src: heroImage3, alt: "Da Nang beach view" },
-  { src: heroImage4, alt: "Da Nang Dragon Bridge" },
-  { src: heroImage5, alt: "Da Nang Dragon Bridge night" },
+  { src: heroImage1, alt: "바나힐 골든 브릿지" },
+  { src: heroImage2, alt: "용다리 야경" },
+  { src: heroImage3, alt: "한강 다리 야경" },
+  { src: heroImage4, alt: "미케 해변 일출" },
+  { src: heroImage5, alt: "다낭 잉어상" },
 ];
 
 export function HeroBanner() {
