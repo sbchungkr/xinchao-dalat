@@ -138,7 +138,7 @@ export default function Home() {
 
       {/* Dashboard Cards Grid */}
       <main className="px-3 sm:px-4 md:px-6 lg:px-8 py-4 max-w-5xl mx-auto -mt-4 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4" data-testid="dashboard-grid">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4" data-testid="dashboard-grid">
           {dashboardCards.map((card) => (
             <DashboardCard
               key={card.title}
