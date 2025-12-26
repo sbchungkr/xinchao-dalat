@@ -1,4 +1,6 @@
-import { RefreshCw, Clock, Droplets, Wind, Cloud } from "lucide-react";
+import { Cloud } from "lucide-react";
+import { FiClock, FiDroplet, FiWind, FiRefreshCw } from "react-icons/fi";
+import { IoSunnyOutline, IoPartlySunnyOutline, IoCloudyOutline, IoCloudOutline, IoRainyOutline, IoSnowOutline, IoThunderstormOutline } from "react-icons/io5";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useWeather } from "@/hooks/useWeather";
@@ -13,57 +15,17 @@ interface WeatherIconProps {
 const WeatherIcon = ({ icon, size = 32, color }: WeatherIconProps) => {
   const iconColor = color || WEATHER_ICON_COLORS[icon] || '#5DBDBD';
   
-  const iconPaths: Record<string, JSX.Element> = {
-    "sunny-outline": (
-      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2">
-        <circle cx="12" cy="12" r="5" />
-        <line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-        <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-      </svg>
-    ),
-    "partly-sunny-outline": (
-      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2">
-        <path d="M12 2v2M4.93 4.93l1.41 1.41M2 12h2M4.93 19.07l1.41-1.41" />
-        <circle cx="12" cy="10" r="4" />
-        <path d="M18 14a4 4 0 0 0-7.46-2" />
-        <path d="M9 17a4 4 0 0 0 8 0H9z" />
-      </svg>
-    ),
-    "cloudy-outline": (
-      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2">
-        <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
-      </svg>
-    ),
-    "cloud-outline": (
-      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2">
-        <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
-      </svg>
-    ),
-    "rainy-outline": (
-      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2">
-        <path d="M16 13v8M8 13v8M12 15v8" />
-        <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
-      </svg>
-    ),
-    "snow-outline": (
-      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2">
-        <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
-        <line x1="8" y1="16" x2="8.01" y2="16" /><line x1="12" y1="18" x2="12.01" y2="18" />
-        <line x1="16" y1="16" x2="16.01" y2="16" /><line x1="10" y1="20" x2="10.01" y2="20" />
-        <line x1="14" y1="20" x2="14.01" y2="20" />
-      </svg>
-    ),
-    "thunderstorm-outline": (
-      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2">
-        <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
-        <polyline points="13 11 11 15 14 15 12 19" />
-      </svg>
-    ),
+  const iconMap: Record<WeatherIconName, JSX.Element> = {
+    "sunny-outline": <IoSunnyOutline size={size} color={iconColor} />,
+    "partly-sunny-outline": <IoPartlySunnyOutline size={size} color={iconColor} />,
+    "cloudy-outline": <IoCloudyOutline size={size} color={iconColor} />,
+    "cloud-outline": <IoCloudOutline size={size} color={iconColor} />,
+    "rainy-outline": <IoRainyOutline size={size} color={iconColor} />,
+    "snow-outline": <IoSnowOutline size={size} color={iconColor} />,
+    "thunderstorm-outline": <IoThunderstormOutline size={size} color={iconColor} />,
   };
 
-  return iconPaths[icon] || iconPaths["cloudy-outline"];
+  return iconMap[icon] || <IoCloudyOutline size={size} color={iconColor} />;
 };
 
 export default function Weather() {
@@ -80,7 +42,7 @@ export default function Weather() {
         <div className="flex justify-between items-center">
           <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{data.location}</span>
           <div className="flex items-center gap-1">
-            <Clock className="w-3 h-3" style={{ color: primaryColor }} />
+            <FiClock size={12} style={{ color: primaryColor }} />
             <span className="text-xs font-semibold" style={{ color: primaryColor }}>
               {getLocalTime(data.timezone, currentTime)}
             </span>
@@ -95,11 +57,11 @@ export default function Weather() {
       <span className="text-sm text-[#666666] dark:text-[#999999] block mb-2">{data.condition}</span>
       <div className="flex gap-3">
         <div className="flex items-center gap-1">
-          <Droplets className="w-3 h-3 text-[#666666]" />
+          <FiDroplet size={12} className="text-[#666666]" />
           <span className="text-xs text-[#666666] dark:text-[#999999]">{data.humidity}%</span>
         </div>
         <div className="flex items-center gap-1">
-          <Wind className="w-3 h-3 text-[#666666]" />
+          <FiWind size={12} className="text-[#666666]" />
           <span className="text-xs text-[#666666] dark:text-[#999999]">{data.windSpeed}km/h</span>
         </div>
       </div>
@@ -117,7 +79,7 @@ export default function Weather() {
           <div className="flex items-center gap-2">
             <span className="text-xl font-bold">{data.location}</span>
             <div className="flex items-center gap-1">
-              <Clock className="w-3 h-3 text-white/90" />
+              <FiClock size={12} className="text-white/90" />
               <span className="text-sm font-semibold text-white/90">{getLocalTime(data.timezone, currentTime)}</span>
             </div>
           </div>
@@ -137,7 +99,7 @@ export default function Weather() {
       </div>
       <div className="flex justify-between items-center mt-2">
         <div className="flex items-center gap-1">
-          <Wind className="w-3 h-3 text-white/70" />
+          <FiWind size={12} className="text-white/70" />
           <span className="text-sm text-white/80">바람: {data.windSpeed} km/h</span>
         </div>
         <span className="text-sm text-white/80">업데이트: {data.lastUpdated}</span>
@@ -194,7 +156,7 @@ export default function Weather() {
                 style={{ borderColor: '#E6E6E6', borderTopColor: primaryColor }}
               />
             ) : (
-              <RefreshCw className="w-5 h-5" style={{ color: primaryColor }} />
+              <FiRefreshCw size={20} style={{ color: primaryColor }} />
             )}
           </button>
         </div>
