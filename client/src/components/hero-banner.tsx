@@ -45,8 +45,7 @@ export function HeroBanner() {
         ))}
       </div>
       
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#F8F9FA] dark:to-[#1A1A1A] opacity-60" style={{ top: '60%' }} />
-      
+            
       <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
         {bannerImages.map((_, index) => (
           <button
