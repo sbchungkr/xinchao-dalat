@@ -1,10 +1,12 @@
 import { Link } from "wouter";
 import { LucideIcon } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
+import { ReactNode } from "react";
 
 interface DashboardCardProps {
   title: string;
-  subtitle: string;
+  subtitle?: string;
+  subtitleComponent?: ReactNode;
   icon: LucideIcon;
   href: string;
   iconColor?: string;
@@ -15,7 +17,8 @@ interface DashboardCardProps {
 
 export function DashboardCard({ 
   title, 
-  subtitle, 
+  subtitle,
+  subtitleComponent,
   icon: Icon, 
   href, 
   iconColor,
@@ -36,15 +39,13 @@ export function DashboardCard({
       >
         <div className="flex items-center gap-2">
           <div 
-            className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
-              isPremium ? "" : ""
-            }`}
+            className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
             style={{ 
               backgroundColor: isPremium ? finalIconColor : `${finalIconColor}15`
             }}
           >
             <Icon 
-              className="w-4 h-4" 
+              className="w-5 h-5" 
               style={{ color: isPremium ? "#FFFFFF" : finalIconColor }} 
             />
           </div>
@@ -57,17 +58,15 @@ export function DashboardCard({
         
         <div className="mt-auto pt-2">
           {badge ? (
-            <span className={`inline-block text-xs px-2 py-1 rounded-md font-medium ${
-              isPremium 
-                ? "bg-[#9C27B0] text-white"
-                : "text-white"
-            }`}
-            style={{ backgroundColor: isPremium ? "#9C27B0" : primaryColor }}
+            <span className="inline-block text-xs px-2 py-1 rounded-md font-medium text-white"
+              style={{ backgroundColor: isPremium ? "#9C27B0" : primaryColor }}
             >
               {badge}
             </span>
+          ) : subtitleComponent ? (
+            subtitleComponent
           ) : subtitle ? (
-            <p className="text-xs text-[#999999] dark:text-[#888888] leading-tight line-clamp-1">
+            <p className="text-xs text-[#666666] dark:text-[#AAAAAA] leading-tight line-clamp-1">
               {subtitle}
             </p>
           ) : null}

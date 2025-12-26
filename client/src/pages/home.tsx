@@ -19,6 +19,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { DashboardCard } from "@/components/dashboard-card";
 import { HeroBanner } from "@/components/hero-banner";
+import { WeatherSubtitle } from "@/components/weather-subtitle";
 import { useTheme } from "@/components/theme-provider";
 
 const dashboardCards = [
@@ -30,9 +31,10 @@ const dashboardCards = [
   },
   {
     title: "실시간 날씨",
-    subtitle: "서울 ☀ -6°  다낭 ☁ 20°",
+    subtitle: "",
     icon: Cloud,
-    href: "/weather"
+    href: "/weather",
+    useWeatherSubtitle: true
   },
   {
     title: "환율/환전/ATM",
@@ -142,6 +144,7 @@ export default function Home() {
               key={card.title}
               title={card.title}
               subtitle={card.subtitle}
+              subtitleComponent={card.useWeatherSubtitle ? <WeatherSubtitle /> : undefined}
               icon={card.icon}
               href={card.href}
               badge={card.badge}

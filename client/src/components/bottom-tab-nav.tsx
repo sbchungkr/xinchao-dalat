@@ -1,5 +1,6 @@
 import { useLocation, Link } from "wouter";
 import { Home, Search, Heart, Languages, Settings } from "lucide-react";
+import { useTheme } from "@/components/theme-provider";
 
 const tabs = [
   { path: "/my-list", label: "내 리스트", icon: Heart },
@@ -11,6 +12,7 @@ const tabs = [
 
 export function BottomTabNav() {
   const [location] = useLocation();
+  const { primaryColor } = useTheme();
 
   return (
     <nav 
@@ -26,11 +28,10 @@ export function BottomTabNav() {
           return (
             <Link key={tab.path} href={tab.path}>
               <button
-                className={`flex flex-col items-center justify-center gap-1 w-16 h-full transition-colors ${
-                  isActive 
-                    ? "text-[#5DBDBD]" 
-                    : "text-[#999999] hover:text-[#666666] dark:hover:text-[#BBBBBB]"
-                }`}
+                className="flex flex-col items-center justify-center gap-1 w-16 h-full transition-colors"
+                style={{ 
+                  color: isActive ? primaryColor : "#999999"
+                }}
                 data-testid={`tab-${tab.label}`}
               >
                 <Icon className="w-6 h-6" strokeWidth={isActive ? 2.5 : 2} />
