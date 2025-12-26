@@ -211,7 +211,7 @@ export default function Currency() {
                   <CreditCard className="w-6 h-6" style={{ color: primaryColor }} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-0.5">{card.name}</div>
+                  <div className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-0.5">{card.name}</div>
                   <div className="text-xs text-[#999999] mb-0.5">{card.network}</div>
                   <div className="text-xs text-[#999999]">{card.description}</div>
                 </div>
