@@ -26,85 +26,73 @@ const dashboardCards = [
     title: "여행 체크리스트",
     subtitle: "사전여행체크",
     icon: CheckSquare,
-    href: "/checklist",
-    useThemeColor: true
+    href: "/checklist"
   },
   {
     title: "실시간 날씨",
     subtitle: "서울 ☀ -6°  다낭 ☁ 20°",
     icon: Cloud,
-    href: "/weather",
-    iconColor: "#4A90D9"
+    href: "/weather"
   },
   {
     title: "환율/환전/ATM",
     subtitle: "달러/원/동",
     icon: CreditCard,
-    href: "/currency",
-    useThemeColor: true
+    href: "/currency"
   },
   {
     title: "스마트폰 유심",
     subtitle: "USim/eSim/로밍",
     icon: Smartphone,
-    href: "/usim",
-    useThemeColor: true
+    href: "/usim"
   },
   {
     title: "공항 가이드",
     subtitle: "입국 & 교통",
     icon: Plane,
-    href: "/airport",
-    useThemeColor: true
+    href: "/airport"
   },
   {
     title: "추천 관광지",
     subtitle: "다낭/호이안 필수 관광코스",
     icon: MapPin,
-    href: "/spots",
-    useThemeColor: true
+    href: "/spots"
   },
   {
     title: "추천 업소",
     subtitle: "호텔/식당/카페/마사지/기타",
     icon: Building2,
-    href: "/places",
-    useThemeColor: true
+    href: "/places"
   },
   {
     title: "다낭 여행팁",
     subtitle: "교통/음식/쇼핑/문화 가이드",
     icon: Lightbulb,
-    href: "/travel-tips",
-    useThemeColor: true
+    href: "/travel-tips"
   },
   {
     title: "다낭 커뮤니티",
     subtitle: "유튜브/카페/단톡방",
     icon: Users,
-    href: "/community",
-    useThemeColor: true
+    href: "/community"
   },
   {
     title: "내 리스트",
     subtitle: "내가 찜한 장소",
     icon: Heart,
-    href: "/my-list",
-    iconColor: "#FF6B6B"
+    href: "/my-list"
   },
   {
     title: "번역 & 통역",
     subtitle: "스마트 번역",
     icon: Languages,
-    href: "/translator",
-    iconColor: "#9C27B0"
+    href: "/translator"
   },
   {
     title: "프리미엄 정보/장기거주자용 정보",
     subtitle: "",
     icon: Crown,
     href: "/long-term",
-    iconColor: "#9C27B0",
     badge: "프리미엄 서비스",
     badgeVariant: "premium" as const
   },
@@ -113,7 +101,7 @@ const dashboardCards = [
     subtitle: "영사관/공안/병원",
     icon: AlertTriangle,
     href: "/emergency",
-    iconColor: "#F44336"
+    isEmergency: true
   }
 ];
 
@@ -156,9 +144,9 @@ export default function Home() {
               subtitle={card.subtitle}
               icon={card.icon}
               href={card.href}
-              iconColor={card.useThemeColor ? primaryColor : card.iconColor}
               badge={card.badge}
               badgeVariant={card.badgeVariant}
+              isEmergency={card.isEmergency}
             />
           ))}
         </div>
