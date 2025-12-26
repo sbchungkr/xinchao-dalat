@@ -1,130 +1,132 @@
 import { 
   CheckSquare, 
   Cloud, 
-  DollarSign, 
+  CreditCard, 
+  Smartphone, 
+  Plane, 
   MapPin, 
-  Utensils, 
-  Languages,
+  Building2,
   Lightbulb,
-  Plane,
-  Phone,
-  Crown
+  Users,
+  Heart
 } from "lucide-react";
 import { DashboardCard } from "@/components/dashboard-card";
+import heroImage from "@assets/stock_images/da_nang_vietnam_city_ba4c7cad.jpg";
 
 const dashboardCards = [
   {
-    title: "체크리스트",
-    description: "여행 준비물을 체크해보세요",
+    title: "여행 체크리스트",
+    subtitle: "사전여행체크",
     icon: CheckSquare,
     href: "/checklist",
-    color: "#5DBDBD"
+    iconColor: "#5DBDBD"
   },
   {
-    title: "날씨",
-    description: "다낭 vs 한국 날씨 비교",
+    title: "실시간 날씨",
+    subtitle: "서울 ☀ -6°  다낭 ☁ 19°",
     icon: Cloud,
     href: "/weather",
-    color: "#4A90D9"
+    iconColor: "#4A90D9"
   },
   {
-    title: "환율",
-    description: "원화 ↔ 동 환율 계산기",
-    icon: DollarSign,
+    title: "환율/환전/ATM",
+    subtitle: "달러/원/동",
+    icon: CreditCard,
     href: "/currency",
-    color: "#4CAF50"
+    iconColor: "#5DBDBD"
   },
   {
-    title: "관광지",
-    description: "다낭 인기 관광 명소",
-    icon: MapPin,
-    href: "/spots",
-    color: "#FF6B6B",
-    badge: "16곳"
-  },
-  {
-    title: "맛집/장소",
-    description: "추천 맛집 및 편의시설",
-    icon: Utensils,
-    href: "/places",
-    color: "#FF9800",
-    badge: "12곳+"
-  },
-  {
-    title: "상황별 회화",
-    description: "베트남어 필수 회화 모음",
-    icon: Languages,
-    href: "/phrases",
-    color: "#9C27B0"
-  },
-  {
-    title: "여행 팁",
-    description: "교통, 음식, 문화 정보",
-    icon: Lightbulb,
-    href: "/travel-tips",
-    color: "#FFC107"
+    title: "스마트폰 유심",
+    subtitle: "USim/eSim/로밍",
+    icon: Smartphone,
+    href: "/usim",
+    iconColor: "#5DBDBD"
   },
   {
     title: "공항 가이드",
-    description: "다낭 국제공항 이용 안내",
+    subtitle: "입국 & 교통",
     icon: Plane,
     href: "/airport",
-    color: "#00BCD4"
+    iconColor: "#5DBDBD"
   },
   {
-    title: "응급 정보",
-    description: "긴급 연락처 및 병원 정보",
-    icon: Phone,
-    href: "/emergency",
-    color: "#F44336"
+    title: "추천 관광지",
+    subtitle: "다낭/호이안 필수 관광코스",
+    icon: MapPin,
+    href: "/spots",
+    iconColor: "#5DBDBD"
   },
   {
-    title: "장기거주 가이드",
-    description: "비자, 주거, 생활 정보",
-    icon: Crown,
-    href: "/long-term",
-    color: "#FFD700",
-    badge: "프리미엄"
+    title: "추천 업소",
+    subtitle: "호텔/식당/카페/마사지/기타",
+    icon: Building2,
+    href: "/places",
+    iconColor: "#5DBDBD"
+  },
+  {
+    title: "다낭 여행팁",
+    subtitle: "교통/음식/쇼핑/문화 가이드",
+    icon: Lightbulb,
+    href: "/travel-tips",
+    iconColor: "#5DBDBD"
+  },
+  {
+    title: "다낭 커뮤니티",
+    subtitle: "유튜브/카페/단톡방",
+    icon: Users,
+    href: "/community",
+    iconColor: "#5DBDBD"
+  },
+  {
+    title: "내 리스트",
+    subtitle: "내가 찜한 장소",
+    icon: Heart,
+    href: "/my-list",
+    iconColor: "#FF6B6B"
   }
 ];
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <header className="bg-gradient-to-r from-[#5DBDBD] to-[#7DD4D4] px-4 pt-12 pb-8">
-        <div className="max-w-lg mx-auto">
-          <h1 className="text-2xl font-bold text-white mb-1" data-testid="text-app-title">
-            스마트가이드 다낭
+      {/* Header */}
+      <header className="bg-white dark:bg-[#2A2C2E] px-4 py-3 flex items-center justify-between border-b border-[#E0E0E0] dark:border-[#404244]">
+        <div className="w-8" />
+        <div className="text-center">
+          <h1 className="text-lg sm:text-xl font-bold text-[#5DBDBD] flex items-center justify-center gap-1" data-testid="text-app-title">
+            <Plane className="w-4 h-4 sm:w-5 sm:h-5" />
+            Smart Tour Guide
           </h1>
-          <p className="text-white/90 text-sm">
-            다낭 여행의 모든 것을 한눈에
+          <p className="text-xs sm:text-sm text-[#666666] dark:text-[#BBBBBB]">
+            내 손안의 스마트한 여행가이드
           </p>
         </div>
+        <div className="w-8" />
       </header>
 
-      <main className="px-4 -mt-4 max-w-lg mx-auto">
-        <div className="grid grid-cols-2 gap-3" data-testid="dashboard-grid">
+      {/* Hero Image Section */}
+      <div className="relative w-full h-32 sm:h-40 md:h-48 lg:h-56 overflow-hidden">
+        <img 
+          src={heroImage} 
+          alt="Da Nang cityscape" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#F8F9FA] dark:to-[#1A1A1A] opacity-30" />
+      </div>
+
+      {/* Dashboard Cards Grid */}
+      <main className="px-3 sm:px-4 md:px-6 lg:px-8 py-4 max-w-4xl mx-auto -mt-4 relative z-10">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 md:gap-4" data-testid="dashboard-grid">
           {dashboardCards.map((card) => (
             <DashboardCard
               key={card.title}
               title={card.title}
-              description={card.description}
+              subtitle={card.subtitle}
               icon={card.icon}
               href={card.href}
-              color={card.color}
-              badge={card.badge}
+              iconColor={card.iconColor}
             />
           ))}
-        </div>
-
-        <div className="mt-6 bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-tip">
-          <h2 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">
-            다낭 여행 꿀팁
-          </h2>
-          <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-            그랩(Grab) 앱은 필수! 택시보다 저렴하고 바가지 걱정이 없어요. 
-            미케비치는 새벽 일출이 아름답고, 한시장은 오전에 방문하면 더 신선한 물건을 살 수 있어요.
-          </p>
         </div>
       </main>
     </div>
