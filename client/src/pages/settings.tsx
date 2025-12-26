@@ -1,4 +1,5 @@
-import { Moon, Sun, Monitor, Bell, Globe, Info, HelpCircle, LogOut, ChevronRight, Smartphone, Settings as SettingsIcon, Check } from "lucide-react";
+import { Moon, Sun, Monitor, Check, Settings as SettingsIcon } from "lucide-react";
+import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 
 const themeColors = [
@@ -26,13 +27,11 @@ export default function Settings() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <header className="px-4 pt-4 pb-3 flex items-center justify-between" style={{ backgroundColor: primaryColor }}>
-        <SettingsIcon className="w-5 h-5 text-white" />
-        <h1 className="text-lg font-bold text-white" data-testid="text-page-title">
-          설정
-        </h1>
-        <div className="w-5 h-5" />
-      </header>
+      <PageHeader 
+        title="설정"
+        subtitle="앱 테마 및 환경설정"
+        icon={SettingsIcon}
+      />
 
       <main className="px-4 py-4 max-w-lg mx-auto">
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] p-4 mb-4">
@@ -85,30 +84,29 @@ export default function Settings() {
           <div className="flex gap-3" data-testid="display-mode-selector">
             {displayModes.map((mode) => {
               const Icon = mode.icon;
-              const isSelected = theme === mode.id;
               return (
                 <button
                   key={mode.id}
                   onClick={() => setTheme(mode.id)}
-                  className={`flex-1 flex flex-col items-center gap-2 p-3 rounded-xl border-2 transition-all ${
-                    isSelected 
-                      ? "border-current bg-opacity-10" 
-                      : "border-transparent bg-[#F5F5F5] dark:bg-[#353739]"
+                  className={`flex-1 flex flex-col items-center gap-2 p-3 rounded-xl transition-all ${
+                    theme === mode.id
+                      ? "bg-[#F0F0F0] dark:bg-[#404244] border-2"
+                      : "hover:bg-[#F5F5F5] dark:hover:bg-[#353739] border-2 border-transparent"
                   }`}
                   style={{ 
-                    borderColor: isSelected ? primaryColor : undefined,
-                    backgroundColor: isSelected ? `${primaryColor}15` : undefined
+                    borderColor: theme === mode.id ? primaryColor : undefined 
                   }}
                   data-testid={`button-mode-${mode.id}`}
                 >
                   <Icon 
-                    className="w-6 h-6" 
-                    style={{ color: isSelected ? primaryColor : "#666666" }}
+                    className="w-6 h-6"
+                    style={{ color: theme === mode.id ? primaryColor : "#999999" }}
                   />
-                  <span 
-                    className="text-sm font-medium"
-                    style={{ color: isSelected ? primaryColor : "#666666" }}
-                  >
+                  <span className={`text-sm ${
+                    theme === mode.id 
+                      ? "font-medium text-[#1A1A1A] dark:text-[#ECEDEE]" 
+                      : "text-[#666666] dark:text-[#BBBBBB]"
+                  }`}>
                     {mode.name}
                   </span>
                 </button>
@@ -117,51 +115,25 @@ export default function Settings() {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
-          <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E0E0E0] dark:border-[#404244]">
-            <div className="w-8 h-8 bg-[#F0F0F0] dark:bg-[#404244] rounded-lg flex items-center justify-center">
-              <Bell className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
+        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] p-4">
+          <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
+            앱 정보
+          </h3>
+          <div className="space-y-3">
+            <div className="flex justify-between items-center py-2 border-b border-[#E0E0E0] dark:border-[#404244]">
+              <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">버전</span>
+              <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">2.0.0</span>
             </div>
-            <span className="flex-1 text-[#1A1A1A] dark:text-[#ECEDEE]">알림 설정</span>
-            <ChevronRight className="w-5 h-5 text-[#999999]" />
-          </div>
-          <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E0E0E0] dark:border-[#404244]">
-            <div className="w-8 h-8 bg-[#F0F0F0] dark:bg-[#404244] rounded-lg flex items-center justify-center">
-              <Globe className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
+            <div className="flex justify-between items-center py-2 border-b border-[#E0E0E0] dark:border-[#404244]">
+              <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">개발자</span>
+              <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">SmartGuide Team</span>
             </div>
-            <span className="flex-1 text-[#1A1A1A] dark:text-[#ECEDEE]">언어</span>
-            <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">한국어</span>
-          </div>
-          <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E0E0E0] dark:border-[#404244]">
-            <div className="w-8 h-8 bg-[#F0F0F0] dark:bg-[#404244] rounded-lg flex items-center justify-center">
-              <Info className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
+            <div className="flex justify-between items-center py-2">
+              <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">업데이트</span>
+              <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">2024.12.26</span>
             </div>
-            <span className="flex-1 text-[#1A1A1A] dark:text-[#ECEDEE]">앱 정보</span>
-            <ChevronRight className="w-5 h-5 text-[#999999]" />
-          </div>
-          <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E0E0E0] dark:border-[#404244]">
-            <div className="w-8 h-8 bg-[#F0F0F0] dark:bg-[#404244] rounded-lg flex items-center justify-center">
-              <HelpCircle className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
-            </div>
-            <span className="flex-1 text-[#1A1A1A] dark:text-[#ECEDEE]">도움말</span>
-            <ChevronRight className="w-5 h-5 text-[#999999]" />
-          </div>
-          <div className="flex items-center gap-3 px-4 py-3.5">
-            <div className="w-8 h-8 bg-[#F0F0F0] dark:bg-[#404244] rounded-lg flex items-center justify-center">
-              <Smartphone className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
-            </div>
-            <span className="flex-1 text-[#1A1A1A] dark:text-[#ECEDEE]">버전</span>
-            <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">2.0.0</span>
           </div>
         </div>
-
-        <button 
-          className="w-full flex items-center justify-center gap-2 py-4 mt-6 text-[#F44336] font-medium"
-          data-testid="button-logout"
-        >
-          <LogOut className="w-5 h-5" />
-          로그아웃
-        </button>
       </main>
     </div>
   );

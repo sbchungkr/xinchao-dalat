@@ -1,8 +1,10 @@
-import { Crown, ChevronLeft, FileText, Home, Briefcase, CreditCard, Stethoscope, GraduationCap } from "lucide-react";
-import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
+import { Crown, FileText, Home, Briefcase, CreditCard, Stethoscope, GraduationCap } from "lucide-react";
+import { PageHeader } from "@/components/page-header";
+import { useTheme } from "@/components/theme-provider";
 
 export default function LongTerm() {
+  const { primaryColor } = useTheme();
+  
   const sections = [
     {
       icon: FileText,
@@ -64,72 +66,46 @@ export default function LongTerm() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <header className="bg-gradient-to-r from-[#FFD700] to-[#FFC107] px-4 pt-12 pb-6">
-        <div className="max-w-lg mx-auto">
-          <div className="flex items-center gap-3 mb-4">
-            <Link href="/">
-              <Button variant="ghost" size="icon" className="h-8 w-8 text-white hover:bg-white/20" data-testid="button-back">
-                <ChevronLeft className="w-5 h-5" />
-              </Button>
-            </Link>
-            <div>
-              <h1 className="text-xl font-bold text-white flex items-center gap-2" data-testid="text-page-title">
-                <Crown className="w-5 h-5" />
-                장기거주 가이드
-              </h1>
-              <p className="text-white/90 text-sm">
-                비자, 주거, 생활 정보
-              </p>
-            </div>
-          </div>
-        </div>
-      </header>
+      <PageHeader 
+        title="장기체류 정보"
+        subtitle="비자, 주거, 생활비 가이드"
+        icon={Crown}
+      />
 
-      <main className="px-4 py-4 max-w-lg mx-auto -mt-2">
-        <div className="bg-[#FFD700]/10 rounded-2xl p-4 mb-4">
-          <div className="flex items-center gap-2 mb-2">
-            <Crown className="w-5 h-5 text-[#FFD700]" />
-            <span className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">프리미엄 콘텐츠</span>
-          </div>
-          <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-            다낭에서 장기 체류나 이주를 계획하시는 분들을 위한 상세 가이드입니다.
-          </p>
-        </div>
-
+      <main className="px-4 py-4 max-w-lg mx-auto">
         <div className="space-y-4">
-          {sections.map((section, idx) => {
+          {sections.map((section, sIdx) => {
             const Icon = section.icon;
             return (
               <div 
-                key={idx} 
+                key={sIdx}
                 className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
-                data-testid={`section-${idx}`}
+                data-testid={`section-${sIdx}`}
               >
-                <h2 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                  <Icon className="w-5 h-5 text-[#FFD700]" />
-                  {section.title}
-                </h2>
-                <div className="space-y-3">
-                  {section.items.map((item, itemIdx) => (
-                    <div key={itemIdx} className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+                <div className="flex items-center gap-3 mb-3">
+                  <div 
+                    className="w-10 h-10 rounded-xl flex items-center justify-center"
+                    style={{ backgroundColor: `${primaryColor}15` }}
+                  >
+                    <Icon className="w-5 h-5" style={{ color: primaryColor }} />
+                  </div>
+                  <h2 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{section.title}</h2>
+                </div>
+
+                <div className="space-y-2">
+                  {section.items.map((item, idx) => (
+                    <div 
+                      key={idx}
+                      className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl"
+                    >
                       <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.title}</p>
-                      <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mt-1">{item.content}</p>
+                      <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mt-0.5">{item.content}</p>
                     </div>
                   ))}
                 </div>
               </div>
             );
           })}
-        </div>
-
-        <div className="mt-4 bg-[#FFD700]/10 rounded-2xl p-4">
-          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">장기 체류 팁</h3>
-          <ul className="text-sm text-[#666666] dark:text-[#BBBBBB] space-y-2">
-            <li>• 한인 커뮤니티 활용 (카카오톡 단톡방)</li>
-            <li>• 현지인 친구 만들기 (언어교환)</li>
-            <li>• 우기(9-12월) 피해서 이주 추천</li>
-            <li>• 처음엔 단기 렌트 후 지역 파악</li>
-          </ul>
         </div>
       </main>
     </div>

@@ -1,10 +1,13 @@
 import { useState } from "react";
-import { Languages, ArrowRightLeft, MessageSquare, Copy, Check, Volume2 } from "lucide-react";
+import { Languages, ArrowRightLeft, Copy, Check, Volume2, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { PageHeader } from "@/components/page-header";
+import { useTheme } from "@/components/theme-provider";
 import { Link } from "wouter";
 
 export default function Translator() {
+  const { primaryColor } = useTheme();
   const [inputText, setInputText] = useState("");
   const [copied, setCopied] = useState(false);
   const [isKoreanToVietnamese, setIsKoreanToVietnamese] = useState(true);
@@ -19,22 +22,24 @@ export default function Translator() {
     setIsKoreanToVietnamese(!isKoreanToVietnamese);
   };
 
+  const quickPhrases = [
+    { ko: "안녕하세요", vi: "Xin chào" },
+    { ko: "감사합니다", vi: "Cảm ơn" },
+    { ko: "얼마예요?", vi: "Bao nhiêu?" },
+    { ko: "맛있어요", vi: "Ngon quá" },
+    { ko: "화장실 어디예요?", vi: "Nhà vệ sinh ở đâu?" }
+  ];
+
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <header className="bg-gradient-to-r from-[#5DBDBD] to-[#7DD4D4] px-4 pt-12 pb-6">
-        <div className="max-w-lg mx-auto">
-          <h1 className="text-xl font-bold text-white flex items-center gap-2" data-testid="text-page-title">
-            <Languages className="w-5 h-5" />
-            통역
-          </h1>
-          <p className="text-white/90 text-sm mt-1">
-            한국어 ↔ 베트남어 번역
-          </p>
-        </div>
-      </header>
+      <PageHeader 
+        title="번역 & 통역"
+        subtitle="한국어 ↔ 베트남어 번역"
+        icon={Languages}
+      />
 
-      <main className="px-4 py-4 max-w-lg mx-auto -mt-2">
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
+      <main className="px-4 py-4 max-w-lg mx-auto">
+        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden mb-4">
           <div className="flex items-center justify-between px-4 py-3 border-b border-[#E0E0E0] dark:border-[#404244]">
             <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
               {isKoreanToVietnamese ? "한국어" : "Tiếng Việt"}
@@ -43,7 +48,7 @@ export default function Translator() {
               variant="ghost"
               size="icon"
               onClick={toggleLanguage}
-              className="text-[#5DBDBD]"
+              style={{ color: primaryColor }}
               data-testid="button-toggle-language"
             >
               <ArrowRightLeft className="w-5 h-5" />
@@ -79,22 +84,18 @@ export default function Translator() {
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8"
-                      data-testid="button-speak"
+                      style={{ color: primaryColor }}
                     >
-                      <Volume2 className="w-4 h-4 text-[#666666]" />
+                      <Volume2 className="w-4 h-4" />
                     </Button>
                     <Button
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8"
                       onClick={() => handleCopy("Xin chào!")}
-                      data-testid="button-copy"
+                      style={{ color: primaryColor }}
                     >
-                      {copied ? (
-                        <Check className="w-4 h-4 text-[#4CAF50]" />
-                      ) : (
-                        <Copy className="w-4 h-4 text-[#666666]" />
-                      )}
+                      {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                     </Button>
                   </div>
                 </div>
@@ -103,41 +104,35 @@ export default function Translator() {
           )}
         </div>
 
-        <Link href="/phrases">
-          <div className="mt-4 bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] flex items-center gap-3 cursor-pointer hover:shadow-md transition-shadow" data-testid="link-phrases">
-            <div className="w-12 h-12 bg-[#9C27B0]/10 rounded-xl flex items-center justify-center">
-              <MessageSquare className="w-6 h-6 text-[#9C27B0]" />
-            </div>
-            <div className="flex-1">
-              <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                상황별 회화
-              </h3>
-              <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-                여행에서 자주 쓰는 베트남어 표현
-              </p>
-            </div>
-          </div>
-        </Link>
-
-        <div className="mt-4 bg-[#5DBDBD]/10 rounded-2xl p-4">
-          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">
-            빠른 번역
+        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] mb-4">
+          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+            <MessageSquare className="w-4 h-4" style={{ color: primaryColor }} />
+            자주 쓰는 표현
           </h3>
-          <div className="flex flex-wrap gap-2">
-            {["안녕하세요", "감사합니다", "얼마예요?", "화장실 어디예요?", "맛있어요"].map((phrase) => (
-              <Button
-                key={phrase}
-                variant="outline"
-                size="sm"
-                className="rounded-full border-[#5DBDBD] text-[#5DBDBD] hover:bg-[#5DBDBD] hover:text-white"
-                onClick={() => setInputText(phrase)}
-                data-testid={`button-quick-${phrase}`}
+          <div className="space-y-2">
+            {quickPhrases.map((phrase, idx) => (
+              <button
+                key={idx}
+                onClick={() => setInputText(phrase.ko)}
+                className="w-full flex items-center justify-between p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl text-left hover:bg-[#EFEFEF] dark:hover:bg-[#404244] transition-colors"
+                data-testid={`phrase-${idx}`}
               >
-                {phrase}
-              </Button>
+                <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{phrase.ko}</span>
+                <span className="text-sm" style={{ color: primaryColor }}>{phrase.vi}</span>
+              </button>
             ))}
           </div>
         </div>
+
+        <Link href="/phrases">
+          <Button 
+            className="w-full text-white"
+            style={{ backgroundColor: primaryColor }}
+            data-testid="button-more-phrases"
+          >
+            더 많은 상황별 회화 보기
+          </Button>
+        </Link>
       </main>
     </div>
   );

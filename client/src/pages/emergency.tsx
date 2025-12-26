@@ -1,6 +1,5 @@
-import { Phone, ChevronLeft, MapPin, AlertTriangle, Heart, Shield, Building2 } from "lucide-react";
-import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
+import { Phone, AlertTriangle, Building2 } from "lucide-react";
+import { PageHeader } from "@/components/page-header";
 
 export default function Emergency() {
   const emergencyNumbers = [
@@ -41,28 +40,13 @@ export default function Emergency() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <header className="bg-gradient-to-r from-[#F44336] to-[#EF5350] px-4 pt-12 pb-6">
-        <div className="max-w-lg mx-auto">
-          <div className="flex items-center gap-3 mb-4">
-            <Link href="/">
-              <Button variant="ghost" size="icon" className="h-8 w-8 text-white hover:bg-white/20" data-testid="button-back">
-                <ChevronLeft className="w-5 h-5" />
-              </Button>
-            </Link>
-            <div>
-              <h1 className="text-xl font-bold text-white flex items-center gap-2" data-testid="text-page-title">
-                <AlertTriangle className="w-5 h-5" />
-                응급 정보
-              </h1>
-              <p className="text-white/90 text-sm">
-                긴급 연락처 및 병원 정보
-              </p>
-            </div>
-          </div>
-        </div>
-      </header>
+      <PageHeader 
+        title="긴급상황 발생시"
+        subtitle="긴급 연락처 및 병원 정보"
+        icon={AlertTriangle}
+      />
 
-      <main className="px-4 py-4 max-w-lg mx-auto -mt-2">
+      <main className="px-4 py-4 max-w-lg mx-auto">
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] mb-4">
           <h2 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
             <Phone className="w-5 h-5 text-[#F44336]" />
@@ -91,57 +75,48 @@ export default function Emergency() {
 
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] mb-4">
           <h2 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-            <Heart className="w-5 h-5 text-[#F44336]" />
-            주요 병원
+            <Building2 className="w-5 h-5 text-[#F44336]" />
+            병원 정보
           </h2>
           <div className="space-y-3">
             {hospitals.map((hospital, idx) => (
-              <div key={idx} className="p-3 border border-[#E0E0E0] dark:border-[#404244] rounded-xl" data-testid={`hospital-${idx}`}>
-                <div className="flex items-start gap-3">
-                  <Building2 className="w-5 h-5 text-[#F44336] mt-0.5 flex-shrink-0" />
-                  <div className="flex-1">
-                    <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{hospital.name}</p>
-                    <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mt-1 flex items-center gap-1">
-                      <MapPin className="w-3 h-3" />
-                      {hospital.address}
-                    </p>
-                    <a 
-                      href={`tel:${hospital.phone}`}
-                      className="text-sm text-[#F44336] font-medium mt-1 inline-block"
-                    >
-                      {hospital.phone}
-                    </a>
-                    <p className="text-xs text-[#5DBDBD] mt-1">{hospital.note}</p>
-                  </div>
+              <div 
+                key={idx}
+                className="p-3 border border-[#E0E0E0] dark:border-[#404244] rounded-xl"
+                data-testid={`hospital-${idx}`}
+              >
+                <h3 className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{hospital.name}</h3>
+                <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mt-1">{hospital.address}</p>
+                <div className="flex items-center justify-between mt-2">
+                  <a 
+                    href={`tel:${hospital.phone.replace(/[^0-9+]/g, "")}`}
+                    className="text-sm font-medium text-[#F44336]"
+                  >
+                    {hospital.phone}
+                  </a>
+                  <span className="text-xs text-[#999999]">{hospital.note}</span>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] mb-4">
-          <h2 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-            <Shield className="w-5 h-5 text-[#F44336]" />
-            상황별 대처법
+        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
+          <h2 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
+            상황별 대처 방법
           </h2>
           <div className="space-y-3">
             {emergencyTips.map((tip, idx) => (
-              <div key={idx} className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl" data-testid={`tip-${idx}`}>
-                <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{tip.title}</p>
-                <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">{tip.content}</p>
+              <div 
+                key={idx}
+                className="p-3 bg-[#FFF3E0] dark:bg-[#4A3728] rounded-xl"
+                data-testid={`tip-${idx}`}
+              >
+                <h3 className="font-medium text-[#E65100] dark:text-[#FFB74D]">{tip.title}</h3>
+                <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1">{tip.content}</p>
               </div>
             ))}
           </div>
-        </div>
-
-        <div className="bg-[#F44336]/10 rounded-2xl p-4">
-          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">사전 준비 팁</h3>
-          <ul className="text-sm text-[#666666] dark:text-[#BBBBBB] space-y-2">
-            <li>• 여행자 보험 가입 필수 (영수증 보관)</li>
-            <li>• 여권 사본 별도 보관</li>
-            <li>• 신용카드 분실 연락처 저장</li>
-            <li>• 긴급 연락처 오프라인 저장</li>
-          </ul>
         </div>
       </main>
     </div>

@@ -1,8 +1,10 @@
-import { Smartphone, ChevronLeft, Wifi, Globe, CreditCard, MapPin } from "lucide-react";
-import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
+import { Smartphone, Wifi, Check, X } from "lucide-react";
+import { PageHeader } from "@/components/page-header";
+import { useTheme } from "@/components/theme-provider";
 
 export default function Usim() {
+  const { primaryColor } = useTheme();
+  
   const usimOptions = [
     {
       type: "현지 유심",
@@ -42,26 +44,11 @@ export default function Usim() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <header className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 pt-12 pb-4">
-        <div className="max-w-lg mx-auto">
-          <div className="flex items-center gap-3">
-            <Link href="/">
-              <Button variant="ghost" size="icon" className="h-8 w-8" data-testid="button-back">
-                <ChevronLeft className="w-5 h-5" />
-              </Button>
-            </Link>
-            <div>
-              <h1 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2" data-testid="text-page-title">
-                <Smartphone className="w-5 h-5 text-[#5DBDBD]" />
-                스마트폰 유심
-              </h1>
-              <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-                USim / eSim / 로밍 비교
-              </p>
-            </div>
-          </div>
-        </div>
-      </header>
+      <PageHeader 
+        title="스마트폰 유심"
+        subtitle="USim / eSim / 로밍 비교"
+        icon={Smartphone}
+      />
 
       <main className="px-4 py-4 max-w-lg mx-auto">
         <div className="space-y-4">
@@ -72,62 +59,71 @@ export default function Usim() {
               data-testid={`usim-option-${idx}`}
             >
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 bg-[#5DBDBD]/10 rounded-xl flex items-center justify-center">
-                  {idx === 0 && <Wifi className="w-5 h-5 text-[#5DBDBD]" />}
-                  {idx === 1 && <Globe className="w-5 h-5 text-[#5DBDBD]" />}
-                  {idx === 2 && <CreditCard className="w-5 h-5 text-[#5DBDBD]" />}
+                <div 
+                  className="w-10 h-10 rounded-xl flex items-center justify-center"
+                  style={{ backgroundColor: `${primaryColor}15` }}
+                >
+                  <Wifi className="w-5 h-5" style={{ color: primaryColor }} />
                 </div>
                 <div>
-                  <h2 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{option.type}</h2>
-                  <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">{option.provider}</p>
+                  <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{option.type}</h3>
+                  <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">{option.provider}</p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 mb-3">
-                <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-lg p-2">
-                  <p className="text-xs text-[#999999]">가격</p>
-                  <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{option.price}</p>
+              <div className="grid grid-cols-2 gap-2 mb-3 text-sm">
+                <div className="p-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
+                  <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">가격</p>
+                  <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{option.price}</p>
                 </div>
-                <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-lg p-2">
-                  <p className="text-xs text-[#999999]">데이터</p>
-                  <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{option.data}</p>
+                <div className="p-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
+                  <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">데이터</p>
+                  <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{option.data}</p>
                 </div>
               </div>
 
-              <div className="space-y-2 mb-3">
+              <div className="space-y-2 text-sm">
                 <div>
-                  <p className="text-xs text-[#4CAF50] font-medium mb-1">장점</p>
-                  <ul className="text-xs text-[#666666] dark:text-[#BBBBBB] space-y-0.5">
-                    {option.pros.map((pro, i) => (
-                      <li key={i}>• {pro}</li>
+                  <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mb-1">장점</p>
+                  <div className="flex flex-wrap gap-1">
+                    {option.pros.map((pro, pIdx) => (
+                      <span 
+                        key={pIdx} 
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs"
+                        style={{ backgroundColor: `${primaryColor}15`, color: primaryColor }}
+                      >
+                        <Check className="w-3 h-3" />
+                        {pro}
+                      </span>
                     ))}
-                  </ul>
+                  </div>
                 </div>
                 <div>
-                  <p className="text-xs text-[#F44336] font-medium mb-1">단점</p>
-                  <ul className="text-xs text-[#666666] dark:text-[#BBBBBB] space-y-0.5">
-                    {option.cons.map((con, i) => (
-                      <li key={i}>• {con}</li>
+                  <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mb-1">단점</p>
+                  <div className="flex flex-wrap gap-1">
+                    {option.cons.map((con, cIdx) => (
+                      <span 
+                        key={cIdx} 
+                        className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#FFF3E0] dark:bg-[#4A3728] text-[#E65100] dark:text-[#FFB74D] rounded-full text-xs"
+                      >
+                        <X className="w-3 h-3" />
+                        {con}
+                      </span>
                     ))}
-                  </ul>
+                  </div>
                 </div>
-              </div>
-
-              <div className="flex items-center gap-1 text-xs text-[#5DBDBD]">
-                <MapPin className="w-3 h-3" />
-                {option.where}
               </div>
             </div>
           ))}
         </div>
 
-        <div className="mt-6 bg-[#5DBDBD]/10 rounded-2xl p-4">
+        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] mt-4">
           <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">유심 선택 팁</h3>
           <div className="space-y-3">
             {tips.map((tip, idx) => (
-              <div key={idx}>
-                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{tip.title}</p>
-                <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">{tip.content}</p>
+              <div key={idx} className="text-sm" data-testid={`tip-${idx}`}>
+                <p className="font-medium" style={{ color: primaryColor }}>{tip.title}</p>
+                <p className="text-[#666666] dark:text-[#BBBBBB]">{tip.content}</p>
               </div>
             ))}
           </div>

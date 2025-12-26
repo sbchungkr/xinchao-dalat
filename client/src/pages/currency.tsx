@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { DollarSign, ChevronLeft, ArrowRightLeft, RefreshCw } from "lucide-react";
-import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
+import { CreditCard, ArrowRightLeft, RefreshCw } from "lucide-react";
+import { PageHeader } from "@/components/page-header";
+import { useTheme } from "@/components/theme-provider";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 export default function Currency() {
+  const { primaryColor } = useTheme();
   const exchangeRate = 19.5;
   const [krwAmount, setKrwAmount] = useState<string>("10000");
   const [vndAmount, setVndAmount] = useState<string>("");
-  const [isKrwToVnd, setIsKrwToVnd] = useState(true);
 
   const handleKrwChange = (value: string) => {
     const numValue = value.replace(/[^0-9]/g, "");
@@ -32,39 +33,21 @@ export default function Currency() {
     }
   };
 
-  const toggleDirection = () => {
-    setIsKrwToVnd(!isKrwToVnd);
-  };
-
   const quickAmounts = [10000, 50000, 100000, 500000, 1000000];
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <header className="bg-gradient-to-r from-[#4CAF50] to-[#66BB6A] px-4 pt-12 pb-6">
-        <div className="max-w-lg mx-auto">
-          <div className="flex items-center gap-3 mb-4">
-            <Link href="/">
-              <Button variant="ghost" size="icon" className="h-8 w-8 text-white hover:bg-white/20" data-testid="button-back">
-                <ChevronLeft className="w-5 h-5" />
-              </Button>
-            </Link>
-            <div>
-              <h1 className="text-xl font-bold text-white" data-testid="text-page-title">
-                환율 계산기
-              </h1>
-              <p className="text-white/90 text-sm">
-                원화 ↔ 동 환율 계산
-              </p>
-            </div>
-          </div>
-        </div>
-      </header>
+      <PageHeader 
+        title="환율/환전/ATM"
+        subtitle="원화 ↔ 동 환율 계산"
+        icon={CreditCard}
+      />
 
-      <main className="px-4 py-4 max-w-lg mx-auto -mt-2">
+      <main className="px-4 py-4 max-w-lg mx-auto">
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] mb-4">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <RefreshCw className="w-4 h-4 text-[#4CAF50]" />
+              <RefreshCw className="w-4 h-4" style={{ color: primaryColor }} />
               <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">실시간 환율</span>
             </div>
             <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
@@ -82,7 +65,7 @@ export default function Currency() {
               한국 원화 (KRW)
             </label>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#666666]">₩</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#666666]">W</span>
               <Input
                 type="text"
                 value={krwAmount}
@@ -98,11 +81,11 @@ export default function Currency() {
             <Button
               variant="ghost"
               size="icon"
-              onClick={toggleDirection}
-              className="rounded-full bg-[#4CAF50]/10"
+              className="rounded-full"
+              style={{ backgroundColor: `${primaryColor}20` }}
               data-testid="button-toggle"
             >
-              <ArrowRightLeft className="w-5 h-5 text-[#4CAF50] rotate-90" />
+              <ArrowRightLeft className="w-5 h-5 rotate-90" style={{ color: primaryColor }} />
             </Button>
           </div>
 
@@ -111,7 +94,7 @@ export default function Currency() {
               베트남 동 (VND)
             </label>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#666666]">₫</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#666666]">d</span>
               <Input
                 type="text"
                 value={vndAmount || (krwAmount ? Math.round(parseFloat(krwAmount.replace(/,/g, "")) * exchangeRate).toLocaleString() : "")}
@@ -124,31 +107,41 @@ export default function Currency() {
           </div>
         </div>
 
-        <div className="mb-4">
-          <h3 className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-2">빠른 계산</h3>
+        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] mb-4">
+          <h3 className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-3">빠른 환전</h3>
           <div className="flex flex-wrap gap-2">
             {quickAmounts.map((amount) => (
-              <Button
+              <button
                 key={amount}
-                variant="outline"
-                size="sm"
-                className="rounded-full border-[#4CAF50] text-[#4CAF50]"
                 onClick={() => handleKrwChange(amount.toString())}
-                data-testid={`button-quick-${amount}`}
+                className="px-3 py-2 rounded-lg text-sm font-medium transition-colors"
+                style={{ 
+                  backgroundColor: `${primaryColor}15`,
+                  color: primaryColor
+                }}
+                data-testid={`quick-${amount}`}
               >
                 {amount.toLocaleString()}원
-              </Button>
+              </button>
             ))}
           </div>
         </div>
 
-        <div className="bg-[#4CAF50]/10 rounded-2xl p-4">
-          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">환전 팁</h3>
-          <ul className="text-sm text-[#666666] dark:text-[#BBBBBB] space-y-2">
-            <li>• 공항보다 시내 환전소가 더 유리해요</li>
-            <li>• 달러로 환전 후 현지에서 동으로 바꾸면 더 좋은 환율</li>
-            <li>• 한시장, 골드센터 근처 환전소 추천</li>
-            <li>• 큰 금액은 호텔에서 환전 가능</li>
+        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
+          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환전 팁</h3>
+          <ul className="space-y-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
+            <li className="flex items-start gap-2">
+              <span style={{ color: primaryColor }}>•</span>
+              <span>다낭 공항 환전소보다 시내 환전소가 환율이 좋습니다</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span style={{ color: primaryColor }}>•</span>
+              <span>달러로 환전 후 현지에서 동으로 재환전하는 것을 추천</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span style={{ color: primaryColor }}>•</span>
+              <span>ATM 출금 시 현지 통화(VND) 선택 권장</span>
+            </li>
           </ul>
         </div>
       </main>

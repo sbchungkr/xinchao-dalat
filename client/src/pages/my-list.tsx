@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Utensils, Trash2 } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/page-header";
+import { useTheme } from "@/components/theme-provider";
 
 interface SavedItem {
   id: string;
@@ -10,6 +12,7 @@ interface SavedItem {
 }
 
 export default function MyList() {
+  const { primaryColor } = useTheme();
   const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
 
   useEffect(() => {
@@ -27,23 +30,20 @@ export default function MyList() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <header className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 pt-12 pb-4">
-        <div className="max-w-lg mx-auto">
-          <h1 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2" data-testid="text-page-title">
-            <Heart className="w-5 h-5 text-[#5DBDBD]" />
-            내 리스트
-          </h1>
-          <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1">
-            저장한 관광지와 장소를 확인하세요
-          </p>
-        </div>
-      </header>
+      <PageHeader 
+        title="내 리스트"
+        subtitle="저장한 관광지와 장소"
+        icon={Heart}
+      />
 
       <main className="px-4 py-4 max-w-lg mx-auto">
         {savedItems.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center" data-testid="empty-state">
-            <div className="w-20 h-20 bg-[#5DBDBD]/10 rounded-full flex items-center justify-center mb-4">
-              <Heart className="w-10 h-10 text-[#5DBDBD]" />
+            <div 
+              className="w-20 h-20 rounded-full flex items-center justify-center mb-4"
+              style={{ backgroundColor: `${primaryColor}15` }}
+            >
+              <Heart className="w-10 h-10" style={{ color: primaryColor }} />
             </div>
             <h2 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">
               저장된 장소가 없어요
@@ -61,32 +61,42 @@ export default function MyList() {
                 className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] flex items-center gap-3"
                 data-testid={`saved-item-${item.id}`}
               >
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                  item.type === "spot" ? "bg-[#FF6B6B]/10" : "bg-[#FF9800]/10"
-                }`}>
+                <div 
+                  className="w-10 h-10 rounded-lg flex items-center justify-center"
+                  style={{ backgroundColor: `${primaryColor}15` }}
+                >
                   {item.type === "spot" ? (
-                    <MapPin className="w-5 h-5 text-[#FF6B6B]" />
+                    <MapPin className="w-5 h-5" style={{ color: primaryColor }} />
                   ) : (
-                    <Utensils className="w-5 h-5 text-[#FF9800]" />
+                    <Building2 className="w-5 h-5" style={{ color: primaryColor }} />
                   )}
                 </div>
                 <div className="flex-1">
                   <h3 className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
                     {item.name}
                   </h3>
-                  {item.category && (
-                    <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">
-                      {item.category}
+                  <div className="flex items-center gap-2 mt-0.5">
+                    <span 
+                      className="text-xs px-2 py-0.5 rounded-full text-white"
+                      style={{ backgroundColor: primaryColor }}
+                    >
+                      {item.type === "spot" ? "관광지" : "맛집"}
                     </span>
-                  )}
+                    {item.category && (
+                      <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">
+                        {item.category}
+                      </span>
+                    )}
+                  </div>
                 </div>
-                <Button 
-                  variant="ghost" 
+                <Button
+                  variant="ghost"
                   size="icon"
+                  className="h-8 w-8 text-[#999999] hover:text-[#F44336]"
                   onClick={() => removeItem(item.id)}
                   data-testid={`button-remove-${item.id}`}
                 >
-                  <Trash2 className="w-4 h-4 text-[#999999]" />
+                  <Trash2 className="w-4 h-4" />
                 </Button>
               </div>
             ))}
