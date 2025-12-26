@@ -15,15 +15,15 @@ type ThemeContextType = {
 const colorMap: Record<AppColor, string> = {
   auto: "#5DBDBD",
   turquoise: "#5DBDBD",
-  pink: "#E91E8C",
-  lightblue: "#64B5F6",
-  lavender: "#9575CD",
-  coral: "#FF7043",
-  khaki: "#8D6E63",
-  orange: "#FF9800",
-  navy: "#3F51B5",
-  mint: "#26A69A",
-  darkgray: "#607D8B"
+  pink: "#F06292",
+  lightblue: "#4FC3F7",
+  lavender: "#B39DDB",
+  coral: "#FF8A65",
+  khaki: "#795548",
+  orange: "#FFA726",
+  navy: "#3949AB",
+  mint: "#4DB6AC",
+  darkgray: "#546E7A"
 };
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);

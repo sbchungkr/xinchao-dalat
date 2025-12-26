@@ -31,26 +31,28 @@ export function PageHeader({
       style={{ backgroundColor: primaryColor }}
     >
       <div className="max-w-lg mx-auto">
-        <div className="flex items-center gap-3">
+        <div className="grid grid-cols-[40px_1fr_40px] items-center gap-2">
           <Link href="/">
             <Button variant="ghost" size="icon" className="h-9 w-9 text-white hover:bg-white/20" data-testid="button-back">
               <ChevronLeft className="w-5 h-5" />
             </Button>
           </Link>
-          <div className="flex items-center gap-2 flex-1">
-            {Icon && <Icon className="w-5 h-5 text-white" />}
-            <div>
+          <div className="flex flex-col items-center justify-center text-center">
+            <div className="flex items-center gap-2 justify-center">
+              {Icon && <Icon className="w-5 h-5 text-white" />}
               <h1 className="text-xl font-bold text-white" data-testid="text-page-title">
                 {title}
               </h1>
-              {subtitle && (
-                <p className="text-white/80 text-sm">
-                  {subtitle}
-                </p>
-              )}
             </div>
+            {subtitle && (
+              <p className="text-white/80 text-sm">
+                {subtitle}
+              </p>
+            )}
           </div>
-          {rightAction}
+          <div className="flex justify-end">
+            {rightAction}
+          </div>
         </div>
         
         {showProgress && (

@@ -59,7 +59,7 @@ export function DashboardCard({
         <div className="mt-auto pt-2">
           {badge ? (
             <span className="inline-block text-xs px-2 py-1 rounded-md font-medium text-white"
-              style={{ backgroundColor: isPremium ? "#9C27B0" : primaryColor }}
+              style={{ backgroundColor: primaryColor }}
             >
               {badge}
             </span>
