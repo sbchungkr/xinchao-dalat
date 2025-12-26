@@ -1,4 +1,4 @@
-import { RefreshCw, Clock, Droplets, Wind } from "lucide-react";
+import { RefreshCw, Clock, Droplets, Wind, Cloud } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useWeather } from "@/hooks/useWeather";
@@ -173,6 +173,11 @@ export default function Weather() {
 
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
+      <PageHeader 
+        title="실시간 날씨"
+        subtitle="다낭 vs 한국 날씨 비교"
+        icon={Cloud}
+      />
       <div className="px-4 py-4 max-w-lg mx-auto">
         <div className="flex justify-between items-center mb-4">
           <span className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">날씨 비교</span>
