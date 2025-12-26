@@ -243,7 +243,7 @@ export default function Currency() {
             {TRAVEL_CARDS.map((card) => (
               <div
                 key={card.id}
-                className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 flex flex-col items-center gap-2 shadow-sm cursor-pointer transition-opacity hover:opacity-90"
+                className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 flex flex-col items-center gap-2 shadow-sm cursor-pointer transition-opacity hover:opacity-90 h-full"
                 onClick={() => searchATM(card.atmSearchQuery)}
                 data-testid={`atm-card-${card.id}`}
               >
@@ -269,9 +269,9 @@ export default function Currency() {
                     />
                   </button>
                 </div>
-                <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center leading-tight">{card.name}</div>
+                <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center leading-tight flex-1 flex items-center">{card.name}</div>
                 <div 
-                  className="w-full h-9 rounded-lg flex items-center justify-center gap-1"
+                  className="w-full h-9 rounded-lg flex items-center justify-center gap-1 mt-auto"
                   style={{ backgroundColor: `${primaryColor}15` }}
                 >
                   <MapPin className="w-4 h-4" style={{ color: primaryColor }} />
