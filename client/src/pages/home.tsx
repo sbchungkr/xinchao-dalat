@@ -116,8 +116,8 @@ export default function Home() {
           <Menu className="w-5 h-5" />
         </Button>
         <div className="text-center">
-          <h1 className="text-lg sm:text-xl font-bold text-white flex items-center justify-center gap-1" data-testid="text-app-title">
-            <Plane className="w-4 h-4 sm:w-5 sm:h-5" />
+          <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center justify-center gap-1.5" data-testid="text-app-title">
+            <Plane className="w-5 h-5 sm:w-6 sm:h-6" />
             Smart Tour Guide
           </h1>
           <p className="text-xs sm:text-sm text-white/80">

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTheme } from "@/components/theme-provider";
 
 import heroImage1 from "@assets/stock_images/da_nang_vietnam_city_ba4c7cad.jpg";
 import heroImage2 from "@assets/stock_images/da_nang_vietnam_beac_2b9b0fe1.jpg";
@@ -17,13 +17,10 @@ const bannerImages = [
 
 export function HeroBanner() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { primaryColor } = useTheme();
 
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % bannerImages.length);
-  }, []);
-
-  const prevSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + bannerImages.length) % bannerImages.length);
   }, []);
 
   useEffect(() => {
@@ -50,32 +47,15 @@ export function HeroBanner() {
       
       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#F8F9FA] dark:to-[#1A1A1A] opacity-40" />
       
-      <button 
-        onClick={prevSlide}
-        className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/70 dark:bg-black/50 flex items-center justify-center hover:bg-white dark:hover:bg-black/70 transition-colors"
-        data-testid="button-banner-prev"
-      >
-        <ChevronLeft className="w-5 h-5 text-[#1A1A1A] dark:text-white" />
-      </button>
-      
-      <button 
-        onClick={nextSlide}
-        className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/70 dark:bg-black/50 flex items-center justify-center hover:bg-white dark:hover:bg-black/70 transition-colors"
-        data-testid="button-banner-next"
-      >
-        <ChevronRight className="w-5 h-5 text-[#1A1A1A] dark:text-white" />
-      </button>
-      
       <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
         {bannerImages.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentIndex(index)}
-            className={`w-2 h-2 rounded-full transition-colors ${
-              index === currentIndex 
-                ? "bg-[#5DBDBD]" 
-                : "bg-white/60 dark:bg-white/40"
-            }`}
+            className="w-2 h-2 rounded-full transition-colors"
+            style={{ 
+              backgroundColor: index === currentIndex ? primaryColor : "rgba(255,255,255,0.6)"
+            }}
             data-testid={`button-banner-dot-${index}`}
           />
         ))}

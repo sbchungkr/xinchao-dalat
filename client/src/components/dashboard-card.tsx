@@ -49,7 +49,7 @@ export function DashboardCard({
             />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight line-clamp-2">
+            <h3 className="text-base font-semibold text-black dark:text-white leading-tight line-clamp-2">
               {title}
             </h3>
           </div>
