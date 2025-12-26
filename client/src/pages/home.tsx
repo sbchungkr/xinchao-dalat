@@ -18,7 +18,7 @@ import {
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { DashboardCard } from "@/components/dashboard-card";
-import heroImage from "@assets/stock_images/da_nang_vietnam_city_ba4c7cad.jpg";
+import { HeroBanner } from "@/components/hero-banner";
 
 const dashboardCards = [
   {
@@ -140,15 +140,8 @@ export default function Home() {
         </Link>
       </header>
 
-      {/* Hero Image Section */}
-      <div className="relative w-full h-28 sm:h-36 md:h-44 lg:h-52 overflow-hidden">
-        <img 
-          src={heroImage} 
-          alt="Da Nang cityscape" 
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#F8F9FA] dark:to-[#1A1A1A] opacity-40" />
-      </div>
+      {/* Hero Banner with 5 scrolling images */}
+      <HeroBanner />
 
       {/* Dashboard Cards Grid */}
       <main className="px-3 sm:px-4 md:px-6 lg:px-8 py-4 max-w-5xl mx-auto -mt-4 relative z-10">
