@@ -15,6 +15,11 @@ import Places from "@/pages/places";
 import Checklist from "@/pages/checklist";
 import Phrases from "@/pages/phrases";
 import TravelTips from "@/pages/travel-tips";
+import Weather from "@/pages/weather";
+import Currency from "@/pages/currency";
+import Airport from "@/pages/airport";
+import Emergency from "@/pages/emergency";
+import LongTerm from "@/pages/long-term";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -30,6 +35,11 @@ function Router() {
       <Route path="/checklist" component={Checklist} />
       <Route path="/phrases" component={Phrases} />
       <Route path="/travel-tips" component={TravelTips} />
+      <Route path="/weather" component={Weather} />
+      <Route path="/currency" component={Currency} />
+      <Route path="/airport" component={Airport} />
+      <Route path="/emergency" component={Emergency} />
+      <Route path="/long-term" component={LongTerm} />
       <Route component={NotFound} />
     </Switch>
   );
