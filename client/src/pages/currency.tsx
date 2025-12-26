@@ -107,15 +107,15 @@ export default function Currency() {
         </div>
 
         <h2 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환율 계산기</h2>
-        <div className="grid grid-cols-3 gap-1 mb-2">
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-[16px] p-3 flex flex-col items-center shadow-sm" data-testid="currency-card-usd">
-            <div className="flex items-center gap-1 mb-2">
+        <div className="flex items-center gap-1 mb-2">
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[16px] p-4 flex flex-col items-center shadow-sm flex-1" data-testid="currency-card-usd">
+            <div className="flex items-center gap-1 mb-3">
               <span className="text-xl">🇺🇸</span>
-              <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">미국</span>
+              <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">미국달러</span>
             </div>
             <input
               type="text"
-              className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-full text-center border-none bg-transparent outline-none placeholder:text-[#999999]"
+              className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-full text-center border-none bg-transparent outline-none placeholder:text-[#999999]"
               value={getDisplayValue("usd")}
               onChange={(e) => handleChangeText("usd", e.target.value)}
               onFocus={() => handleFocus("usd")}
@@ -125,14 +125,15 @@ export default function Currency() {
               data-testid="input-usd"
             />
           </div>
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-[16px] p-3 flex flex-col items-center shadow-sm" data-testid="currency-card-krw">
-            <div className="flex items-center gap-1 mb-2">
+          <span className="text-xl font-bold text-[#999999]">=</span>
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[16px] p-4 flex flex-col items-center shadow-sm flex-1" data-testid="currency-card-krw">
+            <div className="flex items-center gap-1 mb-3">
               <span className="text-xl">🇰🇷</span>
-              <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">한국</span>
+              <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">한국원</span>
             </div>
             <input
               type="text"
-              className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-full text-center border-none bg-transparent outline-none placeholder:text-[#999999]"
+              className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-full text-center border-none bg-transparent outline-none placeholder:text-[#999999]"
               value={getDisplayValue("krw")}
               onChange={(e) => handleChangeText("krw", e.target.value)}
               onFocus={() => handleFocus("krw")}
@@ -142,14 +143,15 @@ export default function Currency() {
               data-testid="input-krw"
             />
           </div>
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-[16px] p-3 flex flex-col items-center shadow-sm" data-testid="currency-card-vnd">
-            <div className="flex items-center gap-1 mb-2">
+          <span className="text-xl font-bold text-[#999999]">=</span>
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[16px] p-4 flex flex-col items-center shadow-sm flex-1" data-testid="currency-card-vnd">
+            <div className="flex items-center gap-1 mb-3">
               <span className="text-xl">🇻🇳</span>
-              <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">베트남</span>
+              <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">베트남동</span>
             </div>
             <input
               type="text"
-              className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-full text-center border-none bg-transparent outline-none placeholder:text-[#999999]"
+              className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-full text-center border-none bg-transparent outline-none placeholder:text-[#999999]"
               value={getDisplayValue("vnd")}
               onChange={(e) => handleChangeText("vnd", e.target.value)}
               onFocus={() => handleFocus("vnd")}
