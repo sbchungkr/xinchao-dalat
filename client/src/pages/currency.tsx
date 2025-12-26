@@ -239,44 +239,43 @@ export default function Currency() {
         <div className="mb-5">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">수수료 무료 ATM</h2>
           <div className="text-sm text-[#999999] mb-3">트래블 카드별 수수료 무료 ATM을 지도에서 찾아보세요</div>
-          <div className="flex flex-col gap-3 md:grid md:grid-cols-2">
+          <div className="grid grid-cols-2 gap-2">
             {TRAVEL_CARDS.map((card) => (
               <div
                 key={card.id}
-                className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 flex items-center gap-3 shadow-sm cursor-pointer transition-opacity hover:opacity-90"
+                className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 flex flex-col items-center gap-2 shadow-sm cursor-pointer transition-opacity hover:opacity-90"
                 onClick={() => searchATM(card.atmSearchQuery)}
                 data-testid={`atm-card-${card.id}`}
               >
-                <div 
-                  className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ backgroundColor: `${primaryColor}20` }}
-                >
-                  <CreditCard className="w-6 h-6" style={{ color: primaryColor }} />
+                <div className="flex items-center justify-between w-full">
+                  <div 
+                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                    style={{ backgroundColor: `${primaryColor}20` }}
+                  >
+                    <CreditCard className="w-5 h-5" style={{ color: primaryColor }} />
+                  </div>
+                  <button
+                    className="w-8 h-8 flex items-center justify-center border-none bg-transparent cursor-pointer flex-shrink-0"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleFavorite('atmCards', card.id);
+                    }}
+                    data-testid={`favorite-atm-${card.id}`}
+                  >
+                    <Heart 
+                      className="w-5 h-5" 
+                      fill={isFavorite('atmCards', card.id) ? "#FF6B6B" : "none"}
+                      stroke={isFavorite('atmCards', card.id) ? "#FF6B6B" : "#AAA"}
+                    />
+                  </button>
                 </div>
-                <div className="flex-1 min-w-0">
-                  <div className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-0.5">{card.name}</div>
-                  <div className="text-xs text-[#999999] mb-0.5">{card.network}</div>
-                  <div className="text-xs text-[#999999]">{card.description}</div>
-                </div>
-                <button
-                  className="w-8 h-8 flex items-center justify-center border-none bg-transparent cursor-pointer flex-shrink-0"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleFavorite('atmCards', card.id);
-                  }}
-                  data-testid={`favorite-atm-${card.id}`}
-                >
-                  <Heart 
-                    className="w-5 h-5" 
-                    fill={isFavorite('atmCards', card.id) ? "#FF6B6B" : "none"}
-                    stroke={isFavorite('atmCards', card.id) ? "#FF6B6B" : "#AAA"}
-                  />
-                </button>
+                <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center leading-tight">{card.name}</div>
                 <div 
-                  className="w-10 h-10 rounded-[10px] flex items-center justify-center flex-shrink-0"
+                  className="w-full h-9 rounded-lg flex items-center justify-center gap-1"
                   style={{ backgroundColor: `${primaryColor}15` }}
                 >
-                  <MapPin className="w-[18px] h-[18px]" style={{ color: primaryColor }} />
+                  <MapPin className="w-4 h-4" style={{ color: primaryColor }} />
+                  <span className="text-xs font-medium" style={{ color: primaryColor }}>지도 보기</span>
                 </div>
               </div>
             ))}
