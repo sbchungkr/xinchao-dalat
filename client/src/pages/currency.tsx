@@ -1,150 +1,227 @@
-import { useState } from "react";
-import { CreditCard, ArrowRightLeft, RefreshCw } from "lucide-react";
-import { PageHeader } from "@/components/page-header";
+import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins } from "lucide-react";
+import { useCurrency } from "@/hooks/useCurrency";
+import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
 import { useTheme } from "@/components/theme-provider";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/page-header";
 
 export default function Currency() {
   const { primaryColor } = useTheme();
-  const exchangeRate = 19.5;
-  const [krwAmount, setKrwAmount] = useState<string>("10000");
-  const [vndAmount, setVndAmount] = useState<string>("");
+  const {
+    rateDisplay,
+    loading,
+    lastUpdated,
+    getDisplayValue,
+    handleChangeText,
+    handleFocus,
+    handleBlur,
+    refetch,
+  } = useCurrency();
 
-  const handleKrwChange = (value: string) => {
-    const numValue = value.replace(/[^0-9]/g, "");
-    setKrwAmount(numValue);
-    if (numValue) {
-      const vnd = Math.round(parseFloat(numValue) * exchangeRate);
-      setVndAmount(vnd.toLocaleString());
-    } else {
-      setVndAmount("");
-    }
+  const openMap = (url: string) => {
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  const handleVndChange = (value: string) => {
-    const numValue = value.replace(/[^0-9]/g, "");
-    setVndAmount(numValue);
-    if (numValue) {
-      const krw = Math.round(parseFloat(numValue) / exchangeRate);
-      setKrwAmount(krw.toLocaleString());
-    } else {
-      setKrwAmount("");
-    }
+  const searchATM = (query: string) => {
+    const encodedQuery = encodeURIComponent(query);
+    window.open(`https://www.google.com/maps/search/?api=1&query=${encodedQuery}`, '_blank', 'noopener,noreferrer');
   };
-
-  const quickAmounts = [10000, 50000, 100000, 500000, 1000000];
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
+    <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-24">
       <PageHeader 
         title="환율/환전/ATM"
-        subtitle="원화 ↔ 동 환율 계산"
-        icon={CreditCard}
+        subtitle="실시간 환율 정보"
+        icon={Coins}
       />
 
-      <main className="px-4 py-4 max-w-lg mx-auto">
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] mb-4">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <RefreshCw className="w-4 h-4" style={{ color: primaryColor }} />
-              <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">실시간 환율</span>
-            </div>
-            <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
-              1원 = {exchangeRate}동
-            </span>
-          </div>
-          <p className="text-xs text-[#999999]">
-            * 실제 환전 시 환율은 다를 수 있습니다
-          </p>
-        </div>
-
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden mb-4">
-          <div className="p-4">
-            <label className="text-sm text-[#666666] dark:text-[#BBBBBB] mb-2 block">
-              한국 원화 (KRW)
-            </label>
-            <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#666666]">W</span>
-              <Input
-                type="text"
-                value={krwAmount}
-                onChange={(e) => handleKrwChange(e.target.value)}
-                className="pl-8 pr-4 h-12 text-lg font-semibold border-[#E0E0E0] dark:border-[#404244]"
-                placeholder="금액 입력"
-                data-testid="input-krw"
-              />
-            </div>
-          </div>
-
-          <div className="flex justify-center py-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="rounded-full"
-              style={{ backgroundColor: `${primaryColor}20` }}
-              data-testid="button-toggle"
+      <div className="px-4 py-4 max-w-4xl mx-auto">
+        <div 
+          className="rounded-[20px] p-5 mb-5 text-white"
+          style={{ backgroundColor: primaryColor }}
+          data-testid="rate-header-card"
+        >
+          <div className="flex justify-between items-center mb-4">
+            <div style={{ width: 32 }} />
+            <span className="text-xl font-bold text-white text-center flex-1">실시간 환율</span>
+            <button
+              className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center border-none cursor-pointer transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+              onClick={refetch}
+              disabled={loading}
+              data-testid="button-refresh-rate"
             >
-              <ArrowRightLeft className="w-5 h-5 rotate-90" style={{ color: primaryColor }} />
-            </Button>
+              {loading ? (
+                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ) : (
+                <RefreshCw className="w-4 h-4 text-white" />
+              )}
+            </button>
           </div>
-
-          <div className="p-4 bg-[#F8F9FA] dark:bg-[#353739]">
-            <label className="text-sm text-[#666666] dark:text-[#BBBBBB] mb-2 block">
-              베트남 동 (VND)
-            </label>
-            <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#666666]">d</span>
-              <Input
-                type="text"
-                value={vndAmount || (krwAmount ? Math.round(parseFloat(krwAmount.replace(/,/g, "")) * exchangeRate).toLocaleString() : "")}
-                onChange={(e) => handleVndChange(e.target.value)}
-                className="pl-8 pr-4 h-12 text-lg font-semibold border-[#E0E0E0] dark:border-[#404244] bg-white dark:bg-[#2A2C2E]"
-                placeholder="금액 입력"
-                data-testid="input-vnd"
-              />
+          <div className="flex justify-between items-center">
+            <div className="flex-1 text-center">
+              <div className="text-xs text-white/80 mb-1">원 - 달러</div>
+              <div className="text-sm font-semibold text-white">$1 = {rateDisplay.krwPerUsd.toLocaleString()}원</div>
             </div>
+            <div className="w-px h-9 bg-white/30" />
+            <div className="flex-1 text-center">
+              <div className="text-xs text-white/80 mb-1">원 - 동</div>
+              <div className="text-sm font-semibold text-white">1원 = {rateDisplay.vndPerKrw}동</div>
+            </div>
+            <div className="w-px h-9 bg-white/30" />
+            <div className="flex-1 text-center">
+              <div className="text-xs text-white/80 mb-1">달러 - 동</div>
+              <div className="text-sm font-semibold text-white">$1 = {rateDisplay.vndPerUsd.toLocaleString()}동</div>
+            </div>
+          </div>
+          {lastUpdated && (
+            <div className="text-center text-xs text-white/70 mt-3">마지막 업데이트: {lastUpdated}</div>
+          )}
+        </div>
+
+        <div className="flex items-center gap-1.5 -mt-1 mb-3">
+          <AlertCircle className="w-3.5 h-3.5 text-[#999]" />
+          <span className="text-sm text-[#999999] tracking-tight">
+            위 환율은 기준환율이므로 실제 환전금액과는 차이가 있습니다
+          </span>
+        </div>
+
+        <h2 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환율 계산기</h2>
+        <div className="flex flex-col gap-3 mb-5 md:flex-row">
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 flex items-center shadow-sm md:flex-1 md:flex-col md:items-center md:p-5" data-testid="currency-card-usd">
+            <div className="flex items-center gap-2 min-w-[100px]">
+              <span className="text-2xl">🇺🇸</span>
+              <span className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">미국</span>
+            </div>
+            <input
+              type="text"
+              className="text-2xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] ml-3 pr-4 min-w-[120px] text-right flex-[2] border-none bg-transparent outline-none placeholder:text-[#999999] md:ml-0 md:mt-3 md:text-center md:pr-0"
+              value={getDisplayValue("usd")}
+              onChange={(e) => handleChangeText("usd", e.target.value)}
+              onFocus={() => handleFocus("usd")}
+              onBlur={handleBlur}
+              inputMode="decimal"
+              placeholder="0"
+              data-testid="input-usd"
+            />
+          </div>
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 flex items-center shadow-sm md:flex-1 md:flex-col md:items-center md:p-5" data-testid="currency-card-krw">
+            <div className="flex items-center gap-2 min-w-[100px]">
+              <span className="text-2xl">🇰🇷</span>
+              <span className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">한국</span>
+            </div>
+            <input
+              type="text"
+              className="text-2xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] ml-3 pr-4 min-w-[120px] text-right flex-[2] border-none bg-transparent outline-none placeholder:text-[#999999] md:ml-0 md:mt-3 md:text-center md:pr-0"
+              value={getDisplayValue("krw")}
+              onChange={(e) => handleChangeText("krw", e.target.value)}
+              onFocus={() => handleFocus("krw")}
+              onBlur={handleBlur}
+              inputMode="decimal"
+              placeholder="0"
+              data-testid="input-krw"
+            />
+          </div>
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 flex items-center shadow-sm md:flex-1 md:flex-col md:items-center md:p-5" data-testid="currency-card-vnd">
+            <div className="flex items-center gap-2 min-w-[100px]">
+              <span className="text-2xl">🇻🇳</span>
+              <span className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">베트남</span>
+            </div>
+            <input
+              type="text"
+              className="text-2xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] ml-3 pr-4 min-w-[120px] text-right flex-[2] border-none bg-transparent outline-none placeholder:text-[#999999] md:ml-0 md:mt-3 md:text-center md:pr-0"
+              value={getDisplayValue("vnd")}
+              onChange={(e) => handleChangeText("vnd", e.target.value)}
+              onFocus={() => handleFocus("vnd")}
+              onBlur={handleBlur}
+              inputMode="decimal"
+              placeholder="0"
+              data-testid="input-vnd"
+            />
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] mb-4">
-          <h3 className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-3">빠른 환전</h3>
-          <div className="flex flex-wrap gap-2">
-            {quickAmounts.map((amount) => (
-              <button
-                key={amount}
-                onClick={() => handleKrwChange(amount.toString())}
-                className="px-3 py-2 rounded-lg text-sm font-medium transition-colors"
-                style={{ 
-                  backgroundColor: `${primaryColor}15`,
-                  color: primaryColor
-                }}
-                data-testid={`quick-${amount}`}
+        <div className="mb-5">
+          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환전소 위치</h2>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {EXCHANGE_LOCATIONS.map((location) => (
+              <div
+                key={location.id}
+                className="bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all hover:scale-[0.98] hover:opacity-90"
+                onClick={() => openMap(location.mapUrl)}
+                data-testid={`exchange-card-${location.id}`}
               >
-                {amount.toLocaleString()}원
-              </button>
+                <div className="relative h-[120px]">
+                  <img
+                    src={location.image}
+                    alt={location.name}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = 'https://via.placeholder.com/300x120?text=Exchange';
+                    }}
+                  />
+                  <div className="absolute top-2 left-2 bg-black/60 px-2 py-1 rounded">
+                    <span className="text-white text-[11px] font-medium">환전소</span>
+                  </div>
+                </div>
+                <div className="p-3">
+                  <div className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1 whitespace-nowrap overflow-hidden text-ellipsis">
+                    {location.name}
+                  </div>
+                  <div className="text-[13px] text-[#999999] mb-2 line-clamp-2">
+                    {location.description}
+                  </div>
+                  <div className="flex items-center gap-1 cursor-pointer">
+                    <Map className="w-3 h-3" style={{ color: primaryColor }} />
+                    <span className="text-[13px] font-medium" style={{ color: primaryColor }}>지도 보기</span>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
-          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환전 팁</h3>
-          <ul className="space-y-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
-            <li className="flex items-start gap-2">
-              <span style={{ color: primaryColor }}>•</span>
-              <span>다낭 공항 환전소보다 시내 환전소가 환율이 좋습니다</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span style={{ color: primaryColor }}>•</span>
-              <span>달러로 환전 후 현지에서 동으로 재환전하는 것을 추천</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span style={{ color: primaryColor }}>•</span>
-              <span>ATM 출금 시 현지 통화(VND) 선택 권장</span>
-            </li>
-          </ul>
+        <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 mb-5 shadow-sm" data-testid="tips-card">
+          <div className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환전 팁</div>
+          {EXCHANGE_TIPS.map((tip, index) => (
+            <div key={index} className="flex items-start gap-2 mb-2">
+              <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+              <span className="flex-1 text-sm text-[#999999] leading-relaxed">{tip}</span>
+            </div>
+          ))}
         </div>
-      </main>
+
+        <div className="mb-5">
+          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">수수료 무료 ATM</h2>
+          <div className="text-sm text-[#999999] mb-3">트래블 카드별 수수료 무료 ATM을 지도에서 찾아보세요</div>
+          <div className="flex flex-col gap-3 md:grid md:grid-cols-2">
+            {TRAVEL_CARDS.map((card) => (
+              <div
+                key={card.id}
+                className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 flex items-center gap-3 shadow-sm cursor-pointer transition-opacity hover:opacity-90"
+                onClick={() => searchATM(card.atmSearchQuery)}
+                data-testid={`atm-card-${card.id}`}
+              >
+                <div 
+                  className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                  style={{ backgroundColor: `${primaryColor}20` }}
+                >
+                  <CreditCard className="w-6 h-6" style={{ color: primaryColor }} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-0.5">{card.name}</div>
+                  <div className="text-xs text-[#999999] mb-0.5">{card.network}</div>
+                  <div className="text-xs text-[#999999]">{card.description}</div>
+                </div>
+                <div 
+                  className="w-10 h-10 rounded-[10px] flex items-center justify-center flex-shrink-0"
+                  style={{ backgroundColor: `${primaryColor}15` }}
+                >
+                  <MapPin className="w-[18px] h-[18px]" style={{ color: primaryColor }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
