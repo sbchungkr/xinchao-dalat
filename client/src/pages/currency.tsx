@@ -85,7 +85,7 @@ export default function Currency() {
         </div>
 
         <h2 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환율 계산기</h2>
-        <div className="flex flex-col gap-3 mb-5 md:flex-row md:items-center">
+        <div className="flex flex-col gap-1 mb-5 md:flex-row md:items-center md:gap-2">
           <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 flex items-center shadow-sm md:flex-1 md:flex-col md:items-center md:p-5" data-testid="currency-card-usd">
             <div className="flex items-center gap-2 min-w-[100px]">
               <span className="text-2xl">🇺🇸</span>
@@ -104,7 +104,7 @@ export default function Currency() {
             />
           </div>
           <div className="hidden md:flex items-center justify-center text-2xl font-bold text-[#999999]">=</div>
-          <div className="flex md:hidden items-center justify-center text-xl font-bold text-[#999999] -my-1">=</div>
+          <div className="flex md:hidden items-center justify-center text-xl font-bold text-[#999999]">=</div>
           <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 flex items-center shadow-sm md:flex-1 md:flex-col md:items-center md:p-5" data-testid="currency-card-krw">
             <div className="flex items-center gap-2 min-w-[100px]">
               <span className="text-2xl">🇰🇷</span>
@@ -123,7 +123,7 @@ export default function Currency() {
             />
           </div>
           <div className="hidden md:flex items-center justify-center text-2xl font-bold text-[#999999]">=</div>
-          <div className="flex md:hidden items-center justify-center text-xl font-bold text-[#999999] -my-1">=</div>
+          <div className="flex md:hidden items-center justify-center text-xl font-bold text-[#999999]">=</div>
           <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 flex items-center shadow-sm md:flex-1 md:flex-col md:items-center md:p-5" data-testid="currency-card-vnd">
             <div className="flex items-center gap-2 min-w-[100px]">
               <span className="text-2xl">🇻🇳</span>
