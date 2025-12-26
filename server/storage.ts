@@ -1,20 +1,260 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { type User, type InsertUser, type Destination, type InsertDestination, type Restaurant, type InsertRestaurant, type Accommodation, type InsertAccommodation } from "@shared/schema";
 import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  
+  getDestinations(): Promise<Destination[]>;
+  getDestination(id: string): Promise<Destination | undefined>;
+  createDestination(destination: InsertDestination): Promise<Destination>;
+  
+  getRestaurants(): Promise<Restaurant[]>;
+  getRestaurant(id: string): Promise<Restaurant | undefined>;
+  createRestaurant(restaurant: InsertRestaurant): Promise<Restaurant>;
+  
+  getAccommodations(): Promise<Accommodation[]>;
+  getAccommodation(id: string): Promise<Accommodation | undefined>;
+  createAccommodation(accommodation: InsertAccommodation): Promise<Accommodation>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
+  private destinations: Map<string, Destination>;
+  private restaurants: Map<string, Restaurant>;
+  private accommodations: Map<string, Accommodation>;
 
   constructor() {
     this.users = new Map();
+    this.destinations = new Map();
+    this.restaurants = new Map();
+    this.accommodations = new Map();
+    
+    this.seedData();
+  }
+
+  private seedData() {
+    const destinationsData: InsertDestination[] = [
+      {
+        name: "My Khe Beach",
+        nameKo: "미케 비치",
+        description: "다낭에서 가장 유명한 해변으로, 포브스가 선정한 세계 6대 해변 중 하나입니다. 부드러운 백사장과 맑은 물이 특징입니다.",
+        category: "beach",
+        imageUrl: "https://images.unsplash.com/photo-1559628233-100c798642d4?w=800&q=80",
+        rating: 4.8,
+        reviewCount: 2341,
+        price: 0,
+        address: "My An, Ngu Hanh Son, Da Nang",
+        featured: true,
+      },
+      {
+        name: "Marble Mountains",
+        nameKo: "오행산 (마블 마운틴)",
+        description: "다섯 개의 대리석 산으로 이루어진 명소로, 불교 사원과 동굴이 있습니다. 정상에서 다낭 시내와 해변을 한눈에 볼 수 있습니다.",
+        category: "history",
+        imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=800&q=80",
+        rating: 4.6,
+        reviewCount: 1872,
+        price: 40000,
+        address: "Hoa Hai, Ngu Hanh Son, Da Nang",
+        featured: true,
+      },
+      {
+        name: "Ba Na Hills",
+        nameKo: "바나힐",
+        description: "프랑스풍 테마파크와 유명한 골든 브릿지가 있는 산악 리조트. 케이블카로 올라가며 아름다운 경치를 감상할 수 있습니다.",
+        category: "activity",
+        imageUrl: "https://images.unsplash.com/photo-1534251369789-5067c8971c89?w=800&q=80",
+        rating: 4.7,
+        reviewCount: 3456,
+        price: 850000,
+        address: "An Son, Hoa Ninh, Hoa Vang, Da Nang",
+        featured: true,
+      },
+      {
+        name: "Dragon Bridge",
+        nameKo: "용다리 (드래곤 브릿지)",
+        description: "다낭의 상징인 용 모양 다리. 주말 밤에는 용이 불과 물을 뿜는 쇼가 펼쳐집니다.",
+        category: "nightlife",
+        imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=800&q=80",
+        rating: 4.5,
+        reviewCount: 2156,
+        price: 0,
+        address: "An Hai Trung, Son Tra, Da Nang",
+        featured: false,
+      },
+      {
+        name: "Han Market",
+        nameKo: "한 시장",
+        description: "다낭 최대의 재래시장으로 현지 음식, 기념품, 의류 등을 구매할 수 있습니다.",
+        category: "shopping",
+        imageUrl: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80",
+        rating: 4.3,
+        reviewCount: 1543,
+        price: 0,
+        address: "119 Tran Phu, Hai Chau, Da Nang",
+        featured: false,
+      },
+      {
+        name: "Son Tra Peninsula",
+        nameKo: "선짜 반도",
+        description: "원숭이 산으로도 불리는 자연 보호 구역. 링응사와 거대한 해수관음상이 있습니다.",
+        category: "activity",
+        imageUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?w=800&q=80",
+        rating: 4.6,
+        reviewCount: 1234,
+        price: 0,
+        address: "Son Tra, Da Nang",
+        featured: false,
+      },
+    ];
+
+    const restaurantsData: InsertRestaurant[] = [
+      {
+        name: "Madame Lan",
+        nameKo: "마담란",
+        description: "고급스러운 분위기에서 정통 베트남 요리를 즐길 수 있는 레스토랑. 퍼, 분짜, 반미 등 다양한 메뉴가 있습니다.",
+        cuisine: "베트남 정통",
+        imageUrl: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80",
+        rating: 4.7,
+        reviewCount: 856,
+        priceRange: "₩₩",
+        address: "4 Bach Dang, Hai Chau, Da Nang",
+        featured: true,
+      },
+      {
+        name: "Be Man Seafood",
+        nameKo: "베만 씨푸드",
+        description: "신선한 해산물을 합리적인 가격에 즐길 수 있는 로컬 맛집. 랍스터, 새우, 게 요리가 인기입니다.",
+        cuisine: "해산물",
+        imageUrl: "https://images.unsplash.com/photo-1559847844-5315695dadae?w=800&q=80",
+        rating: 4.5,
+        reviewCount: 1243,
+        priceRange: "₩₩₩",
+        address: "K24/8 Hoang Sa, Son Tra, Da Nang",
+        featured: true,
+      },
+      {
+        name: "Bun Cha Ca 109",
+        nameKo: "분짜까 109",
+        description: "다낭 스타일의 분짜까(생선 어묵 쌀국수)로 유명한 현지 맛집. 아침 식사로 인기가 많습니다.",
+        cuisine: "베트남 로컬",
+        imageUrl: "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=800&q=80",
+        rating: 4.4,
+        reviewCount: 678,
+        priceRange: "₩",
+        address: "109 Nguyen Chi Thanh, Hai Chau, Da Nang",
+        featured: true,
+      },
+      {
+        name: "Waterfront Restaurant",
+        nameKo: "워터프론트",
+        description: "한강 전망을 즐기며 서양식 요리와 베트남 퓨전 요리를 맛볼 수 있는 고급 레스토랑.",
+        cuisine: "퓨전",
+        imageUrl: "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80",
+        rating: 4.6,
+        reviewCount: 432,
+        priceRange: "₩₩₩₩",
+        address: "150 Bach Dang, Hai Chau, Da Nang",
+        featured: false,
+      },
+      {
+        name: "Banh Mi Ba Lan",
+        nameKo: "반미 바란",
+        description: "다낭에서 가장 유명한 반미 가게. 바삭한 바게트와 다양한 속재료가 특징입니다.",
+        cuisine: "스트리트 푸드",
+        imageUrl: "https://images.unsplash.com/photo-1600688640154-9619e002df30?w=800&q=80",
+        rating: 4.8,
+        reviewCount: 987,
+        priceRange: "₩",
+        address: "26 Le Duan, Hai Chau, Da Nang",
+        featured: false,
+      },
+    ];
+
+    const accommodationsData: InsertAccommodation[] = [
+      {
+        name: "InterContinental Danang",
+        nameKo: "인터컨티넨탈 다낭",
+        description: "선짜 반도에 위치한 최고급 리조트. 프라이빗 비치와 세계적 수준의 스파를 갖추고 있습니다.",
+        type: "리조트",
+        imageUrl: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
+        rating: 4.9,
+        reviewCount: 1567,
+        pricePerNight: 450000,
+        address: "Son Tra Peninsula, Da Nang",
+        amenities: ["wifi", "parking", "breakfast", "pool", "spa"],
+        featured: true,
+      },
+      {
+        name: "Furama Resort",
+        nameKo: "푸라마 리조트",
+        description: "미케 비치 바로 앞에 위치한 5성급 리조트. 넓은 수영장과 다양한 다이닝 옵션을 제공합니다.",
+        type: "리조트",
+        imageUrl: "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=80",
+        rating: 4.7,
+        reviewCount: 2341,
+        pricePerNight: 280000,
+        address: "105 Vo Nguyen Giap, Khue My, Ngu Hanh Son",
+        amenities: ["wifi", "parking", "breakfast", "pool"],
+        featured: true,
+      },
+      {
+        name: "Novotel Danang Premier",
+        nameKo: "노보텔 다낭 프리미어",
+        description: "한강변에 위치한 모던한 호텔. 드래곤 브릿지 뷰가 인상적이며 시내 접근성이 좋습니다.",
+        type: "호텔",
+        imageUrl: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
+        rating: 4.5,
+        reviewCount: 876,
+        pricePerNight: 150000,
+        address: "36 Bach Dang, Hai Chau, Da Nang",
+        amenities: ["wifi", "parking", "breakfast"],
+        featured: true,
+      },
+      {
+        name: "Fivitel Danang",
+        nameKo: "파이비텔 다낭",
+        description: "합리적인 가격에 깨끗하고 현대적인 시설을 제공하는 부티크 호텔.",
+        type: "호텔",
+        imageUrl: "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80",
+        rating: 4.3,
+        reviewCount: 543,
+        pricePerNight: 80000,
+        address: "162 Nguyen Van Linh, Hai Chau, Da Nang",
+        amenities: ["wifi", "breakfast"],
+        featured: false,
+      },
+      {
+        name: "Memory Hostel",
+        nameKo: "메모리 호스텔",
+        description: "배낭여행객에게 인기 있는 호스텔. 공용 공간에서 다른 여행자들과 교류할 수 있습니다.",
+        type: "호스텔",
+        imageUrl: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&q=80",
+        rating: 4.4,
+        reviewCount: 432,
+        pricePerNight: 25000,
+        address: "7 An Thuong 26, Ngu Hanh Son, Da Nang",
+        amenities: ["wifi"],
+        featured: false,
+      },
+    ];
+
+    destinationsData.forEach((d) => {
+      const id = randomUUID();
+      this.destinations.set(id, { ...d, id });
+    });
+
+    restaurantsData.forEach((r) => {
+      const id = randomUUID();
+      this.restaurants.set(id, { ...r, id });
+    });
+
+    accommodationsData.forEach((a) => {
+      const id = randomUUID();
+      this.accommodations.set(id, { ...a, id });
+    });
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -32,6 +272,51 @@ export class MemStorage implements IStorage {
     const user: User = { ...insertUser, id };
     this.users.set(id, user);
     return user;
+  }
+
+  async getDestinations(): Promise<Destination[]> {
+    return Array.from(this.destinations.values());
+  }
+
+  async getDestination(id: string): Promise<Destination | undefined> {
+    return this.destinations.get(id);
+  }
+
+  async createDestination(insertDestination: InsertDestination): Promise<Destination> {
+    const id = randomUUID();
+    const destination: Destination = { ...insertDestination, id };
+    this.destinations.set(id, destination);
+    return destination;
+  }
+
+  async getRestaurants(): Promise<Restaurant[]> {
+    return Array.from(this.restaurants.values());
+  }
+
+  async getRestaurant(id: string): Promise<Restaurant | undefined> {
+    return this.restaurants.get(id);
+  }
+
+  async createRestaurant(insertRestaurant: InsertRestaurant): Promise<Restaurant> {
+    const id = randomUUID();
+    const restaurant: Restaurant = { ...insertRestaurant, id };
+    this.restaurants.set(id, restaurant);
+    return restaurant;
+  }
+
+  async getAccommodations(): Promise<Accommodation[]> {
+    return Array.from(this.accommodations.values());
+  }
+
+  async getAccommodation(id: string): Promise<Accommodation | undefined> {
+    return this.accommodations.get(id);
+  }
+
+  async createAccommodation(insertAccommodation: InsertAccommodation): Promise<Accommodation> {
+    const id = randomUUID();
+    const accommodation: Accommodation = { ...insertAccommodation, id };
+    this.accommodations.set(id, accommodation);
+    return accommodation;
   }
 }
 

@@ -1,0 +1,107 @@
+import { useState } from "react";
+import { Link, useLocation } from "wouter";
+import { Menu, X, Search, Sun, Moon, MapPin } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useTheme } from "@/components/theme-provider";
+
+const navItems = [
+  { href: "/", label: "홈" },
+  { href: "/attractions", label: "인기 명소" },
+  { href: "/restaurants", label: "맛집" },
+  { href: "/accommodations", label: "숙박" },
+  { href: "/transport", label: "교통" },
+];
+
+export function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [location] = useLocation();
+  const { theme, toggleTheme } = useTheme();
+
+  return (
+    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          <Link href="/" className="flex items-center gap-2">
+            <div className="flex items-center justify-center w-9 h-9 rounded-md bg-primary text-primary-foreground">
+              <MapPin className="w-5 h-5" />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-base font-bold leading-tight" data-testid="text-app-name">
+                Smart Tour Guide
+              </span>
+              <span className="text-xs text-muted-foreground leading-tight">DN 2.0</span>
+            </div>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-1" data-testid="nav-desktop">
+            {navItems.map((item) => (
+              <Link key={item.href} href={item.href}>
+                <Button
+                  variant={location === item.href ? "secondary" : "ghost"}
+                  size="sm"
+                  className="font-medium"
+                  data-testid={`nav-link-${item.label}`}
+                >
+                  {item.label}
+                </Button>
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="검색"
+              data-testid="button-search"
+            >
+              <Search className="w-5 h-5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleTheme}
+              aria-label={theme === "light" ? "다크 모드" : "라이트 모드"}
+              data-testid="button-theme-toggle"
+            >
+              {theme === "light" ? (
+                <Moon className="w-5 h-5" />
+              ) : (
+                <Sun className="w-5 h-5" />
+              )}
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="메뉴"
+              data-testid="button-menu-toggle"
+            >
+              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {isMenuOpen && (
+        <div className="md:hidden border-t border-border bg-background" data-testid="nav-mobile">
+          <nav className="flex flex-col p-4 gap-1">
+            {navItems.map((item) => (
+              <Link key={item.href} href={item.href}>
+                <Button
+                  variant={location === item.href ? "secondary" : "ghost"}
+                  className="w-full justify-start font-medium"
+                  onClick={() => setIsMenuOpen(false)}
+                  data-testid={`nav-mobile-link-${item.label}`}
+                >
+                  {item.label}
+                </Button>
+              </Link>
+            ))}
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
