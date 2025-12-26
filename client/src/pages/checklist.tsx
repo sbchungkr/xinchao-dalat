@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronLeft, Edit3, ExternalLink } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Link } from "wouter";
+import { ChevronDown, ExternalLink, ClipboardCheck, Edit3 } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
+import { PageHeader } from "@/components/page-header";
 
 interface ChecklistLink {
   title: string;
@@ -111,26 +110,11 @@ export default function Checklist() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <header 
-        className="px-4 py-3 sticky top-0 z-40"
-        style={{ backgroundColor: primaryColor }}
-      >
-        <div className="max-w-lg mx-auto">
-          <div className="grid grid-cols-[40px_1fr_40px] items-center gap-2">
-            <Link href="/">
-              <Button variant="ghost" size="icon" className="h-9 w-9 text-white hover:bg-white/20" data-testid="button-back">
-                <ChevronLeft className="w-5 h-5" />
-              </Button>
-            </Link>
-            <div className="flex flex-col items-center justify-center text-center">
-              <h1 className="text-xl font-bold text-white" data-testid="text-page-title">
-                여행 체크리스트
-              </h1>
-            </div>
-            <div />
-          </div>
-        </div>
-      </header>
+      <PageHeader 
+        title="여행 체크리스트"
+        subtitle="출발 전 꼭 확인하세요"
+        icon={ClipboardCheck}
+      />
 
       <main className="px-4 py-4 max-w-lg mx-auto">
         <div className="bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm mb-4 p-4" data-testid="progress-card">
