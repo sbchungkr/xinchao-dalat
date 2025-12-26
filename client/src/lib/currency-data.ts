@@ -76,14 +76,14 @@ export const TRAVEL_CARDS: TravelCard[] = [
   },
   {
     id: "2",
-    name: "하나 트래블로그 Visa 카드",
+    name: "하나 트래블로그\nVisa 카드",
     network: "Visa",
     description: "VISA Plus 네트워크 ATM 수수료 무료",
     atmSearchQuery: "Visa Plus ATM Da Nang Vietnam",
   },
   {
     id: "3",
-    name: "하나 트래블로그 Master 카드",
+    name: "하나 트래블로그\nMaster 카드",
     network: "Mastercard",
     description: "Cirrus 네트워크 ATM 수수료 무료",
     atmSearchQuery: "Mastercard Cirrus ATM Da Nang Vietnam",

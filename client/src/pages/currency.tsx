@@ -269,7 +269,7 @@ export default function Currency() {
                     />
                   </button>
                 </div>
-                <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center leading-tight flex-1 flex items-center">{card.name}</div>
+                <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center leading-tight flex-1 flex items-center whitespace-pre-line">{card.name}</div>
                 <div 
                   className="w-full h-9 rounded-lg flex items-center justify-center gap-1 mt-auto"
                   style={{ backgroundColor: `${primaryColor}15` }}
