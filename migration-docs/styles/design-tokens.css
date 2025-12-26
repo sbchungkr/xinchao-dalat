@@ -1,0 +1,243 @@
+/* SmartGuide DaNang - Design Tokens */
+/* v2.0 웹앱용 CSS 변수 */
+
+:root {
+  /* ===== 색상 (Colors) ===== */
+  
+  /* Primary Colors */
+  --color-primary: #5DBDBD;
+  --color-primary-light: #7DD4D4;
+  --color-primary-dark: #4AA3A3;
+  --color-secondary: #F8F9FA;
+  
+  /* Status Colors */
+  --color-success: #4CAF50;
+  --color-error: #F44336;
+  --color-warning: #FF9800;
+  
+  /* Neutral Colors */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-border: #E0E0E0;
+  --color-overlay: rgba(0, 0, 0, 0.5);
+  --color-card-shadow: rgba(0, 0, 0, 0.08);
+  
+  /* Text Colors */
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+  --color-text-on-primary: #FFFFFF;
+  
+  /* Brand Colors (Social Login) */
+  --color-kakao-yellow: #FEE500;
+  --color-google-white: #FFFFFF;
+  --color-apple-dark: #1D1D1F;
+  
+  /* Light Mode */
+  --color-background-root: #FFFFFF;
+  --color-background-default: #F8F9FA;
+  --color-background-secondary: #F0F0F0;
+  --color-background-tertiary: #E6E6E6;
+  --color-tab-icon-default: #999999;
+  --color-tab-icon-selected: #5DBDBD;
+  --color-link: #5DBDBD;
+
+  /* ===== 타이포그래피 (Typography) ===== */
+  
+  --font-family-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-family-serif: 'Noto Sans KR', Georgia, 'Times New Roman', serif;
+  --font-family-mono: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  
+  /* Font Sizes */
+  --font-size-h1: 32px;
+  --font-size-h2: 28px;
+  --font-size-h3: 24px;
+  --font-size-h4: 20px;
+  --font-size-body: 16px;
+  --font-size-small: 14px;
+  --font-size-xs: 12px;
+  
+  /* Font Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Line Heights */
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* ===== 스페이싱 (Spacing) ===== */
+  
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  --spacing-4xl: 40px;
+  --spacing-5xl: 48px;
+  
+  /* Component Sizes */
+  --input-height: 48px;
+  --button-height: 52px;
+  --touch-target-min: 44px;
+
+  /* ===== Border Radius ===== */
+  
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-3xl: 50px;
+  --radius-full: 9999px;
+
+  /* ===== Shadows ===== */
+  
+  --shadow-card: 0px 2px 4px rgba(0, 0, 0, 0.08);
+  --shadow-button: 0px 2px 2px rgba(0, 0, 0, 0.1);
+  --shadow-elevated: 0px 4px 8px rgba(0, 0, 0, 0.12);
+  --shadow-modal: 0px 8px 24px rgba(0, 0, 0, 0.16);
+
+  /* ===== 트랜지션 (Transitions) ===== */
+  
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+
+  /* ===== 반응형 브레이크포인트 ===== */
+  /* CSS에서는 변수로 사용 불가, 참고용 */
+  /* --breakpoint-mobile: 768px; */
+  /* --breakpoint-tablet: 1024px; */
+  /* --breakpoint-desktop: 1280px; */
+}
+
+/* ===== 다크 모드 ===== */
+
+[data-theme="dark"],
+.dark-mode {
+  --color-text-primary: #ECEDEE;
+  --color-text-secondary: #BBBBBB;
+  --color-text-tertiary: #9BA1A6;
+  
+  --color-background-root: #1A1A1A;
+  --color-background-default: #2A2C2E;
+  --color-background-secondary: #353739;
+  --color-background-tertiary: #404244;
+  
+  --color-tab-icon-default: #9BA1A6;
+  --color-border: #404244;
+  --color-card-shadow: rgba(0, 0, 0, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-text-primary: #ECEDEE;
+    --color-text-secondary: #BBBBBB;
+    --color-text-tertiary: #9BA1A6;
+    
+    --color-background-root: #1A1A1A;
+    --color-background-default: #2A2C2E;
+    --color-background-secondary: #353739;
+    --color-background-tertiary: #404244;
+    
+    --color-tab-icon-default: #9BA1A6;
+    --color-border: #404244;
+    --color-card-shadow: rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* ===== 유틸리티 클래스 ===== */
+
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-tertiary { color: var(--color-text-tertiary); }
+.text-accent { color: var(--color-primary); }
+.text-success { color: var(--color-success); }
+.text-error { color: var(--color-error); }
+.text-warning { color: var(--color-warning); }
+
+.bg-root { background-color: var(--color-background-root); }
+.bg-default { background-color: var(--color-background-default); }
+.bg-secondary { background-color: var(--color-background-secondary); }
+.bg-primary { background-color: var(--color-primary); }
+
+.card {
+  background-color: var(--color-background-root);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-lg);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-sm);
+  height: var(--button-height);
+  padding: 0 var(--spacing-xl);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  height: var(--button-height);
+  padding: 0 var(--spacing-xl);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.input {
+  height: var(--input-height);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--spacing-lg);
+  font-size: var(--font-size-body);
+  font-family: var(--font-family-sans);
+  background-color: var(--color-background-root);
+  color: var(--color-text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+/* Premium Badge */
+.premium-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  background-color: rgba(93, 189, 189, 0.15);
+}
+
+.premium-badge svg {
+  width: 22px;
+  height: 22px;
+  color: var(--color-primary);
+}

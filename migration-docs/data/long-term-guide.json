@@ -1,0 +1,349 @@
+{
+  "sectionFilters": [
+    { "id": "all", "title": "전체", "icon": "grid" },
+    { "id": "travel", "title": "여행코스", "icon": "map" },
+    { "id": "essential", "title": "생활필수", "icon": "home" },
+    { "id": "leisure", "title": "건강여가", "icon": "heart" },
+    { "id": "longstay", "title": "장기체류", "icon": "briefcase" },
+    { "id": "info", "title": "정보학습", "icon": "book-open" },
+    { "id": "community", "title": "커뮤니티", "icon": "users" }
+  ],
+  "categories": [
+    {
+      "id": "monthly",
+      "title": "다낭 한달살기 가이드",
+      "icon": "home",
+      "isPremium": true,
+      "section": "travel",
+      "items": [
+        { "title": "숙소 구하기", "description": "호텔, 원룸, 아파트 장기 렌탈" },
+        { "title": "식당 & 마트", "description": "한식당, 로컬 마트, 배달앱" },
+        { "title": "취미 생활", "description": "헬스장, 요가, 수영장 이용" },
+        { "title": "언어 학습", "description": "베트남어 기초 회화" },
+        { "title": "오토바이 렌탈", "description": "50cc, 전기 바이크 렌탈" }
+      ]
+    },
+    {
+      "id": "courses",
+      "title": "유형별 여행코스",
+      "icon": "compass",
+      "section": "travel",
+      "items": [
+        { "title": "맛집 코스", "description": "현지인 추천 맛집 투어 코스" },
+        { "title": "카페 코스", "description": "인스타 감성 카페 투어" },
+        { "title": "힐링 코스", "description": "스파, 마사지, 요가 힐링 여행" },
+        { "title": "액티비티 코스", "description": "서핑, 스쿠버, 패러세일링" },
+        { "title": "카지노 코스", "description": "다낭 카지노 가이드" },
+        { "title": "골프 코스", "description": "골프장 소개 및 라운딩 팁" }
+      ]
+    },
+    {
+      "id": "drive",
+      "title": "추천 드라이브 코스",
+      "icon": "navigation",
+      "section": "travel",
+      "items": [
+        { "title": "영응사 해변 드라이브", "description": "다낭 → 영응사 → 인터컨티넨탈 해변" },
+        { "title": "하이번패스 코스", "description": "다낭 → 하이번패스 → 랑코비치" },
+        { "title": "핫스프링파크 코스", "description": "다낭 → 핫스프링파크 → 로컬마을" }
+      ]
+    },
+    {
+      "id": "events",
+      "title": "시즌별 이벤트 & 축제",
+      "icon": "calendar",
+      "section": "travel",
+      "items": [
+        { "title": "뗏 (Tet) 설날", "description": "음력 1~2월. 베트남 최대 명절. 많은 상점 휴무. 불꽃놀이, 꽃시장 볼거리." },
+        { "title": "국제불꽃축제", "description": "6~7월 한강에서 개최. 각국 불꽃팀 경연. 무료 관람. 주변 교통 혼잡 주의." },
+        { "title": "호이안 등불축제", "description": "매월 음력 14~15일 호이안 구시가지. 형형색색 등불, 배타기 체험. 저녁 방문 추천." },
+        { "title": "크리스마스 & 연말", "description": "12월 성당, 호텔 장식 화려함. 핑크성당 인기 포토존. 연말 파티 클럽 다수." },
+        { "title": "독립기념일", "description": "9월 2일 국경일. 공휴일로 일부 상점 휴무. 거리 퍼레이드, 불꽃놀이 있음." }
+      ]
+    },
+    {
+      "id": "weather",
+      "title": "날씨 & 계절 가이드",
+      "icon": "cloud",
+      "section": "travel",
+      "items": [
+        { "title": "우기 & 건기", "description": "건기: 2~8월 (맑음, 고온). 우기: 9~1월 (스콜, 태풍). 9~11월 가장 비 많음." },
+        { "title": "태풍 대비", "description": "10~11월 태풍 시즌. 항공편 결항 가능. 숙소 고층 피하고, 비상식량 준비 권장." },
+        { "title": "계절별 여행 팁", "description": "3~5월 해변 최적기. 6~8월 무더위 주의. 12~2월 선선하고 관광 성수기." },
+        { "title": "우기 여행 팁", "description": "우기에도 오전 맑은 경우 많음. 우산/우비 필수. 실내 관광지 (바나힐, 박물관) 활용." }
+      ]
+    },
+    {
+      "id": "medical",
+      "title": "의료 & 병원 가이드",
+      "icon": "plus-circle",
+      "section": "essential",
+      "items": [
+        { "title": "한국어 가능 병원", "description": "패밀리메디컬 프랙티스, 빈멕 국제병원 등 한국어 통역 지원 병원. 다낭 패밀리메디컬은 24시간 응급 서비스 제공." },
+        { "title": "치과", "description": "다낭치과, 스마일치과 등 한국인 전문 치과. 스케일링 30만동, 발치 50만동 수준. 예약 필수." },
+        { "title": "약국 이용법", "description": "NHA THUOC (약국) 간판 찾기. 처방전 없이 대부분 약 구매 가능. 영어/한국어 약 이름 준비 권장." },
+        { "title": "응급상황 대처", "description": "응급전화 115, 경찰 113. 빈멕병원 응급실 24시간 운영. 여행자보험 사본 항상 소지 권장." },
+        { "title": "건강검진 패키지", "description": "빈멕, 패밀리메디컬에서 종합검진 가능. 가격 200~500만동. 결과 영문/한글 제공." },
+        { "title": "한의원 & 침술", "description": "전통 베트남 침술원 다수. 1회 시술 15~30만동. 한국인 운영 한의원도 있음." }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "금융 & 은행",
+      "icon": "credit-card",
+      "section": "essential",
+      "items": [
+        { "title": "은행 계좌 개설", "description": "비자 소지자 계좌 개설 가능. Vietcombank, BIDV, Techcombank 추천. 여권, 비자, 거주지 증명 필요. 개설 수수료 약 10만동." },
+        { "title": "해외 송금", "description": "Wise, 센트비(Sentbe) 가장 저렴. 은행 송금 수수료 높음. 100만원 송금시 Wise 약 5천원, 은행 약 3만원 차이." },
+        { "title": "세금 & 납부", "description": "거주자 세금 5~35% 누진세. 자영업자 부가세 10%. 세금 납부는 온라인 뱅킹 또는 세무서 방문." },
+        { "title": "카드 사용 팁", "description": "대부분 Visa/Master 가능. 현금 결제시 5~10% 할인 많음. ATM 출금 수수료 약 5~6만동." },
+        { "title": "모바일뱅킹", "description": "Techcombank, VPBank 앱 영어 지원. 공과금, 전화요금 자동이체 설정 가능." }
+      ]
+    },
+    {
+      "id": "telecom",
+      "title": "통신 & 인터넷",
+      "icon": "wifi",
+      "section": "essential",
+      "items": [
+        { "title": "장기 유심 요금제", "description": "Viettel, Mobifone, Vinaphone 3사. 월 10만동~20만동으로 무제한 데이터. 여권 지참하여 대리점 방문." },
+        { "title": "유심 연장 방법", "description": "앱으로 충전 또는 편의점에서 충전카드 구매. Momo, ZaloPay 앱으로 간편 충전 가능." },
+        { "title": "인터넷 설치", "description": "FPT, Viettel, VNPT 3사. 월 20~40만동. 설치비 무료 또는 10만동 수준. 설치 1~3일 소요." },
+        { "title": "공유기 & 속도", "description": "기본 제공 공유기 성능 낮음. 별도 구매 권장 (TP-Link 약 50만동). 100Mbps 기본, 200Mbps 업그레이드 가능." }
+      ]
+    },
+    {
+      "id": "koreanfood",
+      "title": "한인 마트 & 식료품",
+      "icon": "shopping-cart",
+      "section": "essential",
+      "items": [
+        { "title": "한인마트", "description": "한인마트 다낭점 (미케비치), K마트 (한강 근처). 라면, 김치, 고추장 등 한국 식품 구비. 한국보다 20~30% 비쌈." },
+        { "title": "배달앱", "description": "Grab Food, ShopeeFood, Baemin Vietnam. 한식당 배달 가능. 배달비 1~3만동." },
+        { "title": "한식당 추천", "description": "미케비치 한식거리, 용다리 인근 한식촌. 김치찌개 7~10만동, 삼겹살 세트 30만동 수준." },
+        { "title": "로컬마트 활용", "description": "Big C, Lotte Mart, Go! 마트. 과일, 채소 저렴. Grab으로 대형마트 쇼핑 후 귀가." },
+        { "title": "정육점 & 해산물", "description": "한시장 해산물 싱싱하고 저렴. 정육 그램당 가격 확인 필수. 흥정 가능." }
+      ]
+    },
+    {
+      "id": "homeservice",
+      "title": "가사 서비스",
+      "icon": "tool",
+      "section": "essential",
+      "items": [
+        { "title": "청소 서비스", "description": "정기 청소 월 100~200만동 (주 2~3회). 일회성 청소 20~30만동. 부동산 중개인 통해 연결 가능." },
+        { "title": "세탁 서비스", "description": "세탁소 kg당 2~3만동. 드라이클리닝 별도 요금. Grab으로 픽업/배송 가능한 곳도 있음." },
+        { "title": "수리 업체", "description": "에어컨, 전기, 배관 수리. 부동산 또는 건물 관리인 통해 연락. 출장비 10~20만동 + 수리비." },
+        { "title": "이사 서비스", "description": "소형 이사 100~200만동, 대형 300~500만동. 한국인 이사업체 있음." },
+        { "title": "인테리어 업체", "description": "한국인 운영 인테리어 업체 존재. 가구 제작, 리모델링 가능. 견적 무료." }
+      ]
+    },
+    {
+      "id": "beauty",
+      "title": "미용 & 헤어샵",
+      "icon": "scissors",
+      "section": "essential",
+      "items": [
+        { "title": "한국인 헤어샵", "description": "다낭 한인 미용실 다수 운영. 커트 15~25만동, 펌 80~150만동, 염색 50~100만동. 한국어 소통 가능하여 스타일 상담 편리. 미케비치, 한강 인근 집중 분포." },
+        { "title": "로컬 미용실", "description": "베트남 로컬샵 커트 5~10만동으로 저렴. 언어 소통 어려움. 사진 준비 필수. 간단한 커트는 로컬샵도 괜찮음." },
+        { "title": "네일샵", "description": "젤네일 20~40만동, 페디큐어 15~25만동. 세트 할인 많음. 위생 상태 확인 필수. 한국인 운영 샵은 50% 정도 비쌈." },
+        { "title": "피부관리샵", "description": "페이셜 케어 30~50만동, 여드름 관리 40~60만동. 한국식 피부관리샵도 있음. 레이저 시술 가능한 클리닉은 별도." },
+        { "title": "왁싱 & 제모", "description": "브라질리언 왁싱 25~40만동, 다리 왁싱 20~30만동. 위생 상태 꼭 확인. 1회용 도구 사용 여부 체크 권장." },
+        { "title": "남성 바버샵", "description": "남성 전용 바버샵 증가 추세. 커트+면도 10~20만동. 클래식 스타일 전문. 예약 없이 방문 가능한 곳 많음." }
+      ]
+    },
+    {
+      "id": "fitness",
+      "title": "헬스 & 운동시설",
+      "icon": "activity",
+      "section": "leisure",
+      "items": [
+        { "title": "헬스장", "description": "캘리포니아 피트니스, 시티짐, 로컬 헬스장. 월 50~150만동. 장기 등록시 할인 많음." },
+        { "title": "수영장", "description": "호텔 수영장 데이패스 10~20만동. 풀빌라 숙소 이용 추천. 공공 수영장 적음." },
+        { "title": "골프장", "description": "BRG 다낭, 몽고메리링크스, 바나힐스 골프. 그린피 200~400만동. 캐디비 40~50만동 별도." },
+        { "title": "조깅코스", "description": "미케비치 해변 (5km), 한강 산책로, 썬월드 공원. 이른 아침 또는 저녁 추천." },
+        { "title": "요가 & 필라테스", "description": "외국인 대상 요가원 다수. 드롭인 20~30만동, 월정액 100~200만동." },
+        { "title": "축구 & 배드민턴", "description": "풋살장 1시간 50만동 수준. 배드민턴장 예약 필수. 교민 동호회 활발." }
+      ]
+    },
+    {
+      "id": "hobby",
+      "title": "취미 & 클래스",
+      "icon": "star",
+      "section": "leisure",
+      "items": [
+        { "title": "서핑", "description": "미케비치 서핑스쿨 다수. 입문 레슨 60~100만동/2시간. 장비 렌탈 별도 20만동." },
+        { "title": "다이빙", "description": "손트라반도, 참섬 다이빙 스팟. 체험 다이빙 150만동, 자격증 과정 800만동부터." },
+        { "title": "요리 클래스", "description": "베트남 요리 클래스 30~50만동. 반미, 쌀국수, 스프링롤 만들기. 영어 진행." },
+        { "title": "동호회 활동", "description": "골프, 축구, 러닝, 등산 동호회 활발. 카톡 단톡방, 페이스북 그룹 검색." },
+        { "title": "사진 & 미술", "description": "사진 동호회, 미술 클래스 있음. 외국인 대상 영어 클래스도 운영." }
+      ]
+    },
+    {
+      "id": "visa",
+      "title": "비자런",
+      "icon": "file-text",
+      "section": "longstay",
+      "items": [
+        { "title": "라오바오 비자런", "description": "방법, 소요 시간, 비용 안내" },
+        { "title": "버스 이용", "description": "대중교통 비자런 가이드" },
+        { "title": "린비자", "description": "대행 서비스 이용 방법" },
+        { "title": "개인 렌트", "description": "직접 차량 렌트 비자런" }
+      ]
+    },
+    {
+      "id": "legal",
+      "title": "법률 & 행정",
+      "icon": "file",
+      "section": "longstay",
+      "items": [
+        { "title": "거주증 발급", "description": "장기 비자 소지자 거주증(TRC) 발급 가능. 이민국 방문 또는 대행. 발급비 약 100만동." },
+        { "title": "공증 & 번역", "description": "공증사무소에서 서류 공증. 번역 공증 1장 10~20만동. 한국 대사관 영사 확인 가능." },
+        { "title": "대사관 & 영사관", "description": "주호치민 대사관 관할. 다낭 영사관 긴급 여권 발급 가능. 예약 필수 (02-36-357-9876)." },
+        { "title": "노동 허가증", "description": "베트남 취업시 노동허가증 필수. 발급 2~3개월 소요. 고용주 스폰서 필요." },
+        { "title": "운전면허 전환", "description": "한국 면허증 → 베트남 면허 전환 가능. 건강검진, 서류 준비 후 교통국 방문. 1~2주 소요." }
+      ]
+    },
+    {
+      "id": "realestate",
+      "title": "부동산 & 렌탈",
+      "icon": "key",
+      "section": "longstay",
+      "items": [
+        { "title": "부동산 중개", "description": "외국인 전문 부동산" },
+        { "title": "바이크 렌탈", "description": "K바이크 등 장기 렌탈" },
+        { "title": "장기 거주 원룸", "description": "월세 원룸 정보" },
+        { "title": "아파트", "description": "가족 단위 아파트" },
+        { "title": "풀빌라", "description": "프라이빗 풀빌라 렌탈" }
+      ]
+    },
+    {
+      "id": "business",
+      "title": "비즈니스 & 원격근무",
+      "icon": "briefcase",
+      "section": "longstay",
+      "items": [
+        { "title": "코워킹 스페이스", "description": "Toong, Dreamplex, Hub 등. 일일권 20~30만동, 월정액 200~400만동. 미케비치, 한강 인근 다수." },
+        { "title": "법인 설립", "description": "외국인 법인 설립 가능. 컨설팅 업체 통해 진행 권장. 설립비 2000~5000만동. 1~3개월 소요." },
+        { "title": "세무 & 회계", "description": "외국인 대상 세무사, 회계사 있음. 월 세무대행 100~300만동. 영어 서비스 가능." },
+        { "title": "비즈니스 비자", "description": "DN 비자 (비즈니스), DT 비자 (투자자). 스폰서 기업 필요. 발급 1~2주." },
+        { "title": "은행 법인계좌", "description": "법인 등록 후 계좌 개설 가능. Vietcombank, Sacombank 외국인 친화적. 서류 준비 많음." }
+      ]
+    },
+    {
+      "id": "insurance",
+      "title": "보험 & 안전",
+      "icon": "shield",
+      "section": "longstay",
+      "items": [
+        { "title": "여행자보험", "description": "한국 출국 전 가입 필수. 삼성화재, DB손보, 현대해상 등. 1개월 3~10만원대. 코로나 포함 확인." },
+        { "title": "현지 보험", "description": "장기 체류시 현지 건강보험 가입 가능. Bao Viet, PVI 등. 연 500만~2000만동." },
+        { "title": "사기 주의사항", "description": "택시 바가지, 환전 사기, 가짜 투어 주의. Grab 이용 권장. 환전은 공식 환전소에서." },
+        { "title": "안전 수칙", "description": "귀중품 조심, 야간 외출시 주의. 오토바이 사고 가장 많음. 헬멧 필수 착용." },
+        { "title": "분실물 대처", "description": "여권 분실시 영사관 연락. 카드 분실시 즉시 정지. 경찰 신고서(Police Report) 발급받기." }
+      ]
+    },
+    {
+      "id": "education",
+      "title": "교육",
+      "icon": "book-open",
+      "section": "info",
+      "items": [
+        { "title": "대학교 어학당", "description": "다낭대학교 베트남어 과정" },
+        { "title": "어학원", "description": "한국인 대상 베트남어 학원" }
+      ]
+    },
+    {
+      "id": "vietnamese",
+      "title": "베트남어 기초회화",
+      "icon": "message-circle",
+      "section": "info",
+      "items": [
+        { "title": "필수 표현 10가지", "description": "Xin chao (씬짜오/안녕), Cam on (깜언/감사), Bao nhieu (바오니에우/얼마), Ngon (응온/맛있다), Khong (콩/아니오)" },
+        { "title": "숫자 & 가격", "description": "Mot(1) Hai(2) Ba(3) Bon(4) Nam(5) Sau(6) Bay(7) Tam(8) Chin(9) Muoi(10). 10만동 = Muoi Ngan" },
+        { "title": "발음 요령", "description": "성조 6개 주의. 글자 그대로 발음하면 통하지 않음. 유튜브 발음 강의 참고 권장." },
+        { "title": "베트남어 학원", "description": "다낭대 어학당, 한국인 운영 학원 있음. 주 3회 월 200~400만동. 1:1 과외도 가능." },
+        { "title": "학습 앱", "description": "Duolingo, Ling, Simply Learn Vietnamese. 기초 학습에 유용. 무료~월 1만원대." }
+      ]
+    },
+    {
+      "id": "social",
+      "title": "소셜 & 커뮤니티",
+      "icon": "users",
+      "section": "community",
+      "items": [
+        { "title": "소셜 앱", "description": "틴더, 미프, 헬로톡 활용법" },
+        { "title": "다낭 당근마켓", "description": "개인 거래 플랫폼 (3일 주기)" },
+        { "title": "교민 할인샵", "description": "씬짜오 다낭 10~30% 할인" }
+      ]
+    },
+    {
+      "id": "guide",
+      "title": "개별 여행 가이드",
+      "icon": "user-check",
+      "section": "community",
+      "items": [
+        { "title": "베트남인 가이드", "description": "현지인 가이드 연결" },
+        { "title": "한국인 가이드", "description": "한국인 가이드 서비스" },
+        { "title": "한국어 통역", "description": "비즈니스 통역 서비스" }
+      ]
+    },
+    {
+      "id": "pets",
+      "title": "반려동물 동반 가이드",
+      "icon": "heart",
+      "section": "community",
+      "items": [
+        { "title": "펫프렌들리 숙소", "description": "일부 아파트, 풀빌라 반려동물 허용. 사전 확인 필수. 추가 보증금 요구 가능." },
+        { "title": "동물병원", "description": "다낭 펫 클리닉, 아시아펫 등. 예방접종, 건강검진 가능. 검진비 30~50만동." },
+        { "title": "검역 절차", "description": "한국에서 반입시 광견병 항체검사, 건강증명서 필수. 베트남 도착 후 검역소 확인." },
+        { "title": "펫샵 & 용품", "description": "PetMart, 로컬 펫샵 다수. 사료, 간식 한국보다 저렴. 수입 브랜드는 비슷하거나 비쌈." },
+        { "title": "펫시터 서비스", "description": "외국인 대상 펫시터 있음. 하루 30~50만동. 카톡/Zalo로 예약." }
+      ]
+    },
+    {
+      "id": "hoian",
+      "title": "근교여행 호이안 가이드",
+      "icon": "map-pin",
+      "section": "travel",
+      "isPremium": true,
+      "items": [
+        { "title": "올드타운 관광", "description": "입장권 12만동 (5개 명소 포함). 일본교, 복건회관, 풍흥고가 필수 코스. 낮에는 더워서 오후 4시 이후 방문 추천. 야간 등불거리 분위기 최고." },
+        { "title": "호이안 3대 맛집", "description": "까오라우 (볶음 쌀국수) 4만동, 화이트로즈 (새우만두) 5만동, 반미푸옹 (반미) 3만동. 현지인 맛집은 줄 서서 대기. 점심시간 피하면 여유로움." },
+        { "title": "재단사 맞춤옷", "description": "원피스 40~80만동, 정장 150~300만동, 아오자이 50~100만동. 1~2일 제작. 원단 선택 중요. 피팅 2회 이상 권장. 유명 재단사는 예약 필수." },
+        { "title": "안방비치", "description": "호이안 해변 리조트 밀집 지역. 서핑 가능, 파도 좋음. 해변 레스토랑에서 해산물 식사. 선베드 10만동. 일몰 명소로 인기." },
+        { "title": "바구니배 체험", "description": "코코넛숲 바구니배 투어 15~25만동. 뱃사공이 배 돌리기 묘기. 게잡이 체험 포함. 팁 5만동 정도. 오전 시원할 때 추천." },
+        { "title": "호이안 야시장", "description": "저녁 6시부터 야시장 오픈. 등불 기념품, 수공예품 쇼핑. 흥정 필수 (50~70% 목표). 강변에서 소원등 띄우기 2만동." }
+      ]
+    },
+    {
+      "id": "banahill",
+      "title": "바나힐 완벽가이드",
+      "icon": "sun",
+      "section": "travel",
+      "isPremium": true,
+      "items": [
+        { "title": "입장권 & 케이블카", "description": "성인 85만동, 어린이 70만동 (온라인 예약 10% 할인). 케이블카 왕복, 놀이기구 무제한 포함. 식사 별도. 성수기 현장 구매시 대기 1시간 이상." },
+        { "title": "골든브릿지", "description": "거대한 손 조형물이 다리를 받치는 인생샷 명소. 오전 9~10시 사람 적음. 오후는 대기줄 길어짐. 날씨 흐리면 안개로 시야 안 좋음." },
+        { "title": "놀이기구 가이드", "description": "프리폴, 알파인코스터, 범퍼카, 회전목마 등 무료. 프리폴 스릴 만점, 알파인코스터 인기 1위. 대기시간 15~30분. 키 제한 있는 기구 확인." },
+        { "title": "식당 & 맥주", "description": "푸드코트 뷔페 25~35만동, 단품 10~15만동. 맥주 페스티벌 기간 할인 행사. 프랑스 마을 카페에서 커피 한잔 추천. 물, 음료 가져가면 절약." },
+        { "title": "추천 코스 (6시간)", "description": "오전 9시 입장 → 골든브릿지 (사진) → 프랑스마을 산책 → 점심 뷔페 → 놀이기구 → 알파인코스터 → 오후 3시 하산. 여유있게 8시간도 가능." },
+        { "title": "날씨 & 복장", "description": "산 정상이라 시내보다 5~10도 낮음. 긴팔 또는 가디건 필수. 우기에는 우비 준비. 안개 끼면 골든브릿지 사진 어려움. 날씨 앱 체크 후 방문." }
+      ]
+    },
+    {
+      "id": "massage",
+      "title": "마사지 & 스파 상세가이드",
+      "icon": "heart",
+      "section": "leisure",
+      "items": [
+        { "title": "로컬 마사지샵", "description": "전신 마사지 1시간 15~25만동. 발마사지 1시간 10~15만동. 팁 2~5만동 별도. 미케비치, 한강변에 밀집. 호객행위 주의, 가격표 확인 후 입장." },
+        { "title": "프리미엄 스파", "description": "헤라스파: 한국인 인기, 90분 50만동. 퀸스파: 청결하고 서비스 좋음, 60분 40만동. 예약 추천. 커플룸 별도 요금. 한국어 메뉴판 있음." },
+        { "title": "호텔 스파", "description": "인터컨티넨탈 스파: 90분 150만동~, 최고급 시설. 하얏트 스파: 바다뷰, 120분 200만동. 숙박객 할인 있음. 사전 예약 필수. 팁 포함." },
+        { "title": "발마사지 전문", "description": "로컬 발마사지샵 1시간 10만동부터. 지압 강도 조절 가능. 에어컨 시원한 곳 선택. 한국인 많이 찾는 곳은 가격 조금 높음." },
+        { "title": "타이 마사지", "description": "타이 전통 마사지 1시간 20~30만동. 스트레칭 위주, 근육통에 효과. 강도 세니 약하게 요청 가능. 편한 옷 제공됨." },
+        { "title": "마사지 팁 & 주의사항", "description": "팁은 서비스 만족시 3~5만동 적당. 귀중품 라커 보관. 서비스 범위 사전 확인 필수. 영수증 요청하면 제공. 불편하면 즉시 말하기." }
+      ]
+    }
+  ]
+}
