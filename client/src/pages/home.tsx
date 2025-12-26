@@ -19,6 +19,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { DashboardCard } from "@/components/dashboard-card";
 import { HeroBanner } from "@/components/hero-banner";
+import { useTheme } from "@/components/theme-provider";
 
 const dashboardCards = [
   {
@@ -26,7 +27,7 @@ const dashboardCards = [
     subtitle: "사전여행체크",
     icon: CheckSquare,
     href: "/checklist",
-    iconColor: "#5DBDBD"
+    useThemeColor: true
   },
   {
     title: "실시간 날씨",
@@ -40,49 +41,49 @@ const dashboardCards = [
     subtitle: "달러/원/동",
     icon: CreditCard,
     href: "/currency",
-    iconColor: "#5DBDBD"
+    useThemeColor: true
   },
   {
     title: "스마트폰 유심",
     subtitle: "USim/eSim/로밍",
     icon: Smartphone,
     href: "/usim",
-    iconColor: "#5DBDBD"
+    useThemeColor: true
   },
   {
     title: "공항 가이드",
     subtitle: "입국 & 교통",
     icon: Plane,
     href: "/airport",
-    iconColor: "#5DBDBD"
+    useThemeColor: true
   },
   {
     title: "추천 관광지",
     subtitle: "다낭/호이안 필수 관광코스",
     icon: MapPin,
     href: "/spots",
-    iconColor: "#5DBDBD"
+    useThemeColor: true
   },
   {
     title: "추천 업소",
     subtitle: "호텔/식당/카페/마사지/기타",
     icon: Building2,
     href: "/places",
-    iconColor: "#5DBDBD"
+    useThemeColor: true
   },
   {
     title: "다낭 여행팁",
     subtitle: "교통/음식/쇼핑/문화 가이드",
     icon: Lightbulb,
     href: "/travel-tips",
-    iconColor: "#5DBDBD"
+    useThemeColor: true
   },
   {
     title: "다낭 커뮤니티",
     subtitle: "유튜브/카페/단톡방",
     icon: Users,
     href: "/community",
-    iconColor: "#5DBDBD"
+    useThemeColor: true
   },
   {
     title: "내 리스트",
@@ -117,25 +118,27 @@ const dashboardCards = [
 ];
 
 export default function Home() {
+  const { primaryColor } = useTheme();
+
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       {/* Header with hamburger menu and search */}
-      <header className="bg-white dark:bg-[#2A2C2E] px-4 py-3 flex items-center justify-between border-b border-[#E0E0E0] dark:border-[#404244]">
-        <Button variant="ghost" size="icon" className="h-9 w-9" data-testid="button-menu">
-          <Menu className="w-5 h-5 text-[#666666] dark:text-[#BBBBBB]" />
+      <header className="px-4 py-3 flex items-center justify-between border-b border-[#E0E0E0] dark:border-[#404244]" style={{ backgroundColor: primaryColor }}>
+        <Button variant="ghost" size="icon" className="h-9 w-9 text-white hover:bg-white/20" data-testid="button-menu">
+          <Menu className="w-5 h-5" />
         </Button>
         <div className="text-center">
-          <h1 className="text-lg sm:text-xl font-bold text-[#5DBDBD] flex items-center justify-center gap-1" data-testid="text-app-title">
+          <h1 className="text-lg sm:text-xl font-bold text-white flex items-center justify-center gap-1" data-testid="text-app-title">
             <Plane className="w-4 h-4 sm:w-5 sm:h-5" />
             Smart Tour Guide
           </h1>
-          <p className="text-xs sm:text-sm text-[#666666] dark:text-[#BBBBBB]">
+          <p className="text-xs sm:text-sm text-white/80">
             내 손안의 스마트한 여행가이드
           </p>
         </div>
         <Link href="/search">
-          <Button variant="ghost" size="icon" className="h-9 w-9" data-testid="button-search">
-            <Search className="w-5 h-5 text-[#666666] dark:text-[#BBBBBB]" />
+          <Button variant="ghost" size="icon" className="h-9 w-9 text-white hover:bg-white/20" data-testid="button-search">
+            <Search className="w-5 h-5" />
           </Button>
         </Link>
       </header>
@@ -153,7 +156,7 @@ export default function Home() {
               subtitle={card.subtitle}
               icon={card.icon}
               href={card.href}
-              iconColor={card.iconColor}
+              iconColor={card.useThemeColor ? primaryColor : card.iconColor}
               badge={card.badge}
               badgeVariant={card.badgeVariant}
             />
