@@ -1,8 +1,14 @@
-import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins } from "lucide-react";
+import { useState, useEffect } from "react";
+import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart } from "lucide-react";
 import { useCurrency } from "@/hooks/useCurrency";
 import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
 import { useTheme } from "@/components/theme-provider";
 import { PageHeader } from "@/components/page-header";
+
+interface CurrencyFavorites {
+  exchangeLocations: string[];
+  atmCards: string[];
+}
 
 export default function Currency() {
   const { primaryColor } = useTheme();
@@ -16,6 +22,29 @@ export default function Currency() {
     handleBlur,
     refetch,
   } = useCurrency();
+
+  const [favorites, setFavorites] = useState<CurrencyFavorites>(() => {
+    const saved = localStorage.getItem("currencyFavorites");
+    return saved ? JSON.parse(saved) : { exchangeLocations: [], atmCards: [] };
+  });
+
+  useEffect(() => {
+    localStorage.setItem("currencyFavorites", JSON.stringify(favorites));
+  }, [favorites]);
+
+  const toggleFavorite = (type: 'exchangeLocations' | 'atmCards', id: string) => {
+    setFavorites(prev => {
+      const list = prev[type];
+      const newList = list.includes(id) 
+        ? list.filter(item => item !== id)
+        : [...list, id];
+      return { ...prev, [type]: newList };
+    });
+  };
+
+  const isFavorite = (type: 'exchangeLocations' | 'atmCards', id: string) => {
+    return favorites[type].includes(id);
+  };
 
   const openMap = (url: string) => {
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -165,6 +194,20 @@ export default function Currency() {
                   <div className="absolute top-2 left-2 bg-black/60 px-2 py-1 rounded">
                     <span className="text-white text-[11px] font-medium">환전소</span>
                   </div>
+                  <button
+                    className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/30 flex items-center justify-center border-none cursor-pointer"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleFavorite('exchangeLocations', location.id);
+                    }}
+                    data-testid={`favorite-exchange-${location.id}`}
+                  >
+                    <Heart 
+                      className="w-5 h-5" 
+                      fill={isFavorite('exchangeLocations', location.id) ? "#FF6B6B" : "none"}
+                      stroke={isFavorite('exchangeLocations', location.id) ? "#FF6B6B" : "white"}
+                    />
+                  </button>
                 </div>
                 <div className="p-3">
                   <div className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1 whitespace-nowrap overflow-hidden text-ellipsis">
@@ -215,6 +258,20 @@ export default function Currency() {
                   <div className="text-xs text-[#999999] mb-0.5">{card.network}</div>
                   <div className="text-xs text-[#999999]">{card.description}</div>
                 </div>
+                <button
+                  className="w-8 h-8 flex items-center justify-center border-none bg-transparent cursor-pointer flex-shrink-0"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleFavorite('atmCards', card.id);
+                  }}
+                  data-testid={`favorite-atm-${card.id}`}
+                >
+                  <Heart 
+                    className="w-5 h-5" 
+                    fill={isFavorite('atmCards', card.id) ? "#FF6B6B" : "none"}
+                    stroke={isFavorite('atmCards', card.id) ? "#FF6B6B" : "#AAA"}
+                  />
+                </button>
                 <div 
                   className="w-10 h-10 rounded-[10px] flex items-center justify-center flex-shrink-0"
                   style={{ backgroundColor: `${primaryColor}15` }}
