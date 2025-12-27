@@ -22,6 +22,7 @@ import { useTheme } from "@/components/theme-provider";
 import { useTranslator } from "@/hooks/use-translator";
 import { CATEGORIES, PHRASES_BY_CATEGORY, getCategoryInfo, type PhraseCategory } from "@/lib/translator-data";
 import { PageHeader } from "@/components/page-header";
+import { openAppOrStore, detectMobileOS } from "@/lib/app-launcher";
 
 const categoryIcons: Record<string, typeof Plane> = {
   "plane": Plane,
@@ -49,8 +50,14 @@ export default function Translator() {
     clearInput,
   } = useTranslator();
 
-  const openApp = (url: string) => {
-    window.open(url, '_blank', 'noopener,noreferrer');
+  const os = detectMobileOS();
+  
+  const handleAppleLiveText = () => {
+    if (os === 'ios') {
+      window.open('https://support.apple.com/ko-kr/HT212630', '_blank', 'noopener,noreferrer');
+    } else {
+      openAppOrStore('googleLens');
+    }
   };
 
   const copyToClipboard = (text: string) => {
@@ -149,21 +156,27 @@ export default function Translator() {
           <div className="flex justify-between gap-2">
             <button
               className="flex-1 flex flex-col items-center p-3 rounded-2xl bg-[#F5F5F5] dark:bg-[#2A2A2A]"
-              onClick={() => openApp("https://support.apple.com/ko-kr/HT212630")}
+              onClick={handleAppleLiveText}
               data-testid="button-live-text"
             >
               <div 
                 className="w-11 h-11 rounded-xl flex items-center justify-center mb-1"
                 style={{ backgroundColor: primaryColor }}
               >
-                <SiApple className="w-[22px] h-[22px] text-white" />
+                {os === 'ios' ? (
+                  <SiApple className="w-[22px] h-[22px] text-white" />
+                ) : (
+                  <Camera className="w-[22px] h-[22px] text-white" />
+                )}
               </div>
-              <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center">라이브 텍스트</span>
+              <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center">
+                {os === 'ios' ? '라이브 텍스트' : '구글 렌즈'}
+              </span>
             </button>
 
             <button
               className="flex-1 flex flex-col items-center p-3 rounded-2xl bg-[#F5F5F5] dark:bg-[#2A2A2A]"
-              onClick={() => openApp("https://apps.apple.com/app/google/id284815942")}
+              onClick={() => openAppOrStore('googleLens')}
               data-testid="button-google-lens"
             >
               <div 
@@ -177,7 +190,7 @@ export default function Translator() {
 
             <button
               className="flex-1 flex flex-col items-center p-3 rounded-2xl bg-[#F5F5F5] dark:bg-[#2A2A2A]"
-              onClick={() => openApp("https://apps.apple.com/app/naver-papago-ai-translator/id1147874819")}
+              onClick={() => openAppOrStore('papago')}
               data-testid="button-papago"
             >
               <div 
