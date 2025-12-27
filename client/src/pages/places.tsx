@@ -62,12 +62,12 @@ export default function Places() {
       />
 
       <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
-        <div className="flex flex-wrap gap-2 max-w-lg mx-auto justify-center">
+        <div className="flex flex-wrap gap-1.5 max-w-lg mx-auto justify-center">
           {placesData.categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className="px-3 py-1.5 rounded-full text-sm font-medium transition-colors"
+              className="px-2.5 py-1 rounded-full text-xs font-medium transition-colors"
               style={{
                 backgroundColor: activeCategory === cat ? primaryColor : undefined,
                 color: activeCategory === cat ? "white" : "#666666"
@@ -88,7 +88,7 @@ export default function Places() {
               className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
               data-testid={`card-place-${place.id}`}
             >
-              <div className="relative">
+              <Link href={`/places/${place.id}`} className="block relative">
                 <img
                   src={SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["마사지"]}
                   alt={place.name}
@@ -108,7 +108,7 @@ export default function Places() {
                     className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
                   />
                 </button>
-              </div>
+              </Link>
 
               <div className="p-3">
                 <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-sm line-clamp-1 mb-1">
