@@ -56,7 +56,7 @@ export default function Translator() {
     if (os === 'ios') {
       window.open('https://support.apple.com/ko-kr/HT212630', '_blank', 'noopener,noreferrer');
     } else {
-      openAppOrStore('googleLens');
+      alert('Apple 라이브 텍스트는 iPhone 전용 기능입니다.\n대신 구글 렌즈를 사용해 주세요.');
     }
   };
 
@@ -163,15 +163,9 @@ export default function Translator() {
                 className="w-11 h-11 rounded-xl flex items-center justify-center mb-1"
                 style={{ backgroundColor: primaryColor }}
               >
-                {os === 'ios' ? (
-                  <SiApple className="w-[22px] h-[22px] text-white" />
-                ) : (
-                  <Camera className="w-[22px] h-[22px] text-white" />
-                )}
+                <SiApple className="w-[22px] h-[22px] text-white" />
               </div>
-              <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center">
-                {os === 'ios' ? '라이브 텍스트' : '구글 렌즈'}
-              </span>
+              <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center">라이브 텍스트</span>
             </button>
 
             <button
