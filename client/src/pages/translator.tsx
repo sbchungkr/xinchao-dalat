@@ -14,13 +14,14 @@ import {
   Car,
   Camera,
   AlertCircle,
-  Copy
+  Copy,
+  Languages
 } from "lucide-react";
 import { SiApple, SiGoogletranslate } from "react-icons/si";
 import { useTheme } from "@/components/theme-provider";
 import { useTranslator } from "@/hooks/use-translator";
 import { CATEGORIES, PHRASES_BY_CATEGORY, getCategoryInfo, type PhraseCategory } from "@/lib/translator-data";
-import { Link } from "wouter";
+import { PageHeader } from "@/components/page-header";
 
 const categoryIcons: Record<string, typeof Plane> = {
   "plane": Plane,
@@ -136,23 +137,11 @@ export default function Translator() {
 
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
-      <header 
-        className="px-4 py-3 flex items-center gap-3"
-        style={{ backgroundColor: primaryColor }}
-      >
-        <Link href="/">
-          <button 
-            className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center"
-            data-testid="button-back"
-          >
-            <ArrowLeft className="w-6 h-6 text-white" />
-          </button>
-        </Link>
-        <div>
-          <h1 className="text-lg font-bold text-white">번역 & 통역</h1>
-          <p className="text-xs text-white/80">한국어 ↔ 베트남어</p>
-        </div>
-      </header>
+      <PageHeader 
+        title="번역 & 통역"
+        subtitle="한국어 ↔ 베트남어"
+        icon={Languages}
+      />
 
       <main className="p-4">
         <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">이미지 번역</h2>
