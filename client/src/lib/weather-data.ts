@@ -40,10 +40,89 @@ export interface LocationConfig {
 
 // 도시 위치 설정
 export const LOCATIONS: LocationConfig[] = [
-  { name: "서울", country: "대한민국", lat: 37.5665, lon: 126.978, timezone: "Asia/Seoul" },
-  { name: "부산", country: "대한민국", lat: 35.1795, lon: 129.0756, timezone: "Asia/Seoul" },
+  { name: "인천공항", country: "대한민국", lat: 37.4602, lon: 126.4407, timezone: "Asia/Seoul" },
+  { name: "현재 위치", country: "", lat: 0, lon: 0, timezone: "Asia/Seoul" }, // 실시간 위치로 대체됨
   { name: "다낭", country: "베트남", lat: 16.0544, lon: 108.2022, timezone: "Asia/Ho_Chi_Minh" },
 ];
+
+// 날씨별 복장 및 준비물 추천
+export interface WeatherTip {
+  outfit: string[];
+  items: string[];
+  advice: string;
+}
+
+export const getWeatherTips = (temp: number, weatherCode: number): WeatherTip => {
+  // 더운 날씨 (28도 이상)
+  if (temp >= 28) {
+    if (weatherCode >= 61 && weatherCode <= 82) {
+      // 비 + 더움
+      return {
+        outfit: ["반팔/민소매", "반바지/치마", "샌들/슬리퍼"],
+        items: ["우산/우비", "방수가방", "여분의 옷"],
+        advice: "습하고 더워요. 가벼운 옷에 우산 필수!"
+      };
+    }
+    return {
+      outfit: ["반팔/민소매", "반바지/치마", "샌들/슬리퍼", "모자"],
+      items: ["선크림", "선글라스", "휴대용 선풍기", "물"],
+      advice: "자외선이 강해요. 선크림과 모자로 피부를 보호하세요!"
+    };
+  }
+  
+  // 따뜻한 날씨 (23-27도)
+  if (temp >= 23) {
+    if (weatherCode >= 61 && weatherCode <= 82) {
+      return {
+        outfit: ["반팔", "긴바지/반바지", "운동화/샌들"],
+        items: ["우산", "방수 가방커버", "손수건"],
+        advice: "비가 와도 덥습니다. 우산과 가벼운 옷 준비!"
+      };
+    }
+    return {
+      outfit: ["반팔/얇은 긴팔", "긴바지/반바지", "운동화"],
+      items: ["선크림", "얇은 겉옷", "물"],
+      advice: "쾌적한 날씨예요. 저녁에는 살짝 시원할 수 있어요."
+    };
+  }
+  
+  // 선선한 날씨 (18-22도)
+  if (temp >= 18) {
+    if (weatherCode >= 61 && weatherCode <= 82) {
+      return {
+        outfit: ["긴팔", "긴바지", "방수 재킷"],
+        items: ["우산", "방수 신발", "여분의 양말"],
+        advice: "비 오고 선선해요. 방수 재킷 추천!"
+      };
+    }
+    return {
+      outfit: ["긴팔", "가디건/얇은 재킷", "긴바지"],
+      items: ["얇은 겉옷", "스카프"],
+      advice: "아침저녁으로 쌀쌀해요. 겉옷 챙기세요!"
+    };
+  }
+  
+  // 쌀쌀한 날씨 (18도 미만)
+  if (weatherCode >= 71 && weatherCode <= 86) {
+    return {
+      outfit: ["두꺼운 긴팔", "패딩/코트", "긴바지"],
+      items: ["목도리", "장갑", "핫팩"],
+      advice: "눈이 올 수 있어요. 따뜻하게 입으세요!"
+    };
+  }
+  if (weatherCode >= 61 && weatherCode <= 82) {
+    return {
+      outfit: ["긴팔", "방수 재킷/코트", "긴바지"],
+      items: ["우산", "방수 신발", "핫팩"],
+      advice: "춥고 비 와요. 따뜻한 방수 옷 필수!"
+    };
+  }
+  return {
+    outfit: ["긴팔", "재킷/가디건", "긴바지"],
+    items: ["따뜻한 겉옷", "핫팩"],
+    advice: "쌀쌀해요. 따뜻하게 챙겨 입으세요!"
+  };
+};
 
 // 날씨 코드 → 상태/아이콘 변환
 export const getWeatherCondition = (code: number): { condition: string; icon: WeatherIconName } => {

@@ -1,10 +1,10 @@
-import { Cloud } from "lucide-react";
+import { Cloud, Shirt, Backpack, Lightbulb } from "lucide-react";
 import { FiClock, FiDroplet, FiWind, FiRefreshCw } from "react-icons/fi";
 import { IoSunnyOutline, IoPartlySunnyOutline, IoCloudyOutline, IoCloudOutline, IoRainyOutline, IoSnowOutline, IoThunderstormOutline } from "react-icons/io5";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useWeather } from "@/hooks/useWeather";
-import { WeatherData, ForecastDay, WEATHER_ICON_COLORS, getLocalTime, WeatherIconName } from "@/lib/weather-data";
+import { WeatherData, ForecastDay, WEATHER_ICON_COLORS, getLocalTime, WeatherIconName, getWeatherTips } from "@/lib/weather-data";
 
 interface WeatherIconProps {
   icon: WeatherIconName;
@@ -30,7 +30,11 @@ const WeatherIcon = ({ icon, size = 32, color }: WeatherIconProps) => {
 
 export default function Weather() {
   const { primaryColor } = useTheme();
-  const { weather, danangForecast, loading, error, currentTime, refetch } = useWeather();
+  const { weather, danangForecast, loading, error, currentTime, danangWeatherCode, refetch } = useWeather();
+
+  // 다낭 날씨 기반 복장/준비물 추천
+  const danangData = weather.find(w => w.location === "다낭");
+  const weatherTips = danangData ? getWeatherTips(danangData.temp, danangWeatherCode) : null;
 
   const renderCompactCard = (data: WeatherData, index: number) => (
     <div 
@@ -106,6 +110,57 @@ export default function Weather() {
       </div>
     </div>
   );
+
+  const renderWeatherTips = () => {
+    if (!weatherTips) return null;
+    
+    return (
+      <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-weather-tips">
+        <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] block mb-3">다낭 날씨 복장 가이드</span>
+        
+        <div className="flex items-start gap-2 mb-3 p-3 rounded-xl" style={{ backgroundColor: `${primaryColor}15` }}>
+          <Lightbulb size={18} style={{ color: primaryColor }} className="mt-0.5 flex-shrink-0" />
+          <span className="text-sm font-medium" style={{ color: primaryColor }}>{weatherTips.advice}</span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <div className="bg-[#F8F8F8] dark:bg-[#252525] rounded-xl p-3">
+            <div className="flex items-center gap-2 mb-2">
+              <Shirt size={16} style={{ color: primaryColor }} />
+              <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">추천 복장</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {weatherTips.outfit.map((item, index) => (
+                <span
+                  key={index}
+                  className="text-xs px-2 py-1 rounded-full bg-white dark:bg-[#353739] text-[#666666] dark:text-[#999999] border border-[#E0E0E0] dark:border-[#404244]"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-[#F8F8F8] dark:bg-[#252525] rounded-xl p-3">
+            <div className="flex items-center gap-2 mb-2">
+              <Backpack size={16} style={{ color: primaryColor }} />
+              <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">준비물</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {weatherTips.items.map((item, index) => (
+                <span
+                  key={index}
+                  className="text-xs px-2 py-1 rounded-full bg-white dark:bg-[#353739] text-[#666666] dark:text-[#999999] border border-[#E0E0E0] dark:border-[#404244]"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   const renderForecastSection = () => (
     <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-forecast">
@@ -185,7 +240,8 @@ export default function Weather() {
             <div className="flex gap-2 mb-3">
               {weather.slice(0, 2).map((data, index) => renderCompactCard(data, index))}
             </div>
-            {weather[2] && renderDanangCard(weather[2])}
+            {danangData && renderDanangCard(danangData)}
+            {renderWeatherTips()}
             {danangForecast.length > 0 && renderForecastSection()}
           </>
         )}
