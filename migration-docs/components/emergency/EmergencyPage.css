@@ -1,0 +1,430 @@
+/* SmartGuide DaNang v2.0 - 긴급상황 안내 페이지 스타일 */
+/* React + Vite 웹앱용 */
+
+.emergency-page {
+  min-height: 100vh;
+  background-color: var(--color-background-secondary, #F0F0F0);
+  padding: var(--spacing-md, 12px);
+  font-family: var(--font-family-sans, 'Noto Sans KR', sans-serif);
+}
+
+[data-theme="dark"] .emergency-page {
+  background-color: var(--color-background-secondary, #353739);
+}
+
+.emergency-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md, 12px);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* 섹션 카드 */
+.emergency-section {
+  background-color: var(--color-background-root, #FFFFFF);
+  border-radius: var(--radius-lg, 20px);
+  padding: var(--spacing-lg, 16px);
+  box-shadow: var(--shadow-card, 0px 2px 4px rgba(0, 0, 0, 0.08));
+}
+
+[data-theme="dark"] .emergency-section {
+  background-color: var(--color-background-root, #1A1A1A);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 8px);
+  margin-bottom: var(--spacing-md, 12px);
+}
+
+.icon-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-primary, #1A1A1A);
+}
+
+[data-theme="dark"] .section-title {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+/* 긴급 전화 그리드 */
+.emergency-grid {
+  display: flex;
+  gap: var(--spacing-sm, 8px);
+  margin-bottom: var(--spacing-md, 12px);
+}
+
+.emergency-button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md, 12px);
+  border-radius: var(--radius-md, 16px);
+  gap: 4px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.emergency-button:hover {
+  opacity: 0.8;
+}
+
+.emergency-button-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-top: 4px;
+}
+
+.emergency-button-number {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* 대사관 카드 */
+.embassy-card {
+  border-radius: var(--radius-md, 16px);
+  padding: var(--spacing-md, 12px);
+  border-left: 3px solid;
+}
+
+.embassy-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 8px);
+  margin-bottom: var(--spacing-sm, 8px);
+}
+
+.embassy-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary, #1A1A1A);
+}
+
+[data-theme="dark"] .embassy-title {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+.embassy-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.embassy-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 8px);
+}
+
+.embassy-label {
+  font-size: 13px;
+  color: var(--color-text-secondary, #666666);
+}
+
+.embassy-phone {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.embassy-phone:hover {
+  opacity: 0.7;
+}
+
+.embassy-note {
+  font-size: 12px;
+  color: var(--color-text-tertiary, #999999);
+  margin-top: 4px;
+}
+
+/* 단계 리스트 */
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm, 8px);
+}
+
+.step-item {
+  padding: var(--spacing-xs, 4px) 0;
+}
+
+.step-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-primary, #1A1A1A);
+}
+
+[data-theme="dark"] .step-text {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+/* 팁 박스 */
+.tip-box {
+  border-radius: var(--radius-md, 16px);
+  padding: var(--spacing-md, 12px);
+  border-left: 3px solid #FFB800;
+  margin-top: var(--spacing-md, 12px);
+}
+
+.tip-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs, 4px);
+  margin-bottom: var(--spacing-xs, 4px);
+}
+
+.tip-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #CC9400;
+}
+
+.tip-text {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-text-secondary, #666666);
+}
+
+/* 병원/약국 카드 */
+.hospital-card {
+  border-radius: var(--radius-md, 16px);
+  padding: var(--spacing-md, 12px);
+  margin-bottom: var(--spacing-md, 12px);
+}
+
+.hospital-card:last-child {
+  margin-bottom: 0;
+}
+
+.hospital-header {
+  margin-bottom: var(--spacing-sm, 8px);
+}
+
+.hospital-name-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 8px);
+  flex-wrap: wrap;
+}
+
+.hospital-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary, #1A1A1A);
+}
+
+[data-theme="dark"] .hospital-name {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+.korean-badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.hospital-name-vi {
+  font-size: 12px;
+  color: var(--color-text-tertiary, #999999);
+  margin-top: 2px;
+}
+
+.hospital-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs, 4px);
+  margin-bottom: var(--spacing-md, 12px);
+}
+
+.hospital-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm, 8px);
+}
+
+.hospital-phone {
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hospital-phone:hover {
+  opacity: 0.7;
+}
+
+.hospital-hours,
+.hospital-address,
+.hospital-note {
+  font-size: 13px;
+  color: var(--color-text-secondary, #666666);
+  flex: 1;
+}
+
+/* 병원 액션 버튼 */
+.hospital-actions {
+  display: flex;
+  gap: var(--spacing-sm, 8px);
+}
+
+.hospital-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs, 4px);
+  padding: var(--spacing-sm, 8px) var(--spacing-md, 12px);
+  border-radius: var(--radius-md, 16px);
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.hospital-button:hover {
+  opacity: 0.8;
+}
+
+.hospital-button-outline {
+  background-color: transparent !important;
+  border: 1px solid;
+}
+
+.hospital-button-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* 약국 액션 버튼 */
+.pharmacy-actions {
+  display: flex;
+  gap: var(--spacing-sm, 8px);
+}
+
+.pharmacy-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs, 4px);
+  padding: var(--spacing-sm, 8px);
+  border-radius: var(--radius-md, 16px);
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.pharmacy-button:hover {
+  opacity: 0.8;
+}
+
+.pharmacy-button-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* 커뮤니티 팁 박스 */
+.community-tip-box {
+  border-radius: var(--radius-md, 16px);
+  padding: var(--spacing-lg, 16px);
+  border-left: 3px solid;
+}
+
+.community-tip-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 8px);
+  margin-bottom: var(--spacing-sm, 8px);
+}
+
+.community-tip-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.community-tip-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-primary, #1A1A1A);
+  margin-bottom: var(--spacing-md, 12px);
+}
+
+[data-theme="dark"] .community-tip-text {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+.dasamo-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 8px);
+  padding: var(--spacing-sm, 8px);
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-sm, 8px);
+  margin-bottom: var(--spacing-sm, 8px);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+[data-theme="dark"] .dasamo-row {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.dasamo-row:hover {
+  opacity: 0.7;
+}
+
+.kakao-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: #FEE500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dasamo-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary, #1A1A1A);
+}
+
+[data-theme="dark"] .dasamo-name {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+.community-tip-subtext {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text-secondary, #666666);
+}
+
+/* 반응형 */
+@media (min-width: 768px) {
+  .emergency-page {
+    padding: var(--spacing-xl, 20px);
+  }
+  
+  .emergency-section {
+    padding: var(--spacing-xl, 20px);
+  }
+}

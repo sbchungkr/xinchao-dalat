@@ -5,6 +5,17 @@ import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import spotsData from "@/data/spots.json";
 
+const SPOT_IMAGES: Record<string, string> = {
+  "해변": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop",
+  "다리": "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&h=300&fit=crop",
+  "자연": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
+  "시장": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop",
+  "문화": "https://images.unsplash.com/photo-1528181304800-259b08848526?w=400&h=300&fit=crop",
+  "테마파크": "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=400&h=300&fit=crop",
+  "역사": "https://images.unsplash.com/photo-1548013146-72479768bada?w=400&h=300&fit=crop",
+  "default": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=400&h=300&fit=crop"
+};
+
 export default function Spots() {
   const { primaryColor } = useTheme();
   const [favorites, setFavorites] = useState<string[]>(() => {
@@ -46,12 +57,12 @@ export default function Spots() {
       />
 
       <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
-        <div className="flex gap-2 overflow-x-auto max-w-lg mx-auto scrollbar-hide">
+        <div className="flex flex-wrap gap-1.5 max-w-lg mx-auto justify-center">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className="flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors"
+              className="px-2 py-0.5 rounded-full text-sm font-medium transition-colors"
               style={{
                 backgroundColor: activeCategory === cat ? primaryColor : undefined,
                 color: activeCategory === cat ? "white" : "#666666"
@@ -73,21 +84,29 @@ export default function Spots() {
               className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden block hover-elevate active-elevate-2"
               data-testid={`card-spot-${spot.id}`}
             >
-              <div 
-                className="relative h-28"
-                style={{ background: `linear-gradient(135deg, ${primaryColor}30, ${primaryColor}15)` }}
-              >
+              <div className="relative h-28">
+                <img
+                  src={SPOT_IMAGES[spot.category] || SPOT_IMAGES["default"]}
+                  alt={spot.name}
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.style.display = 'none';
+                    target.parentElement!.style.background = `linear-gradient(135deg, ${primaryColor}30, ${primaryColor}15)`;
+                  }}
+                />
                 <button
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     toggleFavorite(spot.id, spot.name);
                   }}
-                  className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/80 dark:bg-black/50 flex items-center justify-center z-10"
+                  className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/30 flex items-center justify-center z-10"
                   data-testid={`button-favorite-${spot.id}`}
                 >
                   <Heart 
-                    className={`w-4 h-4 ${favorites.includes(spot.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
+                    className={`w-4 h-4 ${favorites.includes(spot.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white fill-transparent"}`}
+                    strokeWidth={1.5}
                   />
                 </button>
                 <div className="absolute bottom-2 left-2">
