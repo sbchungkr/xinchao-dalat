@@ -214,12 +214,14 @@ export default function Emergency() {
             <span className="pharmacy-button-text">전화하기</span>
           </button>
           <button className="pharmacy-button" style={{ backgroundColor: '#FEE500' }} onClick={() => handleOpenKakao(KOREAN_PHARMACY.kakaoId!)} data-testid="button-pharmacy-kakao">
-            <MessageCircle className="w-[14px] h-[14px] text-[#3C1E1E]" />
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#3C1E1E">
+              <path d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.91 5.35 4.72 6.74-.16.62-.63 2.32-.72 2.68-.12.46.17.45.36.33.15-.1 2.37-1.61 3.33-2.25.75.11 1.53.17 2.31.17 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+            </svg>
             <span className="pharmacy-button-text" style={{ color: '#3C1E1E' }}>카카오톡</span>
           </button>
-          <button className="pharmacy-button hospital-button-outline" style={{ borderColor: primaryColor }} onClick={() => handleOpenMap(KOREAN_PHARMACY.address!, KOREAN_PHARMACY.name)} data-testid="button-pharmacy-map">
-            <Map className="w-[14px] h-[14px]" style={{ color: primaryColor }} />
-            <span className="pharmacy-button-text" style={{ color: primaryColor }}>지도보기</span>
+          <button className="pharmacy-button" style={{ backgroundColor: primaryColor }} onClick={() => handleOpenMap(KOREAN_PHARMACY.address!, KOREAN_PHARMACY.name)} data-testid="button-pharmacy-map">
+            <Map className="w-[14px] h-[14px] text-white" />
+            <span className="pharmacy-button-text">지도보기</span>
           </button>
         </div>
       </div>
