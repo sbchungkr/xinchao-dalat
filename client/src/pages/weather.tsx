@@ -1,10 +1,10 @@
-import { Cloud, Shirt, Backpack, Lightbulb, Luggage, Sunrise, Sun, Sunset } from "lucide-react";
+import { Cloud, Lightbulb, Sunrise, Sun, Sunset } from "lucide-react";
 import { FiClock, FiDroplet, FiWind, FiRefreshCw } from "react-icons/fi";
 import { IoSunnyOutline, IoPartlySunnyOutline, IoCloudyOutline, IoCloudOutline, IoRainyOutline, IoSnowOutline, IoThunderstormOutline } from "react-icons/io5";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useWeather } from "@/hooks/useWeather";
-import { WeatherData, ForecastDay, WEATHER_ICON_COLORS, getLocalTime, WeatherIconName, getWeatherTips, analyzeWeeklyForecast } from "@/lib/weather-data";
+import { WeatherData, ForecastDay, WEATHER_ICON_COLORS, getLocalTime, WeatherIconName, getWeatherTips } from "@/lib/weather-data";
 
 interface WeatherIconProps {
   icon: WeatherIconName;
@@ -36,8 +36,6 @@ export default function Weather() {
   const danangData = weather.find(w => w.location === "다낭");
   const weatherTips = danangData ? getWeatherTips(danangData.temp, danangWeatherCode) : null;
   
-  // 7일 예보 기반 짐 체크리스트
-  const packingChecklist = danangForecast.length > 0 ? analyzeWeeklyForecast(danangForecast) : null;
 
   const renderCompactCard = (data: WeatherData, index: number) => (
     <div 
@@ -114,69 +112,25 @@ export default function Weather() {
     </div>
   );
 
-  const renderWeatherTips = () => {
-    if (!weatherTips) return null;
-    
-    return (
-      <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-weather-tips">
-        <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] block mb-3">다낭 날씨 복장 가이드</span>
-        
-        <div className="flex items-start gap-2 mb-3 p-3 rounded-xl" style={{ backgroundColor: `${primaryColor}15` }}>
-          <Lightbulb size={18} style={{ color: primaryColor }} className="mt-0.5 flex-shrink-0" />
-          <span className="text-sm font-medium" style={{ color: primaryColor }}>{weatherTips.advice}</span>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <div className="bg-[#F8F8F8] dark:bg-[#252525] rounded-xl p-3">
-            <div className="flex items-center gap-2 mb-2">
-              <Shirt size={16} style={{ color: primaryColor }} />
-              <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">추천 복장</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {weatherTips.outfit.map((item, index) => (
-                <span
-                  key={index}
-                  className="text-xs px-2 py-1 rounded-full bg-white dark:bg-[#353739] text-[#666666] dark:text-[#999999] border border-[#E0E0E0] dark:border-[#404244]"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-[#F8F8F8] dark:bg-[#252525] rounded-xl p-3">
-            <div className="flex items-center gap-2 mb-2">
-              <Backpack size={16} style={{ color: primaryColor }} />
-              <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">준비물</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {weatherTips.items.map((item, index) => (
-                <span
-                  key={index}
-                  className="text-xs px-2 py-1 rounded-full bg-white dark:bg-[#353739] text-[#666666] dark:text-[#999999] border border-[#E0E0E0] dark:border-[#404244]"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  };
-
   const renderTimeBasedOutfit = () => {
     if (!timeBasedOutfit) return null;
     
     return (
       <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-time-outfit">
-        <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] block mb-3">오늘 시간대별 복장</span>
+        <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] block mb-3">오늘 시간대별 복장 가이드</span>
+        
+        {weatherTips && (
+          <div className="flex items-start gap-2 mb-3 p-3 rounded-xl" style={{ backgroundColor: `${primaryColor}15` }}>
+            <Lightbulb size={18} style={{ color: primaryColor }} className="mt-0.5 flex-shrink-0" />
+            <span className="text-sm font-medium" style={{ color: primaryColor }}>{weatherTips.advice}</span>
+          </div>
+        )}
         
         <div className="grid grid-cols-3 gap-2">
-          <div className="bg-[#FFF8E7] dark:bg-[#3D3525] rounded-xl p-3 text-center">
+          <div className="bg-[#F8F8F8] dark:bg-[#252525] rounded-xl p-3 text-center">
             <div className="flex items-center justify-center gap-1 mb-1">
               <Sunrise size={14} className="text-[#F59E0B]" />
-              <span className="text-xs font-medium text-[#92700C] dark:text-[#F5D78E]">오전</span>
+              <span className="text-xs font-medium text-[#666666] dark:text-[#999999]">오전</span>
             </div>
             <div className="flex items-center justify-center mb-1">
               <WeatherIcon icon={timeBasedOutfit.morning.icon} size={20} />
@@ -185,10 +139,10 @@ export default function Weather() {
             <span className="text-xs text-[#666666] dark:text-[#999999] leading-tight block">{timeBasedOutfit.morning.outfit}</span>
           </div>
           
-          <div className="bg-[#FFF0E6] dark:bg-[#3D2D25] rounded-xl p-3 text-center">
+          <div className="bg-[#F8F8F8] dark:bg-[#252525] rounded-xl p-3 text-center">
             <div className="flex items-center justify-center gap-1 mb-1">
               <Sun size={14} className="text-[#FF6B00]" />
-              <span className="text-xs font-medium text-[#9A4A00] dark:text-[#FFB380]">오후</span>
+              <span className="text-xs font-medium text-[#666666] dark:text-[#999999]">오후</span>
             </div>
             <div className="flex items-center justify-center mb-1">
               <WeatherIcon icon={timeBasedOutfit.afternoon.icon} size={20} />
@@ -197,68 +151,16 @@ export default function Weather() {
             <span className="text-xs text-[#666666] dark:text-[#999999] leading-tight block">{timeBasedOutfit.afternoon.outfit}</span>
           </div>
           
-          <div className="bg-[#F0F0FF] dark:bg-[#2D2D3D] rounded-xl p-3 text-center">
+          <div className="bg-[#F8F8F8] dark:bg-[#252525] rounded-xl p-3 text-center">
             <div className="flex items-center justify-center gap-1 mb-1">
               <Sunset size={14} className="text-[#6366F1]" />
-              <span className="text-xs font-medium text-[#4338CA] dark:text-[#A5B4FC]">저녁</span>
+              <span className="text-xs font-medium text-[#666666] dark:text-[#999999]">저녁</span>
             </div>
             <div className="flex items-center justify-center mb-1">
               <WeatherIcon icon={timeBasedOutfit.evening.icon} size={20} />
               <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] ml-1">{timeBasedOutfit.evening.temp}°</span>
             </div>
             <span className="text-xs text-[#666666] dark:text-[#999999] leading-tight block">{timeBasedOutfit.evening.outfit}</span>
-          </div>
-        </div>
-      </div>
-    );
-  };
-
-  const renderPackingChecklist = () => {
-    if (!packingChecklist) return null;
-    
-    return (
-      <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-packing">
-        <div className="flex items-center gap-2 mb-3">
-          <Luggage size={18} style={{ color: primaryColor }} />
-          <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">7일 여행 짐 체크리스트</span>
-        </div>
-        
-        <div className="flex items-start gap-2 mb-3 p-3 rounded-xl" style={{ backgroundColor: `${primaryColor}15` }}>
-          <Lightbulb size={16} style={{ color: primaryColor }} className="mt-0.5 flex-shrink-0" />
-          <span className="text-sm font-medium" style={{ color: primaryColor }}>{packingChecklist.summary}</span>
-        </div>
-        
-        <div className="grid grid-cols-3 gap-2 mb-3">
-          <div className="bg-[#F8F8F8] dark:bg-[#252525] rounded-lg p-2 text-center">
-            <span className="text-xs text-[#666666] dark:text-[#999999] block">평균 기온</span>
-            <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{packingChecklist.avgTemp}°</span>
-          </div>
-          <div className="bg-[#F8F8F8] dark:bg-[#252525] rounded-lg p-2 text-center">
-            <span className="text-xs text-[#666666] dark:text-[#999999] block">최고/최저</span>
-            <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{packingChecklist.maxTemp}°/{packingChecklist.minTemp}°</span>
-          </div>
-          <div className="bg-[#F8F8F8] dark:bg-[#252525] rounded-lg p-2 text-center">
-            <span className="text-xs text-[#666666] dark:text-[#999999] block">비 오는 날</span>
-            <span className="text-lg font-bold" style={{ color: packingChecklist.rainyDays > 0 ? '#3B82F6' : '#1A1A1A' }}>{packingChecklist.rainyDays}일</span>
-          </div>
-        </div>
-        
-        <div>
-          <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] block mb-2">필수 준비물</span>
-          <div className="flex flex-wrap gap-1.5">
-            {packingChecklist.essentials.map((item, index) => (
-              <span
-                key={index}
-                className="text-xs px-2.5 py-1.5 rounded-full border"
-                style={{ 
-                  backgroundColor: `${primaryColor}10`,
-                  borderColor: `${primaryColor}30`,
-                  color: primaryColor
-                }}
-              >
-                {item}
-              </span>
-            ))}
           </div>
         </div>
       </div>
@@ -300,7 +202,7 @@ export default function Weather() {
       />
       <div className="px-4 py-4 max-w-lg mx-auto">
         <div className="flex justify-between items-center mb-4">
-          <span className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">날씨 비교</span>
+          <span className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">실시간 날씨 정보</span>
           <button
             className="w-10 h-10 rounded-full flex items-center justify-center transition-opacity"
             onClick={refetch}
@@ -345,8 +247,6 @@ export default function Weather() {
             </div>
             {danangData && renderDanangCard(danangData)}
             {renderTimeBasedOutfit()}
-            {renderWeatherTips()}
-            {renderPackingChecklist()}
             {danangForecast.length > 0 && renderForecastSection()}
           </>
         )}
