@@ -291,7 +291,7 @@ export default function Emergency() {
 
   const renderCommunityTip = () => (
     <div className="emergency-section">
-      <div className="community-tip-box" style={{ backgroundColor: '#E8F4FD', borderColor: primaryColor, border: `1px solid ${primaryColor}` }}>
+      <div className="community-tip-box">
         <div className="community-tip-header">
           <div className="info-icon-inverted" style={{ backgroundColor: primaryColor }}>
             <span className="text-white font-bold text-sm">i</span>
