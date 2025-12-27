@@ -219,9 +219,9 @@ export default function Emergency() {
             </svg>
             <span className="pharmacy-button-text" style={{ color: '#3C1E1E' }}>카카오톡</span>
           </button>
-          <button className="pharmacy-button" style={{ backgroundColor: primaryColor }} onClick={() => handleOpenMap(KOREAN_PHARMACY.address!, KOREAN_PHARMACY.name)} data-testid="button-pharmacy-map">
-            <Map className="w-[14px] h-[14px] text-white" />
-            <span className="pharmacy-button-text">지도보기</span>
+          <button className="pharmacy-button hospital-button-outline" style={{ borderColor: primaryColor }} onClick={() => handleOpenMap(KOREAN_PHARMACY.address!, KOREAN_PHARMACY.name)} data-testid="button-pharmacy-map">
+            <Map className="w-[14px] h-[14px]" style={{ color: primaryColor }} />
+            <span className="pharmacy-button-text" style={{ color: primaryColor }}>지도보기</span>
           </button>
         </div>
       </div>
