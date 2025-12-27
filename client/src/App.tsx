@@ -36,8 +36,8 @@ function Routes() {
       <Route path="/settings" component={Settings} />
       <Route path="/spots" component={Spots} />
       <Route path="/spots/:id" component={SpotDetail} />
-      <Route path="/places" component={Places} />
       <Route path="/places/:id" component={PlaceDetail} />
+      <Route path="/places" component={Places} />
       <Route path="/checklist" component={Checklist} />
       <Route path="/phrases" component={Phrases} />
       <Route path="/travel-tips" component={TravelTips} />
