@@ -95,6 +95,26 @@ export function useWeather(): UseWeatherReturn {
 
       const results = await Promise.all(weatherPromises);
 
+      // 현재 위치 역지오코딩 (병렬로 처리)
+      let currentLocationName = "현재 위치";
+      let currentLocationCountry = "";
+      
+      const currentLocIndex = locations.findIndex(l => l.name === "현재 위치");
+      if (currentLocIndex >= 0 && userLocation) {
+        try {
+          const geoResponse = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${userLocation.lat}&lon=${userLocation.lon}&accept-language=ko`
+          );
+          if (geoResponse.ok) {
+            const geoData = await geoResponse.json();
+            currentLocationName = geoData.address?.city || geoData.address?.town || geoData.address?.county || "현재 위치";
+            currentLocationCountry = geoData.address?.country || "";
+          }
+        } catch {
+          // 역지오코딩 실패 시 기본값 유지
+        }
+      }
+
       // 결과 처리
       const weatherData: WeatherData[] = [];
       let forecastDays: ForecastDay[] = [];
@@ -103,6 +123,10 @@ export function useWeather(): UseWeatherReturn {
         const loc = locations[index];
         const current = data.current;
         const { condition, icon } = getWeatherCondition(current.weather_code);
+        
+        // 현재 위치인 경우 역지오코딩 결과 사용
+        const locationName = loc.name === "현재 위치" ? currentLocationName : loc.name;
+        const countryName = loc.name === "현재 위치" ? currentLocationCountry : loc.country;
 
         // 다낭 날씨 코드 저장 및 예보 처리
         if (loc.name === "다낭") {
@@ -164,8 +188,8 @@ export function useWeather(): UseWeatherReturn {
         }
 
         weatherData.push({
-          location: loc.name,
-          country: loc.country,
+          location: locationName,
+          country: countryName,
           temp: Math.round(current.temperature_2m),
           condition,
           humidity: current.relative_humidity_2m,
