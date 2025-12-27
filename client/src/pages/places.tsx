@@ -5,6 +5,20 @@ import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
 
+const SAMPLE_IMAGES: Record<string, string> = {
+  "마사지": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&h=300&fit=crop",
+  "식당": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop",
+  "호텔": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=300&fit=crop",
+  "카페": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400&h=300&fit=crop",
+  "쇼핑": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=400&h=300&fit=crop",
+  "아파트": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=300&fit=crop",
+  "약국": "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=400&h=300&fit=crop",
+  "바이크렌탈": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop",
+  "클럽": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?w=400&h=300&fit=crop",
+  "주점": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=400&h=300&fit=crop",
+  "마트": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=400&h=300&fit=crop",
+};
+
 export default function Places() {
   const { primaryColor } = useTheme();
   const [favorites, setFavorites] = useState<string[]>(() => {
@@ -48,12 +62,12 @@ export default function Places() {
       />
 
       <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
-        <div className="flex gap-2 overflow-x-auto max-w-lg mx-auto scrollbar-hide">
+        <div className="flex flex-wrap gap-2 max-w-lg mx-auto justify-center">
           {placesData.categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className="flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors"
+              className="px-3 py-1.5 rounded-full text-sm font-medium transition-colors"
               style={{
                 backgroundColor: activeCategory === cat ? primaryColor : undefined,
                 color: activeCategory === cat ? "white" : "#666666"
@@ -75,12 +89,16 @@ export default function Places() {
               data-testid={`card-place-${place.id}`}
             >
               <div className="relative">
-                <div 
-                  className="w-full aspect-[4/3] flex items-center justify-center"
-                  style={{ backgroundColor: `${primaryColor}20` }}
-                >
-                  <Building2 className="w-10 h-10" style={{ color: primaryColor }} />
-                </div>
+                <img
+                  src={SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["마사지"]}
+                  alt={place.name}
+                  className="w-full aspect-[4/3] object-cover"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.style.display = 'none';
+                    target.parentElement!.style.backgroundColor = `${primaryColor}20`;
+                  }}
+                />
                 <button
                   onClick={(e) => toggleFavorite(e, place.id, place.name)}
                   className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/80 dark:bg-black/40 flex items-center justify-center shadow-sm"

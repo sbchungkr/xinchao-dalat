@@ -27,6 +27,20 @@ interface PlaceDetail {
   priceListTitle?: string;
 }
 
+const SAMPLE_IMAGES: Record<string, string> = {
+  "마사지": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&h=400&fit=crop",
+  "식당": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&h=400&fit=crop",
+  "호텔": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=400&fit=crop",
+  "카페": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&h=400&fit=crop",
+  "쇼핑": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=800&h=400&fit=crop",
+  "아파트": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=400&fit=crop",
+  "약국": "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=800&h=400&fit=crop",
+  "바이크렌탈": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop",
+  "클럽": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?w=800&h=400&fit=crop",
+  "주점": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&h=400&fit=crop",
+  "마트": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=800&h=400&fit=crop",
+};
+
 export default function PlaceDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [, setLocation] = useLocation();
@@ -35,6 +49,7 @@ export default function PlaceDetailPage() {
   const [isFavorite, setIsFavorite] = useState(false);
   
   const place: PlaceDetail | undefined = id ? (placesDetailData as Record<string, PlaceDetail>)[id] : undefined;
+  const heroImage = place ? SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["마사지"] : "";
 
   useEffect(() => {
     if (id) {
@@ -109,17 +124,14 @@ export default function PlaceDetailPage() {
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-24">
       <div className="relative h-[220px] md:h-[300px]">
-        <div 
-          className="w-full h-full flex items-center justify-center"
-          style={{ backgroundColor: `${primaryColor}30` }}
-        >
-          <div 
-            className="w-24 h-24 rounded-full flex items-center justify-center"
-            style={{ backgroundColor: `${primaryColor}50` }}
-          >
-            <MapPin className="w-12 h-12" style={{ color: primaryColor }} />
-          </div>
-        </div>
+        <img
+          src={heroImage}
+          alt={place.name}
+          className="w-full h-full object-cover"
+          onError={(e) => {
+            (e.target as HTMLImageElement).style.display = 'none';
+          }}
+        />
 
         <button 
           onClick={goBack}
