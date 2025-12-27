@@ -10,6 +10,8 @@ import {
   getWeatherCondition,
   getDayName,
   LocationConfig,
+  TimeBasedOutfit,
+  getTimeBasedOutfit,
 } from '@/lib/weather-data';
 
 interface UseWeatherReturn {
@@ -19,6 +21,7 @@ interface UseWeatherReturn {
   error: string | null;
   currentTime: Date;
   danangWeatherCode: number;
+  timeBasedOutfit: TimeBasedOutfit | null;
   refetch: () => Promise<void>;
 }
 
@@ -29,6 +32,7 @@ export function useWeather(): UseWeatherReturn {
   const [error, setError] = useState<string | null>(null);
   const [currentTime, setCurrentTime] = useState<Date>(new Date());
   const [danangWeatherCode, setDanangWeatherCode] = useState<number>(0);
+  const [timeBasedOutfit, setTimeBasedOutfit] = useState<TimeBasedOutfit | null>(null);
   const [userLocation, setUserLocation] = useState<{ lat: number; lon: number } | null>(null);
 
   // 1초마다 현재 시간 업데이트
@@ -134,10 +138,10 @@ export function useWeather(): UseWeatherReturn {
         });
       }
 
-      // 다낭 7일 예보 조회
+      // 다낭 7일 예보 및 시간별 데이터 조회
       const danangLoc = LOCATIONS.find(l => l.name === "다낭")!;
       const forecastResponse = await fetch(
-        `${OPEN_METEO_API}?latitude=${danangLoc.lat}&longitude=${danangLoc.lon}&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7`
+        `${OPEN_METEO_API}?latitude=${danangLoc.lat}&longitude=${danangLoc.lon}&daily=temperature_2m_max,temperature_2m_min,weather_code&hourly=temperature_2m,weather_code&timezone=auto&forecast_days=7`
       );
       
       if (!forecastResponse.ok) {
@@ -146,7 +150,9 @@ export function useWeather(): UseWeatherReturn {
       
       const forecastData = await forecastResponse.json();
       const daily = forecastData.daily;
+      const hourly = forecastData.hourly;
 
+      // 7일 예보 생성
       const forecastDays: ForecastDay[] = daily.time.map((date: string, index: number) => {
         const { condition, icon } = getWeatherCondition(daily.weather_code[index]);
         return {
@@ -158,6 +164,48 @@ export function useWeather(): UseWeatherReturn {
           condition,
         };
       });
+
+      // 오늘 시간대별 복장 추천 생성 (오전 9시, 오후 2시, 저녁 7시 기준)
+      if (hourly && hourly.time && hourly.temperature_2m && hourly.time.length > 0) {
+        // Open-Meteo가 반환하는 첫 번째 hourly 시간에서 날짜 추출 (현지 시간 기준)
+        const firstHourlyTime = hourly.time[0]; // 예: "2024-12-27T00:00"
+        const todayStr = firstHourlyTime.split('T')[0];
+        
+        const findHourIndex = (hour: number): number => {
+          const targetTime = `${todayStr}T${hour.toString().padStart(2, '0')}:00`;
+          return hourly.time.findIndex((t: string) => t === targetTime);
+        };
+        
+        const morningIdx = findHourIndex(9);
+        const afternoonIdx = findHourIndex(14);
+        const eveningIdx = findHourIndex(19);
+        
+        if (morningIdx >= 0 && afternoonIdx >= 0 && eveningIdx >= 0) {
+          const outfit = getTimeBasedOutfit(
+            hourly.temperature_2m[morningIdx],
+            hourly.weather_code[morningIdx],
+            hourly.temperature_2m[afternoonIdx],
+            hourly.weather_code[afternoonIdx],
+            hourly.temperature_2m[eveningIdx],
+            hourly.weather_code[eveningIdx]
+          );
+          setTimeBasedOutfit(outfit);
+        } else {
+          // Fallback: 오늘 daily 데이터로 대체
+          const todayForecast = forecastDays[0];
+          if (todayForecast) {
+            const fallbackOutfit = getTimeBasedOutfit(
+              todayForecast.tempMin + 2, // 오전은 최저 + 2도
+              daily.weather_code[0],
+              todayForecast.tempMax, // 오후는 최고 기온
+              daily.weather_code[0],
+              (todayForecast.tempMax + todayForecast.tempMin) / 2, // 저녁은 평균
+              daily.weather_code[0]
+            );
+            setTimeBasedOutfit(fallbackOutfit);
+          }
+        }
+      }
 
       setDanangForecast(forecastDays);
       setWeather(weatherData);
@@ -183,6 +231,7 @@ export function useWeather(): UseWeatherReturn {
     error,
     currentTime,
     danangWeatherCode,
+    timeBasedOutfit,
     refetch: fetchWeatherData,
   };
 }

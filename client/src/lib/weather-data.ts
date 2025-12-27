@@ -52,6 +52,147 @@ export interface WeatherTip {
   advice: string;
 }
 
+// 시간대별 복장 추천
+export interface TimeBasedOutfit {
+  morning: { temp: number; outfit: string; icon: WeatherIconName };
+  afternoon: { temp: number; outfit: string; icon: WeatherIconName };
+  evening: { temp: number; outfit: string; icon: WeatherIconName };
+}
+
+// 7일 여행 짐 체크리스트
+export interface PackingChecklist {
+  rainyDays: number;
+  hotDays: number;
+  coolDays: number;
+  avgTemp: number;
+  maxTemp: number;
+  minTemp: number;
+  essentials: string[];
+  summary: string;
+}
+
+// 7일 예보 분석하여 짐 체크리스트 생성
+export const analyzeWeeklyForecast = (forecast: ForecastDay[]): PackingChecklist => {
+  let rainyDays = 0;
+  let hotDays = 0;
+  let coolDays = 0;
+  let totalTemp = 0;
+  let maxTemp = -100;
+  let minTemp = 100;
+  
+  forecast.forEach(day => {
+    const avgDayTemp = (day.tempMax + day.tempMin) / 2;
+    totalTemp += avgDayTemp;
+    
+    if (day.tempMax > maxTemp) maxTemp = day.tempMax;
+    if (day.tempMin < minTemp) minTemp = day.tempMin;
+    
+    // 비 오는 날 (rainy, thunderstorm 아이콘)
+    if (day.icon === "rainy-outline" || day.icon === "thunderstorm-outline") {
+      rainyDays++;
+    }
+    
+    // 더운 날 (30도 이상)
+    if (day.tempMax >= 30) {
+      hotDays++;
+    }
+    
+    // 선선한 날 (최저 22도 이하)
+    if (day.tempMin <= 22) {
+      coolDays++;
+    }
+  });
+  
+  const avgTemp = Math.round(totalTemp / forecast.length);
+  const essentials: string[] = [];
+  
+  // 필수 준비물 결정
+  if (rainyDays > 0) {
+    essentials.push(`우산 (비 ${rainyDays}일)`);
+  }
+  if (hotDays >= 3) {
+    essentials.push("선크림 SPF50+ (2개)");
+    essentials.push("선글라스");
+    essentials.push("모자");
+  } else if (hotDays > 0) {
+    essentials.push("선크림");
+  }
+  if (coolDays > 0) {
+    essentials.push("얇은 겉옷");
+  }
+  if (maxTemp >= 28) {
+    essentials.push("휴대용 선풍기");
+  }
+  if (minTemp <= 20) {
+    essentials.push("가디건/재킷");
+  }
+  
+  // 기본 필수품
+  essentials.push("물병");
+  essentials.push("손수건/물티슈");
+  
+  // 요약 생성
+  let summary = "";
+  if (rainyDays === 0 && hotDays >= 5) {
+    summary = "맑고 더운 날씨가 계속돼요. 자외선 차단 필수!";
+  } else if (rainyDays >= 3) {
+    summary = "비 오는 날이 많아요. 방수용품 챙기세요!";
+  } else if (rainyDays > 0 && hotDays > 0) {
+    summary = "덥지만 비도 와요. 가벼운 옷 + 우산 준비!";
+  } else if (coolDays >= 3) {
+    summary = "선선한 날이 많아요. 겉옷 꼭 챙기세요!";
+  } else {
+    summary = "다양한 날씨예요. 여벌 옷 준비하세요!";
+  }
+  
+  return {
+    rainyDays,
+    hotDays,
+    coolDays,
+    avgTemp,
+    maxTemp,
+    minTemp,
+    essentials,
+    summary
+  };
+};
+
+// 시간대별 온도로 복장 추천 생성
+export const getTimeBasedOutfit = (
+  morningTemp: number,
+  morningCode: number,
+  afternoonTemp: number,
+  afternoonCode: number,
+  eveningTemp: number,
+  eveningCode: number
+): TimeBasedOutfit => {
+  const getOutfitText = (temp: number): string => {
+    if (temp >= 30) return "반팔 + 반바지, 시원하게!";
+    if (temp >= 26) return "반팔 + 편한 바지";
+    if (temp >= 22) return "얇은 긴팔 or 반팔";
+    if (temp >= 18) return "긴팔 + 얇은 겉옷";
+    return "긴팔 + 재킷/가디건";
+  };
+  
+  return {
+    morning: {
+      temp: Math.round(morningTemp),
+      outfit: getOutfitText(morningTemp),
+      icon: getWeatherCondition(morningCode).icon
+    },
+    afternoon: {
+      temp: Math.round(afternoonTemp),
+      outfit: getOutfitText(afternoonTemp),
+      icon: getWeatherCondition(afternoonCode).icon
+    },
+    evening: {
+      temp: Math.round(eveningTemp),
+      outfit: getOutfitText(eveningTemp),
+      icon: getWeatherCondition(eveningCode).icon
+    }
+  };
+};
+
 export const getWeatherTips = (temp: number, weatherCode: number): WeatherTip => {
   // 더운 날씨 (28도 이상)
   if (temp >= 28) {
