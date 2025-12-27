@@ -1,0 +1,165 @@
+/* SmartGuide DaNang v2.0 - 상황별 표현 페이지 스타일 */
+/* React + Vite 웹앱용 */
+
+.phrases-page {
+  min-height: 100vh;
+  background-color: var(--color-background-secondary, #F0F0F0);
+  font-family: var(--font-family-sans, 'Noto Sans KR', sans-serif);
+}
+
+[data-theme="dark"] .phrases-page {
+  background-color: var(--color-background-secondary, #353739);
+}
+
+/* 헤더 카드 */
+.phrases-header-card {
+  padding: var(--spacing-xl, 20px);
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.header-icon-container {
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-md, 12px);
+}
+
+.phrases-header-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: var(--spacing-xs, 4px);
+}
+
+.phrases-header-subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 뒤로가기 버튼 */
+.phrases-back-button {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.phrases-back-button:hover {
+  opacity: 0.8;
+}
+
+/* 표현 리스트 */
+.phrases-list {
+  padding: var(--spacing-lg, 16px);
+}
+
+.phrase-card {
+  background-color: var(--color-background-root, #FFFFFF);
+  border-radius: var(--radius-md, 16px);
+  padding: var(--spacing-lg, 16px);
+  margin-bottom: var(--spacing-md, 12px);
+  box-shadow: var(--shadow-card, 0px 2px 4px rgba(0, 0, 0, 0.08));
+}
+
+[data-theme="dark"] .phrase-card {
+  background-color: var(--color-background-root, #1A1A1A);
+}
+
+.phrase-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md, 12px);
+  margin-bottom: var(--spacing-md, 12px);
+}
+
+.number-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.number-text {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.korean-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary, #1A1A1A);
+  flex: 1;
+}
+
+[data-theme="dark"] .korean-text {
+  color: var(--color-text-primary, #ECEDEE);
+}
+
+/* 번역 섹션 */
+.translation-section {
+  padding-left: 40px;
+}
+
+.vietnamese-text {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: var(--spacing-xs, 4px);
+}
+
+.pronunciation-text {
+  font-size: 13px;
+  color: var(--color-text-tertiary, #999999);
+}
+
+/* 액션 버튼 */
+.phrase-actions {
+  display: flex;
+  gap: var(--spacing-sm, 8px);
+  margin-top: var(--spacing-md, 12px);
+  padding-left: 40px;
+}
+
+.phrase-action-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.phrase-action-button:hover {
+  opacity: 0.7;
+}
+
+/* 반응형 */
+@media (min-width: 768px) {
+  .phrases-page {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .phrases-list {
+    padding: var(--spacing-xl, 20px);
+  }
+}

@@ -1,138 +1,330 @@
 import { useState } from "react";
-import { Languages, ArrowRightLeft, Copy, Check, Volume2, MessageSquare } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { PageHeader } from "@/components/page-header";
+import { 
+  ArrowLeft, 
+  RefreshCw, 
+  XCircle, 
+  Mic, 
+  Volume2,
+  Plane,
+  Home,
+  UtensilsCrossed,
+  Coffee,
+  Heart,
+  ShoppingBag,
+  Car,
+  Camera,
+  AlertCircle,
+  Copy
+} from "lucide-react";
+import { SiApple, SiGoogletranslate } from "react-icons/si";
 import { useTheme } from "@/components/theme-provider";
+import { useTranslator } from "@/hooks/use-translator";
+import { CATEGORIES, PHRASES_BY_CATEGORY, getCategoryInfo, type PhraseCategory } from "@/lib/translator-data";
 import { Link } from "wouter";
+
+const categoryIcons: Record<string, typeof Plane> = {
+  "plane": Plane,
+  "home": Home,
+  "utensils": UtensilsCrossed,
+  "coffee": Coffee,
+  "heart": Heart,
+  "shopping-bag": ShoppingBag,
+  "car": Car,
+  "camera": Camera,
+  "alert-circle": AlertCircle,
+};
 
 export default function Translator() {
   const { primaryColor } = useTheme();
-  const [inputText, setInputText] = useState("");
-  const [copied, setCopied] = useState(false);
-  const [isKoreanToVietnamese, setIsKoreanToVietnamese] = useState(true);
+  const [selectedCategory, setSelectedCategory] = useState<PhraseCategory | null>(null);
+  const {
+    inputText,
+    translatedText,
+    isTranslating,
+    fromLang,
+    setInputText,
+    translate,
+    swapLanguages,
+    clearInput,
+  } = useTranslator();
 
-  const handleCopy = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const openApp = (url: string) => {
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  const toggleLanguage = () => {
-    setIsKoreanToVietnamese(!isKoreanToVietnamese);
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text).catch(err => {
+      console.error('복사 실패:', err);
+    });
   };
 
-  const quickPhrases = [
-    { ko: "안녕하세요", vi: "Xin chào" },
-    { ko: "감사합니다", vi: "Cảm ơn" },
-    { ko: "얼마예요?", vi: "Bao nhiêu?" },
-    { ko: "맛있어요", vi: "Ngon quá" },
-    { ko: "화장실 어디예요?", vi: "Nhà vệ sinh ở đâu?" }
-  ];
+  if (selectedCategory) {
+    const phrases = PHRASES_BY_CATEGORY[selectedCategory] || [];
+    const categoryInfo = getCategoryInfo(selectedCategory);
+    const IconComponent = categoryInfo ? categoryIcons[categoryInfo.icon] || AlertCircle : AlertCircle;
+
+    return (
+      <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
+        <div 
+          className="relative px-5 py-5 text-center text-white"
+          style={{ backgroundColor: primaryColor }}
+        >
+          <button 
+            onClick={() => setSelectedCategory(null)}
+            className="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/20 flex items-center justify-center"
+            data-testid="button-back-phrases"
+          >
+            <ArrowLeft className="w-6 h-6 text-white" />
+          </button>
+          <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-3">
+            <IconComponent className="w-7 h-7 text-white" />
+          </div>
+          <h1 className="text-xl font-bold text-white mb-1">
+            {categoryInfo?.title || '표현'}에서 자주 쓰는 표현
+          </h1>
+          <p className="text-sm text-white/80">{phrases.length}개의 표현</p>
+        </div>
+
+        <div className="p-4">
+          {phrases.map((phrase, index) => (
+            <div 
+              key={index} 
+              className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
+            >
+              <div className="flex items-center gap-3 mb-3">
+                <div 
+                  className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
+                  style={{ backgroundColor: `${primaryColor}15` }}
+                >
+                  <span className="text-sm font-bold" style={{ color: primaryColor }}>
+                    {index + 1}
+                  </span>
+                </div>
+                <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] flex-1">
+                  {phrase.korean}
+                </span>
+              </div>
+              <div className="pl-10">
+                <div className="text-[15px] font-medium mb-1" style={{ color: primaryColor }}>
+                  {phrase.vietnamese}
+                </div>
+                <div className="text-sm text-[#999999]">{phrase.pronunciation}</div>
+              </div>
+              <div className="flex gap-2 mt-3 pl-10">
+                <button
+                  className="w-9 h-9 rounded-full flex items-center justify-center"
+                  style={{ backgroundColor: `${primaryColor}15` }}
+                  onClick={() => copyToClipboard(phrase.vietnamese)}
+                  data-testid={`button-copy-${index}`}
+                >
+                  <Copy className="w-[18px] h-[18px]" style={{ color: primaryColor }} />
+                </button>
+                <button
+                  className="w-9 h-9 rounded-full flex items-center justify-center"
+                  style={{ backgroundColor: `${primaryColor}15` }}
+                  data-testid={`button-speak-${index}`}
+                >
+                  <Volume2 className="w-[18px] h-[18px]" style={{ color: primaryColor }} />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <PageHeader 
-        title="번역 & 통역"
-        subtitle="한국어 ↔ 베트남어 번역"
-        icon={Languages}
-      />
+    <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
+      <header 
+        className="px-4 py-3 flex items-center gap-3"
+        style={{ backgroundColor: primaryColor }}
+      >
+        <Link href="/">
+          <button 
+            className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center"
+            data-testid="button-back"
+          >
+            <ArrowLeft className="w-6 h-6 text-white" />
+          </button>
+        </Link>
+        <div>
+          <h1 className="text-lg font-bold text-white">번역 & 통역</h1>
+          <p className="text-xs text-white/80">한국어 ↔ 베트남어</p>
+        </div>
+      </header>
 
-      <main className="px-4 py-4 max-w-lg mx-auto">
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden mb-4">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#E0E0E0] dark:border-[#404244]">
-            <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
-              {isKoreanToVietnamese ? "한국어" : "Tiếng Việt"}
-            </span>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleLanguage}
-              style={{ color: primaryColor }}
-              data-testid="button-toggle-language"
+      <main className="p-4">
+        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">이미지 번역</h2>
+        <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 mb-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
+          <div className="flex justify-between gap-2">
+            <button
+              className="flex-1 flex flex-col items-center p-3 rounded-2xl bg-[#F5F5F5] dark:bg-[#2A2A2A]"
+              onClick={() => openApp("https://support.apple.com/ko-kr/HT212630")}
+              data-testid="button-live-text"
             >
-              <ArrowRightLeft className="w-5 h-5" />
-            </Button>
-            <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
-              {isKoreanToVietnamese ? "Tiếng Việt" : "한국어"}
-            </span>
+              <div 
+                className="w-11 h-11 rounded-xl flex items-center justify-center mb-1"
+                style={{ backgroundColor: primaryColor }}
+              >
+                <SiApple className="w-[22px] h-[22px] text-white" />
+              </div>
+              <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center">라이브 텍스트</span>
+            </button>
+
+            <button
+              className="flex-1 flex flex-col items-center p-3 rounded-2xl bg-[#F5F5F5] dark:bg-[#2A2A2A]"
+              onClick={() => openApp("https://translate.google.com/?sl=vi&tl=ko&op=camera")}
+              data-testid="button-google-translate"
+            >
+              <div 
+                className="w-11 h-11 rounded-xl flex items-center justify-center mb-1"
+                style={{ backgroundColor: primaryColor }}
+              >
+                <SiGoogletranslate className="w-[22px] h-[22px] text-white" />
+              </div>
+              <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center">구글 번역</span>
+            </button>
+
+            <button
+              className="flex-1 flex flex-col items-center p-3 rounded-2xl bg-[#F5F5F5] dark:bg-[#2A2A2A]"
+              onClick={() => openApp("https://papago.naver.com/")}
+              data-testid="button-papago"
+            >
+              <div 
+                className="w-11 h-11 rounded-xl flex items-center justify-center mb-1"
+                style={{ backgroundColor: primaryColor }}
+              >
+                <span className="text-xl font-bold text-white">P</span>
+              </div>
+              <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center">파파고</span>
+            </button>
+          </div>
+        </div>
+
+        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">텍스트 번역</h2>
+        <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-5 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex-1 text-center">
+              <span className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                {fromLang === "ko" ? "한국어" : "베트남어"}
+              </span>
+            </div>
+            <button
+              className="w-10 h-10 rounded-full flex items-center justify-center"
+              style={{ backgroundColor: `${primaryColor}15` }}
+              onClick={swapLanguages}
+              data-testid="button-swap-languages"
+            >
+              <RefreshCw className="w-5 h-5" style={{ color: primaryColor }} />
+            </button>
+            <div className="flex-1 text-center">
+              <span className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                {fromLang === "ko" ? "베트남어" : "한국어"}
+              </span>
+            </div>
           </div>
 
-          <div className="p-4">
-            <Textarea
-              placeholder={isKoreanToVietnamese ? "번역할 텍스트를 입력하세요..." : "Nhập văn bản để dịch..."}
+          <div className="mb-4">
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-[13px] text-[#666666] dark:text-[#999999]">
+                {fromLang === "ko" ? "한국어 입력" : "베트남어 입력"}
+              </span>
+              {inputText.length > 0 && (
+                <button onClick={clearInput} className="p-1" data-testid="button-clear-input">
+                  <XCircle className="w-5 h-5 text-[#999999]" />
+                </button>
+              )}
+            </div>
+            <textarea
+              className="w-full min-h-[100px] bg-[#F8F9FA] dark:bg-[#2A2A2A] rounded-2xl p-4 text-lg text-[#1A1A1A] dark:text-[#ECEDEE] border-none resize-y font-[inherit] placeholder:text-[#999999]"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              className="min-h-[120px] border-0 resize-none text-base focus-visible:ring-0 bg-transparent"
+              placeholder={fromLang === "ko" ? "안녕하세요" : "Xin chào"}
+              maxLength={500}
               data-testid="textarea-input"
             />
-          </div>
-
-          {inputText && (
-            <>
-              <div className="border-t border-[#E0E0E0] dark:border-[#404244]" />
-              <div className="p-4 bg-[#F8F9FA] dark:bg-[#353739]">
-                <div className="flex items-start justify-between gap-2">
-                  <p className="text-base text-[#1A1A1A] dark:text-[#ECEDEE]" data-testid="text-translation">
-                    {isKoreanToVietnamese 
-                      ? "Xin chào! (번역 API 연동 필요)"
-                      : "안녕하세요! (번역 API 연동 필요)"
-                    }
-                  </p>
-                  <div className="flex gap-1">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8"
-                      style={{ color: primaryColor }}
-                    >
-                      <Volume2 className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8"
-                      onClick={() => handleCopy("Xin chào!")}
-                      style={{ color: primaryColor }}
-                    >
-                      {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </>
-          )}
-        </div>
-
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] mb-4">
-          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-            <MessageSquare className="w-4 h-4" style={{ color: primaryColor }} />
-            자주 쓰는 표현
-          </h3>
-          <div className="space-y-2">
-            {quickPhrases.map((phrase, idx) => (
+            <div className="flex items-center gap-3 mt-3">
               <button
-                key={idx}
-                onClick={() => setInputText(phrase.ko)}
-                className="w-full flex items-center justify-between p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl text-left hover:bg-[#EFEFEF] dark:hover:bg-[#404244] transition-colors"
-                data-testid={`phrase-${idx}`}
+                className="w-11 h-11 rounded-full flex items-center justify-center"
+                style={{ backgroundColor: `${primaryColor}15` }}
+                data-testid="button-mic"
               >
-                <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{phrase.ko}</span>
-                <span className="text-sm" style={{ color: primaryColor }}>{phrase.vi}</span>
+                <Mic className="w-5 h-5" style={{ color: primaryColor }} />
               </button>
-            ))}
+              <button
+                className="flex-1 py-3 rounded-2xl"
+                style={{ backgroundColor: primaryColor }}
+                onClick={translate}
+                disabled={isTranslating}
+                data-testid="button-translate"
+              >
+                <span className="text-[15px] font-semibold text-white">
+                  {isTranslating ? "번역 중..." : "번역하기"}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div className="h-px bg-[#E0E0E0] dark:bg-[#444444] mb-4" />
+
+          <div className="bg-[#F8F9FA] dark:bg-[#2A2A2A] rounded-2xl p-4">
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-[13px] text-[#666666] dark:text-[#999999]">
+                {fromLang === "ko" ? "베트남어" : "한국어"}
+              </span>
+              {translatedText && (
+                <button
+                  className="w-9 h-9 rounded-full flex items-center justify-center"
+                  style={{ backgroundColor: `${primaryColor}15` }}
+                  data-testid="button-speak-result"
+                >
+                  <Volume2 className="w-5 h-5" style={{ color: primaryColor }} />
+                </button>
+              )}
+            </div>
+            <div className="text-xl font-medium text-[#1A1A1A] dark:text-[#ECEDEE] min-h-[60px]" data-testid="text-translation">
+              {translatedText || "번역 결과가 여기에 표시됩니다"}
+            </div>
           </div>
         </div>
 
-        <Link href="/phrases">
-          <Button 
-            className="w-full text-white"
-            style={{ backgroundColor: primaryColor }}
-            data-testid="button-more-phrases"
-          >
-            더 많은 상황별 회화 보기
-          </Button>
-        </Link>
+        <div 
+          className="flex rounded-2xl p-3 mb-5 items-start"
+          style={{ backgroundColor: `${primaryColor}10` }}
+        >
+          <div className="flex-1 flex flex-wrap items-start">
+            <span className="text-[13px] font-bold mr-1" style={{ color: primaryColor }}>Tip!</span>
+            <span className="text-[13px] leading-[18px] flex-1 text-[#1A1A1A] dark:text-[#ECEDEE]">
+              베트남어는 정확한 성조 없이 발음하면 현지인이 이해하기 어려우니, 직접 말하기보다 번역된 문장을 보여주세요.
+            </span>
+          </div>
+        </div>
+
+        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">상황별 자주 쓰는 표현</h2>
+        <div className="grid grid-cols-3 md:grid-cols-5 gap-2">
+          {CATEGORIES.map((cat) => {
+            const IconComponent = categoryIcons[cat.icon] || AlertCircle;
+            return (
+              <button
+                key={cat.id}
+                className="flex flex-col items-center p-3 rounded-2xl bg-white dark:bg-[#1A1A1A] shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
+                onClick={() => setSelectedCategory(cat.id)}
+                data-testid={`category-${cat.id}`}
+              >
+                <div
+                  className="w-12 h-12 rounded-full flex items-center justify-center mb-2"
+                  style={{ backgroundColor: `${primaryColor}15` }}
+                >
+                  <IconComponent className="w-[22px] h-[22px]" style={{ color: primaryColor }} />
+                </div>
+                <span className="text-[13px] font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">
+                  {cat.title}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </main>
     </div>
   );
