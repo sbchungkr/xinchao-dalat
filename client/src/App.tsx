@@ -13,6 +13,7 @@ import Settings from "@/pages/settings";
 import Spots from "@/pages/spots";
 import SpotDetail from "@/pages/spot-detail";
 import Places from "@/pages/places";
+import PlaceDetail from "@/pages/place-detail";
 import Checklist from "@/pages/checklist";
 import Phrases from "@/pages/phrases";
 import TravelTips from "@/pages/travel-tips";
@@ -36,6 +37,7 @@ function Routes() {
       <Route path="/spots" component={Spots} />
       <Route path="/spots/:id" component={SpotDetail} />
       <Route path="/places" component={Places} />
+      <Route path="/places/:id" component={PlaceDetail} />
       <Route path="/checklist" component={Checklist} />
       <Route path="/phrases" component={Phrases} />
       <Route path="/travel-tips" component={TravelTips} />

@@ -1,0 +1,287 @@
+import { useState, useEffect } from "react";
+import { useParams, useLocation } from "wouter";
+import { ArrowLeft, Heart, Star, Check, MapPin, Clock, Phone, Globe, MessageCircle } from "lucide-react";
+import { useTheme } from "@/components/theme-provider";
+import { BottomTabNav } from "@/components/bottom-tab-nav";
+import placesDetailData from "@/data/places-detail.json";
+
+interface PriceItem {
+  name: string;
+  price: string;
+}
+
+interface PlaceDetail {
+  name: string;
+  category: string;
+  rating: number;
+  reviews: string;
+  description: string;
+  address: string;
+  hours: string;
+  phone: string;
+  website?: string;
+  mapUrl?: string;
+  services: string[];
+  image: string;
+  priceList?: PriceItem[];
+  priceListTitle?: string;
+}
+
+export default function PlaceDetailPage() {
+  const { id } = useParams<{ id: string }>();
+  const [, setLocation] = useLocation();
+  const { primaryColor } = useTheme();
+  
+  const [isFavorite, setIsFavorite] = useState(false);
+  
+  const place: PlaceDetail | undefined = id ? (placesDetailData as Record<string, PlaceDetail>)[id] : undefined;
+
+  useEffect(() => {
+    if (id) {
+      const saved = localStorage.getItem("favoritePlaces");
+      const favorites = saved ? JSON.parse(saved) : [];
+      setIsFavorite(favorites.includes(id));
+    }
+  }, [id]);
+
+  const toggleFavorite = () => {
+    if (!id || !place) return;
+    
+    const saved = localStorage.getItem("favoritePlaces");
+    const favorites = saved ? JSON.parse(saved) : [];
+    
+    let updated: string[];
+    if (favorites.includes(id)) {
+      updated = favorites.filter((f: string) => f !== id);
+    } else {
+      updated = [...favorites, id];
+    }
+    
+    setIsFavorite(!isFavorite);
+    localStorage.setItem("favoritePlaces", JSON.stringify(updated));
+
+    const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
+    if (updated.includes(id)) {
+      savedItems.push({ id, name: place.name, type: "place", category: place.category });
+    } else {
+      const idx = savedItems.findIndex((item: any) => item.id === id && item.type === "place");
+      if (idx > -1) savedItems.splice(idx, 1);
+    }
+    localStorage.setItem("savedItems", JSON.stringify(savedItems));
+  };
+
+  const openMaps = () => {
+    if (place?.mapUrl) {
+      window.open(place.mapUrl, '_blank', 'noopener,noreferrer');
+    } else if (place) {
+      const query = encodeURIComponent(place.name + " Da Nang Vietnam");
+      window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  const openKakaoTalk = () => {
+    window.open("https://open.kakao.com", '_blank', 'noopener,noreferrer');
+  };
+
+  const openGrab = () => {
+    if (place) {
+      const query = encodeURIComponent(place.name + " Da Nang Vietnam");
+      window.open(`https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffAddress=${query}`, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  const openWebsite = (url: string) => {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  const goBack = () => {
+    setLocation("/places");
+  };
+
+  if (!place) {
+    return (
+      <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] flex items-center justify-center pb-20">
+        <p className="text-[#666666] dark:text-[#BBBBBB]">업소 정보를 찾을 수 없습니다.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-24">
+      <div className="relative h-[220px] md:h-[300px]">
+        <div 
+          className="w-full h-full flex items-center justify-center"
+          style={{ backgroundColor: `${primaryColor}30` }}
+        >
+          <div 
+            className="w-24 h-24 rounded-full flex items-center justify-center"
+            style={{ backgroundColor: `${primaryColor}50` }}
+          >
+            <MapPin className="w-12 h-12" style={{ color: primaryColor }} />
+          </div>
+        </div>
+
+        <button 
+          onClick={goBack}
+          className="absolute top-4 left-4 w-11 h-11 rounded-full bg-black/30 flex items-center justify-center transition-opacity hover:opacity-80"
+          data-testid="button-back"
+        >
+          <ArrowLeft className="w-6 h-6 text-white" />
+        </button>
+
+        <button
+          onClick={toggleFavorite}
+          className="absolute top-4 right-4 w-11 h-11 rounded-full bg-black/30 flex items-center justify-center transition-opacity hover:opacity-80"
+          data-testid="button-favorite"
+        >
+          <Heart 
+            className={`w-6 h-6 ${isFavorite ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
+          />
+        </button>
+      </div>
+
+      <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] mx-3 md:mx-5 mt-3 p-5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
+        <div className="flex justify-between items-start mb-1 gap-3">
+          <div className="flex-1 min-w-0">
+            <h1 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
+              {place.name}
+            </h1>
+            <span className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-0.5 block">
+              {place.category}
+            </span>
+          </div>
+          <div className="flex items-center gap-1 bg-[#FFF9E6] px-3 py-1 rounded-full flex-shrink-0">
+            <Star className="w-4 h-4 fill-[#FFB800] text-[#FFB800]" />
+            <span className="text-sm font-semibold text-[#1A1A1A]">
+              {place.rating}
+            </span>
+          </div>
+        </div>
+
+        <p className="text-[13px] text-[#999999] dark:text-[#888888] mb-4">
+          {place.reviews}
+        </p>
+
+        <p className="text-[15px] text-[#666666] dark:text-[#BBBBBB] leading-[22px] mb-5">
+          {place.description}
+        </p>
+
+        <div className="mb-5">
+          <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
+            서비스
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {place.services.map((service, index) => (
+              <div
+                key={index}
+                className="flex items-center gap-1 px-3 py-1 rounded-full"
+                style={{ backgroundColor: `${primaryColor}15` }}
+              >
+                <Check className="w-3.5 h-3.5" style={{ color: primaryColor }} />
+                <span 
+                  className="text-[13px] font-medium"
+                  style={{ color: primaryColor }}
+                >
+                  {service}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {place.priceList && place.priceList.length > 0 && (
+          <div className="mb-5">
+            <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
+              {place.priceListTitle || '가격표'}
+            </h2>
+            <div className="bg-[#F8F9FA] dark:bg-white/5 rounded-2xl overflow-hidden">
+              {place.priceList.map((item, index) => (
+                <div
+                  key={index}
+                  className={`flex justify-between items-center px-4 py-3 ${
+                    index < place.priceList!.length - 1 
+                      ? "border-b border-[#E9ECEF] dark:border-white/10" 
+                      : ""
+                  }`}
+                >
+                  <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                    {item.name}
+                  </span>
+                  <span 
+                    className="text-sm font-semibold"
+                    style={{ color: primaryColor }}
+                  >
+                    {item.price}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="flex flex-col gap-3">
+          <div className="flex items-start gap-3">
+            <MapPin className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+            <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
+              {place.address}
+            </span>
+          </div>
+          <div className="flex items-start gap-3">
+            <Clock className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+            <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
+              {place.hours}
+            </span>
+          </div>
+          {place.phone !== "해당없음" && (
+            <div className="flex items-start gap-3">
+              <Phone className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+              <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
+                {place.phone}
+              </span>
+            </div>
+          )}
+          {place.website && (
+            <div 
+              className="flex items-start gap-3 cursor-pointer hover:opacity-70 transition-opacity"
+              onClick={() => openWebsite(place.website!)}
+            >
+              <Globe className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+              <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5 underline">
+                {place.website}
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="flex gap-3 mx-4 mt-4 pb-5">
+        <button 
+          onClick={openKakaoTalk}
+          className="flex-1 flex items-center justify-center gap-1 py-3 rounded-2xl bg-[#FEE500] transition-opacity hover:opacity-80"
+          data-testid="button-kakao"
+        >
+          <MessageCircle className="w-4 h-4 text-[#3C1E1E]" />
+          <span className="text-sm font-semibold text-[#3C1E1E]">카톡문의</span>
+        </button>
+
+        <button
+          onClick={openMaps}
+          className="flex-1 flex items-center justify-center gap-1 py-3 rounded-2xl transition-opacity hover:opacity-80"
+          style={{ backgroundColor: primaryColor }}
+          data-testid="button-directions"
+        >
+          <MapPin className="w-4 h-4 text-white" />
+          <span className="text-sm font-semibold text-white">위치보기</span>
+        </button>
+
+        <button 
+          onClick={openGrab}
+          className="w-[50px] h-[50px] flex items-center justify-center rounded-2xl bg-[#00B14F] transition-opacity hover:opacity-80"
+          data-testid="button-grab"
+        >
+          <span className="text-sm font-bold text-white">Grab</span>
+        </button>
+      </div>
+    </div>
+  );
+}
