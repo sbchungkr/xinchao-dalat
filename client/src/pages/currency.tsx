@@ -178,7 +178,7 @@ export default function Currency() {
 
         <div className="mb-5">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환전소 위치</h2>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
             {EXCHANGE_LOCATIONS.map((location) => (
               <div
                 key={location.id}
@@ -186,7 +186,7 @@ export default function Currency() {
                 onClick={() => openMap(location.mapUrl)}
                 data-testid={`exchange-card-${location.id}`}
               >
-                <div className="relative h-[120px]">
+                <div className="relative h-[100px]">
                   <img
                     src={location.image}
                     alt={location.name}
