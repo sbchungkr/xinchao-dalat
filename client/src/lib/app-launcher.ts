@@ -83,16 +83,19 @@ function tryOpenAppWithFallback(appScheme: string, storeUrl: string): void {
   
   document.addEventListener('visibilitychange', visibilityHandler);
   
-  const now = Date.now();
-  window.location.href = appScheme;
+  const iframe = document.createElement('iframe');
+  iframe.style.display = 'none';
+  iframe.src = appScheme;
+  document.body.appendChild(iframe);
   
   setTimeout(() => {
     document.removeEventListener('visibilitychange', visibilityHandler);
+    document.body.removeChild(iframe);
     
-    if (!appOpened && Date.now() - now < 2500) {
-      window.location.href = storeUrl;
+    if (!appOpened) {
+      window.open(storeUrl, '_blank', 'noopener,noreferrer');
     }
-  }, 2000);
+  }, 1500);
 }
 
 export function getStoreUrl(appKey: keyof typeof APP_CONFIGS): string {
