@@ -163,8 +163,8 @@ export default function Translator() {
 
             <button
               className="flex-1 flex flex-col items-center p-3 rounded-2xl bg-[#F5F5F5] dark:bg-[#2A2A2A]"
-              onClick={() => openApp("https://translate.google.com/?sl=vi&tl=ko&op=camera")}
-              data-testid="button-google-translate"
+              onClick={() => openApp("https://apps.apple.com/app/google/id284815942")}
+              data-testid="button-google-lens"
             >
               <div 
                 className="w-11 h-11 rounded-xl flex items-center justify-center mb-1"
@@ -172,12 +172,12 @@ export default function Translator() {
               >
                 <SiGoogletranslate className="w-[22px] h-[22px] text-white" />
               </div>
-              <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center">구글 번역</span>
+              <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center">구글 렌즈</span>
             </button>
 
             <button
               className="flex-1 flex flex-col items-center p-3 rounded-2xl bg-[#F5F5F5] dark:bg-[#2A2A2A]"
-              onClick={() => openApp("https://papago.naver.com/")}
+              onClick={() => openApp("https://apps.apple.com/app/naver-papago-ai-translator/id1147874819")}
               data-testid="button-papago"
             >
               <div 
