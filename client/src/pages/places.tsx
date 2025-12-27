@@ -67,7 +67,7 @@ export default function Places() {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className="px-2.5 py-1 rounded-full text-xs font-medium transition-colors"
+              className="px-2 py-0.5 rounded-full text-sm font-medium transition-colors"
               style={{
                 backgroundColor: activeCategory === cat ? primaryColor : undefined,
                 color: activeCategory === cat ? "white" : "#666666"
@@ -101,11 +101,12 @@ export default function Places() {
                 />
                 <button
                   onClick={(e) => toggleFavorite(e, place.id, place.name)}
-                  className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/80 dark:bg-black/40 flex items-center justify-center shadow-sm"
+                  className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white flex items-center justify-center shadow-sm"
                   data-testid={`button-favorite-${place.id}`}
                 >
                   <Heart 
-                    className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
+                    className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#CCCCCC] fill-transparent"}`}
+                    strokeWidth={1.5}
                   />
                 </button>
               </Link>
