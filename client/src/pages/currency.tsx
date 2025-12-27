@@ -5,11 +5,14 @@ import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-
 import { useTheme } from "@/components/theme-provider";
 import { PageHeader } from "@/components/page-header";
 
+type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm";
+
 interface SavedItem {
   id: string;
   name: string;
-  type: "spot" | "place";
+  type: ItemType;
   category?: string;
+  image?: string;
 }
 
 export default function Currency() {
@@ -34,20 +37,19 @@ export default function Currency() {
     localStorage.setItem("savedItems", JSON.stringify(savedItems));
   }, [savedItems]);
 
-  const toggleFavorite = (type: 'exchangeLocations' | 'atmCards', id: string, name: string) => {
+  const toggleFavorite = (itemType: 'exchange' | 'card', id: string, name: string, image?: string) => {
     setSavedItems(prev => {
-      const exists = prev.some(item => item.id === id);
+      const exists = prev.some(item => item.id === id && item.type === itemType);
       if (exists) {
-        return prev.filter(item => item.id !== id);
+        return prev.filter(item => !(item.id === id && item.type === itemType));
       } else {
-        const category = type === 'exchangeLocations' ? '환전소' : 'ATM';
-        return [...prev, { id, name, type: 'place', category }];
+        return [...prev, { id, name, type: itemType, image }];
       }
     });
   };
 
-  const isFavorite = (id: string) => {
-    return savedItems.some(item => item.id === id);
+  const isFavorite = (id: string, itemType: 'exchange' | 'card') => {
+    return savedItems.some(item => item.id === id && item.type === itemType);
   };
 
   const openMap = (url: string) => {
@@ -202,14 +204,14 @@ export default function Currency() {
                     className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/30 flex items-center justify-center border-none cursor-pointer"
                     onClick={(e) => {
                       e.stopPropagation();
-                      toggleFavorite('exchangeLocations', `exchange-${location.id}`, location.name);
+                      toggleFavorite('exchange', location.id, location.name, location.image);
                     }}
                     data-testid={`favorite-exchange-${location.id}`}
                   >
                     <Heart 
                       className="w-5 h-5" 
-                      fill={isFavorite(`exchange-${location.id}`) ? "#FF6B6B" : "none"}
-                      stroke={isFavorite(`exchange-${location.id}`) ? "#FF6B6B" : "white"}
+                      fill={isFavorite(location.id, 'exchange') ? "#FF6B6B" : "none"}
+                      stroke={isFavorite(location.id, 'exchange') ? "#FF6B6B" : "white"}
                     />
                   </button>
                 </div>
@@ -262,14 +264,14 @@ export default function Currency() {
                     className="w-8 h-8 flex items-center justify-center border-none bg-transparent cursor-pointer flex-shrink-0"
                     onClick={(e) => {
                       e.stopPropagation();
-                      toggleFavorite('atmCards', `atm-${card.id}`, card.name.replace('\n', ' '));
+                      toggleFavorite('card', card.id, card.name.replace('\n', ' '));
                     }}
                     data-testid={`favorite-atm-${card.id}`}
                   >
                     <Heart 
                       className="w-5 h-5" 
-                      fill={isFavorite(`atm-${card.id}`) ? "#FF6B6B" : "none"}
-                      stroke={isFavorite(`atm-${card.id}`) ? "#FF6B6B" : "#AAA"}
+                      fill={isFavorite(card.id, 'card') ? "#FF6B6B" : "none"}
+                      stroke={isFavorite(card.id, 'card') ? "#FF6B6B" : "#AAA"}
                     />
                   </button>
                 </div>
