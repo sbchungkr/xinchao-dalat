@@ -101,11 +101,11 @@ export default function Places() {
                 />
                 <button
                   onClick={(e) => toggleFavorite(e, place.id, place.name)}
-                  className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white flex items-center justify-center shadow-sm"
+                  className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/30 flex items-center justify-center"
                   data-testid={`button-favorite-${place.id}`}
                 >
                   <Heart 
-                    className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#CCCCCC] fill-transparent"}`}
+                    className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white fill-transparent"}`}
                     strokeWidth={1.5}
                   />
                 </button>
