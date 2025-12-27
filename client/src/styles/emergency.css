@@ -335,7 +335,15 @@
 .community-tip-box {
   border-radius: 16px;
   padding: 16px;
-  border-left: 3px solid;
+}
+
+.info-icon-inverted {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .community-tip-header {

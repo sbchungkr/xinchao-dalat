@@ -289,16 +289,20 @@ export default function Emergency() {
 
   const renderCommunityTip = () => (
     <div className="emergency-section">
-      <div className="community-tip-box" style={{ backgroundColor: '#E8F4FD', borderColor: primaryColor }}>
+      <div className="community-tip-box" style={{ backgroundColor: '#E8F4FD', borderColor: primaryColor, border: `1px solid ${primaryColor}` }}>
         <div className="community-tip-header">
-          <Info className="w-[22px] h-[22px]" style={{ color: primaryColor }} />
+          <div className="info-icon-inverted" style={{ backgroundColor: primaryColor }}>
+            <span className="text-white font-bold text-sm">i</span>
+          </div>
           <span className="community-tip-title" style={{ color: primaryColor }}>중요한 Tip!</span>
         </div>
         <p className="community-tip-text">{TIPS.community}</p>
 
         <div className="dasamo-row" onClick={handleOpenDasamo} data-testid="link-dasamo">
           <div className="kakao-icon">
-            <MessageCircle className="w-4 h-4 text-[#3C1E1E]" />
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#3C1E1E">
+              <path d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.91 5.35 4.72 6.74-.16.62-.63 2.32-.72 2.68-.12.46.17.45.36.33.15-.1 2.37-1.61 3.33-2.25.75.11 1.53.17 2.31.17 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+            </svg>
           </div>
           <span className="dasamo-name">{DASAMO_INFO.name}</span>
           <ExternalLink className="w-[14px] h-[14px]" style={{ color: primaryColor }} />
