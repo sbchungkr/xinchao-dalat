@@ -12,7 +12,10 @@ export default function Places() {
     return saved ? JSON.parse(saved) : [];
   });
 
-  const toggleFavorite = (id: string, name: string) => {
+  const toggleFavorite = (e: React.MouseEvent, id: string, name: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
     const updated = favorites.includes(id)
       ? favorites.filter(f => f !== id)
       : [...favorites, id];
@@ -64,66 +67,61 @@ export default function Places() {
       </div>
 
       <main className="px-4 py-4 max-w-lg mx-auto">
-        <div className="space-y-3">
+        <div className="grid grid-cols-2 gap-3">
           {filteredPlaces.map((place) => (
-            <Link 
+            <div
               key={place.id}
-              href={`/places/${place.id}`}
-              className="block"
+              className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
+              data-testid={`card-place-${place.id}`}
             >
-              <div
-                className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] flex hover:shadow-md transition-shadow"
-                data-testid={`card-place-${place.id}`}
-              >
+              <div className="relative">
                 <div 
-                  className="w-24 h-24 flex items-center justify-center flex-shrink-0"
+                  className="w-full aspect-[4/3] flex items-center justify-center"
                   style={{ backgroundColor: `${primaryColor}20` }}
                 >
-                  <Building2 className="w-8 h-8" style={{ color: primaryColor }} />
+                  <Building2 className="w-10 h-10" style={{ color: primaryColor }} />
                 </div>
-                <div className="flex-1 p-3 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-start justify-between">
-                      <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-sm line-clamp-1">
-                        {place.name}
-                      </h3>
-                      <button
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          toggleFavorite(place.id, place.name);
-                        }}
-                        className="flex-shrink-0 ml-2"
-                        data-testid={`button-favorite-${place.id}`}
-                      >
-                        <Heart 
-                          className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
-                        />
-                      </button>
-                    </div>
-                    <p className="text-xs text-[#666666] dark:text-[#BBBBBB] line-clamp-1 mt-0.5">
-                      {place.description}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between mt-2">
-                    <span 
-                      className="text-xs px-2 py-0.5 rounded-full text-white"
-                      style={{ backgroundColor: primaryColor }}
-                    >
-                      {place.category}
-                    </span>
-                    {place.rating && (
-                      <div className="flex items-center gap-1">
-                        <Star className="w-3 h-3 fill-[#FFC107] text-[#FFC107]" />
-                        <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
-                          {place.rating}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                </div>
+                <button
+                  onClick={(e) => toggleFavorite(e, place.id, place.name)}
+                  className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/80 dark:bg-black/40 flex items-center justify-center shadow-sm"
+                  data-testid={`button-favorite-${place.id}`}
+                >
+                  <Heart 
+                    className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
+                  />
+                </button>
               </div>
-            </Link>
+
+              <div className="p-3">
+                <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-sm line-clamp-1 mb-1">
+                  {place.name}
+                </h3>
+                
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">
+                    {place.category}
+                  </span>
+                  {place.rating && (
+                    <div className="flex items-center gap-1">
+                      <Star className="w-3 h-3 fill-[#FFC107] text-[#FFC107]" />
+                      <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
+                        {place.rating}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <Link href={`/places/${place.id}`}>
+                  <button
+                    className="w-full py-2 rounded-full text-sm font-medium text-white transition-opacity hover:opacity-90"
+                    style={{ backgroundColor: primaryColor }}
+                    data-testid={`button-detail-${place.id}`}
+                  >
+                    상세보기
+                  </button>
+                </Link>
+              </div>
+            </div>
           ))}
         </div>
       </main>
