@@ -148,11 +148,15 @@ export default function Places() {
               </Link>
 
               <div className="p-3">
-                <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-sm line-clamp-1 mb-1">
+                <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-sm line-clamp-1 mb-0.5">
                   {place.name}
                 </h3>
                 
-                <div className="mb-3">
+                <div className="mb-2 flex items-center gap-1">
+                  {(() => {
+                    const IconComponent = CATEGORY_ICONS[place.category] || LayoutGrid;
+                    return <IconComponent className="w-3 h-3 text-[#666666] dark:text-[#BBBBBB]" />;
+                  })()}
                   <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">
                     {place.category}
                   </span>
@@ -160,7 +164,7 @@ export default function Places() {
 
                 <Link href={`/places/${place.id}`}>
                   <button
-                    className="w-full py-2 rounded-full text-sm font-medium text-white transition-opacity hover:opacity-90 flex items-center justify-center gap-1"
+                    className="w-full py-1.5 rounded-full text-sm font-medium text-white transition-opacity hover:opacity-90 flex items-center justify-center gap-1"
                     style={{ backgroundColor: primaryColor }}
                     data-testid={`button-detail-${place.id}`}
                   >
