@@ -1,9 +1,23 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Building2, Heart, Eye } from "lucide-react";
+import { Building2, Heart, Eye, LayoutGrid, Hotel, Utensils, Coffee, Sparkles, ShoppingBag, Pill, Bike, Music, Wine, ShoppingCart } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
+
+const CATEGORY_ICONS: Record<string, any> = {
+  "전체": LayoutGrid,
+  "호텔": Hotel,
+  "식당": Utensils,
+  "카페": Coffee,
+  "마사지": Sparkles,
+  "쇼핑": ShoppingBag,
+  "약국": Pill,
+  "바이크렌탈": Bike,
+  "클럽": Music,
+  "주점": Wine,
+  "마트": ShoppingCart,
+};
 
 const SAMPLE_IMAGES: Record<string, string> = {
   "마사지": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&h=300&fit=crop",
@@ -81,20 +95,24 @@ export default function Places() {
 
       <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
         <div className="flex flex-wrap gap-1.5 max-w-lg mx-auto justify-start">
-          {placesData.categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className="px-2 py-0.5 rounded-full text-sm font-medium transition-colors"
-              style={{
-                backgroundColor: activeCategory === cat ? primaryColor : undefined,
-                color: activeCategory === cat ? "white" : "#666666"
-              }}
-              data-testid={`filter-${cat}`}
-            >
-              {cat}
-            </button>
-          ))}
+          {placesData.categories.map((cat) => {
+            const IconComponent = CATEGORY_ICONS[cat] || LayoutGrid;
+            return (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className="px-2 py-0.5 rounded-full text-sm font-medium transition-colors flex items-center gap-1"
+                style={{
+                  backgroundColor: activeCategory === cat ? primaryColor : undefined,
+                  color: activeCategory === cat ? "white" : "#666666"
+                }}
+                data-testid={`filter-${cat}`}
+              >
+                <IconComponent className="w-3.5 h-3.5" />
+                {cat}
+              </button>
+            );
+          })}
         </div>
       </div>
 
