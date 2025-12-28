@@ -316,6 +316,18 @@ export default function Currency() {
         <div className="mb-5">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">트래블카드별 수수료무료 ATM</h2>
           <div className="text-sm text-[#999999] mb-3">트래블 카드별 수수료 무료 ATM을 지도에서 찾아보세요</div>
+          
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
+            <div className="space-y-3">
+              {TRAVEL_CARDS.map((card) => (
+                <div key={card.id} className="flex flex-col gap-1">
+                  <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{card.name}</span>
+                  <span className="text-xs text-[#999999]">{card.description}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-5">
             {TRAVEL_CARDS.map((card) => (
               <div
