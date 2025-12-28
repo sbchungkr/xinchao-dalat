@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, useLocation } from "wouter";
-import { ArrowLeft, Heart, Star, Check, MapPin, Clock, Phone, Globe, MessageCircle } from "lucide-react";
+import { ArrowLeft, Heart, Check, MapPin, Clock, Phone, Globe, MessageSquare } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import placesDetailData from "@/data/places-detail.json";
@@ -96,8 +96,24 @@ export default function PlaceDetailPage() {
 
   const openGrab = () => {
     if (place) {
-      const query = encodeURIComponent(place.name + " Da Nang Vietnam");
-      window.open(`https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffAddress=${query}`, '_blank', 'noopener,noreferrer');
+      const destinationName = encodeURIComponent(place.name + " Da Nang Vietnam");
+      
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const { latitude, longitude } = position.coords;
+            const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&pickUpAddress=${latitude},${longitude}&dropOffAddress=${destinationName}`;
+            window.open(grabUrl, '_blank', 'noopener,noreferrer');
+          },
+          () => {
+            const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffAddress=${destinationName}`;
+            window.open(grabUrl, '_blank', 'noopener,noreferrer');
+          }
+        );
+      } else {
+        const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffAddress=${destinationName}`;
+        window.open(grabUrl, '_blank', 'noopener,noreferrer');
+      }
     }
   };
 
@@ -149,26 +165,14 @@ export default function PlaceDetailPage() {
       </div>
 
       <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] mx-3 md:mx-5 mt-3 p-5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
-        <div className="flex justify-between items-start mb-1 gap-3">
-          <div className="flex-1 min-w-0">
-            <h1 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
-              {place.name}
-            </h1>
-            <span className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-0.5 block">
-              {place.category}
-            </span>
-          </div>
-          <div className="flex items-center gap-1 bg-[#FFF9E6] px-3 py-1 rounded-full flex-shrink-0">
-            <Star className="w-4 h-4 fill-[#FFB800] text-[#FFB800]" />
-            <span className="text-sm font-semibold text-[#1A1A1A]">
-              {place.rating}
-            </span>
-          </div>
+        <div className="mb-4">
+          <h1 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
+            {place.name}
+          </h1>
+          <span className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-0.5 block">
+            {place.category}
+          </span>
         </div>
-
-        <p className="text-[13px] text-[#999999] dark:text-[#888888] mb-4">
-          {place.reviews}
-        </p>
 
         <p className="text-[15px] text-[#666666] dark:text-[#BBBBBB] leading-[22px] mb-5">
           {place.description}
@@ -265,29 +269,29 @@ export default function PlaceDetailPage() {
       <div className="flex gap-3 mx-4 mt-4 pb-5">
         <button 
           onClick={openKakaoTalk}
-          className="flex-1 flex items-center justify-center gap-1 py-3 rounded-2xl bg-[#FEE500] transition-opacity hover:opacity-80"
+          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#FEE500] transition-opacity hover:opacity-80"
           data-testid="button-kakao"
         >
-          <MessageCircle className="w-4 h-4 text-[#3C1E1E]" />
+          <MessageSquare className="w-5 h-5 text-[#3C1E1E] fill-[#3C1E1E]" />
           <span className="text-sm font-semibold text-[#3C1E1E]">카톡문의</span>
         </button>
 
         <button
           onClick={openMaps}
-          className="flex-1 flex items-center justify-center gap-1 py-3 rounded-2xl transition-opacity hover:opacity-80"
+          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity hover:opacity-80"
           style={{ backgroundColor: primaryColor }}
           data-testid="button-directions"
         >
-          <MapPin className="w-4 h-4 text-white" />
+          <MapPin className="w-5 h-5 text-white" />
           <span className="text-sm font-semibold text-white">위치보기</span>
         </button>
 
         <button 
           onClick={openGrab}
-          className="w-[50px] h-[50px] flex items-center justify-center rounded-2xl bg-[#00B14F] transition-opacity hover:opacity-80"
+          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#00B14F] transition-opacity hover:opacity-80"
           data-testid="button-grab"
         >
-          <span className="text-sm font-bold text-white">Grab</span>
+          <span className="text-[15px] font-bold text-white">Grab</span>
         </button>
       </div>
     </div>
