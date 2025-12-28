@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Destination, type InsertDestination, type Restaurant, type InsertRestaurant, type Accommodation, type InsertAccommodation } from "@shared/schema";
+import { type User, type InsertUser, type Destination, type InsertDestination, type Restaurant, type InsertRestaurant, type Accommodation, type InsertAccommodation, type ExchangeRate, type InsertExchangeRate } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -17,6 +17,9 @@ export interface IStorage {
   getAccommodations(): Promise<Accommodation[]>;
   getAccommodation(id: string): Promise<Accommodation | undefined>;
   createAccommodation(accommodation: InsertAccommodation): Promise<Accommodation>;
+  
+  getExchangeRates(): Promise<ExchangeRate[]>;
+  upsertExchangeRate(rate: InsertExchangeRate): Promise<ExchangeRate>;
 }
 
 export class MemStorage implements IStorage {
@@ -24,12 +27,14 @@ export class MemStorage implements IStorage {
   private destinations: Map<string, Destination>;
   private restaurants: Map<string, Restaurant>;
   private accommodations: Map<string, Accommodation>;
+  private exchangeRates: Map<string, ExchangeRate>;
 
   constructor() {
     this.users = new Map();
     this.destinations = new Map();
     this.restaurants = new Map();
     this.accommodations = new Map();
+    this.exchangeRates = new Map();
     
     this.seedData();
   }
@@ -255,6 +260,38 @@ export class MemStorage implements IStorage {
       const id = randomUUID();
       this.accommodations.set(id, { ...a, id });
     });
+
+    const exchangeRatesData: InsertExchangeRate[] = [
+      {
+        shopName: "Kim Gia 환전소",
+        usdAmount: 100,
+        usdToVnd: "2,680,000",
+        krwAmount: 50000,
+        krwToVnd: "940,000",
+        lastUpdated: "2025-01-02",
+      },
+      {
+        shopName: "Kim Yen 환전소",
+        usdAmount: 100,
+        usdToVnd: "2,680,000",
+        krwAmount: 50000,
+        krwToVnd: "940,000",
+        lastUpdated: "2025-01-02",
+      },
+    ];
+
+    exchangeRatesData.forEach((r) => {
+      const id = randomUUID();
+      this.exchangeRates.set(id, { 
+        id, 
+        shopName: r.shopName,
+        usdAmount: r.usdAmount ?? 100,
+        usdToVnd: r.usdToVnd,
+        krwAmount: r.krwAmount ?? 50000,
+        krwToVnd: r.krwToVnd,
+        lastUpdated: r.lastUpdated
+      });
+    });
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -317,6 +354,37 @@ export class MemStorage implements IStorage {
     const accommodation: Accommodation = { ...insertAccommodation, id };
     this.accommodations.set(id, accommodation);
     return accommodation;
+  }
+
+  async getExchangeRates(): Promise<ExchangeRate[]> {
+    return Array.from(this.exchangeRates.values());
+  }
+
+  async upsertExchangeRate(insertRate: InsertExchangeRate): Promise<ExchangeRate> {
+    const existing = Array.from(this.exchangeRates.entries()).find(
+      ([, rate]) => rate.shopName === insertRate.shopName
+    );
+    
+    const rateData = {
+      shopName: insertRate.shopName,
+      usdAmount: insertRate.usdAmount ?? 100,
+      usdToVnd: insertRate.usdToVnd,
+      krwAmount: insertRate.krwAmount ?? 50000,
+      krwToVnd: insertRate.krwToVnd,
+      lastUpdated: insertRate.lastUpdated
+    };
+    
+    if (existing) {
+      const [id] = existing;
+      const updated: ExchangeRate = { ...rateData, id };
+      this.exchangeRates.set(id, updated);
+      return updated;
+    } else {
+      const id = randomUUID();
+      const rate: ExchangeRate = { ...rateData, id };
+      this.exchangeRates.set(id, rate);
+      return rate;
+    }
   }
 }
 

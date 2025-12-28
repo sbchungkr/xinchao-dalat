@@ -70,5 +70,34 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/exchange-rates", async (req, res) => {
+    try {
+      const rates = await storage.getExchangeRates();
+      res.json(rates);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch exchange rates" });
+    }
+  });
+
+  app.put("/api/exchange-rates", async (req, res) => {
+    try {
+      const { shopName, usdAmount, usdToVnd, krwAmount, krwToVnd, lastUpdated } = req.body;
+      if (!shopName || !usdToVnd || !krwToVnd || !lastUpdated) {
+        return res.status(400).json({ error: "Missing required fields" });
+      }
+      const rate = await storage.upsertExchangeRate({
+        shopName,
+        usdAmount: usdAmount || 100,
+        usdToVnd,
+        krwAmount: krwAmount || 50000,
+        krwToVnd,
+        lastUpdated,
+      });
+      res.json(rate);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update exchange rate" });
+    }
+  });
+
   return httpServer;
 }

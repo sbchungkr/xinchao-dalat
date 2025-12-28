@@ -88,3 +88,20 @@ export type Category = {
   icon: string;
   count: number;
 };
+
+export const exchangeRates = pgTable("exchange_rates", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  shopName: text("shop_name").notNull(),
+  usdAmount: integer("usd_amount").notNull().default(100),
+  usdToVnd: text("usd_to_vnd").notNull(),
+  krwAmount: integer("krw_amount").notNull().default(50000),
+  krwToVnd: text("krw_to_vnd").notNull(),
+  lastUpdated: text("last_updated").notNull(),
+});
+
+export const insertExchangeRateSchema = createInsertSchema(exchangeRates).omit({
+  id: true,
+});
+
+export type InsertExchangeRate = z.infer<typeof insertExchangeRateSchema>;
+export type ExchangeRate = typeof exchangeRates.$inferSelect;

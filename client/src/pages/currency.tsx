@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
-import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart } from "lucide-react";
+import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar } from "lucide-react";
 import { useCurrency } from "@/hooks/useCurrency";
 import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
 import { useTheme } from "@/components/theme-provider";
 import { PageHeader } from "@/components/page-header";
+import { useQuery } from "@tanstack/react-query";
+import type { ExchangeRate } from "@shared/schema";
 
 type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm";
 
@@ -27,6 +29,10 @@ export default function Currency() {
     handleBlur,
     refetch,
   } = useCurrency();
+
+  const { data: liveRates = [], isLoading: ratesLoading } = useQuery<ExchangeRate[]>({
+    queryKey: ['/api/exchange-rates'],
+  });
 
   const [savedItems, setSavedItems] = useState<SavedItem[]>(() => {
     const saved = localStorage.getItem("savedItems");
@@ -172,6 +178,57 @@ export default function Currency() {
           <span className="text-sm text-[#999999] tracking-tight">
             위 환율은 기준환율이므로 실제 환전금액과는 차이가 있습니다
           </span>
+        </div>
+
+        <div className="mb-5">
+          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">실시간 환전시세</h2>
+          {ratesLoading ? (
+            <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+              <div className="flex items-center justify-center py-4">
+                <div className="w-5 h-5 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
+              </div>
+            </div>
+          ) : liveRates.length > 0 ? (
+            <div className="space-y-3">
+              {liveRates.map((rate) => (
+                <div 
+                  key={rate.id} 
+                  className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm"
+                  data-testid={`live-rate-${rate.id}`}
+                >
+                  <div className="flex items-center gap-2 mb-3">
+                    <div 
+                      className="w-8 h-8 rounded-lg flex items-center justify-center"
+                      style={{ backgroundColor: `${primaryColor}20` }}
+                    >
+                      <Store className="w-4 h-4" style={{ color: primaryColor }} />
+                    </div>
+                    <div className="flex-1">
+                      <div className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{rate.shopName}</div>
+                      <div className="flex items-center gap-1 text-xs text-[#999999]">
+                        <Calendar className="w-3 h-3" />
+                        <span>{rate.lastUpdated} 기준</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-2 pl-10">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-[#666666] dark:text-[#AAAAAA]">{rate.usdAmount}달러</span>
+                      <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">= {rate.usdToVnd}동</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-[#666666] dark:text-[#AAAAAA]">{rate.krwAmount.toLocaleString()}원</span>
+                      <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">= {rate.krwToVnd}동</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm text-center text-[#999999]">
+              환전시세 정보가 없습니다
+            </div>
+          )}
         </div>
 
         <div className="mb-5">
