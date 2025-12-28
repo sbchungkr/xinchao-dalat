@@ -42,7 +42,7 @@ export function PageHeader({
           <div className="flex flex-col items-center justify-center text-center">
             <div className="flex items-center gap-2 justify-center">
               {Icon && <Icon className="w-5 h-5 text-white" />}
-              <h1 className="text-xl font-bold text-white" data-testid="text-page-title">
+              <h1 className="text-lg font-bold text-white" data-testid="text-page-title">
                 {title}
               </h1>
             </div>

@@ -29,7 +29,7 @@ export function HeroBanner() {
   }, [nextSlide]);
 
   return (
-    <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-72 overflow-hidden">
+    <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-72 overflow-hidden -mt-[5px]">
       <div 
         className="flex transition-transform duration-500 ease-in-out h-full"
         style={{ transform: `translateX(-${currentIndex * 100}%)` }}

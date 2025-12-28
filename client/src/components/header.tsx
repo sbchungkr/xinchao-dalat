@@ -22,14 +22,14 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2">
-            <div className="flex items-center justify-center w-9 h-9 rounded-md bg-primary text-primary-foreground">
-              <MapPin className="w-5 h-5" />
+            <div className="flex items-center justify-center w-8 h-8 rounded-md bg-primary text-primary-foreground">
+              <MapPin className="w-4 h-4" />
             </div>
             <div className="flex flex-col">
-              <span className="text-base font-bold leading-tight" data-testid="text-app-name">
+              <span className="text-sm font-bold leading-tight" data-testid="text-app-name">
                 Smart Tour Guide
               </span>
-              <span className="text-xs text-muted-foreground leading-tight">DN 2.0</span>
+              <span className="text-[10px] text-muted-foreground leading-tight">DN 2.0</span>
             </div>
           </Link>
 

@@ -20,7 +20,7 @@ export function BottomTabNav() {
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       data-testid="nav-bottom-tabs"
     >
-      <div className="flex items-center justify-around h-16 max-w-lg mx-auto">
+      <div className="flex items-center justify-around h-12 max-w-lg mx-auto">
         {tabs.map((tab) => {
           const isActive = location === tab.path;
           const Icon = tab.icon;
@@ -28,14 +28,14 @@ export function BottomTabNav() {
           return (
             <Link key={tab.path} href={tab.path}>
               <button
-                className="flex flex-col items-center justify-center gap-1 w-16 h-full transition-colors"
+                className="flex flex-col items-center justify-center gap-0.5 w-14 h-full transition-colors"
                 style={{ 
                   color: isActive ? primaryColor : "#999999"
                 }}
                 data-testid={`tab-${tab.label}`}
               >
-                <Icon className="w-6 h-6" strokeWidth={isActive ? 2.5 : 2} />
-                <span className="text-xs font-medium">{tab.label}</span>
+                <Icon className="w-5 h-5" strokeWidth={isActive ? 2.5 : 2} />
+                <span className="text-[10px] font-medium">{tab.label}</span>
               </button>
             </Link>
           );
