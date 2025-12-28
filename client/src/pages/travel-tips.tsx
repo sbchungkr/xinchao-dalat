@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { ChevronDown, ChevronUp, Lightbulb, Heart } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { useSearch } from "wouter";
 import travelTipsData from "@/data/travel-tips.json";
 import * as LucideIcons from "lucide-react";
 
@@ -14,9 +15,18 @@ interface SavedItem {
 
 export default function TravelTips() {
   const { primaryColor } = useTheme();
+  const searchString = useSearch();
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchString);
+    const sectionId = params.get("section");
+    if (sectionId) {
+      setExpandedSections([sectionId]);
+    }
+  }, [searchString]);
 
   useEffect(() => {
     const saved = localStorage.getItem("savedItems");

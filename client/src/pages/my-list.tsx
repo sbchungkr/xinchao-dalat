@@ -183,7 +183,7 @@ export default function MyList() {
                         } else if (hasMapLink && item.mapUrl && (item.type === 'exchange' || item.type === 'card')) {
                           window.open(item.mapUrl, '_blank');
                         } else if (item.type === 'tip') {
-                          setLocation('/travel-tips');
+                          setLocation(`/travel-tips?section=${item.id}`);
                         } else if (isNavigable) {
                           if (item.type === 'restaurant' || item.type === 'place') {
                             setLocation(`/places/${item.id}`);
