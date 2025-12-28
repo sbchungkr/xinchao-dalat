@@ -1,6 +1,6 @@
 import { useParams, useLocation } from "wouter";
 import { useState, useEffect } from "react";
-import { ArrowLeft, Heart, CheckCircle, MapPin, Clock, Tag, Map, Navigation } from "lucide-react";
+import { ArrowLeft, Heart, CheckCircle, MapPin, Clock, Tag, Map, Car } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import spotsData from "@/data/spots.json";
 import spotsDetailData from "@/data/spots-detail.json";
@@ -14,6 +14,8 @@ interface SpotDetail {
   hours: string;
   price: string;
   mapUrl: string;
+  latitude: number;
+  longitude: number;
 }
 
 const spotsDetail: Record<string, SpotDetail> = spotsDetailData;
@@ -60,6 +62,35 @@ export default function SpotDetail() {
   const openMaps = () => {
     if (spot?.mapUrl) {
       window.open(spot.mapUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  const openGrab = () => {
+    if (!spot) return;
+    
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const pickupLat = position.coords.latitude;
+          const pickupLng = position.coords.longitude;
+          const destLat = spot.latitude;
+          const destLng = spot.longitude;
+          
+          const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&pickUpLat=${pickupLat}&pickUpLng=${pickupLng}&dropOffLat=${destLat}&dropOffLng=${destLng}&dropOffName=${encodeURIComponent(spot.name)}`;
+          window.open(grabUrl, '_blank', 'noopener,noreferrer');
+        },
+        () => {
+          const destLat = spot.latitude;
+          const destLng = spot.longitude;
+          const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffLat=${destLat}&dropOffLng=${destLng}&dropOffName=${encodeURIComponent(spot.name)}`;
+          window.open(grabUrl, '_blank', 'noopener,noreferrer');
+        }
+      );
+    } else {
+      const destLat = spot.latitude;
+      const destLng = spot.longitude;
+      const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffLat=${destLat}&dropOffLng=${destLng}&dropOffName=${encodeURIComponent(spot.name)}`;
+      window.open(grabUrl, '_blank', 'noopener,noreferrer');
     }
   };
 
@@ -178,14 +209,13 @@ export default function SpotDetail() {
         </button>
 
         <button
-          onClick={openMaps}
-          className="flex-1 flex items-center justify-center gap-2 py-4 rounded-2xl transition-opacity hover:opacity-80"
-          style={{ backgroundColor: primaryColor }}
-          data-testid="button-directions"
+          onClick={openGrab}
+          className="flex-1 flex items-center justify-center gap-2 py-4 rounded-2xl bg-[#00B14F] transition-opacity hover:opacity-80"
+          data-testid="button-grab"
         >
-          <Navigation className="w-5 h-5 text-white" />
+          <Car className="w-5 h-5 text-white" />
           <span className="text-sm font-semibold text-white">
-            길찾기
+            Grab
           </span>
         </button>
       </div>

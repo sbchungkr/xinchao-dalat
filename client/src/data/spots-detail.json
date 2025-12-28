@@ -6,7 +6,9 @@
     "address": "119 Tran Phu, Hai Chau, 다낭",
     "hours": "오전 6:00 - 오후 7:00",
     "price": "무료 입장",
-    "mapUrl": "https://maps.google.com/?q=Han+Market+Da+Nang"
+    "mapUrl": "https://maps.google.com/?q=Han+Market+Da+Nang",
+    "latitude": 16.0678,
+    "longitude": 108.2230
   },
   "2": {
     "name": "핑크성당",
@@ -15,7 +17,9 @@
     "address": "156 Tran Phu, Hai Chau, 다낭",
     "hours": "미사 시간 외 자유 관람",
     "price": "무료",
-    "mapUrl": "https://maps.google.com/?q=Da+Nang+Cathedral"
+    "mapUrl": "https://maps.google.com/?q=Da+Nang+Cathedral",
+    "latitude": 16.0670,
+    "longitude": 108.2235
   },
   "3": {
     "name": "용다리",
@@ -24,7 +28,9 @@
     "address": "An Hai Trung, Son Tra, 다낭",
     "hours": "불쇼: 토/일 오후 9:00 (약 15분)",
     "price": "무료",
-    "mapUrl": "https://maps.google.com/?q=Dragon+Bridge+Da+Nang"
+    "mapUrl": "https://maps.google.com/?q=Dragon+Bridge+Da+Nang",
+    "latitude": 16.0614,
+    "longitude": 108.2275
   },
   "4": {
     "name": "한강 유람선",
@@ -33,7 +39,9 @@
     "address": "Bach Dang 거리 선착장, 다낭",
     "hours": "오후 6:00 - 오후 10:00",
     "price": "약 15만동 (약 8,000원)",
-    "mapUrl": "https://maps.app.goo.gl/p1UtCt1GCdqK7vhZ9"
+    "mapUrl": "https://maps.app.goo.gl/p1UtCt1GCdqK7vhZ9",
+    "latitude": 16.0693,
+    "longitude": 108.2243
   },
   "5": {
     "name": "미케 비치",
@@ -42,7 +50,9 @@
     "address": "Phuoc My, Son Tra, 다낭",
     "hours": "24시간 개방",
     "price": "무료",
-    "mapUrl": "https://maps.google.com/?q=My+Khe+Beach+Da+Nang"
+    "mapUrl": "https://maps.google.com/?q=My+Khe+Beach+Da+Nang",
+    "latitude": 16.0544,
+    "longitude": 108.2462
   },
   "6": {
     "name": "선짜 야시장",
@@ -51,7 +61,9 @@
     "address": "Mai Hac De, Son Tra, 다낭",
     "hours": "오후 5:00 - 오후 11:00",
     "price": "무료 입장",
-    "mapUrl": "https://maps.google.com/?q=Son+Tra+Night+Market"
+    "mapUrl": "https://maps.google.com/?q=Son+Tra+Night+Market",
+    "latitude": 16.0762,
+    "longitude": 108.2353
   },
   "7": {
     "name": "영응사 (린응사)",
@@ -60,7 +72,9 @@
     "address": "Hoang Sa, Tho Quang, Son Tra, 다낭",
     "hours": "오전 6:00 - 오후 9:00",
     "price": "무료",
-    "mapUrl": "https://maps.google.com/?q=Linh+Ung+Pagoda+Da+Nang"
+    "mapUrl": "https://maps.google.com/?q=Linh+Ung+Pagoda+Da+Nang",
+    "latitude": 16.1002,
+    "longitude": 108.2779
   },
   "8": {
     "name": "바나힐",
@@ -69,7 +83,9 @@
     "address": "An Son, Hoa Ninh, Hoa Vang, 다낭",
     "hours": "오전 7:00 - 오후 10:00",
     "price": "약 85만동 (약 45,000원)",
-    "mapUrl": "https://maps.google.com/?q=Ba+Na+Hills+Da+Nang"
+    "mapUrl": "https://maps.google.com/?q=Ba+Na+Hills+Da+Nang",
+    "latitude": 15.9977,
+    "longitude": 107.9953
   },
   "9": {
     "name": "오행산",
@@ -78,7 +94,9 @@
     "address": "Hoa Hai, Ngu Hanh Son, 다낭",
     "hours": "오전 7:00 - 오후 5:30",
     "price": "4만동 (약 2,200원)",
-    "mapUrl": "https://maps.google.com/?q=Marble+Mountains+Da+Nang"
+    "mapUrl": "https://maps.google.com/?q=Marble+Mountains+Da+Nang",
+    "latitude": 16.0044,
+    "longitude": 108.2631
   },
   "10": {
     "name": "안방 비치",
@@ -87,7 +105,9 @@
     "address": "An Bang, Cam An, Hoi An",
     "hours": "24시간 개방",
     "price": "무료",
-    "mapUrl": "https://maps.google.com/?q=An+Bang+Beach"
+    "mapUrl": "https://maps.google.com/?q=An+Bang+Beach",
+    "latitude": 15.9107,
+    "longitude": 108.3594
   },
   "11": {
     "name": "바구니배 체험",
@@ -96,7 +116,9 @@
     "address": "Cam Thanh, Hoi An",
     "hours": "오전 7:00 - 오후 5:00",
     "price": "약 15만동 (약 8,000원)",
-    "mapUrl": "https://maps.google.com/?q=Cam+Thanh+Coconut+Village"
+    "mapUrl": "https://maps.google.com/?q=Cam+Thanh+Coconut+Village",
+    "latitude": 15.8856,
+    "longitude": 108.3377
   },
   "12": {
     "name": "호이안 올드타운",
@@ -105,7 +127,9 @@
     "address": "호이안, 꽝남성",
     "hours": "24시간 (올드타운 티켓 필요)",
     "price": "12만동 (약 6,500원)",
-    "mapUrl": "https://maps.google.com/?q=Hoi+An+Ancient+Town"
+    "mapUrl": "https://maps.google.com/?q=Hoi+An+Ancient+Town",
+    "latitude": 15.8801,
+    "longitude": 108.3380
   },
   "13": {
     "name": "소원배 (호이안)",
@@ -114,7 +138,9 @@
     "address": "Thu Bon River, Hoi An",
     "hours": "오후 5:00 - 오후 10:00",
     "price": "약 5만동 (약 2,700원)",
-    "mapUrl": "https://maps.google.com/?q=Hoi+An+Lantern+Boat"
+    "mapUrl": "https://maps.google.com/?q=Hoi+An+Lantern+Boat",
+    "latitude": 15.8775,
+    "longitude": 108.3278
   },
   "14": {
     "name": "미카즈키 온천",
@@ -123,7 +149,9 @@
     "address": "Vo Nguyen Giap, Son Tra, 다낭",
     "hours": "오전 9:00 - 오후 10:00",
     "price": "약 45만동 (약 24,000원)",
-    "mapUrl": "https://maps.google.com/?q=Mikazuki+Resort+Da+Nang"
+    "mapUrl": "https://maps.google.com/?q=Mikazuki+Resort+Da+Nang",
+    "latitude": 16.0485,
+    "longitude": 108.2505
   },
   "15": {
     "name": "핫스프링 파크",
@@ -132,7 +160,9 @@
     "address": "Hoa Phu, Hoa Vang, 다낭",
     "hours": "오전 8:00 - 오후 5:00",
     "price": "약 50만동 (약 27,000원)",
-    "mapUrl": "https://maps.google.com/?q=Nui+Than+Tai+Hot+Spring"
+    "mapUrl": "https://maps.google.com/?q=Nui+Than+Tai+Hot+Spring",
+    "latitude": 15.9646,
+    "longitude": 108.0168
   },
   "16": {
     "name": "미선 유적지",
@@ -141,6 +171,8 @@
     "address": "Duy Phu, Duy Xuyen, Quang Nam",
     "hours": "오전 6:00 - 오후 5:00",
     "price": "15만동 (약 8,000원)",
-    "mapUrl": "https://maps.google.com/?q=My+Son+Sanctuary"
+    "mapUrl": "https://maps.google.com/?q=My+Son+Sanctuary",
+    "latitude": 15.7634,
+    "longitude": 108.1241
   }
 }
