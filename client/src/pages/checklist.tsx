@@ -8,12 +8,17 @@ interface ChecklistLink {
   url: string;
 }
 
+interface DetailGroup {
+  text: string;
+  links?: ChecklistLink[];
+  isTip?: boolean;
+}
+
 interface ChecklistItem {
   id: string;
   title: string;
   expandable?: boolean;
-  details?: string[];
-  links?: ChecklistLink[];
+  detailGroups?: DetailGroup[];
   tip?: string;
 }
 
@@ -22,92 +27,102 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
     id: "1",
     title: "여권",
     expandable: true,
-    details: [
-      "여행시작일 기준 유효기간 6개월 남았는지 확인",
-      "여권에 찢어진 부분이나 손상된 부분이 없는지 확인"
+    detailGroups: [
+      { text: "여행시작일 기준 유효기간 6개월 남았는지 확인" },
+      { text: "여권에 찢어진 부분이나 손상된 부분이 없는지 확인" }
     ],
   },
   {
     id: "2",
     title: "비자 확인 (무비자/e-Visa)",
     expandable: true,
-    details: [
-      "비자별 체류기간 확인",
-      "무비자 체류기간 : 45일",
-      "e-Visa 체류기간 : 90일, 출발 2주일 전 신청"
-    ],
-    links: [
-      { title: "e-Visa 신청하기", url: "https://evisa.xuatnhapcanh.gov.vn" },
-      { title: "e-Visa 신청방법 안내", url: "https://www.0404.go.kr/consulate/visa.jsp" }
+    detailGroups: [
+      { text: "비자별 체류기간 확인" },
+      { text: "무비자 체류기간 : 45일" },
+      { 
+        text: "e-Visa 체류기간 : 90일, 출발 2주일 전 신청",
+        links: [
+          { title: "e-Visa 신청하기", url: "https://evisa.xuatnhapcanh.gov.vn" },
+          { title: "e-Visa 신청방법 안내", url: "https://www.0404.go.kr/consulate/visa.jsp" }
+        ]
+      }
     ],
   },
   {
     id: "3",
     title: "현금/트래블 카드 준비",
     expandable: true,
-    details: [
-      "시중은행에서 달러환전",
-      "5만원권 : 다낭 환전소에서 5만원권 → 베트남동으로 환전가능",
-      "트래블카드 (하나 트래블로그, 신한 쏠카드, 국민 트래블러스 등) 준비",
-      "환전율은 달러 > 트래블카드 > 5만원권 순으로 좋음"
+    detailGroups: [
+      { text: "시중은행에서 달러환전" },
+      { text: "5만원권 : 다낭 환전소에서 5만원권 → 베트남동으로 환전가능" },
+      { text: "트래블카드 (하나 트래블로그, 신한 쏠카드, 국민 트래블러스 등) 준비" },
+      { text: "환전율은 달러 > 트래블카드 > 5만원권 순으로 좋음" }
     ],
   },
   {
     id: "4",
     title: "필수 앱 설치",
     expandable: true,
-    details: [
-      "필수 앱 : Google Maps, Grab",
-      "선택 앱 : Klook, KKday 등 여행 액티비티 예약용"
-    ],
-    links: [
-      { title: "Google Maps", url: "https://maps.google.com" },
-      { title: "Grab 앱", url: "https://grab.com/download" },
-      { title: "Klook", url: "https://www.klook.com" },
-      { title: "KKday", url: "https://www.kkday.com" },
+    detailGroups: [
+      { 
+        text: "필수 앱",
+        links: [
+          { title: "Google Maps", url: "https://maps.google.com" },
+          { title: "Grab 앱", url: "https://grab.com/download" }
+        ]
+      },
+      { 
+        text: "선택 앱 : 여행 액티비티 예약용",
+        links: [
+          { title: "Klook", url: "https://www.klook.com" },
+          { title: "KKday", url: "https://www.kkday.com" }
+        ]
+      }
     ],
   },
   {
     id: "5",
     title: "호텔 예약 확인",
     expandable: true,
-    details: [
-      "아고다, 트립닷컴, 부킹닷컴 등에서 호텔 예약확인 및 예약확정서 저장",
-      "장기거주자인 경우 원룸, 아파트 등을 출발 한달 전 사전예약 (Zalo, 페이스북 이용)"
+    detailGroups: [
+      { text: "아고다, 트립닷컴, 부킹닷컴 등에서 호텔 예약확인 및 예약확정서 저장" },
+      { text: "장기거주자인 경우 원룸, 아파트 등을 출발 한달 전 사전예약 (Zalo, 페이스북 이용)" }
     ],
   },
   {
     id: "6",
-    title: "항공권 예약",
+    title: "항공권 예약 / 공항수속 준비",
     expandable: true,
-    details: [
-      "네이버항공권, 스카이스캐너, 트립닷컴 등에서 항공권 가격 비교 후 예약 (일반적으로 2~3달 전에 예약하는 것이 가장 저렴)",
-      "가격비교사이트의 가격과 항공사 공식홈페이지 가격차이가 크지 않으면 항공사 홈페이지에서 예약추천 (일정 취소, 변경, 수하물 추가, 좌석선택 등의 이점이 많음)",
-      "무비자인 경우 귀국편 항공권을 출발공항 카운터에서 확인하므로 귀국편 항공권 예약필수",
-      "항공사에서 지원하는 경우 출발 24~48시간 전 사전 인터넷 체크인",
-      "공항 터미널 및 항공사 체크인 카운터 위치 확인",
-      "공항 리무진버스 사전 예약"
+    detailGroups: [
+      { text: "네이버항공권, 스카이스캐너, 트립닷컴 등에서 항공권 가격 비교 후 예약 (일반적으로 2~3달 전에 예약하는 것이 가장 저렴)" },
+      { text: "가격비교사이트의 가격과 항공사 공식홈페이지 가격차이가 크지 않으면 항공사 홈페이지에서 예약추천 (일정 취소, 변경, 수하물 추가, 좌석선택 등의 이점이 많음)" },
+      { text: "무비자인 경우 귀국편 항공권을 출발공항 카운터에서 확인하므로 귀국편 항공권 예약필수" },
+      { text: "국내항공사 모두 24시간내 예약 취소시 취소수수료 무료이므로 출국수속 후 예약취소", isTip: true },
+      { text: "항공사에서 지원하는 경우 출발 24~48시간 전 사전 인터넷 체크인" },
+      { text: "공항 터미널 및 항공사 체크인 카운터 위치 확인" },
+      { text: "공항 리무진버스 사전 예약" }
     ],
-    tip: "국내항공사 모두 24시간내 예약 취소시 취소수수료 무료이므로 출국수속 후 예약취소"
   },
   {
     id: "7",
     title: "여행자 보험 가입",
     expandable: true,
-    details: [
-      "해외 여행자 보험 보장, 가격비교 후 가입 추천"
-    ],
-    links: [
-      { title: "네이버 해외여행보험 가격비교", url: "https://insurance.pay.naver.com/travel" }
+    detailGroups: [
+      { 
+        text: "해외 여행자 보험 보장, 가격비교 후 가입 추천",
+        links: [
+          { title: "네이버 해외여행보험 가격비교", url: "https://insurance.pay.naver.com/travel" }
+        ]
+      }
     ],
   },
   {
     id: "8",
     title: "여행용품 준비",
     expandable: true,
-    details: [
-      "필수용품 : 의류, 속옷, 신발, 세면도구, 화장품, 의약품, 전자기기 등",
-      "기타 선택용품 : 동지갑, 필터샤워기, 휴대용 저울, 여행용 지퍼백, 물티슈, 우산, 우의 등"
+    detailGroups: [
+      { text: "필수용품 : 의류, 속옷, 신발, 세면도구, 화장품, 의약품, 전자기기 등" },
+      { text: "기타 선택용품 : 동지갑, 필터샤워기, 휴대용 저울, 여행용 지퍼백, 물티슈, 우산, 우의 등" }
     ],
     tip: "여행용품은 대부분 현지에서 구입가능 하므로 짐의 부피를 줄이는것이 좋음"
   },
@@ -115,12 +130,12 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
     id: "9",
     title: "수하물 및 반입규정 확인",
     expandable: true,
-    details: [
-      "항공사 기내/위탁 수하물 규정 (무게, 반입금지품목, 스포츠용품 등) 미리 확인",
-      "기내 수하물 규정 : 액체류 용기당 100ml 이하, 전자담배 반입금지",
-      "베트남 입국 시 5000달러 상당의 현금은 무신고 입국 가능 (5000달러 이상은 세관신고 필)",
-      "베트남 입국 시 과일 (딸기, 귤, 포도 등) 반입 가능",
-      "한국 귀국 시 농수축산물 반입 엄격히 금지 (건어물, 견과류, 말린 과일은 가능)"
+    detailGroups: [
+      { text: "항공사 기내/위탁 수하물 규정 (무게, 반입금지품목, 스포츠용품 등) 미리 확인" },
+      { text: "기내 수하물 규정 : 액체류 용기당 100ml 이하, 전자담배 반입금지" },
+      { text: "베트남 입국 시 5000달러 상당의 현금은 무신고 입국 가능 (5000달러 이상은 세관신고 필)" },
+      { text: "베트남 입국 시 과일 (딸기, 귤, 포도 등) 반입 가능" },
+      { text: "한국 귀국 시 농수축산물 반입 엄격히 금지 (건어물, 견과류, 말린 과일은 가능)" }
     ],
   },
 ];
@@ -250,32 +265,40 @@ export default function Checklist() {
                 <div className={`px-4 pb-4 pt-2 bg-[#F9F9F9] dark:bg-[#232527] ${
                   idx < INITIAL_CHECKLIST.length - 1 ? "border-b border-[#E8E8E8] dark:border-[#404244]" : ""
                 }`}>
-                  {item.details && item.details.map((detail, detailIdx) => (
-                    <div key={detailIdx} className="flex items-start gap-2 pl-7 py-1">
-                      <span className="text-[#999999] mt-0.5">•</span>
-                      <span className="text-sm text-[#666666] dark:text-[#AAAAAA]">{detail}</span>
+                  {item.detailGroups && item.detailGroups.map((group, groupIdx) => (
+                    <div key={groupIdx}>
+                      {group.isTip ? (
+                        <div className="flex items-start gap-2 pl-7 py-1 mt-1 p-2 rounded-lg" style={{ backgroundColor: `${primaryColor}10` }}>
+                          <Lightbulb className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: primaryColor }} />
+                          <span className="text-sm" style={{ color: primaryColor }}>{group.text}</span>
+                        </div>
+                      ) : (
+                        <div className="flex items-start gap-2 pl-7 py-1">
+                          <span className="text-[#999999] mt-0.5">•</span>
+                          <span className="text-sm text-[#666666] dark:text-[#AAAAAA]">{group.text}</span>
+                        </div>
+                      )}
+                      {group.links && group.links.length > 0 && (
+                        <div className="flex flex-wrap gap-2 pl-10 mt-1 mb-2">
+                          {group.links.map((link, linkIdx) => (
+                            <button
+                              key={linkIdx}
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm transition-opacity"
+                              style={{ backgroundColor: `${primaryColor}15`, color: primaryColor }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                openLink(link.url);
+                              }}
+                              data-testid={`link-${item.id}-${groupIdx}-${linkIdx}`}
+                            >
+                              <span>{link.title}</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   ))}
-                  
-                  {item.links && item.links.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pl-7 mt-2">
-                      {item.links.map((link, linkIdx) => (
-                        <button
-                          key={linkIdx}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm transition-opacity"
-                          style={{ backgroundColor: `${primaryColor}15`, color: primaryColor }}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            openLink(link.url);
-                          }}
-                          data-testid={`link-${item.id}-${linkIdx}`}
-                        >
-                          <span>{link.title}</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </button>
-                      ))}
-                    </div>
-                  )}
                   
                   {item.tip && (
                     <div className="flex items-start gap-2 pl-7 mt-3 p-2 rounded-lg" style={{ backgroundColor: `${primaryColor}10` }}>
