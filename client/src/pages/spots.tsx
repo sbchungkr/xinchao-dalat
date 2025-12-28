@@ -107,10 +107,7 @@ export default function Spots() {
                   />
                 </button>
                 <div className="absolute bottom-2 left-2">
-                  <span 
-                    className="text-xs px-2 py-1 rounded-full text-white"
-                    style={{ backgroundColor: primaryColor }}
-                  >
+                  <span className="text-xs px-2 py-1 rounded-full text-white bg-black/60">
                     {spot.category}
                   </span>
                 </div>
