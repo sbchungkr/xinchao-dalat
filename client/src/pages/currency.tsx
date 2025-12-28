@@ -27,6 +27,7 @@ interface SavedItem {
   type: ItemType;
   category?: string;
   image?: string;
+  mapUrl?: string;
 }
 
 export default function Currency() {
@@ -55,13 +56,13 @@ export default function Currency() {
     localStorage.setItem("savedItems", JSON.stringify(savedItems));
   }, [savedItems]);
 
-  const toggleFavorite = (itemType: 'exchange' | 'card', id: string, name: string, image?: string) => {
+  const toggleFavorite = (itemType: 'exchange' | 'card', id: string, name: string, image?: string, mapUrl?: string) => {
     setSavedItems(prev => {
       const exists = prev.some(item => item.id === id && item.type === itemType);
       if (exists) {
         return prev.filter(item => !(item.id === id && item.type === itemType));
       } else {
-        return [...prev, { id, name, type: itemType, image }];
+        return [...prev, { id, name, type: itemType, image, mapUrl }];
       }
     });
   };
@@ -269,7 +270,7 @@ export default function Currency() {
                     className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/30 flex items-center justify-center border-none cursor-pointer"
                     onClick={(e) => {
                       e.stopPropagation();
-                      toggleFavorite('exchange', location.id, location.name, location.image);
+                      toggleFavorite('exchange', location.id, location.name, EXCHANGE_IMAGES[location.id] || location.image, location.mapUrl);
                     }}
                     data-testid={`favorite-exchange-${location.id}`}
                   >
@@ -347,7 +348,7 @@ export default function Currency() {
                     className="w-8 h-8 flex items-center justify-center border-none bg-transparent cursor-pointer flex-shrink-0"
                     onClick={(e) => {
                       e.stopPropagation();
-                      toggleFavorite('card', card.id, card.name.replace('\n', ' '));
+                      toggleFavorite('card', card.id, card.name.replace('\n', ' '), undefined, card.mapUrl);
                     }}
                     data-testid={`favorite-atm-${card.id}`}
                   >

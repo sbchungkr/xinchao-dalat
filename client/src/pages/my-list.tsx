@@ -1,8 +1,20 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, Map } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+
+import kimGiaImage from "@assets/Kim_Gia_1766911161335.png";
+import kimYenImage from "@assets/Kim_Yen_1766911197811.png";
+import yongdariImage from "@assets/용다리_환전소_1766911214452.png";
+import kimMyKimImage from "@assets/KIM_MY_KIM_1766911253414.png";
+
+const EXCHANGE_IMAGES: Record<string, string> = {
+  "1": kimGiaImage,
+  "2": kimYenImage,
+  "3": yongdariImage,
+  "4": kimMyKimImage,
+};
 
 type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm";
 
@@ -12,6 +24,7 @@ interface SavedItem {
   type: ItemType;
   category?: string;
   image?: string;
+  mapUrl?: string;
 }
 
 interface CategoryConfig {
@@ -128,47 +141,69 @@ export default function MyList() {
                   </div>
                   
                   <div className="grid grid-cols-2 gap-3">
-                    {items.map((item) => (
-                      <div 
-                        key={`${item.type}-${item.id}`}
-                        className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
-                        data-testid={`saved-item-${item.type}-${item.id}`}
-                      >
-                        {item.image && (
-                          <div className="relative h-[80px]">
-                            <img 
-                              src={item.image} 
-                              alt={item.name}
-                              className="w-full h-full object-cover"
-                              onError={(e) => {
-                                (e.target as HTMLImageElement).style.display = 'none';
-                              }}
-                            />
-                          </div>
-                        )}
-                        <div className="p-3">
-                          <div className="flex items-start justify-between gap-1">
-                            <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-2 flex-1">
-                              {item.name}
-                            </h3>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="h-6 w-6 text-[#999999] hover:text-[#F44336] flex-shrink-0 -mr-1 -mt-1"
-                              onClick={() => removeItem(item.id, item.type)}
-                              data-testid={`button-remove-${item.type}-${item.id}`}
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </Button>
-                          </div>
-                          {item.category && (
-                            <span className="text-xs text-[#999999] mt-1 block">
-                              {item.category}
-                            </span>
+                    {items.map((item) => {
+                      const imageUrl = item.type === 'exchange' && EXCHANGE_IMAGES[item.id] 
+                        ? EXCHANGE_IMAGES[item.id] 
+                        : item.image;
+                      const hasMapLink = item.mapUrl && (item.type === 'exchange' || item.type === 'card');
+                      
+                      return (
+                        <div 
+                          key={`${item.type}-${item.id}`}
+                          className={`bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] ${hasMapLink ? 'cursor-pointer' : ''}`}
+                          onClick={() => hasMapLink && window.open(item.mapUrl, '_blank')}
+                          data-testid={`saved-item-${item.type}-${item.id}`}
+                        >
+                          {imageUrl && (
+                            <div className="relative h-[80px]">
+                              <img 
+                                src={imageUrl} 
+                                alt={item.name}
+                                className="w-full h-full object-cover"
+                                onError={(e) => {
+                                  (e.target as HTMLImageElement).style.display = 'none';
+                                }}
+                              />
+                              {item.type === 'exchange' && (
+                                <div className="absolute bottom-2 left-2 bg-black/60 px-2 py-0.5 rounded">
+                                  <span className="text-white text-[11px] font-medium">환전소</span>
+                                </div>
+                              )}
+                            </div>
                           )}
+                          <div className="p-3">
+                            <div className="flex items-start justify-between gap-1">
+                              <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-2 flex-1">
+                                {item.name}
+                              </h3>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-6 w-6 text-[#999999] hover:text-[#F44336] flex-shrink-0 -mr-1 -mt-1"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  removeItem(item.id, item.type);
+                                }}
+                                data-testid={`button-remove-${item.type}-${item.id}`}
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </Button>
+                            </div>
+                            {item.category && (
+                              <span className="text-xs text-[#999999] mt-1 block">
+                                {item.category}
+                              </span>
+                            )}
+                            {hasMapLink && (
+                              <div className="flex items-center gap-1 mt-2">
+                                <Map className="w-3 h-3" style={{ color: primaryColor }} />
+                                <span className="text-xs font-medium" style={{ color: primaryColor }}>지도 보기</span>
+                              </div>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               );
