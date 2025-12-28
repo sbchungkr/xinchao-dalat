@@ -66,7 +66,7 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
   },
   {
     id: "4",
-    name: "안트엉 여행자거리 환전소",
+    name: "여행자거리 환전소",
     description: "안트엉 여행자거리에 위치한 환전소 입니다.",
     address: "An Thuong, My An, Ngu Hanh Son, 다낭",
     image: "https://images.unsplash.com/photo-1528127269322-539801943592?w=400&h=200&fit=crop",

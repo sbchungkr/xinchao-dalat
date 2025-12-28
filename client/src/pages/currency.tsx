@@ -290,9 +290,8 @@ export default function Currency() {
           style={{ backgroundColor: `${primaryColor}10` }}
           data-testid="tips-card"
         >
-          <div className="flex items-center gap-1 mb-3">
-            <span className="text-base font-bold" style={{ color: primaryColor }}>Tip!</span>
-            <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">환전 팁</span>
+          <div className="flex items-center mb-3">
+            <span className="text-base font-bold" style={{ color: primaryColor }}>환전 Tip!</span>
           </div>
           {EXCHANGE_TIPS.map((tip, index) => (
             <div key={index} className="flex items-start gap-2 mb-2 last:mb-0">
