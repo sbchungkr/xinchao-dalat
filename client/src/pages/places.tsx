@@ -94,7 +94,7 @@ export default function Places() {
       />
 
       <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
-        <div className="flex flex-wrap gap-1.5 max-w-lg mx-auto justify-start">
+        <div className="flex flex-wrap gap-1 max-w-lg mx-auto justify-start">
           {placesData.categories.map((cat) => {
             const IconComponent = CATEGORY_ICONS[cat] || LayoutGrid;
             return (
