@@ -57,8 +57,8 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
     title: "필수 앱 설치",
     expandable: true,
     details: [
-      "필수 앱",
-      "선택 앱 : 여행 액티비티 예약용"
+      "필수 앱 : Google Maps, Grab",
+      "선택 앱 : Klook, KKday 등 여행 액티비티 예약용"
     ],
     links: [
       { title: "Google Maps", url: "https://maps.google.com" },
@@ -78,13 +78,17 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
   },
   {
     id: "6",
-    title: "항공권 확인",
+    title: "항공권 예약",
     expandable: true,
     details: [
+      "네이버항공권, 스카이스캐너, 트립닷컴 등에서 항공권 가격 비교 후 예약 (일반적으로 2~3달 전에 예약하는 것이 가장 저렴)",
+      "가격비교사이트의 가격과 항공사 공식홈페이지 가격차이가 크지 않으면 항공사 홈페이지에서 예약추천 (일정 취소, 변경, 수하물 추가, 좌석선택 등의 이점이 많음)",
+      "무비자인 경우 귀국편 항공권을 출발공항 카운터에서 확인하므로 귀국편 항공권 예약필수",
       "항공사에서 지원하는 경우 출발 24~48시간 전 사전 인터넷 체크인",
       "공항 터미널 및 항공사 체크인 카운터 위치 확인",
-      "공항리무진버스 사전 예약"
+      "공항 리무진버스 사전 예약"
     ],
+    tip: "국내항공사 모두 24시간내 예약 취소시 취소수수료 무료이므로 출국수속 후 예약취소"
   },
   {
     id: "7",
@@ -94,7 +98,7 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
       "해외 여행자 보험 보장, 가격비교 후 가입 추천"
     ],
     links: [
-      { title: "네이버 해외여행보험", url: "https://insurance.pay.naver.com/travel" }
+      { title: "네이버 해외여행보험 가격비교", url: "https://insurance.pay.naver.com/travel" }
     ],
   },
   {
@@ -103,7 +107,7 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
     expandable: true,
     details: [
       "필수용품 : 의류, 속옷, 신발, 세면도구, 화장품, 의약품, 전자기기 등",
-      "기타 선택용품 : 동전지갑, 필터샤워기, 휴대용 저울, 여행용 지퍼백, 물티슈, 우산, 우의 등"
+      "기타 선택용품 : 동지갑, 필터샤워기, 휴대용 저울, 여행용 지퍼백, 물티슈, 우산, 우의 등"
     ],
     tip: "여행용품은 대부분 현지에서 구입가능 하므로 짐의 부피를 줄이는것이 좋음"
   },
@@ -291,7 +295,7 @@ export default function Checklist() {
             <span className="text-[#1A1A1A] dark:text-[#ECEDEE] font-medium">추가 준비물 메모</span>
           </div>
           <textarea
-            className="w-full min-h-[80px] p-3 rounded-lg border border-[#E8E8E8] dark:border-[#404244] bg-[#F9F9F9] dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#ECEDEE] text-sm resize-none focus:outline-none focus:ring-2 focus:ring-opacity-50"
+            className="w-full min-h-[160px] p-3 rounded-lg border border-[#E8E8E8] dark:border-[#404244] bg-[#F9F9F9] dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#ECEDEE] text-sm resize-none focus:outline-none focus:ring-2 focus:ring-opacity-50"
             style={{ focusRingColor: primaryColor } as any}
             placeholder="추가로 챙겨야 할 물품을 메모하세요..."
             value={memo}
