@@ -30,25 +30,18 @@ export default function SpotDetail() {
   const [isFavorite, setIsFavorite] = useState(false);
 
   useEffect(() => {
-    const savedFavorites = JSON.parse(localStorage.getItem("favoriteSpots") || "[]");
-    setIsFavorite(savedFavorites.includes(spotId));
+    const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
+    const exists = savedItems.some((item: any) => item.id === spotId && item.type === "spot");
+    setIsFavorite(exists);
   }, [spotId]);
 
   const toggleFavorite = () => {
-    const savedFavorites = JSON.parse(localStorage.getItem("favoriteSpots") || "[]");
-    let updated: string[];
+    const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
     
     if (isFavorite) {
-      updated = savedFavorites.filter((id: string) => id !== spotId);
+      const idx = savedItems.findIndex((item: any) => item.id === spotId && item.type === "spot");
+      if (idx > -1) savedItems.splice(idx, 1);
     } else {
-      updated = [...savedFavorites, spotId];
-    }
-    
-    localStorage.setItem("favoriteSpots", JSON.stringify(updated));
-    setIsFavorite(!isFavorite);
-
-    const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
-    if (!isFavorite) {
       const imageUrl = getSpotImage(spotId);
       savedItems.push({ 
         id: spotId, 
@@ -58,11 +51,10 @@ export default function SpotDetail() {
         image: imageUrl,
         mapUrl: spot?.mapUrl
       });
-    } else {
-      const idx = savedItems.findIndex((item: any) => item.id === spotId && item.type === "spot");
-      if (idx > -1) savedItems.splice(idx, 1);
     }
+    
     localStorage.setItem("savedItems", JSON.stringify(savedItems));
+    setIsFavorite(!isFavorite);
   };
 
   const openMaps = () => {

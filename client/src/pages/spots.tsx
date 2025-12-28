@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { MapPin, Heart } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
@@ -8,20 +8,34 @@ import { getSpotImage } from "@/lib/spot-images";
 
 export default function Spots() {
   const { primaryColor } = useTheme();
-  const [favorites, setFavorites] = useState<string[]>(() => {
-    const saved = localStorage.getItem("favoriteSpots");
-    return saved ? JSON.parse(saved) : [];
-  });
+  const [favorites, setFavorites] = useState<string[]>([]);
+
+  useEffect(() => {
+    const loadFavorites = () => {
+      const saved = localStorage.getItem("savedItems");
+      if (saved) {
+        const items = JSON.parse(saved);
+        const spotIds = items
+          .filter((item: any) => item.type === "spot")
+          .map((item: any) => item.id);
+        setFavorites(spotIds);
+      }
+    };
+    loadFavorites();
+    
+    window.addEventListener("storage", loadFavorites);
+    return () => window.removeEventListener("storage", loadFavorites);
+  }, []);
 
   const toggleFavorite = (id: string, name: string) => {
-    const updated = favorites.includes(id)
-      ? favorites.filter(f => f !== id)
-      : [...favorites, id];
-    setFavorites(updated);
-    localStorage.setItem("favoriteSpots", JSON.stringify(updated));
-
     const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
-    if (updated.includes(id)) {
+    const exists = savedItems.some((item: any) => item.id === id && item.type === "spot");
+    
+    if (exists) {
+      const idx = savedItems.findIndex((item: any) => item.id === id && item.type === "spot");
+      if (idx > -1) savedItems.splice(idx, 1);
+      setFavorites(prev => prev.filter(f => f !== id));
+    } else {
       const spot = spotsData.spots.find(s => s.id === id);
       const imageUrl = getSpotImage(id);
       savedItems.push({ 
@@ -31,9 +45,7 @@ export default function Spots() {
         category: spot?.category,
         image: imageUrl
       });
-    } else {
-      const idx = savedItems.findIndex((item: any) => item.id === id && item.type === "spot");
-      if (idx > -1) savedItems.splice(idx, 1);
+      setFavorites(prev => [...prev, id]);
     }
     localStorage.setItem("savedItems", JSON.stringify(savedItems));
   };
