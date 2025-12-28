@@ -45,7 +45,7 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
     name: "Kim Gia 환전소(한시장)",
     description: "한시장 인근 환전소, 한국계좌이체 환전도 가능합니다.",
     address: "한시장 인근, 다낭",
-    image: "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=400&h=200&fit=crop",
+    image: "/attached_assets/Kim_Gia_1766911161335.png",
     mapUrl: "https://maps.app.goo.gl/fn9eZJBNLokd6i1T7",
   },
   {
@@ -53,7 +53,7 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
     name: "Kim Yen 환전소(한시장)",
     description: "한시장 인근 환전소, 환전율이 좋습니다.",
     address: "한시장 인근, 다낭",
-    image: "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=400&h=200&fit=crop",
+    image: "/attached_assets/Kim_Yen_1766911197811.png",
     mapUrl: "https://maps.app.goo.gl/85hNfVRUSK49ZqVT6",
   },
   {
@@ -61,7 +61,7 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
     name: "용다리 인근 환전소",
     description: "용다리근처의 환전소로 교민들도 많이 이용하는 환전소 입니다.",
     address: "An Hai Trung, Son Tra, 다낭",
-    image: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=400&h=200&fit=crop",
+    image: "/attached_assets/용다리_환전소_1766911214452.png",
     mapUrl: "https://maps.app.goo.gl/SsCySM8unGNBpPFJ9",
   },
   {
@@ -69,7 +69,7 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
     name: "여행자거리 환전소",
     description: "안트엉 여행자거리에 위치한 환전소 입니다.",
     address: "An Thuong, My An, Ngu Hanh Son, 다낭",
-    image: "https://images.unsplash.com/photo-1528127269322-539801943592?w=400&h=200&fit=crop",
+    image: "/attached_assets/KIM_MY_KIM_1766911253414.png",
     mapUrl: "https://maps.app.goo.gl/Bd9HmwFcMbRoovft9",
   },
 ];

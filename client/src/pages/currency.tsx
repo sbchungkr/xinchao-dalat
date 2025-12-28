@@ -250,7 +250,7 @@ export default function Currency() {
                       (e.target as HTMLImageElement).src = 'https://via.placeholder.com/300x120?text=Exchange';
                     }}
                   />
-                  <div className="absolute top-2 left-2 bg-black/60 px-2 py-1 rounded">
+                  <div className="absolute bottom-2 left-2 bg-black/60 px-2 py-1 rounded">
                     <span className="text-white text-[11px] font-medium">환전소</span>
                   </div>
                   <button
