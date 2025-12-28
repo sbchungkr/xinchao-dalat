@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, Map, ExternalLink, Lightbulb } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, Map, ExternalLink, Lightbulb, StickyNote } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useLocation } from "wouter";
@@ -64,6 +65,20 @@ export default function MyList() {
   const { primaryColor } = useTheme();
   const [, setLocation] = useLocation();
   const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
+  const [memos, setMemos] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    const savedMemos = localStorage.getItem("categoryMemos");
+    if (savedMemos) {
+      setMemos(JSON.parse(savedMemos));
+    }
+  }, []);
+
+  const updateMemo = (category: string, value: string) => {
+    const updated = { ...memos, [category]: value };
+    setMemos(updated);
+    localStorage.setItem("categoryMemos", JSON.stringify(updated));
+  };
 
   useEffect(() => {
     const saved = localStorage.getItem("savedItems");
@@ -268,6 +283,20 @@ export default function MyList() {
                         </div>
                       );
                     })}
+                  </div>
+                  
+                  <div className="mt-3 bg-white dark:bg-[#2A2C2E] rounded-xl p-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
+                    <div className="flex items-center gap-2 mb-2">
+                      <StickyNote className="w-4 h-4 text-[#999999]" />
+                      <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">메모</span>
+                    </div>
+                    <Textarea
+                      placeholder="메모를 입력하세요..."
+                      value={memos[categoryType] || ""}
+                      onChange={(e) => updateMemo(categoryType, e.target.value)}
+                      className="min-h-[60px] text-sm resize-none border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#1A1A1A]"
+                      data-testid={`memo-${categoryType}`}
+                    />
                   </div>
                 </div>
               );
