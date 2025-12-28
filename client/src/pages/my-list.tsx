@@ -17,6 +17,31 @@ const EXCHANGE_IMAGES: Record<string, string> = {
   "4": kimMyKimImage,
 };
 
+const SPOT_IMAGES: Record<string, string> = {
+  "해변": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop",
+  "다리": "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&h=300&fit=crop",
+  "자연": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
+  "시장": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop",
+  "문화": "https://images.unsplash.com/photo-1528181304800-259b08848526?w=400&h=300&fit=crop",
+  "테마파크": "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=400&h=300&fit=crop",
+  "역사": "https://images.unsplash.com/photo-1548013146-72479768bada?w=400&h=300&fit=crop",
+  "default": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=400&h=300&fit=crop"
+};
+
+const PLACE_IMAGES: Record<string, string> = {
+  "마사지": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&h=300&fit=crop",
+  "식당": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop",
+  "호텔": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=300&fit=crop",
+  "카페": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400&h=300&fit=crop",
+  "쇼핑": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=400&h=300&fit=crop",
+  "약국": "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=400&h=300&fit=crop",
+  "바이크렌탈": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop",
+  "클럽": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?w=400&h=300&fit=crop",
+  "주점": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=400&h=300&fit=crop",
+  "마트": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=400&h=300&fit=crop",
+  "default": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop"
+};
+
 type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place";
 
 interface SavedItem {
@@ -145,9 +170,21 @@ export default function MyList() {
                   
                   <div className="grid grid-cols-2 gap-3">
                     {items.map((item) => {
-                      const imageUrl = item.type === 'exchange' && EXCHANGE_IMAGES[item.id] 
-                        ? EXCHANGE_IMAGES[item.id] 
-                        : item.image;
+                      let imageUrl = item.image;
+                      
+                      if (item.type === 'exchange' && EXCHANGE_IMAGES[item.id]) {
+                        imageUrl = EXCHANGE_IMAGES[item.id];
+                      } else if (item.type === 'spot' && !item.image && item.category) {
+                        imageUrl = SPOT_IMAGES[item.category] || SPOT_IMAGES["default"];
+                      } else if ((item.type === 'restaurant' || item.type === 'place') && !item.image && item.category) {
+                        imageUrl = PLACE_IMAGES[item.category] || PLACE_IMAGES["default"];
+                      } else if (!item.image) {
+                        if (item.type === 'spot') {
+                          imageUrl = SPOT_IMAGES["default"];
+                        } else if (item.type === 'restaurant' || item.type === 'place') {
+                          imageUrl = PLACE_IMAGES["default"];
+                        }
+                      }
                       const hasMapLink = item.mapUrl && (item.type === 'exchange' || item.type === 'card' || item.type === 'spot');
                       const isNavigable = item.type === 'spot' || item.type === 'restaurant' || item.type === 'hotel' || item.type === 'place';
                       
