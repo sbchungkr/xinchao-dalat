@@ -109,7 +109,7 @@ export default function MyList() {
     return acc;
   }, {} as Record<ItemType, SavedItem[]>);
 
-  const categoryOrder: ItemType[] = ["spot", "restaurant", "place", "hotel", "exchange", "card", "atm"];
+  const categoryOrder: ItemType[] = ["spot", "restaurant", "place", "hotel", "exchange", "card", "atm", "tip"];
   const sortedCategories = categoryOrder.filter(cat => groupedItems[cat]?.length > 0);
 
   return (
