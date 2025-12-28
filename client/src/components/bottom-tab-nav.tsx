@@ -20,7 +20,7 @@ export function BottomTabNav() {
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       data-testid="nav-bottom-tabs"
     >
-      <div className="flex items-center justify-around h-12 max-w-lg mx-auto">
+      <div className="flex items-center justify-around h-16 max-w-lg mx-auto">
         {tabs.map((tab) => {
           const isActive = location === tab.path;
           const Icon = tab.icon;

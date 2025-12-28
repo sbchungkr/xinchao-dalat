@@ -19,7 +19,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-2 md:px-4 lg:px-6">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2">
             <div className="flex items-center justify-center w-8 h-8 rounded-md bg-primary text-primary-foreground">
@@ -48,18 +48,16 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="icon"
+          <div className="flex items-center gap-1">
+            <button
+              className="p-2 text-foreground/80 hover:text-foreground transition-colors"
               aria-label="검색"
               data-testid="button-search"
             >
               <Search className="w-5 h-5" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
+            </button>
+            <button
+              className="p-2 text-foreground/80 hover:text-foreground transition-colors"
               onClick={toggleTheme}
               aria-label={theme === "light" ? "다크 모드" : "라이트 모드"}
               data-testid="button-theme-toggle"
@@ -69,17 +67,15 @@ export function Header() {
               ) : (
                 <Sun className="w-5 h-5" />
               )}
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="md:hidden"
+            </button>
+            <button
+              className="p-2 text-foreground/80 hover:text-foreground transition-colors md:hidden"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="메뉴"
               data-testid="button-menu-toggle"
             >
               {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </Button>
+            </button>
           </div>
         </div>
       </div>
