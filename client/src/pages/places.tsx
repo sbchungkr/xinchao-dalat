@@ -1,22 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Building2, Heart, ChevronRight } from "lucide-react";
+import { Building2, Heart, Eye } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
-
-const CATEGORY_COLORS: Record<string, string> = {
-  "호텔": "#4A90D9",
-  "식당": "#E57373",
-  "카페": "#8D6E63",
-  "마사지": "#AB47BC",
-  "쇼핑": "#FF8A65",
-  "약국": "#4DB6AC",
-  "바이크렌탈": "#7986CB",
-  "클럽": "#F06292",
-  "주점": "#FFB74D",
-  "마트": "#81C784",
-};
 
 const SAMPLE_IMAGES: Record<string, string> = {
   "마사지": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&h=300&fit=crop",
@@ -93,7 +80,7 @@ export default function Places() {
       />
 
       <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
-        <div className="flex flex-wrap gap-1.5 max-w-lg mx-auto justify-center">
+        <div className="flex flex-wrap gap-1.5 max-w-lg mx-auto justify-start">
           {placesData.categories.map((cat) => (
             <button
               key={cat}
@@ -148,10 +135,7 @@ export default function Places() {
                 </h3>
                 
                 <div className="mb-3">
-                  <span 
-                    className="inline-block text-xs px-2 py-0.5 rounded-full text-white"
-                    style={{ backgroundColor: CATEGORY_COLORS[place.category] || primaryColor }}
-                  >
+                  <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">
                     {place.category}
                   </span>
                 </div>
@@ -162,7 +146,7 @@ export default function Places() {
                     style={{ backgroundColor: primaryColor }}
                     data-testid={`button-detail-${place.id}`}
                   >
-                    <ChevronRight className="w-4 h-4" />
+                    <Eye className="w-4 h-4" />
                     상세보기
                   </button>
                 </Link>
