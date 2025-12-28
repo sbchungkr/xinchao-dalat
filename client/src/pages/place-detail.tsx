@@ -135,7 +135,7 @@ export default function PlaceDetailPage() {
 
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-24">
-      <div className="relative h-[220px] md:h-[300px]">
+      <div className="relative h-[250px] md:h-[350px]">
         <img
           src={heroImage}
           alt={place.name}
@@ -144,6 +144,7 @@ export default function PlaceDetailPage() {
             (e.target as HTMLImageElement).style.display = 'none';
           }}
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
 
         <button 
           onClick={goBack}
@@ -164,7 +165,7 @@ export default function PlaceDetailPage() {
         </button>
       </div>
 
-      <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] mx-3 md:mx-5 mt-3 p-5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
+      <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] -mt-5 mx-4 md:mx-5 p-5 md:p-6 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] relative z-10">
         <div className="mb-4">
           <h1 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
             {place.name}
