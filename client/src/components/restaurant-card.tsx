@@ -7,9 +7,10 @@ import type { Restaurant } from "@shared/schema";
 interface RestaurantCardProps {
   restaurant: Restaurant;
   onBookmark?: (id: string) => void;
+  isBookmarked?: boolean;
 }
 
-export function RestaurantCard({ restaurant, onBookmark }: RestaurantCardProps) {
+export function RestaurantCard({ restaurant, onBookmark, isBookmarked }: RestaurantCardProps) {
   return (
     <Card
       className="group overflow-hidden hover-elevate cursor-pointer"
@@ -47,7 +48,11 @@ export function RestaurantCard({ restaurant, onBookmark }: RestaurantCardProps) 
           aria-label="북마크 추가"
           data-testid={`button-bookmark-restaurant-${restaurant.id}`}
         >
-          <Heart className="w-5 h-5" />
+          <Heart 
+            className="w-5 h-5" 
+            fill={isBookmarked ? "#FF6B6B" : "none"}
+            stroke={isBookmarked ? "#FF6B6B" : "currentColor"}
+          />
         </Button>
 
         <div className="absolute bottom-3 left-3 right-3">

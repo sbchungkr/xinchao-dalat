@@ -1,8 +1,20 @@
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { RestaurantCard } from "@/components/restaurant-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
 import type { Restaurant } from "@shared/schema";
+
+type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm";
+
+interface SavedItem {
+  id: string;
+  name: string;
+  type: ItemType;
+  category?: string;
+  image?: string;
+  mapUrl?: string;
+}
 
 export default function Restaurants() {
   const { toast } = useToast();
@@ -11,12 +23,43 @@ export default function Restaurants() {
     queryKey: ["/api/restaurants"],
   });
 
+  const [savedItems, setSavedItems] = useState<SavedItem[]>(() => {
+    const saved = localStorage.getItem("savedItems");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("savedItems", JSON.stringify(savedItems));
+  }, [savedItems]);
+
   const handleBookmark = (id: string) => {
-    toast({
-      title: "북마크 추가됨",
-      description: "마이페이지에서 저장된 장소를 확인하세요.",
-    });
+    const restaurant = restaurants?.find(r => r.id === id);
+    if (!restaurant) return;
+
+    const exists = savedItems.some(item => item.id === id && item.type === 'restaurant');
+    
+    if (exists) {
+      setSavedItems(prev => prev.filter(item => !(item.id === id && item.type === 'restaurant')));
+      toast({
+        title: "북마크 삭제됨",
+        description: "내 리스트에서 삭제되었습니다.",
+      });
+    } else {
+      setSavedItems(prev => [...prev, {
+        id: restaurant.id,
+        name: restaurant.nameKo,
+        type: 'restaurant',
+        image: restaurant.imageUrl,
+        category: restaurant.cuisine,
+      }]);
+      toast({
+        title: "북마크 추가됨",
+        description: "내 리스트에서 저장된 장소를 확인하세요.",
+      });
+    }
   };
+
+  const isBookmarked = (id: string) => savedItems.some(item => item.id === id && item.type === 'restaurant');
 
   return (
     <main className="min-h-screen">
@@ -50,6 +93,7 @@ export default function Restaurants() {
                   key={restaurant.id}
                   restaurant={restaurant}
                   onBookmark={handleBookmark}
+                  isBookmarked={isBookmarked(restaurant.id)}
                 />
               ))}
             </div>

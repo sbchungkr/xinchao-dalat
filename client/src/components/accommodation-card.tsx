@@ -7,6 +7,7 @@ import type { Accommodation } from "@shared/schema";
 interface AccommodationCardProps {
   accommodation: Accommodation;
   onBookmark?: (id: string) => void;
+  isBookmarked?: boolean;
 }
 
 const amenityIcons: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -15,7 +16,7 @@ const amenityIcons: Record<string, React.ComponentType<{ className?: string }>> 
   breakfast: Coffee,
 };
 
-export function AccommodationCard({ accommodation, onBookmark }: AccommodationCardProps) {
+export function AccommodationCard({ accommodation, onBookmark, isBookmarked }: AccommodationCardProps) {
   return (
     <Card
       className="group overflow-hidden hover-elevate cursor-pointer"
@@ -53,7 +54,11 @@ export function AccommodationCard({ accommodation, onBookmark }: AccommodationCa
           aria-label="북마크 추가"
           data-testid={`button-bookmark-accommodation-${accommodation.id}`}
         >
-          <Heart className="w-5 h-5" />
+          <Heart 
+            className="w-5 h-5" 
+            fill={isBookmarked ? "#FF6B6B" : "none"}
+            stroke={isBookmarked ? "#FF6B6B" : "currentColor"}
+          />
         </Button>
 
         <div className="absolute bottom-3 left-3 right-3">

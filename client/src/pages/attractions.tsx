@@ -1,8 +1,20 @@
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { DestinationCard } from "@/components/destination-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
 import type { Destination } from "@shared/schema";
+
+type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm";
+
+interface SavedItem {
+  id: string;
+  name: string;
+  type: ItemType;
+  category?: string;
+  image?: string;
+  mapUrl?: string;
+}
 
 export default function Attractions() {
   const { toast } = useToast();
@@ -11,12 +23,43 @@ export default function Attractions() {
     queryKey: ["/api/destinations"],
   });
 
+  const [savedItems, setSavedItems] = useState<SavedItem[]>(() => {
+    const saved = localStorage.getItem("savedItems");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("savedItems", JSON.stringify(savedItems));
+  }, [savedItems]);
+
   const handleBookmark = (id: string) => {
-    toast({
-      title: "북마크 추가됨",
-      description: "마이페이지에서 저장된 장소를 확인하세요.",
-    });
+    const destination = destinations?.find(d => d.id === id);
+    if (!destination) return;
+
+    const exists = savedItems.some(item => item.id === id && item.type === 'spot');
+    
+    if (exists) {
+      setSavedItems(prev => prev.filter(item => !(item.id === id && item.type === 'spot')));
+      toast({
+        title: "북마크 삭제됨",
+        description: "내 리스트에서 삭제되었습니다.",
+      });
+    } else {
+      setSavedItems(prev => [...prev, {
+        id: destination.id,
+        name: destination.nameKo,
+        type: 'spot',
+        image: destination.imageUrl,
+        category: '관광지',
+      }]);
+      toast({
+        title: "북마크 추가됨",
+        description: "내 리스트에서 저장된 장소를 확인하세요.",
+      });
+    }
   };
+
+  const isBookmarked = (id: string) => savedItems.some(item => item.id === id && item.type === 'spot');
 
   return (
     <main className="min-h-screen">
@@ -50,6 +93,7 @@ export default function Attractions() {
                   key={destination.id}
                   destination={destination}
                   onBookmark={handleBookmark}
+                  isBookmarked={isBookmarked(destination.id)}
                 />
               ))}
             </div>
