@@ -1,5 +1,5 @@
 {
-  "categories": ["전체", "호텔", "식당", "카페", "마사지", "쇼핑", "아파트", "약국", "바이크렌탈", "클럽", "주점", "마트"],
+  "categories": ["전체", "호텔", "식당", "카페", "마사지", "쇼핑", "약국", "바이크렌탈", "클럽", "주점", "마트"],
   "places": [
     {
       "id": "1",
@@ -60,16 +60,6 @@
       "description": "우아한 분위기의 정통 베트남 요리",
       "address": "Da Nang, Vietnam",
       "image": "madame-lan.jpg"
-    },
-    {
-      "id": "7",
-      "name": "다낭 스카이라인 아파트",
-      "category": "아파트",
-      "rating": 4.5,
-      "reviews": "320개 리뷰",
-      "description": "장기 거주자를 위한 모던 아파트",
-      "address": "Da Nang, Vietnam",
-      "image": "skyline-apartment.jpg"
     },
     {
       "id": "8",
