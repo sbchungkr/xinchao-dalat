@@ -53,36 +53,33 @@ export default function PlaceDetailPage() {
 
   useEffect(() => {
     if (id) {
-      const saved = localStorage.getItem("favoritePlaces");
-      const favorites = saved ? JSON.parse(saved) : [];
-      setIsFavorite(favorites.includes(id));
+      const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
+      const exists = savedItems.some((item: any) => item.id === id && (item.type === "place" || item.type === "restaurant"));
+      setIsFavorite(exists);
     }
   }, [id]);
 
   const toggleFavorite = () => {
     if (!id || !place) return;
     
-    const saved = localStorage.getItem("favoritePlaces");
-    const favorites = saved ? JSON.parse(saved) : [];
-    
-    let updated: string[];
-    if (favorites.includes(id)) {
-      updated = favorites.filter((f: string) => f !== id);
-    } else {
-      updated = [...favorites, id];
-    }
-    
-    setIsFavorite(!isFavorite);
-    localStorage.setItem("favoritePlaces", JSON.stringify(updated));
-
     const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
-    if (updated.includes(id)) {
-      savedItems.push({ id, name: place.name, type: "place", category: place.category });
-    } else {
-      const idx = savedItems.findIndex((item: any) => item.id === id && item.type === "place");
+    
+    if (isFavorite) {
+      const idx = savedItems.findIndex((item: any) => item.id === id && (item.type === "place" || item.type === "restaurant"));
       if (idx > -1) savedItems.splice(idx, 1);
+    } else {
+      const imageUrl = SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["마사지"];
+      savedItems.push({ 
+        id, 
+        name: place.name, 
+        type: "restaurant", 
+        category: place.category,
+        image: imageUrl
+      });
     }
+    
     localStorage.setItem("savedItems", JSON.stringify(savedItems));
+    setIsFavorite(!isFavorite);
   };
 
   const openMaps = () => {

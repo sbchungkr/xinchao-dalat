@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Building2, Heart, Star } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
@@ -21,23 +21,37 @@ const SAMPLE_IMAGES: Record<string, string> = {
 
 export default function Places() {
   const { primaryColor } = useTheme();
-  const [favorites, setFavorites] = useState<string[]>(() => {
-    const saved = localStorage.getItem("favoritePlaces");
-    return saved ? JSON.parse(saved) : [];
-  });
+  const [favorites, setFavorites] = useState<string[]>([]);
+
+  useEffect(() => {
+    const loadFavorites = () => {
+      const saved = localStorage.getItem("savedItems");
+      if (saved) {
+        const items = JSON.parse(saved);
+        const placeIds = items
+          .filter((item: any) => item.type === "restaurant" || item.type === "place")
+          .map((item: any) => item.id);
+        setFavorites(placeIds);
+      }
+    };
+    loadFavorites();
+    
+    window.addEventListener("storage", loadFavorites);
+    return () => window.removeEventListener("storage", loadFavorites);
+  }, []);
 
   const toggleFavorite = (e: React.MouseEvent, id: string, name: string) => {
     e.preventDefault();
     e.stopPropagation();
     
-    const updated = favorites.includes(id)
-      ? favorites.filter(f => f !== id)
-      : [...favorites, id];
-    setFavorites(updated);
-    localStorage.setItem("favoritePlaces", JSON.stringify(updated));
-
     const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
-    if (updated.includes(id)) {
+    const exists = savedItems.some((item: any) => item.id === id && (item.type === "restaurant" || item.type === "place"));
+    
+    if (exists) {
+      const idx = savedItems.findIndex((item: any) => item.id === id && (item.type === "place" || item.type === "restaurant"));
+      if (idx > -1) savedItems.splice(idx, 1);
+      setFavorites(prev => prev.filter(f => f !== id));
+    } else {
       const place = placesData.places.find(p => p.id === id);
       const imageUrl = SAMPLE_IMAGES[place?.category || "마사지"] || SAMPLE_IMAGES["마사지"];
       savedItems.push({ 
@@ -47,9 +61,7 @@ export default function Places() {
         category: place?.category,
         image: imageUrl
       });
-    } else {
-      const idx = savedItems.findIndex((item: any) => item.id === id && (item.type === "place" || item.type === "restaurant"));
-      if (idx > -1) savedItems.splice(idx, 1);
+      setFavorites(prev => [...prev, id]);
     }
     localStorage.setItem("savedItems", JSON.stringify(savedItems));
   };
