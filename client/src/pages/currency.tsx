@@ -285,12 +285,19 @@ export default function Currency() {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 mb-5 shadow-sm" data-testid="tips-card">
-          <div className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">!환전 팁</div>
+        <div 
+          className="rounded-[20px] p-4 mb-5" 
+          style={{ backgroundColor: `${primaryColor}10` }}
+          data-testid="tips-card"
+        >
+          <div className="flex items-center gap-1 mb-3">
+            <span className="text-base font-bold" style={{ color: primaryColor }}>Tip!</span>
+            <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">환전 팁</span>
+          </div>
           {EXCHANGE_TIPS.map((tip, index) => (
-            <div key={index} className="flex items-start gap-2 mb-2">
+            <div key={index} className="flex items-start gap-2 mb-2 last:mb-0">
               <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-              <span className="flex-1 text-sm text-[#999999] leading-relaxed">{tip}</span>
+              <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">{tip}</span>
             </div>
           ))}
         </div>
