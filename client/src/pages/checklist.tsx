@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ExternalLink, ClipboardCheck, Edit3 } from "lucide-react";
+import { ChevronDown, ExternalLink, ClipboardCheck, Edit3, Lightbulb } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { PageHeader } from "@/components/page-header";
 
@@ -12,58 +12,112 @@ interface ChecklistItem {
   id: string;
   title: string;
   expandable?: boolean;
-  details?: string;
+  details?: string[];
   links?: ChecklistLink[];
+  tip?: string;
 }
 
 const INITIAL_CHECKLIST: ChecklistItem[] = [
   {
     id: "1",
-    title: "여권 유효기간 확인",
+    title: "여권",
+    expandable: true,
+    details: [
+      "여행시작일 기준 유효기간 6개월 남았는지 확인",
+      "여권에 찢어진 부분이나 손상된 부분이 없는지 확인"
+    ],
   },
   {
     id: "2",
-    title: "비자 확인 (e-Visa/무비자)",
+    title: "비자 확인 (무비자/e-Visa)",
     expandable: true,
-    details: "베트남 e-Visa 신청이 필요한지 확인하세요",
-    links: [{ title: "e-Visa 신청하기", url: "https://evisa.xuatnhapcanh.gov.vn" }],
+    details: [
+      "비자별 체류기간 확인",
+      "무비자 체류기간 : 45일",
+      "e-Visa 체류기간 : 90일, 출발 2주일 전 신청"
+    ],
+    links: [
+      { title: "e-Visa 신청하기", url: "https://evisa.xuatnhapcanh.gov.vn" },
+      { title: "e-Visa 신청방법 안내", url: "https://www.0404.go.kr/consulate/visa.jsp" }
+    ],
   },
   {
     id: "3",
-    title: "트래블 카드 준비",
+    title: "현금/트래블 카드 준비",
     expandable: true,
-    details: "환전 수수료 절약을 위해 트래블 카드를 준비하세요",
+    details: [
+      "시중은행에서 달러환전",
+      "5만원권 : 다낭 환전소에서 5만원권 → 베트남동으로 환전가능",
+      "트래블카드 (하나 트래블로그, 신한 쏠카드, 국민 트래블러스 등) 준비",
+      "환전율은 달러 > 트래블카드 > 5만원권 순으로 좋음"
+    ],
   },
   {
     id: "4",
     title: "필수 앱 설치",
     expandable: true,
-    details: "여행 전 필수 앱들을 미리 설치하세요",
+    details: [
+      "필수 앱",
+      "선택 앱 : 여행 액티비티 예약용"
+    ],
     links: [
-      { title: "Grab 앱", url: "https://grab.com/download" },
       { title: "Google Maps", url: "https://maps.google.com" },
+      { title: "Grab 앱", url: "https://grab.com/download" },
+      { title: "Klook", url: "https://www.klook.com" },
+      { title: "KKday", url: "https://www.kkday.com" },
     ],
   },
   {
     id: "5",
     title: "호텔 예약 확인",
     expandable: true,
+    details: [
+      "아고다, 트립닷컴, 부킹닷컴 등에서 호텔 예약확인 및 예약확정서 저장",
+      "장기거주자인 경우 원룸, 아파트 등을 출발 한달 전 사전예약 (Zalo, 페이스북 이용)"
+    ],
   },
   {
     id: "6",
     title: "항공권 확인",
     expandable: true,
+    details: [
+      "항공사에서 지원하는 경우 출발 24~48시간 전 사전 인터넷 체크인",
+      "공항 터미널 및 항공사 체크인 카운터 위치 확인",
+      "공항리무진버스 사전 예약"
+    ],
   },
   {
     id: "7",
     title: "여행자 보험 가입",
     expandable: true,
+    details: [
+      "해외 여행자 보험 보장, 가격비교 후 가입 추천"
+    ],
+    links: [
+      { title: "네이버 해외여행보험", url: "https://insurance.pay.naver.com/travel" }
+    ],
   },
   {
     id: "8",
-    title: "수하물 규정 확인",
+    title: "여행용품 준비",
     expandable: true,
-    details: "액체류 100ml 이하. 베트남 입국 시 과일 반입 가능. 귀국 시 건어물/말린 과일만 가능.",
+    details: [
+      "필수용품 : 의류, 속옷, 신발, 세면도구, 화장품, 의약품, 전자기기 등",
+      "기타 선택용품 : 동전지갑, 필터샤워기, 휴대용 저울, 여행용 지퍼백, 물티슈, 우산, 우의 등"
+    ],
+    tip: "여행용품은 대부분 현지에서 구입가능 하므로 짐의 부피를 줄이는것이 좋음"
+  },
+  {
+    id: "9",
+    title: "수하물 및 반입규정 확인",
+    expandable: true,
+    details: [
+      "항공사 기내/위탁 수하물 규정 (무게, 반입금지품목, 스포츠용품 등) 미리 확인",
+      "기내 수하물 규정 : 액체류 용기당 100ml 이하, 전자담배 반입금지",
+      "베트남 입국 시 5000달러 상당의 현금은 무신고 입국 가능 (5000달러 이상은 세관신고 필)",
+      "베트남 입국 시 과일 (딸기, 귤, 포도 등) 반입 가능",
+      "한국 귀국 시 농수축산물 반입 엄격히 금지 (건어물, 견과류, 말린 과일은 가능)"
+    ],
   },
 ];
 
@@ -106,7 +160,8 @@ export default function Checklist() {
   };
 
   const totalCount = INITIAL_CHECKLIST.length;
-  const completedCount = Object.values(checkedItems).filter(Boolean).length;
+  const completedCount = INITIAL_CHECKLIST.filter(item => checkedItems[item.id]).length;
+  const progressPercent = Math.round((completedCount / totalCount) * 100);
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
@@ -118,11 +173,24 @@ export default function Checklist() {
 
       <main className="px-4 py-4 max-w-lg mx-auto">
         <div className="bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm mb-4 p-4" data-testid="progress-card">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between mb-3">
             <span className="text-[#1A1A1A] dark:text-[#ECEDEE] font-medium">준비 현황</span>
             <span style={{ color: primaryColor }} className="font-semibold" data-testid="progress-count">
-              {completedCount}/{totalCount}
+              {completedCount}/{totalCount} ({progressPercent}%)
             </span>
+          </div>
+          <div className="w-full h-3 bg-[#E8E8E8] dark:bg-[#404244] rounded-full overflow-hidden" data-testid="progress-bar">
+            <div 
+              className="h-full rounded-full transition-all duration-300 ease-out"
+              style={{ 
+                width: `${progressPercent}%`,
+                backgroundColor: primaryColor
+              }}
+            />
+          </div>
+          <div className="flex justify-between mt-2">
+            <span className="text-xs text-[#999999]">0%</span>
+            <span className="text-xs text-[#999999]">100%</span>
           </div>
         </div>
 
@@ -131,7 +199,7 @@ export default function Checklist() {
             <div key={item.id} data-testid={`checklist-item-${item.id}`}>
               <div
                 className={`flex items-center gap-3 px-4 py-4 cursor-pointer ${
-                  idx < INITIAL_CHECKLIST.length - 1 
+                  idx < INITIAL_CHECKLIST.length - 1 && expandedId !== item.id
                     ? "border-b border-[#E8E8E8] dark:border-[#404244]" 
                     : ""
                 }`}
@@ -151,7 +219,7 @@ export default function Checklist() {
                     </svg>
                   )}
                 </div>
-                <span className={`flex-1 text-[15px] ${
+                <span className={`flex-1 text-[15px] font-medium ${
                   checkedItems[item.id] 
                     ? "text-[#999999] line-through" 
                     : "text-[#1A1A1A] dark:text-[#ECEDEE]"
@@ -175,23 +243,42 @@ export default function Checklist() {
               </div>
               
               {expandedId === item.id && item.expandable && (
-                <div className="px-4 pb-4 pt-0 bg-[#F9F9F9] dark:bg-[#232527] border-b border-[#E8E8E8] dark:border-[#404244]">
-                  {item.details && (
-                    <p className="text-sm text-[#666666] dark:text-[#AAAAAA] mb-2 pl-8">
-                      {item.details}
-                    </p>
-                  )}
-                  {item.links?.map((link, linkIdx) => (
-                    <button
-                      key={linkIdx}
-                      className="flex items-center gap-2 pl-8 py-1"
-                      onClick={() => openLink(link.url)}
-                      data-testid={`link-${item.id}-${linkIdx}`}
-                    >
-                      <span className="text-sm" style={{ color: primaryColor }}>{link.title}</span>
-                      <ExternalLink className="w-3.5 h-3.5" style={{ color: primaryColor }} />
-                    </button>
+                <div className={`px-4 pb-4 pt-2 bg-[#F9F9F9] dark:bg-[#232527] ${
+                  idx < INITIAL_CHECKLIST.length - 1 ? "border-b border-[#E8E8E8] dark:border-[#404244]" : ""
+                }`}>
+                  {item.details && item.details.map((detail, detailIdx) => (
+                    <div key={detailIdx} className="flex items-start gap-2 pl-7 py-1">
+                      <span className="text-[#999999] mt-0.5">•</span>
+                      <span className="text-sm text-[#666666] dark:text-[#AAAAAA]">{detail}</span>
+                    </div>
                   ))}
+                  
+                  {item.links && item.links.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pl-7 mt-2">
+                      {item.links.map((link, linkIdx) => (
+                        <button
+                          key={linkIdx}
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm transition-opacity"
+                          style={{ backgroundColor: `${primaryColor}15`, color: primaryColor }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openLink(link.url);
+                          }}
+                          data-testid={`link-${item.id}-${linkIdx}`}
+                        >
+                          <span>{link.title}</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  
+                  {item.tip && (
+                    <div className="flex items-start gap-2 pl-7 mt-3 p-2 rounded-lg" style={{ backgroundColor: `${primaryColor}10` }}>
+                      <Lightbulb className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: primaryColor }} />
+                      <span className="text-sm" style={{ color: primaryColor }}>{item.tip}</span>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
