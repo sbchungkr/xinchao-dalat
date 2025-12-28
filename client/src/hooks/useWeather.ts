@@ -33,7 +33,6 @@ export function useWeather(): UseWeatherReturn {
   const [currentTime, setCurrentTime] = useState<Date>(new Date());
   const [danangWeatherCode, setDanangWeatherCode] = useState<number>(0);
   const [timeBasedOutfit, setTimeBasedOutfit] = useState<TimeBasedOutfit | null>(null);
-  const [userLocation, setUserLocation] = useState<{ lat: number; lon: number } | null>(null);
 
   // 1초마다 현재 시간 업데이트
   useEffect(() => {
@@ -43,42 +42,13 @@ export function useWeather(): UseWeatherReturn {
     return () => clearInterval(timer);
   }, []);
 
-  // 사용자 위치 가져오기 (타임아웃 단축: 10초 → 3초)
-  useEffect(() => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          setUserLocation({
-            lat: position.coords.latitude,
-            lon: position.coords.longitude,
-          });
-        },
-        (err) => {
-          console.warn("위치 정보를 가져올 수 없습니다:", err.message);
-          setUserLocation({ lat: 37.5665, lon: 126.978 });
-        },
-        { timeout: 3000, enableHighAccuracy: false }
-      );
-    } else {
-      setUserLocation({ lat: 37.5665, lon: 126.978 });
-    }
-  }, []);
-
   const fetchWeatherData = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
 
-      // 위치 목록 준비 (현재 위치 업데이트)
-      const locations: LocationConfig[] = LOCATIONS.map(loc => {
-        if (loc.name === "현재 위치" && userLocation) {
-          return { ...loc, lat: userLocation.lat, lon: userLocation.lon };
-        }
-        return loc;
-      }).filter(loc => !(loc.name === "현재 위치" && !userLocation));
-
-      // 다낭 위치 정보
-      const danangLoc = LOCATIONS.find(l => l.name === "다낭")!;
+      // 위치 목록 (서울, 부산, 다낭)
+      const locations: LocationConfig[] = LOCATIONS;
 
       // 모든 API 호출을 병렬로 실행 (Promise.all)
       const weatherPromises = locations.map(loc => {
@@ -95,26 +65,6 @@ export function useWeather(): UseWeatherReturn {
 
       const results = await Promise.all(weatherPromises);
 
-      // 현재 위치 역지오코딩 (병렬로 처리)
-      let currentLocationName = "현재 위치";
-      let currentLocationCountry = "";
-      
-      const currentLocIndex = locations.findIndex(l => l.name === "현재 위치");
-      if (currentLocIndex >= 0 && userLocation) {
-        try {
-          const geoResponse = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${userLocation.lat}&lon=${userLocation.lon}&accept-language=ko`
-          );
-          if (geoResponse.ok) {
-            const geoData = await geoResponse.json();
-            currentLocationName = geoData.address?.city || geoData.address?.town || geoData.address?.county || "현재 위치";
-            currentLocationCountry = geoData.address?.country || "";
-          }
-        } catch {
-          // 역지오코딩 실패 시 기본값 유지
-        }
-      }
-
       // 결과 처리
       const weatherData: WeatherData[] = [];
       let forecastDays: ForecastDay[] = [];
@@ -123,10 +73,6 @@ export function useWeather(): UseWeatherReturn {
         const loc = locations[index];
         const current = data.current;
         const { condition, icon } = getWeatherCondition(current.weather_code);
-        
-        // 현재 위치인 경우 역지오코딩 결과 사용
-        const locationName = loc.name === "현재 위치" ? currentLocationName : loc.name;
-        const countryName = loc.name === "현재 위치" ? currentLocationCountry : loc.country;
 
         // 다낭 날씨 코드 저장 및 예보 처리
         if (loc.name === "다낭") {
@@ -188,8 +134,8 @@ export function useWeather(): UseWeatherReturn {
         }
 
         weatherData.push({
-          location: locationName,
-          country: countryName,
+          location: loc.name,
+          country: loc.country,
           temp: Math.round(current.temperature_2m),
           condition,
           humidity: current.relative_humidity_2m,
@@ -208,14 +154,12 @@ export function useWeather(): UseWeatherReturn {
     } finally {
       setLoading(false);
     }
-  }, [userLocation]);
+  }, []);
 
-  // 위치가 확보되면 날씨 데이터 로드
+  // 컴포넌트 마운트 시 날씨 데이터 로드
   useEffect(() => {
-    if (userLocation) {
-      fetchWeatherData();
-    }
-  }, [userLocation, fetchWeatherData]);
+    fetchWeatherData();
+  }, [fetchWeatherData]);
 
   return {
     weather,

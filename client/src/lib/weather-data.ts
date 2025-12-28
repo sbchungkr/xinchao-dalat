@@ -40,8 +40,8 @@ export interface LocationConfig {
 
 // 도시 위치 설정
 export const LOCATIONS: LocationConfig[] = [
-  { name: "인천공항", country: "대한민국", lat: 37.4602, lon: 126.4407, timezone: "Asia/Seoul" },
-  { name: "현재 위치", country: "", lat: 0, lon: 0, timezone: "Asia/Seoul" }, // 실시간 위치로 대체됨
+  { name: "서울", country: "대한민국", lat: 37.5665, lon: 126.978, timezone: "Asia/Seoul" },
+  { name: "부산", country: "대한민국", lat: 35.1796, lon: 129.0756, timezone: "Asia/Seoul" },
   { name: "다낭", country: "베트남", lat: 16.0544, lon: 108.2022, timezone: "Asia/Ho_Chi_Minh" },
 ];
 
