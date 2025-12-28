@@ -1,6 +1,6 @@
 import { useParams, useLocation } from "wouter";
 import { useState, useEffect } from "react";
-import { ArrowLeft, Heart, CheckCircle, MapPin, Clock, Tag, Map, Car } from "lucide-react";
+import { ArrowLeft, Heart, CheckCircle, MapPin, Clock, Tag, Map } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import spotsData from "@/data/spots.json";
 import spotsDetailData from "@/data/spots-detail.json";
@@ -213,10 +213,7 @@ export default function SpotDetail() {
           className="flex-1 flex items-center justify-center gap-2 py-4 rounded-2xl bg-[#00B14F] transition-opacity hover:opacity-80"
           data-testid="button-grab"
         >
-          <Car className="w-5 h-5 text-white" />
-          <span className="text-sm font-semibold text-white">
-            Grab
-          </span>
+          <span className="text-[15px] font-bold text-white">Grab</span>
         </button>
       </div>
     </div>

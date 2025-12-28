@@ -66,7 +66,7 @@ export default function Spots() {
       />
 
       <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
-        <div className="flex flex-wrap gap-1.5 max-w-lg mx-auto justify-center">
+        <div className="flex flex-wrap gap-y-1.5 gap-x-0 max-w-lg mx-auto justify-start">
           {categories.map((cat) => (
             <button
               key={cat}
