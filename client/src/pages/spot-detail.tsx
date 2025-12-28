@@ -48,7 +48,25 @@ export default function SpotDetail() {
 
     const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
     if (!isFavorite) {
-      savedItems.push({ id: spotId, name: spot?.name, type: "spot", category: spotBasic?.category });
+      const SPOT_IMAGES: Record<string, string> = {
+        "해변": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop",
+        "다리": "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&h=300&fit=crop",
+        "자연": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
+        "시장": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop",
+        "문화": "https://images.unsplash.com/photo-1528181304800-259b08848526?w=400&h=300&fit=crop",
+        "테마파크": "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=400&h=300&fit=crop",
+        "역사": "https://images.unsplash.com/photo-1548013146-72479768bada?w=400&h=300&fit=crop",
+        "default": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=400&h=300&fit=crop"
+      };
+      const imageUrl = SPOT_IMAGES[spotBasic?.category || "default"] || SPOT_IMAGES["default"];
+      savedItems.push({ 
+        id: spotId, 
+        name: spot?.name, 
+        type: "spot", 
+        category: spotBasic?.category,
+        image: imageUrl,
+        mapUrl: spot?.mapUrl
+      });
     } else {
       const idx = savedItems.findIndex((item: any) => item.id === spotId && item.type === "spot");
       if (idx > -1) savedItems.splice(idx, 1);

@@ -17,7 +17,7 @@ const EXCHANGE_IMAGES: Record<string, string> = {
   "4": kimMyKimImage,
 };
 
-type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm";
+type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place";
 
 interface SavedItem {
   id: string;
@@ -36,11 +36,12 @@ interface CategoryConfig {
 
 const CATEGORY_CONFIG: Record<ItemType, CategoryConfig> = {
   spot: { label: "관광지", icon: MapPin, color: "#4CAF50" },
-  restaurant: { label: "맛집", icon: Utensils, color: "#FF9800" },
+  restaurant: { label: "맛집/업소", icon: Utensils, color: "#FF9800" },
   hotel: { label: "숙박", icon: Hotel, color: "#2196F3" },
   exchange: { label: "환전소", icon: Landmark, color: "#9C27B0" },
   card: { label: "트래블카드", icon: CreditCard, color: "#E91E63" },
   atm: { label: "ATM", icon: Building2, color: "#00BCD4" },
+  place: { label: "추천업소", icon: Building2, color: "#795548" },
 };
 
 export default function MyList() {
@@ -92,7 +93,7 @@ export default function MyList() {
     return acc;
   }, {} as Record<ItemType, SavedItem[]>);
 
-  const categoryOrder: ItemType[] = ["spot", "restaurant", "hotel", "exchange", "card", "atm"];
+  const categoryOrder: ItemType[] = ["spot", "restaurant", "place", "hotel", "exchange", "card", "atm"];
   const sortedCategories = categoryOrder.filter(cat => groupedItems[cat]?.length > 0);
 
   return (
@@ -147,19 +148,22 @@ export default function MyList() {
                       const imageUrl = item.type === 'exchange' && EXCHANGE_IMAGES[item.id] 
                         ? EXCHANGE_IMAGES[item.id] 
                         : item.image;
-                      const hasMapLink = item.mapUrl && (item.type === 'exchange' || item.type === 'card');
-                      const isNavigable = item.type === 'spot' || item.type === 'restaurant' || item.type === 'hotel';
+                      const hasMapLink = item.mapUrl && (item.type === 'exchange' || item.type === 'card' || item.type === 'spot');
+                      const isNavigable = item.type === 'spot' || item.type === 'restaurant' || item.type === 'hotel' || item.type === 'place';
                       
                       const handleClick = () => {
-                        if (hasMapLink && item.mapUrl) {
+                        if (item.type === 'spot' && item.mapUrl) {
+                          window.open(item.mapUrl, '_blank');
+                        } else if (item.type === 'spot' && !item.mapUrl) {
+                          setLocation(`/spots/${item.id}`);
+                        } else if (hasMapLink && item.mapUrl && (item.type === 'exchange' || item.type === 'card')) {
                           window.open(item.mapUrl, '_blank');
                         } else if (isNavigable) {
-                          const routes: Record<string, string> = {
-                            spot: '/attractions',
-                            restaurant: '/restaurants',
-                            hotel: '/accommodations'
-                          };
-                          setLocation(routes[item.type]);
+                          if (item.type === 'restaurant' || item.type === 'place') {
+                            setLocation(`/places/${item.id}`);
+                          } else if (item.type === 'hotel') {
+                            setLocation('/accommodations');
+                          }
                         }
                       };
                       
@@ -210,13 +214,25 @@ export default function MyList() {
                                 {item.category}
                               </span>
                             )}
-                            {hasMapLink && (
+                            {(item.type === 'exchange' || item.type === 'card') && item.mapUrl && (
                               <div className="flex items-center gap-1 mt-2">
                                 <Map className="w-3 h-3" style={{ color: primaryColor }} />
                                 <span className="text-xs font-medium" style={{ color: primaryColor }}>지도 보기</span>
                               </div>
                             )}
-                            {isNavigable && (
+                            {item.type === 'spot' && item.mapUrl && (
+                              <div className="flex items-center gap-1 mt-2">
+                                <Map className="w-3 h-3" style={{ color: primaryColor }} />
+                                <span className="text-xs font-medium" style={{ color: primaryColor }}>지도 보기</span>
+                              </div>
+                            )}
+                            {(item.type === 'restaurant' || item.type === 'hotel' || item.type === 'place') && (
+                              <div className="flex items-center gap-1 mt-2">
+                                <ExternalLink className="w-3 h-3" style={{ color: primaryColor }} />
+                                <span className="text-xs font-medium" style={{ color: primaryColor }}>상세 보기</span>
+                              </div>
+                            )}
+                            {item.type === 'spot' && !item.mapUrl && (
                               <div className="flex items-center gap-1 mt-2">
                                 <ExternalLink className="w-3 h-3" style={{ color: primaryColor }} />
                                 <span className="text-xs font-medium" style={{ color: primaryColor }}>상세 보기</span>

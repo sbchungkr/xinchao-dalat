@@ -33,7 +33,14 @@ export default function Spots() {
     const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
     if (updated.includes(id)) {
       const spot = spotsData.spots.find(s => s.id === id);
-      savedItems.push({ id, name, type: "spot", category: spot?.category });
+      const imageUrl = SPOT_IMAGES[spot?.category || "default"] || SPOT_IMAGES["default"];
+      savedItems.push({ 
+        id, 
+        name, 
+        type: "spot", 
+        category: spot?.category,
+        image: imageUrl
+      });
     } else {
       const idx = savedItems.findIndex((item: any) => item.id === id && item.type === "spot");
       if (idx > -1) savedItems.splice(idx, 1);

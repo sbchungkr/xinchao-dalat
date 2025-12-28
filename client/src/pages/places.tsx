@@ -39,9 +39,16 @@ export default function Places() {
     const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
     if (updated.includes(id)) {
       const place = placesData.places.find(p => p.id === id);
-      savedItems.push({ id, name, type: "place", category: place?.category });
+      const imageUrl = SAMPLE_IMAGES[place?.category || "마사지"] || SAMPLE_IMAGES["마사지"];
+      savedItems.push({ 
+        id, 
+        name, 
+        type: "restaurant", 
+        category: place?.category,
+        image: imageUrl
+      });
     } else {
-      const idx = savedItems.findIndex((item: any) => item.id === id && item.type === "place");
+      const idx = savedItems.findIndex((item: any) => item.id === id && (item.type === "place" || item.type === "restaurant"));
       if (idx > -1) savedItems.splice(idx, 1);
     }
     localStorage.setItem("savedItems", JSON.stringify(savedItems));
