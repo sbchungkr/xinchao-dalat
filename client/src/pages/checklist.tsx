@@ -108,6 +108,7 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
     title: "공항수속 준비",
     expandable: true,
     detailGroups: [
+      { text: "스마트폰에 항공권 이미지 저장" },
       { text: "무비자인 경우 귀국편 항공권을 출발공항 카운터에서 확인하므로 귀국편 항공권 예약필수" },
       { text: "국내항공사 모두 24시간내 예약 취소시 취소수수료 무료이므로 출국수속 후 예약취소", isTip: true },
       { text: "항공사에서 지원하는 경우 출발 24~48시간 전 사전 인터넷 체크인" },
