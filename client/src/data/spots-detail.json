@@ -17,7 +17,7 @@
     "address": "156 Tran Phu, Hai Chau, 다낭",
     "hours": "미사 시간 외 자유 관람",
     "price": "무료",
-    "mapUrl": "https://maps.google.com/?q=Da+Nang+Cathedral",
+    "mapUrl": "https://maps.app.goo.gl/RzcQbaVUMAAKUvPC8",
     "latitude": 16.0670,
     "longitude": 108.2235
   },
@@ -72,7 +72,7 @@
     "address": "Hoang Sa, Tho Quang, Son Tra, 다낭",
     "hours": "오전 6:00 - 오후 9:00",
     "price": "무료",
-    "mapUrl": "https://maps.google.com/?q=Linh+Ung+Pagoda+Da+Nang",
+    "mapUrl": "https://maps.app.goo.gl/9vamPGmVRm2a4K9y6",
     "latitude": 16.1002,
     "longitude": 108.2779
   },
@@ -83,7 +83,7 @@
     "address": "An Son, Hoa Ninh, Hoa Vang, 다낭",
     "hours": "오전 7:00 - 오후 10:00",
     "price": "약 85만동 (약 45,000원)",
-    "mapUrl": "https://maps.google.com/?q=Ba+Na+Hills+Da+Nang",
+    "mapUrl": "https://maps.app.goo.gl/ThJPVddStgoDXhhb8",
     "latitude": 15.9977,
     "longitude": 107.9953
   },
@@ -116,7 +116,7 @@
     "address": "Cam Thanh, Hoi An",
     "hours": "오전 7:00 - 오후 5:00",
     "price": "약 15만동 (약 8,000원)",
-    "mapUrl": "https://maps.google.com/?q=Cam+Thanh+Coconut+Village",
+    "mapUrl": "https://maps.app.goo.gl/b7sDmoqvm4p3fvKaA",
     "latitude": 15.8856,
     "longitude": 108.3377
   },
@@ -127,7 +127,7 @@
     "address": "호이안, 꽝남성",
     "hours": "24시간 (올드타운 티켓 필요)",
     "price": "12만동 (약 6,500원)",
-    "mapUrl": "https://maps.google.com/?q=Hoi+An+Ancient+Town",
+    "mapUrl": "https://maps.app.goo.gl/9ThdawFoKrHEf2hr8",
     "latitude": 15.8801,
     "longitude": 108.3380
   },
@@ -138,7 +138,7 @@
     "address": "Thu Bon River, Hoi An",
     "hours": "오후 5:00 - 오후 10:00",
     "price": "약 5만동 (약 2,700원)",
-    "mapUrl": "https://maps.google.com/?q=Hoi+An+Lantern+Boat",
+    "mapUrl": "https://maps.app.goo.gl/aS7zFsDVtJD74yF38",
     "latitude": 15.8775,
     "longitude": 108.3278
   },
@@ -149,7 +149,7 @@
     "address": "Vo Nguyen Giap, Son Tra, 다낭",
     "hours": "오전 9:00 - 오후 10:00",
     "price": "약 45만동 (약 24,000원)",
-    "mapUrl": "https://maps.google.com/?q=Mikazuki+Resort+Da+Nang",
+    "mapUrl": "https://maps.app.goo.gl/1FxCVrVwRx6EHLmg8",
     "latitude": 16.0485,
     "longitude": 108.2505
   },
@@ -171,7 +171,7 @@
     "address": "Duy Phu, Duy Xuyen, Quang Nam",
     "hours": "오전 6:00 - 오후 5:00",
     "price": "15만동 (약 8,000원)",
-    "mapUrl": "https://maps.google.com/?q=My+Son+Sanctuary",
+    "mapUrl": "https://maps.app.goo.gl/6wnJvT2MTMPg5yWV8",
     "latitude": 15.7634,
     "longitude": 108.1241
   }
