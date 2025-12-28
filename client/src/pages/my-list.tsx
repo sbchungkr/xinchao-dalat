@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, Map } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, Map, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { useLocation } from "wouter";
 
 import kimGiaImage from "@assets/Kim_Gia_1766911161335.png";
 import kimYenImage from "@assets/Kim_Yen_1766911197811.png";
@@ -44,6 +45,7 @@ const CATEGORY_CONFIG: Record<ItemType, CategoryConfig> = {
 
 export default function MyList() {
   const { primaryColor } = useTheme();
+  const [, setLocation] = useLocation();
   const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
 
   useEffect(() => {
@@ -146,12 +148,26 @@ export default function MyList() {
                         ? EXCHANGE_IMAGES[item.id] 
                         : item.image;
                       const hasMapLink = item.mapUrl && (item.type === 'exchange' || item.type === 'card');
+                      const isNavigable = item.type === 'spot' || item.type === 'restaurant' || item.type === 'hotel';
+                      
+                      const handleClick = () => {
+                        if (hasMapLink && item.mapUrl) {
+                          window.open(item.mapUrl, '_blank');
+                        } else if (isNavigable) {
+                          const routes: Record<string, string> = {
+                            spot: '/attractions',
+                            restaurant: '/restaurants',
+                            hotel: '/accommodations'
+                          };
+                          setLocation(routes[item.type]);
+                        }
+                      };
                       
                       return (
                         <div 
                           key={`${item.type}-${item.id}`}
-                          className={`bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] ${hasMapLink ? 'cursor-pointer' : ''}`}
-                          onClick={() => hasMapLink && window.open(item.mapUrl, '_blank')}
+                          className={`bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] ${(hasMapLink || isNavigable) ? 'cursor-pointer hover-elevate' : ''}`}
+                          onClick={handleClick}
                           data-testid={`saved-item-${item.type}-${item.id}`}
                         >
                           {imageUrl && (
@@ -198,6 +214,12 @@ export default function MyList() {
                               <div className="flex items-center gap-1 mt-2">
                                 <Map className="w-3 h-3" style={{ color: primaryColor }} />
                                 <span className="text-xs font-medium" style={{ color: primaryColor }}>지도 보기</span>
+                              </div>
+                            )}
+                            {isNavigable && (
+                              <div className="flex items-center gap-1 mt-2">
+                                <ExternalLink className="w-3 h-3" style={{ color: primaryColor }} />
+                                <span className="text-xs font-medium" style={{ color: primaryColor }}>상세 보기</span>
                               </div>
                             )}
                           </div>
