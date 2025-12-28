@@ -12,6 +12,7 @@ interface DetailGroup {
   text: string;
   links?: ChecklistLink[];
   isTip?: boolean;
+  isSubItem?: boolean;
 }
 
 interface ChecklistItem {
@@ -96,9 +97,9 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
     detailGroups: [
       { text: "네이버항공권, 스카이스캐너, 트립닷컴 등에서 항공권 가격 비교 후 예약 (일반적으로 2~3달 전에 예약하는 것이 가장 저렴)" },
       { text: "국내 저가항공사 이코노미석 기준 다낭왕복 항공권 가격(2026년 1월기준)" },
-      { text: "비수기(3월~5월, 9월~11월): 20~30만원선" },
-      { text: "성수기(12~2월, 6월~8월): 30~50만원선" },
-      { text: "극성수기(연말연초, 설날연휴, 추석연휴): 50~70만원선" },
+      { text: "비수기(3월~5월, 9월~11월): 20~30만원선", isSubItem: true },
+      { text: "성수기(12~2월, 6월~8월): 30~50만원선", isSubItem: true },
+      { text: "극성수기(연말연초, 설날연휴, 추석연휴): 50~70만원선", isSubItem: true },
       { text: "가격비교사이트의 가격과 항공사 공식홈페이지 가격차이가 크지 않으면 항공사 홈페이지에서 예약추천 (일정 취소, 변경, 수하물 추가, 좌석선택 등의 이점이 많음)" }
     ],
   },
@@ -282,6 +283,10 @@ export default function Checklist() {
                         <div className="flex items-start gap-2 pl-7 py-1 mt-1 p-2 rounded-lg" style={{ backgroundColor: `${primaryColor}10` }}>
                           <Lightbulb className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: primaryColor }} />
                           <span className="text-sm" style={{ color: primaryColor }}>{group.text}</span>
+                        </div>
+                      ) : group.isSubItem ? (
+                        <div className="pl-12 py-0.5">
+                          <span className="text-sm text-[#666666] dark:text-[#AAAAAA]">{group.text}</span>
                         </div>
                       ) : (
                         <div className="flex items-start gap-2 pl-7 py-1">
