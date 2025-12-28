@@ -3,7 +3,7 @@
     {
       "id": "1",
       "name": "한시장",
-      "description": "다낭 최대 재래시장, 기념품과 로컬 음식의 천국",
+      "description": "다낭 최대의 관광객 대상 시장, 기념품, 의류, 신발등 구입추천",
       "category": "시장",
       "mapUrl": "https://maps.google.com/?q=Han+Market+Da+Nang",
       "image": "han-market.jpg"
@@ -19,7 +19,7 @@
     {
       "id": "3",
       "name": "용다리",
-      "description": "주말 밤마다 불을 뿜는 다낭의 상징적인 다리",
+      "description": "주말 밤마다 불과 물을 뿜는 다낭의 상징적인 다리",
       "category": "랜드마크",
       "mapUrl": "https://maps.google.com/?q=Dragon+Bridge+Da+Nang",
       "image": "dragon-bridge.jpg"
@@ -43,7 +43,7 @@
     {
       "id": "6",
       "name": "선짜 야시장",
-      "description": "현지 음식과 기념품을 즐길 수 있는 야시장",
+      "description": "기념품과 현지음식을 즐길수 있는 야시장",
       "category": "시장",
       "mapUrl": "https://maps.google.com/?q=Son+Tra+Night+Market",
       "image": "son-tra-night-market.jpg"
@@ -99,7 +99,7 @@
     {
       "id": "13",
       "name": "소원배 (호이안)",
-      "description": "호이안 강에서 등불과 함께 소원을 비는 체험",
+      "description": "호이안 투본강에서 등불을 띄워 소원을 비는 체험",
       "category": "액티비티",
       "mapUrl": "https://maps.google.com/?q=Hoi+An+Lantern+Boat",
       "image": "hoi-an-lantern-boat.jpg"
@@ -115,7 +115,7 @@
     {
       "id": "15",
       "name": "핫스프링 파크",
-      "description": "자연 온천과 머드 스파를 즐길 수 있는 공원",
+      "description": "온천과 머드스파를 즐길수 있는 워터파크",
       "category": "스파",
       "mapUrl": "https://maps.google.com/?q=Nui+Than+Tai+Hot+Spring",
       "image": "hot-spring-park.jpg"
