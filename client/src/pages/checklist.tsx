@@ -285,7 +285,7 @@ export default function Checklist() {
                           <span className="text-sm" style={{ color: primaryColor }}>{group.text}</span>
                         </div>
                       ) : group.isSubItem ? (
-                        <div className="pl-12 py-0.5">
+                        <div className="pl-12 leading-tight">
                           <span className="text-sm text-[#666666] dark:text-[#AAAAAA]">{group.text}</span>
                         </div>
                       ) : (
