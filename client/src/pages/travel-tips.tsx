@@ -1,14 +1,55 @@
-import { useState } from "react";
-import { ChevronDown, ChevronUp, Lightbulb } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ChevronDown, ChevronUp, Lightbulb, Heart } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import travelTipsData from "@/data/travel-tips.json";
 import * as LucideIcons from "lucide-react";
 
+interface SavedItem {
+  id: string;
+  name: string;
+  type: string;
+  category?: string;
+}
+
 export default function TravelTips() {
   const { primaryColor } = useTheme();
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
+  const [favorites, setFavorites] = useState<string[]>([]);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("savedItems");
+    if (saved) {
+      const items: SavedItem[] = JSON.parse(saved);
+      const tipIds = items
+        .filter(item => item.type === "tip")
+        .map(item => item.id);
+      setFavorites(tipIds);
+    }
+  }, []);
+
+  const toggleFavorite = (tipId: string, tipTitle: string, sectionTitle: string) => {
+    const saved = localStorage.getItem("savedItems");
+    let items: SavedItem[] = saved ? JSON.parse(saved) : [];
+    
+    const exists = items.some(item => item.id === tipId && item.type === "tip");
+    
+    if (exists) {
+      items = items.filter(item => !(item.id === tipId && item.type === "tip"));
+      setFavorites(prev => prev.filter(id => id !== tipId));
+    } else {
+      items.push({
+        id: tipId,
+        name: tipTitle,
+        type: "tip",
+        category: sectionTitle
+      });
+      setFavorites(prev => [...prev, tipId]);
+    }
+    
+    localStorage.setItem("savedItems", JSON.stringify(items));
+  };
 
   const toggleSection = (id: string) => {
     setExpandedSections(prev => 
@@ -82,34 +123,52 @@ export default function TravelTips() {
                     {section.items.map((item: any, idx: number) => {
                       const itemId = `${section.id}-${idx}`;
                       const isItemExpanded = expandedItems.includes(itemId);
+                      const isFavorite = favorites.includes(itemId);
 
                       return (
-                        <button
+                        <div
                           key={idx}
-                          onClick={() => toggleItem(itemId)}
-                          className={`w-full text-left px-4 py-3 ${
+                          className={`px-4 py-3 ${
                             idx < section.items!.length - 1 
                               ? "border-b border-[#E0E0E0] dark:border-[#404244]" 
                               : ""
                           }`}
                           data-testid={`item-${itemId}`}
                         >
-                          <div className="flex items-center justify-between">
-                            <span className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
-                              {item.title}
-                            </span>
-                            {isItemExpanded ? (
-                              <ChevronUp className="w-4 h-4 text-[#999999]" />
-                            ) : (
-                              <ChevronDown className="w-4 h-4 text-[#999999]" />
-                            )}
+                          <div className="flex items-center gap-2">
+                            <button
+                              onClick={() => toggleItem(itemId)}
+                              className="flex-1 text-left flex items-center justify-between"
+                            >
+                              <span className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                                {item.title}
+                              </span>
+                              {isItemExpanded ? (
+                                <ChevronUp className="w-4 h-4 text-[#999999]" />
+                              ) : (
+                                <ChevronDown className="w-4 h-4 text-[#999999]" />
+                              )}
+                            </button>
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleFavorite(itemId, item.title, section.title);
+                              }}
+                              className="p-1"
+                              data-testid={`button-favorite-${itemId}`}
+                            >
+                              <Heart 
+                                className={`w-4 h-4 ${isFavorite ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
+                                strokeWidth={1.5}
+                              />
+                            </button>
                           </div>
                           {isItemExpanded && (
                             <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-2">
                               {item.content}
                             </p>
                           )}
-                        </button>
+                        </div>
                       );
                     })}
                   </div>

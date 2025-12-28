@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, Map, ExternalLink } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, Map, ExternalLink, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -32,7 +32,7 @@ const PLACE_IMAGES: Record<string, string> = {
   "default": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop"
 };
 
-type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place";
+type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place" | "tip";
 
 interface SavedItem {
   id: string;
@@ -57,6 +57,7 @@ const CATEGORY_CONFIG: Record<ItemType, CategoryConfig> = {
   card: { label: "트래블카드", icon: CreditCard, color: "#E91E63" },
   atm: { label: "ATM", icon: Building2, color: "#00BCD4" },
   place: { label: "추천업소", icon: Building2, color: "#795548" },
+  tip: { label: "여행팁", icon: Lightbulb, color: "#FFC107" },
 };
 
 export default function MyList() {
@@ -172,7 +173,7 @@ export default function MyList() {
                         imageUrl = PLACE_IMAGES["default"];
                       }
                       const hasMapLink = item.mapUrl && (item.type === 'exchange' || item.type === 'card' || item.type === 'spot');
-                      const isNavigable = item.type === 'spot' || item.type === 'restaurant' || item.type === 'hotel' || item.type === 'place';
+                      const isNavigable = item.type === 'spot' || item.type === 'restaurant' || item.type === 'hotel' || item.type === 'place' || item.type === 'tip';
                       
                       const handleClick = () => {
                         if (item.type === 'spot' && item.mapUrl) {
@@ -181,6 +182,8 @@ export default function MyList() {
                           setLocation(`/spots/${item.id}`);
                         } else if (hasMapLink && item.mapUrl && (item.type === 'exchange' || item.type === 'card')) {
                           window.open(item.mapUrl, '_blank');
+                        } else if (item.type === 'tip') {
+                          setLocation('/travel-tips');
                         } else if (isNavigable) {
                           if (item.type === 'restaurant' || item.type === 'place') {
                             setLocation(`/places/${item.id}`);
