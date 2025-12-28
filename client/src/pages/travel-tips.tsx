@@ -29,23 +29,22 @@ export default function TravelTips() {
     }
   }, []);
 
-  const toggleFavorite = (tipId: string, tipTitle: string, sectionTitle: string) => {
+  const toggleFavorite = (sectionId: string, sectionTitle: string) => {
     const saved = localStorage.getItem("savedItems");
     let items: SavedItem[] = saved ? JSON.parse(saved) : [];
     
-    const exists = items.some(item => item.id === tipId && item.type === "tip");
+    const exists = items.some(item => item.id === sectionId && item.type === "tip");
     
     if (exists) {
-      items = items.filter(item => !(item.id === tipId && item.type === "tip"));
-      setFavorites(prev => prev.filter(id => id !== tipId));
+      items = items.filter(item => !(item.id === sectionId && item.type === "tip"));
+      setFavorites(prev => prev.filter(id => id !== sectionId));
     } else {
       items.push({
-        id: tipId,
-        name: tipTitle,
-        type: "tip",
-        category: sectionTitle
+        id: sectionId,
+        name: sectionTitle,
+        type: "tip"
       });
-      setFavorites(prev => [...prev, tipId]);
+      setFavorites(prev => [...prev, sectionId]);
     }
     
     localStorage.setItem("savedItems", JSON.stringify(items));
@@ -85,6 +84,7 @@ export default function TravelTips() {
           {travelTipsData.sections.map((section) => {
             const Icon = getIcon(section.icon);
             const isExpanded = expandedSections.includes(section.id);
+            const isFavorite = favorites.includes(section.id);
 
             return (
               <div
@@ -92,83 +92,77 @@ export default function TravelTips() {
                 className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
                 data-testid={`section-${section.id}`}
               >
-                <button
-                  onClick={() => toggleSection(section.id)}
-                  className="w-full flex items-center gap-3 px-4 py-4 text-left"
-                  data-testid={`button-toggle-${section.id}`}
-                >
-                  <div 
-                    className="w-10 h-10 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: `${primaryColor}15` }}
+                <div className="flex items-center gap-3 px-4 py-4">
+                  <button
+                    onClick={() => toggleSection(section.id)}
+                    className="flex items-center gap-3 flex-1 text-left"
+                    data-testid={`button-toggle-${section.id}`}
                   >
-                    <Icon className="w-5 h-5" style={{ color: primaryColor }} />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                      {section.title}
-                    </h3>
-                    <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">
-                      {section.items?.length || 0}개 팁
-                    </p>
-                  </div>
-                  {isExpanded ? (
-                    <ChevronUp className="w-5 h-5 text-[#999999]" />
-                  ) : (
-                    <ChevronDown className="w-5 h-5 text-[#999999]" />
-                  )}
-                </button>
+                    <div 
+                      className="w-10 h-10 rounded-xl flex items-center justify-center"
+                      style={{ backgroundColor: `${primaryColor}15` }}
+                    >
+                      <Icon className="w-5 h-5" style={{ color: primaryColor }} />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                        {section.title}
+                      </h3>
+                      <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">
+                        {section.items?.length || 0}개 팁
+                      </p>
+                    </div>
+                    {isExpanded ? (
+                      <ChevronUp className="w-5 h-5 text-[#999999]" />
+                    ) : (
+                      <ChevronDown className="w-5 h-5 text-[#999999]" />
+                    )}
+                  </button>
+                  <button
+                    onClick={() => toggleFavorite(section.id, section.title)}
+                    className="p-2"
+                    data-testid={`button-favorite-section-${section.id}`}
+                  >
+                    <Heart 
+                      className={`w-5 h-5 ${isFavorite ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
+                      strokeWidth={1.5}
+                    />
+                  </button>
+                </div>
 
                 {isExpanded && section.items && (
                   <div className="border-t border-[#E0E0E0] dark:border-[#404244]">
                     {section.items.map((item: any, idx: number) => {
                       const itemId = `${section.id}-${idx}`;
                       const isItemExpanded = expandedItems.includes(itemId);
-                      const isFavorite = favorites.includes(itemId);
 
                       return (
-                        <div
+                        <button
                           key={idx}
-                          className={`px-4 py-3 ${
+                          onClick={() => toggleItem(itemId)}
+                          className={`w-full text-left px-4 py-3 ${
                             idx < section.items!.length - 1 
                               ? "border-b border-[#E0E0E0] dark:border-[#404244]" 
                               : ""
                           }`}
                           data-testid={`item-${itemId}`}
                         >
-                          <div className="flex items-center gap-2">
-                            <button
-                              onClick={() => toggleItem(itemId)}
-                              className="flex-1 text-left flex items-center justify-between"
-                            >
-                              <span className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
-                                {item.title}
-                              </span>
-                              {isItemExpanded ? (
-                                <ChevronUp className="w-4 h-4 text-[#999999]" />
-                              ) : (
-                                <ChevronDown className="w-4 h-4 text-[#999999]" />
-                              )}
-                            </button>
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                toggleFavorite(itemId, item.title, section.title);
-                              }}
-                              className="p-1"
-                              data-testid={`button-favorite-${itemId}`}
-                            >
-                              <Heart 
-                                className={`w-4 h-4 ${isFavorite ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
-                                strokeWidth={1.5}
-                              />
-                            </button>
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                              {item.title}
+                            </span>
+                            {isItemExpanded ? (
+                              <ChevronUp className="w-4 h-4 text-[#999999]" />
+                            ) : (
+                              <ChevronDown className="w-4 h-4 text-[#999999]" />
+                            )}
                           </div>
                           {isItemExpanded && (
                             <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-2">
                               {item.content}
                             </p>
                           )}
-                        </div>
+                        </button>
                       );
                     })}
                   </div>
