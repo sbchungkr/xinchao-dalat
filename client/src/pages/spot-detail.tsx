@@ -4,6 +4,7 @@ import { ArrowLeft, Heart, CheckCircle, MapPin, Clock, Tag, Map, Navigation } fr
 import { useTheme } from "@/components/theme-provider";
 import spotsData from "@/data/spots.json";
 import spotsDetailData from "@/data/spots-detail.json";
+import { getSpotImage } from "@/lib/spot-images";
 
 interface SpotDetail {
   name: string;
@@ -48,17 +49,7 @@ export default function SpotDetail() {
 
     const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
     if (!isFavorite) {
-      const SPOT_IMAGES: Record<string, string> = {
-        "해변": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop",
-        "다리": "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&h=300&fit=crop",
-        "자연": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
-        "시장": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop",
-        "문화": "https://images.unsplash.com/photo-1528181304800-259b08848526?w=400&h=300&fit=crop",
-        "테마파크": "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=400&h=300&fit=crop",
-        "역사": "https://images.unsplash.com/photo-1548013146-72479768bada?w=400&h=300&fit=crop",
-        "default": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=400&h=300&fit=crop"
-      };
-      const imageUrl = SPOT_IMAGES[spotBasic?.category || "default"] || SPOT_IMAGES["default"];
+      const imageUrl = getSpotImage(spotId);
       savedItems.push({ 
         id: spotId, 
         name: spot?.name, 
@@ -95,12 +86,12 @@ export default function SpotDetail() {
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-24">
       <div className="relative h-[250px] md:h-[350px]">
-        <div 
-          className="w-full h-full bg-gradient-to-br"
-          style={{ 
-            background: `linear-gradient(135deg, ${primaryColor}40, ${primaryColor}20)` 
-          }}
+        <img 
+          src={getSpotImage(spotId)}
+          alt={spot.name}
+          className="w-full h-full object-cover"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
         
         <button
           onClick={goBack}

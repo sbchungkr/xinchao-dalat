@@ -9,23 +9,13 @@ import kimGiaImage from "@assets/Kim_Gia_1766911161335.png";
 import kimYenImage from "@assets/Kim_Yen_1766911197811.png";
 import yongdariImage from "@assets/용다리_환전소_1766911214452.png";
 import kimMyKimImage from "@assets/KIM_MY_KIM_1766911253414.png";
+import { getSpotImage } from "@/lib/spot-images";
 
 const EXCHANGE_IMAGES: Record<string, string> = {
   "1": kimGiaImage,
   "2": kimYenImage,
   "3": yongdariImage,
   "4": kimMyKimImage,
-};
-
-const SPOT_IMAGES: Record<string, string> = {
-  "해변": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop",
-  "다리": "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&h=300&fit=crop",
-  "자연": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
-  "시장": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop",
-  "문화": "https://images.unsplash.com/photo-1528181304800-259b08848526?w=400&h=300&fit=crop",
-  "테마파크": "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=400&h=300&fit=crop",
-  "역사": "https://images.unsplash.com/photo-1548013146-72479768bada?w=400&h=300&fit=crop",
-  "default": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=400&h=300&fit=crop"
 };
 
 const PLACE_IMAGES: Record<string, string> = {
@@ -174,16 +164,12 @@ export default function MyList() {
                       
                       if (item.type === 'exchange' && EXCHANGE_IMAGES[item.id]) {
                         imageUrl = EXCHANGE_IMAGES[item.id];
-                      } else if (item.type === 'spot' && !item.image && item.category) {
-                        imageUrl = SPOT_IMAGES[item.category] || SPOT_IMAGES["default"];
+                      } else if (item.type === 'spot') {
+                        imageUrl = getSpotImage(item.id);
                       } else if ((item.type === 'restaurant' || item.type === 'place') && !item.image && item.category) {
                         imageUrl = PLACE_IMAGES[item.category] || PLACE_IMAGES["default"];
-                      } else if (!item.image) {
-                        if (item.type === 'spot') {
-                          imageUrl = SPOT_IMAGES["default"];
-                        } else if (item.type === 'restaurant' || item.type === 'place') {
-                          imageUrl = PLACE_IMAGES["default"];
-                        }
+                      } else if (!item.image && (item.type === 'restaurant' || item.type === 'place')) {
+                        imageUrl = PLACE_IMAGES["default"];
                       }
                       const hasMapLink = item.mapUrl && (item.type === 'exchange' || item.type === 'card' || item.type === 'spot');
                       const isNavigable = item.type === 'spot' || item.type === 'restaurant' || item.type === 'hotel' || item.type === 'place';

@@ -4,17 +4,7 @@ import { MapPin, Heart } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import spotsData from "@/data/spots.json";
-
-const SPOT_IMAGES: Record<string, string> = {
-  "해변": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop",
-  "다리": "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&h=300&fit=crop",
-  "자연": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
-  "시장": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop",
-  "문화": "https://images.unsplash.com/photo-1528181304800-259b08848526?w=400&h=300&fit=crop",
-  "테마파크": "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=400&h=300&fit=crop",
-  "역사": "https://images.unsplash.com/photo-1548013146-72479768bada?w=400&h=300&fit=crop",
-  "default": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=400&h=300&fit=crop"
-};
+import { getSpotImage } from "@/lib/spot-images";
 
 export default function Spots() {
   const { primaryColor } = useTheme();
@@ -33,7 +23,7 @@ export default function Spots() {
     const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
     if (updated.includes(id)) {
       const spot = spotsData.spots.find(s => s.id === id);
-      const imageUrl = SPOT_IMAGES[spot?.category || "default"] || SPOT_IMAGES["default"];
+      const imageUrl = getSpotImage(id);
       savedItems.push({ 
         id, 
         name, 
@@ -93,7 +83,7 @@ export default function Spots() {
             >
               <div className="relative h-28">
                 <img
-                  src={SPOT_IMAGES[spot.category] || SPOT_IMAGES["default"]}
+                  src={getSpotImage(spot.id)}
                   alt={spot.name}
                   className="w-full h-full object-cover"
                   onError={(e) => {
