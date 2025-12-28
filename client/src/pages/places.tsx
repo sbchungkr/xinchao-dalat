@@ -1,9 +1,22 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Building2, Heart, Star } from "lucide-react";
+import { Building2, Heart, ChevronRight } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
+
+const CATEGORY_COLORS: Record<string, string> = {
+  "호텔": "#4A90D9",
+  "식당": "#E57373",
+  "카페": "#8D6E63",
+  "마사지": "#AB47BC",
+  "쇼핑": "#FF8A65",
+  "약국": "#4DB6AC",
+  "바이크렌탈": "#7986CB",
+  "클럽": "#F06292",
+  "주점": "#FFB74D",
+  "마트": "#81C784",
+};
 
 const SAMPLE_IMAGES: Record<string, string> = {
   "마사지": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&h=300&fit=crop",
@@ -110,7 +123,7 @@ export default function Places() {
                 <img
                   src={SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["마사지"]}
                   alt={place.name}
-                  className="w-full aspect-[4/3] object-cover"
+                  className="w-full aspect-[3/2] object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.style.display = 'none';
@@ -134,26 +147,22 @@ export default function Places() {
                   {place.name}
                 </h3>
                 
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">
+                <div className="mb-3">
+                  <span 
+                    className="inline-block text-xs px-2 py-0.5 rounded-full text-white"
+                    style={{ backgroundColor: CATEGORY_COLORS[place.category] || primaryColor }}
+                  >
                     {place.category}
                   </span>
-                  {place.rating && (
-                    <div className="flex items-center gap-1">
-                      <Star className="w-3 h-3 fill-[#FFC107] text-[#FFC107]" />
-                      <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
-                        {place.rating}
-                      </span>
-                    </div>
-                  )}
                 </div>
 
                 <Link href={`/places/${place.id}`}>
                   <button
-                    className="w-full py-2 rounded-full text-sm font-medium text-white transition-opacity hover:opacity-90"
+                    className="w-full py-2 rounded-full text-sm font-medium text-white transition-opacity hover:opacity-90 flex items-center justify-center gap-1"
                     style={{ backgroundColor: primaryColor }}
                     data-testid={`button-detail-${place.id}`}
                   >
+                    <ChevronRight className="w-4 h-4" />
                     상세보기
                   </button>
                 </Link>

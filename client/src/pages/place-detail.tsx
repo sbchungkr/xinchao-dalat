@@ -27,6 +27,19 @@ interface PlaceDetail {
   priceListTitle?: string;
 }
 
+const CATEGORY_COLORS: Record<string, string> = {
+  "호텔": "#4A90D9",
+  "식당": "#E57373",
+  "카페": "#8D6E63",
+  "마사지": "#AB47BC",
+  "쇼핑": "#FF8A65",
+  "약국": "#4DB6AC",
+  "바이크렌탈": "#7986CB",
+  "클럽": "#F06292",
+  "주점": "#FFB74D",
+  "마트": "#81C784",
+};
+
 const SAMPLE_IMAGES: Record<string, string> = {
   "마사지": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&h=400&fit=crop",
   "식당": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&h=400&fit=crop",
@@ -169,7 +182,10 @@ export default function PlaceDetailPage() {
           <h1 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
             {place.name}
           </h1>
-          <span className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-0.5 block">
+          <span 
+            className="inline-block text-xs px-2 py-0.5 rounded-full text-white mt-1.5"
+            style={{ backgroundColor: CATEGORY_COLORS[place.category] || primaryColor }}
+          >
             {place.category}
           </span>
         </div>
