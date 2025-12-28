@@ -12,7 +12,7 @@ export interface TravelCard {
   name: string;
   network: string;
   description: string;
-  atmSearchQuery: string;
+  mapUrl: string;
 }
 
 export interface ExchangeRates {
@@ -77,38 +77,38 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
 export const TRAVEL_CARDS: TravelCard[] = [
   {
     id: "1",
-    name: "하나 트래블로그 UnionPay 카드",
-    network: "UnionPay",
-    description: "중국계 ATM에서 수수료 무료",
-    atmSearchQuery: "UnionPay ATM Da Nang Vietnam",
+    name: "하나은행 트래블로그 Master카드",
+    network: "Mastercard",
+    description: "VP Bank, Exim Bank, Viet Bank, OCB Bank, SCB Bank",
+    mapUrl: "https://maps.app.goo.gl/XWTeYLynmhhmxjnD6",
   },
   {
     id: "2",
-    name: "하나 트래블로그\nVisa 카드",
-    network: "Visa",
-    description: "VISA Plus 네트워크 ATM 수수료 무료",
-    atmSearchQuery: "Visa Plus ATM Da Nang Vietnam",
+    name: "하나은행 트래블로그 UnionPay카드",
+    network: "UnionPay",
+    description: "EXIM Bank, BIDV Bank, Vietin Bank, Agri Bank",
+    mapUrl: "https://maps.app.goo.gl/2815Eu9ianUX2ad99",
   },
   {
     id: "3",
-    name: "하나 트래블로그\nMaster 카드",
-    network: "Mastercard",
-    description: "Cirrus 네트워크 ATM 수수료 무료",
-    atmSearchQuery: "Mastercard Cirrus ATM Da Nang Vietnam",
+    name: "하나은행 트래블로그 Visa카드",
+    network: "Visa",
+    description: "VP Bank, Exim Bank, Viet Bank, OCB Bank, AB Bank, SCB Bank",
+    mapUrl: "https://maps.app.goo.gl/D3nvKtARN3QEbtgi6",
   },
   {
     id: "4",
-    name: "신한 쏠 트래블 카드",
+    name: "신한 SOL 트래블",
     network: "Global ATM",
-    description: "해외 ATM 출금 수수료 면제",
-    atmSearchQuery: "Shinhan Bank ATM Da Nang Vietnam",
+    description: "VP Bank, Exim Bank, Viet Bank, OCB Bank, SCB Bank, 신한은행",
+    mapUrl: "https://maps.app.goo.gl/JPkcj5Wq2XiREPcm6",
   },
   {
     id: "5",
-    name: "KB 국민 트래블 카드",
+    name: "KB국민 트래블러스",
     network: "Global ATM",
-    description: "해외 ATM 인출 수수료 무료",
-    atmSearchQuery: "KB Bank ATM Da Nang Vietnam",
+    description: "VP Bank, Exim Bank, Viet Bank, OCB Bank, SCB Bank",
+    mapUrl: "https://maps.app.goo.gl/3ZVzDif2CWcYYmpg9",
   },
 ];
 
