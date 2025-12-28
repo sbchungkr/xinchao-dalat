@@ -7,6 +7,18 @@ import { PageHeader } from "@/components/page-header";
 import { useQuery } from "@tanstack/react-query";
 import type { ExchangeRate } from "@shared/schema";
 
+import kimGiaImage from "@assets/Kim_Gia_1766911161335.png";
+import kimYenImage from "@assets/Kim_Yen_1766911197811.png";
+import yongdariImage from "@assets/용다리_환전소_1766911214452.png";
+import kimMyKimImage from "@assets/KIM_MY_KIM_1766911253414.png";
+
+const EXCHANGE_IMAGES: Record<string, string> = {
+  "1": kimGiaImage,
+  "2": kimYenImage,
+  "3": yongdariImage,
+  "4": kimMyKimImage,
+};
+
 type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm";
 
 interface SavedItem {
@@ -243,7 +255,7 @@ export default function Currency() {
               >
                 <div className="relative h-[100px]">
                   <img
-                    src={location.image}
+                    src={EXCHANGE_IMAGES[location.id] || location.image}
                     alt={location.name}
                     className="w-full h-full object-cover"
                     onError={(e) => {
