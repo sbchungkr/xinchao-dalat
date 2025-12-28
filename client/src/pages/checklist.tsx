@@ -91,11 +91,18 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
   },
   {
     id: "6",
-    title: "항공권 예약 / 공항수속 준비",
+    title: "항공권 예약",
     expandable: true,
     detailGroups: [
       { text: "네이버항공권, 스카이스캐너, 트립닷컴 등에서 항공권 가격 비교 후 예약 (일반적으로 2~3달 전에 예약하는 것이 가장 저렴)" },
-      { text: "가격비교사이트의 가격과 항공사 공식홈페이지 가격차이가 크지 않으면 항공사 홈페이지에서 예약추천 (일정 취소, 변경, 수하물 추가, 좌석선택 등의 이점이 많음)" },
+      { text: "가격비교사이트의 가격과 항공사 공식홈페이지 가격차이가 크지 않으면 항공사 홈페이지에서 예약추천 (일정 취소, 변경, 수하물 추가, 좌석선택 등의 이점이 많음)" }
+    ],
+  },
+  {
+    id: "7",
+    title: "공항수속 준비",
+    expandable: true,
+    detailGroups: [
       { text: "무비자인 경우 귀국편 항공권을 출발공항 카운터에서 확인하므로 귀국편 항공권 예약필수" },
       { text: "국내항공사 모두 24시간내 예약 취소시 취소수수료 무료이므로 출국수속 후 예약취소", isTip: true },
       { text: "항공사에서 지원하는 경우 출발 24~48시간 전 사전 인터넷 체크인" },
@@ -104,7 +111,7 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
     ],
   },
   {
-    id: "7",
+    id: "8",
     title: "여행자 보험 가입",
     expandable: true,
     detailGroups: [
@@ -117,7 +124,7 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
     ],
   },
   {
-    id: "8",
+    id: "9",
     title: "여행용품 준비",
     expandable: true,
     detailGroups: [
@@ -127,7 +134,7 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
     tip: "여행용품은 대부분 현지에서 구입가능 하므로 짐의 부피를 줄이는것이 좋음"
   },
   {
-    id: "9",
+    id: "10",
     title: "수하물 및 반입규정 확인",
     expandable: true,
     detailGroups: [
