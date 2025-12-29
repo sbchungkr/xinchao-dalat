@@ -1,4 +1,4 @@
-import { Users, Youtube, MessageCircle, ExternalLink, Play } from "lucide-react";
+import { Users, Youtube, MessageCircle, ExternalLink, Play, Coffee } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { SiKakaotalk } from "react-icons/si";
@@ -41,9 +41,7 @@ export default function Community() {
       type: "kakao",
       title: "카카오톡 단톡방",
       items: [
-        { name: "다낭교민모임", desc: "현지 거주자 정보 교환", url: "" },
-        { name: "다낭맛집탐방", desc: "맛집 실시간 후기 공유", url: "" },
-        { name: "다낭골프모임", desc: "골프 라운딩 동행 모집", url: "" }
+        { name: "씬짜오 다낭 여행 가이드", url: "" }
       ]
     }
   ];
@@ -51,11 +49,20 @@ export default function Community() {
   const getIcon = (type: string) => {
     switch (type) {
       case "youtube":
-        return <Youtube className="w-5 h-5 text-[#FF0000]" />;
+        return (
+          <div className="w-6 h-6 bg-[#FF0000] rounded-md flex items-center justify-center">
+            <Play className="w-3 h-3 text-white fill-white" />
+          </div>
+        );
       case "cafe":
-        return <MessageCircle className="w-5 h-5 text-[#03C75A]" />;
+        return <Coffee className="w-5 h-5 text-white" />;
       case "kakao":
-        return <SiKakaotalk className="w-5 h-5 text-[#391B1B]" />;
+        return (
+          <div className="flex flex-col items-center justify-center">
+            <MessageCircle className="w-4 h-4 text-[#391B1B] fill-[#391B1B]" />
+            <span className="text-[5px] font-bold text-[#391B1B] -mt-0.5">TALK</span>
+          </div>
+        );
       default:
         return <Users className="w-5 h-5" style={{ color: primaryColor }} />;
     }
@@ -64,11 +71,11 @@ export default function Community() {
   const getIconBg = (type: string) => {
     switch (type) {
       case "youtube":
-        return "bg-[#FF0000]/10";
+        return "bg-[#FF0000]";
       case "cafe":
-        return "bg-[#03C75A]/10";
+        return "bg-[#03C75A]";
       case "kakao":
-        return "bg-[#FEE500]/30";
+        return "bg-[#FEE500]";
       default:
         return `bg-[${primaryColor}]/10`;
     }
@@ -89,8 +96,8 @@ export default function Community() {
             data-testid="community-youtube"
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#FF0000]/10">
-                <Youtube className="w-5 h-5 text-[#FF0000]" />
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#FF0000]">
+                <Play className="w-5 h-5 text-white fill-white" />
               </div>
               <div>
                 <h2 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">다낭 주재 유튜버</h2>
@@ -160,10 +167,15 @@ export default function Community() {
                           <span className="text-white text-xs font-bold">N</span>
                         </div>
                       )}
+                      {community.type === "kakao" && (
+                        <div className="w-5 h-5 bg-[#FEE500] rounded flex items-center justify-center flex-shrink-0">
+                          <MessageCircle className="w-3 h-3 text-[#391B1B] fill-[#391B1B]" />
+                        </div>
+                      )}
                       <div>
                         <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</p>
-                        {"desc" in item && item.desc && (
-                          <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">{item.desc}</p>
+                        {(item as { name: string; url: string; desc?: string }).desc && (
+                          <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">{(item as { name: string; url: string; desc?: string }).desc}</p>
                         )}
                       </div>
                     </div>
