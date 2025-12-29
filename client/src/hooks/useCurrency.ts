@@ -100,11 +100,11 @@ export function useCurrency(): UseCurrencyReturn {
 
   const formatCurrency = (amount: number, type: "usd" | "krw" | "vnd"): string => {
     if (type === "usd") {
-      return amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " $";
+      return amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     } else if (type === "krw") {
-      return Math.round(amount).toLocaleString("ko-KR") + " ₩";
+      return Math.round(amount).toLocaleString("ko-KR");
     } else {
-      return Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " ₫";
+      return Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     }
   };
 

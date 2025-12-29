@@ -134,54 +134,63 @@ export default function Currency() {
         <h2 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환율 계산기</h2>
         <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm mb-2" data-testid="currency-calculator-card">
           <div className="flex items-center justify-between mb-3" data-testid="currency-row-usd">
-            <input
-              type="text"
-              className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[180px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
-              value={getDisplayValue("usd")}
-              onChange={(e) => handleChangeText("usd", e.target.value)}
-              onFocus={() => handleFocus("usd")}
-              onBlur={handleBlur}
-              inputMode="decimal"
-              placeholder="0"
-              data-testid="input-usd"
-            />
             <div className="flex items-center gap-2">
               <span className="text-xl">🇺🇸</span>
               <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">USD</span>
             </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[140px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
+                value={getDisplayValue("usd")}
+                onChange={(e) => handleChangeText("usd", e.target.value)}
+                onFocus={() => handleFocus("usd")}
+                onBlur={handleBlur}
+                inputMode="decimal"
+                placeholder="0"
+                data-testid="input-usd"
+              />
+              <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">$</span>
+            </div>
           </div>
           <div className="flex items-center justify-between mb-3" data-testid="currency-row-krw">
-            <input
-              type="text"
-              className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[180px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
-              value={getDisplayValue("krw")}
-              onChange={(e) => handleChangeText("krw", e.target.value)}
-              onFocus={() => handleFocus("krw")}
-              onBlur={handleBlur}
-              inputMode="decimal"
-              placeholder="0"
-              data-testid="input-krw"
-            />
             <div className="flex items-center gap-2">
               <span className="text-xl">🇰🇷</span>
               <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">KRW</span>
             </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[140px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
+                value={getDisplayValue("krw")}
+                onChange={(e) => handleChangeText("krw", e.target.value)}
+                onFocus={() => handleFocus("krw")}
+                onBlur={handleBlur}
+                inputMode="decimal"
+                placeholder="0"
+                data-testid="input-krw"
+              />
+              <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">₩</span>
+            </div>
           </div>
           <div className="flex items-center justify-between" data-testid="currency-row-vnd">
-            <input
-              type="text"
-              className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[180px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
-              value={getDisplayValue("vnd")}
-              onChange={(e) => handleChangeText("vnd", e.target.value)}
-              onFocus={() => handleFocus("vnd")}
-              onBlur={handleBlur}
-              inputMode="decimal"
-              placeholder="0"
-              data-testid="input-vnd"
-            />
             <div className="flex items-center gap-2">
               <span className="text-xl">🇻🇳</span>
               <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">VND</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[140px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
+                value={getDisplayValue("vnd")}
+                onChange={(e) => handleChangeText("vnd", e.target.value)}
+                onFocus={() => handleFocus("vnd")}
+                onBlur={handleBlur}
+                inputMode="decimal"
+                placeholder="0"
+                data-testid="input-vnd"
+              />
+              <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">₫</span>
             </div>
           </div>
         </div>
