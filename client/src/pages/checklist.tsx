@@ -66,13 +66,12 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
     expandable: true,
     detailGroups: [
       { 
-        text: "필수 앱",
+        text: "필수 앱 : Grab앱 설치 후 결제 카드등록 필수",
         links: [
           { title: "Google Maps", url: "https://maps.google.com" },
           { title: "Grab 앱", url: "https://grab.com/download" }
         ]
       },
-      { text: "Grab앱 설치 후 결제 카드등록 필수", isSubItem: true },
       { 
         text: "선택 앱 : 여행 액티비티 예약용",
         links: [
