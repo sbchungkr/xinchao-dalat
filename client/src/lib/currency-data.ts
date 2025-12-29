@@ -77,21 +77,21 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
 export const TRAVEL_CARDS: TravelCard[] = [
   {
     id: "1",
-    name: "하나은행 트래블로그 Master카드",
+    name: "하나 트래블로그 Master카드",
     network: "Mastercard",
     description: "VP Bank, Exim Bank, Viet Bank, OCB Bank, SCB Bank",
     mapUrl: "https://maps.app.goo.gl/XWTeYLynmhhmxjnD6",
   },
   {
     id: "2",
-    name: "하나은행 트래블로그 UnionPay카드",
+    name: "하나 트래블로그 UnionPay카드",
     network: "UnionPay",
     description: "EXIM Bank, BIDV Bank, Vietin Bank, Agri Bank",
     mapUrl: "https://maps.app.goo.gl/2815Eu9ianUX2ad99",
   },
   {
     id: "3",
-    name: "하나은행 트래블로그 Visa카드",
+    name: "하나 트래블로그 Visa카드",
     network: "Visa",
     description: "VP Bank, Exim Bank, Viet Bank, OCB Bank, AB Bank, SCB Bank",
     mapUrl: "https://maps.app.goo.gl/D3nvKtARN3QEbtgi6",
@@ -102,13 +102,6 @@ export const TRAVEL_CARDS: TravelCard[] = [
     network: "Global ATM",
     description: "VP Bank, Exim Bank, Viet Bank, OCB Bank, SCB Bank, 신한은행",
     mapUrl: "https://maps.app.goo.gl/JPkcj5Wq2XiREPcm6",
-  },
-  {
-    id: "5",
-    name: "KB국민 트래블러스",
-    network: "Global ATM",
-    description: "VP Bank, Exim Bank, Viet Bank, OCB Bank, SCB Bank",
-    mapUrl: "https://maps.app.goo.gl/3ZVzDif2CWcYYmpg9",
   },
 ];
 
