@@ -246,21 +246,21 @@
   "15": {
     "name": "목식당",
     "category": "식당",
-    "rating": 4.6,
-    "reviews": "350개 리뷰",
-    "description": "정통 한식과 한국 가정식을 전문으로 하는 한인 운영 식당입니다. 갓 지은 밥과 정성스러운 반찬, 한국인의 입맛에 맞는 찌개와 구이 요리가 인기입니다. 한국에서 온 식재료로 고향의 맛을 그대로 재현합니다.",
+    "rating": 4.8,
+    "reviews": "1.5천개 리뷰",
+    "description": "다낭에서 가장 유명한 해산물 전문 식당입니다. 매일 새벽 어시장에서 직접 공수한 싱싱한 해산물을 합리적인 가격에 즐길 수 있습니다. 현지인과 관광객 모두에게 사랑받는 다낭 대표 맛집으로, 랍스터, 킹크랩, 새우 등 다양한 해산물 요리가 인기입니다.",
     "address": "Da Nang, Vietnam",
-    "hours": "오전 11:00 - 오후 9:00",
+    "hours": "오전 10:00 - 오후 10:00",
     "phone": "문의 필요",
-    "mapUrl": "https://maps.app.goo.gl/MfVbbWh1Yb1w3gUR7",
-    "services": ["매장 식사", "한국 가정식", "정통 한식", "단체 예약"],
+    "mapUrl": "https://maps.app.goo.gl/TFf4E4wUXJ4b82Jb6",
+    "services": ["매장 식사", "신선한 해산물", "바다 전망", "단체 예약"],
     "image": "mok-restaurant.jpg",
     "priceList": [
-      { "name": "된장찌개 정식", "price": "120,000 VND" },
-      { "name": "김치찌개 정식", "price": "120,000 VND" },
-      { "name": "삼겹살 (1인분)", "price": "180,000 VND" },
-      { "name": "제육볶음 정식", "price": "130,000 VND" },
-      { "name": "비빔밥", "price": "100,000 VND" }
+      { "name": "랍스터 구이 (1kg)", "price": "1,000,000 VND" },
+      { "name": "킹크랩 찜 (1kg)", "price": "1,300,000 VND" },
+      { "name": "새우 소금구이 (500g)", "price": "300,000 VND" },
+      { "name": "해산물 모듬 (2인)", "price": "700,000 VND" },
+      { "name": "조개탕", "price": "150,000 VND" }
     ],
     "priceListTitle": "추천 메뉴"
   }
