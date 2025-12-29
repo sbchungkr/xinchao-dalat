@@ -106,11 +106,11 @@ export default function Community() {
                   data-testid={`youtuber-${idx}`}
                 >
                   <div className="flex items-center gap-3 flex-1 min-w-0">
-                    <span className="text-xs font-medium text-[#999999] w-5 text-center flex-shrink-0">{idx + 1}</span>
+                    <Youtube className="w-5 h-5 text-[#FF0000] flex-shrink-0" />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{youtuber.name}</p>
-                        <span className="text-xs font-semibold text-[#FF0000]">{youtuber.subscribers}</span>
+                        <span className="text-xs font-semibold text-[#FF0000] bg-[#FF0000]/10 px-2 py-0.5 rounded-full">{youtuber.subscribers}</span>
                       </div>
                       <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate">{youtuber.desc}</p>
                     </div>
