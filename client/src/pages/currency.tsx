@@ -136,7 +136,7 @@ export default function Currency() {
           <div className="flex items-center justify-between mb-3" data-testid="currency-row-usd">
             <div className="flex items-center gap-2">
               <span className="text-xl">🇺🇸</span>
-              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">USD</span>
+              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">미국달러</span>
             </div>
             <div className="flex items-center gap-2">
               <input
@@ -156,7 +156,7 @@ export default function Currency() {
           <div className="flex items-center justify-between mb-3" data-testid="currency-row-krw">
             <div className="flex items-center gap-2">
               <span className="text-xl">🇰🇷</span>
-              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">KRW</span>
+              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">한국원</span>
             </div>
             <div className="flex items-center gap-2">
               <input
@@ -176,7 +176,7 @@ export default function Currency() {
           <div className="flex items-center justify-between" data-testid="currency-row-vnd">
             <div className="flex items-center gap-2">
               <span className="text-xl">🇻🇳</span>
-              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">VND</span>
+              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">베트남동</span>
             </div>
             <div className="flex items-center gap-2">
               <input
