@@ -48,7 +48,7 @@ const dashboardCards = [
     href: "/usim"
   },
   {
-    title: "공항 가이드",
+    title: "다낭공항 입국가이드",
     subtitle: "입국 & 교통",
     icon: Plane,
     href: "/airport"
