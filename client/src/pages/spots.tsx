@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import spotsData from "@/data/spots.json";
 import { getSpotImage } from "@/lib/spot-images";
+import danangMapImage from "@assets/generated_images/da_nang_tourist_spots_map.png";
 
 const spotCoordinates: Record<string, { lat: number; lng: number }> = {
   "1": { lat: 16.0678, lng: 108.2227 },
@@ -168,16 +169,11 @@ export default function Spots() {
             <Map className="w-5 h-5" style={{ color: primaryColor }} />
             <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">관광지 지도</h3>
           </div>
-          <div className="h-64">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d122267.33604955392!2d108.11545876743865!3d16.047078703846915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314219c792252a13%3A0xfc14e3a044436f37!2z64uk64Kg!5e0!3m2!1sko!2skr!4v1704000000000!5m2!1sko!2skr"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="다낭 관광지 지도"
+          <div className="relative">
+            <img 
+              src={danangMapImage} 
+              alt="다낭 관광지 지도" 
+              className="w-full h-auto"
             />
           </div>
           <div className="p-3 border-t border-[#E0E0E0] dark:border-[#404244]">
