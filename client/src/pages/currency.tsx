@@ -323,7 +323,7 @@ export default function Currency() {
           ))}
         </div>
 
-        <div className="mb-5">
+        <div className="mb-5 -mt-5">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">트래블카드별 수수료무료 ATM</h2>
           
           <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm" data-testid="travel-card-tip">
