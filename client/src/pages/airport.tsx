@@ -22,7 +22,6 @@ export default function Airport() {
 
   const usimSelectionTips = [
     { title: "eSIM 지원 확인", content: "iPhone XS 이상, Galaxy S20 이상 등 최신 폰만 지원" },
-    { title: "공항 유심 구매", content: "입국장 나오면 바로 보이는 부스에서 구매 가능" },
     { title: "데이터 용량", content: "SNS, 지도 위주면 3-5GB 충분, 영상 많이 보면 무제한 추천" },
     { title: "듀얼심 활용", content: "eSIM + 기존 유심으로 한국 번호도 유지 가능" }
   ];
