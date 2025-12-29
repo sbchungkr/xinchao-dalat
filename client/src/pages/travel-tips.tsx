@@ -168,7 +168,7 @@ export default function TravelTips() {
                             )}
                           </div>
                           {isItemExpanded && (
-                            <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-2">
+                            <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-2 whitespace-pre-line">
                               {item.content}
                             </p>
                           )}
