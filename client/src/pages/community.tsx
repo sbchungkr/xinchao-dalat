@@ -132,14 +132,19 @@ export default function Community() {
               className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
               data-testid={`community-${community.type}`}
             >
-              <div className="flex items-center gap-3 mb-4">
+              <div className="flex items-center gap-3 mb-2">
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${getIconBg(community.type)}`}>
                   {getIcon(community.type)}
                 </div>
-                <h2 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{community.title}</h2>
+                <div>
+                  <h2 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{community.title}</h2>
+                  {community.type === "cafe" && (
+                    <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">회원수 기준 내림차순</p>
+                  )}
+                </div>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2 mt-4">
                 {community.items.map((item, iIdx) => (
                   <a
                     key={iIdx}
@@ -149,11 +154,18 @@ export default function Community() {
                     className="flex items-center justify-between p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
                     data-testid={`community-item-${idx}-${iIdx}`}
                   >
-                    <div>
-                      <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</p>
-                      {"desc" in item && item.desc && (
-                        <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">{item.desc}</p>
+                    <div className="flex items-center gap-3">
+                      {community.type === "cafe" && (
+                        <div className="w-5 h-5 bg-[#03C75A] rounded flex items-center justify-center flex-shrink-0">
+                          <span className="text-white text-xs font-bold">N</span>
+                        </div>
                       )}
+                      <div>
+                        <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</p>
+                        {"desc" in item && item.desc && (
+                          <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">{item.desc}</p>
+                        )}
+                      </div>
                     </div>
                     {item.url && (
                       <ExternalLink className="w-4 h-4 text-[#999999]" />
