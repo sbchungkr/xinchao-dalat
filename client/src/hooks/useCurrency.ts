@@ -104,7 +104,7 @@ export function useCurrency(): UseCurrencyReturn {
     } else if (type === "krw") {
       return Math.round(amount).toLocaleString("ko-KR") + " ₩";
     } else {
-      return Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " ₫";
+      return Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " ₫";
     }
   };
 
