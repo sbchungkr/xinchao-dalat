@@ -135,7 +135,7 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
     expandable: true,
     detailGroups: [
       { text: "필수용품 : 의류, 속옷, 신발, 세면도구, 화장품, 의약품, 전자기기 등" },
-      { text: "기타 선택용품 : 동지갑, 필터샤워기, 휴대용 저울, 여행용 지퍼백, 물티슈, 우산, 우의 등" }
+      { text: "선택용품 : 유심구입(인터넷 사전구입) 동 지갑, 필터 샤워기, 휴대용 저울, 여행용 지퍼백, 물티슈, 우산, 우의 등" }
     ],
     tip: "여행용품은 대부분 현지에서 구입가능 하므로 짐의 부피를 줄이는것이 좋음"
   },
@@ -290,8 +290,8 @@ export default function Checklist() {
                           <span className="text-sm text-[#666666] dark:text-[#AAAAAA]">{group.text}</span>
                         </div>
                       ) : (
-                        <div className="flex items-start gap-2 pl-7 py-1">
-                          <span className="text-[#999999] mt-0.5">•</span>
+                        <div className="flex items-center gap-2 pl-7 py-1">
+                          <span className="text-[#999999]">•</span>
                           <span className="text-sm text-[#666666] dark:text-[#AAAAAA]">{group.text}</span>
                         </div>
                       )}
