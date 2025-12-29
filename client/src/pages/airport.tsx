@@ -191,19 +191,19 @@ export default function Airport() {
                 <span className="text-sm font-semibold text-red-600">주의사항</span>
               </div>
               <ul className="space-y-2">
-                <li className="flex items-start gap-2 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                <li className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
                   <span className="mt-0.5">•</span>
                   <span>공항 내 호객행위 택시 이용금지 (바가지 위험)</span>
                 </li>
-                <li className="flex items-start gap-2 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                <li className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
                   <span className="mt-0.5">•</span>
                   <span>Grab을 대신 잡아주겠다고 호객하거나 스마트폰을 보자고 하면 사기꾼이니 피할것</span>
                 </li>
-                <li className="flex items-start gap-2 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                <li className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
                   <span className="mt-0.5">•</span>
                   <span>그랩 앱 미리 설치 및 결제수단 등록 필수</span>
                 </li>
-                <li className="flex items-start gap-2 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                <li className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
                   <span className="mt-0.5">•</span>
                   <span>Grab에 미리 결제카드를 등록해 놓은 경우 공항에서 출차시 기사가 톨게이트에 지불하는 주차비도 포함되서 결제되므로 목적지 도착시 현금지급 필요없음</span>
                 </li>
