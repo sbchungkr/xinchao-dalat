@@ -87,7 +87,7 @@ export default function Community() {
         icon={Users}
       />
 
-      <main className="px-4 py-4 max-w-lg mx-auto">
+      <main className="px-4 py-4 max-w-lg lg:max-w-6xl mx-auto">
         <div className="space-y-4">
           <div
             className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
@@ -103,19 +103,19 @@ export default function Community() {
               </div>
             </div>
 
-            <div className="space-y-2 mt-4">
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-2 mt-4">
               {youtubers.map((youtuber, idx) => (
                 <a
                   key={idx}
                   href={youtuber.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
+                  className="flex lg:flex-col items-center lg:items-start justify-between lg:justify-start p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
                   data-testid={`youtuber-${idx}`}
                 >
-                  <div className="flex items-center gap-3 flex-1 min-w-0">
-                    <img src={youtubeIcon} alt="YouTube" className="w-6 h-6 flex-shrink-0 object-contain" />
-                    <div className="min-w-0 flex-1">
+                  <div className="flex lg:flex-col items-center lg:items-start gap-3 lg:gap-2 flex-1 min-w-0">
+                    <img src={youtubeIcon} alt="YouTube" className="w-6 h-6 lg:w-8 lg:h-8 flex-shrink-0 object-contain" />
+                    <div className="min-w-0 flex-1 lg:w-full">
                       <div className="flex items-center gap-2 flex-wrap">
                         <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{youtuber.name}</p>
                         <span className="text-xs font-semibold text-[#FF0000] bg-[#FF0000]/10 px-2 py-0.5 rounded-full">{youtuber.subscribers}</span>
@@ -123,7 +123,7 @@ export default function Community() {
                       <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate">{youtuber.desc}</p>
                     </div>
                   </div>
-                  <ExternalLink className="w-4 h-4 text-[#999999] flex-shrink-0 ml-2" />
+                  <ExternalLink className="w-4 h-4 text-[#999999] flex-shrink-0 ml-2 lg:hidden" />
                 </a>
               ))}
             </div>
@@ -147,25 +147,25 @@ export default function Community() {
                 </div>
               </div>
 
-              <div className="space-y-2 mt-4">
+              <div className="grid grid-cols-1 lg:grid-cols-5 gap-2 mt-4">
                 {community.items.map((item, iIdx) => (
                   <a
                     key={iIdx}
                     href={item.url || undefined}
                     target={item.url ? "_blank" : undefined}
                     rel={item.url ? "noopener noreferrer" : undefined}
-                    className="flex items-center justify-between p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
+                    className="flex lg:flex-col items-center lg:items-start justify-between lg:justify-start p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
                     data-testid={`community-item-${idx}-${iIdx}`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex lg:flex-col items-center lg:items-start gap-3 lg:gap-2">
                       {community.type === "cafe" && (
-                        <div className="w-6 h-6 bg-[#03C75A] rounded flex items-center justify-center flex-shrink-0">
-                          <span className="text-white text-sm font-bold">N</span>
+                        <div className="w-6 h-6 lg:w-8 lg:h-8 bg-[#03C75A] rounded flex items-center justify-center flex-shrink-0">
+                          <span className="text-white text-sm lg:text-base font-bold">N</span>
                         </div>
                       )}
                       {community.type === "kakao" && (
-                        <div className="w-6 h-6 bg-[#FEE500] rounded flex items-center justify-center flex-shrink-0">
-                          <MessageCircle className="w-3.5 h-3.5 text-[#391B1B] fill-[#391B1B]" />
+                        <div className="w-6 h-6 lg:w-8 lg:h-8 bg-[#FEE500] rounded flex items-center justify-center flex-shrink-0">
+                          <MessageCircle className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#391B1B] fill-[#391B1B]" />
                         </div>
                       )}
                       <div>
@@ -176,7 +176,7 @@ export default function Community() {
                       </div>
                     </div>
                     {item.url && (
-                      <ExternalLink className="w-4 h-4 text-[#999999]" />
+                      <ExternalLink className="w-4 h-4 text-[#999999] lg:hidden" />
                     )}
                   </a>
                 ))}
