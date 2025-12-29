@@ -326,27 +326,25 @@ export default function Currency() {
         <div className="mb-5">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">트래블카드별 수수료무료 ATM</h2>
           
-          <div 
-            className="rounded-[20px] p-4 mb-4" 
-            style={{ backgroundColor: `${primaryColor}10` }}
-            data-testid="travel-card-tip"
-          >
-            <div className="flex items-center mb-2">
-              <span className="text-base font-bold" style={{ color: primaryColor }}>트래블 카드 Tip!</span>
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm" data-testid="travel-card-tip">
+            <div 
+              className="rounded-xl p-3 mb-4" 
+              style={{ backgroundColor: `${primaryColor}10` }}
+            >
+              <div className="flex items-center mb-2">
+                <span className="text-base font-bold" style={{ color: primaryColor }}>트래블 카드 Tip!</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">
+                  여러 트래블 카드 중 아래 트래블 카드가 무료수수료 인출금액과 무료수수료 혜택이 가장 좋습니다.
+                </span>
+              </div>
             </div>
-            <div className="flex items-start gap-2">
-              <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-              <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">
-                여러 트래블 카드 중 아래 트래블 카드가 무료수수료 인출금액과 무료수수료 혜택이 가장 좋습니다.
-              </span>
-            </div>
-          </div>
-
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
             <div className="space-y-3">
               {TRAVEL_CARDS.map((card) => (
                 <div key={card.id} className="flex flex-col gap-1">
-                  <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-pre-line">{card.name}</span>
+                  <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{card.name}</span>
                   <span className="text-xs text-[#999999]">{card.description}</span>
                 </div>
               ))}
