@@ -33,7 +33,6 @@ import Currency from "@/pages/currency";
 import Airport from "@/pages/airport";
 import Emergency from "@/pages/emergency";
 import LongTerm from "@/pages/long-term";
-import Usim from "@/pages/usim";
 import Community from "@/pages/community";
 import NotFound from "@/pages/not-found";
 
@@ -57,7 +56,6 @@ function Routes() {
       <Route path="/airport" component={Airport} />
       <Route path="/emergency" component={Emergency} />
       <Route path="/long-term" component={LongTerm} />
-      <Route path="/usim" component={Usim} />
       <Route path="/community" component={Community} />
       <Route component={NotFound} />
     </Switch>

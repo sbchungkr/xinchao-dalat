@@ -42,12 +42,6 @@ const dashboardCards = [
     href: "/currency"
   },
   {
-    title: "스마트폰 유심",
-    subtitle: "USim/eSim/로밍",
-    icon: Smartphone,
-    href: "/usim"
-  },
-  {
     title: "공항 입국가이드",
     subtitle: "입국 & 교통",
     icon: Plane,
