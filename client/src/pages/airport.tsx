@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plane, Car, FileCheck, Luggage, ShieldCheck, Smartphone, Banknote, Lightbulb, MapPin, AlertTriangle, Wallet, ChevronDown } from "lucide-react";
+import { Plane, Car, ClipboardCheck, Smartphone, Banknote, Lightbulb, MapPin, AlertTriangle, Wallet, ChevronDown } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 
@@ -49,72 +49,43 @@ export default function Airport() {
       <main className="px-4 py-4 max-w-lg mx-auto space-y-3">
         <div 
           className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
-          data-testid="section-passport"
+          data-testid="section-immigration"
         >
           <button
-            onClick={() => toggleSection('passport')}
+            onClick={() => toggleSection('immigration')}
             className="w-full p-4 flex items-center justify-between"
           >
             <div className="flex items-center gap-2">
-              <FileCheck className="w-5 h-5" style={{ color: primaryColor }} />
-              <span className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">여권 심사</span>
+              <ClipboardCheck className="w-5 h-5" style={{ color: primaryColor }} />
+              <span className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">입국수속</span>
             </div>
             <ChevronDown 
-              className={`w-5 h-5 text-[#666666] dark:text-[#BBBBBB] transition-transform duration-200 ${isExpanded('passport') ? 'rotate-180' : ''}`} 
+              className={`w-5 h-5 text-[#666666] dark:text-[#BBBBBB] transition-transform duration-200 ${isExpanded('immigration') ? 'rotate-180' : ''}`} 
             />
           </button>
-          {isExpanded('passport') && (
-            <div className="px-4 pb-4 text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
-              <p>관광객은 대부분 빠르게 통과</p>
-              <p>성수기때 항공편 동시 도착시 입국심사가 지연되는 경우가 종종 있음 (보통 20~30분 소요)</p>
-            </div>
-          )}
-        </div>
-
-        <div 
-          className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
-          data-testid="section-baggage"
-        >
-          <button
-            onClick={() => toggleSection('baggage')}
-            className="w-full p-4 flex items-center justify-between"
-          >
-            <div className="flex items-center gap-2">
-              <Luggage className="w-5 h-5" style={{ color: primaryColor }} />
-              <span className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">위탁수하물 수령</span>
-            </div>
-            <ChevronDown 
-              className={`w-5 h-5 text-[#666666] dark:text-[#BBBBBB] transition-transform duration-200 ${isExpanded('baggage') ? 'rotate-180' : ''}`} 
-            />
-          </button>
-          {isExpanded('baggage') && (
-            <div className="px-4 pb-4 text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed">
-              <p>입국심사가 빨리 진행되도 위탁수하물 수령시까지 상당한 시간소요될 수 있음</p>
-            </div>
-          )}
-        </div>
-
-        <div 
-          className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
-          data-testid="section-customs"
-        >
-          <button
-            onClick={() => toggleSection('customs')}
-            className="w-full p-4 flex items-center justify-between"
-          >
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5" style={{ color: primaryColor }} />
-              <span className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">통관 검사</span>
-            </div>
-            <ChevronDown 
-              className={`w-5 h-5 text-[#666666] dark:text-[#BBBBBB] transition-transform duration-200 ${isExpanded('customs') ? 'rotate-180' : ''}`} 
-            />
-          </button>
-          {isExpanded('customs') && (
-            <div className="px-4 pb-4 text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
-              <p>관광객은 보통 간단히 통과</p>
-              <p>전자담배 소지시 압수되므로 소지금지</p>
-              <p>현금은 5000달러상당의 현금(원화, 달러, 금목걸이, 금팔찌 포함) 소지시 세관신고 필수</p>
+          {isExpanded('immigration') && (
+            <div className="px-4 pb-4 space-y-4">
+              <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">여권 심사</p>
+                <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
+                  <p>관광객은 대부분 빠르게 통과</p>
+                  <p>성수기때 항공편 동시 도착시 입국심사가 지연되는 경우가 종종 있음 (보통 20~30분 소요)</p>
+                </div>
+              </div>
+              <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">위탁수하물 수령</p>
+                <p className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed">
+                  입국심사가 빨리 진행되도 위탁수하물 수령시까지 상당한 시간소요될 수 있음
+                </p>
+              </div>
+              <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">통관 검사</p>
+                <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
+                  <p>관광객은 보통 간단히 통과</p>
+                  <p>전자담배 소지시 압수되므로 소지금지</p>
+                  <p>현금은 5000달러상당의 현금(원화, 달러, 금목걸이, 금팔찌 포함) 소지시 세관신고 필수</p>
+                </div>
+              </div>
             </div>
           )}
         </div>
