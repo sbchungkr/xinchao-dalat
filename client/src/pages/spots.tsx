@@ -1,30 +1,10 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { MapPin, Heart, Map, ExternalLink } from "lucide-react";
+import { MapPin, Heart } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import spotsData from "@/data/spots.json";
 import { getSpotImage } from "@/lib/spot-images";
-import danangMapImage from "@assets/generated_images/da_nang_tourist_spots_map.png";
-
-const spotCoordinates: Record<string, { lat: number; lng: number }> = {
-  "1": { lat: 16.0678, lng: 108.2227 },
-  "2": { lat: 16.0670, lng: 108.2235 },
-  "3": { lat: 16.0611, lng: 108.2272 },
-  "4": { lat: 16.0600, lng: 108.2240 },
-  "5": { lat: 16.0544, lng: 108.2456 },
-  "6": { lat: 16.1091, lng: 108.2747 },
-  "7": { lat: 16.1001, lng: 108.2777 },
-  "8": { lat: 15.9977, lng: 107.9877 },
-  "9": { lat: 16.0045, lng: 108.2631 },
-  "10": { lat: 15.9122, lng: 108.3519 },
-  "11": { lat: 15.9031, lng: 108.3297 },
-  "12": { lat: 15.8801, lng: 108.3350 },
-  "13": { lat: 15.8773, lng: 108.3285 },
-  "14": { lat: 16.0340, lng: 108.1840 },
-  "15": { lat: 15.9800, lng: 108.0150 },
-  "16": { lat: 15.7637, lng: 108.1234 },
-};
 
 export default function Spots() {
   const { primaryColor } = useTheme();
@@ -76,14 +56,6 @@ export default function Spots() {
   const filteredSpots = activeCategory === "전체" 
     ? spotsData.spots 
     : spotsData.spots.filter(s => s.category === activeCategory);
-
-  const openGoogleMaps = (spotId: string, spotName: string) => {
-    const coords = spotCoordinates[spotId];
-    if (coords) {
-      const url = `https://www.google.com/maps/search/?api=1&query=${coords.lat},${coords.lng}&query_place_id=${encodeURIComponent(spotName)}`;
-      window.open(url, '_blank');
-    }
-  };
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
@@ -164,36 +136,6 @@ export default function Spots() {
           ))}
         </div>
 
-        <div className="mt-6 bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
-          <div className="flex items-center gap-2 p-4 border-b border-[#E0E0E0] dark:border-[#404244]">
-            <Map className="w-5 h-5" style={{ color: primaryColor }} />
-            <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">관광지 지도</h3>
-          </div>
-          <div className="relative">
-            <img 
-              src={danangMapImage} 
-              alt="다낭 관광지 지도" 
-              className="w-full h-auto"
-            />
-          </div>
-          <div className="p-3 border-t border-[#E0E0E0] dark:border-[#404244]">
-            <p className="text-xs text-[#999999] dark:text-[#777777] mb-2">관광지를 클릭하면 구글맵에서 위치를 확인할 수 있습니다</p>
-            <div className="grid grid-cols-2 gap-2">
-              {spotsData.spots.map((spot) => (
-                <button
-                  key={spot.id}
-                  onClick={() => openGoogleMaps(spot.id, spot.name)}
-                  className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-left bg-[#F8F9FA] dark:bg-[#1A1A1A] hover-elevate active-elevate-2"
-                  data-testid={`map-button-${spot.id}`}
-                >
-                  <MapPin className="w-3.5 h-3.5 flex-shrink-0" style={{ color: primaryColor }} />
-                  <span className="text-xs text-[#1A1A1A] dark:text-[#ECEDEE] truncate flex-1">{spot.name}</span>
-                  <ExternalLink className="w-3 h-3 text-[#999999] flex-shrink-0" />
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
       </main>
     </div>
   );
