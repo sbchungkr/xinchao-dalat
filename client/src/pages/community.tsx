@@ -159,13 +159,13 @@ export default function Community() {
                   >
                     <div className="flex items-center gap-3">
                       {community.type === "cafe" && (
-                        <div className="w-5 h-5 bg-[#03C75A] rounded flex items-center justify-center flex-shrink-0">
-                          <span className="text-white text-xs font-bold">N</span>
+                        <div className="w-6 h-6 bg-[#03C75A] rounded flex items-center justify-center flex-shrink-0">
+                          <span className="text-white text-sm font-bold">N</span>
                         </div>
                       )}
                       {community.type === "kakao" && (
-                        <div className="w-5 h-5 bg-[#FEE500] rounded flex items-center justify-center flex-shrink-0">
-                          <MessageCircle className="w-3 h-3 text-[#391B1B] fill-[#391B1B]" />
+                        <div className="w-6 h-6 bg-[#FEE500] rounded flex items-center justify-center flex-shrink-0">
+                          <MessageCircle className="w-3.5 h-3.5 text-[#391B1B] fill-[#391B1B]" />
                         </div>
                       )}
                       <div>
