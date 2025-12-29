@@ -8,7 +8,7 @@ export default function Airport() {
   const transportOptions = [
     { method: "그랩 (Grab)", time: "20-30분", price: "10-15만동", tip: "가장 추천! 바가지 없음" },
     { method: "택시", time: "20-30분", price: "15-20만동", tip: "비나선/마이린 택시만 이용" },
-    { method: "호텔 픽업", time: "예약시간", price: "무료~유료", tip: "호텔에 사전 요청" }
+    { method: "호텔 픽업", time: "20-30분", price: "무료~유료", tip: "호텔에 사전 요청" }
   ];
 
   const usimTips = [
@@ -16,7 +16,8 @@ export default function Airport() {
     "한국에서 인터넷으로 유심 구입 후 인천공항 수령 → 다낭도착 후 자가 교체",
     "한국에서 인터넷(klook, kkday, 트립닷컴 등)으로 유심 구입 → 다낭공항 그랩존 근처 사무실에서 수령(직원이 교체해 줌)",
     "다낭공항 로비에서 구입 및 교체(직원이 교체해 줌)",
-    "시내 이동후 대리점에서 구입 및 교체(유심 구입시 여권필요, 직원이 교체해 줌)"
+    "시내 이동후 대리점에서 구입 및 교체(유심 구입시 여권필요, 직원이 교체해 줌)",
+    "유심교체 후 기존유심은 유심트레이 핀과 함께 잘 보관할것"
   ];
 
   return (
@@ -33,18 +34,19 @@ export default function Airport() {
             <FileCheck className="w-5 h-5" style={{ color: primaryColor }} />
             여권 심사
           </h2>
-          <p className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed">
-            관광객은 대부분 빠르게 통과하지만 성수기때 항공편 동시 도착시 입국심사가 지연되는 경우가 종종 있음 (보통 20~30분 소요됨)
-          </p>
+          <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
+            <p>관광객은 대부분 빠르게 통과</p>
+            <p>성수기때 항공편 동시 도착시 입국심사가 지연되는 경우가 종종 있음 (보통 20~30분 소요)</p>
+          </div>
         </div>
 
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
           <h2 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
             <Luggage className="w-5 h-5" style={{ color: primaryColor }} />
-            수하물 수령
+            위탁수하물 수령
           </h2>
           <p className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed">
-            입국심사가 빨리 진행되도 수하물 수령시까지 상당한 시간이 소요될 수 있음
+            입국심사가 빨리 진행되도 위탁수하물 수령시까지 상당한 시간소요될 수 있음
           </p>
         </div>
 
@@ -53,9 +55,11 @@ export default function Airport() {
             <ShieldCheck className="w-5 h-5" style={{ color: primaryColor }} />
             통관 검사
           </h2>
-          <p className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed">
-            보통 간단히 통과하지만 전자담배 소지시 압수됨. 5000달러 상당 이상의 현금(금목걸이, 금팔찌 포함) 소지시 세관신고 필수
-          </p>
+          <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
+            <p>관광객은 보통 간단히 통과</p>
+            <p>전자담배 소지시 압수되므로 소지금지</p>
+            <p>현금은 5000달러상당의 현금(원화, 달러, 금목걸이, 금팔찌 포함) 소지시 세관신고 필수</p>
+          </div>
         </div>
 
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
@@ -83,18 +87,13 @@ export default function Airport() {
                 </li>
               ))}
             </ul>
-            <div className="mt-3 pt-3 border-t border-[#E0E0E0] dark:border-[#404244]">
-              <p className="text-sm font-medium" style={{ color: primaryColor }}>
-                유심교체 후 기존유심은 유심트레이 핀과 함께 잘 보관할것
-              </p>
-            </div>
           </div>
         </div>
 
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
           <h2 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
             <Banknote className="w-5 h-5" style={{ color: primaryColor }} />
-            환전 / ATM
+            환전/ATM
           </h2>
           <div className="space-y-3">
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
@@ -108,8 +107,8 @@ export default function Airport() {
               <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
                 입국장을 나와 오른쪽에 BIDV ATM, 출국장 2층에 Vietin ATM 있음
               </p>
-              <p className="text-xs mt-2" style={{ color: primaryColor }}>
-                두 ATM 모두 하나 트래블로그 유니온페이만 수수료 무료
+              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1">
+                (두 ATM 모두 하나 트래블로그 유니온페이만 수수료 무료)
               </p>
             </div>
           </div>
@@ -118,7 +117,7 @@ export default function Airport() {
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
           <h2 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
             <Car className="w-5 h-5" style={{ color: primaryColor }} />
-            시내 이동 방법
+            시내 이동방법
           </h2>
           <div className="space-y-3">
             {transportOptions.map((option, idx) => (
