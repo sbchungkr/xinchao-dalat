@@ -255,7 +255,7 @@ export default function Currency() {
 
         <div className="mb-5">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환전소 위치</h2>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {EXCHANGE_LOCATIONS.map((location) => (
               <div
                 key={location.id}
