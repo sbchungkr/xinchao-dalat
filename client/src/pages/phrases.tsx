@@ -37,7 +37,7 @@ export default function Phrases() {
       />
 
       <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
-        <div className="flex gap-2 overflow-x-auto max-w-lg mx-auto scrollbar-hide">
+        <div className="flex gap-2 overflow-x-auto max-w-lg lg:max-w-4xl mx-auto scrollbar-hide">
           {categoryIds.map((catId) => {
             const info = phrasesData.categoryInfo[catId as keyof typeof phrasesData.categoryInfo];
             return (
@@ -58,7 +58,7 @@ export default function Phrases() {
         </div>
       </div>
 
-      <main className="px-4 py-4 max-w-lg mx-auto">
+      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
         {categoryInfo && (
           <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mb-4">
             {categoryInfo.title} 관련 필수 회화 표현

@@ -71,7 +71,7 @@ export default function Search() {
       />
 
       <div className="px-4 py-3 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244]">
-        <div className="relative max-w-lg mx-auto">
+        <div className="relative max-w-lg lg:max-w-4xl mx-auto">
           <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
           <Input
             type="text"
@@ -93,7 +93,7 @@ export default function Search() {
         </div>
       </div>
 
-      <main className="px-4 py-4 max-w-lg mx-auto">
+      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
         {!query.trim() ? (
           <>
             <h3 className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-3">

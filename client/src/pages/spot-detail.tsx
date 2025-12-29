@@ -108,6 +108,7 @@ export default function SpotDetail() {
 
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-24">
+      <div className="max-w-4xl mx-auto">
       <div className="relative h-[250px] md:h-[350px]">
         <img 
           src={getSpotImage(spotId)}
@@ -215,6 +216,7 @@ export default function SpotDetail() {
         >
           <span className="text-[15px] font-bold text-white">Grab</span>
         </button>
+      </div>
       </div>
     </div>
   );

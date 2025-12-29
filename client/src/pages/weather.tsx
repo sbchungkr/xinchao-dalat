@@ -200,7 +200,7 @@ export default function Weather() {
         subtitle="서울, 부산 vs 다낭 날씨 비교"
         icon={Cloud}
       />
-      <div className="px-4 py-4 max-w-lg mx-auto">
+      <div className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
         <div className="flex justify-between items-center mb-4">
           <span className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">실시간 날씨 정보</span>
           <button

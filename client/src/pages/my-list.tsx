@@ -135,7 +135,7 @@ export default function MyList() {
         icon={Heart}
       />
 
-      <main className="px-4 py-4 max-w-lg mx-auto">
+      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
         {savedItems.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center" data-testid="empty-state">
             <div 

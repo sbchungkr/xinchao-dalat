@@ -135,6 +135,7 @@ export default function PlaceDetailPage() {
 
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-24">
+      <div className="max-w-4xl mx-auto">
       <div className="relative h-[250px] md:h-[350px]">
         <img
           src={heroImage}
@@ -294,6 +295,7 @@ export default function PlaceDetailPage() {
         >
           <span className="text-[15px] font-bold text-white">Grab</span>
         </button>
+      </div>
       </div>
     </div>
   );

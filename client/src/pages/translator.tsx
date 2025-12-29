@@ -93,7 +93,7 @@ export default function Translator() {
           <p className="text-sm text-white/80">{phrases.length}개의 표현</p>
         </div>
 
-        <div className="p-4">
+        <div className="p-4 max-w-lg lg:max-w-4xl mx-auto">
           {phrases.map((phrase, index) => (
             <div 
               key={index} 
@@ -150,7 +150,7 @@ export default function Translator() {
         icon={Languages}
       />
 
-      <main className="p-4">
+      <main className="p-4 max-w-lg lg:max-w-4xl mx-auto">
         <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">이미지 번역</h2>
         <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 mb-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
           <div className="flex justify-between gap-2">

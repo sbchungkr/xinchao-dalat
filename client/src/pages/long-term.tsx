@@ -72,7 +72,7 @@ export default function LongTerm() {
         icon={Crown}
       />
 
-      <main className="px-4 py-4 max-w-lg mx-auto">
+      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
         <div className="space-y-4">
           {sections.map((section, sIdx) => {
             const Icon = section.icon;

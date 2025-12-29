@@ -89,7 +89,7 @@ export default function TravelTips() {
         icon={Lightbulb}
       />
 
-      <main className="px-4 py-4 max-w-lg mx-auto">
+      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
         <div className="space-y-3">
           {travelTipsData.sections.map((section) => {
             const Icon = getIcon(section.icon);

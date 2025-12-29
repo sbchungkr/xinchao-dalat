@@ -46,7 +46,7 @@ export default function Airport() {
         icon={Plane}
       />
 
-      <main className="px-4 py-4 max-w-lg mx-auto space-y-3">
+      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto space-y-3">
         <div 
           className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
           data-testid="section-immigration"

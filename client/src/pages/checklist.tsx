@@ -203,7 +203,7 @@ export default function Checklist() {
         icon={ClipboardCheck}
       />
 
-      <main className="px-4 py-4 max-w-lg mx-auto">
+      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
         <div className="bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm mb-4 p-4" data-testid="progress-card">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[#1A1A1A] dark:text-[#ECEDEE] font-medium">준비 현황</span>
