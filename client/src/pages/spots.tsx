@@ -5,6 +5,9 @@ import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import spotsData from "@/data/spots.json";
 import { getSpotImage } from "@/lib/spot-images";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
 
 const spotCoordinates: Record<string, { lat: number; lng: number }> = {
   "1": { lat: 16.0678, lng: 108.2227 },
@@ -23,6 +26,34 @@ const spotCoordinates: Record<string, { lat: number; lng: number }> = {
   "14": { lat: 16.0340, lng: 108.1840 },
   "15": { lat: 15.9800, lng: 108.0150 },
   "16": { lat: 15.7637, lng: 108.1234 },
+};
+
+const createCustomIcon = (color: string) => {
+  return L.divIcon({
+    className: "custom-marker",
+    html: `<div style="
+      background-color: ${color};
+      width: 28px;
+      height: 28px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      border: 2px solid white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    ">
+      <div style="
+        transform: rotate(45deg);
+        color: white;
+        font-size: 12px;
+        font-weight: bold;
+      "></div>
+    </div>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 28],
+    popupAnchor: [0, -28],
+  });
 };
 
 export default function Spots() {
@@ -75,6 +106,8 @@ export default function Spots() {
   const filteredSpots = activeCategory === "전체" 
     ? spotsData.spots 
     : spotsData.spots.filter(s => s.category === activeCategory);
+
+  const customIcon = createCustomIcon(primaryColor);
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
@@ -160,36 +193,42 @@ export default function Spots() {
             <Map className="w-5 h-5" style={{ color: primaryColor }} />
             <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">관광지 지도</h3>
           </div>
-          <div className="relative h-80">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d122267.33604955392!2d108.11545876743865!3d16.047078703846915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314219c792252a13%3A0xfc14e3a044436f37!2z64uk64Kg!5e0!3m2!1sko!2skr!4v1704000000000!5m2!1sko!2skr"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="다낭 관광지 지도"
-            />
-          </div>
-          <div className="p-3 bg-[#F8F9FA] dark:bg-[#1A1A1A]">
-            <div className="flex flex-wrap gap-2">
-              {filteredSpots.slice(0, 6).map((spot) => (
-                <Link
-                  key={spot.id}
-                  href={`/spots/${spot.id}`}
-                  className="text-xs px-2 py-1 rounded-full bg-white dark:bg-[#2A2C2E] text-[#666666] dark:text-[#BBBBBB] border border-[#E0E0E0] dark:border-[#404244] hover-elevate"
-                  data-testid={`map-link-${spot.id}`}
-                >
-                  {spot.name}
-                </Link>
-              ))}
-              {filteredSpots.length > 6 && (
-                <span className="text-xs px-2 py-1 text-[#999999]">
-                  +{filteredSpots.length - 6}곳
-                </span>
-              )}
-            </div>
+          <div className="h-80">
+            <MapContainer
+              center={[16.0, 108.2]}
+              zoom={10}
+              style={{ height: "100%", width: "100%" }}
+              scrollWheelZoom={false}
+            >
+              <TileLayer
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              />
+              {spotsData.spots.map((spot) => {
+                const coords = spotCoordinates[spot.id];
+                if (!coords) return null;
+                return (
+                  <Marker
+                    key={spot.id}
+                    position={[coords.lat, coords.lng]}
+                    icon={customIcon}
+                  >
+                    <Popup>
+                      <div className="text-center">
+                        <strong className="text-sm">{spot.name}</strong>
+                        <p className="text-xs text-gray-600 mt-1">{spot.category}</p>
+                        <Link 
+                          href={`/spots/${spot.id}`}
+                          className="text-xs text-blue-600 underline mt-1 block"
+                        >
+                          상세보기
+                        </Link>
+                      </div>
+                    </Popup>
+                  </Marker>
+                );
+              })}
+            </MapContainer>
           </div>
         </div>
       </main>
