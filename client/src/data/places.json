@@ -120,6 +120,16 @@
       "description": "한국 식품과 생필품이 가득한 마트",
       "address": "Da Nang, Vietnam",
       "image": "lotte-mart.jpg"
+    },
+    {
+      "id": "15",
+      "name": "목식당",
+      "category": "식당",
+      "rating": 4.6,
+      "reviews": "350개 리뷰",
+      "description": "정통 한식과 한국 가정식을 제공하는 식당",
+      "address": "Da Nang, Vietnam",
+      "image": "mok-restaurant.jpg"
     }
   ]
 }

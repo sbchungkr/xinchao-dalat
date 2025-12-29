@@ -242,5 +242,26 @@
       { "name": "Honda SH 150cc", "price": "250,000 VND/일" }
     ],
     "priceListTitle": "인기 오토바이 & 렌탈가격"
+  },
+  "15": {
+    "name": "목식당",
+    "category": "식당",
+    "rating": 4.6,
+    "reviews": "350개 리뷰",
+    "description": "정통 한식과 한국 가정식을 전문으로 하는 한인 운영 식당입니다. 갓 지은 밥과 정성스러운 반찬, 한국인의 입맛에 맞는 찌개와 구이 요리가 인기입니다. 한국에서 온 식재료로 고향의 맛을 그대로 재현합니다.",
+    "address": "Da Nang, Vietnam",
+    "hours": "오전 11:00 - 오후 9:00",
+    "phone": "문의 필요",
+    "mapUrl": "https://maps.app.goo.gl/MfVbbWh1Yb1w3gUR7",
+    "services": ["매장 식사", "한국 가정식", "정통 한식", "단체 예약"],
+    "image": "mok-restaurant.jpg",
+    "priceList": [
+      { "name": "된장찌개 정식", "price": "120,000 VND" },
+      { "name": "김치찌개 정식", "price": "120,000 VND" },
+      { "name": "삼겹살 (1인분)", "price": "180,000 VND" },
+      { "name": "제육볶음 정식", "price": "130,000 VND" },
+      { "name": "비빔밥", "price": "100,000 VND" }
+    ],
+    "priceListTitle": "추천 메뉴"
   }
 }
