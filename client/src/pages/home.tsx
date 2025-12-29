@@ -8,7 +8,6 @@ import {
   Building2,
   Lightbulb,
   Users,
-  Languages,
   Crown,
   AlertTriangle,
   Menu,
@@ -70,12 +69,6 @@ const dashboardCards = [
     subtitle: "유튜브/카페/단톡방",
     icon: Users,
     href: "/community"
-  },
-  {
-    title: "번역 & 통역",
-    subtitle: "스마트 번역",
-    icon: Languages,
-    href: "/translator"
   },
   {
     title: "프리미엄 정보/장기거주자용 정보",

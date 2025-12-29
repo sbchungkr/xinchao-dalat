@@ -6,7 +6,7 @@ const tabs = [
   { path: "/my-list", label: "내 리스트", icon: Heart },
   { path: "/search", label: "검색", icon: Search },
   { path: "/", label: "홈", icon: Home },
-  { path: "/translator", label: "통역", icon: Languages },
+  { path: "/translator", label: "번역", icon: Languages },
   { path: "/settings", label: "설정", icon: Settings },
 ];
 
