@@ -1,4 +1,4 @@
-import { Users, Youtube, MessageCircle, ExternalLink } from "lucide-react";
+import { Users, Youtube, MessageCircle, ExternalLink, Play } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { SiKakaotalk } from "react-icons/si";
@@ -106,7 +106,9 @@ export default function Community() {
                   data-testid={`youtuber-${idx}`}
                 >
                   <div className="flex items-center gap-3 flex-1 min-w-0">
-                    <Youtube className="w-5 h-5 text-[#FF0000] flex-shrink-0" />
+                    <div className="w-5 h-5 bg-[#FF0000] rounded flex items-center justify-center flex-shrink-0">
+                      <Play className="w-3 h-3 text-white fill-white" />
+                    </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{youtuber.name}</p>
