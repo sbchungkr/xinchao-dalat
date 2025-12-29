@@ -20,6 +20,13 @@ export default function Airport() {
     "유심교체 후 기존유심은 유심트레이 핀과 함께 잘 보관할것"
   ];
 
+  const usimSelectionTips = [
+    { title: "eSIM 지원 확인", content: "iPhone XS 이상, Galaxy S20 이상 등 최신 폰만 지원" },
+    { title: "공항 유심 구매", content: "입국장 나오면 바로 보이는 부스에서 구매 가능" },
+    { title: "데이터 용량", content: "SNS, 지도 위주면 3-5GB 충분, 영상 많이 보면 무제한 추천" },
+    { title: "듀얼심 활용", content: "eSIM + 기존 유심으로 한국 번호도 유지 가능" }
+  ];
+
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader 
@@ -87,6 +94,18 @@ export default function Airport() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          <div className="mt-4 p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+            <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">유심 선택 팁</h3>
+            <div className="space-y-3">
+              {usimSelectionTips.map((tip, idx) => (
+                <div key={idx} className="text-sm" data-testid={`usim-tip-${idx}`}>
+                  <p className="font-medium" style={{ color: primaryColor }}>{tip.title}</p>
+                  <p className="text-[#666666] dark:text-[#BBBBBB]">{tip.content}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
