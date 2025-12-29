@@ -27,11 +27,14 @@ export default function Community() {
   const communities = [
     {
       type: "cafe",
-      title: "네이버 카페",
+      title: "다낭관련 네이버카페",
       items: [
-        { name: "다낭사랑", desc: "회원 5만+, 다낭 최대 커뮤니티", url: "https://cafe.naver.com" },
-        { name: "베트남여행클럽", desc: "베트남 전역 여행 정보", url: "https://cafe.naver.com" },
-        { name: "호이안맘카페", desc: "가족여행, 아이와 함께", url: "https://cafe.naver.com" }
+        { name: "다낭도깨비", url: "https://cafe.naver.com/happyibook" },
+        { name: "다낭고스트", url: "https://cafe.naver.com/warcraftgamemap" },
+        { name: "베트남보물창고", url: "https://cafe.naver.com/grownman" },
+        { name: "다사남", url: "https://cafe.naver.com/luvya" },
+        { name: "다낭아지트", url: "https://cafe.naver.com/fobn" },
+        { name: "베트남플레이", url: "https://cafe.naver.com/bnteam1" }
       ]
     },
     {
@@ -143,12 +146,14 @@ export default function Community() {
                     href={item.url || undefined}
                     target={item.url ? "_blank" : undefined}
                     rel={item.url ? "noopener noreferrer" : undefined}
-                    className="flex items-center justify-between p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl"
+                    className="flex items-center justify-between p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
                     data-testid={`community-item-${idx}-${iIdx}`}
                   >
                     <div>
                       <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</p>
-                      <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">{item.desc}</p>
+                      {"desc" in item && item.desc && (
+                        <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">{item.desc}</p>
+                      )}
                     </div>
                     {item.url && (
                       <ExternalLink className="w-4 h-4 text-[#999999]" />
