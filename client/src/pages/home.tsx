@@ -71,19 +71,19 @@ const dashboardCards = [
     href: "/community"
   },
   {
+    title: "긴급상황 발생시",
+    subtitle: "영사관/공안/병원",
+    icon: AlertTriangle,
+    href: "/emergency",
+    isEmergency: true
+  },
+  {
     title: "프리미엄 정보/장기거주자용 정보",
     subtitle: "",
     icon: Crown,
     href: "/long-term",
     badge: "프리미엄 서비스",
     badgeVariant: "premium" as const
-  },
-  {
-    title: "긴급상황 발생시",
-    subtitle: "영사관/공안/병원",
-    icon: AlertTriangle,
-    href: "/emergency",
-    isEmergency: true
   }
 ];
 
