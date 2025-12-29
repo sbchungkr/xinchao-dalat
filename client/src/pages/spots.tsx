@@ -66,7 +66,7 @@ export default function Spots() {
       />
 
       <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
-        <div className="flex flex-wrap gap-y-1.5 gap-x-0 max-w-lg lg:max-w-4xl mx-auto justify-start">
+        <div className="flex flex-wrap gap-y-1.5 gap-x-0 max-w-lg lg:max-w-6xl mx-auto justify-start">
           {categories.map((cat) => (
             <button
               key={cat}
@@ -84,8 +84,8 @@ export default function Spots() {
         </div>
       </div>
 
-      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <main className="px-4 py-4 max-w-lg lg:max-w-6xl mx-auto">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
           {filteredSpots.map((spot) => (
             <Link 
               key={spot.id}
