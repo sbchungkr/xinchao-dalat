@@ -1,4 +1,4 @@
-import { Plane, Car, FileCheck, Luggage, ShieldCheck, Smartphone, Banknote, Lightbulb } from "lucide-react";
+import { Plane, Car, FileCheck, Luggage, ShieldCheck, Smartphone, Banknote, Lightbulb, MapPin, AlertTriangle, Wallet } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 
@@ -136,6 +136,124 @@ export default function Airport() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
+          <h2 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-4 flex items-center gap-2">
+            <Car className="w-5 h-5" style={{ color: primaryColor }} />
+            다낭공항 그랩(Grab) 가이드
+          </h2>
+
+          <div className="space-y-4">
+            <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+              <div className="flex items-center gap-2 mb-2">
+                <MapPin className="w-4 h-4" style={{ color: primaryColor }} />
+                <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">그랩존 위치</span>
+              </div>
+              <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
+                국제선 입국장 나와서 → 횡단보도 건넌후 → 좌측으로 그랩존 안내판을 따라 이동
+              </p>
+            </div>
+
+            <div>
+              <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">그랩 이용방법</p>
+              <ol className="space-y-2">
+                <li className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
+                  <span className="font-medium" style={{ color: primaryColor }}>1.</span>
+                  <span>입국장 출구로 나옴 → 횡단보도 건넌 후 좌측으로 '그랩 픽업존' 표지판 따라 이동</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
+                  <span className="font-medium" style={{ color: primaryColor }}>2.</span>
+                  <span>Grab 앱에서 목적지 입력, 4인승, 7인승 혹은 고급 차량 호출</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
+                  <span className="font-medium" style={{ color: primaryColor }}>3.</span>
+                  <span>배정된 차량번호 정확히 확인 후 탑승</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
+                  <span className="font-medium" style={{ color: primaryColor }}>4.</span>
+                  <span>도움이 필요하면 그랩존에 상주하는 그랩직원의 도움을 받을것</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
+                  <span className="font-medium" style={{ color: primaryColor }}>5.</span>
+                  <span>차량 도착까지 5-10분 소요(간혹 기사가 Call을 취소하는 경우 시간이 더 소요됨)</span>
+                </li>
+              </ol>
+            </div>
+
+            <div 
+              className="rounded-xl p-3"
+              style={{ backgroundColor: '#FEF2F2' }}
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <AlertTriangle className="w-4 h-4 text-red-500" />
+                <span className="text-sm font-semibold text-red-600">주의사항</span>
+              </div>
+              <ul className="space-y-2">
+                <li className="flex items-start gap-2 text-sm text-red-600">
+                  <span className="mt-0.5">•</span>
+                  <span>공항 내 호객행위 택시 이용금지 (바가지 위험)</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-red-600">
+                  <span className="mt-0.5">•</span>
+                  <span>Grab을 대신 잡아주겠다고 호객하거나 스마트폰을 보자고 하면 사기꾼이니 피할것</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-red-600">
+                  <span className="mt-0.5">•</span>
+                  <span>그랩 앱 미리 설치 및 결제수단 등록 필수</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-red-600">
+                  <span className="mt-0.5">•</span>
+                  <span>Grab에 미리 결제카드를 등록해 놓은 경우 공항에서 출차시 기사가 톨게이트에 지불하는 주차비도 포함되서 결제되므로 목적지 도착시 현금지급 필요없음</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+              <div className="flex items-center gap-2 mb-2">
+                <Wallet className="w-4 h-4" style={{ color: primaryColor }} />
+                <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">요금 안내</span>
+              </div>
+              <div className="space-y-1 text-sm text-[#666666] dark:text-[#BBBBBB]">
+                <div className="flex justify-between">
+                  <span>미케비치</span>
+                  <span className="font-medium" style={{ color: primaryColor }}>약 10-15만동</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>한시장</span>
+                  <span className="font-medium" style={{ color: primaryColor }}>약 8-10만동</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>호이안</span>
+                  <span className="font-medium" style={{ color: primaryColor }}>약 35-45만동</span>
+                </div>
+              </div>
+            </div>
+
+            <div 
+              className="rounded-xl p-3"
+              style={{ backgroundColor: `${primaryColor}10` }}
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <Lightbulb className="w-4 h-4" style={{ color: primaryColor }} />
+                <span className="text-sm font-semibold" style={{ color: primaryColor }}>Tip!</span>
+              </div>
+              <ul className="space-y-1.5">
+                <li className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
+                  <span className="text-[#999999] mt-0.5">•</span>
+                  <span>유심이 없는경우 공항 와이파이 연결하여 그랩 호출가능</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
+                  <span className="text-[#999999] mt-0.5">•</span>
+                  <span>현금/카드 결제 모두 가능</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
+                  <span className="text-[#999999] mt-0.5">•</span>
+                  <span>Grab앱과 비슷한 inDrive앱이나 XanhSM앱을 이용해서 호출 가능</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </main>
