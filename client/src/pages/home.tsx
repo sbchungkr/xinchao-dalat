@@ -47,19 +47,19 @@ const dashboardCards = [
     href: "/airport"
   },
   {
-    title: "추천 관광지",
+    title: "다낭 필수 관광코스",
     subtitle: "다낭/호이안 필수 관광코스",
     icon: MapPin,
     href: "/spots"
   },
   {
-    title: "추천 업소",
+    title: "추천 호텔/맛집/마사지/기타",
     subtitle: "호텔/식당/카페/마사지/기타",
     icon: Building2,
     href: "/places"
   },
   {
-    title: "다낭 여행팁",
+    title: "다낭여행 꿀팁",
     subtitle: "교통/음식/쇼핑/문화 가이드",
     icon: Lightbulb,
     href: "/travel-tips"
