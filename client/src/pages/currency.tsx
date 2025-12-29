@@ -344,7 +344,7 @@ export default function Currency() {
             <div className="space-y-3">
               {TRAVEL_CARDS.map((card) => (
                 <div key={card.id} className="flex flex-col gap-1">
-                  <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{card.name}</span>
+                  <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{card.name.replace('\n', ' ')}</span>
                   <span className="text-xs text-[#999999]">{card.description}</span>
                 </div>
               ))}
