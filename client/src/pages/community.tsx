@@ -2,6 +2,8 @@ import { Users, Youtube, MessageCircle, ExternalLink, Play, Coffee } from "lucid
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { SiKakaotalk } from "react-icons/si";
+import kakaoTalkIcon from "@assets/image_1767018483597.png";
+import naverCafeIcon from "@assets/image_1767018577026.png";
 
 export default function Community() {
   const { primaryColor } = useTheme();
@@ -55,14 +57,9 @@ export default function Community() {
           </div>
         );
       case "cafe":
-        return <Coffee className="w-5 h-5 text-white" />;
+        return <img src={naverCafeIcon} alt="Naver Cafe" className="w-10 h-10 rounded-xl object-cover" />;
       case "kakao":
-        return (
-          <div className="flex flex-col items-center justify-center">
-            <MessageCircle className="w-4 h-4 text-[#391B1B] fill-[#391B1B]" />
-            <span className="text-[5px] font-bold text-[#391B1B] -mt-0.5">TALK</span>
-          </div>
-        );
+        return <img src={kakaoTalkIcon} alt="KakaoTalk" className="w-10 h-10 rounded-xl object-cover" />;
       default:
         return <Users className="w-5 h-5" style={{ color: primaryColor }} />;
     }
@@ -73,9 +70,9 @@ export default function Community() {
       case "youtube":
         return "bg-[#FF0000]";
       case "cafe":
-        return "bg-[#03C75A]";
+        return "";
       case "kakao":
-        return "bg-[#FEE500]";
+        return "";
       default:
         return `bg-[${primaryColor}]/10`;
     }
@@ -163,14 +160,10 @@ export default function Community() {
                   >
                     <div className="flex items-center gap-3">
                       {community.type === "cafe" && (
-                        <div className="w-5 h-5 bg-[#03C75A] rounded flex items-center justify-center flex-shrink-0">
-                          <span className="text-white text-xs font-bold">N</span>
-                        </div>
+                        <img src={naverCafeIcon} alt="Naver Cafe" className="w-5 h-5 rounded flex-shrink-0 object-cover" />
                       )}
                       {community.type === "kakao" && (
-                        <div className="w-5 h-5 bg-[#FEE500] rounded flex items-center justify-center flex-shrink-0">
-                          <MessageCircle className="w-3 h-3 text-[#391B1B] fill-[#391B1B]" />
-                        </div>
+                        <img src={kakaoTalkIcon} alt="KakaoTalk" className="w-5 h-5 rounded flex-shrink-0 object-cover" />
                       )}
                       <div>
                         <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</p>
