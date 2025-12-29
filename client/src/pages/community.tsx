@@ -6,16 +6,25 @@ import { SiKakaotalk } from "react-icons/si";
 export default function Community() {
   const { primaryColor } = useTheme();
   
+  const youtubers = [
+    { name: "다낭이쁜이", subscribers: "20.3만명", desc: "다낭 현지정보, 썬스파 운영", url: "https://www.youtube.com/@danangcutie" },
+    { name: "하씨와 박도린이", subscribers: "9.51만명", desc: "한베커플, 에피소드, 현지정보", url: "https://www.youtube.com/@HassiDorin" },
+    { name: "뷰모리", subscribers: "8.4만명", desc: "다낭·나트랑 여행정보, 뷰모리 기념품샵 운영", url: "https://www.youtube.com/@viewmory" },
+    { name: "다낭오가네", subscribers: "7.5만명", desc: "한베커플 가족 에피소드, 골프여행사 운영", url: "https://www.youtube.com/@%EB%8B%A4%EB%82%AD%EC%98%A4%EA%B0%80%EB%84%A4" },
+    { name: "다낭 홈타이거", subscribers: "7.23만명", desc: "베트남 밤문화, 유흥정보 중심", url: "https://www.youtube.com/@jayd3533" },
+    { name: "노는남자 꾸기", subscribers: "6.76만명", desc: "한베커플 생활 에피소드, 유흥업소 소개", url: "https://www.youtube.com/@ggoogi" },
+    { name: "다낭맨", subscribers: "4.12만명", desc: "한베커플 가족 에피소드, 베리굿샵 운영", url: "https://www.youtube.com/@danangman1341" },
+    { name: "브이몽TV", subscribers: "4만명", desc: "현지정보, 브이몽 기념품샵 운영", url: "https://www.youtube.com/@vmongtv" },
+    { name: "베트남 돌총각", subscribers: "2.63만명", desc: "현지정보, 동마켓 운영", url: "https://www.youtube.com/@dolchonggak-vn" },
+    { name: "서도리", subscribers: "1.36만명", desc: "현지정보, 로컬맛집 먹방", url: "https://www.youtube.com/@seo.do_ri" },
+    { name: "다낭스타", subscribers: "8.48천명", desc: "한베커플 현지정보, 여행정보, 로컬맛집", url: "https://www.youtube.com/@danangstar" },
+    { name: "다낭이지", subscribers: "8.45천명", desc: "현지정보, 로컬맛집, 마사지, 카페 정보", url: "https://www.youtube.com/@danangeasy" },
+    { name: "다낭조타낭", subscribers: "8.1천명", desc: "현지정보, 다낭 생활 정보", url: "https://www.youtube.com/@%EB%8B%A4%EB%82%AD%EC%A1%B0%ED%83%80%EB%82%AD" },
+    { name: "망고크루", subscribers: "7.25천명", desc: "생활정보, 쇼핑정보", url: "https://www.youtube.com/@%EB%A7%9D%EA%B3%A0%ED%81%AC%EB%A3%A8_MangoCrew" },
+    { name: "다낭왕 레오", subscribers: "2.71천명", desc: "식당정보 중심", url: "https://www.youtube.com/@danangkingleo" }
+  ];
+
   const communities = [
-    {
-      type: "youtube",
-      title: "다낭 여행 유튜브",
-      items: [
-        { name: "다낭여행TV", desc: "현지인 추천 맛집, 관광지 리뷰", url: "https://youtube.com" },
-        { name: "호이안가이드", desc: "호이안 올드타운 완벽 가이드", url: "https://youtube.com" },
-        { name: "베트남일상", desc: "다낭 장기체류, 생활 정보", url: "https://youtube.com" }
-      ]
-    },
     {
       type: "cafe",
       title: "네이버 카페",
@@ -72,6 +81,46 @@ export default function Community() {
 
       <main className="px-4 py-4 max-w-lg mx-auto">
         <div className="space-y-4">
+          <div
+            className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
+            data-testid="community-youtube"
+          >
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#FF0000]/10">
+                <Youtube className="w-5 h-5 text-[#FF0000]" />
+              </div>
+              <div>
+                <h2 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">다낭 주재 유튜버</h2>
+                <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">2026년 1월 구독자수 내림차순</p>
+              </div>
+            </div>
+
+            <div className="space-y-2 mt-4">
+              {youtubers.map((youtuber, idx) => (
+                <a
+                  key={idx}
+                  href={youtuber.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
+                  data-testid={`youtuber-${idx}`}
+                >
+                  <div className="flex items-center gap-3 flex-1 min-w-0">
+                    <span className="text-xs font-medium text-[#999999] w-5 text-center flex-shrink-0">{idx + 1}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{youtuber.name}</p>
+                        <span className="text-xs font-semibold text-[#FF0000]">{youtuber.subscribers}</span>
+                      </div>
+                      <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate">{youtuber.desc}</p>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-4 h-4 text-[#999999] flex-shrink-0 ml-2" />
+                </a>
+              ))}
+            </div>
+          </div>
+
           {communities.map((community, idx) => (
             <div
               key={idx}
