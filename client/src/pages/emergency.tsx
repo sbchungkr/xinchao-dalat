@@ -176,6 +176,14 @@ export default function Emergency() {
           </div>
         ))}
       </div>
+
+      <div className="tip-box" style={{ backgroundColor: '#FFF9E6' }}>
+        <div className="tip-header">
+          <Lightbulb className="w-[18px] h-[18px] text-[#FFB800]" />
+          <span className="tip-label">Tip</span>
+        </div>
+        <p className="tip-text">{TIPS.accident}</p>
+      </div>
     </div>
   );
 
