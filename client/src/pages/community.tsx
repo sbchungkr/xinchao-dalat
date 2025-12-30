@@ -113,7 +113,9 @@ export default function Community() {
                   data-testid={`youtuber-${idx}`}
                 >
                   <div className="flex lg:flex-col items-center lg:items-start gap-3 lg:gap-2 flex-1 min-w-0">
-                    <Youtube className="w-6 h-6 lg:w-8 lg:h-8 flex-shrink-0 text-[#FF0000]" />
+                    <div className="w-6 h-6 lg:w-8 lg:h-8 bg-[#FF0000] rounded flex items-center justify-center flex-shrink-0">
+                      <Play className="w-3 h-3 lg:w-4 lg:h-4 text-white fill-white" />
+                    </div>
                     <div className="min-w-0 flex-1 lg:w-full">
                       <div className="flex items-center gap-2 flex-wrap">
                         <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{youtuber.name}</p>
