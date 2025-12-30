@@ -13,7 +13,6 @@
       "id": "monthly",
       "title": "다낭 한달살기 가이드",
       "icon": "home",
-      "isPremium": true,
       "section": "travel",
       "items": [
         { "title": "숙소 구하기", "description": "호텔, 원룸, 아파트 장기 렌탈 가능.\n에어비앤비, 부동산 중개인 활용 추천.\n월 400-800만동 (20-40만원) 수준." },
@@ -78,7 +77,6 @@
       "title": "근교여행 호이안 가이드",
       "icon": "map-pin",
       "section": "travel",
-      "isPremium": true,
       "items": [
         { "title": "올드타운 관광", "description": "입장권 12만동 (5개 명소 포함).\n일본교, 복건회관, 풍흥고가 필수 코스.\n낮에는 더워서 오후 4시 이후 방문 추천.\n야간 등불거리 분위기 최고." },
         { "title": "호이안 3대 맛집", "description": "까오라우 (볶음 쌀국수) 4만동.\n화이트로즈 (새우만두) 5만동.\n반미푸옹 (반미) 3만동.\n현지인 맛집은 줄 서서 대기." },
@@ -93,7 +91,6 @@
       "title": "바나힐 완벽가이드",
       "icon": "sun",
       "section": "travel",
-      "isPremium": true,
       "items": [
         { "title": "입장권 & 케이블카", "description": "성인 85만동, 어린이 70만동.\n온라인 예약 10% 할인.\n케이블카 왕복, 놀이기구 무제한 포함.\n식사 별도, 성수기 현장 구매시 대기 1시간 이상." },
         { "title": "골든브릿지", "description": "거대한 손 조형물이 다리를 받치는 인생샷 명소.\n오전 9-10시 사람 적음.\n오후는 대기줄 길어짐.\n날씨 흐리면 안개로 시야 안 좋음." },
@@ -108,7 +105,6 @@
       "title": "다낭 맛집 TOP 30",
       "icon": "coffee",
       "section": "travel",
-      "isPremium": true,
       "items": [
         { "title": "해산물 맛집 BEST 5", "description": "베만 (Be Man): 현지인 인기, 게 1kg 40만동.\n저녁 웨이팅 1시간.\n하이산꽌: 미케비치 바다뷰, 새우구이 필수.\n반꾸옥: 조개구이 전문, 1인 15만동." },
         { "title": "쌀국수 (퍼) 맛집", "description": "퍼홍: 40년 전통, 4만동.\n새벽부터 현지인 줄.\n퍼29: 깔끔한 맛, 관광객 인기.\n퍼리엔: 24시간 영업, 야식용." },
@@ -274,7 +270,6 @@
       "id": "dating",
       "title": "데이트 & 로맨스",
       "icon": "sun",
-      "isPremium": true,
       "section": "leisure",
       "items": [
         { "title": "데이트 코스", "description": "썬월드 바나힐, 미케비치 선셋.\n한강 야경, 호이안 등불거리.\n로맨틱한 분위기 장소 다수." },
