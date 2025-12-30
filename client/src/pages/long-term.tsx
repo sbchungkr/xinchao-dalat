@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { 
   Crown, ChevronUp, ChevronDown, ChevronRight, ExternalLink,
   Home, Compass, Navigation, Calendar, Cloud, MapPin, Sun, Coffee,
@@ -11,6 +11,13 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 import premiumData from "@/data/premium-data.json";
+
+interface SavedItem {
+  id: string;
+  name: string;
+  type: string;
+  category?: string;
+}
 
 type SectionType = "all" | "travel" | "essential" | "leisure" | "longstay" | "info" | "community";
 
@@ -80,9 +87,42 @@ export default function LongTerm() {
   const [selectedSection, setSelectedSection] = useState<SectionType>("all");
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
+  const [favorites, setFavorites] = useState<string[]>([]);
 
   const categories = premiumData.categories as Category[];
   const sectionFilters = premiumData.sectionFilters;
+
+  useEffect(() => {
+    const saved = localStorage.getItem("savedItems");
+    if (saved) {
+      const items: SavedItem[] = JSON.parse(saved);
+      const premiumIds = items
+        .filter(item => item.type === "premium")
+        .map(item => item.id);
+      setFavorites(premiumIds);
+    }
+  }, []);
+
+  const toggleFavorite = (categoryId: string, categoryTitle: string) => {
+    const saved = localStorage.getItem("savedItems");
+    let items: SavedItem[] = saved ? JSON.parse(saved) : [];
+    
+    const exists = items.some(item => item.id === categoryId && item.type === "premium");
+    
+    if (exists) {
+      items = items.filter(item => !(item.id === categoryId && item.type === "premium"));
+      setFavorites(prev => prev.filter(id => id !== categoryId));
+    } else {
+      items.push({
+        id: categoryId,
+        name: categoryTitle,
+        type: "premium"
+      });
+      setFavorites(prev => [...prev, categoryId]);
+    }
+    
+    localStorage.setItem("savedItems", JSON.stringify(items));
+  };
 
   const filteredCategories = selectedSection === "all"
     ? categories
@@ -169,91 +209,110 @@ export default function LongTerm() {
       </div>
 
       {/* Category Cards */}
-      <main className="p-4 max-w-4xl mx-auto">
-        <div className="flex flex-col md:flex-row md:flex-wrap gap-2 md:gap-3">
+      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
+        <div className="space-y-2">
           {filteredCategories.map((category) => {
             const isExpanded = expandedCategory === category.id;
             const CategoryIcon = getIcon(category.icon);
+            const isFavorite = favorites.includes(category.id);
 
             return (
               <div
                 key={category.id}
-                className="bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-sm w-full md:w-[calc(50%-0.375rem)]"
+                className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
                 data-testid={`category-${category.id}`}
               >
                 {/* Category Header */}
-                <div 
-                  className="flex items-center gap-2 p-3 cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
-                  onClick={() => toggleCategory(category.id)}
-                >
-                  <div 
-                    className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
-                    style={{ backgroundColor: `${primaryColor}15` }}
+                <div className="flex items-center gap-3 px-4 py-3">
+                  <button
+                    onClick={() => toggleCategory(category.id)}
+                    className="flex items-center gap-3 flex-1 text-left"
+                    data-testid={`button-toggle-${category.id}`}
                   >
-                    <CategoryIcon 
-                      className="w-5 h-5" 
-                      style={{ color: primaryColor }} 
+                    <div 
+                      className="w-10 h-10 rounded-xl flex items-center justify-center"
+                      style={{ backgroundColor: `${primaryColor}15` }}
+                    >
+                      <CategoryIcon 
+                        className="w-5 h-5" 
+                        style={{ color: primaryColor }} 
+                      />
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                          {category.title}
+                        </h3>
+                        {category.isPremium && (
+                          <span 
+                            className="px-2 py-0.5 rounded-lg text-[10px] font-semibold text-white"
+                            style={{ backgroundColor: primaryColor }}
+                          >
+                            프리미엄
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">
+                        {category.items.length}개 팁
+                      </p>
+                    </div>
+                  </button>
+                  <button
+                    onClick={() => toggleFavorite(category.id, category.title)}
+                    className="p-2"
+                    data-testid={`button-favorite-${category.id}`}
+                  >
+                    <Heart 
+                      className={`w-5 h-5 ${isFavorite ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
+                      strokeWidth={1.5}
                     />
-                  </div>
-                  <div className="flex-1 flex items-center gap-2 flex-wrap min-w-0">
-                    <span className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                      {category.title}
-                    </span>
-                    {category.isPremium && (
-                      <span 
-                        className="px-2 py-0.5 rounded-lg text-[10px] font-semibold text-white"
-                        style={{ backgroundColor: primaryColor }}
-                      >
-                        프리미엄
-                      </span>
-                    )}
-                  </div>
-                  <div className="mr-1">
-                    <span className="text-xs text-[#666666] dark:text-[#888888]">
-                      {category.items.length}개
-                    </span>
-                  </div>
-                  <span className="text-[#999999]">
-                    {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
-                  </span>
+                  </button>
+                  {isExpanded ? (
+                    <ChevronUp className="w-5 h-5 text-[#999999]" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5 text-[#999999]" />
+                  )}
                 </div>
 
                 {/* Items Container */}
                 {isExpanded && (
-                  <div className="border-t border-[#F0F0F0] dark:border-[#333333]">
+                  <div className="border-t border-[#E0E0E0] dark:border-[#404244]">
                     {category.items.map((item, itemIndex) => {
                       const itemId = `${category.id}-${itemIndex}`;
                       const isItemExpanded = expandedItems.includes(itemId);
                       
                       return (
-                        <div
+                        <button
                           key={itemIndex}
-                          className={`${
-                            itemIndex < category.items.length - 1 ? 'border-b border-[#F0F0F0] dark:border-[#333333]' : ''
+                          onClick={() => toggleItem(itemId)}
+                          className={`w-full text-left px-4 py-3 ${
+                            itemIndex < category.items.length - 1 
+                              ? "border-b border-[#E0E0E0] dark:border-[#404244]" 
+                              : ""
                           }`}
                           data-testid={`item-${category.id}-${itemIndex}`}
                         >
-                          <button
-                            className="w-full flex items-center justify-between p-3 cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors text-left"
-                            onClick={() => toggleItem(itemId)}
-                          >
-                            <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
                               {item.title}
                             </span>
                             {isItemExpanded ? (
-                              <ChevronUp className="w-4 h-4 flex-shrink-0 ml-2 text-[#999999]" />
+                              <ChevronUp className="w-4 h-4 text-[#999999]" />
                             ) : (
-                              <ChevronDown className="w-4 h-4 flex-shrink-0 ml-2 text-[#999999]" />
+                              <ChevronDown className="w-4 h-4 text-[#999999]" />
                             )}
-                          </button>
+                          </div>
                           {isItemExpanded && (
-                            <div className="px-3 pb-3">
-                              <p className="text-xs text-[#666666] dark:text-[#888888] leading-4 whitespace-pre-line">
+                            <div className="mt-2">
+                              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] whitespace-pre-line">
                                 {item.description}
                               </p>
                               {item.link && (
                                 <button
-                                  onClick={() => handleLinkPress(item.link!)}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleLinkPress(item.link!);
+                                  }}
                                   className="mt-2 flex items-center gap-1 text-xs font-medium"
                                   style={{ color: primaryColor }}
                                 >
@@ -263,7 +322,7 @@ export default function LongTerm() {
                               )}
                             </div>
                           )}
-                        </div>
+                        </button>
                       );
                     })}
                   </div>
