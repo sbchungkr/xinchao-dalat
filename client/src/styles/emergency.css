@@ -152,11 +152,11 @@
 .steps-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
 }
 
 .step-item {
-  padding: 4px 0;
+  padding: 2px 0;
 }
 
 .step-text {

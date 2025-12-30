@@ -43,13 +43,13 @@ export default function Emergency() {
       </div>
 
       <div className="emergency-grid">
-        <button className="emergency-button" style={{ backgroundColor: '#FF4444' }} onClick={() => handleCall(EMERGENCY_NUMBERS.police)} data-testid="button-call-police">
+        <button className="emergency-button" style={{ backgroundColor: '#FF7777' }} onClick={() => handleCall(EMERGENCY_NUMBERS.police)} data-testid="button-call-police">
           <Shield className="w-6 h-6 text-white" />
           <span className="emergency-button-label">경찰 (공안)</span>
           <span className="emergency-button-number">113</span>
         </button>
 
-        <button className="emergency-button" style={{ backgroundColor: '#FF6B35' }} onClick={() => handleCall(EMERGENCY_NUMBERS.ambulance)} data-testid="button-call-ambulance">
+        <button className="emergency-button" style={{ backgroundColor: '#FF9966' }} onClick={() => handleCall(EMERGENCY_NUMBERS.ambulance)} data-testid="button-call-ambulance">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
             <path d="M18.92 9.01C18.72 8.42 18.16 8 17.5 8H16V6c0-.55-.45-1-1-1H6c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h.05c.5 1.14 1.64 2 3 2s2.5-.86 3-2h5.9c.5 1.14 1.64 2 3 2s2.5-.86 3-2c.55 0 1-.45 1-1v-3c0-.5-.37-.93-.86-.98l-4.17-.41zM9 18c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm2.5-5H10V9h2v4zm1.5 0V9h2.5l.5 4h-3zm7.5 5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/>
           </svg>
@@ -57,7 +57,7 @@ export default function Emergency() {
           <span className="emergency-button-number">115</span>
         </button>
 
-        <button className="emergency-button" style={{ backgroundColor: '#FF8C00' }} onClick={() => handleCall(EMERGENCY_NUMBERS.fire)} data-testid="button-call-fire">
+        <button className="emergency-button" style={{ backgroundColor: '#FFB366' }} onClick={() => handleCall(EMERGENCY_NUMBERS.fire)} data-testid="button-call-fire">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
             <path d="M22.9 10.69l-1.44-4.32C21.18 5.55 20.42 5 19.56 5H19V4c0-.55-.45-1-1-1h-1c-.55 0-1 .45-1 1v1h-2c-1.1 0-2 .9-2 2v4H6.83c-.38 0-.74.15-1.01.44L4.11 13.2c-.15.17-.23.39-.23.61V16c0 .55.45 1 1 1h.05c.24-1.7 1.71-3 3.46-3s3.22 1.3 3.46 3h5.53c.24-1.7 1.71-3 3.46-3s3.22 1.3 3.46 3H22c.55 0 1-.45 1-1v-4c0-.26-.1-.51-.28-.69l-.82-.82zM8.39 17c-.27 0-.54-.15-.67-.38-.13-.23-.13-.52 0-.76.13-.23.4-.38.67-.38.55 0 1 .45 1 1s-.45 1-1 1zm8.22-8H14V7h4.56l.67 2h-2.62zm5 8c-.27 0-.54-.15-.67-.38-.13-.23-.13-.52 0-.76.13-.23.4-.38.67-.38.55 0 1 .45 1 1s-.45 1-1 1z"/>
           </svg>
@@ -69,22 +69,34 @@ export default function Emergency() {
       <div className="embassy-card" style={{ backgroundColor: '#F8F9FA', borderColor: primaryColor }}>
         <div className="embassy-header">
           <Flag className="w-5 h-5" style={{ color: primaryColor }} />
-          <span className="embassy-title">주 베트남 대한민국 대사관</span>
+          <span className="embassy-title">주 다낭 대한민국 총영사관</span>
         </div>
         <div className="embassy-info">
           <div className="embassy-row">
-            <span className="embassy-label">대표전화:</span>
-            <span className="embassy-phone" style={{ color: primaryColor }} onClick={() => handleCall(EMERGENCY_NUMBERS.koreanEmbassy)} data-testid="link-embassy-phone">
-              {EMERGENCY_NUMBERS.koreanEmbassy}
+            <span className="embassy-label">홈페이지:</span>
+            <span className="embassy-phone" style={{ color: primaryColor }} onClick={() => window.open('https://danang.mofa.go.kr/vn-danang-ko/index.do', '_blank')} data-testid="link-consulate-web">
+              danang.mofa.go.kr
+            </span>
+          </div>
+          <div className="embassy-row">
+            <span className="embassy-label">대표전화(근무시간):</span>
+            <span className="embassy-phone" style={{ color: primaryColor }} onClick={() => handleCall('+84-23-6356-6100')} data-testid="link-consulate-phone">
+              +84-23-6356-6100
+            </span>
+          </div>
+          <div className="embassy-row">
+            <span className="embassy-label">긴급전화(근무시간 외):</span>
+            <span className="embassy-phone" style={{ color: primaryColor }} onClick={() => handleCall('+84-93-112-0404')} data-testid="link-consulate-emergency">
+              +84-93-112-0404
             </span>
           </div>
           <div className="embassy-row">
             <span className="embassy-label">영사콜센터:</span>
-            <span className="embassy-phone" style={{ color: primaryColor }} onClick={() => handleCall(EMERGENCY_NUMBERS.emergencyHotline)} data-testid="link-hotline-phone">
-              {EMERGENCY_NUMBERS.emergencyHotline}
+            <span className="embassy-phone" style={{ color: primaryColor }} onClick={() => handleCall('+82-2-3210-0404')} data-testid="link-hotline-phone">
+              +82-2-3210-0404
             </span>
           </div>
-          <span className="embassy-note">* 영사콜센터는 24시간 운영 (한국 번호)</span>
+          <span className="embassy-note">* 영사콜센터: 사건사고, 베트남어 통역 제공</span>
         </div>
       </div>
     </div>
