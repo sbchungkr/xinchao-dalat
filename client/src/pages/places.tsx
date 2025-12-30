@@ -93,8 +93,8 @@ export default function Places() {
         icon={Building2}
       />
 
-      <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#333333]">
-        <div className="flex flex-wrap gap-1 p-2 px-3 max-w-lg lg:max-w-6xl mx-auto max-h-[76px] overflow-x-auto overflow-y-hidden">
+      <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#333333] overflow-x-auto">
+        <div className="grid grid-rows-2 grid-flow-col gap-1 p-2 px-3 w-max min-w-full">
           {placesData.categories.map((cat) => {
             const IconComponent = CATEGORY_ICONS[cat] || LayoutGrid;
             const isSelected = activeCategory === cat;
