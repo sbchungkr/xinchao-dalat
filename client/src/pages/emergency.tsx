@@ -43,13 +43,13 @@ export default function Emergency() {
       </div>
 
       <div className="emergency-grid">
-        <button className="emergency-button" style={{ backgroundColor: '#FF7777' }} onClick={() => handleCall(EMERGENCY_NUMBERS.police)} data-testid="button-call-police">
+        <button className="emergency-button" style={{ backgroundColor: '#2E7D32' }} onClick={() => handleCall(EMERGENCY_NUMBERS.police)} data-testid="button-call-police">
           <Shield className="w-6 h-6 text-white" />
           <span className="emergency-button-label">경찰 (공안)</span>
           <span className="emergency-button-number">113</span>
         </button>
 
-        <button className="emergency-button" style={{ backgroundColor: '#FF9966' }} onClick={() => handleCall(EMERGENCY_NUMBERS.ambulance)} data-testid="button-call-ambulance">
+        <button className="emergency-button" style={{ backgroundColor: '#FF9800' }} onClick={() => handleCall(EMERGENCY_NUMBERS.ambulance)} data-testid="button-call-ambulance">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
             <path d="M18.92 9.01C18.72 8.42 18.16 8 17.5 8H16V6c0-.55-.45-1-1-1H6c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h.05c.5 1.14 1.64 2 3 2s2.5-.86 3-2h5.9c.5 1.14 1.64 2 3 2s2.5-.86 3-2c.55 0 1-.45 1-1v-3c0-.5-.37-.93-.86-.98l-4.17-.41zM9 18c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm2.5-5H10V9h2v4zm1.5 0V9h2.5l.5 4h-3zm7.5 5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/>
           </svg>
@@ -57,7 +57,7 @@ export default function Emergency() {
           <span className="emergency-button-number">115</span>
         </button>
 
-        <button className="emergency-button" style={{ backgroundColor: '#FFB366' }} onClick={() => handleCall(EMERGENCY_NUMBERS.fire)} data-testid="button-call-fire">
+        <button className="emergency-button" style={{ backgroundColor: '#D32F2F' }} onClick={() => handleCall(EMERGENCY_NUMBERS.fire)} data-testid="button-call-fire">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
             <path d="M22.9 10.69l-1.44-4.32C21.18 5.55 20.42 5 19.56 5H19V4c0-.55-.45-1-1-1h-1c-.55 0-1 .45-1 1v1h-2c-1.1 0-2 .9-2 2v4H6.83c-.38 0-.74.15-1.01.44L4.11 13.2c-.15.17-.23.39-.23.61V16c0 .55.45 1 1 1h.05c.24-1.7 1.71-3 3.46-3s3.22 1.3 3.46 3h5.53c.24-1.7 1.71-3 3.46-3s3.22 1.3 3.46 3H22c.55 0 1-.45 1-1v-4c0-.26-.1-.51-.28-.69l-.82-.82zM8.39 17c-.27 0-.54-.15-.67-.38-.13-.23-.13-.52 0-.76.13-.23.4-.38.67-.38.55 0 1 .45 1 1s-.45 1-1 1zm8.22-8H14V7h4.56l.67 2h-2.62zm5 8c-.27 0-.54-.15-.67-.38-.13-.23-.13-.52 0-.76.13-.23.4-.38.67-.38.55 0 1 .45 1 1s-.45 1-1 1z"/>
           </svg>
