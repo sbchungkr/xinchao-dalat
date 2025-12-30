@@ -94,14 +94,14 @@ export default function Places() {
       />
 
       <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
-        <div className="flex flex-wrap gap-y-2 gap-x-1 max-w-lg lg:max-w-6xl mx-auto justify-start">
+        <div className="flex flex-wrap gap-y-2 gap-x-0.5 max-w-lg lg:max-w-6xl mx-auto justify-start">
           {placesData.categories.map((cat) => {
             const IconComponent = CATEGORY_ICONS[cat] || LayoutGrid;
             return (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className="px-2 py-0.5 rounded-full text-sm font-medium transition-colors flex items-center gap-1"
+                className="px-1.5 py-0.5 rounded-full text-sm font-medium transition-colors flex items-center gap-1"
                 style={{
                   backgroundColor: activeCategory === cat ? primaryColor : undefined,
                   color: activeCategory === cat ? "white" : "#666666"
