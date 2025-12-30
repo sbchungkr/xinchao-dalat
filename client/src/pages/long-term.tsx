@@ -116,27 +116,15 @@ export default function LongTerm() {
             <ArrowLeft className="w-5 h-5" />
           </Button>
         </Link>
-        <div>
-          <h1 className="text-lg font-bold text-white" data-testid="text-page-title">
-            프리미엄 정보/ 장기 거주자용 정보
+        <div className="flex-1 text-center">
+          <h1 className="text-lg font-bold text-white flex items-center justify-center gap-1.5" data-testid="text-page-title">
+            <Crown className="w-5 h-5" />
+            프리미엄/장기 거주자용정보
           </h1>
-          <p className="text-xs text-white/80">프리미엄 정보/장기체류 정보</p>
+          <p className="text-xs text-white/80">다낭 현지 생활의 모든 정보를 한눈에</p>
         </div>
+        <div className="w-9" />
       </header>
-
-      {/* Premium Banner */}
-      <div className="bg-white dark:bg-[#1A1A1A] p-3 md:p-4">
-        <div 
-          className="flex items-center gap-3 p-3 rounded-2xl"
-          style={{ backgroundColor: primaryColor }}
-        >
-          <Crown className="w-6 h-6 text-white" />
-          <div className="flex-1">
-            <span className="text-base font-bold text-white block">프리미엄/장기거주자용 정보</span>
-            <span className="text-xs text-white/90">다낭 현지 생활의 모든 정보를 한눈에</span>
-          </div>
-        </div>
-      </div>
 
       {/* Section Filters */}
       <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#333333]">
