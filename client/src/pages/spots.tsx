@@ -1,10 +1,16 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { MapPin, Heart } from "lucide-react";
+import { MapPin, Heart, LayoutGrid, Landmark, Store, type LucideIcon } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import spotsData from "@/data/spots.json";
 import { getSpotImage } from "@/lib/spot-images";
+
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  "전체": LayoutGrid,
+  "랜드마크": Landmark,
+  "시장": Store,
+};
 
 export default function Spots() {
   const { primaryColor } = useTheme();
@@ -68,17 +74,22 @@ export default function Spots() {
       <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#333333]">
         <div className="flex flex-wrap gap-1 p-2 px-3 max-w-lg lg:max-w-6xl mx-auto">
           {categories.map((cat) => {
+            const IconComponent = CATEGORY_ICONS[cat] || LayoutGrid;
             const isSelected = activeCategory === cat;
             return (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className="px-3 py-1.5 rounded-full transition-opacity hover:opacity-80"
+                className="px-3 py-1.5 rounded-full transition-opacity hover:opacity-80 flex items-center gap-1.5"
                 style={{
                   backgroundColor: isSelected ? primaryColor : '#F0F0F0',
                 }}
                 data-testid={`filter-${cat}`}
               >
+                <IconComponent 
+                  className="w-3.5 h-3.5" 
+                  style={{ color: isSelected ? '#FFFFFF' : '#666666' }}
+                />
                 <span
                   className="text-sm font-medium"
                   style={{ color: isSelected ? '#FFFFFF' : '#666666' }}
