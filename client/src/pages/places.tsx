@@ -108,7 +108,7 @@ export default function Places() {
                 }}
                 data-testid={`filter-${cat}`}
               >
-                <IconComponent className="w-3.5 h-3.5" />
+                <IconComponent className="w-4 h-4" />
                 {cat}
               </button>
             );
@@ -152,11 +152,7 @@ export default function Places() {
                   {place.name}
                 </h3>
                 
-                <div className="mb-2 flex items-center gap-1">
-                  {(() => {
-                    const IconComponent = CATEGORY_ICONS[place.category] || LayoutGrid;
-                    return <IconComponent className="w-3 h-3 text-[#666666] dark:text-[#BBBBBB]" />;
-                  })()}
+                <div className="mb-2">
                   <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">
                     {place.category}
                   </span>
