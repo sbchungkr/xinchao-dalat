@@ -93,22 +93,31 @@ export default function Places() {
         icon={Building2}
       />
 
-      <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
-        <div className="flex flex-wrap gap-y-2 gap-x-1 max-w-lg lg:max-w-6xl mx-auto justify-start">
+      <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#333333]">
+        <div className="flex flex-wrap gap-1 p-2 px-3 max-w-lg lg:max-w-6xl mx-auto">
           {placesData.categories.map((cat) => {
             const IconComponent = CATEGORY_ICONS[cat] || LayoutGrid;
+            const isSelected = activeCategory === cat;
             return (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className="px-2 py-0.5 rounded-full text-base font-medium transition-colors flex items-center gap-1"
+                className="px-3 py-1.5 rounded-full transition-opacity hover:opacity-80 flex items-center gap-1.5"
                 style={{
-                  backgroundColor: activeCategory === cat ? primaryColor : undefined,
-                  color: activeCategory === cat ? "white" : "#666666"
+                  backgroundColor: isSelected ? primaryColor : '#F0F0F0',
                 }}
                 data-testid={`filter-${cat}`}
               >
-                {cat}
+                <IconComponent 
+                  className="w-3.5 h-3.5" 
+                  style={{ color: isSelected ? '#FFFFFF' : '#666666' }}
+                />
+                <span
+                  className="text-sm font-medium"
+                  style={{ color: isSelected ? '#FFFFFF' : '#666666' }}
+                >
+                  {cat}
+                </span>
               </button>
             );
           })}

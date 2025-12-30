@@ -65,22 +65,29 @@ export default function Spots() {
         icon={MapPin}
       />
 
-      <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
-        <div className="flex flex-wrap gap-y-1.5 gap-x-0 max-w-lg lg:max-w-6xl mx-auto justify-start">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className="px-2 py-0.5 rounded-full text-sm font-medium transition-colors"
-              style={{
-                backgroundColor: activeCategory === cat ? primaryColor : undefined,
-                color: activeCategory === cat ? "white" : "#666666"
-              }}
-              data-testid={`filter-${cat}`}
-            >
-              {cat}
-            </button>
-          ))}
+      <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#333333]">
+        <div className="flex flex-wrap gap-1 p-2 px-3 max-w-lg lg:max-w-6xl mx-auto">
+          {categories.map((cat) => {
+            const isSelected = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className="px-3 py-1.5 rounded-full transition-opacity hover:opacity-80"
+                style={{
+                  backgroundColor: isSelected ? primaryColor : '#F0F0F0',
+                }}
+                data-testid={`filter-${cat}`}
+              >
+                <span
+                  className="text-sm font-medium"
+                  style={{ color: isSelected ? '#FFFFFF' : '#666666' }}
+                >
+                  {cat}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
