@@ -108,7 +108,6 @@ export default function Places() {
                 }}
                 data-testid={`filter-${cat}`}
               >
-                <IconComponent className="w-4 h-4" />
                 {cat}
               </button>
             );
@@ -128,7 +127,7 @@ export default function Places() {
                 <img
                   src={SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["마사지"]}
                   alt={place.name}
-                  className="w-full aspect-[3/2] object-cover"
+                  className="w-full aspect-[16/9] object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.style.display = 'none';
@@ -147,12 +146,16 @@ export default function Places() {
                 </button>
               </Link>
 
-              <div className="p-3">
+              <div className="p-2">
                 <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-sm line-clamp-1 mb-0.5">
                   {place.name}
                 </h3>
                 
-                <div className="mb-2">
+                <div className="mb-1.5 flex items-center gap-1">
+                  {(() => {
+                    const IconComponent = CATEGORY_ICONS[place.category] || LayoutGrid;
+                    return <IconComponent className="w-3.5 h-3.5 text-[#666666] dark:text-[#BBBBBB]" />;
+                  })()}
                   <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">
                     {place.category}
                   </span>
@@ -160,11 +163,11 @@ export default function Places() {
 
                 <Link href={`/places/${place.id}`}>
                   <button
-                    className="w-full py-1.5 rounded-full text-sm font-medium text-white transition-opacity hover:opacity-90 flex items-center justify-center gap-1"
+                    className="w-full py-1 rounded-full text-xs font-medium text-white transition-opacity hover:opacity-90 flex items-center justify-center gap-1"
                     style={{ backgroundColor: primaryColor }}
                     data-testid={`button-detail-${place.id}`}
                   >
-                    <Eye className="w-4 h-4" />
+                    <Eye className="w-3 h-3" />
                     상세보기
                   </button>
                 </Link>
