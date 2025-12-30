@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, Map, ExternalLink, Lightbulb, StickyNote } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, Map, ExternalLink, Lightbulb, StickyNote, Crown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/page-header";
@@ -33,7 +33,7 @@ const PLACE_IMAGES: Record<string, string> = {
   "default": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop"
 };
 
-type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place" | "tip";
+type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place" | "tip" | "premium";
 
 interface SavedItem {
   id: string;
@@ -59,6 +59,7 @@ const CATEGORY_CONFIG: Record<ItemType, CategoryConfig> = {
   atm: { label: "ATM", icon: Building2, color: "#00BCD4" },
   place: { label: "추천업소", icon: Building2, color: "#795548" },
   tip: { label: "여행팁", icon: Lightbulb, color: "#FFC107" },
+  premium: { label: "프리미엄정보", icon: Crown, color: "#9C27B0" },
 };
 
 export default function MyList() {
@@ -124,7 +125,7 @@ export default function MyList() {
     return acc;
   }, {} as Record<ItemType, SavedItem[]>);
 
-  const categoryOrder: ItemType[] = ["spot", "restaurant", "place", "hotel", "exchange", "card", "atm", "tip"];
+  const categoryOrder: ItemType[] = ["spot", "restaurant", "place", "hotel", "exchange", "card", "atm", "tip", "premium"];
   const sortedCategories = categoryOrder.filter(cat => groupedItems[cat]?.length > 0);
 
   return (
