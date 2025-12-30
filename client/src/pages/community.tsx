@@ -4,7 +4,6 @@ import { useTheme } from "@/components/theme-provider";
 import { SiKakaotalk } from "react-icons/si";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import naverCafeIcon from "@assets/image_1767018577026.png";
-import youtubeIcon from "@assets/image_1767018857347.png";
 
 export default function Community() {
   const { primaryColor } = useTheme();
@@ -114,7 +113,7 @@ export default function Community() {
                   data-testid={`youtuber-${idx}`}
                 >
                   <div className="flex lg:flex-col items-center lg:items-start gap-3 lg:gap-2 flex-1 min-w-0">
-                    <img src={youtubeIcon} alt="YouTube" className="w-6 h-6 lg:w-8 lg:h-8 flex-shrink-0 object-contain" />
+                    <Youtube className="w-6 h-6 lg:w-8 lg:h-8 flex-shrink-0 text-[#FF0000]" />
                     <div className="min-w-0 flex-1 lg:w-full">
                       <div className="flex items-center gap-2 flex-wrap">
                         <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{youtuber.name}</p>
