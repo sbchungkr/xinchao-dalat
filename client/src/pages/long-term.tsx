@@ -267,11 +267,17 @@ export default function LongTerm() {
                       strokeWidth={1.5}
                     />
                   </button>
-                  {isExpanded ? (
-                    <ChevronUp className="w-5 h-5 text-[#999999]" />
-                  ) : (
-                    <ChevronDown className="w-5 h-5 text-[#999999]" />
-                  )}
+                  <button
+                    onClick={() => toggleCategory(category.id)}
+                    className="p-1"
+                    data-testid={`button-chevron-${category.id}`}
+                  >
+                    {isExpanded ? (
+                      <ChevronUp className="w-5 h-5 text-[#999999]" />
+                    ) : (
+                      <ChevronDown className="w-5 h-5 text-[#999999]" />
+                    )}
+                  </button>
                 </div>
 
                 {/* Items Container */}

@@ -133,11 +133,17 @@ export default function TravelTips() {
                       strokeWidth={1.5}
                     />
                   </button>
-                  {isExpanded ? (
-                    <ChevronUp className="w-5 h-5 text-[#999999]" />
-                  ) : (
-                    <ChevronDown className="w-5 h-5 text-[#999999]" />
-                  )}
+                  <button
+                    onClick={() => toggleSection(section.id)}
+                    className="p-1"
+                    data-testid={`button-chevron-${section.id}`}
+                  >
+                    {isExpanded ? (
+                      <ChevronUp className="w-5 h-5 text-[#999999]" />
+                    ) : (
+                      <ChevronDown className="w-5 h-5 text-[#999999]" />
+                    )}
+                  </button>
                 </div>
 
                 {isExpanded && section.items && (
