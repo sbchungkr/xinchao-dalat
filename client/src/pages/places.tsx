@@ -94,14 +94,14 @@ export default function Places() {
       />
 
       <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
-        <div className="flex flex-wrap gap-y-2 gap-x-0.5 max-w-lg lg:max-w-6xl mx-auto justify-start">
+        <div className="flex flex-wrap gap-y-2 gap-x-1 max-w-lg lg:max-w-6xl mx-auto justify-start">
           {placesData.categories.map((cat) => {
             const IconComponent = CATEGORY_ICONS[cat] || LayoutGrid;
             return (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className="px-1.5 py-0.5 rounded-full text-sm font-medium transition-colors flex items-center gap-1"
+                className="px-2 py-0.5 rounded-full text-base font-medium transition-colors flex items-center gap-1"
                 style={{
                   backgroundColor: activeCategory === cat ? primaryColor : undefined,
                   color: activeCategory === cat ? "white" : "#666666"
@@ -146,12 +146,12 @@ export default function Places() {
                 </button>
               </Link>
 
-              <div className="p-2">
-                <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-sm line-clamp-1 mb-0.5">
+              <div className="p-2.5">
+                <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-sm line-clamp-1 mb-1">
                   {place.name}
                 </h3>
                 
-                <div className="mb-1.5 flex items-center gap-1">
+                <div className="mb-2 flex items-center gap-1">
                   {(() => {
                     const IconComponent = CATEGORY_ICONS[place.category] || LayoutGrid;
                     return <IconComponent className="w-3.5 h-3.5 text-[#666666] dark:text-[#BBBBBB]" />;
