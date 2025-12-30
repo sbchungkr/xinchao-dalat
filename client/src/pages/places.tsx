@@ -94,7 +94,7 @@ export default function Places() {
       />
 
       <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#333333]">
-        <div className="flex flex-wrap gap-1 p-2 px-3 max-w-lg lg:max-w-6xl mx-auto">
+        <div className="flex flex-wrap gap-1 p-2 px-3 max-w-lg lg:max-w-6xl mx-auto max-h-[76px] overflow-x-auto overflow-y-hidden">
           {placesData.categories.map((cat) => {
             const IconComponent = CATEGORY_ICONS[cat] || LayoutGrid;
             const isSelected = activeCategory === cat;
