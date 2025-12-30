@@ -340,8 +340,8 @@ export default function Emergency() {
         {renderPassportLoss()}
         {renderTheft()}
         {renderAccident()}
-        {renderKoreanPharmacy()}
         {renderHospitals()}
+        {renderKoreanPharmacy()}
         {renderCommunityTip()}
       </div>
     </div>
