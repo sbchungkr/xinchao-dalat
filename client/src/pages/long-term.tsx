@@ -1,108 +1,254 @@
-import { Crown, FileText, Home, Briefcase, CreditCard, Stethoscope, GraduationCap } from "lucide-react";
-import { PageHeader } from "@/components/page-header";
+import { useState } from "react";
+import { 
+  Crown, ChevronUp, ChevronDown, ChevronRight, ExternalLink,
+  Home, Compass, Navigation, Calendar, Cloud, MapPin, Sun, Coffee,
+  PlusCircle, CreditCard, Wifi, ShoppingCart, Wrench, ShoppingBag,
+  Scissors, Truck, Activity, Star, Music, Heart, FileText, File,
+  Key, Briefcase, Shield, BookOpen, MessageCircle, Package, Users, UserCheck, Grid, Map,
+  ArrowLeft
+} from "lucide-react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
+import premiumData from "@/data/premium-data.json";
+
+type SectionType = "all" | "travel" | "essential" | "leisure" | "longstay" | "info" | "community";
+
+interface CategoryItem {
+  title: string;
+  description: string;
+  link?: string;
+}
+
+interface Category {
+  id: string;
+  title: string;
+  icon: string;
+  items: CategoryItem[];
+  isPremium?: boolean;
+  section: SectionType;
+}
+
+const iconMap: Record<string, typeof Crown> = {
+  "crown": Crown,
+  "home": Home,
+  "compass": Compass,
+  "navigation": Navigation,
+  "calendar": Calendar,
+  "cloud": Cloud,
+  "map-pin": MapPin,
+  "sun": Sun,
+  "coffee": Coffee,
+  "plus-circle": PlusCircle,
+  "credit-card": CreditCard,
+  "wifi": Wifi,
+  "shopping-cart": ShoppingCart,
+  "tool": Wrench,
+  "shopping-bag": ShoppingBag,
+  "scissors": Scissors,
+  "truck": Truck,
+  "activity": Activity,
+  "star": Star,
+  "music": Music,
+  "heart": Heart,
+  "file-text": FileText,
+  "file": File,
+  "key": Key,
+  "briefcase": Briefcase,
+  "shield": Shield,
+  "book-open": BookOpen,
+  "message-circle": MessageCircle,
+  "package": Package,
+  "users": Users,
+  "user-check": UserCheck,
+  "grid": Grid,
+  "map": Map,
+};
+
+const sectionIconMap: Record<string, typeof Grid> = {
+  "grid": Grid,
+  "map": Map,
+  "home": Home,
+  "heart": Heart,
+  "briefcase": Briefcase,
+  "book-open": BookOpen,
+  "users": Users,
+};
 
 export default function LongTerm() {
   const { primaryColor } = useTheme();
-  
-  const sections = [
-    {
-      icon: FileText,
-      title: "비자 정보",
-      items: [
-        { title: "무비자 체류", content: "한국인 15일 무비자 가능, 연장 불가" },
-        { title: "비즈니스 비자", content: "최대 3개월, 현지 스폰서 필요" },
-        { title: "투자 비자", content: "5년 유효, 갱신 가능, 고용주 스폰서" },
-        { title: "비자런", content: "캄보디아, 라오스 당일치기 가능" }
-      ]
-    },
-    {
-      icon: Home,
-      title: "주거",
-      items: [
-        { title: "원룸/스튜디오", content: "월 400-800만동 (20-40만원)" },
-        { title: "서비스 아파트", content: "월 800-1500만동, 청소/세탁 포함" },
-        { title: "빌라/주택", content: "월 1500만동 이상, 가족용" },
-        { title: "보증금", content: "보통 1-2개월치, 계약 종료시 반환" }
-      ]
-    },
-    {
-      icon: Briefcase,
-      title: "일자리/원격근무",
-      items: [
-        { title: "코워킹 스페이스", content: "Dreamplex, Toong, CoGo 추천" },
-        { title: "카페 업무", content: "하이랜드, 콩카페 와이파이 안정적" },
-        { title: "디지털 노마드 비자", content: "현재 미시행, 관광비자 활용" }
-      ]
-    },
-    {
-      icon: CreditCard,
-      title: "금융/생활비",
-      items: [
-        { title: "월 생활비", content: "100-150만원 (저렴한 생활 기준)" },
-        { title: "은행 계좌", content: "외국인 개설 어려움, 그랩/모모페이 추천" },
-        { title: "인터넷/유심", content: "월 10-20만동, 무제한 데이터" }
-      ]
-    },
-    {
-      icon: Stethoscope,
-      title: "의료/보험",
-      items: [
-        { title: "국제 의료보험", content: "SafetyWing, World Nomads 추천" },
-        { title: "현지 병원", content: "빈멕 병원 - 영어/한국어 통역" },
-        { title: "약국", content: "처방전 없이 대부분 구매 가능" }
-      ]
-    },
-    {
-      icon: GraduationCap,
-      title: "교육/언어",
-      items: [
-        { title: "베트남어 학원", content: "월 200-400만동, 그룹/개인" },
-        { title: "국제학교", content: "다수 존재, 영어/한국어 교육" },
-        { title: "온라인 강의", content: "italki, Preply 튜터 활용" }
-      ]
-    }
-  ];
+  const [selectedSection, setSelectedSection] = useState<SectionType>("all");
+  const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
+
+  const categories = premiumData.categories as Category[];
+  const sectionFilters = premiumData.sectionFilters;
+
+  const filteredCategories = selectedSection === "all"
+    ? categories
+    : categories.filter(cat => cat.section === selectedSection);
+
+  const toggleCategory = (id: string) => {
+    setExpandedCategory(expandedCategory === id ? null : id);
+  };
+
+  const handleLinkPress = (url: string) => {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  const getIcon = (iconName: string) => {
+    return iconMap[iconName] || Grid;
+  };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <PageHeader 
-        title="장기체류 정보"
-        subtitle="비자, 주거, 생활비 가이드"
-        icon={Crown}
-      />
+    <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
+      {/* Header */}
+      <header 
+        className="px-4 py-3 flex items-center gap-3"
+        style={{ backgroundColor: primaryColor }}
+      >
+        <Link href="/">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="h-9 w-9 text-white hover:bg-white/20 rounded-full"
+            data-testid="button-back"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </Button>
+        </Link>
+        <div>
+          <h1 className="text-lg font-bold text-white" data-testid="text-page-title">
+            프리미엄 정보/ 장기 거주자용 정보
+          </h1>
+          <p className="text-xs text-white/80">프리미엄 정보/장기체류 정보</p>
+        </div>
+      </header>
 
-      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
-        <div className="space-y-4">
-          {sections.map((section, sIdx) => {
-            const Icon = section.icon;
+      {/* Premium Banner */}
+      <div className="bg-white dark:bg-[#1A1A1A] p-3 md:p-4">
+        <div 
+          className="flex items-center gap-3 p-3 rounded-2xl"
+          style={{ backgroundColor: primaryColor }}
+        >
+          <Crown className="w-6 h-6 text-white" />
+          <div className="flex-1">
+            <span className="text-base font-bold text-white block">프리미엄/장기거주자용 정보</span>
+            <span className="text-xs text-white/90">다낭 현지 생활의 모든 정보를 한눈에</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Section Filters */}
+      <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#333333]">
+        <div className="flex flex-wrap gap-1 p-2 px-3">
+          {sectionFilters.map((filter) => {
+            const isSelected = selectedSection === filter.id;
+            const FilterIcon = sectionIconMap[filter.icon] || Grid;
             return (
-              <div 
-                key={sIdx}
-                className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
-                data-testid={`section-${sIdx}`}
+              <button
+                key={filter.id}
+                className="px-3 py-1.5 rounded-full transition-opacity hover:opacity-80 flex items-center gap-1.5"
+                style={{
+                  backgroundColor: isSelected ? primaryColor : '#F0F0F0',
+                }}
+                onClick={() => setSelectedSection(filter.id as SectionType)}
+                data-testid={`filter-${filter.id}`}
               >
-                <div className="flex items-center gap-3 mb-3">
+                <FilterIcon 
+                  className="w-3.5 h-3.5" 
+                  style={{ color: isSelected ? '#FFFFFF' : '#666666' }}
+                />
+                <span
+                  className="text-sm font-medium"
+                  style={{ color: isSelected ? '#FFFFFF' : '#666666' }}
+                >
+                  {filter.title}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Category Cards */}
+      <main className="p-4 max-w-4xl mx-auto">
+        <div className="flex flex-col md:flex-row md:flex-wrap gap-2 md:gap-3">
+          {filteredCategories.map((category) => {
+            const isExpanded = expandedCategory === category.id;
+            const CategoryIcon = getIcon(category.icon);
+
+            return (
+              <div
+                key={category.id}
+                className="bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-sm w-full md:w-[calc(50%-0.375rem)]"
+                data-testid={`category-${category.id}`}
+              >
+                {/* Category Header */}
+                <div 
+                  className="flex items-center gap-2 p-3 cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
+                  onClick={() => toggleCategory(category.id)}
+                >
                   <div 
-                    className="w-10 h-10 rounded-xl flex items-center justify-center"
+                    className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
                     style={{ backgroundColor: `${primaryColor}15` }}
                   >
-                    <Icon className="w-5 h-5" style={{ color: primaryColor }} />
+                    <CategoryIcon 
+                      className="w-5 h-5" 
+                      style={{ color: primaryColor }} 
+                    />
                   </div>
-                  <h2 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{section.title}</h2>
+                  <div className="flex-1 flex items-center gap-2 flex-wrap min-w-0">
+                    <span className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                      {category.title}
+                    </span>
+                    {category.isPremium && (
+                      <span 
+                        className="px-2 py-0.5 rounded-lg text-[10px] font-semibold text-white"
+                        style={{ backgroundColor: primaryColor }}
+                      >
+                        프리미엄
+                      </span>
+                    )}
+                  </div>
+                  <div className="mr-1">
+                    <span className="text-xs text-[#666666] dark:text-[#888888]">
+                      {category.items.length}개
+                    </span>
+                  </div>
+                  <span className="text-[#999999]">
+                    {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+                  </span>
                 </div>
 
-                <div className="space-y-2">
-                  {section.items.map((item, idx) => (
-                    <div 
-                      key={idx}
-                      className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl"
-                    >
-                      <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.title}</p>
-                      <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mt-0.5">{item.content}</p>
-                    </div>
-                  ))}
-                </div>
+                {/* Items Container */}
+                {isExpanded && (
+                  <div className="border-t border-[#F0F0F0] dark:border-[#333333]">
+                    {category.items.map((item, itemIndex) => (
+                      <div
+                        key={itemIndex}
+                        className={`flex items-center p-3 cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors ${
+                          itemIndex < category.items.length - 1 ? 'border-b border-[#F0F0F0] dark:border-[#333333]' : ''
+                        }`}
+                        onClick={item.link ? () => handleLinkPress(item.link!) : undefined}
+                        data-testid={`item-${category.id}-${itemIndex}`}
+                      >
+                        <div className="flex-1">
+                          <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] block mb-0.5">
+                            {item.title}
+                          </span>
+                          <span className="text-xs text-[#666666] dark:text-[#888888] leading-4 whitespace-pre-line">
+                            {item.description}
+                          </span>
+                        </div>
+                        {item.link ? (
+                          <ExternalLink className="w-4 h-4 flex-shrink-0 ml-2" style={{ color: primaryColor }} />
+                        ) : (
+                          <ChevronRight className="w-4 h-4 flex-shrink-0 ml-2 text-[#CCCCCC]" />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             );
           })}
