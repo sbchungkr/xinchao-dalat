@@ -118,7 +118,7 @@ export default function Community() {
                     </div>
                     <div className="min-w-0 flex-1 lg:w-full">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{youtuber.name}</p>
+                        <p className="font-medium text-base text-[#1A1A1A] dark:text-[#ECEDEE]">{youtuber.name}</p>
                         <span className="text-xs font-semibold text-[#FF0000] bg-[#FF0000]/10 px-2 py-0.5 rounded-full">{youtuber.subscribers}</span>
                       </div>
                       <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate">{youtuber.desc}</p>
@@ -170,7 +170,7 @@ export default function Community() {
                         </div>
                       )}
                       <div>
-                        <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</p>
+                        <p className="font-medium text-base text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</p>
                         {(item as { name: string; url: string; desc?: string }).desc && (
                           <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">{(item as { name: string; url: string; desc?: string }).desc}</p>
                         )}
