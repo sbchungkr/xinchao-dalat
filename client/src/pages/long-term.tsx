@@ -79,6 +79,7 @@ export default function LongTerm() {
   const { primaryColor } = useTheme();
   const [selectedSection, setSelectedSection] = useState<SectionType>("all");
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
+  const [expandedItems, setExpandedItems] = useState<string[]>([]);
 
   const categories = premiumData.categories as Category[];
   const sectionFilters = premiumData.sectionFilters;
@@ -89,6 +90,15 @@ export default function LongTerm() {
 
   const toggleCategory = (id: string) => {
     setExpandedCategory(expandedCategory === id ? null : id);
+    if (expandedCategory !== id) {
+      setExpandedItems([]);
+    }
+  };
+
+  const toggleItem = (itemId: string) => {
+    setExpandedItems(prev => 
+      prev.includes(itemId) ? prev.filter(id => id !== itemId) : [...prev, itemId]
+    );
   };
 
   const handleLinkPress = (url: string) => {
@@ -211,30 +221,51 @@ export default function LongTerm() {
                 {/* Items Container */}
                 {isExpanded && (
                   <div className="border-t border-[#F0F0F0] dark:border-[#333333]">
-                    {category.items.map((item, itemIndex) => (
-                      <div
-                        key={itemIndex}
-                        className={`flex items-center p-3 cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors ${
-                          itemIndex < category.items.length - 1 ? 'border-b border-[#F0F0F0] dark:border-[#333333]' : ''
-                        }`}
-                        onClick={item.link ? () => handleLinkPress(item.link!) : undefined}
-                        data-testid={`item-${category.id}-${itemIndex}`}
-                      >
-                        <div className="flex-1">
-                          <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] block mb-0.5">
-                            {item.title}
-                          </span>
-                          <span className="text-xs text-[#666666] dark:text-[#888888] leading-4 whitespace-pre-line">
-                            {item.description}
-                          </span>
+                    {category.items.map((item, itemIndex) => {
+                      const itemId = `${category.id}-${itemIndex}`;
+                      const isItemExpanded = expandedItems.includes(itemId);
+                      
+                      return (
+                        <div
+                          key={itemIndex}
+                          className={`${
+                            itemIndex < category.items.length - 1 ? 'border-b border-[#F0F0F0] dark:border-[#333333]' : ''
+                          }`}
+                          data-testid={`item-${category.id}-${itemIndex}`}
+                        >
+                          <button
+                            className="w-full flex items-center justify-between p-3 cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors text-left"
+                            onClick={() => toggleItem(itemId)}
+                          >
+                            <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
+                              {item.title}
+                            </span>
+                            {isItemExpanded ? (
+                              <ChevronUp className="w-4 h-4 flex-shrink-0 ml-2 text-[#999999]" />
+                            ) : (
+                              <ChevronDown className="w-4 h-4 flex-shrink-0 ml-2 text-[#999999]" />
+                            )}
+                          </button>
+                          {isItemExpanded && (
+                            <div className="px-3 pb-3">
+                              <p className="text-xs text-[#666666] dark:text-[#888888] leading-4 whitespace-pre-line">
+                                {item.description}
+                              </p>
+                              {item.link && (
+                                <button
+                                  onClick={() => handleLinkPress(item.link!)}
+                                  className="mt-2 flex items-center gap-1 text-xs font-medium"
+                                  style={{ color: primaryColor }}
+                                >
+                                  <ExternalLink className="w-3.5 h-3.5" />
+                                  링크 열기
+                                </button>
+                              )}
+                            </div>
+                          )}
                         </div>
-                        {item.link ? (
-                          <ExternalLink className="w-4 h-4 flex-shrink-0 ml-2" style={{ color: primaryColor }} />
-                        ) : (
-                          <ChevronRight className="w-4 h-4 flex-shrink-0 ml-2 text-[#CCCCCC]" />
-                        )}
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>
