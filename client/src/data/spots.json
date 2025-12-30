@@ -108,7 +108,7 @@
       "id": "14",
       "name": "미카즈키 온천",
       "description": "일본식 온천과 워터파크를 즐길 수 있는 리조트",
-      "category": "스파",
+      "category": "워터파크",
       "mapUrl": "https://maps.google.com/?q=Mikazuki+Resort+Da+Nang",
       "image": "mikazuki-resort.jpg"
     },
@@ -116,7 +116,7 @@
       "id": "15",
       "name": "핫스프링 파크",
       "description": "온천과 머드스파를 즐길수 있는 워터파크",
-      "category": "스파",
+      "category": "워터파크",
       "mapUrl": "https://maps.google.com/?q=Nui+Than+Tai+Hot+Spring",
       "image": "hot-spring-park.jpg"
     },
@@ -129,5 +129,5 @@
       "image": "my-son-sanctuary.jpg"
     }
   ],
-  "categories": ["시장", "랜드마크", "액티비티", "해변", "사원", "테마파크", "자연", "문화유산", "스파"]
+  "categories": ["시장", "랜드마크", "액티비티", "해변", "사원", "테마파크", "자연", "문화유산", "워터파크"]
 }

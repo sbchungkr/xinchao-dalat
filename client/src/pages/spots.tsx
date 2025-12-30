@@ -74,8 +74,8 @@ export default function Spots() {
       <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#333333]">
         <div className="flex flex-wrap gap-1 p-2 px-3 max-w-lg lg:max-w-6xl mx-auto">
           {categories.map((cat) => {
-            const IconComponent = CATEGORY_ICONS[cat] || LayoutGrid;
             const isSelected = activeCategory === cat;
+            const showIcon = cat === "전체";
             return (
               <button
                 key={cat}
@@ -86,10 +86,12 @@ export default function Spots() {
                 }}
                 data-testid={`filter-${cat}`}
               >
-                <IconComponent 
-                  className="w-3.5 h-3.5" 
-                  style={{ color: isSelected ? '#FFFFFF' : '#666666' }}
-                />
+                {showIcon && (
+                  <LayoutGrid 
+                    className="w-3.5 h-3.5" 
+                    style={{ color: isSelected ? '#FFFFFF' : '#666666' }}
+                  />
+                )}
                 <span
                   className="text-sm font-medium"
                   style={{ color: isSelected ? '#FFFFFF' : '#666666' }}
