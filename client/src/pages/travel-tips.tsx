@@ -84,13 +84,13 @@ export default function TravelTips() {
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader 
-        title="다낭 여행팁"
+        title="다낭여행 꿀팁"
         subtitle="다낭 여행에 유용한 정보"
         icon={Lightbulb}
       />
 
       <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
-        <div className="space-y-3">
+        <div className="space-y-2">
           {travelTipsData.sections.map((section) => {
             const Icon = getIcon(section.icon);
             const isExpanded = expandedSections.includes(section.id);
@@ -102,7 +102,7 @@ export default function TravelTips() {
                 className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
                 data-testid={`section-${section.id}`}
               >
-                <div className="flex items-center gap-3 px-4 py-4">
+                <div className="flex items-center gap-3 px-4 py-3">
                   <button
                     onClick={() => toggleSection(section.id)}
                     className="flex items-center gap-3 flex-1 text-left"
@@ -122,11 +122,6 @@ export default function TravelTips() {
                         {section.items?.length || 0}개 팁
                       </p>
                     </div>
-                    {isExpanded ? (
-                      <ChevronUp className="w-5 h-5 text-[#999999]" />
-                    ) : (
-                      <ChevronDown className="w-5 h-5 text-[#999999]" />
-                    )}
                   </button>
                   <button
                     onClick={() => toggleFavorite(section.id, section.title)}
@@ -138,6 +133,11 @@ export default function TravelTips() {
                       strokeWidth={1.5}
                     />
                   </button>
+                  {isExpanded ? (
+                    <ChevronUp className="w-5 h-5 text-[#999999]" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5 text-[#999999]" />
+                  )}
                 </div>
 
                 {isExpanded && section.items && (
