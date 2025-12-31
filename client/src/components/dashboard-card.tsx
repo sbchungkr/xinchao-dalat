@@ -54,7 +54,7 @@ export function DashboardCard({
           <div className="flex-1 min-w-0">
             {titleStyle === "themed" ? (
               <span 
-                className="inline-block text-sm font-bold px-2 py-0.5 rounded-md text-white leading-tight"
+                className="inline-block text-xs font-bold px-1.5 py-0.5 rounded-md text-white leading-tight whitespace-nowrap"
                 style={{ backgroundColor: primaryColor }}
               >
                 {title}
