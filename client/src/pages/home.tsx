@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { 
   CheckSquare, 
   Cloud, 
@@ -19,6 +20,14 @@ import { DashboardCard } from "@/components/dashboard-card";
 import { HeroBanner } from "@/components/hero-banner";
 import { WeatherSubtitle } from "@/components/weather-subtitle";
 import { useTheme } from "@/components/theme-provider";
+
+const slogans = [
+  "다낭여행, 이거 하나면 끝!",
+  "당신의 똑똑한 다낭여행 파트너",
+  "다낭 여행의 모든것",
+  "쉽고 편한 다낭여행의 시작",
+  "내 손안의 스마트한 여행가이드"
+];
 
 const dashboardCards = [
   {
@@ -90,6 +99,19 @@ const dashboardCards = [
 
 export default function Home() {
   const { primaryColor } = useTheme();
+  const [sloganIndex, setSloganIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsVisible(false);
+      setTimeout(() => {
+        setSloganIndex((prev) => (prev + 1) % slogans.length);
+        setIsVisible(true);
+      }, 800);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
@@ -103,8 +125,16 @@ export default function Home() {
             <Plane className="w-5 h-5 sm:w-6 sm:h-6" />
             Smart Tour Guide
           </h1>
-          <p className="text-xs sm:text-sm text-white/80">
-            내 손안의 스마트한 여행가이드
+          <p 
+            className="italic transition-opacity duration-[800ms]"
+            style={{ 
+              fontSize: '13px', 
+              color: 'rgba(255, 255, 255, 0.9)',
+              opacity: isVisible ? 1 : 0
+            }}
+            data-testid="text-slogan"
+          >
+            {slogans[sloganIndex]}
           </p>
         </div>
         <Link href="/search">
