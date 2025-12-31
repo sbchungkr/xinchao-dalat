@@ -84,7 +84,7 @@ export function DashboardCard({
           ) : subtitleComponent ? (
             subtitleComponent
           ) : subtitle ? (
-            <p className="text-xs text-[#666666] dark:text-[#AAAAAA] leading-tight line-clamp-1">
+            <p className="text-sm text-[#666666] dark:text-[#AAAAAA] leading-tight line-clamp-1">
               {subtitle}
             </p>
           ) : null}
