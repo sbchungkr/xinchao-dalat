@@ -123,8 +123,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
-      {/* Header with hamburger menu and search */}
-      <header className="px-4 py-3 flex items-center justify-between border-b border-[#E0E0E0] dark:border-[#404244]" style={{ backgroundColor: primaryColor }}>
+      {/* Header with hamburger menu and search - extended to overlap cards */}
+      <header className="px-4 pt-3 pb-10 flex items-start justify-between" style={{ backgroundColor: primaryColor }}>
         <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20 border border-white/30 bg-white/10 rounded-full" data-testid="button-menu">
           <Menu className="w-6 h-6" strokeWidth={3} />
         </Button>
@@ -155,8 +155,8 @@ export default function Home() {
       {/* Hero Banner with 5 scrolling images */}
       <HeroBanner />
 
-      {/* Dashboard Cards Grid */}
-      <main className="px-2 sm:px-3 md:px-4 lg:px-6 py-4 max-w-6xl mx-auto mt-1 lg:mt-1 relative z-10">
+      {/* Dashboard Cards Grid - pulled up to overlap header */}
+      <main className="px-2 sm:px-3 md:px-4 lg:px-6 py-4 max-w-6xl mx-auto -mt-6 lg:-mt-6 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5" data-testid="dashboard-grid">
           {dashboardCards.map((card) => (
             <DashboardCard
