@@ -13,6 +13,7 @@ interface DashboardCardProps {
   badge?: string;
   badgeVariant?: "default" | "premium";
   isEmergency?: boolean;
+  titleStyle?: "default" | "themed";
 }
 
 export function DashboardCard({ 
@@ -24,7 +25,8 @@ export function DashboardCard({
   iconColor,
   badge,
   badgeVariant = "default",
-  isEmergency = false
+  isEmergency = false,
+  titleStyle = "default"
 }: DashboardCardProps) {
   const { primaryColor } = useTheme();
   
@@ -50,16 +52,25 @@ export function DashboardCard({
             />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="text-sm font-bold text-black dark:text-white leading-tight line-clamp-2">
-              {title.includes('\n') ? (
-                title.split('\n').map((line, i) => (
-                  <span key={i}>
-                    {line}
-                    {i < title.split('\n').length - 1 && <br />}
-                  </span>
-                ))
-              ) : title}
-            </h3>
+            {titleStyle === "themed" ? (
+              <span 
+                className="inline-block text-sm font-bold px-2 py-0.5 rounded-md text-white leading-tight"
+                style={{ backgroundColor: primaryColor }}
+              >
+                {title}
+              </span>
+            ) : (
+              <h3 className="text-sm font-bold text-black dark:text-white leading-tight line-clamp-2">
+                {title.includes('\n') ? (
+                  title.split('\n').map((line, i) => (
+                    <span key={i}>
+                      {line}
+                      {i < title.split('\n').length - 1 && <br />}
+                    </span>
+                  ))
+                ) : title}
+              </h3>
+            )}
           </div>
         </div>
         

@@ -56,7 +56,8 @@ const dashboardCards = [
     title: "다낭가이드 추천스팟",
     subtitle: "호텔/식당/카페/마사지/기타",
     icon: Building2,
-    href: "/places"
+    href: "/places",
+    titleStyle: "themed" as const
   },
   {
     title: "다낭여행 꿀팁",
@@ -130,6 +131,7 @@ export default function Home() {
               badge={card.badge}
               badgeVariant={card.badgeVariant}
               isEmergency={card.isEmergency}
+              titleStyle={card.titleStyle}
             />
           ))}
         </div>
