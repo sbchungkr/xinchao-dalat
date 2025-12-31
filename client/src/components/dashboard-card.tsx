@@ -54,13 +54,13 @@ export function DashboardCard({
           <div className="flex-1 min-w-0">
             {titleStyle === "themed" ? (
               <span 
-                className="inline-block text-sm font-bold px-2 py-1 rounded-md text-white leading-tight whitespace-nowrap"
+                className="inline-block text-base font-bold px-2 py-1 rounded-md text-white leading-tight whitespace-nowrap"
                 style={{ backgroundColor: primaryColor }}
               >
                 {title}
               </span>
             ) : (
-              <h3 className="text-sm font-bold text-black dark:text-white leading-tight line-clamp-2">
+              <h3 className="text-base font-bold text-black dark:text-white leading-tight line-clamp-2">
                 {title.includes('\n') ? (
                   title.split('\n').map((line, i) => (
                     <span key={i}>
