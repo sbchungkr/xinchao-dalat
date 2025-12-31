@@ -131,7 +131,7 @@ export default function Home() {
         <div className="text-center">
           <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center justify-center gap-1.5" data-testid="text-app-title">
             <Plane className="w-5 h-5 sm:w-6 sm:h-6" />
-            Smart Tour Guide
+            Xinchao DaNang
           </h1>
           <p 
             className="italic transition-opacity duration-700 ease-in-out"
