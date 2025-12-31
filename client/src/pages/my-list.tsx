@@ -640,7 +640,8 @@ export default function MyList() {
                           placeholder="추가로 필요한 메모를 입력하세요.."
                           value={memos[categoryType] || ""}
                           onChange={(e) => updateMemo(categoryType, e.target.value)}
-                          className="min-h-[60px] text-sm resize-none border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#1A1A1A]"
+                          className="min-h-[60px] text-sm resize-none border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#1A1A1A] focus-visible:ring-1 focus-visible:ring-offset-0"
+                          style={{ '--tw-ring-color': primaryColor } as React.CSSProperties}
                           data-testid={`memo-${categoryType}`}
                         />
                       </div>
