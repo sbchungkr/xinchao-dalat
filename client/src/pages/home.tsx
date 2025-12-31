@@ -108,7 +108,7 @@ export default function Home() {
       setTimeout(() => {
         setSloganIndex((prev) => (prev + 1) % slogans.length);
         setIsVisible(true);
-      }, 800);
+      }, 1000);
     }, 5000);
     return () => clearInterval(interval);
   }, []);
@@ -126,7 +126,7 @@ export default function Home() {
             Smart Tour Guide
           </h1>
           <p 
-            className="italic transition-opacity duration-[800ms]"
+            className="italic transition-opacity duration-[1000ms] ease-in-out"
             style={{ 
               fontSize: '13px', 
               color: 'rgba(255, 255, 255, 0.9)',
