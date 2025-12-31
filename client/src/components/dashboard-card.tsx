@@ -36,18 +36,18 @@ export function DashboardCard({
   return (
     <Link href={href}>
       <div 
-        className="bg-white dark:bg-[#2A2C2E] rounded-xl p-3.5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] flex flex-col h-full min-h-[110px]"
+        className="bg-white dark:bg-[#2A2C2E] rounded-xl p-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] flex flex-col h-full min-h-[100px]"
         data-testid={`card-${title}`}
       >
         <div className="flex items-center gap-0">
           <div 
-            className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+            className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
             style={{ 
               backgroundColor: isPremium ? finalIconColor : `${finalIconColor}15`
             }}
           >
             <Icon 
-              className="w-5 h-5" 
+              className="w-4 h-4" 
               style={{ color: isPremium ? "#FFFFFF" : finalIconColor }} 
             />
           </div>
