@@ -126,13 +126,11 @@ export default function Home() {
             Smart Tour Guide
           </h1>
           <p 
-            className="italic transition-all duration-[1000ms] ease-in-out"
+            className="italic transition-opacity duration-[1000ms] ease-in-out"
             style={{ 
               fontSize: '13px', 
               color: 'rgba(255, 255, 255, 0.9)',
-              opacity: isVisible ? 1 : 0,
-              transform: isVisible ? 'translateY(0)' : 'translateY(-5px)',
-              filter: isVisible ? 'blur(0px)' : 'blur(2px)'
+              opacity: isVisible ? 1 : 0
             }}
             data-testid="text-slogan"
           >
