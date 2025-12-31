@@ -98,6 +98,12 @@ export default function LongTerm() {
     const sectionId = params.get("section");
     if (sectionId) {
       setExpandedCategory(sectionId);
+      setTimeout(() => {
+        const element = document.getElementById(`category-${sectionId}`);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
     }
   }, [searchString]);
 
@@ -228,6 +234,7 @@ export default function LongTerm() {
             return (
               <div
                 key={category.id}
+                id={`category-${category.id}`}
                 className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
                 data-testid={`category-${category.id}`}
               >

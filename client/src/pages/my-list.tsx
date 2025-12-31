@@ -280,9 +280,10 @@ export default function MyList() {
 
       <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
         <div className="mb-4">
-          <div className="flex items-center justify-between gap-2 mb-4">
-            <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">나만의 장소를 추가해 보세요.</span>
-            <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+          <div className="flex flex-col gap-2 mb-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 장소를 추가해 보세요.</span>
+              <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
               <DialogTrigger asChild>
                 <Button 
                   style={{ backgroundColor: primaryColor }}
@@ -402,6 +403,7 @@ export default function MyList() {
                 </div>
               </DialogContent>
             </Dialog>
+            </div>
           </div>
 
           {savedItems.length === 0 ? (
