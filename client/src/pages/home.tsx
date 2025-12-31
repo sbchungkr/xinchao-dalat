@@ -45,13 +45,13 @@ const dashboardCards = [
   },
   {
     title: "환율/환전/ATM",
-    subtitle: "달러/원/동",
+    subtitle: "실시간 환율/환전소",
     icon: CreditCard,
     href: "/currency"
   },
   {
     title: "공항 입국가이드",
-    subtitle: "입국 & 교통",
+    subtitle: "공항입국 /시내이동 가이드",
     icon: Plane,
     href: "/airport"
   },
