@@ -30,10 +30,10 @@ export function HeroBanner() {
 
   return (
     <div 
-      className="relative w-full h-52 sm:h-60 md:h-68 lg:h-76 px-2 sm:px-3 md:px-4 lg:px-6 py-2"
+      className="relative w-full h-52 sm:h-60 md:h-68 lg:h-76 py-2"
       style={{ backgroundColor: primaryColor }}
     >
-      <div className="relative w-full h-full overflow-hidden rounded-xl">
+      <div className="relative w-full h-full overflow-hidden">
         <div 
           className="flex transition-transform duration-500 ease-in-out h-full"
           style={{ transform: `translateX(-${currentIndex * 100}%)` }}
