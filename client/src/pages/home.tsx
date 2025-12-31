@@ -31,7 +31,7 @@ const slogans = [
 
 const dashboardCards = [
   {
-    title: "사전 여행 체크리스트",
+    title: "사전여행 체크리스트",
     subtitle: "사전여행체크",
     icon: CheckSquare,
     href: "/checklist"
