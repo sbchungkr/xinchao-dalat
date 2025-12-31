@@ -25,6 +25,12 @@ export default function TravelTips() {
     const sectionId = params.get("section");
     if (sectionId) {
       setExpandedSections([sectionId]);
+      setTimeout(() => {
+        const element = document.getElementById(`section-${sectionId}`);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
     }
   }, [searchString]);
 
@@ -99,6 +105,7 @@ export default function TravelTips() {
             return (
               <div
                 key={section.id}
+                id={`section-${section.id}`}
                 className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
                 data-testid={`section-${section.id}`}
               >
