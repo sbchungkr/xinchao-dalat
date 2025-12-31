@@ -122,7 +122,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
+    <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
       {/* Header with hamburger menu and search */}
       <header className="px-4 py-3 flex items-center justify-between border-b border-[#E0E0E0] dark:border-[#404244]" style={{ backgroundColor: primaryColor }}>
         <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20 border border-white/30 bg-white/10 rounded-full" data-testid="button-menu">

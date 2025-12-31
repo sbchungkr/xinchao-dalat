@@ -36,7 +36,7 @@ export function DashboardCard({
   return (
     <Link href={href}>
       <div 
-        className="bg-[#F0F0F0] dark:bg-[#353739] rounded-xl p-3.5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] flex flex-col h-full min-h-[110px]"
+        className="bg-white dark:bg-[#2A2C2E] rounded-xl p-3.5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] flex flex-col h-full min-h-[110px]"
         data-testid={`card-${title}`}
       >
         <div className="flex items-center gap-0">
