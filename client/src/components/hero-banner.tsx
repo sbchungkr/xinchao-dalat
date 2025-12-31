@@ -30,7 +30,7 @@ export function HeroBanner() {
 
   return (
     <div 
-      className="relative w-full h-48 sm:h-56 md:h-64 lg:h-72 px-2 sm:px-3 md:px-4 lg:px-6 py-2"
+      className="relative w-full h-48 sm:h-56 md:h-64 lg:h-72 px-2 sm:px-3 md:px-4 lg:px-6 py-[13px]"
       style={{ backgroundColor: primaryColor }}
     >
       <div className="relative w-full h-full overflow-hidden rounded-xl">
