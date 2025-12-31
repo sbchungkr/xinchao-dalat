@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, Map, ExternalLink, Lightbulb, StickyNote, Crown, Plus, X, Check, Eye, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Navigation } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -9,7 +9,6 @@ import { useLocation } from "wouter";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import kimGiaImage from "@assets/Kim_Gia_1766911161335.png";
 import kimYenImage from "@assets/Kim_Yen_1766911197811.png";
@@ -94,7 +93,7 @@ export default function MyList() {
   const [, setLocation] = useLocation();
   const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
   const [memos, setMemos] = useState<Record<string, string>>({});
-  const [activeTab, setActiveTab] = useState<"list" | "map">("list");
+  // Map tab removed per user request
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [newPlace, setNewPlace] = useState({
     name: "",
@@ -152,16 +151,6 @@ export default function MyList() {
     localStorage.setItem("savedItems", JSON.stringify(updated));
   };
 
-  const incrementVisit = (id: string, type: ItemType) => {
-    const updated = savedItems.map(item => {
-      if (item.id === id && item.type === type) {
-        return { ...item, visitCount: (item.visitCount || 0) + 1 };
-      }
-      return item;
-    });
-    setSavedItems(updated);
-    localStorage.setItem("savedItems", JSON.stringify(updated));
-  };
 
   const updateItemMemo = (id: string, type: ItemType, memo: string) => {
     const updated = savedItems.map(item => {
@@ -290,19 +279,8 @@ export default function MyList() {
       />
 
       <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
-        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "list" | "map")} className="mb-4">
-          <div className="flex items-center justify-between gap-2 mb-4">
-            <TabsList className="grid w-[200px] grid-cols-2">
-              <TabsTrigger value="list" data-testid="tab-list">
-                <Heart className="w-4 h-4 mr-1" />
-                리스트
-              </TabsTrigger>
-              <TabsTrigger value="map" data-testid="tab-map">
-                <Map className="w-4 h-4 mr-1" />
-                지도
-              </TabsTrigger>
-            </TabsList>
-            
+        <div className="mb-4">
+          <div className="flex items-center justify-end gap-2 mb-4">
             <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
               <DialogTrigger asChild>
                 <Button 
@@ -370,13 +348,35 @@ export default function MyList() {
                         />
                       </div>
                       <div>
-                        <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
+                        <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1 block">
                           구글맵 링크
                         </label>
+                        <p className="text-xs text-[#999999] mb-1.5">
+                          구글맵에서 검색 후 '링크' 복사
+                        </p>
                         <Input
-                          placeholder="https://maps.google.com/..."
+                          placeholder="클릭 → 구글맵에서 링크복사 후 붙여넣기"
                           value={newPlace.mapUrl}
                           onChange={(e) => setNewPlace({ ...newPlace, mapUrl: e.target.value })}
+                          onClick={async () => {
+                            if (!newPlace.mapUrl) {
+                              window.open('https://www.google.com/maps', '_blank');
+                              try {
+                                const text = await navigator.clipboard.readText();
+                                if (text && (text.includes('google.com/maps') || text.includes('maps.app.goo.gl') || text.includes('goo.gl/maps'))) {
+                                  setNewPlace({ ...newPlace, mapUrl: text });
+                                }
+                              } catch (e) {}
+                            }
+                          }}
+                          onFocus={async () => {
+                            try {
+                              const text = await navigator.clipboard.readText();
+                              if (text && !newPlace.mapUrl && (text.includes('google.com/maps') || text.includes('maps.app.goo.gl') || text.includes('goo.gl/maps'))) {
+                                setNewPlace({ ...newPlace, mapUrl: text });
+                              }
+                            } catch (e) {}
+                          }}
                           data-testid="input-place-mapurl"
                         />
                       </div>
@@ -387,7 +387,7 @@ export default function MyList() {
                       메모
                     </label>
                     <Textarea
-                      placeholder="개인 메모를 입력하세요..."
+                      placeholder="메모를 입력하세요.."
                       value={newPlace.memo}
                       onChange={(e) => setNewPlace({ ...newPlace, memo: e.target.value })}
                       className="min-h-[80px]"
@@ -409,8 +409,7 @@ export default function MyList() {
             </Dialog>
           </div>
 
-          <TabsContent value="list" className="mt-0">
-            {savedItems.length === 0 ? (
+          {savedItems.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 text-center" data-testid="empty-state">
                 <div 
                   className="w-20 h-20 rounded-full flex items-center justify-center mb-4"
@@ -441,6 +440,118 @@ export default function MyList() {
                   const items = groupedItems[categoryType];
                   const IconComponent = config.icon;
                   
+                  const isRestaurantType = categoryType === 'restaurant' || categoryType === 'place';
+                  const subCategoryOrder = ['호텔', '카페', '쇼핑', '식당', '마사지', '약국', '바이크렌탈', '클럽', '주점', '마트'];
+                  
+                  const groupedBySubCategory = isRestaurantType 
+                    ? items.reduce((acc, item) => {
+                        const subCat = item.category || '기타';
+                        if (!acc[subCat]) acc[subCat] = [];
+                        acc[subCat].push(item);
+                        return acc;
+                      }, {} as Record<string, typeof items>)
+                    : null;
+                  
+                  const sortedSubCategories = groupedBySubCategory 
+                    ? Object.keys(groupedBySubCategory).sort((a, b) => {
+                        const aIndex = subCategoryOrder.indexOf(a);
+                        const bIndex = subCategoryOrder.indexOf(b);
+                        if (aIndex === -1 && bIndex === -1) return 0;
+                        if (aIndex === -1) return 1;
+                        if (bIndex === -1) return -1;
+                        return aIndex - bIndex;
+                      })
+                    : null;
+                  
+                  const renderItemCard = (item: SavedItem) => {
+                    let imageUrl = item.image;
+                    
+                    if (item.type === 'exchange' && EXCHANGE_IMAGES[item.id]) {
+                      imageUrl = EXCHANGE_IMAGES[item.id];
+                    } else if (item.type === 'spot') {
+                      imageUrl = getSpotImage(item.id);
+                    } else if (item.type === 'custom' && item.category) {
+                      imageUrl = PLACE_IMAGES[item.category] || PLACE_IMAGES["default"];
+                    } else if ((item.type === 'restaurant' || item.type === 'place') && !item.image && item.category) {
+                      imageUrl = PLACE_IMAGES[item.category] || PLACE_IMAGES["default"];
+                    } else if (!item.image && (item.type === 'restaurant' || item.type === 'place')) {
+                      imageUrl = PLACE_IMAGES["default"];
+                    }
+                    
+                    const hasMapLink = item.mapUrl && (item.type === 'exchange' || item.type === 'card' || item.type === 'spot' || item.type === 'custom');
+                    const isNavigable = item.type === 'spot' || item.type === 'restaurant' || item.type === 'hotel' || item.type === 'place' || item.type === 'tip' || item.type === 'premium';
+                    
+                    const handleClick = () => {
+                      if (item.type === 'custom' && item.mapUrl) {
+                        window.open(item.mapUrl, '_blank');
+                      } else if (item.type === 'spot' && item.mapUrl) {
+                        window.open(item.mapUrl, '_blank');
+                      } else if (item.type === 'spot' && !item.mapUrl) {
+                        setLocation(`/spots/${item.id}`);
+                      } else if (hasMapLink && item.mapUrl && (item.type === 'exchange' || item.type === 'card')) {
+                        window.open(item.mapUrl, '_blank');
+                      } else if (item.type === 'tip') {
+                        setLocation(`/travel-tips?section=${item.id}`);
+                      } else if (item.type === 'premium') {
+                        setLocation(`/premium-info?section=${item.id}`);
+                      } else if (isNavigable) {
+                        if (item.type === 'restaurant' || item.type === 'place') {
+                          setLocation(`/places/${item.id}`);
+                        } else if (item.type === 'hotel') {
+                          setLocation('/accommodations');
+                        }
+                      }
+                    };
+                    
+                    return (
+                      <div 
+                        key={`${item.type}-${item.id}`}
+                        className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] cursor-pointer hover-elevate"
+                        onClick={handleClick}
+                        data-testid={`saved-item-${item.type}-${item.id}`}
+                      >
+                        {imageUrl && (
+                          <div className="relative w-full h-20">
+                            <img 
+                              src={imageUrl} 
+                              alt={item.name}
+                              className="w-full h-full object-cover"
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).style.display = 'none';
+                              }}
+                            />
+                          </div>
+                        )}
+                        <div className="p-2">
+                          <div className="flex items-start justify-between gap-1">
+                            <div className="flex-1 min-w-0">
+                              <h3 className="font-medium text-xs text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
+                                {item.name}
+                              </h3>
+                              {item.category && !isRestaurantType && (
+                                <Badge variant="secondary" className="text-[9px] mt-1">
+                                  {item.category}
+                                </Badge>
+                              )}
+                            </div>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-6 w-6 text-[#999999] hover:text-[#F44336] flex-shrink-0"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                removeItem(item.id, item.type);
+                              }}
+                              data-testid={`button-remove-${item.type}-${item.id}`}
+                            >
+                              <Trash2 className="w-3 h-3" />
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  };
+                  
                   return (
                     <div key={categoryType} data-testid={`category-${categoryType}`}>
                       <div className="flex items-center gap-2 mb-3">
@@ -456,192 +567,38 @@ export default function MyList() {
                         <span className="text-sm text-[#999999]">({items.length})</span>
                       </div>
                       
-                      <div className="grid grid-cols-1 gap-3">
-                        {items.map((item) => {
-                          let imageUrl = item.image;
-                          
-                          if (item.type === 'exchange' && EXCHANGE_IMAGES[item.id]) {
-                            imageUrl = EXCHANGE_IMAGES[item.id];
-                          } else if (item.type === 'spot') {
-                            imageUrl = getSpotImage(item.id);
-                          } else if (item.type === 'custom' && item.category) {
-                            imageUrl = PLACE_IMAGES[item.category] || PLACE_IMAGES["default"];
-                          } else if ((item.type === 'restaurant' || item.type === 'place') && !item.image && item.category) {
-                            imageUrl = PLACE_IMAGES[item.category] || PLACE_IMAGES["default"];
-                          } else if (!item.image && (item.type === 'restaurant' || item.type === 'place')) {
-                            imageUrl = PLACE_IMAGES["default"];
-                          }
-                          
-                          const hasMapLink = item.mapUrl && (item.type === 'exchange' || item.type === 'card' || item.type === 'spot' || item.type === 'custom');
-                          const isNavigable = item.type === 'spot' || item.type === 'restaurant' || item.type === 'hotel' || item.type === 'place' || item.type === 'tip';
-                          const visitCount = item.visitCount || 0;
-                          const isVisited = visitCount > 0;
-                          
-                          const handleClick = () => {
-                            if (item.type === 'custom' && item.mapUrl) {
-                              window.open(item.mapUrl, '_blank');
-                            } else if (item.type === 'spot' && item.mapUrl) {
-                              window.open(item.mapUrl, '_blank');
-                            } else if (item.type === 'spot' && !item.mapUrl) {
-                              setLocation(`/spots/${item.id}`);
-                            } else if (hasMapLink && item.mapUrl && (item.type === 'exchange' || item.type === 'card')) {
-                              window.open(item.mapUrl, '_blank');
-                            } else if (item.type === 'tip') {
-                              setLocation(`/travel-tips?section=${item.id}`);
-                            } else if (isNavigable) {
-                              if (item.type === 'restaurant' || item.type === 'place') {
-                                setLocation(`/places/${item.id}`);
-                              } else if (item.type === 'hotel') {
-                                setLocation('/accommodations');
-                              }
-                            }
-                          };
-                          
-                          return (
-                            <div 
-                              key={`${item.type}-${item.id}`}
-                              className={`bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] cursor-pointer hover-elevate ${isVisited ? '' : ''}`}
-                              style={isVisited ? { borderColor: primaryColor, borderWidth: '2px', borderStyle: 'solid' } : {}}
-                              onClick={handleClick}
-                              data-testid={`saved-item-${item.type}-${item.id}`}
-                            >
-                              <div className="flex">
-                                {imageUrl && (
-                                  <div className="relative w-24 h-24 flex-shrink-0">
-                                    <img 
-                                      src={imageUrl} 
-                                      alt={item.name}
-                                      className="w-full h-full object-cover"
-                                      onError={(e) => {
-                                        (e.target as HTMLImageElement).style.display = 'none';
-                                      }}
-                                    />
-                                    {isVisited && (
-                                      <div 
-                                        className="absolute top-1 left-1 px-1.5 py-0.5 rounded text-white text-[10px] font-bold flex items-center gap-0.5"
-                                        style={{ backgroundColor: primaryColor }}
-                                      >
-                                        <Check className="w-3 h-3" />
-                                        {visitCount}회 방문
-                                      </div>
-                                    )}
-                                  </div>
-                                )}
-                                <div className="flex-1 p-3">
-                                  <div className="flex items-start justify-between gap-1">
-                                    <div className="flex-1">
-                                      <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
-                                        {item.name}
-                                      </h3>
-                                      {item.category && (
-                                        <Badge variant="secondary" className="text-[10px] mt-1">
-                                          {item.category}
-                                        </Badge>
-                                      )}
-                                      {item.address && (
-                                        <p className="text-xs text-[#999999] mt-1 flex items-center gap-1">
-                                          <MapPin className="w-3 h-3" />
-                                          {item.address}
-                                        </p>
-                                      )}
-                                    </div>
-                                    <div className="flex items-center gap-1">
-                                      <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        className="h-7 w-7"
-                                        style={{ color: isVisited ? primaryColor : "#999999" }}
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          incrementVisit(item.id, item.type);
-                                        }}
-                                        title="방문 표시"
-                                        data-testid={`button-visit-${item.type}-${item.id}`}
-                                      >
-                                        <Eye className="w-4 h-4" />
-                                      </Button>
-                                      <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        className="h-7 w-7 text-[#999999] hover:text-[#F44336]"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          removeItem(item.id, item.type);
-                                        }}
-                                        data-testid={`button-remove-${item.type}-${item.id}`}
-                                      >
-                                        <Trash2 className="w-4 h-4" />
-                                      </Button>
-                                    </div>
-                                  </div>
-                                  
-                                  <div className="flex items-center gap-2 mt-2">
-                                    {(item.type === 'exchange' || item.type === 'card' || item.type === 'custom') && item.mapUrl && (
-                                      <div 
-                                        className="flex items-center gap-1 cursor-pointer"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          window.open(item.mapUrl, '_blank');
-                                        }}
-                                      >
-                                        <Map className="w-3 h-3" style={{ color: primaryColor }} />
-                                        <span className="text-xs font-medium" style={{ color: primaryColor }}>지도</span>
-                                      </div>
-                                    )}
-                                    {item.type === 'spot' && item.mapUrl && (
-                                      <div className="flex items-center gap-1">
-                                        <Map className="w-3 h-3" style={{ color: primaryColor }} />
-                                        <span className="text-xs font-medium" style={{ color: primaryColor }}>지도</span>
-                                      </div>
-                                    )}
-                                    {(item.type === 'restaurant' || item.type === 'hotel' || item.type === 'place') && (
-                                      <div className="flex items-center gap-1">
-                                        <ExternalLink className="w-3 h-3" style={{ color: primaryColor }} />
-                                        <span className="text-xs font-medium" style={{ color: primaryColor }}>상세</span>
-                                      </div>
-                                    )}
-                                    {item.type === 'spot' && !item.mapUrl && (
-                                      <div className="flex items-center gap-1">
-                                        <ExternalLink className="w-3 h-3" style={{ color: primaryColor }} />
-                                        <span className="text-xs font-medium" style={{ color: primaryColor }}>상세</span>
-                                      </div>
-                                    )}
-                                  </div>
+                      {isRestaurantType && sortedSubCategories && groupedBySubCategory ? (
+                        <div className="space-y-4">
+                          {sortedSubCategories.map(subCat => {
+                            const subItems = groupedBySubCategory[subCat];
+                            return (
+                              <div key={subCat}>
+                                <div className="flex items-center gap-1 mb-2">
+                                  <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">{subCat}</span>
+                                  <span className="text-xs text-[#999999]">({subItems.length})</span>
+                                </div>
+                                <div className="grid grid-cols-2 gap-2">
+                                  {subItems.map((item) => renderItemCard(item))}
                                 </div>
                               </div>
-                              
-                              {(item.type === 'custom' || item.memo) && (
-                                <div className="px-3 pb-3">
-                                  <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-lg p-2">
-                                    <div className="flex items-center gap-1 mb-1">
-                                      <StickyNote className="w-3 h-3 text-[#999999]" />
-                                      <span className="text-[10px] font-medium text-[#999999]">메모</span>
-                                    </div>
-                                    <Textarea
-                                      placeholder="메모를 입력하세요..."
-                                      value={item.memo || ""}
-                                      onChange={(e) => updateItemMemo(item.id, item.type, e.target.value)}
-                                      className="min-h-[40px] text-xs resize-none border-0 bg-transparent p-0 focus-visible:ring-0"
-                                      onClick={(e) => e.stopPropagation()}
-                                      data-testid={`memo-item-${item.type}-${item.id}`}
-                                    />
-                                  </div>
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
+                            );
+                          })}
+                        </div>
+                      ) : (
+                      <div className="grid grid-cols-2 gap-2">
+                        {items.map((item) => renderItemCard(item))}
                       </div>
+                      )}
                       
                       <div className="mt-3 bg-white dark:bg-[#2A2C2E] rounded-xl p-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
                         <div className="flex items-center gap-2 mb-2">
                           <StickyNote className="w-4 h-4 text-[#999999]" />
                           <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
-                            {config.label} 카테고리 메모
+                            {config.label} 메모
                           </span>
                         </div>
                         <Textarea
-                          placeholder="이 카테고리에 대한 메모를 입력하세요..."
+                          placeholder="추가로 필요한 메모를 입력하세요.."
                           value={memos[categoryType] || ""}
                           onChange={(e) => updateMemo(categoryType, e.target.value)}
                           className="min-h-[60px] text-sm resize-none border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#1A1A1A]"
@@ -653,111 +610,7 @@ export default function MyList() {
                 })}
               </div>
             )}
-          </TabsContent>
-
-          <TabsContent value="map" className="mt-0">
-            <div className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
-              <div className="p-4 border-b border-[#E0E0E0] dark:border-[#404244]">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <h3 className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
-                      저장된 장소 지도
-                    </h3>
-                    <p className="text-xs text-[#999999] mt-0.5">
-                      총 {locationItems.length}개 장소 · 클릭하면 구글맵으로 이동
-                    </p>
-                  </div>
-                  {locationItems.length >= 2 && (
-                    <Button
-                      variant="default"
-                      size="sm"
-                      onClick={openAllInGoogleMaps}
-                      style={{ backgroundColor: primaryColor }}
-                      className="text-white flex-shrink-0"
-                      data-testid="button-open-all-maps"
-                    >
-                      <Navigation className="w-4 h-4 mr-1" />
-                      경로 안내
-                    </Button>
-                  )}
-                </div>
-                {locationItems.length >= 2 && (
-                  <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mt-2 bg-[#F8F9FA] dark:bg-[#1A1A1A] p-2 rounded">
-                    버튼을 누르면 저장된 {locationItems.length}개 장소를 경유하는 구글맵 경로 안내가 열립니다
-                  </p>
-                )}
-              </div>
-              
-              <div className="p-4">
-                {locationItems.length === 0 ? (
-                  <div className="text-center py-8">
-                    <Map className="w-12 h-12 text-[#CCCCCC] mx-auto mb-2" />
-                    <p className="text-sm text-[#999999]">위치 정보가 있는 장소가 없습니다</p>
-                    <p className="text-xs text-[#BBBBBB] mt-1">관광지, 맛집, 환전소 등을 저장해보세요</p>
-                  </div>
-                ) : (
-                  <div className="space-y-2">
-                    {locationItems.map((item) => {
-                      const config = CATEGORY_CONFIG[item.type] || CATEGORY_CONFIG.custom;
-                      const visitCount = item.visitCount || 0;
-                      const isVisited = visitCount > 0;
-                      
-                      return (
-                        <div 
-                          key={`map-${item.type}-${item.id}`}
-                          className={`flex items-center gap-3 p-3 rounded-lg hover-elevate cursor-pointer ${
-                            isVisited 
-                              ? 'bg-[#E8F5E9] dark:bg-[#1B5E20]/20' 
-                              : 'bg-[#F8F9FA] dark:bg-[#1A1A1A]'
-                          }`}
-                          onClick={() => {
-                            if (item.mapUrl) {
-                              window.open(item.mapUrl, '_blank');
-                            } else if (item.address) {
-                              window.open(`https://www.google.com/maps/search/${encodeURIComponent(item.name + " " + (item.address || "다낭"))}`, '_blank');
-                            }
-                          }}
-                          data-testid={`map-item-${item.type}-${item.id}`}
-                        >
-                          <div 
-                            className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
-                            style={{ backgroundColor: `${config.color}20` }}
-                          >
-                            <config.icon className="w-5 h-5" style={{ color: config.color }} />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2">
-                              <h4 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
-                                {item.name}
-                              </h4>
-                              {isVisited && (
-                                <Badge 
-                                  variant="secondary" 
-                                  className="text-[10px] flex-shrink-0"
-                                  style={{ backgroundColor: `${primaryColor}20`, color: primaryColor }}
-                                >
-                                  {visitCount}회 방문
-                                </Badge>
-                              )}
-                            </div>
-                            {(item.address || item.category) && (
-                              <p className="text-xs text-[#999999] truncate mt-0.5">
-                                {item.category && <span>{item.category}</span>}
-                                {item.category && item.address && <span> · </span>}
-                                {item.address && <span>{item.address}</span>}
-                              </p>
-                            )}
-                          </div>
-                          <ExternalLink className="w-4 h-4 text-[#CCCCCC] flex-shrink-0" />
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </div>
-          </TabsContent>
-        </Tabs>
+        </div>
       </main>
     </div>
   );
