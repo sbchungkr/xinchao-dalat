@@ -7,7 +7,7 @@ import {
   Key, Briefcase, Shield, BookOpen, MessageCircle, Package, Users, UserCheck, Grid, Map,
   ArrowLeft
 } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 import premiumData from "@/data/premium-data.json";
@@ -84,6 +84,7 @@ const sectionIconMap: Record<string, typeof Grid> = {
 
 export default function LongTerm() {
   const { primaryColor } = useTheme();
+  const searchString = useSearch();
   const [selectedSection, setSelectedSection] = useState<SectionType>("all");
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
@@ -91,6 +92,14 @@ export default function LongTerm() {
 
   const categories = premiumData.categories as Category[];
   const sectionFilters = premiumData.sectionFilters;
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchString);
+    const sectionId = params.get("section");
+    if (sectionId) {
+      setExpandedCategory(sectionId);
+    }
+  }, [searchString]);
 
   useEffect(() => {
     const saved = localStorage.getItem("savedItems");

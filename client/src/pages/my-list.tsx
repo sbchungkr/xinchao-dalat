@@ -280,7 +280,8 @@ export default function MyList() {
 
       <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
         <div className="mb-4">
-          <div className="flex items-center justify-end gap-2 mb-4">
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">나만의 장소를 추가해 보세요.</span>
             <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
               <DialogTrigger asChild>
                 <Button 
@@ -289,7 +290,7 @@ export default function MyList() {
                   data-testid="button-add-place"
                 >
                   <Plus className="w-4 h-4 mr-1" />
-                  장소 추가
+                  내 장소추가
                 </Button>
               </DialogTrigger>
               <DialogContent className="sm:max-w-[425px]">
@@ -487,7 +488,7 @@ export default function MyList() {
                       } else if (item.type === 'tip') {
                         setLocation(`/travel-tips?section=${item.id}`);
                       } else if (item.type === 'premium') {
-                        setLocation(`/premium-info?section=${item.id}`);
+                        setLocation(`/long-term?section=${item.id}`);
                       } else if (isNavigable) {
                         if (item.type === 'restaurant' || item.type === 'place') {
                           setLocation(`/places/${item.id}`);
