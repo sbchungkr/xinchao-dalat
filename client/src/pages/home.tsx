@@ -53,7 +53,7 @@ const dashboardCards = [
     href: "/spots"
   },
   {
-    title: "추천 호텔/맛집/마사지/기타",
+    title: "다낭가이드\n추천스팟",
     subtitle: "호텔/식당/카페/마사지/기타",
     icon: Building2,
     href: "/places"

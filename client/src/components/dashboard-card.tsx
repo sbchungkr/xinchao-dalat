@@ -51,7 +51,14 @@ export function DashboardCard({
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="text-sm font-bold text-black dark:text-white leading-tight line-clamp-2">
-              {title}
+              {title.includes('\n') ? (
+                title.split('\n').map((line, i) => (
+                  <span key={i}>
+                    {line}
+                    {i < title.split('\n').length - 1 && <br />}
+                  </span>
+                ))
+              ) : title}
             </h3>
           </div>
         </div>
