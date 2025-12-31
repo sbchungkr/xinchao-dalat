@@ -195,8 +195,8 @@ export default function LongTerm() {
       </header>
 
       {/* Section Filters */}
-      <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#333333]">
-        <div className="flex flex-wrap gap-1 p-2 px-3">
+      <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#333333] overflow-x-auto">
+        <div className="grid grid-rows-2 grid-flow-col gap-1 p-2 px-3 w-max min-w-full">
           {sectionFilters.map((filter) => {
             const isSelected = selectedSection === filter.id;
             const FilterIcon = sectionIconMap[filter.icon] || Grid;
