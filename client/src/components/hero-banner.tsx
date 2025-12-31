@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback } from "react";
-import { useTheme } from "@/components/theme-provider";
 
 import heroImage1 from "@assets/Banahills_1766758965097.jpg";
 import heroImage2 from "@assets/2_142084_02_1766758965096.jpg";
@@ -16,7 +15,6 @@ const bannerImages = [
 ];
 
 export function HeroBanner() {
-  const { primaryColor } = useTheme();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const nextSlide = useCallback(() => {
@@ -29,25 +27,20 @@ export function HeroBanner() {
   }, [nextSlide]);
 
   return (
-    <div 
-      className="relative w-full h-[223px] sm:h-[255px] md:h-[287px] lg:h-[319px] pt-2 pb-2"
-      style={{ backgroundColor: primaryColor }}
-    >
-      <div className="relative w-full h-full overflow-hidden">
-        <div 
-          className="flex transition-transform duration-500 ease-in-out h-full"
-          style={{ transform: `translateX(-${currentIndex * 100}%)` }}
-        >
-          {bannerImages.map((image, index) => (
-            <div key={index} className="w-full h-full flex-shrink-0">
-              <img 
-                src={image.src} 
-                alt={image.alt} 
-                className="w-full h-full object-cover"
-              />
-            </div>
-          ))}
-        </div>
+    <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-72 overflow-hidden -mt-[5px]">
+      <div 
+        className="flex transition-transform duration-500 ease-in-out h-full"
+        style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+      >
+        {bannerImages.map((image, index) => (
+          <div key={index} className="w-full h-full flex-shrink-0">
+            <img 
+              src={image.src} 
+              alt={image.alt} 
+              className="w-full h-full object-cover"
+            />
+          </div>
+        ))}
       </div>
     </div>
   );

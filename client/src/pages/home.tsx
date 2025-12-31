@@ -124,19 +124,19 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
       {/* Header with hamburger menu and search */}
-      <header className="px-4 py-2 flex items-center justify-between" style={{ backgroundColor: primaryColor }}>
-        <Button variant="ghost" size="icon" className="h-8 w-8 text-white hover:bg-white/20 border border-white/30 bg-white/10 rounded-full" data-testid="button-menu">
-          <Menu className="w-5 h-5" strokeWidth={3} />
+      <header className="px-4 py-3 flex items-center justify-between border-b border-[#E0E0E0] dark:border-[#404244]" style={{ backgroundColor: primaryColor }}>
+        <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20 border border-white/30 bg-white/10 rounded-full" data-testid="button-menu">
+          <Menu className="w-6 h-6" strokeWidth={3} />
         </Button>
         <div className="text-center">
-          <h1 className="text-lg sm:text-xl font-bold text-white flex items-center justify-center gap-1.5" data-testid="text-app-title">
-            <Plane className="w-4 h-4 sm:w-5 sm:h-5" />
+          <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center justify-center gap-1.5" data-testid="text-app-title">
+            <Plane className="w-5 h-5 sm:w-6 sm:h-6" />
             Smart Tour Guide
           </h1>
           <p 
             className="italic transition-opacity duration-[800ms] ease-in-out"
             style={{ 
-              fontSize: '12px', 
+              fontSize: '13px', 
               color: 'rgba(255, 255, 255, 0.9)',
               opacity: isVisible ? 1 : 0
             }}
@@ -146,8 +146,8 @@ export default function Home() {
           </p>
         </div>
         <Link href="/search">
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-white hover:bg-white/20 border border-white/30 bg-white/10 rounded-full" data-testid="button-search">
-            <Search className="w-5 h-5" strokeWidth={3} />
+          <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20 border border-white/30 bg-white/10 rounded-full" data-testid="button-search">
+            <Search className="w-6 h-6" strokeWidth={3} />
           </Button>
         </Link>
       </header>
@@ -155,11 +155,8 @@ export default function Home() {
       {/* Hero Banner with 5 scrolling images */}
       <HeroBanner />
 
-      {/* Extended header color bar that overlaps cards */}
-      <div className="h-8 -mt-[1px]" style={{ backgroundColor: primaryColor }} />
-
-      {/* Dashboard Cards Grid - pulled up to overlap colored bar */}
-      <main className="px-2 sm:px-3 md:px-4 lg:px-6 py-4 max-w-6xl mx-auto -mt-[38px] lg:-mt-[38px] relative z-10">
+      {/* Dashboard Cards Grid */}
+      <main className="px-2 sm:px-3 md:px-4 lg:px-6 py-4 max-w-6xl mx-auto -mt-3 lg:mt-1 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5" data-testid="dashboard-grid">
           {dashboardCards.map((card) => (
             <DashboardCard
