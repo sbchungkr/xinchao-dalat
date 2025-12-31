@@ -135,7 +135,7 @@ export default function TravelTips() {
                   </button>
                   <button
                     onClick={() => toggleFavorite(section.id, section.title)}
-                    className="p-1 mr-0"
+                    className="p-0.5"
                     data-testid={`button-favorite-section-${section.id}`}
                   >
                     <Heart 
@@ -145,7 +145,7 @@ export default function TravelTips() {
                   </button>
                   <button
                     onClick={() => toggleSection(section.id)}
-                    className="p-1 mr-1"
+                    className="p-0.5"
                     data-testid={`button-chevron-${section.id}`}
                   >
                     {isExpanded ? (

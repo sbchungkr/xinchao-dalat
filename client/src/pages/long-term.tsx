@@ -278,7 +278,7 @@ export default function LongTerm() {
                   </button>
                   <button
                     onClick={() => toggleFavorite(category.id, category.title)}
-                    className="p-1 mr-0"
+                    className="p-0.5"
                     data-testid={`button-favorite-${category.id}`}
                   >
                     <Heart 
@@ -288,7 +288,7 @@ export default function LongTerm() {
                   </button>
                   <button
                     onClick={() => toggleCategory(category.id)}
-                    className="p-1 mr-1"
+                    className="p-0.5"
                     data-testid={`button-chevron-${category.id}`}
                   >
                     {isExpanded ? (
