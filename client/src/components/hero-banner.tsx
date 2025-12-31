@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback } from "react";
-import { useTheme } from "@/components/theme-provider";
 
 import heroImage1 from "@assets/Banahills_1766758965097.jpg";
 import heroImage2 from "@assets/2_142084_02_1766758965096.jpg";
@@ -17,7 +16,6 @@ const bannerImages = [
 
 export function HeroBanner() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const { primaryColor } = useTheme();
 
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % bannerImages.length);
@@ -42,21 +40,6 @@ export function HeroBanner() {
               className="w-full h-full object-cover"
             />
           </div>
-        ))}
-      </div>
-      
-            
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
-        {bannerImages.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentIndex(index)}
-            className="w-2 h-2 rounded-full transition-colors"
-            style={{ 
-              backgroundColor: index === currentIndex ? primaryColor : "rgba(255,255,255,0.6)"
-            }}
-            data-testid={`button-banner-dot-${index}`}
-          />
         ))}
       </div>
     </div>
