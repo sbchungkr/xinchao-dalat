@@ -332,9 +332,6 @@ export default function MyList() {
                     </Select>
                   </div>
                   <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] p-3 rounded-lg">
-                    <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mb-2">
-                      아래 중 하나 이상 입력해주세요 *
-                    </p>
                     <div className="space-y-3">
                       <div>
                         <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
@@ -348,14 +345,11 @@ export default function MyList() {
                         />
                       </div>
                       <div>
-                        <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1 block">
+                        <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
                           구글맵 링크
                         </label>
-                        <p className="text-xs text-[#999999] mb-1.5">
-                          구글맵에서 검색 후 '링크' 복사
-                        </p>
                         <Input
-                          placeholder="클릭 → 구글맵에서 링크복사 후 붙여넣기"
+                          placeholder="구글맵에서 공유버튼 클릭, 링크복사 후 붙여넣기"
                           value={newPlace.mapUrl}
                           onChange={(e) => setNewPlace({ ...newPlace, mapUrl: e.target.value })}
                           onClick={async () => {
