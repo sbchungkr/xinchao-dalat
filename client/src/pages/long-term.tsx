@@ -259,7 +259,7 @@ export default function LongTerm() {
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                        <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
                           {category.title}
                         </h3>
                         {category.isPremium && (
@@ -278,7 +278,7 @@ export default function LongTerm() {
                   </button>
                   <button
                     onClick={() => toggleFavorite(category.id, category.title)}
-                    className="p-2"
+                    className="p-1 mr-0"
                     data-testid={`button-favorite-${category.id}`}
                   >
                     <Heart 
@@ -288,7 +288,7 @@ export default function LongTerm() {
                   </button>
                   <button
                     onClick={() => toggleCategory(category.id)}
-                    className="p-1"
+                    className="p-1 mr-1"
                     data-testid={`button-chevron-${category.id}`}
                   >
                     {isExpanded ? (
