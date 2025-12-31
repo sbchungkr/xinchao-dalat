@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Car } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -544,6 +544,48 @@ export default function MyList() {
                               <Trash2 className="w-3 h-3" />
                             </Button>
                           </div>
+                          {item.type === 'custom' && item.mapUrl && (
+                            <div className="flex gap-1 mt-2">
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  window.open(item.mapUrl, '_blank');
+                                }}
+                                className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-[#4285F4] text-white text-[10px] font-medium"
+                                data-testid={`button-map-${item.id}`}
+                              >
+                                <Map className="w-3 h-3" />
+                                지도보기
+                              </button>
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  if (navigator.geolocation) {
+                                    navigator.geolocation.getCurrentPosition(
+                                      (position) => {
+                                        const pickupLat = position.coords.latitude;
+                                        const pickupLng = position.coords.longitude;
+                                        const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&pickUpLat=${pickupLat}&pickUpLng=${pickupLng}&dropOffName=${encodeURIComponent(item.name)}`;
+                                        window.open(grabUrl, '_blank');
+                                      },
+                                      () => {
+                                        const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffName=${encodeURIComponent(item.name)}`;
+                                        window.open(grabUrl, '_blank');
+                                      }
+                                    );
+                                  } else {
+                                    const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffName=${encodeURIComponent(item.name)}`;
+                                    window.open(grabUrl, '_blank');
+                                  }
+                                }}
+                                className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-[#00B14F] text-white text-[10px] font-medium"
+                                data-testid={`button-grab-${item.id}`}
+                              >
+                                <Car className="w-3 h-3" />
+                                Grab
+                              </button>
+                            </div>
+                          )}
                         </div>
                       </div>
                     );
