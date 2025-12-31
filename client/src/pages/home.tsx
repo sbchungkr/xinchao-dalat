@@ -104,12 +104,20 @@ export default function Home() {
 
   useEffect(() => {
     const interval = setInterval(() => {
+      // 1. 페이드아웃 시작 (800ms)
       setIsVisible(false);
+      
+      // 2. 페이드아웃 완료 후 슬로건 변경
       setTimeout(() => {
         setSloganIndex((prev) => (prev + 1) % slogans.length);
-        setIsVisible(true);
-      }, 1000);
-    }, 5000);
+        
+        // 3. 약간의 딜레이 후 페이드인 시작 (800ms)
+        setTimeout(() => {
+          setIsVisible(true);
+        }, 50);
+      }, 800);
+    }, 5000 + 800 + 800); // 5초 표시 + 800ms 페이드아웃 + 800ms 페이드인
+    
     return () => clearInterval(interval);
   }, []);
 
@@ -126,7 +134,7 @@ export default function Home() {
             Smart Tour Guide
           </h1>
           <p 
-            className="italic transition-opacity duration-[1000ms] ease-in-out"
+            className="italic transition-opacity duration-[800ms] ease-in-out"
             style={{ 
               fontSize: '13px', 
               color: 'rgba(255, 255, 255, 0.9)',
