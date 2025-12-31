@@ -118,8 +118,8 @@ export default function Home() {
       <HeroBanner />
 
       {/* Dashboard Cards Grid */}
-      <main className="px-4 sm:px-6 md:px-8 lg:px-12 py-6 max-w-6xl mx-auto -mt-3 lg:mt-1 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4" data-testid="dashboard-grid">
+      <main className="px-2 sm:px-3 md:px-4 lg:px-6 py-4 max-w-6xl mx-auto -mt-3 lg:mt-1 relative z-10">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5" data-testid="dashboard-grid">
           {dashboardCards.map((card) => (
             <DashboardCard
               key={card.title}
