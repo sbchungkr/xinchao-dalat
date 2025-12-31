@@ -134,7 +134,7 @@ export default function Home() {
             Smart Tour Guide
           </h1>
           <p 
-            className="italic transition-opacity duration-[800ms] ease-in-out"
+            className="italic transition-opacity duration-700 ease-in-out"
             style={{ 
               fontSize: '13px', 
               color: 'rgba(255, 255, 255, 0.9)',
