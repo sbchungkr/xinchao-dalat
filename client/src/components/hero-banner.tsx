@@ -27,20 +27,22 @@ export function HeroBanner() {
   }, [nextSlide]);
 
   return (
-    <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-72 overflow-hidden -mt-[5px]">
-      <div 
-        className="flex transition-transform duration-500 ease-in-out h-full"
-        style={{ transform: `translateX(-${currentIndex * 100}%)` }}
-      >
-        {bannerImages.map((image, index) => (
-          <div key={index} className="w-full h-full flex-shrink-0">
-            <img 
-              src={image.src} 
-              alt={image.alt} 
-              className="w-full h-full object-cover"
-            />
-          </div>
-        ))}
+    <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-72 px-2 sm:px-3 md:px-4 lg:px-6 -mt-[5px]">
+      <div className="relative w-full h-full overflow-hidden rounded-xl">
+        <div 
+          className="flex transition-transform duration-500 ease-in-out h-full"
+          style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+        >
+          {bannerImages.map((image, index) => (
+            <div key={index} className="w-full h-full flex-shrink-0">
+              <img 
+                src={image.src} 
+                alt={image.alt} 
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
