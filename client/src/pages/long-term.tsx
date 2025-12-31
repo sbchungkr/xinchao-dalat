@@ -282,7 +282,7 @@ export default function LongTerm() {
                     data-testid={`button-favorite-${category.id}`}
                   >
                     <Heart 
-                      className={`w-5 h-5 ${isFavorite ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
+                      className={`w-4 h-4 ${isFavorite ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
                       strokeWidth={1.5}
                     />
                   </button>
@@ -292,9 +292,9 @@ export default function LongTerm() {
                     data-testid={`button-chevron-${category.id}`}
                   >
                     {isExpanded ? (
-                      <ChevronUp className="w-5 h-5 text-[#999999]" />
+                      <ChevronUp className="w-4 h-4 text-[#999999]" />
                     ) : (
-                      <ChevronDown className="w-5 h-5 text-[#999999]" />
+                      <ChevronDown className="w-4 h-4 text-[#999999]" />
                     )}
                   </button>
                 </div>
