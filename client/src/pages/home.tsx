@@ -156,10 +156,10 @@ export default function Home() {
       <HeroBanner />
 
       {/* Extended header color bar that overlaps cards */}
-      <div className="h-8" style={{ backgroundColor: primaryColor }} />
+      <div className="h-8 -mt-[1px]" style={{ backgroundColor: primaryColor }} />
 
       {/* Dashboard Cards Grid - pulled up to overlap colored bar */}
-      <main className="px-2 sm:px-3 md:px-4 lg:px-6 py-4 max-w-6xl mx-auto -mt-6 lg:-mt-6 relative z-10">
+      <main className="px-2 sm:px-3 md:px-4 lg:px-6 py-4 max-w-6xl mx-auto -mt-7 lg:-mt-7 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5" data-testid="dashboard-grid">
           {dashboardCards.map((card) => (
             <DashboardCard
