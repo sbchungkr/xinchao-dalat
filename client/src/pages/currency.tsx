@@ -215,32 +215,32 @@ export default function Currency() {
               {liveRates.map((rate) => (
                 <div 
                   key={rate.id} 
-                  className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm"
+                  className="bg-white dark:bg-[#1A1A1A] rounded-xl p-2 shadow-sm"
                   data-testid={`live-rate-${rate.id}`}
                 >
-                  <div className="flex items-center gap-2 mb-3">
+                  <div className="flex items-center gap-1.5 mb-1.5">
                     <div 
-                      className="w-8 h-8 rounded-lg flex items-center justify-center"
+                      className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0"
                       style={{ backgroundColor: `${primaryColor}20` }}
                     >
-                      <Store className="w-4 h-4" style={{ color: primaryColor }} />
+                      <Store className="w-3 h-3" style={{ color: primaryColor }} />
                     </div>
-                    <div className="flex-1">
-                      <div className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{rate.shopName}</div>
-                      <div className="flex items-center gap-1 text-xs text-[#999999]">
-                        <Calendar className="w-3 h-3" />
+                    <div className="flex-1 min-w-0">
+                      <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.shopName}</div>
+                      <div className="flex items-center gap-0.5 text-[10px] text-[#999999]">
+                        <Calendar className="w-2.5 h-2.5" />
                         <span>{rate.lastUpdated} 기준</span>
                       </div>
                     </div>
                   </div>
-                  <div className="space-y-2 pl-10">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-[#666666] dark:text-[#AAAAAA]">{rate.usdAmount}달러</span>
-                      <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">= {rate.usdToVnd}동</span>
+                  <div className="space-y-0.5 pl-7">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-xs text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.usdAmount}달러</span>
+                      <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= {rate.usdToVnd}동</span>
                     </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-[#666666] dark:text-[#AAAAAA]">{rate.krwAmount.toLocaleString()}원</span>
-                      <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">= {rate.krwToVnd}동</span>
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-xs text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.krwAmount.toLocaleString()}원</span>
+                      <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= {rate.krwToVnd}동</span>
                     </div>
                   </div>
                 </div>
