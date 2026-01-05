@@ -226,21 +226,21 @@ export default function Currency() {
                       <Store className="w-3 h-3" style={{ color: primaryColor }} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.shopName}</div>
+                      <div className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.shopName}</div>
                       <div className="flex items-center gap-0.5 text-[10px] text-[#999999]">
                         <Calendar className="w-2.5 h-2.5" />
                         <span>{rate.lastUpdated} 기준</span>
                       </div>
                     </div>
                   </div>
-                  <div className="space-y-0.5 pl-7">
+                  <div className="space-y-0.5 pl-0">
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-xs text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.usdAmount}달러</span>
-                      <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= {rate.usdToVnd}동</span>
+                      <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.usdAmount}달러</span>
+                      <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= {rate.usdToVnd}동</span>
                     </div>
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-xs text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.krwAmount.toLocaleString()}원</span>
-                      <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= {rate.krwToVnd}동</span>
+                      <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.krwAmount.toLocaleString()}원</span>
+                      <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= {rate.krwToVnd}동</span>
                     </div>
                   </div>
                 </div>
