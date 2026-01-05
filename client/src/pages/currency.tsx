@@ -215,15 +215,15 @@ export default function Currency() {
               {liveRates.map((rate) => (
                 <div 
                   key={rate.id} 
-                  className="bg-white dark:bg-[#1A1A1A] rounded-xl p-2 shadow-sm"
+                  className="bg-white dark:bg-[#1A1A1A] rounded-xl p-3 shadow-sm min-h-[110px] flex flex-col justify-between"
                   data-testid={`live-rate-${rate.id}`}
                 >
-                  <div className="flex items-center gap-1.5 mb-1.5">
+                  <div className="flex items-center gap-1.5 mb-2">
                     <div 
-                      className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0"
+                      className="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0"
                       style={{ backgroundColor: `${primaryColor}20` }}
                     >
-                      <Store className="w-3 h-3" style={{ color: primaryColor }} />
+                      <Store className="w-3.5 h-3.5" style={{ color: primaryColor }} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.shopName}</div>
@@ -233,7 +233,7 @@ export default function Currency() {
                       </div>
                     </div>
                   </div>
-                  <div className="space-y-0.5 pl-0">
+                  <div className="space-y-1 pl-0">
                     <div className="flex items-center justify-between gap-1">
                       <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.usdAmount}달러</span>
                       <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= {rate.usdToVnd}동</span>
