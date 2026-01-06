@@ -1,11 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Plane, Car, ClipboardCheck, Smartphone, Banknote, Lightbulb, MapPin, AlertTriangle, Wallet, ChevronDown } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { useSearch } from "wouter";
 
 export default function Airport() {
   const { primaryColor } = useTheme();
+  const searchString = useSearch();
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchString);
+    const sectionId = params.get("section");
+    if (sectionId) {
+      setExpandedSections([sectionId]);
+      setTimeout(() => {
+        const element = document.getElementById(`section-${sectionId}`);
+        if (element) {
+          const headerOffset = 80;
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+          window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+        }
+      }, 100);
+    }
+  }, [searchString]);
 
   const toggleSection = (sectionId: string) => {
     setExpandedSections(prev => 
@@ -49,6 +68,7 @@ export default function Airport() {
       <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto space-y-3">
         <div 
           className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
+          id="section-immigration"
           data-testid="section-immigration"
         >
           <button
@@ -92,6 +112,7 @@ export default function Airport() {
 
         <div 
           className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
+          id="section-usim"
           data-testid="section-usim"
         >
           <button
@@ -147,6 +168,7 @@ export default function Airport() {
 
         <div 
           className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
+          id="section-exchange"
           data-testid="section-exchange"
         >
           <button
@@ -184,6 +206,7 @@ export default function Airport() {
 
         <div 
           className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
+          id="section-transport"
           data-testid="section-transport"
         >
           <button
@@ -222,6 +245,7 @@ export default function Airport() {
 
         <div 
           className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
+          id="section-grab"
           data-testid="section-grab"
         >
           <button

@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { Search as SearchIcon, MapPin, Building2, X, Lightbulb, Crown, ChevronRight } from "lucide-react";
+import { Search as SearchIcon, MapPin, Building2, X, Lightbulb, Crown, ChevronRight, Banknote, Plane } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -8,12 +8,14 @@ import spotsData from "@/data/spots.json";
 import placesData from "@/data/places.json";
 import travelTipsData from "@/data/travel-tips.json";
 import premiumData from "@/data/premium-data.json";
+import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
+import { AIRPORT_SECTIONS } from "@/lib/airport-data";
 
 interface SearchResult {
   id: string;
   name: string;
   description: string;
-  type: "spot" | "place" | "tip" | "premium";
+  type: "spot" | "place" | "tip" | "premium" | "currency" | "airport";
   category?: string;
   sectionId?: string;
   itemIndex?: number;
@@ -126,6 +128,79 @@ export default function Search() {
       });
     });
 
+    EXCHANGE_LOCATIONS.forEach((location) => {
+      if (
+        location.name.toLowerCase().includes(searchTerm) ||
+        location.description.toLowerCase().includes(searchTerm) ||
+        searchTerm.includes("환전") ||
+        searchTerm.includes("환전소")
+      ) {
+        allResults.push({
+          id: `currency-location-${location.id}`,
+          name: location.name,
+          description: location.description,
+          type: "currency",
+          category: "환전소"
+        });
+      }
+    });
+
+    TRAVEL_CARDS.forEach((card) => {
+      if (
+        card.name.toLowerCase().includes(searchTerm) ||
+        card.description.toLowerCase().includes(searchTerm) ||
+        searchTerm.includes("atm") ||
+        searchTerm.includes("트래블카드") ||
+        searchTerm.includes("트래블로그")
+      ) {
+        allResults.push({
+          id: `currency-card-${card.id}`,
+          name: card.name.replace("\n", " "),
+          description: card.description,
+          type: "currency",
+          category: "트래블카드/ATM"
+        });
+      }
+    });
+
+    EXCHANGE_TIPS.forEach((tip, idx) => {
+      if (
+        tip.toLowerCase().includes(searchTerm) ||
+        searchTerm.includes("환전") ||
+        searchTerm.includes("환율")
+      ) {
+        allResults.push({
+          id: `currency-tip-${idx}`,
+          name: "환전 팁",
+          description: tip,
+          type: "currency",
+          category: "환전 팁"
+        });
+      }
+    });
+
+    AIRPORT_SECTIONS.forEach((section) => {
+      section.items.forEach((item, itemIndex) => {
+        if (
+          item.title.toLowerCase().includes(searchTerm) ||
+          item.content.toLowerCase().includes(searchTerm) ||
+          section.title.toLowerCase().includes(searchTerm) ||
+          searchTerm.includes("공항") ||
+          searchTerm.includes("입국")
+        ) {
+          allResults.push({
+            id: `airport-${section.id}-${itemIndex}`,
+            name: item.title,
+            description: item.content.substring(0, 100) + (item.content.length > 100 ? "..." : ""),
+            type: "airport",
+            category: section.title,
+            sectionId: section.id,
+            itemIndex: itemIndex
+          });
+        }
+      });
+    });
+
     return allResults.slice(0, 30);
   }, [query]);
 
@@ -140,6 +215,10 @@ export default function Search() {
       setLocation(`/travel-tips?section=${result.sectionId}&item=${result.itemIndex}`);
     } else if (result.type === "premium" && result.sectionId) {
       setLocation(`/premium?category=${result.sectionId}&item=${result.itemIndex}`);
+    } else if (result.type === "currency") {
+      setLocation("/currency");
+    } else if (result.type === "airport" && result.sectionId) {
+      setLocation(`/airport?section=${result.sectionId}`);
     }
   };
 
@@ -153,6 +232,10 @@ export default function Search() {
         return <Lightbulb className="w-5 h-5" style={{ color: "#F59E0B" }} />;
       case "premium":
         return <Crown className="w-5 h-5" style={{ color: "#8B5CF6" }} />;
+      case "currency":
+        return <Banknote className="w-5 h-5" style={{ color: "#10B981" }} />;
+      case "airport":
+        return <Plane className="w-5 h-5" style={{ color: "#3B82F6" }} />;
       default:
         return <MapPin className="w-5 h-5" style={{ color: primaryColor }} />;
     }
@@ -168,6 +251,10 @@ export default function Search() {
         return "여행팁";
       case "premium":
         return "프리미엄";
+      case "currency":
+        return "환전";
+      case "airport":
+        return "공항";
       default:
         return "";
     }
@@ -183,6 +270,10 @@ export default function Search() {
         return "#F59E0B";
       case "premium":
         return "#8B5CF6";
+      case "currency":
+        return "#10B981";
+      case "airport":
+        return "#3B82F6";
       default:
         return primaryColor;
     }
