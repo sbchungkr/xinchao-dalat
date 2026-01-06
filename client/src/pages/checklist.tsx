@@ -51,7 +51,7 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
   },
   {
     id: "3",
-    title: "현금/트래블 카드 준비",
+    title: "현금/트래블카드/GLN 준비",
     expandable: true,
     detailGroups: [
       { text: "시중은행에서 달러환전" },
