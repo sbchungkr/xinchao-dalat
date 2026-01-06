@@ -28,6 +28,7 @@ import PlaceDetail from "@/pages/place-detail";
 import Checklist from "@/pages/checklist";
 import Phrases from "@/pages/phrases";
 import TravelTips from "@/pages/travel-tips";
+import Premium from "@/pages/premium";
 import Weather from "@/pages/weather";
 import Currency from "@/pages/currency";
 import Airport from "@/pages/airport";
@@ -51,6 +52,7 @@ function Routes() {
       <Route path="/checklist" component={Checklist} />
       <Route path="/phrases" component={Phrases} />
       <Route path="/travel-tips" component={TravelTips} />
+      <Route path="/premium" component={Premium} />
       <Route path="/weather" component={Weather} />
       <Route path="/currency" component={Currency} />
       <Route path="/airport" component={Airport} />

@@ -1,9 +1,9 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Search as SearchIcon, MapPin, Building2, X, Lightbulb, Crown, ChevronRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import spotsData from "@/data/spots.json";
 import placesData from "@/data/places.json";
 import travelTipsData from "@/data/travel-tips.json";
@@ -21,8 +21,32 @@ interface SearchResult {
 
 export default function Search() {
   const { primaryColor } = useTheme();
-  const [query, setQuery] = useState("");
+  const searchString = useSearch();
   const [, setLocation] = useLocation();
+  
+  const initialQuery = useMemo(() => {
+    const params = new URLSearchParams(searchString);
+    return params.get("q") || "";
+  }, []);
+  
+  const [query, setQuery] = useState(initialQuery);
+  
+  useEffect(() => {
+    const params = new URLSearchParams(searchString);
+    const urlQuery = params.get("q") || "";
+    if (urlQuery !== query) {
+      setQuery(urlQuery);
+    }
+  }, [searchString]);
+  
+  const updateQuery = (newQuery: string) => {
+    setQuery(newQuery);
+    if (newQuery.trim()) {
+      window.history.replaceState(null, "", `/search?q=${encodeURIComponent(newQuery)}`);
+    } else {
+      window.history.replaceState(null, "", "/search");
+    }
+  };
 
   const results = useMemo(() => {
     if (!query.trim()) return [];
@@ -109,9 +133,9 @@ export default function Search() {
 
   const handleResultClick = (result: SearchResult) => {
     if (result.type === "spot") {
-      setLocation(`/spots`);
+      setLocation(`/spots/${result.id}`);
     } else if (result.type === "place") {
-      setLocation(`/places`);
+      setLocation(`/places/${result.id}`);
     } else if (result.type === "tip" && result.sectionId) {
       setLocation(`/travel-tips?section=${result.sectionId}&item=${result.itemIndex}`);
     } else if (result.type === "premium" && result.sectionId) {
@@ -179,13 +203,13 @@ export default function Search() {
             type="text"
             placeholder="관광지, 맛집, 여행팁 검색..."
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => updateQuery(e.target.value)}
             className="pl-10 pr-10 h-12 rounded-xl border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739]"
             data-testid="input-search"
           />
           {query && (
             <button
-              onClick={() => setQuery("")}
+              onClick={() => updateQuery("")}
               className="absolute right-3 top-1/2 -translate-y-1/2"
               data-testid="button-clear"
             >
@@ -205,7 +229,7 @@ export default function Search() {
               {popularSearches.map((term, idx) => (
                 <button
                   key={idx}
-                  onClick={() => setQuery(term)}
+                  onClick={() => updateQuery(term)}
                   className="px-4 py-2 rounded-full text-sm font-medium"
                   style={{ 
                     backgroundColor: `${primaryColor}15`,

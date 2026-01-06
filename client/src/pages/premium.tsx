@@ -1,0 +1,233 @@
+import { useState, useEffect } from "react";
+import { ChevronDown, ChevronUp, Crown, Heart } from "lucide-react";
+import { PageHeader } from "@/components/page-header";
+import { useTheme } from "@/components/theme-provider";
+import { useSearch } from "wouter";
+import premiumData from "@/data/premium-data.json";
+import * as LucideIcons from "lucide-react";
+
+interface SavedItem {
+  id: string;
+  name: string;
+  type: string;
+  category?: string;
+}
+
+export default function Premium() {
+  const { primaryColor } = useTheme();
+  const searchString = useSearch();
+  const [selectedFilter, setSelectedFilter] = useState("all");
+  const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
+  const [expandedItems, setExpandedItems] = useState<string[]>([]);
+  const [favorites, setFavorites] = useState<string[]>([]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchString);
+    const categoryId = params.get("category");
+    if (categoryId) {
+      setExpandedCategories([categoryId]);
+      setTimeout(() => {
+        const element = document.getElementById(`category-${categoryId}`);
+        if (element) {
+          const headerOffset = 120;
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+          window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+        }
+      }, 100);
+    }
+  }, [searchString]);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("savedItems");
+    if (saved) {
+      const items: SavedItem[] = JSON.parse(saved);
+      const premiumIds = items
+        .filter(item => item.type === "premium")
+        .map(item => item.id);
+      setFavorites(premiumIds);
+    }
+  }, []);
+
+  const toggleFavorite = (categoryId: string, categoryTitle: string) => {
+    const saved = localStorage.getItem("savedItems");
+    let items: SavedItem[] = saved ? JSON.parse(saved) : [];
+    
+    const exists = items.some(item => item.id === categoryId && item.type === "premium");
+    
+    if (exists) {
+      items = items.filter(item => !(item.id === categoryId && item.type === "premium"));
+      setFavorites(prev => prev.filter(id => id !== categoryId));
+    } else {
+      items.push({
+        id: categoryId,
+        name: categoryTitle,
+        type: "premium"
+      });
+      setFavorites(prev => [...prev, categoryId]);
+    }
+    
+    localStorage.setItem("savedItems", JSON.stringify(items));
+  };
+
+  const toggleCategory = (id: string) => {
+    setExpandedCategories(prev => 
+      prev.includes(id) ? prev.filter(s => s !== id) : [...prev, id]
+    );
+  };
+
+  const toggleItem = (id: string) => {
+    setExpandedItems(prev => 
+      prev.includes(id) ? prev.filter(s => s !== id) : [...prev, id]
+    );
+  };
+
+  const getIcon = (iconName: string) => {
+    const pascalCase = iconName
+      .split("-")
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join("");
+    const Icon = (LucideIcons as any)[pascalCase];
+    return Icon || LucideIcons.Crown;
+  };
+
+  const filteredCategories = selectedFilter === "all" 
+    ? premiumData.categories 
+    : premiumData.categories.filter(cat => cat.section === selectedFilter);
+
+  return (
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
+      <PageHeader 
+        title="프리미엄 가이드"
+        subtitle="다낭 여행 상세 정보"
+        icon={Crown}
+      />
+
+      <div className="px-4 py-2 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] overflow-x-auto">
+        <div className="flex gap-2 max-w-lg lg:max-w-4xl mx-auto">
+          {premiumData.sectionFilters.map((filter) => {
+            const Icon = getIcon(filter.icon);
+            const isSelected = selectedFilter === filter.id;
+            return (
+              <button
+                key={filter.id}
+                onClick={() => setSelectedFilter(filter.id)}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+                  isSelected 
+                    ? "text-white" 
+                    : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
+                }`}
+                style={isSelected ? { backgroundColor: primaryColor } : {}}
+                data-testid={`filter-${filter.id}`}
+              >
+                <Icon className="w-4 h-4" />
+                {filter.title}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
+        <div className="space-y-2">
+          {filteredCategories.map((category) => {
+            const Icon = getIcon(category.icon);
+            const isExpanded = expandedCategories.includes(category.id);
+            const isFavorite = favorites.includes(category.id);
+
+            return (
+              <div
+                key={category.id}
+                id={`category-${category.id}`}
+                className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
+                data-testid={`category-${category.id}`}
+              >
+                <div className="flex items-center gap-3 px-4 py-3">
+                  <button
+                    onClick={() => toggleCategory(category.id)}
+                    className="flex items-center gap-3 flex-1 text-left"
+                    data-testid={`button-toggle-${category.id}`}
+                  >
+                    <div 
+                      className="w-10 h-10 rounded-xl flex items-center justify-center"
+                      style={{ backgroundColor: "#8B5CF615" }}
+                    >
+                      <Icon className="w-5 h-5" style={{ color: "#8B5CF6" }} />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                        {category.title}
+                      </h3>
+                      <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">
+                        {category.items?.length || 0}개 항목
+                      </p>
+                    </div>
+                  </button>
+                  <button
+                    onClick={() => toggleFavorite(category.id, category.title)}
+                    className="p-0.5"
+                    data-testid={`button-favorite-${category.id}`}
+                  >
+                    <Heart 
+                      className={`w-4 h-4 ${isFavorite ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
+                      strokeWidth={1.5}
+                    />
+                  </button>
+                  <button
+                    onClick={() => toggleCategory(category.id)}
+                    className="p-0.5"
+                    data-testid={`button-chevron-${category.id}`}
+                  >
+                    {isExpanded ? (
+                      <ChevronUp className="w-4 h-4 text-[#999999]" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 text-[#999999]" />
+                    )}
+                  </button>
+                </div>
+
+                {isExpanded && category.items && (
+                  <div className="border-t border-[#E0E0E0] dark:border-[#404244]">
+                    {category.items.map((item: any, idx: number) => {
+                      const itemId = `${category.id}-${idx}`;
+                      const isItemExpanded = expandedItems.includes(itemId);
+
+                      return (
+                        <button
+                          key={idx}
+                          onClick={() => toggleItem(itemId)}
+                          className={`w-full text-left px-4 py-3 ${
+                            idx < category.items!.length - 1 
+                              ? "border-b border-[#E0E0E0] dark:border-[#404244]" 
+                              : ""
+                          }`}
+                          data-testid={`item-${itemId}`}
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                              {item.title}
+                            </span>
+                            {isItemExpanded ? (
+                              <ChevronUp className="w-4 h-4 text-[#999999]" />
+                            ) : (
+                              <ChevronDown className="w-4 h-4 text-[#999999]" />
+                            )}
+                          </div>
+                          {isItemExpanded && (
+                            <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-2 whitespace-pre-line">
+                              {item.description}
+                            </p>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </main>
+    </div>
+  );
+}
