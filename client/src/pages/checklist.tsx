@@ -57,7 +57,8 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
       { text: "시중은행에서 달러환전" },
       { text: "5만원권 : 다낭 환전소에서 5만원권 → 베트남동으로 환전가능" },
       { text: "트래블카드 (하나 트래블로그, 신한 SOL 카드등) 사전발급" },
-      { text: "환전율은 달러 > 트래블카드 > 5만원권 순으로 좋음" }
+      { text: "환전율은 달러 > 트래블카드 > 5만원권 순으로 좋음" },
+      { text: "카드없이 QR로 결제시 GLN어플 설치후 계좌연동" }
     ],
   },
   {
@@ -290,9 +291,9 @@ export default function Checklist() {
                           <span className="text-sm text-[#666666] dark:text-[#AAAAAA]">{group.text}</span>
                         </div>
                       ) : (
-                        <div className="flex items-center gap-2 pl-7 py-1">
-                          <span className="text-[#999999]">•</span>
-                          <span className="text-sm text-[#666666] dark:text-[#AAAAAA]">{group.text}</span>
+                        <div className="flex items-start gap-2 pl-7 py-1">
+                          <span className="text-[#999999] leading-[1.4rem]">•</span>
+                          <span className="text-sm text-[#666666] dark:text-[#AAAAAA] leading-[1.4rem]">{group.text}</span>
                         </div>
                       )}
                       {group.links && group.links.length > 0 && (
