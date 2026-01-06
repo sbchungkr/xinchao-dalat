@@ -1,23 +1,28 @@
 import { useState, useMemo } from "react";
-import { Search as SearchIcon, MapPin, Building2, X } from "lucide-react";
+import { Search as SearchIcon, MapPin, Building2, X, Lightbulb, Crown, ChevronRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import spotsData from "@/data/spots.json";
 import placesData from "@/data/places.json";
+import travelTipsData from "@/data/travel-tips.json";
+import premiumData from "@/data/premium-data.json";
 
 interface SearchResult {
   id: string;
   name: string;
   description: string;
-  type: "spot" | "place";
+  type: "spot" | "place" | "tip" | "premium";
   category?: string;
+  sectionId?: string;
+  itemIndex?: number;
 }
 
 export default function Search() {
   const { primaryColor } = useTheme();
   const [query, setQuery] = useState("");
+  const [, setLocation] = useLocation();
 
   const results = useMemo(() => {
     if (!query.trim()) return [];
@@ -57,16 +62,113 @@ export default function Search() {
       }
     });
 
-    return allResults.slice(0, 20);
+    travelTipsData.sections.forEach((section) => {
+      section.items.forEach((item, itemIndex) => {
+        if (
+          item.title.toLowerCase().includes(searchTerm) ||
+          item.content.toLowerCase().includes(searchTerm) ||
+          section.title.toLowerCase().includes(searchTerm)
+        ) {
+          allResults.push({
+            id: `tip-${section.id}-${itemIndex}`,
+            name: item.title,
+            description: item.content.substring(0, 100) + (item.content.length > 100 ? "..." : ""),
+            type: "tip",
+            category: section.title,
+            sectionId: section.id,
+            itemIndex: itemIndex
+          });
+        }
+      });
+    });
+
+    premiumData.categories.forEach((category) => {
+      category.items.forEach((item, itemIndex) => {
+        if (
+          item.title.toLowerCase().includes(searchTerm) ||
+          item.description.toLowerCase().includes(searchTerm) ||
+          category.title.toLowerCase().includes(searchTerm)
+        ) {
+          allResults.push({
+            id: `premium-${category.id}-${itemIndex}`,
+            name: item.title,
+            description: item.description.substring(0, 100) + (item.description.length > 100 ? "..." : ""),
+            type: "premium",
+            category: category.title,
+            sectionId: category.id,
+            itemIndex: itemIndex
+          });
+        }
+      });
+    });
+
+    return allResults.slice(0, 30);
   }, [query]);
 
-  const popularSearches = ["해변", "커피", "마사지", "쌀국수", "야시장"];
+  const popularSearches = ["해변", "커피", "마사지", "쌀국수", "미슐랭", "환전", "그랩"];
+
+  const handleResultClick = (result: SearchResult) => {
+    if (result.type === "spot") {
+      setLocation(`/spots`);
+    } else if (result.type === "place") {
+      setLocation(`/places`);
+    } else if (result.type === "tip" && result.sectionId) {
+      setLocation(`/travel-tips?section=${result.sectionId}&item=${result.itemIndex}`);
+    } else if (result.type === "premium" && result.sectionId) {
+      setLocation(`/premium?category=${result.sectionId}&item=${result.itemIndex}`);
+    }
+  };
+
+  const getTypeIcon = (type: string) => {
+    switch (type) {
+      case "spot":
+        return <MapPin className="w-5 h-5" style={{ color: primaryColor }} />;
+      case "place":
+        return <Building2 className="w-5 h-5" style={{ color: primaryColor }} />;
+      case "tip":
+        return <Lightbulb className="w-5 h-5" style={{ color: "#F59E0B" }} />;
+      case "premium":
+        return <Crown className="w-5 h-5" style={{ color: "#8B5CF6" }} />;
+      default:
+        return <MapPin className="w-5 h-5" style={{ color: primaryColor }} />;
+    }
+  };
+
+  const getTypeLabel = (type: string) => {
+    switch (type) {
+      case "spot":
+        return "관광지";
+      case "place":
+        return "맛집";
+      case "tip":
+        return "여행팁";
+      case "premium":
+        return "프리미엄";
+      default:
+        return "";
+    }
+  };
+
+  const getTypeBgColor = (type: string) => {
+    switch (type) {
+      case "spot":
+        return primaryColor;
+      case "place":
+        return primaryColor;
+      case "tip":
+        return "#F59E0B";
+      case "premium":
+        return "#8B5CF6";
+      default:
+        return primaryColor;
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader 
         title="검색"
-        subtitle="관광지, 맛집, 장소 검색"
+        subtitle="관광지, 맛집, 여행팁, 프리미엄 정보 검색"
         icon={SearchIcon}
       />
 
@@ -75,7 +177,7 @@ export default function Search() {
           <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
           <Input
             type="text"
-            placeholder="관광지, 맛집, 장소 검색..."
+            placeholder="관광지, 맛집, 여행팁 검색..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="pl-10 pr-10 h-12 rounded-xl border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739]"
@@ -134,6 +236,20 @@ export default function Search() {
                   <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">추천 업소 보기</p>
                 </div>
               </Link>
+              <Link href="/travel-tips">
+                <div className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
+                  <Lightbulb className="w-6 h-6 mb-2" style={{ color: "#F59E0B" }} />
+                  <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">여행팁</p>
+                  <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">유용한 정보</p>
+                </div>
+              </Link>
+              <Link href="/premium">
+                <div className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
+                  <Crown className="w-6 h-6 mb-2" style={{ color: "#8B5CF6" }} />
+                  <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">프리미엄</p>
+                  <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">상세 가이드</p>
+                </div>
+              </Link>
             </div>
           </>
         ) : results.length === 0 ? (
@@ -154,33 +270,31 @@ export default function Search() {
             {results.map((result) => (
               <div
                 key={result.id}
-                className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] flex items-center gap-3"
+                onClick={() => handleResultClick(result)}
+                className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] flex items-center gap-3 cursor-pointer hover:shadow-md transition-shadow"
                 data-testid={`result-${result.id}`}
               >
                 <div 
-                  className="w-10 h-10 rounded-lg flex items-center justify-center"
-                  style={{ backgroundColor: `${primaryColor}15` }}
+                  className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                  style={{ backgroundColor: `${getTypeBgColor(result.type)}15` }}
                 >
-                  {result.type === "spot" ? (
-                    <MapPin className="w-5 h-5" style={{ color: primaryColor }} />
-                  ) : (
-                    <Building2 className="w-5 h-5" style={{ color: primaryColor }} />
-                  )}
+                  {getTypeIcon(result.type)}
                 </div>
-                <div className="flex-1">
-                  <h3 className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
                     {result.name}
                   </h3>
-                  <p className="text-xs text-[#666666] dark:text-[#BBBBBB] line-clamp-1">
+                  <p className="text-xs text-[#666666] dark:text-[#BBBBBB] line-clamp-2">
                     {result.description}
                   </p>
                   <span 
                     className="inline-block text-xs px-2 py-0.5 rounded-full text-white mt-1"
-                    style={{ backgroundColor: primaryColor }}
+                    style={{ backgroundColor: getTypeBgColor(result.type) }}
                   >
-                    {result.type === "spot" ? "관광지" : "맛집"} · {result.category}
+                    {getTypeLabel(result.type)} · {result.category}
                   </span>
                 </div>
+                <ChevronRight className="w-5 h-5 text-[#999999] flex-shrink-0" />
               </div>
             ))}
           </div>
