@@ -4,11 +4,9 @@ import { Menu, X, Search, Sun, Moon, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 
-const rotatingSubtitles = [
-  "신짜오 다낭",
-  "Xin Chao Da Nang",
-  "베트남 여행의 시작",
-  "다낭 완벽 가이드",
+const rotatingTitles = [
+  { main: "XinChao DaNang", sub: "신짜오 다낭" },
+  { main: "신짜오 다낭", sub: "XinChao DaNang" },
 ];
 
 const navItems = [
@@ -23,11 +21,11 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [location] = useLocation();
   const { theme, toggleTheme } = useTheme();
-  const [subtitleIndex, setSubtitleIndex] = useState(0);
+  const [titleIndex, setTitleIndex] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setSubtitleIndex((prev) => (prev + 1) % rotatingSubtitles.length);
+      setTitleIndex((prev) => (prev + 1) % rotatingTitles.length);
     }, 3000);
     return () => clearInterval(interval);
   }, []);
@@ -41,14 +39,14 @@ export function Header() {
               <MapPin className="w-4 h-4" />
             </div>
             <div className="flex flex-col min-w-[100px]">
-              <span className="text-sm font-bold leading-tight" data-testid="text-app-name">
-                XinChao DaNang
+              <span className="text-sm font-bold leading-tight transition-all duration-500" data-testid="text-app-name">
+                {rotatingTitles[titleIndex].main}
               </span>
               <span 
-                className="text-[10px] text-muted-foreground leading-tight transition-opacity duration-500"
+                className="text-[10px] text-muted-foreground leading-tight transition-all duration-500"
                 data-testid="text-app-subtitle"
               >
-                {rotatingSubtitles[subtitleIndex]}
+                {rotatingTitles[titleIndex].sub}
               </span>
             </div>
           </Link>
