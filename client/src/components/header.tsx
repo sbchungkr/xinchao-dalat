@@ -1,8 +1,15 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, Search, Sun, Moon, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
+
+const rotatingSubtitles = [
+  "신짜오 다낭",
+  "Xin Chao Da Nang",
+  "베트남 여행의 시작",
+  "다낭 완벽 가이드",
+];
 
 const navItems = [
   { href: "/", label: "홈" },
@@ -16,6 +23,14 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [location] = useLocation();
   const { theme, toggleTheme } = useTheme();
+  const [subtitleIndex, setSubtitleIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setSubtitleIndex((prev) => (prev + 1) % rotatingSubtitles.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
@@ -25,11 +40,16 @@ export function Header() {
             <div className="flex items-center justify-center w-8 h-8 rounded-md bg-primary text-primary-foreground">
               <MapPin className="w-4 h-4" />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col min-w-[100px]">
               <span className="text-sm font-bold leading-tight" data-testid="text-app-name">
-                Smart Tour Guide
+                XinChao DaNang
               </span>
-              <span className="text-[10px] text-muted-foreground leading-tight">DN 2.0</span>
+              <span 
+                className="text-[10px] text-muted-foreground leading-tight transition-opacity duration-500"
+                data-testid="text-app-subtitle"
+              >
+                {rotatingSubtitles[subtitleIndex]}
+              </span>
             </div>
           </Link>
 
