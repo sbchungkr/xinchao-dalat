@@ -565,16 +565,31 @@ export default function MyList() {
                               <button
                                 onClick={async (e) => {
                                   e.stopPropagation();
-                                  // Use GPS coordinates if available, fallback to address
-                                  const hasCoordinates = item.latitude && item.longitude;
-                                  const locationText = hasCoordinates 
-                                    ? `${item.latitude},${item.longitude}`
-                                    : item.address || `${item.name}, Da Nang, Vietnam`;
+                                  // Use Vietnamese address for Grab compatibility
+                                  let locationText = item.address || `${item.name}, Da Nang, Vietnam`;
+                                  
+                                  // Korean to Vietnamese/English address translations
+                                  const translations: Record<string, string> = {
+                                    '다낭': 'Da Nang',
+                                    '꽝남성': 'Quang Nam',
+                                    '호이안': 'Hoi An',
+                                    '거리 선착장': 'Pier',
+                                    '거리': 'Street',
+                                  };
+                                  
+                                  for (const [korean, vietnamese] of Object.entries(translations)) {
+                                    locationText = locationText.replace(new RegExp(korean, 'g'), vietnamese);
+                                  }
+                                  
+                                  // Ensure it ends with Vietnam if not already
+                                  if (!locationText.toLowerCase().includes('vietnam')) {
+                                    locationText += ', Vietnam';
+                                  }
                                   
                                   try {
                                     await navigator.clipboard.writeText(locationText);
                                     toast({
-                                      title: hasCoordinates ? "GPS 좌표가 복사되었습니다" : "주소가 복사되었습니다",
+                                      title: "주소가 복사되었습니다",
                                       description: "Grab 앱에서 목적지에 붙여넣기 하세요",
                                     });
                                     
