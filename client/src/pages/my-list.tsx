@@ -561,9 +561,10 @@ export default function MyList() {
                               <button
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  const destName = encodeURIComponent(item.name + " Da Nang Vietnam");
-                                  const grabDeepLink = `grab://open?screenType=BOOKING&dropOffName=${destName}`;
-                                  window.location.href = grabDeepLink;
+                                  const destName = encodeURIComponent(item.name + ", Da Nang, Vietnam");
+                                  // Use Google Maps directions - shows Grab as ride option on mobile
+                                  const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${destName}&travelmode=driving`;
+                                  window.open(googleMapsUrl, '_blank', 'noopener,noreferrer');
                                 }}
                                 className="flex-1 flex items-center justify-center py-1.5 rounded-lg bg-[#00B14F] text-white text-[10px] font-medium"
                                 data-testid={`button-grab-${item.id}`}

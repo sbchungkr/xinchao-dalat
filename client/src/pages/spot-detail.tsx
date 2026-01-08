@@ -73,11 +73,11 @@ export default function SpotDetail() {
     const destLng = spot.longitude;
     const destName = encodeURIComponent(spot.name);
     
-    // Grab app deep link URL format
-    const grabDeepLink = `grab://open?screenType=BOOKING&dropOffLatLng=${destLat},${destLng}&dropOffName=${destName}`;
+    // Use Google Maps directions - shows Grab as ride option on mobile
+    // This provides the best UX without Grab Partner API access
+    const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${destLat},${destLng}&destination_place_id=&travelmode=driving`;
     
-    // Try to open Grab app directly
-    window.location.href = grabDeepLink;
+    window.open(googleMapsUrl, '_blank', 'noopener,noreferrer');
   };
 
   const goBack = () => {

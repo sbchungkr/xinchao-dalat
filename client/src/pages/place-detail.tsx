@@ -96,10 +96,11 @@ export default function PlaceDetailPage() {
 
   const openGrab = () => {
     if (place) {
-      const destName = encodeURIComponent(place.name + " Da Nang Vietnam");
-      // Use name-based destination for Grab deep link
-      const grabDeepLink = `grab://open?screenType=BOOKING&dropOffName=${destName}`;
-      window.location.href = grabDeepLink;
+      const destName = encodeURIComponent(place.name + ", Da Nang, Vietnam");
+      // Use Google Maps directions - shows Grab as ride option on mobile
+      const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${destName}&travelmode=driving`;
+      
+      window.open(googleMapsUrl, '_blank', 'noopener,noreferrer');
     }
   };
 
