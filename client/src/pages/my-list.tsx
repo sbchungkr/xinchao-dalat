@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -90,6 +91,7 @@ const CUSTOM_CATEGORIES = [
 
 export default function MyList() {
   const { primaryColor } = useTheme();
+  const { toast } = useToast();
   const [, setLocation] = useLocation();
   const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
   const [memos, setMemos] = useState<Record<string, string>>({});
@@ -559,12 +561,28 @@ export default function MyList() {
                                 지도보기
                               </button>
                               <button
-                                onClick={(e) => {
+                                onClick={async (e) => {
                                   e.stopPropagation();
-                                  const destName = encodeURIComponent(item.name + ", Da Nang, Vietnam");
-                                  // Use Google Maps directions - shows Grab as ride option on mobile
-                                  const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${destName}&travelmode=driving`;
-                                  window.open(googleMapsUrl, '_blank', 'noopener,noreferrer');
+                                  const locationText = `${item.name}, Da Nang, Vietnam`;
+                                  
+                                  try {
+                                    await navigator.clipboard.writeText(locationText);
+                                    toast({
+                                      title: "주소가 복사되었습니다",
+                                      description: "Grab 앱에서 목적지에 붙여넣기 하세요",
+                                    });
+                                    
+                                    setTimeout(() => {
+                                      window.location.href = "grab://open";
+                                    }, 500);
+                                  } catch (err) {
+                                    // Clipboard failed - show address in toast for manual copying
+                                    toast({
+                                      title: "주소를 직접 복사해주세요",
+                                      description: locationText,
+                                      duration: 10000,
+                                    });
+                                  }
                                 }}
                                 className="flex-1 flex items-center justify-center py-1.5 rounded-lg bg-[#00B14F] text-white text-[10px] font-medium"
                                 data-testid={`button-grab-${item.id}`}

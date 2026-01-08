@@ -2,6 +2,7 @@ import { useParams, useLocation } from "wouter";
 import { useState, useEffect } from "react";
 import { ArrowLeft, Heart, CheckCircle, MapPin, Clock, Tag, Map, Lightbulb } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
+import { useToast } from "@/hooks/use-toast";
 import spotsData from "@/data/spots.json";
 import spotsDetailData from "@/data/spots-detail.json";
 import { getSpotImage } from "@/lib/spot-images";
@@ -25,6 +26,7 @@ export default function SpotDetail() {
   const params = useParams<{ id: string }>();
   const [, setLocation] = useLocation();
   const { primaryColor } = useTheme();
+  const { toast } = useToast();
   const spotId = params.id || "1";
   
   const spot = spotsDetail[spotId];
@@ -66,18 +68,30 @@ export default function SpotDetail() {
     }
   };
 
-  const openGrab = () => {
+  const openGrab = async () => {
     if (!spot) return;
     
-    const destLat = spot.latitude;
-    const destLng = spot.longitude;
-    const destName = encodeURIComponent(spot.name);
+    const locationText = `${spot.name}, Da Nang, Vietnam`;
     
-    // Use Google Maps directions - shows Grab as ride option on mobile
-    // This provides the best UX without Grab Partner API access
-    const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${destLat},${destLng}&destination_place_id=&travelmode=driving`;
-    
-    window.open(googleMapsUrl, '_blank', 'noopener,noreferrer');
+    try {
+      await navigator.clipboard.writeText(locationText);
+      toast({
+        title: "주소가 복사되었습니다",
+        description: "Grab 앱에서 목적지에 붙여넣기 하세요",
+      });
+      
+      // Open Grab app after short delay
+      setTimeout(() => {
+        window.location.href = "grab://open";
+      }, 500);
+    } catch (err) {
+      // Clipboard failed - show address in toast for manual copying, don't open Grab
+      toast({
+        title: "주소를 직접 복사해주세요",
+        description: locationText,
+        duration: 10000,
+      });
+    }
   };
 
   const goBack = () => {

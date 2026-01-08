@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useLocation } from "wouter";
 import { ArrowLeft, Heart, Check, MapPin, Clock, Phone, Globe, MessageSquare } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
+import { useToast } from "@/hooks/use-toast";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import placesDetailData from "@/data/places-detail.json";
 
@@ -44,6 +45,7 @@ export default function PlaceDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [, setLocation] = useLocation();
   const { primaryColor } = useTheme();
+  const { toast } = useToast();
   
   const [isFavorite, setIsFavorite] = useState(false);
   
@@ -94,13 +96,29 @@ export default function PlaceDetailPage() {
     window.open("https://open.kakao.com", '_blank', 'noopener,noreferrer');
   };
 
-  const openGrab = () => {
-    if (place) {
-      const destName = encodeURIComponent(place.name + ", Da Nang, Vietnam");
-      // Use Google Maps directions - shows Grab as ride option on mobile
-      const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${destName}&travelmode=driving`;
+  const openGrab = async () => {
+    if (!place) return;
+    
+    const locationText = `${place.name}, Da Nang, Vietnam`;
+    
+    try {
+      await navigator.clipboard.writeText(locationText);
+      toast({
+        title: "주소가 복사되었습니다",
+        description: "Grab 앱에서 목적지에 붙여넣기 하세요",
+      });
       
-      window.open(googleMapsUrl, '_blank', 'noopener,noreferrer');
+      // Open Grab app after short delay
+      setTimeout(() => {
+        window.location.href = "grab://open";
+      }, 500);
+    } catch (err) {
+      // Clipboard failed - show address in toast for manual copying, don't open Grab
+      toast({
+        title: "주소를 직접 복사해주세요",
+        description: locationText,
+        duration: 10000,
+      });
     }
   };
 
