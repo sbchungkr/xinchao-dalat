@@ -97,26 +97,30 @@ const dashboardCards = [
   }
 ];
 
+const rotatingTitles = [
+  { main: "XinChao DaNang", sub: "신짜오 다낭" },
+  { main: "신짜오 다낭", sub: "XinChao DaNang" },
+];
+
 export default function Home() {
   const { primaryColor } = useTheme();
   const [sloganIndex, setSloganIndex] = useState(0);
+  const [titleIndex, setTitleIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      // 1. 페이드아웃 시작 (800ms)
       setIsVisible(false);
       
-      // 2. 페이드아웃 완료 후 슬로건 변경
       setTimeout(() => {
         setSloganIndex((prev) => (prev + 1) % slogans.length);
+        setTitleIndex((prev) => (prev + 1) % rotatingTitles.length);
         
-        // 3. 약간의 딜레이 후 페이드인 시작 (800ms)
         setTimeout(() => {
           setIsVisible(true);
         }, 50);
       }, 800);
-    }, 5000 + 800 + 800); // 5초 표시 + 800ms 페이드아웃 + 800ms 페이드인
+    }, 5000 + 800 + 800);
     
     return () => clearInterval(interval);
   }, []);
@@ -129,9 +133,13 @@ export default function Home() {
           <Menu className="w-6 h-6" strokeWidth={3} />
         </Button>
         <div className="text-center">
-          <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center justify-center gap-1.5" data-testid="text-app-title">
+          <h1 
+            className="text-xl sm:text-2xl font-bold text-white flex items-center justify-center gap-1.5 transition-opacity duration-700 ease-in-out" 
+            style={{ opacity: isVisible ? 1 : 0 }}
+            data-testid="text-app-title"
+          >
             <Plane className="w-5 h-5 sm:w-6 sm:h-6" />
-            XinChao DaNang
+            {rotatingTitles[titleIndex].main}
           </h1>
           <p 
             className="italic transition-opacity duration-700 ease-in-out"
