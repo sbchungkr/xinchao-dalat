@@ -96,24 +96,10 @@ export default function PlaceDetailPage() {
 
   const openGrab = () => {
     if (place) {
-      const destinationName = encodeURIComponent(place.name + " Da Nang Vietnam");
-      
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          (position) => {
-            const { latitude, longitude } = position.coords;
-            const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&pickUpAddress=${latitude},${longitude}&dropOffAddress=${destinationName}`;
-            window.open(grabUrl, '_blank', 'noopener,noreferrer');
-          },
-          () => {
-            const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffAddress=${destinationName}`;
-            window.open(grabUrl, '_blank', 'noopener,noreferrer');
-          }
-        );
-      } else {
-        const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffAddress=${destinationName}`;
-        window.open(grabUrl, '_blank', 'noopener,noreferrer');
-      }
+      const destName = encodeURIComponent(place.name + " Da Nang Vietnam");
+      // Use name-based destination for Grab deep link
+      const grabDeepLink = `grab://open?screenType=BOOKING&dropOffName=${destName}`;
+      window.location.href = grabDeepLink;
     }
   };
 

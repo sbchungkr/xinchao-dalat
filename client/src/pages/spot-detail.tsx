@@ -69,30 +69,15 @@ export default function SpotDetail() {
   const openGrab = () => {
     if (!spot) return;
     
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const pickupLat = position.coords.latitude;
-          const pickupLng = position.coords.longitude;
-          const destLat = spot.latitude;
-          const destLng = spot.longitude;
-          
-          const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&pickUpLat=${pickupLat}&pickUpLng=${pickupLng}&dropOffLat=${destLat}&dropOffLng=${destLng}&dropOffName=${encodeURIComponent(spot.name)}`;
-          window.open(grabUrl, '_blank', 'noopener,noreferrer');
-        },
-        () => {
-          const destLat = spot.latitude;
-          const destLng = spot.longitude;
-          const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffLat=${destLat}&dropOffLng=${destLng}&dropOffName=${encodeURIComponent(spot.name)}`;
-          window.open(grabUrl, '_blank', 'noopener,noreferrer');
-        }
-      );
-    } else {
-      const destLat = spot.latitude;
-      const destLng = spot.longitude;
-      const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffLat=${destLat}&dropOffLng=${destLng}&dropOffName=${encodeURIComponent(spot.name)}`;
-      window.open(grabUrl, '_blank', 'noopener,noreferrer');
-    }
+    const destLat = spot.latitude;
+    const destLng = spot.longitude;
+    const destName = encodeURIComponent(spot.name);
+    
+    // Grab app deep link URL format
+    const grabDeepLink = `grab://open?screenType=BOOKING&dropOffLatLng=${destLat},${destLng}&dropOffName=${destName}`;
+    
+    // Try to open Grab app directly
+    window.location.href = grabDeepLink;
   };
 
   const goBack = () => {

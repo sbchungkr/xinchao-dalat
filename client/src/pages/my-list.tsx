@@ -561,23 +561,9 @@ export default function MyList() {
                               <button
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  if (navigator.geolocation) {
-                                    navigator.geolocation.getCurrentPosition(
-                                      (position) => {
-                                        const pickupLat = position.coords.latitude;
-                                        const pickupLng = position.coords.longitude;
-                                        const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&pickUpLat=${pickupLat}&pickUpLng=${pickupLng}&dropOffName=${encodeURIComponent(item.name)}`;
-                                        window.open(grabUrl, '_blank');
-                                      },
-                                      () => {
-                                        const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffName=${encodeURIComponent(item.name)}`;
-                                        window.open(grabUrl, '_blank');
-                                      }
-                                    );
-                                  } else {
-                                    const grabUrl = `https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffName=${encodeURIComponent(item.name)}`;
-                                    window.open(grabUrl, '_blank');
-                                  }
+                                  const destName = encodeURIComponent(item.name + " Da Nang Vietnam");
+                                  const grabDeepLink = `grab://open?screenType=BOOKING&dropOffName=${destName}`;
+                                  window.location.href = grabDeepLink;
                                 }}
                                 className="flex-1 flex items-center justify-center py-1.5 rounded-lg bg-[#00B14F] text-white text-[10px] font-medium"
                                 data-testid={`button-grab-${item.id}`}
