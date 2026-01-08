@@ -179,10 +179,16 @@ export default function SpotDetail() {
               <Lightbulb className="w-5 h-5" />
               Tip!
             </h2>
-            <div className="flex flex-col gap-2">
+            <div 
+              className="flex flex-col gap-2 p-4 rounded-xl"
+              style={{ backgroundColor: `${primaryColor}15` }}
+            >
               {spot.tip.split('.').filter(s => s.trim()).map((sentence, idx) => (
-                <div key={idx} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#666666] dark:bg-[#BBBBBB] flex-shrink-0" />
+                <div key={idx} className="flex items-start gap-2">
+                  <span 
+                    className="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2"
+                    style={{ backgroundColor: primaryColor }}
+                  />
                   <span className="text-[15px] text-[#666666] dark:text-[#BBBBBB] leading-[22px]">
                     {sentence.trim()}.
                   </span>
