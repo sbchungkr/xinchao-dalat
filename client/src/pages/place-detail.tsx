@@ -26,6 +26,8 @@ interface PlaceDetail {
   image: string;
   priceList?: PriceItem[];
   priceListTitle?: string;
+  latitude?: number;
+  longitude?: number;
 }
 
 const SAMPLE_IMAGES: Record<string, string> = {
@@ -75,7 +77,11 @@ export default function PlaceDetailPage() {
         name: place.name, 
         type: "restaurant", 
         category: place.category,
-        image: imageUrl
+        image: imageUrl,
+        address: place.address,
+        mapUrl: place.mapUrl,
+        latitude: place.latitude,
+        longitude: place.longitude
       });
     }
     
@@ -99,12 +105,16 @@ export default function PlaceDetailPage() {
   const openGrab = async () => {
     if (!place) return;
     
-    const locationText = `${place.name}, Da Nang, Vietnam`;
+    // Use GPS coordinates if available, fallback to address
+    const hasCoordinates = place.latitude && place.longitude;
+    const locationText = hasCoordinates 
+      ? `${place.latitude},${place.longitude}`
+      : place.address || `${place.name}, Da Nang, Vietnam`;
     
     try {
       await navigator.clipboard.writeText(locationText);
       toast({
-        title: "주소가 복사되었습니다",
+        title: hasCoordinates ? "GPS 좌표가 복사되었습니다" : "주소가 복사되었습니다",
         description: "Grab 앱에서 목적지에 붙여넣기 하세요",
       });
       
@@ -113,9 +123,9 @@ export default function PlaceDetailPage() {
         window.location.href = "grab://open";
       }, 500);
     } catch (err) {
-      // Clipboard failed - show address in toast for manual copying, don't open Grab
+      // Clipboard failed - show location in toast for manual copying, don't open Grab
       toast({
-        title: "주소를 직접 복사해주세요",
+        title: "직접 복사해주세요",
         description: locationText,
         duration: 10000,
       });
