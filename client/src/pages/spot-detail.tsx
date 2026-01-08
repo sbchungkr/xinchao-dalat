@@ -214,7 +214,12 @@ export default function SpotDetail() {
           <div className="flex items-start gap-3">
             <Tag className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
             <span className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-5 flex-1">
-              {spot.price}
+              {spot.price.split('\n').map((line, idx) => (
+                <span key={idx}>
+                  {line}
+                  {idx < spot.price.split('\n').length - 1 && <br />}
+                </span>
+              ))}
             </span>
           </div>
         </div>
