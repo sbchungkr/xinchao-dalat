@@ -174,16 +174,18 @@ export default function SpotDetail() {
         </div>
 
         {spot.tip && (
-          <div className="mb-5 p-4 rounded-xl bg-[#FFF9E6] dark:bg-[#3D3520] border border-[#FFE082] dark:border-[#665C30]">
-            <div className="flex items-start gap-2">
-              <Lightbulb className="w-5 h-5 flex-shrink-0 mt-0.5 text-[#F9A825]" />
-              <div>
-                <span className="text-sm font-bold text-[#F9A825]">Tip!</span>
-                <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1 leading-relaxed whitespace-pre-line">
-                  {spot.tip}
-                </p>
-              </div>
-            </div>
+          <div className="mb-5">
+            <h2 className="text-[22px] font-bold text-[#F9A825] mb-3 flex items-center gap-2">
+              <Lightbulb className="w-6 h-6" />
+              Tip!
+            </h2>
+            <p className="text-[15px] text-[#666666] dark:text-[#BBBBBB] leading-[22px]">
+              {spot.tip.split('.').filter(s => s.trim()).map((sentence, idx, arr) => (
+                <span key={idx}>
+                  {sentence.trim()}.{idx < arr.length - 1 && <br />}
+                </span>
+              ))}
+            </p>
           </div>
         )}
 
