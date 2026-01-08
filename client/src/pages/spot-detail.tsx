@@ -1,6 +1,6 @@
 import { useParams, useLocation } from "wouter";
 import { useState, useEffect } from "react";
-import { ArrowLeft, Heart, CheckCircle, MapPin, Clock, Tag, Map } from "lucide-react";
+import { ArrowLeft, Heart, CheckCircle, MapPin, Clock, Tag, Map, Lightbulb } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import spotsData from "@/data/spots.json";
 import spotsDetailData from "@/data/spots-detail.json";
@@ -10,6 +10,7 @@ interface SpotDetail {
   name: string;
   description: string;
   highlights: string[];
+  tip?: string;
   address: string;
   hours: string;
   price: string;
@@ -171,6 +172,20 @@ export default function SpotDetail() {
             ))}
           </div>
         </div>
+
+        {spot.tip && (
+          <div className="mb-5 p-4 rounded-xl bg-[#FFF9E6] dark:bg-[#3D3520] border border-[#FFE082] dark:border-[#665C30]">
+            <div className="flex items-start gap-2">
+              <Lightbulb className="w-5 h-5 flex-shrink-0 mt-0.5 text-[#F9A825]" />
+              <div>
+                <span className="text-sm font-bold text-[#F9A825]">Tip!</span>
+                <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1 leading-relaxed whitespace-pre-line">
+                  {spot.tip}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="flex flex-col gap-3">
           <div className="flex items-start gap-3">
