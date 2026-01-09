@@ -8,7 +8,6 @@ import {
   MapPin, 
   Building2,
   Lightbulb,
-  Users,
   Crown,
   AlertTriangle,
   Menu,
@@ -73,12 +72,6 @@ const dashboardCards = [
     subtitle: "교통/음식/쇼핑/문화 가이드",
     icon: Lightbulb,
     href: "/travel-tips"
-  },
-  {
-    title: "다낭 커뮤니티",
-    subtitle: "유튜브/카페/단톡방",
-    icon: Users,
-    href: "/community"
   },
   {
     title: "긴급상황 발생시",
