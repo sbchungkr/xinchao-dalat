@@ -51,7 +51,7 @@ export default function Premium() {
     }
   }, []);
 
-  const toggleFavorite = (categoryId: string, categoryTitle: string) => {
+  const toggleFavorite = (categoryId: string, categoryTitle: string, linkType?: string) => {
     const saved = localStorage.getItem("savedItems");
     let items: SavedItem[] = saved ? JSON.parse(saved) : [];
     
@@ -61,11 +61,15 @@ export default function Premium() {
       items = items.filter(item => !(item.id === categoryId && item.type === "premium"));
       setFavorites(prev => prev.filter(id => id !== categoryId));
     } else {
-      items.push({
+      const newItem: any = {
         id: categoryId,
         name: categoryTitle,
         type: "premium"
-      });
+      };
+      if (linkType) {
+        newItem.category = linkType;
+      }
+      items.push(newItem);
       setFavorites(prev => [...prev, categoryId]);
     }
     
@@ -166,7 +170,7 @@ export default function Premium() {
                     </div>
                   </button>
                   <button
-                    onClick={() => toggleFavorite(category.id, category.title)}
+                    onClick={() => toggleFavorite(category.id, category.title, (category as any).linkType)}
                     className="p-0.5"
                     data-testid={`button-favorite-${category.id}`}
                   >
