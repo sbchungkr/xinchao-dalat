@@ -1,8 +1,7 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import {
   Select,
@@ -41,6 +40,7 @@ import {
   CalendarDays,
   Pencil,
   CalendarRange,
+  Building2,
 } from "lucide-react";
 import templatesData from "@/data/itinerary-templates.json";
 import {
@@ -52,6 +52,7 @@ import {
   removeItemFromDay,
   updateItemInDay,
   updateItineraryName,
+  updateItineraryHotel,
   calculateTripDuration,
   findMatchingTemplate,
   formatDate,
@@ -102,12 +103,14 @@ export default function ItineraryPage() {
   const [selectedDayIndex, setSelectedDayIndex] = useState(1);
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [editingItem, setEditingItem] = useState<ItineraryItem | null>(null);
+  const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
   const [newItem, setNewItem] = useState({ time: "09:00", title: "", category: "관광", memo: "" });
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [editingName, setEditingName] = useState(false);
   const [tempName, setTempName] = useState("");
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const [editingHotel, setEditingHotel] = useState(false);
+  const [tempHotel, setTempHotel] = useState("");
 
   useEffect(() => {
     setItineraries(getAllItineraries());
@@ -178,6 +181,20 @@ export default function ItineraryPage() {
     toast({ title: "일정표 이름이 변경되었습니다" });
   };
 
+  const handleUpdateHotel = () => {
+    if (!selectedItinerary) return;
+    updateItineraryHotel(selectedItinerary.id, tempHotel.trim());
+    refreshItineraries();
+    setEditingHotel(false);
+    toast({ title: "호텔 정보가 저장되었습니다" });
+  };
+
+  const handleSlotClick = (slot: string) => {
+    setSelectedSlot(slot);
+    setNewItem({ ...newItem, time: slot });
+    setShowAddDialog(true);
+  };
+
   const handleAddItem = () => {
     if (!selectedItinerary || !newItem.title) {
       toast({ title: "일정 제목을 입력해주세요", variant: "destructive" });
@@ -185,6 +202,7 @@ export default function ItineraryPage() {
     }
     addItemToDay(selectedItinerary.id, selectedDayIndex, newItem);
     setNewItem({ time: "09:00", title: "", category: "관광", memo: "" });
+    setSelectedSlot(null);
     setShowAddDialog(false);
     refreshItineraries();
     toast({ title: "일정이 추가되었습니다" });
@@ -312,13 +330,27 @@ export default function ItineraryPage() {
       <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
         <PageHeader 
           title="전체 일정 보기"
-          subtitle={selectedItinerary.name}
+          subtitle={`${selectedItinerary.nights}박 ${selectedItinerary.days}일`}
           onBack={() => setView("detail")}
         />
         
         <div className="overflow-hidden">
           <ScrollArea className="w-full" type="always">
             <div className="min-w-max">
+              {selectedItinerary.hotelName && (
+                <div className="flex sticky top-0 z-30 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244]">
+                  <div className="w-16 flex-shrink-0 p-2 border-r border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739] flex items-center justify-center">
+                    <Building2 className="w-4 h-4" style={{ color: primaryColor }} />
+                  </div>
+                  <div className="flex-1 p-2 flex items-center gap-2">
+                    <Hotel className="w-4 h-4" style={{ color: primaryColor }} />
+                    <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
+                      {selectedItinerary.hotelName}
+                    </span>
+                  </div>
+                </div>
+              )}
+              
               <div className="flex sticky top-0 z-20 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244]">
                 <div className="w-16 flex-shrink-0 p-2 border-r border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739]">
                   <span className="text-xs font-semibold text-[#666666] dark:text-[#BBBBBB]">시간</span>
@@ -398,22 +430,25 @@ export default function ItineraryPage() {
     return (
       <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
         <PageHeader 
-          title={selectedItinerary.name}
-          subtitle={`${selectedItinerary.nights}박 ${selectedItinerary.days}일`}
+          title={`${selectedItinerary.nights}박 ${selectedItinerary.days}일`}
+          subtitle={selectedItinerary.startDate && selectedItinerary.endDate 
+            ? `${formatDate(selectedItinerary.startDate)} ~ ${formatDate(selectedItinerary.endDate)}`
+            : "다낭 여행"
+          }
           onBack={() => {
             setView("list");
             setSelectedItinerary(null);
           }}
         />
         
-        <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
-          <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3 space-y-3">
+          <div className="flex items-center justify-between gap-2">
             {editingName ? (
               <div className="flex items-center gap-2 flex-1">
                 <Input
                   value={tempName}
                   onChange={(e) => setTempName(e.target.value)}
-                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none text-sm h-8"
+                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none text-sm h-8 flex-1"
                   autoFocus
                 />
                 <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => setEditingName(false)}>
@@ -424,36 +459,66 @@ export default function ItineraryPage() {
                 </Button>
               </div>
             ) : (
-              <button 
-                className="flex items-center gap-1 text-sm text-[#666666] dark:text-[#BBBBBB]"
-                onClick={() => { setTempName(selectedItinerary.name); setEditingName(true); }}
-              >
-                <Pencil className="w-3 h-3" />
-                이름 수정
-              </button>
+              <>
+                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex-1 truncate">
+                  {selectedItinerary.name}
+                </h2>
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  className="gap-1 text-[#666666] dark:text-[#BBBBBB]"
+                  onClick={() => { setTempName(selectedItinerary.name); setEditingName(true); }}
+                >
+                  <Pencil className="w-3 h-3" />
+                  수정
+                </Button>
+              </>
             )}
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-1"
-              onClick={() => setView("overview")}
-              data-testid="button-overview"
-            >
-              <Grid3X3 className="w-4 h-4" />
-              전체보기
-            </Button>
           </div>
           
-          {selectedItinerary.startDate && selectedItinerary.endDate && (
-            <div className="flex items-center gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
-              <CalendarDays className="w-4 h-4" style={{ color: primaryColor }} />
-              <span>{formatDate(selectedItinerary.startDate)} ~ {formatDate(selectedItinerary.endDate)}</span>
-            </div>
-          )}
+          <div className="flex items-center gap-2 p-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
+            <Building2 className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
+            {editingHotel ? (
+              <div className="flex items-center gap-2 flex-1">
+                <Input
+                  value={tempHotel}
+                  onChange={(e) => setTempHotel(e.target.value)}
+                  placeholder="숙소 이름을 입력하세요"
+                  className="bg-white dark:bg-[#2A2C2E] border-none text-sm h-7 flex-1"
+                  autoFocus
+                />
+                <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => setEditingHotel(false)}>
+                  <X className="w-3 h-3" />
+                </Button>
+                <Button size="icon" className="h-7 w-7" style={{ backgroundColor: primaryColor }} onClick={handleUpdateHotel}>
+                  <Check className="w-3 h-3 text-white" />
+                </Button>
+              </div>
+            ) : (
+              <button 
+                className="flex-1 text-left text-sm"
+                onClick={() => { setTempHotel(selectedItinerary.hotelName || ""); setEditingHotel(true); }}
+              >
+                {selectedItinerary.hotelName ? (
+                  <span className="text-[#1A1A1A] dark:text-[#ECEDEE]">{selectedItinerary.hotelName}</span>
+                ) : (
+                  <span className="text-[#999999]">숙소 이름을 입력하세요</span>
+                )}
+              </button>
+            )}
+          </div>
         </div>
         
         <div className="sticky top-[60px] z-30 bg-[#F8F9FA] dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#404244]">
           <div className="flex overflow-x-auto px-4 py-2 gap-2 no-scrollbar">
+            <button
+              onClick={() => setView("overview")}
+              className="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-[#2A2C2E] text-[#666666] dark:text-[#BBBBBB] flex items-center gap-1"
+              data-testid="button-overview"
+            >
+              <Grid3X3 className="w-3 h-3" />
+              전체
+            </button>
             {selectedItinerary.days_data.map((day) => (
               <button
                 key={day.dayIndex}
@@ -477,27 +542,15 @@ export default function ItineraryPage() {
 
         <main className="px-4 py-4 max-w-lg lg:max-w-2xl mx-auto">
           {currentDay && (
-            <div className="mb-4 flex items-center justify-between">
-              <div>
-                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                  {currentDay.title}
-                </h2>
-                {currentDay.date && (
-                  <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-                    {formatDate(currentDay.date)}
-                  </p>
-                )}
-              </div>
-              <Button
-                size="sm"
-                className="gap-1"
-                style={{ backgroundColor: primaryColor }}
-                onClick={() => setShowAddDialog(true)}
-                data-testid="button-add-item"
-              >
-                <Plus className="w-4 h-4" />
-                일정 추가
-              </Button>
+            <div className="mb-4">
+              <h3 className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                {currentDay.title}
+              </h3>
+              {currentDay.date && (
+                <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
+                  {formatDate(currentDay.date)}
+                </p>
+              )}
             </div>
           )}
 
@@ -509,16 +562,30 @@ export default function ItineraryPage() {
               return (
                 <div 
                   key={slot}
-                  className={`flex border-b border-[#F0F0F0] dark:border-[#404244] last:border-b-0 ${
-                    hasItems ? "" : "opacity-40"
-                  }`}
+                  className="flex border-b border-[#F0F0F0] dark:border-[#404244] last:border-b-0"
                 >
-                  <div className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] flex items-start justify-center">
+                  <button
+                    onClick={() => handleSlotClick(slot)}
+                    className={`w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] flex items-start justify-center hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors ${
+                      hasItems ? "" : "opacity-50"
+                    }`}
+                  >
                     <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
                       {slot}
                     </span>
-                  </div>
-                  <div className="flex-1 min-h-[40px] p-1">
+                  </button>
+                  <button
+                    onClick={() => hasItems ? null : handleSlotClick(slot)}
+                    className={`flex-1 min-h-[40px] p-1 text-left ${
+                      hasItems ? "" : "hover:bg-[#F8F9FA] dark:hover:bg-[#353739] transition-colors"
+                    }`}
+                    disabled={hasItems}
+                  >
+                    {items.length === 0 && (
+                      <div className="h-full flex items-center justify-center text-xs text-[#CCCCCC] dark:text-[#555555]">
+                        + 일정 추가
+                      </div>
+                    )}
                     {items.map((item) => {
                       const Icon = getCategoryIcon(item.category);
                       const color = getCategoryColor(item.category);
@@ -526,7 +593,7 @@ export default function ItineraryPage() {
 
                       if (isEditing) {
                         return (
-                          <div key={item.id} className="p-2 space-y-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
+                          <div key={item.id} className="p-2 space-y-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg" onClick={(e) => e.stopPropagation()}>
                             <div className="flex gap-2">
                               <Input
                                 type="time"
@@ -576,7 +643,8 @@ export default function ItineraryPage() {
                       return (
                         <div
                           key={item.id}
-                          className="flex items-center gap-2 p-1.5 rounded-lg group"
+                          onClick={(e) => { e.stopPropagation(); setEditingItem(item); }}
+                          className="flex items-center gap-2 p-1.5 rounded-lg group cursor-pointer hover:opacity-80"
                           style={{ backgroundColor: `${color}10` }}
                           data-testid={`item-${item.id}`}
                         >
@@ -600,17 +668,17 @@ export default function ItineraryPage() {
                             )}
                           </div>
                           <div className="flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => setEditingItem(item)}>
+                            <Button size="icon" variant="ghost" className="h-6 w-6" onClick={(e) => { e.stopPropagation(); setEditingItem(item); }}>
                               <Edit3 className="w-3 h-3 text-[#666666]" />
                             </Button>
-                            <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => handleRemoveItem(item.id)}>
+                            <Button size="icon" variant="ghost" className="h-6 w-6" onClick={(e) => { e.stopPropagation(); handleRemoveItem(item.id); }}>
                               <Trash2 className="w-3 h-3 text-red-500" />
                             </Button>
                           </div>
                         </div>
                       );
                     })}
-                  </div>
+                  </button>
                 </div>
               );
             })}

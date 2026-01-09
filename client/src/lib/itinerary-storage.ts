@@ -26,9 +26,18 @@ export interface UserItinerary {
   days: number;
   startDate?: string;
   endDate?: string;
+  hotelName?: string;
   createdAt: string;
   updatedAt: string;
   days_data: ItineraryDay[];
+}
+
+export function updateItineraryHotel(itineraryId: string, hotelName: string): void {
+  const itinerary = getItinerary(itineraryId);
+  if (!itinerary) return;
+  
+  itinerary.hotelName = hotelName;
+  saveItinerary(itinerary);
 }
 
 export function calculateTripDuration(startDate: string, endDate: string): { days: number; nights: number } {
