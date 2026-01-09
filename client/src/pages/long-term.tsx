@@ -5,12 +5,14 @@ import {
   PlusCircle, CreditCard, Wifi, ShoppingCart, Wrench, ShoppingBag,
   Scissors, Truck, Activity, Star, Music, Heart, FileText, File,
   Key, Briefcase, Shield, BookOpen, MessageCircle, Package, Users, UserCheck, Grid, Map,
-  ArrowLeft
+  ArrowLeft, Play
 } from "lucide-react";
 import { Link, useSearch, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 import premiumData from "@/data/premium-data.json";
+import naverCafeIcon from "@assets/image_1767018577026.png";
+import kakaoTalkIcon from "@assets/image_1767018483597.png";
 
 interface SavedItem {
   id: string;
@@ -36,6 +38,7 @@ interface Category {
   section: SectionType;
   isSpecialLink?: boolean;
   linkTo?: string;
+  linkType?: "youtube" | "naver" | "kakao";
 }
 
 const iconMap: Record<string, typeof Crown> = {
@@ -123,7 +126,7 @@ export default function LongTerm() {
     }
   }, []);
 
-  const toggleFavorite = (categoryId: string, categoryTitle: string) => {
+  const toggleFavorite = (categoryId: string, categoryTitle: string, linkType?: string) => {
     const saved = localStorage.getItem("savedItems");
     let items: SavedItem[] = saved ? JSON.parse(saved) : [];
     
@@ -133,11 +136,15 @@ export default function LongTerm() {
       items = items.filter(item => !(item.id === categoryId && item.type === "premium"));
       setFavorites(prev => prev.filter(id => id !== categoryId));
     } else {
-      items.push({
+      const newItem: any = {
         id: categoryId,
         name: categoryTitle,
         type: "premium"
-      });
+      };
+      if (linkType) {
+        newItem.category = linkType;
+      }
+      items.push(newItem);
       setFavorites(prev => [...prev, categoryId]);
     }
     
@@ -256,15 +263,25 @@ export default function LongTerm() {
                     className="flex items-center gap-3 flex-1 text-left"
                     data-testid={`button-toggle-${category.id}`}
                   >
-                    <div 
-                      className="w-10 h-10 rounded-xl flex items-center justify-center"
-                      style={{ backgroundColor: `${primaryColor}15` }}
-                    >
-                      <CategoryIcon 
-                        className="w-5 h-5" 
-                        style={{ color: primaryColor }} 
-                      />
-                    </div>
+                    {category.linkType === "youtube" ? (
+                      <div className="w-10 h-10 bg-[#FF0000] rounded-xl flex items-center justify-center">
+                        <Play className="w-5 h-5 text-white fill-white" />
+                      </div>
+                    ) : category.linkType === "naver" ? (
+                      <img src={naverCafeIcon} alt="Naver Cafe" className="w-10 h-10 rounded-xl object-cover" />
+                    ) : category.linkType === "kakao" ? (
+                      <img src={kakaoTalkIcon} alt="KakaoTalk" className="w-10 h-10 rounded-xl object-cover" />
+                    ) : (
+                      <div 
+                        className="w-10 h-10 rounded-xl flex items-center justify-center"
+                        style={{ backgroundColor: `${primaryColor}15` }}
+                      >
+                        <CategoryIcon 
+                          className="w-5 h-5" 
+                          style={{ color: primaryColor }} 
+                        />
+                      </div>
+                    )}
                     <div className="flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <h3 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
@@ -282,7 +299,7 @@ export default function LongTerm() {
                     </div>
                   </button>
                   <button
-                    onClick={() => toggleFavorite(category.id, category.title)}
+                    onClick={() => toggleFavorite(category.id, category.title, category.linkType)}
                     className="p-0.5"
                     data-testid={`button-favorite-${category.id}`}
                   >
