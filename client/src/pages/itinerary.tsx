@@ -720,7 +720,7 @@ export default function ItineraryPage() {
           <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
             {TIME_SLOTS.map((slot, slotIdx) => {
               const result = currentDay ? getItemAtSlot(currentDay.items, slotIdx) : null;
-              const SLOT_HEIGHT = 44;
+              const SLOT_HEIGHT = 64;
 
               if (result && result.isStart) {
                 const { item, span } = result;
