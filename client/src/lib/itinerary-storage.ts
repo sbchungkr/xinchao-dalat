@@ -15,6 +15,7 @@ export interface ItineraryDay {
   label: string;
   title: string;
   date?: string;
+  hotelName?: string;
   items: ItineraryItem[];
 }
 
@@ -26,18 +27,31 @@ export interface UserItinerary {
   days: number;
   startDate?: string;
   endDate?: string;
-  hotelName?: string;
   createdAt: string;
   updatedAt: string;
   days_data: ItineraryDay[];
 }
 
-export function updateItineraryHotel(itineraryId: string, hotelName: string): void {
+export function updateDayHotel(itineraryId: string, dayIndex: number, hotelName: string): void {
   const itinerary = getItinerary(itineraryId);
   if (!itinerary) return;
   
-  itinerary.hotelName = hotelName;
-  saveItinerary(itinerary);
+  const day = itinerary.days_data.find(d => d.dayIndex === dayIndex);
+  if (day) {
+    day.hotelName = hotelName;
+    saveItinerary(itinerary);
+  }
+}
+
+export function updateDayTitle(itineraryId: string, dayIndex: number, title: string): void {
+  const itinerary = getItinerary(itineraryId);
+  if (!itinerary) return;
+  
+  const day = itinerary.days_data.find(d => d.dayIndex === dayIndex);
+  if (day) {
+    day.title = title;
+    saveItinerary(itinerary);
+  }
 }
 
 export function calculateTripDuration(startDate: string, endDate: string): { days: number; nights: number } {

@@ -37,7 +37,6 @@ import {
   Check,
   X,
   Grid3X3,
-  CalendarDays,
   Pencil,
   CalendarRange,
   Building2,
@@ -52,12 +51,12 @@ import {
   removeItemFromDay,
   updateItemInDay,
   updateItineraryName,
-  updateItineraryHotel,
+  updateDayHotel,
+  updateDayTitle,
   calculateTripDuration,
   findMatchingTemplate,
   formatDate,
   TIME_SLOTS,
-  getItemsForSlot,
   type UserItinerary,
   type ItineraryItem,
 } from "@/lib/itinerary-storage";
@@ -94,6 +93,18 @@ function getCategoryColor(category: string) {
   return CATEGORY_COLORS[category] || "#666666";
 }
 
+function getSlotIndex(time: string): number {
+  const hour = parseInt(time.split(":")[0]);
+  return Math.max(0, hour - 6);
+}
+
+function getSlotSpan(startTime: string, endTime?: string): number {
+  if (!endTime) return 1;
+  const startHour = parseInt(startTime.split(":")[0]);
+  const endHour = parseInt(endTime.split(":")[0]);
+  return Math.max(1, endHour - startHour);
+}
+
 export default function ItineraryPage() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
@@ -104,13 +115,15 @@ export default function ItineraryPage() {
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [editingItem, setEditingItem] = useState<ItineraryItem | null>(null);
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
-  const [newItem, setNewItem] = useState({ time: "09:00", title: "", category: "관광", memo: "" });
+  const [newItem, setNewItem] = useState({ time: "09:00", endTime: "10:00", title: "", category: "관광", memo: "" });
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [editingName, setEditingName] = useState(false);
   const [tempName, setTempName] = useState("");
   const [editingHotel, setEditingHotel] = useState(false);
   const [tempHotel, setTempHotel] = useState("");
+  const [editingDayTitle, setEditingDayTitle] = useState(false);
+  const [tempDayTitle, setTempDayTitle] = useState("");
 
   useEffect(() => {
     setItineraries(getAllItineraries());
@@ -181,17 +194,27 @@ export default function ItineraryPage() {
     toast({ title: "일정표 이름이 변경되었습니다" });
   };
 
-  const handleUpdateHotel = () => {
+  const handleUpdateDayHotel = () => {
     if (!selectedItinerary) return;
-    updateItineraryHotel(selectedItinerary.id, tempHotel.trim());
+    updateDayHotel(selectedItinerary.id, selectedDayIndex, tempHotel.trim());
     refreshItineraries();
     setEditingHotel(false);
     toast({ title: "호텔 정보가 저장되었습니다" });
   };
 
+  const handleUpdateDayTitle = () => {
+    if (!selectedItinerary || !tempDayTitle.trim()) return;
+    updateDayTitle(selectedItinerary.id, selectedDayIndex, tempDayTitle.trim());
+    refreshItineraries();
+    setEditingDayTitle(false);
+    toast({ title: "일정 제목이 변경되었습니다" });
+  };
+
   const handleSlotClick = (slot: string) => {
+    const nextHour = parseInt(slot.split(":")[0]) + 1;
+    const endTimeStr = `${nextHour.toString().padStart(2, "0")}:00`;
     setSelectedSlot(slot);
-    setNewItem({ ...newItem, time: slot });
+    setNewItem({ time: slot, endTime: endTimeStr, title: "", category: "관광", memo: "" });
     setShowAddDialog(true);
   };
 
@@ -200,8 +223,14 @@ export default function ItineraryPage() {
       toast({ title: "일정 제목을 입력해주세요", variant: "destructive" });
       return;
     }
-    addItemToDay(selectedItinerary.id, selectedDayIndex, newItem);
-    setNewItem({ time: "09:00", title: "", category: "관광", memo: "" });
+    addItemToDay(selectedItinerary.id, selectedDayIndex, {
+      time: newItem.time,
+      endTime: newItem.endTime,
+      title: newItem.title,
+      category: newItem.category,
+      memo: newItem.memo,
+    });
+    setNewItem({ time: "09:00", endTime: "10:00", title: "", category: "관광", memo: "" });
     setSelectedSlot(null);
     setShowAddDialog(false);
     refreshItineraries();
@@ -225,6 +254,17 @@ export default function ItineraryPage() {
 
   const currentDay = selectedItinerary?.days_data.find(d => d.dayIndex === selectedDayIndex);
   const durationInfo = getDurationInfo();
+
+  const getItemAtSlot = (items: ItineraryItem[], slotIndex: number): { item: ItineraryItem; isStart: boolean; span: number } | null => {
+    for (const item of items) {
+      const itemStartIndex = getSlotIndex(item.time);
+      const itemSpan = getSlotSpan(item.time, item.endTime);
+      if (slotIndex >= itemStartIndex && slotIndex < itemStartIndex + itemSpan) {
+        return { item, isStart: slotIndex === itemStartIndex, span: itemSpan };
+      }
+    }
+    return null;
+  };
 
   if (view === "create") {
     return (
@@ -337,20 +377,6 @@ export default function ItineraryPage() {
         <div className="overflow-hidden">
           <ScrollArea className="w-full" type="always">
             <div className="min-w-max">
-              {selectedItinerary.hotelName && (
-                <div className="flex sticky top-0 z-30 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244]">
-                  <div className="w-16 flex-shrink-0 p-2 border-r border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739] flex items-center justify-center">
-                    <Building2 className="w-4 h-4" style={{ color: primaryColor }} />
-                  </div>
-                  <div className="flex-1 p-2 flex items-center gap-2">
-                    <Hotel className="w-4 h-4" style={{ color: primaryColor }} />
-                    <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
-                      {selectedItinerary.hotelName}
-                    </span>
-                  </div>
-                </div>
-              )}
-              
               <div className="flex sticky top-0 z-20 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244]">
                 <div className="w-16 flex-shrink-0 p-2 border-r border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739]">
                   <span className="text-xs font-semibold text-[#666666] dark:text-[#BBBBBB]">시간</span>
@@ -372,12 +398,18 @@ export default function ItineraryPage() {
                     <div className="text-xs text-[#999999] truncate mt-0.5">
                       {day.title}
                     </div>
+                    {day.hotelName && (
+                      <div className="text-[10px] text-[#666666] dark:text-[#BBBBBB] flex items-center justify-center gap-1 mt-1">
+                        <Building2 className="w-3 h-3" />
+                        <span className="truncate">{day.hotelName}</span>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
               
               <div className="bg-white dark:bg-[#2A2C2E]">
-                {TIME_SLOTS.map((slot) => (
+                {TIME_SLOTS.map((slot, slotIdx) => (
                   <div key={slot} className="flex border-b border-[#F0F0F0] dark:border-[#404244]">
                     <div className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739] flex items-start justify-center sticky left-0 z-10">
                       <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
@@ -385,34 +417,42 @@ export default function ItineraryPage() {
                       </span>
                     </div>
                     {selectedItinerary.days_data.map((day) => {
-                      const items = getItemsForSlot(day.items, slot);
+                      const result = getItemAtSlot(day.items, slotIdx);
+                      if (result && !result.isStart) {
+                        return null;
+                      }
+                      if (result && result.isStart) {
+                        const { item, span } = result;
+                        const Icon = getCategoryIcon(item.category);
+                        const color = getCategoryColor(item.category);
+                        return (
+                          <div 
+                            key={`${day.dayIndex}-${slot}`}
+                            className="w-36 flex-shrink-0 p-1 border-r border-[#F0F0F0] dark:border-[#404244]"
+                            style={{ height: `${span * 44}px` }}
+                          >
+                            <div
+                              className="h-full p-1.5 rounded-md flex flex-col"
+                              style={{ backgroundColor: `${color}20` }}
+                            >
+                              <div className="flex items-center gap-1">
+                                <Icon className="w-3 h-3 flex-shrink-0" style={{ color }} />
+                                <span className="text-[10px] font-medium" style={{ color }}>
+                                  {item.time}{item.endTime ? `~${item.endTime}` : ""}
+                                </span>
+                              </div>
+                              <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mt-0.5 line-clamp-2">
+                                {item.title}
+                              </p>
+                            </div>
+                          </div>
+                        );
+                      }
                       return (
                         <div 
                           key={`${day.dayIndex}-${slot}`}
                           className="w-36 flex-shrink-0 min-h-[44px] p-1 border-r border-[#F0F0F0] dark:border-[#404244]"
-                        >
-                          {items.map((item) => {
-                            const Icon = getCategoryIcon(item.category);
-                            const color = getCategoryColor(item.category);
-                            return (
-                              <div
-                                key={item.id}
-                                className="p-1.5 rounded-md mb-1 last:mb-0"
-                                style={{ backgroundColor: `${color}15` }}
-                              >
-                                <div className="flex items-center gap-1">
-                                  <Icon className="w-3 h-3 flex-shrink-0" style={{ color }} />
-                                  <span className="text-[10px] font-medium truncate" style={{ color }}>
-                                    {item.time}
-                                  </span>
-                                </div>
-                                <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE] truncate mt-0.5">
-                                  {item.title}
-                                </p>
-                              </div>
-                            );
-                          })}
-                        </div>
+                        />
                       );
                     })}
                   </div>
@@ -441,7 +481,7 @@ export default function ItineraryPage() {
           }}
         />
         
-        <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3 space-y-3">
+        <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
           <div className="flex items-center justify-between gap-2">
             {editingName ? (
               <div className="flex items-center gap-2 flex-1">
@@ -473,38 +513,6 @@ export default function ItineraryPage() {
                   수정
                 </Button>
               </>
-            )}
-          </div>
-          
-          <div className="flex items-center gap-2 p-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
-            <Building2 className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
-            {editingHotel ? (
-              <div className="flex items-center gap-2 flex-1">
-                <Input
-                  value={tempHotel}
-                  onChange={(e) => setTempHotel(e.target.value)}
-                  placeholder="숙소 이름을 입력하세요"
-                  className="bg-white dark:bg-[#2A2C2E] border-none text-sm h-7 flex-1"
-                  autoFocus
-                />
-                <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => setEditingHotel(false)}>
-                  <X className="w-3 h-3" />
-                </Button>
-                <Button size="icon" className="h-7 w-7" style={{ backgroundColor: primaryColor }} onClick={handleUpdateHotel}>
-                  <Check className="w-3 h-3 text-white" />
-                </Button>
-              </div>
-            ) : (
-              <button 
-                className="flex-1 text-left text-sm"
-                onClick={() => { setTempHotel(selectedItinerary.hotelName || ""); setEditingHotel(true); }}
-              >
-                {selectedItinerary.hotelName ? (
-                  <span className="text-[#1A1A1A] dark:text-[#ECEDEE]">{selectedItinerary.hotelName}</span>
-                ) : (
-                  <span className="text-[#999999]">숙소 이름을 입력하세요</span>
-                )}
-              </button>
             )}
           </div>
         </div>
@@ -542,127 +550,178 @@ export default function ItineraryPage() {
 
         <main className="px-4 py-4 max-w-lg lg:max-w-2xl mx-auto">
           {currentDay && (
-            <div className="mb-4">
-              <h3 className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                {currentDay.title}
-              </h3>
+            <div className="mb-4 space-y-2">
+              <div className="flex items-center gap-2">
+                {editingDayTitle ? (
+                  <div className="flex items-center gap-2 flex-1">
+                    <Input
+                      value={tempDayTitle}
+                      onChange={(e) => setTempDayTitle(e.target.value)}
+                      className="bg-[#F8F9FA] dark:bg-[#353739] border-none text-sm h-8 flex-1"
+                      autoFocus
+                    />
+                    <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => setEditingDayTitle(false)}>
+                      <X className="w-3 h-3" />
+                    </Button>
+                    <Button size="icon" className="h-7 w-7" style={{ backgroundColor: primaryColor }} onClick={handleUpdateDayTitle}>
+                      <Check className="w-3 h-3 text-white" />
+                    </Button>
+                  </div>
+                ) : (
+                  <>
+                    <h3 className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] flex-1">
+                      {currentDay.title}
+                    </h3>
+                    <Button 
+                      size="icon" 
+                      variant="ghost" 
+                      className="h-7 w-7"
+                      onClick={() => { setTempDayTitle(currentDay.title); setEditingDayTitle(true); }}
+                    >
+                      <Pencil className="w-3 h-3 text-[#666666]" />
+                    </Button>
+                  </>
+                )}
+              </div>
               {currentDay.date && (
                 <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
                   {formatDate(currentDay.date)}
                 </p>
               )}
+              
+              <div className="flex items-center gap-2 p-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
+                <Building2 className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
+                {editingHotel ? (
+                  <div className="flex items-center gap-2 flex-1">
+                    <Input
+                      value={tempHotel}
+                      onChange={(e) => setTempHotel(e.target.value)}
+                      placeholder="숙소 이름을 입력하세요"
+                      className="bg-white dark:bg-[#2A2C2E] border-none text-sm h-7 flex-1"
+                      autoFocus
+                    />
+                    <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => setEditingHotel(false)}>
+                      <X className="w-3 h-3" />
+                    </Button>
+                    <Button size="icon" className="h-7 w-7" style={{ backgroundColor: primaryColor }} onClick={handleUpdateDayHotel}>
+                      <Check className="w-3 h-3 text-white" />
+                    </Button>
+                  </div>
+                ) : (
+                  <button 
+                    className="flex-1 text-left text-sm"
+                    onClick={() => { setTempHotel(currentDay.hotelName || ""); setEditingHotel(true); }}
+                  >
+                    {currentDay.hotelName ? (
+                      <span className="text-[#1A1A1A] dark:text-[#ECEDEE]">{currentDay.hotelName}</span>
+                    ) : (
+                      <span className="text-[#999999]">오늘 숙소 입력</span>
+                    )}
+                  </button>
+                )}
+              </div>
             </div>
           )}
 
           <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
-            {TIME_SLOTS.map((slot) => {
-              const items = currentDay ? getItemsForSlot(currentDay.items, slot) : [];
-              const hasItems = items.length > 0;
+            {TIME_SLOTS.map((slot, slotIdx) => {
+              const result = currentDay ? getItemAtSlot(currentDay.items, slotIdx) : null;
+              
+              if (result && !result.isStart) {
+                return null;
+              }
 
-              return (
-                <div 
-                  key={slot}
-                  className="flex border-b border-[#F0F0F0] dark:border-[#404244] last:border-b-0"
-                >
-                  <button
-                    onClick={() => handleSlotClick(slot)}
-                    className={`w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] flex items-start justify-center hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors ${
-                      hasItems ? "" : "opacity-50"
-                    }`}
-                  >
-                    <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
-                      {slot}
-                    </span>
-                  </button>
-                  <button
-                    onClick={() => hasItems ? null : handleSlotClick(slot)}
-                    className={`flex-1 min-h-[40px] p-1 text-left ${
-                      hasItems ? "" : "hover:bg-[#F8F9FA] dark:hover:bg-[#353739] transition-colors"
-                    }`}
-                    disabled={hasItems}
-                  >
-                    {items.length === 0 && (
-                      <div className="h-full flex items-center justify-center text-xs text-[#CCCCCC] dark:text-[#555555]">
-                        + 일정 추가
-                      </div>
-                    )}
-                    {items.map((item) => {
-                      const Icon = getCategoryIcon(item.category);
-                      const color = getCategoryColor(item.category);
-                      const isEditing = editingItem?.id === item.id;
+              if (result && result.isStart) {
+                const { item, span } = result;
+                const Icon = getCategoryIcon(item.category);
+                const color = getCategoryColor(item.category);
+                const isEditing = editingItem?.id === item.id;
 
-                      if (isEditing) {
-                        return (
-                          <div key={item.id} className="p-2 space-y-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg" onClick={(e) => e.stopPropagation()}>
-                            <div className="flex gap-2">
-                              <Input
-                                type="time"
-                                value={editingItem.time}
-                                onChange={(e) => setEditingItem({ ...editingItem, time: e.target.value })}
-                                className="w-24 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
-                              />
-                              <Input
-                                value={editingItem.title}
-                                onChange={(e) => setEditingItem({ ...editingItem, title: e.target.value })}
-                                className="flex-1 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
-                              />
-                            </div>
-                            <div className="flex gap-2">
-                              <Select
-                                value={editingItem.category}
-                                onValueChange={(v) => setEditingItem({ ...editingItem, category: v })}
-                              >
-                                <SelectTrigger className="w-24 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8">
-                                  <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  {CATEGORIES.map(cat => (
-                                    <SelectItem key={cat} value={cat}>{cat}</SelectItem>
-                                  ))}
-                                </SelectContent>
-                              </Select>
-                              <Input
-                                value={editingItem.memo}
-                                onChange={(e) => setEditingItem({ ...editingItem, memo: e.target.value })}
-                                placeholder="메모"
-                                className="flex-1 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
-                              />
-                            </div>
-                            <div className="flex gap-2 justify-end">
-                              <Button size="sm" variant="ghost" onClick={() => setEditingItem(null)}>
-                                취소
-                              </Button>
-                              <Button size="sm" onClick={handleUpdateItem} style={{ backgroundColor: primaryColor }} className="text-white">
-                                저장
-                              </Button>
-                            </div>
+                return (
+                  <div 
+                    key={slot}
+                    className="flex border-b border-[#F0F0F0] dark:border-[#404244] last:border-b-0"
+                    style={{ minHeight: `${span * 44}px` }}
+                  >
+                    <button
+                      onClick={() => handleSlotClick(slot)}
+                      className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] flex items-start justify-center hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
+                    >
+                      <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
+                        {slot}
+                      </span>
+                    </button>
+                    <div className="flex-1 p-1">
+                      {isEditing ? (
+                        <div className="p-2 space-y-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg h-full">
+                          <div className="flex gap-2">
+                            <Input
+                              type="time"
+                              value={editingItem.time}
+                              onChange={(e) => setEditingItem({ ...editingItem, time: e.target.value })}
+                              className="w-24 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
+                            />
+                            <Input
+                              type="time"
+                              value={editingItem.endTime || ""}
+                              onChange={(e) => setEditingItem({ ...editingItem, endTime: e.target.value })}
+                              className="w-24 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
+                            />
                           </div>
-                        );
-                      }
-
-                      return (
+                          <Input
+                            value={editingItem.title}
+                            onChange={(e) => setEditingItem({ ...editingItem, title: e.target.value })}
+                            className="bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
+                          />
+                          <div className="flex gap-2">
+                            <Select
+                              value={editingItem.category}
+                              onValueChange={(v) => setEditingItem({ ...editingItem, category: v })}
+                            >
+                              <SelectTrigger className="w-24 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {CATEGORIES.map(cat => (
+                                  <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            <Input
+                              value={editingItem.memo}
+                              onChange={(e) => setEditingItem({ ...editingItem, memo: e.target.value })}
+                              placeholder="메모"
+                              className="flex-1 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
+                            />
+                          </div>
+                          <div className="flex gap-2 justify-end">
+                            <Button size="sm" variant="ghost" onClick={() => setEditingItem(null)}>
+                              취소
+                            </Button>
+                            <Button size="sm" onClick={handleUpdateItem} style={{ backgroundColor: primaryColor }} className="text-white">
+                              저장
+                            </Button>
+                          </div>
+                        </div>
+                      ) : (
                         <div
-                          key={item.id}
-                          onClick={(e) => { e.stopPropagation(); setEditingItem(item); }}
-                          className="flex items-center gap-2 p-1.5 rounded-lg group cursor-pointer hover:opacity-80"
-                          style={{ backgroundColor: `${color}10` }}
+                          onClick={() => setEditingItem(item)}
+                          className="h-full flex items-start gap-2 p-2 rounded-lg group cursor-pointer hover:opacity-80"
+                          style={{ backgroundColor: `${color}20` }}
                           data-testid={`item-${item.id}`}
                         >
                           <div 
-                            className="w-6 h-6 rounded flex items-center justify-center flex-shrink-0"
-                            style={{ backgroundColor: `${color}30` }}
+                            className="w-7 h-7 rounded flex items-center justify-center flex-shrink-0"
+                            style={{ backgroundColor: `${color}40` }}
                           >
-                            <Icon className="w-3.5 h-3.5" style={{ color }} />
+                            <Icon className="w-4 h-4" style={{ color }} />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-1">
-                              <span className="text-[10px] font-medium" style={{ color }}>{item.time}</span>
-                              <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
-                                {item.title}
-                              </span>
-                            </div>
+                            <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
+                              {item.title}
+                            </p>
                             {item.memo && (
-                              <p className="text-[10px] text-[#666666] dark:text-[#BBBBBB] truncate">
+                              <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate mt-0.5">
                                 {item.memo}
                               </p>
                             )}
@@ -676,9 +735,26 @@ export default function ItineraryPage() {
                             </Button>
                           </div>
                         </div>
-                      );
-                    })}
+                      )}
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <div 
+                  key={slot}
+                  className="flex border-b border-[#F0F0F0] dark:border-[#404244] last:border-b-0"
+                >
+                  <button
+                    onClick={() => handleSlotClick(slot)}
+                    className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] flex items-start justify-center hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors min-h-[44px]"
+                  >
+                    <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
+                      {slot}
+                    </span>
                   </button>
+                  <div className="flex-1 min-h-[44px]" />
                 </div>
               );
             })}
@@ -691,14 +767,25 @@ export default function ItineraryPage() {
               <DialogTitle>새 일정 추가</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
-              <div>
-                <label className="text-sm font-medium text-[#666666] mb-1 block">시간</label>
-                <Input
-                  type="time"
-                  value={newItem.time}
-                  onChange={(e) => setNewItem({ ...newItem, time: e.target.value })}
-                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
-                />
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="text-sm font-medium text-[#666666] mb-1 block">시작 시간</label>
+                  <Input
+                    type="time"
+                    value={newItem.time}
+                    onChange={(e) => setNewItem({ ...newItem, time: e.target.value })}
+                    className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium text-[#666666] mb-1 block">종료 시간</label>
+                  <Input
+                    type="time"
+                    value={newItem.endTime}
+                    onChange={(e) => setNewItem({ ...newItem, endTime: e.target.value })}
+                    className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                  />
+                </div>
               </div>
               <div>
                 <label className="text-sm font-medium text-[#666666] mb-1 block">일정 제목</label>
