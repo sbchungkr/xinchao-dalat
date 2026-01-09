@@ -25,9 +25,76 @@ export interface UserItinerary {
   nights: number;
   days: number;
   startDate?: string;
+  endDate?: string;
   createdAt: string;
   updatedAt: string;
   days_data: ItineraryDay[];
+}
+
+export function calculateTripDuration(startDate: string, endDate: string): { days: number; nights: number } {
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+  const diffTime = end.getTime() - start.getTime();
+  const days = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+  const nights = days - 1;
+  return { days, nights };
+}
+
+export function findMatchingTemplate(
+  templates: Array<{ id: string; nights: number; days: number }>,
+  targetDays: number
+): { id: string; nights: number; days: number } | null {
+  const exactMatch = templates.find(t => t.days === targetDays);
+  if (exactMatch) return exactMatch;
+  
+  const sortedTemplates = [...templates].sort((a, b) => a.days - b.days);
+  
+  const largerTemplate = sortedTemplates.find(t => t.days >= targetDays);
+  if (largerTemplate) return largerTemplate;
+  
+  return sortedTemplates[sortedTemplates.length - 1] || null;
+}
+
+export function createEmptyDaysData(days: number, startDate: string): ItineraryDay[] {
+  const daysData: ItineraryDay[] = [];
+  for (let i = 1; i <= days; i++) {
+    daysData.push({
+      dayIndex: i,
+      label: `Day ${i}`,
+      title: i === 1 ? "여행 시작" : i === days ? "여행 마지막 날" : `${i}일차`,
+      date: getDateForDay(startDate, i),
+      items: [],
+    });
+  }
+  return daysData;
+}
+
+export function adjustTemplateToDays(
+  templateDaysData: ItineraryDay[],
+  targetDays: number,
+  startDate: string
+): ItineraryDay[] {
+  const result: ItineraryDay[] = [];
+  
+  for (let i = 1; i <= targetDays; i++) {
+    const templateDay = templateDaysData.find(d => d.dayIndex === i);
+    if (templateDay) {
+      result.push({
+        ...JSON.parse(JSON.stringify(templateDay)),
+        date: getDateForDay(startDate, i),
+      });
+    } else {
+      result.push({
+        dayIndex: i,
+        label: `Day ${i}`,
+        title: `${i}일차`,
+        date: getDateForDay(startDate, i),
+        items: [],
+      });
+    }
+  }
+  
+  return result;
 }
 
 function generateId(): string {
@@ -112,24 +179,70 @@ export function saveItinerary(itinerary: UserItinerary): void {
 export function createItineraryFromTemplate(
   template: { id: string; title: string; nights: number; days: number; days_data: ItineraryDay[] },
   customName?: string,
-  startDate?: string
+  startDate?: string,
+  endDate?: string
 ): UserItinerary {
   const now = new Date().toISOString();
+  
+  let targetDays = template.days;
+  let targetNights = template.nights;
+  let daysData = JSON.parse(JSON.stringify(template.days_data));
+  
+  if (startDate && endDate) {
+    const duration = calculateTripDuration(startDate, endDate);
+    targetDays = duration.days;
+    targetNights = duration.nights;
+    daysData = adjustTemplateToDays(template.days_data, targetDays, startDate);
+  }
+  
   const itinerary: UserItinerary = {
     id: generateId(),
-    name: customName || `내 ${template.title}`,
+    name: customName || `${targetNights}박 ${targetDays}일 다낭 여행`,
     templateId: template.id,
-    nights: template.nights,
-    days: template.days,
+    nights: targetNights,
+    days: targetDays,
     startDate: startDate,
+    endDate: endDate,
     createdAt: now,
     updatedAt: now,
-    days_data: JSON.parse(JSON.stringify(template.days_data)),
+    days_data: daysData,
   };
   
   const finalItinerary = startDate ? updateItineraryDates(itinerary) : itinerary;
   saveItinerary(finalItinerary);
   return finalItinerary;
+}
+
+export function createItineraryFromDates(
+  startDate: string,
+  endDate: string,
+  templates: Array<{ id: string; title: string; nights: number; days: number; days_data: ItineraryDay[] }>,
+  customName?: string
+): UserItinerary {
+  const duration = calculateTripDuration(startDate, endDate);
+  const matchingTemplate = findMatchingTemplate(templates, duration.days);
+  
+  if (matchingTemplate) {
+    const fullTemplate = templates.find(t => t.id === matchingTemplate.id)!;
+    return createItineraryFromTemplate(fullTemplate, customName, startDate, endDate);
+  }
+  
+  const now = new Date().toISOString();
+  const itinerary: UserItinerary = {
+    id: generateId(),
+    name: customName || `${duration.nights}박 ${duration.days}일 다낭 여행`,
+    templateId: "custom",
+    nights: duration.nights,
+    days: duration.days,
+    startDate: startDate,
+    endDate: endDate,
+    createdAt: now,
+    updatedAt: now,
+    days_data: createEmptyDaysData(duration.days, startDate),
+  };
+  
+  saveItinerary(itinerary);
+  return itinerary;
 }
 
 export function updateItineraryStartDate(itineraryId: string, startDate: string): UserItinerary | undefined {

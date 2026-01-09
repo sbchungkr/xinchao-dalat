@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import {
   Select,
   SelectContent,
@@ -36,22 +37,23 @@ import {
   ChevronRight,
   Check,
   X,
-  List,
+  Grid3X3,
   CalendarDays,
   Pencil,
+  CalendarRange,
 } from "lucide-react";
 import templatesData from "@/data/itinerary-templates.json";
 import {
   getAllItineraries,
   getItinerary,
-  createItineraryFromTemplate,
+  createItineraryFromDates,
   deleteItinerary,
   addItemToDay,
   removeItemFromDay,
   updateItemInDay,
-  updateItineraryStartDate,
   updateItineraryName,
-  getAllItemsSorted,
+  calculateTripDuration,
+  findMatchingTemplate,
   formatDate,
   TIME_SLOTS,
   getItemsForSlot,
@@ -94,16 +96,18 @@ function getCategoryColor(category: string) {
 export default function ItineraryPage() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
-  const [view, setView] = useState<"list" | "detail" | "templates" | "overview">("list");
+  const [view, setView] = useState<"list" | "detail" | "create" | "overview">("list");
   const [itineraries, setItineraries] = useState<UserItinerary[]>([]);
   const [selectedItinerary, setSelectedItinerary] = useState<UserItinerary | null>(null);
   const [selectedDayIndex, setSelectedDayIndex] = useState(1);
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [editingItem, setEditingItem] = useState<ItineraryItem | null>(null);
   const [newItem, setNewItem] = useState({ time: "09:00", title: "", category: "관광", memo: "" });
-  const [newStartDate, setNewStartDate] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
   const [editingName, setEditingName] = useState(false);
   const [tempName, setTempName] = useState("");
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setItineraries(getAllItineraries());
@@ -117,17 +121,42 @@ export default function ItineraryPage() {
     }
   };
 
-  const handleCreateFromTemplate = (template: typeof templatesData.templates[0]) => {
-    if (!newStartDate) {
-      toast({ title: "여행 시작 날짜를 선택해주세요", variant: "destructive" });
+  const getDurationInfo = () => {
+    if (!startDate || !endDate) return null;
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    if (end < start) return null;
+    
+    const duration = calculateTripDuration(startDate, endDate);
+    const matchingTemplate = findMatchingTemplate(templatesData.templates, duration.days);
+    
+    return {
+      ...duration,
+      template: matchingTemplate,
+      templateName: matchingTemplate ? `${matchingTemplate.nights}박 ${matchingTemplate.days}일 샘플 일정 적용` : "빈 일정표로 시작",
+    };
+  };
+
+  const handleCreateItinerary = () => {
+    if (!startDate || !endDate) {
+      toast({ title: "여행 날짜를 선택해주세요", variant: "destructive" });
       return;
     }
-    const newItinerary = createItineraryFromTemplate(template, undefined, newStartDate);
+    
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    if (end < start) {
+      toast({ title: "종료 날짜는 시작 날짜 이후여야 합니다", variant: "destructive" });
+      return;
+    }
+    
+    const newItinerary = createItineraryFromDates(startDate, endDate, templatesData.templates);
     toast({ title: "일정표가 생성되었습니다" });
     setItineraries(getAllItineraries());
     setSelectedItinerary(newItinerary);
     setSelectedDayIndex(1);
-    setNewStartDate("");
+    setStartDate("");
+    setEndDate("");
     setView("detail");
   };
 
@@ -138,15 +167,6 @@ export default function ItineraryPage() {
     if (selectedItinerary?.id === id) {
       setSelectedItinerary(null);
       setView("list");
-    }
-  };
-
-  const handleUpdateStartDate = (date: string) => {
-    if (!selectedItinerary) return;
-    const updated = updateItineraryStartDate(selectedItinerary.id, date);
-    if (updated) {
-      setSelectedItinerary(updated);
-      toast({ title: "여행 날짜가 변경되었습니다" });
     }
   };
 
@@ -186,68 +206,101 @@ export default function ItineraryPage() {
   };
 
   const currentDay = selectedItinerary?.days_data.find(d => d.dayIndex === selectedDayIndex);
+  const durationInfo = getDurationInfo();
 
-  if (view === "templates") {
+  if (view === "create") {
     return (
       <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
         <PageHeader 
           title="새 일정표 만들기"
-          subtitle="템플릿 선택"
+          subtitle="여행 날짜 선택"
           onBack={() => setView("list")}
         />
         <main className="px-4 py-4 max-w-lg lg:max-w-2xl mx-auto space-y-4">
-          <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
-            <label className="block text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">
-              여행 시작 날짜 선택
-            </label>
-            <Input
-              type="date"
-              value={newStartDate}
-              onChange={(e) => setNewStartDate(e.target.value)}
-              className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
-              data-testid="input-start-date"
-            />
-            {newStartDate && (
-              <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mt-2">
-                선택한 날짜: {formatDate(newStartDate)}
-              </p>
+          <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] space-y-4">
+            <div className="flex items-center gap-2 mb-2">
+              <CalendarRange className="w-5 h-5" style={{ color: primaryColor }} />
+              <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">여행 기간 선택</h3>
+            </div>
+            
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-xs text-[#666666] dark:text-[#BBBBBB] mb-1 block">시작 날짜</label>
+                <Input
+                  type="date"
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                  data-testid="input-start-date"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-[#666666] dark:text-[#BBBBBB] mb-1 block">종료 날짜</label>
+                <Input
+                  type="date"
+                  value={endDate}
+                  onChange={(e) => setEndDate(e.target.value)}
+                  min={startDate}
+                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                  data-testid="input-end-date"
+                />
+              </div>
+            </div>
+
+            {durationInfo && (
+              <div 
+                className="p-3 rounded-xl"
+                style={{ backgroundColor: `${primaryColor}10` }}
+              >
+                <div className="flex items-center gap-2 mb-2">
+                  <Calendar className="w-4 h-4" style={{ color: primaryColor }} />
+                  <span className="font-semibold" style={{ color: primaryColor }}>
+                    {durationInfo.nights}박 {durationInfo.days}일 여행
+                  </span>
+                </div>
+                <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">
+                  {formatDate(startDate)} ~ {formatDate(endDate)}
+                </p>
+                <div className="mt-2 flex items-center gap-1">
+                  <Check className="w-3 h-3 text-green-500" />
+                  <span className="text-xs text-green-600 dark:text-green-400">
+                    {durationInfo.templateName}
+                  </span>
+                </div>
+              </div>
             )}
           </div>
 
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold text-[#666666] dark:text-[#BBBBBB] px-1">
-              템플릿 선택
-            </h3>
-            {templatesData.templates.map((template) => (
-              <button
-                key={template.id}
-                onClick={() => handleCreateFromTemplate(template)}
-                className={`w-full bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] text-left transition-all ${
-                  newStartDate ? "hover:shadow-md" : "opacity-60"
-                }`}
-                disabled={!newStartDate}
-                data-testid={`template-${template.id}`}
-              >
-                <div className="flex items-center gap-3">
-                  <div 
-                    className="w-12 h-12 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: `${primaryColor}15` }}
-                  >
-                    <Calendar className="w-6 h-6" style={{ color: primaryColor }} />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                      {template.title}
-                    </h3>
-                    <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-                      {template.description}
-                    </p>
-                    <Badge variant="secondary" className="text-[10px] mt-1">{template.nights}박 {template.days}일</Badge>
-                  </div>
-                  <ChevronRight className="w-5 h-5 text-[#999999]" />
+          <Button
+            className="w-full h-12 text-white font-semibold"
+            style={{ backgroundColor: primaryColor }}
+            disabled={!durationInfo}
+            onClick={handleCreateItinerary}
+            data-testid="button-create-itinerary"
+          >
+            <Plus className="w-5 h-5 mr-2" />
+            일정표 만들기
+          </Button>
+
+          <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
+            <h4 className="text-sm font-semibold text-[#666666] dark:text-[#BBBBBB] mb-3">
+              제공되는 샘플 일정
+            </h4>
+            <div className="space-y-2">
+              {templatesData.templates.map((template) => (
+                <div 
+                  key={template.id}
+                  className="flex items-center gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]"
+                >
+                  <Check className="w-3 h-3" style={{ color: primaryColor }} />
+                  <span>{template.nights}박 {template.days}일</span>
+                  <span className="text-xs">- {template.description}</span>
                 </div>
-              </button>
-            ))}
+              ))}
+            </div>
+            <p className="text-xs text-[#999999] mt-3">
+              * 선택한 기간에 맞는 샘플 일정이 자동으로 적용됩니다
+            </p>
           </div>
         </main>
       </div>
@@ -255,9 +308,6 @@ export default function ItineraryPage() {
   }
 
   if (view === "overview" && selectedItinerary) {
-    const allItems = getAllItemsSorted(selectedItinerary);
-    let currentDayIdx = 0;
-
     return (
       <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
         <PageHeader 
@@ -265,71 +315,81 @@ export default function ItineraryPage() {
           subtitle={selectedItinerary.name}
           onBack={() => setView("detail")}
         />
-        <main className="px-4 py-4 max-w-lg lg:max-w-2xl mx-auto">
-          <div className="space-y-2">
-            {allItems.map((item, index) => {
-              const showDayHeader = item.dayIndex !== currentDayIdx;
-              if (showDayHeader) currentDayIdx = item.dayIndex;
-              const dayData = selectedItinerary.days_data.find(d => d.dayIndex === item.dayIndex);
-              const Icon = getCategoryIcon(item.category);
-              const color = getCategoryColor(item.category);
-
-              return (
-                <div key={`${item.dayIndex}-${item.id}`}>
-                  {showDayHeader && (
-                    <div 
-                      className="py-2 px-3 rounded-lg mt-4 first:mt-0 mb-2"
-                      style={{ backgroundColor: `${primaryColor}15` }}
-                    >
-                      <div className="flex items-center gap-2">
-                        <CalendarDays className="w-4 h-4" style={{ color: primaryColor }} />
-                        <span className="font-semibold text-sm" style={{ color: primaryColor }}>
-                          Day {item.dayIndex}
-                        </span>
-                        {dayData?.date && (
-                          <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">
-                            {formatDate(dayData.date)}
-                          </span>
-                        )}
-                        <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">
-                          - {dayData?.title}
-                        </span>
-                      </div>
-                    </div>
-                  )}
-                  <div className="flex items-center gap-3 bg-white dark:bg-[#2A2C2E] rounded-xl px-3 py-2 shadow-[0px_1px_2px_rgba(0,0,0,0.05)]">
-                    <div className="w-14 text-center flex-shrink-0">
-                      <span className="text-xs font-medium" style={{ color }}>{item.time}</span>
-                    </div>
-                    <div 
-                      className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                      style={{ backgroundColor: `${color}20` }}
-                    >
-                      <Icon className="w-4 h-4" style={{ color }} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
-                        {item.title}
-                      </p>
-                      {item.memo && (
-                        <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate">
-                          {item.memo}
-                        </p>
-                      )}
-                    </div>
-                    <Badge 
-                      variant="secondary" 
-                      className="text-[10px] flex-shrink-0"
-                      style={{ backgroundColor: `${color}20`, color }}
-                    >
-                      {item.category}
-                    </Badge>
-                  </div>
+        
+        <div className="overflow-hidden">
+          <ScrollArea className="w-full" type="always">
+            <div className="min-w-max">
+              <div className="flex sticky top-0 z-20 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244]">
+                <div className="w-16 flex-shrink-0 p-2 border-r border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739]">
+                  <span className="text-xs font-semibold text-[#666666] dark:text-[#BBBBBB]">시간</span>
                 </div>
-              );
-            })}
-          </div>
-        </main>
+                {selectedItinerary.days_data.map((day) => (
+                  <div 
+                    key={day.dayIndex}
+                    className="w-36 flex-shrink-0 p-2 border-r border-[#E0E0E0] dark:border-[#404244] text-center"
+                    style={{ backgroundColor: `${primaryColor}10` }}
+                  >
+                    <div className="font-semibold text-sm" style={{ color: primaryColor }}>
+                      Day {day.dayIndex}
+                    </div>
+                    {day.date && (
+                      <div className="text-xs text-[#666666] dark:text-[#BBBBBB]">
+                        {formatDate(day.date)}
+                      </div>
+                    )}
+                    <div className="text-xs text-[#999999] truncate mt-0.5">
+                      {day.title}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="bg-white dark:bg-[#2A2C2E]">
+                {TIME_SLOTS.map((slot) => (
+                  <div key={slot} className="flex border-b border-[#F0F0F0] dark:border-[#404244]">
+                    <div className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739] flex items-start justify-center sticky left-0 z-10">
+                      <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
+                        {slot}
+                      </span>
+                    </div>
+                    {selectedItinerary.days_data.map((day) => {
+                      const items = getItemsForSlot(day.items, slot);
+                      return (
+                        <div 
+                          key={`${day.dayIndex}-${slot}`}
+                          className="w-36 flex-shrink-0 min-h-[44px] p-1 border-r border-[#F0F0F0] dark:border-[#404244]"
+                        >
+                          {items.map((item) => {
+                            const Icon = getCategoryIcon(item.category);
+                            const color = getCategoryColor(item.category);
+                            return (
+                              <div
+                                key={item.id}
+                                className="p-1.5 rounded-md mb-1 last:mb-0"
+                                style={{ backgroundColor: `${color}15` }}
+                              >
+                                <div className="flex items-center gap-1">
+                                  <Icon className="w-3 h-3 flex-shrink-0" style={{ color }} />
+                                  <span className="text-[10px] font-medium truncate" style={{ color }}>
+                                    {item.time}
+                                  </span>
+                                </div>
+                                <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE] truncate mt-0.5">
+                                  {item.title}
+                                </p>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <ScrollBar orientation="horizontal" />
+          </ScrollArea>
+        </div>
       </div>
     );
   }
@@ -379,21 +439,17 @@ export default function ItineraryPage() {
               onClick={() => setView("overview")}
               data-testid="button-overview"
             >
-              <List className="w-4 h-4" />
+              <Grid3X3 className="w-4 h-4" />
               전체보기
             </Button>
           </div>
           
-          <div className="flex items-center gap-2">
-            <CalendarDays className="w-4 h-4" style={{ color: primaryColor }} />
-            <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">여행 시작일:</span>
-            <Input
-              type="date"
-              value={selectedItinerary.startDate || ""}
-              onChange={(e) => handleUpdateStartDate(e.target.value)}
-              className="bg-[#F8F9FA] dark:bg-[#353739] border-none text-sm h-8 w-auto"
-            />
-          </div>
+          {selectedItinerary.startDate && selectedItinerary.endDate && (
+            <div className="flex items-center gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
+              <CalendarDays className="w-4 h-4" style={{ color: primaryColor }} />
+              <span>{formatDate(selectedItinerary.startDate)} ~ {formatDate(selectedItinerary.endDate)}</span>
+            </div>
+          )}
         </div>
         
         <div className="sticky top-[60px] z-30 bg-[#F8F9FA] dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#404244]">
@@ -641,7 +697,7 @@ export default function ItineraryPage() {
       
       <main className="px-4 py-4 max-w-lg lg:max-w-2xl mx-auto space-y-4">
         <button
-          onClick={() => setView("templates")}
+          onClick={() => setView("create")}
           className="w-full bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] flex items-center gap-3"
           style={{ borderLeft: `4px solid ${primaryColor}` }}
           data-testid="button-new-itinerary"
@@ -657,7 +713,7 @@ export default function ItineraryPage() {
               새 일정표 만들기
             </h3>
             <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-              샘플 템플릿으로 시작하기
+              여행 날짜를 선택하면 자동으로 일정 생성
             </p>
           </div>
           <ChevronRight className="w-5 h-5 text-[#999999]" />
@@ -722,7 +778,7 @@ export default function ItineraryPage() {
               아직 저장된 일정표가 없습니다
             </p>
             <p className="text-sm text-[#999999] mt-1">
-              샘플 템플릿으로 나만의 일정표를 만들어보세요
+              여행 날짜를 선택하면 자동으로 일정이 만들어져요
             </p>
           </div>
         )}
