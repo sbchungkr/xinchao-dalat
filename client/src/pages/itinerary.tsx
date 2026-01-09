@@ -409,49 +409,56 @@ export default function ItineraryPage() {
               </div>
               
               <div className="bg-white dark:bg-[#2A2C2E]">
-                {TIME_SLOTS.map((slot, slotIdx) => (
-                  <div key={slot} className="flex border-b border-[#F0F0F0] dark:border-[#404244]">
-                    <div className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739] flex items-start justify-center sticky left-0 z-10">
-                      <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
-                        {slot}
-                      </span>
-                    </div>
-                    {selectedItinerary.days_data.map((day) => {
-                      const result = getItemAtSlot(day.items, slotIdx);
-                      if (result && !result.isStart) {
-                        return null;
-                      }
-                      if (result && result.isStart) {
-                        const { item, span } = result;
-                        const Icon = getCategoryIcon(item.category);
-                        const color = getCategoryColor(item.category);
+                {TIME_SLOTS.map((slot, slotIdx) => {
+                  const SLOT_HEIGHT = 44;
+                  return (
+                    <div key={slot} className="flex border-b border-[#F0F0F0] dark:border-[#404244]" style={{ height: `${SLOT_HEIGHT}px` }}>
+                      <div className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739] flex items-start justify-center sticky left-0 z-10">
+                        <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
+                          {slot}
+                        </span>
+                      </div>
+                      {selectedItinerary.days_data.map((day) => {
+                        const result = getItemAtSlot(day.items, slotIdx);
+                        if (result && result.isStart) {
+                          const { item, span } = result;
+                          const Icon = getCategoryIcon(item.category);
+                          const color = getCategoryColor(item.category);
+                          return (
+                            <div 
+                              key={`${day.dayIndex}-${slot}`}
+                              className="w-36 flex-shrink-0 p-1 border-r border-[#F0F0F0] dark:border-[#404244] relative"
+                            >
+                              <div
+                                className="p-1.5 rounded-md flex items-start gap-1 absolute left-1 right-1 z-10"
+                                style={{ backgroundColor: `${color}30`, top: 0, height: `${span * SLOT_HEIGHT - 8}px` }}
+                              >
+                                <Icon className="w-3 h-3 flex-shrink-0 mt-0.5" style={{ color }} />
+                                <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-2">
+                                  {item.title}
+                                </p>
+                              </div>
+                            </div>
+                          );
+                        }
+                        if (result && !result.isStart) {
+                          return (
+                            <div 
+                              key={`${day.dayIndex}-${slot}`}
+                              className="w-36 flex-shrink-0 p-1 border-r border-[#F0F0F0] dark:border-[#404244]"
+                            />
+                          );
+                        }
                         return (
                           <div 
                             key={`${day.dayIndex}-${slot}`}
                             className="w-36 flex-shrink-0 p-1 border-r border-[#F0F0F0] dark:border-[#404244]"
-                            style={{ height: `${span * 44}px` }}
-                          >
-                            <div
-                              className="h-full p-1.5 rounded-md flex items-start gap-1"
-                              style={{ backgroundColor: `${color}20` }}
-                            >
-                              <Icon className="w-3 h-3 flex-shrink-0 mt-0.5" style={{ color }} />
-                              <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-2">
-                                {item.title}
-                              </p>
-                            </div>
-                          </div>
+                          />
                         );
-                      }
-                      return (
-                        <div 
-                          key={`${day.dayIndex}-${slot}`}
-                          className="w-36 flex-shrink-0 min-h-[44px] p-1 border-r border-[#F0F0F0] dark:border-[#404244]"
-                        />
-                      );
-                    })}
-                  </div>
-                ))}
+                      })}
+                    </div>
+                  );
+                })}
               </div>
             </div>
             <ScrollBar orientation="horizontal" />
@@ -580,7 +587,7 @@ export default function ItineraryPage() {
                 )}
               </div>
               
-              <div className="flex items-center gap-3 flex-wrap">
+              <div className="flex items-center justify-between">
                 {currentDay.date && (
                   <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
                     {formatDate(currentDay.date)}
@@ -611,12 +618,13 @@ export default function ItineraryPage() {
                         {currentDay.hotelName || "숙소 미입력"}
                       </span>
                       <Button 
-                        size="icon" 
                         variant="ghost" 
-                        className="h-5 w-5"
+                        size="sm"
+                        className="gap-1 h-5 px-1.5 text-[#666666] dark:text-[#BBBBBB]"
                         onClick={() => { setTempHotel(currentDay.hotelName || ""); setEditingHotel(true); }}
                       >
-                        <Pencil className="w-2.5 h-2.5 text-[#666666]" />
+                        <Pencil className="w-2.5 h-2.5" />
+                        <span className="text-[10px]">수정</span>
                       </Button>
                     </div>
                   )}
@@ -628,10 +636,7 @@ export default function ItineraryPage() {
           <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
             {TIME_SLOTS.map((slot, slotIdx) => {
               const result = currentDay ? getItemAtSlot(currentDay.items, slotIdx) : null;
-              
-              if (result && !result.isStart) {
-                return null;
-              }
+              const SLOT_HEIGHT = 44;
 
               if (result && result.isStart) {
                 const { item, span } = result;
@@ -643,7 +648,7 @@ export default function ItineraryPage() {
                   <div 
                     key={slot}
                     className="flex border-b border-[#F0F0F0] dark:border-[#404244] last:border-b-0"
-                    style={{ minHeight: `${span * 44}px` }}
+                    style={{ height: `${SLOT_HEIGHT}px` }}
                   >
                     <button
                       onClick={() => handleSlotClick(slot)}
@@ -653,9 +658,9 @@ export default function ItineraryPage() {
                         {slot}
                       </span>
                     </button>
-                    <div className="flex-1 p-1">
+                    <div className="flex-1 p-1 relative">
                       {isEditing ? (
-                        <div className="p-2 space-y-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg h-full">
+                        <div className="p-2 space-y-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg absolute left-1 right-1 z-20" style={{ top: 0, height: `${span * SLOT_HEIGHT - 8}px`, minHeight: '160px' }}>
                           <div className="flex gap-2">
                             <Input
                               type="time"
@@ -708,13 +713,13 @@ export default function ItineraryPage() {
                       ) : (
                         <div
                           onClick={() => setEditingItem(item)}
-                          className="h-full flex items-start gap-2 p-2 rounded-lg group cursor-pointer hover:opacity-80"
-                          style={{ backgroundColor: `${color}20` }}
+                          className="flex items-start gap-2 p-2 rounded-t-lg group cursor-pointer hover:opacity-80 absolute left-1 right-1 z-10"
+                          style={{ backgroundColor: `${color}30`, top: 0, height: `${span * SLOT_HEIGHT - 8}px` }}
                           data-testid={`item-${item.id}`}
                         >
                           <div 
                             className="w-7 h-7 rounded flex items-center justify-center flex-shrink-0"
-                            style={{ backgroundColor: `${color}40` }}
+                            style={{ backgroundColor: `${color}50` }}
                           >
                             <Icon className="w-4 h-4" style={{ color }} />
                           </div>
@@ -743,20 +748,41 @@ export default function ItineraryPage() {
                 );
               }
 
+              if (result && !result.isStart) {
+                return (
+                  <div 
+                    key={slot}
+                    className="flex border-b border-[#F0F0F0] dark:border-[#404244] last:border-b-0"
+                    style={{ height: `${SLOT_HEIGHT}px` }}
+                  >
+                    <button
+                      onClick={() => handleSlotClick(slot)}
+                      className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] flex items-start justify-center hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
+                    >
+                      <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
+                        {slot}
+                      </span>
+                    </button>
+                    <div className="flex-1" />
+                  </div>
+                );
+              }
+
               return (
                 <div 
                   key={slot}
                   className="flex border-b border-[#F0F0F0] dark:border-[#404244] last:border-b-0"
+                  style={{ height: `${SLOT_HEIGHT}px` }}
                 >
                   <button
                     onClick={() => handleSlotClick(slot)}
-                    className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] flex items-start justify-center hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors min-h-[44px]"
+                    className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] flex items-start justify-center hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
                   >
                     <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
                       {slot}
                     </span>
                   </button>
-                  <div className="flex-1 min-h-[44px]" />
+                  <div className="flex-1" />
                 </div>
               );
             })}
