@@ -16,6 +16,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { useToast } from "@/hooks/use-toast";
 import { useTheme } from "@/components/theme-provider";
 import {
@@ -84,6 +89,80 @@ const CATEGORY_COLORS: Record<string, string> = {
 };
 
 const CATEGORIES = ["이동", "숙박", "관광", "식사", "쇼핑", "마사지", "카페", "휴양"];
+
+const HOURS = Array.from({ length: 18 }, (_, i) => String(i + 6).padStart(2, "0"));
+const MINUTES = ["00", "30"];
+
+function TimePicker({ 
+  value, 
+  onChange, 
+  label 
+}: { 
+  value: string; 
+  onChange: (v: string) => void; 
+  label?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const [hour, minute] = value ? value.split(":") : ["09", "00"];
+
+  const handleSelect = (h: string, m: string) => {
+    onChange(`${h}:${m}`);
+    setOpen(false);
+  };
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button 
+          variant="outline" 
+          className="w-20 h-8 px-2 justify-start text-sm font-normal bg-white dark:bg-[#2A2C2E] border-none"
+        >
+          <Clock className="w-3 h-3 mr-1 text-[#666666]" />
+          {value || "00:00"}
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-48 p-2" align="start">
+        {label && <p className="text-xs text-[#666666] mb-2">{label}</p>}
+        <div className="flex gap-2">
+          <div className="flex-1">
+            <p className="text-xs text-[#666666] mb-1 text-center">시</p>
+            <ScrollArea className="h-40">
+              <div className="space-y-0.5">
+                {HOURS.map(h => (
+                  <Button
+                    key={h}
+                    variant={h === hour ? "default" : "ghost"}
+                    size="sm"
+                    className="w-full h-7 text-sm"
+                    onClick={() => handleSelect(h, minute)}
+                  >
+                    {h}
+                  </Button>
+                ))}
+              </div>
+            </ScrollArea>
+          </div>
+          <div className="flex-1">
+            <p className="text-xs text-[#666666] mb-1 text-center">분</p>
+            <div className="space-y-0.5">
+              {MINUTES.map(m => (
+                <Button
+                  key={m}
+                  variant={m === minute ? "default" : "ghost"}
+                  size="sm"
+                  className="w-full h-7 text-sm"
+                  onClick={() => handleSelect(hour, m)}
+                >
+                  {m}
+                </Button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
 
 function getCategoryIcon(category: string) {
   return CATEGORY_ICONS[category] || MapPin;
@@ -587,48 +666,51 @@ export default function ItineraryPage() {
                 )}
               </div>
               
-              <div className="flex items-center gap-2">
-                {currentDay.date && (
-                  <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-                    {formatDate(currentDay.date)}
-                  </p>
-                )}
-                
-                <div className="flex items-center gap-1.5 px-2 py-1 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
-                  <Building2 className="w-3.5 h-3.5 text-[#666666] dark:text-[#BBBBBB]" />
-                  {editingHotel ? (
-                    <div className="flex items-center gap-1">
-                      <Input
-                        value={tempHotel}
-                        onChange={(e) => setTempHotel(e.target.value)}
-                        placeholder="숙소명"
-                        className="bg-white dark:bg-[#2A2C2E] border-none text-xs h-6 w-28"
-                        autoFocus
-                      />
-                      <Button size="icon" variant="ghost" className="h-5 w-5" onClick={() => setEditingHotel(false)}>
-                        <X className="w-3 h-3" />
-                      </Button>
-                      <Button size="icon" className="h-5 w-5" style={{ backgroundColor: primaryColor }} onClick={handleUpdateDayHotel}>
-                        <Check className="w-3 h-3 text-white" />
-                      </Button>
-                    </div>
-                  ) : (
-                    <div className="flex items-center gap-1">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  {currentDay.date && (
+                    <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
+                      {formatDate(currentDay.date)}
+                    </p>
+                  )}
+                  
+                  <div className="flex items-center gap-1.5 px-2 py-1 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
+                    <Building2 className="w-3.5 h-3.5 text-[#666666] dark:text-[#BBBBBB]" />
+                    {editingHotel ? (
+                      <div className="flex items-center gap-1">
+                        <Input
+                          value={tempHotel}
+                          onChange={(e) => setTempHotel(e.target.value)}
+                          placeholder="숙소명"
+                          className="bg-white dark:bg-[#2A2C2E] border-none text-xs h-6 w-28"
+                          autoFocus
+                        />
+                        <Button size="icon" variant="ghost" className="h-5 w-5" onClick={() => setEditingHotel(false)}>
+                          <X className="w-3 h-3" />
+                        </Button>
+                        <Button size="icon" className="h-5 w-5" style={{ backgroundColor: primaryColor }} onClick={handleUpdateDayHotel}>
+                          <Check className="w-3 h-3 text-white" />
+                        </Button>
+                      </div>
+                    ) : (
                       <span className="text-xs text-[#1A1A1A] dark:text-[#ECEDEE]">
                         {currentDay.hotelName || "숙소이름 입력"}
                       </span>
-                      <Button 
-                        variant="ghost" 
-                        size="sm"
-                        className="gap-1 h-5 px-1.5 text-[#666666] dark:text-[#BBBBBB]"
-                        onClick={() => { setTempHotel(currentDay.hotelName || ""); setEditingHotel(true); }}
-                      >
-                        <Pencil className="w-2.5 h-2.5" />
-                        <span className="text-[10px]">수정</span>
-                      </Button>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
+                
+                {!editingHotel && (
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    className="gap-1 h-6 px-2 text-[#666666] dark:text-[#BBBBBB]"
+                    onClick={() => { setTempHotel(currentDay.hotelName || ""); setEditingHotel(true); }}
+                  >
+                    <Pencil className="w-3 h-3" />
+                    <span className="text-xs">수정</span>
+                  </Button>
+                )}
               </div>
             </div>
           )}
@@ -661,18 +743,15 @@ export default function ItineraryPage() {
                     <div className="flex-1 p-1 relative">
                       {isEditing ? (
                         <div className="p-2 space-y-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg absolute left-1 right-1 z-20" style={{ top: 0, height: `${span * SLOT_HEIGHT - 8}px`, minHeight: '160px' }}>
-                          <div className="flex gap-2">
-                            <Input
-                              type="time"
+                          <div className="flex gap-2 items-center">
+                            <TimePicker
                               value={editingItem.time}
-                              onChange={(e) => setEditingItem({ ...editingItem, time: e.target.value })}
-                              className="w-24 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
+                              onChange={(v) => setEditingItem({ ...editingItem, time: v })}
                             />
-                            <Input
-                              type="time"
+                            <span className="text-xs text-[#666666]">~</span>
+                            <TimePicker
                               value={editingItem.endTime || ""}
-                              onChange={(e) => setEditingItem({ ...editingItem, endTime: e.target.value })}
-                              className="w-24 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
+                              onChange={(v) => setEditingItem({ ...editingItem, endTime: v })}
                             />
                           </div>
                           <Input
@@ -795,23 +874,20 @@ export default function ItineraryPage() {
               <DialogTitle>새 일정 추가</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-2">
+              <div className="flex items-center gap-3">
                 <div>
                   <label className="text-sm font-medium text-[#666666] mb-1 block">시작 시간</label>
-                  <Input
-                    type="time"
+                  <TimePicker
                     value={newItem.time}
-                    onChange={(e) => setNewItem({ ...newItem, time: e.target.value })}
-                    className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                    onChange={(v) => setNewItem({ ...newItem, time: v })}
                   />
                 </div>
+                <span className="text-[#666666] mt-5">~</span>
                 <div>
                   <label className="text-sm font-medium text-[#666666] mb-1 block">종료 시간</label>
-                  <Input
-                    type="time"
+                  <TimePicker
                     value={newItem.endTime}
-                    onChange={(e) => setNewItem({ ...newItem, endTime: e.target.value })}
-                    className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                    onChange={(v) => setNewItem({ ...newItem, endTime: v })}
                   />
                 </div>
               </div>
