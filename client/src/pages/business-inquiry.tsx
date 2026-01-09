@@ -5,6 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useTheme } from "@/components/theme-provider";
 import { queryClient, apiRequest } from "@/lib/queryClient";
@@ -22,6 +29,13 @@ import {
   ArrowLeft
 } from "lucide-react";
 import type { BusinessInquiry } from "@shared/schema";
+
+const BUSINESS_TITLE_OPTIONS = [
+  { value: "업체등록 신청", label: "업체등록 신청" },
+  { value: "광고문의", label: "광고문의" },
+  { value: "제휴문의", label: "제휴문의" },
+  { value: "기타문의", label: "기타문의" },
+];
 
 const INQUIRY_CATEGORIES = [
   { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "광고, 협업, 파트너십 관련 문의" },
@@ -141,13 +155,34 @@ export default function BusinessInquiryPage() {
                 <label className="block text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1.5">
                   제목 <span className="text-red-500">*</span>
                 </label>
-                <Input
-                  value={formData.title}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  placeholder="문의 제목을 입력하세요"
-                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
-                  data-testid="input-title"
-                />
+                {selectedCategory === "business" ? (
+                  <Select
+                    value={formData.title}
+                    onValueChange={(value) => setFormData({ ...formData, title: value })}
+                  >
+                    <SelectTrigger 
+                      className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                      data-testid="select-title"
+                    >
+                      <SelectValue placeholder="문의 유형을 선택하세요" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {BUSINESS_TITLE_OPTIONS.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <Input
+                    value={formData.title}
+                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                    placeholder="문의 제목을 입력하세요"
+                    className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                    data-testid="input-title"
+                  />
+                )}
               </div>
 
               <div>
