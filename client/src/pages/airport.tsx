@@ -86,19 +86,17 @@ export default function Airport() {
           {isExpanded('immigration') && (
             <div className="px-4 pb-4 space-y-4">
               <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">패스트트랙 (Fast Track)</p>
+                <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
+                  <p>유료 서비스로 입국심사 대기줄을 건너뛰고 VIP 전용 통로로 빠르게 통과 가능</p>
+                  <p>패스트 트랙으로 입국심사는 빠르게 통과해도 위탁수하물 수령시까지 시간이 꽤 걸릴 수 있음</p>
+                </div>
+              </div>
+              <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
                 <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">여권 심사</p>
                 <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
                   <p>관광객은 대부분 빠르게 통과</p>
                   <p>성수기때 항공편 동시 도착시 입국심사가 지연되는 경우가 종종 있음 (보통 20~30분 소요)</p>
-                </div>
-              </div>
-              <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">패스트트랙 (Fast Track)</p>
-                <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
-                  <p>유료 서비스로 입국심사 대기줄을 건너뛰고 VIP 전용 통로로 빠르게 통과 가능</p>
-                  <p>klook, kkday, 트립닷컴 등에서 사전예약 필수 (1인 약 25,000~35,000원)</p>
-                  <p>성수기나 동시 도착 항공편이 많을때 특히 유용</p>
-                  <p>예약시 항공편 정보 필요하며, 도착 후 직원이 안내해줌</p>
                 </div>
               </div>
               <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
@@ -113,6 +111,13 @@ export default function Airport() {
                   <p>관광객은 보통 간단히 통과</p>
                   <p>전자담배 소지시 압수되므로 소지금지</p>
                   <p>현금은 5000달러상당의 현금(원화, 달러, 금목걸이, 금팔찌 포함) 소지시 세관신고 필수</p>
+                </div>
+              </div>
+              <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">패스트트랙 비용</p>
+                <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
+                  <p>입국 패스트트랙 비용 : 1인당 11,000~13,000원선</p>
+                  <p>출국 패스트트랙 비용 : 1인당 22,000~23,000원선</p>
                 </div>
               </div>
             </div>
