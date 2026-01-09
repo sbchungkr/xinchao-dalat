@@ -10,6 +10,7 @@ import {
   Lightbulb,
   Crown,
   AlertTriangle,
+  Briefcase,
   Menu,
   Search
 } from "lucide-react";
@@ -87,6 +88,12 @@ const dashboardCards = [
     icon: AlertTriangle,
     href: "/emergency",
     isEmergency: true
+  },
+  {
+    title: "비즈니스 문의/제안/제보",
+    subtitle: "비즈니스문의/제안/제보",
+    icon: Briefcase,
+    href: "/business-inquiry"
   }
 ];
 
