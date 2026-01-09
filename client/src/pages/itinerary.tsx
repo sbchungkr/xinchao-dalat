@@ -491,7 +491,7 @@ export default function ItineraryPage() {
               
               <div className="bg-white dark:bg-[#2A2C2E]">
                 {TIME_SLOTS.map((slot, slotIdx) => {
-                  const SLOT_HEIGHT = 44;
+                  const SLOT_HEIGHT = 64;
                   return (
                     <div key={slot} className="flex border-b border-[#F0F0F0] dark:border-[#404244]" style={{ height: `${SLOT_HEIGHT}px` }}>
                       <div className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739] flex items-start justify-center sticky left-0 z-10">
