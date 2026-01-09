@@ -468,92 +468,6 @@ export default function MyList() {
               </DialogContent>
             </Dialog>
             </div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 정보를 추가해 보세요.</span>
-              <Dialog open={isAddInfoDialogOpen} onOpenChange={setIsAddInfoDialogOpen}>
-              <DialogTrigger asChild>
-                <Button 
-                  style={{ backgroundColor: "#6366F1" }}
-                  className="text-white"
-                  data-testid="button-add-info"
-                >
-                  <StickyNote className="w-4 h-4 mr-1" />
-                  내 정보추가
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="sm:max-w-[425px]">
-                <DialogHeader>
-                  <DialogTitle>새 정보 추가</DialogTitle>
-                </DialogHeader>
-                <div className="space-y-4 py-4">
-                  <div>
-                    <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
-                      정보 이름 *
-                    </label>
-                    <Input
-                      placeholder="예: 다낭지도, 한시장 내부지도, 카페 제휴업체 지도등"
-                      value={newInfo.name}
-                      onChange={(e) => setNewInfo({ ...newInfo, name: e.target.value })}
-                      data-testid="input-info-name"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
-                      카테고리 *
-                    </label>
-                    <Select
-                      value={newInfo.category}
-                      onValueChange={(value) => setNewInfo({ ...newInfo, category: value })}
-                    >
-                      <SelectTrigger data-testid="select-info-category">
-                        <SelectValue placeholder="카테고리 선택" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {INFO_CATEGORIES.map((cat) => (
-                          <SelectItem key={cat.value} value={cat.value}>
-                            {cat.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
-                      이미지 URL (선택)
-                    </label>
-                    <Input
-                      placeholder="이미지 주소를 붙여넣기 하세요"
-                      value={newInfo.image}
-                      onChange={(e) => setNewInfo({ ...newInfo, image: e.target.value })}
-                      data-testid="input-info-image"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
-                      메모
-                    </label>
-                    <Textarea
-                      placeholder="메모를 입력하세요.."
-                      value={newInfo.memo}
-                      onChange={(e) => setNewInfo({ ...newInfo, memo: e.target.value })}
-                      className="min-h-[80px]"
-                      data-testid="input-info-memo"
-                    />
-                  </div>
-                  <Button 
-                    onClick={addCustomInfo}
-                    disabled={!newInfo.name || !newInfo.category}
-                    className="w-full"
-                    style={{ backgroundColor: "#6366F1" }}
-                    data-testid="button-save-info"
-                  >
-                    <Check className="w-4 h-4 mr-1" />
-                    저장하기
-                  </Button>
-                </div>
-              </DialogContent>
-            </Dialog>
-            </div>
           </div>
 
           {savedItems.length === 0 ? (
@@ -817,6 +731,94 @@ export default function MyList() {
                   
                   return (
                     <div key={categoryType} data-testid={`category-${categoryType}`}>
+                      {categoryType === 'info' && (
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 정보를 추가해 보세요.</span>
+                          <Dialog open={isAddInfoDialogOpen} onOpenChange={setIsAddInfoDialogOpen}>
+                            <DialogTrigger asChild>
+                              <Button 
+                                style={{ backgroundColor: "#6366F1" }}
+                                className="text-white"
+                                data-testid="button-add-info"
+                              >
+                                <StickyNote className="w-4 h-4 mr-1" />
+                                내 정보추가
+                              </Button>
+                            </DialogTrigger>
+                            <DialogContent className="sm:max-w-[425px]">
+                              <DialogHeader>
+                                <DialogTitle>새 정보 추가</DialogTitle>
+                              </DialogHeader>
+                              <div className="space-y-4 py-4">
+                                <div>
+                                  <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
+                                    정보 이름 *
+                                  </label>
+                                  <Input
+                                    placeholder="예: 다낭지도, 한시장 내부지도, 카페 제휴업체 지도등"
+                                    value={newInfo.name}
+                                    onChange={(e) => setNewInfo({ ...newInfo, name: e.target.value })}
+                                    data-testid="input-info-name"
+                                  />
+                                </div>
+                                <div>
+                                  <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
+                                    카테고리 *
+                                  </label>
+                                  <Select
+                                    value={newInfo.category}
+                                    onValueChange={(value) => setNewInfo({ ...newInfo, category: value })}
+                                  >
+                                    <SelectTrigger data-testid="select-info-category">
+                                      <SelectValue placeholder="카테고리 선택" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      {INFO_CATEGORIES.map((cat) => (
+                                        <SelectItem key={cat.value} value={cat.value}>
+                                          {cat.label}
+                                        </SelectItem>
+                                      ))}
+                                    </SelectContent>
+                                  </Select>
+                                </div>
+                                <div>
+                                  <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
+                                    이미지 URL (선택)
+                                  </label>
+                                  <Input
+                                    placeholder="이미지 주소를 붙여넣기 하세요"
+                                    value={newInfo.image}
+                                    onChange={(e) => setNewInfo({ ...newInfo, image: e.target.value })}
+                                    data-testid="input-info-image"
+                                  />
+                                </div>
+                                <div>
+                                  <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
+                                    메모
+                                  </label>
+                                  <Textarea
+                                    placeholder="메모를 입력하세요.."
+                                    value={newInfo.memo}
+                                    onChange={(e) => setNewInfo({ ...newInfo, memo: e.target.value })}
+                                    className="min-h-[80px]"
+                                    data-testid="input-info-memo"
+                                  />
+                                </div>
+                                <Button 
+                                  onClick={addCustomInfo}
+                                  disabled={!newInfo.name || !newInfo.category}
+                                  className="w-full"
+                                  style={{ backgroundColor: "#6366F1" }}
+                                  data-testid="button-save-info"
+                                >
+                                  <Check className="w-4 h-4 mr-1" />
+                                  저장하기
+                                </Button>
+                              </div>
+                            </DialogContent>
+                          </Dialog>
+                        </div>
+                      )}
                       <div className="flex items-center gap-2 mb-3">
                         <div 
                           className="w-8 h-8 rounded-full flex items-center justify-center"
