@@ -422,8 +422,8 @@ export default function MyList() {
               <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
               <DialogTrigger asChild>
                 <Button 
-                  style={{ backgroundColor: primaryColor }}
-                  className="text-white"
+                  className="text-white border-0"
+                  style={{ backgroundColor: "#38BDF8" }}
                   data-testid="button-add-place"
                 >
                   <Plus className="w-4 h-4 mr-1" />
@@ -815,8 +815,7 @@ export default function MyList() {
                                   e.stopPropagation();
                                   window.open(item.mapUrl, '_blank');
                                 }}
-                                className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg text-white text-[10px] font-medium"
-                                style={{ backgroundColor: primaryColor }}
+                                className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-white dark:bg-[#404244] text-[#1A1A1A] dark:text-white text-[10px] font-medium border border-[#E0E0E0] dark:border-[#555555]"
                                 data-testid={`button-map-${item.id}`}
                               >
                                 <Map className="w-3 h-3" />
@@ -881,8 +880,8 @@ export default function MyList() {
                           <Dialog open={isAddInfoDialogOpen} onOpenChange={setIsAddInfoDialogOpen}>
                             <DialogTrigger asChild>
                               <Button 
+                                className="text-white border-0"
                                 style={{ backgroundColor: "#6366F1" }}
-                                className="text-white"
                                 data-testid="button-add-info"
                               >
                                 <StickyNote className="w-4 h-4 mr-1" />
