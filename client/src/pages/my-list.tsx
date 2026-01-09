@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil } from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import { Button } from "@/components/ui/button";
@@ -139,6 +139,10 @@ export default function MyList() {
   const [selectedInfoItem, setSelectedInfoItem] = useState<SavedItem | null>(null);
   const [selectedCustomItem, setSelectedCustomItem] = useState<SavedItem | null>(null);
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
+  const [isEditingInfo, setIsEditingInfo] = useState(false);
+  const [isEditingCustom, setIsEditingCustom] = useState(false);
+  const [editingInfo, setEditingInfo] = useState({ name: "", category: "", customCategory: "", memo: "", image: "" });
+  const [editingCustom, setEditingCustom] = useState({ name: "", category: "", customCategory: "", address: "", memo: "", mapUrl: "" });
 
   useEffect(() => {
     const savedMemos = localStorage.getItem("categoryMemos");
@@ -259,6 +263,67 @@ export default function MyList() {
     
     setNewInfo({ name: "", category: "", customCategory: "", memo: "", image: "" });
     setIsAddInfoDialogOpen(false);
+  };
+
+  const startEditingInfo = (item: SavedItem) => {
+    const isCustomCategory = !INFO_CATEGORIES.some(cat => cat.value === item.category);
+    setEditingInfo({
+      name: item.name,
+      category: isCustomCategory ? "직접입력" : (item.category || ""),
+      customCategory: isCustomCategory ? (item.category || "") : "",
+      memo: item.memo || "",
+      image: item.image || "",
+    });
+    setIsEditingInfo(true);
+  };
+
+  const saveEditingInfo = () => {
+    if (!selectedInfoItem) return;
+    const finalCategory = editingInfo.category === "직접입력" ? editingInfo.customCategory : editingInfo.category;
+    if (!editingInfo.name || !finalCategory) return;
+    
+    const updated = savedItems.map(item => {
+      if (item.id === selectedInfoItem.id && item.type === selectedInfoItem.type) {
+        return { ...item, name: editingInfo.name, category: finalCategory, memo: editingInfo.memo, image: editingInfo.image };
+      }
+      return item;
+    });
+    setSavedItems(updated);
+    localStorage.setItem("savedItems", JSON.stringify(updated));
+    setSelectedInfoItem({ ...selectedInfoItem, name: editingInfo.name, category: finalCategory, memo: editingInfo.memo, image: editingInfo.image });
+    setIsEditingInfo(false);
+    toast({ title: "수정되었습니다" });
+  };
+
+  const startEditingCustom = (item: SavedItem) => {
+    const isCustomCategory = !CUSTOM_CATEGORIES.some(cat => cat.value === item.category);
+    setEditingCustom({
+      name: item.name,
+      category: isCustomCategory ? "직접입력" : (item.category || ""),
+      customCategory: isCustomCategory ? (item.category || "") : "",
+      address: item.address || "",
+      memo: item.memo || "",
+      mapUrl: item.mapUrl || "",
+    });
+    setIsEditingCustom(true);
+  };
+
+  const saveEditingCustom = () => {
+    if (!selectedCustomItem) return;
+    const finalCategory = editingCustom.category === "직접입력" ? editingCustom.customCategory : editingCustom.category;
+    if (!editingCustom.name || !finalCategory) return;
+    
+    const updated = savedItems.map(item => {
+      if (item.id === selectedCustomItem.id && item.type === selectedCustomItem.type) {
+        return { ...item, name: editingCustom.name, category: finalCategory, address: editingCustom.address, memo: editingCustom.memo, mapUrl: editingCustom.mapUrl };
+      }
+      return item;
+    });
+    setSavedItems(updated);
+    localStorage.setItem("savedItems", JSON.stringify(updated));
+    setSelectedCustomItem({ ...selectedCustomItem, name: editingCustom.name, category: finalCategory, address: editingCustom.address, memo: editingCustom.memo, mapUrl: editingCustom.mapUrl });
+    setIsEditingCustom(false);
+    toast({ title: "수정되었습니다" });
   };
 
   const groupedItems = savedItems.reduce((acc, item) => {
@@ -743,6 +808,66 @@ export default function MyList() {
                               <Trash2 className="w-3 h-3" />
                             </Button>
                           </div>
+                          {item.type === 'custom' && item.mapUrl && (
+                            <div className="flex gap-1 mt-2">
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  window.open(item.mapUrl, '_blank');
+                                }}
+                                className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg text-white text-[10px] font-medium"
+                                style={{ backgroundColor: primaryColor }}
+                                data-testid={`button-map-${item.id}`}
+                              >
+                                <Map className="w-3 h-3" />
+                                지도보기
+                              </button>
+                              <button
+                                onClick={async (e) => {
+                                  e.stopPropagation();
+                                  let locationText = item.address || `${item.name}, Da Nang, Vietnam`;
+                                  
+                                  const translations: Record<string, string> = {
+                                    '다낭': 'Da Nang',
+                                    '꽝남성': 'Quang Nam',
+                                    '호이안': 'Hoi An',
+                                    '거리 선착장': 'Pier',
+                                    '거리': 'Street',
+                                  };
+                                  
+                                  for (const [korean, vietnamese] of Object.entries(translations)) {
+                                    locationText = locationText.replace(new RegExp(korean, 'g'), vietnamese);
+                                  }
+                                  
+                                  if (!locationText.toLowerCase().includes('vietnam')) {
+                                    locationText += ', Vietnam';
+                                  }
+                                  
+                                  try {
+                                    await navigator.clipboard.writeText(locationText);
+                                    toast({
+                                      title: "주소가 복사되었습니다",
+                                      description: "Grab 앱에서 목적지에 붙여넣기 하세요",
+                                    });
+                                    
+                                    setTimeout(() => {
+                                      window.location.href = "grab://open";
+                                    }, 500);
+                                  } catch (err) {
+                                    toast({
+                                      title: "직접 복사해주세요",
+                                      description: locationText,
+                                      duration: 10000,
+                                    });
+                                  }
+                                }}
+                                className="flex-1 flex items-center justify-center py-1.5 rounded-lg bg-[#00B14F] text-white text-[10px] font-medium"
+                                data-testid={`button-grab-${item.id}`}
+                              >
+                                Grab
+                              </button>
+                            </div>
+                          )}
                         </div>
                       </div>
                     );
@@ -911,161 +1036,161 @@ export default function MyList() {
       </main>
 
       {/* Info Detail Dialog */}
-      <Dialog open={!!selectedInfoItem} onOpenChange={(open) => !open && setSelectedInfoItem(null)}>
+      <Dialog open={!!selectedInfoItem} onOpenChange={(open) => { if (!open) { setSelectedInfoItem(null); setIsEditingInfo(false); } }}>
         <DialogContent className="sm:max-w-[500px] max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <StickyNote className="w-5 h-5" style={{ color: CATEGORY_CONFIG.info.color }} />
-              {selectedInfoItem?.name}
+              {isEditingInfo ? "정보 수정" : selectedInfoItem?.name}
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4 py-2">
-            {selectedInfoItem?.category && (
-              <Badge style={{ backgroundColor: CATEGORY_CONFIG.info.color }} className="text-white">
-                {selectedInfoItem.category}
-              </Badge>
-            )}
-            {selectedInfoItem?.image && (
-              <div 
-                className="relative w-full rounded-lg overflow-hidden cursor-pointer group"
-                onClick={() => setFullscreenImage(selectedInfoItem.image || null)}
-              >
-                <img 
-                  src={selectedInfoItem.image} 
-                  alt={selectedInfoItem.name}
-                  className="w-full object-contain max-h-64"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                  <ZoomIn className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+          {isEditingInfo ? (
+            <div className="space-y-4 py-2">
+              <div>
+                <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">정보 이름 *</label>
+                <Input value={editingInfo.name} onChange={(e) => setEditingInfo({ ...editingInfo, name: e.target.value })} />
+              </div>
+              <div>
+                <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">카테고리 *</label>
+                <Select value={editingInfo.category} onValueChange={(value) => setEditingInfo({ ...editingInfo, category: value, customCategory: value === "직접입력" ? "" : editingInfo.customCategory })}>
+                  <SelectTrigger><SelectValue placeholder="카테고리 선택" /></SelectTrigger>
+                  <SelectContent>
+                    {INFO_CATEGORIES.map((cat) => (<SelectItem key={cat.value} value={cat.value}>{cat.label}</SelectItem>))}
+                    <SelectItem value="직접입력">직접 입력</SelectItem>
+                  </SelectContent>
+                </Select>
+                {editingInfo.category === "직접입력" && (
+                  <Input placeholder="카테고리를 직접 입력하세요" value={editingInfo.customCategory} onChange={(e) => setEditingInfo({ ...editingInfo, customCategory: e.target.value })} className="mt-2" />
+                )}
+              </div>
+              <div>
+                <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">이미지 URL</label>
+                <Input value={editingInfo.image} onChange={(e) => setEditingInfo({ ...editingInfo, image: e.target.value })} />
+              </div>
+              <div>
+                <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">메모</label>
+                <Textarea value={editingInfo.memo} onChange={(e) => setEditingInfo({ ...editingInfo, memo: e.target.value })} className="min-h-[80px]" />
+              </div>
+              <div className="flex gap-2">
+                <Button variant="outline" className="flex-1" onClick={() => setIsEditingInfo(false)}>취소</Button>
+                <Button className="flex-1" style={{ backgroundColor: CATEGORY_CONFIG.info.color }} onClick={saveEditingInfo} disabled={!editingInfo.name || (!editingInfo.category || (editingInfo.category === "직접입력" && !editingInfo.customCategory))}>
+                  <Check className="w-4 h-4 mr-1" />저장
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-4 py-2">
+              {selectedInfoItem?.category && (
+                <Badge style={{ backgroundColor: CATEGORY_CONFIG.info.color }} className="text-white">
+                  {selectedInfoItem.category}
+                </Badge>
+              )}
+              {selectedInfoItem?.image && (
+                <div className="relative w-full rounded-lg overflow-hidden cursor-pointer group" onClick={() => setFullscreenImage(selectedInfoItem.image || null)}>
+                  <img src={selectedInfoItem.image} alt={selectedInfoItem.name} className="w-full object-contain max-h-64" />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                    <ZoomIn className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </div>
                 </div>
+              )}
+              {selectedInfoItem?.memo && (
+                <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] p-3 rounded-lg">
+                  <p className="text-sm text-[#666666] dark:text-[#BBBBBB] whitespace-pre-wrap">{selectedInfoItem.memo}</p>
+                </div>
+              )}
+              {!selectedInfoItem?.memo && !selectedInfoItem?.image && (
+                <p className="text-sm text-[#999999] text-center py-4">추가된 내용이 없습니다.</p>
+              )}
+              <div className="flex gap-2">
+                <Button variant="outline" className="flex-1" onClick={() => setSelectedInfoItem(null)}>닫기</Button>
+                <Button className="flex-1" style={{ backgroundColor: CATEGORY_CONFIG.info.color }} onClick={() => selectedInfoItem && startEditingInfo(selectedInfoItem)}>
+                  <Pencil className="w-4 h-4 mr-1" />수정
+                </Button>
               </div>
-            )}
-            {selectedInfoItem?.memo && (
-              <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] p-3 rounded-lg">
-                <p className="text-sm text-[#666666] dark:text-[#BBBBBB] whitespace-pre-wrap">
-                  {selectedInfoItem.memo}
-                </p>
-              </div>
-            )}
-            {!selectedInfoItem?.memo && !selectedInfoItem?.image && (
-              <p className="text-sm text-[#999999] text-center py-4">
-                추가된 내용이 없습니다.
-              </p>
-            )}
-            <Button
-              variant="outline"
-              className="w-full"
-              onClick={() => setSelectedInfoItem(null)}
-            >
-              닫기
-            </Button>
-          </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
 
       {/* Custom Place Detail Dialog */}
-      <Dialog open={!!selectedCustomItem} onOpenChange={(open) => !open && setSelectedCustomItem(null)}>
+      <Dialog open={!!selectedCustomItem} onOpenChange={(open) => { if (!open) { setSelectedCustomItem(null); setIsEditingCustom(false); } }}>
         <DialogContent className="sm:max-w-[500px] max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <MapPin className="w-5 h-5" style={{ color: CATEGORY_CONFIG.custom.color }} />
-              {selectedCustomItem?.name}
+              {isEditingCustom ? "장소 수정" : selectedCustomItem?.name}
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4 py-2">
-            {selectedCustomItem?.category && (
-              <Badge style={{ backgroundColor: CATEGORY_CONFIG.custom.color }} className="text-white">
-                {selectedCustomItem.category}
-              </Badge>
-            )}
-            {selectedCustomItem?.address && (
-              <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] p-3 rounded-lg">
-                <p className="text-xs text-[#999999] mb-1">주소/위치</p>
-                <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-                  {selectedCustomItem.address}
-                </p>
+          {isEditingCustom ? (
+            <div className="space-y-4 py-2">
+              <div>
+                <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">장소 이름 *</label>
+                <Input value={editingCustom.name} onChange={(e) => setEditingCustom({ ...editingCustom, name: e.target.value })} />
               </div>
-            )}
-            {selectedCustomItem?.memo && (
-              <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] p-3 rounded-lg">
-                <p className="text-xs text-[#999999] mb-1">메모</p>
-                <p className="text-sm text-[#666666] dark:text-[#BBBBBB] whitespace-pre-wrap">
-                  {selectedCustomItem.memo}
-                </p>
+              <div>
+                <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">카테고리 *</label>
+                <Select value={editingCustom.category} onValueChange={(value) => setEditingCustom({ ...editingCustom, category: value, customCategory: value === "직접입력" ? "" : editingCustom.customCategory })}>
+                  <SelectTrigger><SelectValue placeholder="카테고리 선택" /></SelectTrigger>
+                  <SelectContent>
+                    {CUSTOM_CATEGORIES.map((cat) => (<SelectItem key={cat.value} value={cat.value}><div className="flex items-center gap-2"><cat.icon className="w-4 h-4" />{cat.label}</div></SelectItem>))}
+                    <SelectItem value="직접입력"><div className="flex items-center gap-2"><Plus className="w-4 h-4" />직접 입력</div></SelectItem>
+                  </SelectContent>
+                </Select>
+                {editingCustom.category === "직접입력" && (
+                  <Input placeholder="카테고리를 직접 입력하세요" value={editingCustom.customCategory} onChange={(e) => setEditingCustom({ ...editingCustom, customCategory: e.target.value })} className="mt-2" />
+                )}
               </div>
-            )}
-            {!selectedCustomItem?.address && !selectedCustomItem?.memo && (
-              <p className="text-sm text-[#999999] text-center py-4">
-                추가된 내용이 없습니다.
-              </p>
-            )}
-            {selectedCustomItem?.mapUrl && (
+              <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] p-3 rounded-lg space-y-3">
+                <div>
+                  <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">주소/위치 메모</label>
+                  <Input value={editingCustom.address} onChange={(e) => setEditingCustom({ ...editingCustom, address: e.target.value })} />
+                </div>
+                <div>
+                  <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">구글맵 링크</label>
+                  <Input value={editingCustom.mapUrl} onChange={(e) => setEditingCustom({ ...editingCustom, mapUrl: e.target.value })} />
+                </div>
+              </div>
+              <div>
+                <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">메모</label>
+                <Textarea value={editingCustom.memo} onChange={(e) => setEditingCustom({ ...editingCustom, memo: e.target.value })} className="min-h-[80px]" />
+              </div>
               <div className="flex gap-2">
-                <Button
-                  className="flex-1 text-white"
-                  style={{ backgroundColor: primaryColor }}
-                  onClick={() => {
-                    if (selectedCustomItem?.mapUrl) {
-                      window.open(selectedCustomItem.mapUrl, '_blank');
-                    }
-                  }}
-                >
-                  <Map className="w-4 h-4 mr-1" />
-                  지도보기
-                </Button>
-                <Button
-                  className="flex-1 bg-[#00B14F] hover:bg-[#00B14F]/90 text-white"
-                  onClick={async () => {
-                    if (!selectedCustomItem) return;
-                    let locationText = selectedCustomItem.address || `${selectedCustomItem.name}, Da Nang, Vietnam`;
-                    
-                    const translations: Record<string, string> = {
-                      '다낭': 'Da Nang',
-                      '꽝남성': 'Quang Nam',
-                      '호이안': 'Hoi An',
-                      '거리 선착장': 'Pier',
-                      '거리': 'Street',
-                    };
-                    
-                    for (const [korean, vietnamese] of Object.entries(translations)) {
-                      locationText = locationText.replace(new RegExp(korean, 'g'), vietnamese);
-                    }
-                    
-                    if (!locationText.toLowerCase().includes('vietnam')) {
-                      locationText += ', Vietnam';
-                    }
-                    
-                    try {
-                      await navigator.clipboard.writeText(locationText);
-                      toast({
-                        title: "주소가 복사되었습니다",
-                        description: "Grab 앱에서 목적지에 붙여넣기 하세요",
-                      });
-                      
-                      setTimeout(() => {
-                        window.location.href = "grab://open";
-                      }, 500);
-                    } catch (err) {
-                      toast({
-                        title: "직접 복사해주세요",
-                        description: locationText,
-                        duration: 10000,
-                      });
-                    }
-                  }}
-                >
-                  Grab
+                <Button variant="outline" className="flex-1" onClick={() => setIsEditingCustom(false)}>취소</Button>
+                <Button className="flex-1" style={{ backgroundColor: primaryColor }} onClick={saveEditingCustom} disabled={!editingCustom.name || (!editingCustom.category || (editingCustom.category === "직접입력" && !editingCustom.customCategory)) || (!editingCustom.address && !editingCustom.mapUrl)}>
+                  <Check className="w-4 h-4 mr-1" />저장
                 </Button>
               </div>
-            )}
-            <Button
-              variant="outline"
-              className="w-full"
-              onClick={() => setSelectedCustomItem(null)}
-            >
-              닫기
-            </Button>
-          </div>
+            </div>
+          ) : (
+            <div className="space-y-4 py-2">
+              {selectedCustomItem?.category && (
+                <Badge style={{ backgroundColor: CATEGORY_CONFIG.custom.color }} className="text-white">
+                  {selectedCustomItem.category}
+                </Badge>
+              )}
+              {selectedCustomItem?.address && (
+                <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] p-3 rounded-lg">
+                  <p className="text-xs text-[#999999] mb-1">주소/위치</p>
+                  <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">{selectedCustomItem.address}</p>
+                </div>
+              )}
+              {selectedCustomItem?.memo && (
+                <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] p-3 rounded-lg">
+                  <p className="text-xs text-[#999999] mb-1">메모</p>
+                  <p className="text-sm text-[#666666] dark:text-[#BBBBBB] whitespace-pre-wrap">{selectedCustomItem.memo}</p>
+                </div>
+              )}
+              {!selectedCustomItem?.address && !selectedCustomItem?.memo && (
+                <p className="text-sm text-[#999999] text-center py-4">추가된 내용이 없습니다.</p>
+              )}
+              <div className="flex gap-2">
+                <Button variant="outline" className="flex-1" onClick={() => setSelectedCustomItem(null)}>닫기</Button>
+                <Button className="flex-1" style={{ backgroundColor: primaryColor }} onClick={() => selectedCustomItem && startEditingCustom(selectedCustomItem)}>
+                  <Pencil className="w-4 h-4 mr-1" />수정
+                </Button>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
 
