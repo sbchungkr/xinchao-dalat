@@ -484,50 +484,46 @@ export default function MyList() {
                       />
                     )}
                   </div>
-                  <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] p-3 rounded-lg">
-                    <div className="space-y-3">
-                      <div>
-                        <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
-                          주소/위치 메모
-                        </label>
-                        <Input
-                          placeholder="예: 미케비치 근처, 한시장 옆"
-                          value={newPlace.address}
-                          onChange={(e) => setNewPlace({ ...newPlace, address: e.target.value })}
-                          data-testid="input-place-address"
-                        />
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
-                          구글맵 링크
-                        </label>
-                        <Input
-                          placeholder="구글맵 공유버튼 클릭 → 링크복사 후 붙여넣기"
-                          value={newPlace.mapUrl}
-                          onChange={(e) => setNewPlace({ ...newPlace, mapUrl: e.target.value })}
-                          onClick={async () => {
-                            if (!newPlace.mapUrl) {
-                              window.open('https://www.google.com/maps', '_blank');
-                              try {
-                                const text = await navigator.clipboard.readText();
-                                if (text && (text.includes('google.com/maps') || text.includes('maps.app.goo.gl') || text.includes('goo.gl/maps'))) {
-                                  setNewPlace({ ...newPlace, mapUrl: text });
-                                }
-                              } catch (e) {}
+                  <div>
+                    <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
+                      주소/위치 메모
+                    </label>
+                    <Input
+                      placeholder="예: 미케비치 근처, 한시장 옆"
+                      value={newPlace.address}
+                      onChange={(e) => setNewPlace({ ...newPlace, address: e.target.value })}
+                      data-testid="input-place-address"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
+                      구글맵 링크
+                    </label>
+                    <Input
+                      placeholder="구글맵 공유버튼 클릭 → 링크복사 후 붙여넣기"
+                      value={newPlace.mapUrl}
+                      onChange={(e) => setNewPlace({ ...newPlace, mapUrl: e.target.value })}
+                      onClick={async () => {
+                        if (!newPlace.mapUrl) {
+                          window.open('https://www.google.com/maps', '_blank');
+                          try {
+                            const text = await navigator.clipboard.readText();
+                            if (text && (text.includes('google.com/maps') || text.includes('maps.app.goo.gl') || text.includes('goo.gl/maps'))) {
+                              setNewPlace({ ...newPlace, mapUrl: text });
                             }
-                          }}
-                          onFocus={async () => {
-                            try {
-                              const text = await navigator.clipboard.readText();
-                              if (text && !newPlace.mapUrl && (text.includes('google.com/maps') || text.includes('maps.app.goo.gl') || text.includes('goo.gl/maps'))) {
-                                setNewPlace({ ...newPlace, mapUrl: text });
-                              }
-                            } catch (e) {}
-                          }}
-                          data-testid="input-place-mapurl"
-                        />
-                      </div>
-                    </div>
+                          } catch (e) {}
+                        }
+                      }}
+                      onFocus={async () => {
+                        try {
+                          const text = await navigator.clipboard.readText();
+                          if (text && !newPlace.mapUrl && (text.includes('google.com/maps') || text.includes('maps.app.goo.gl') || text.includes('goo.gl/maps'))) {
+                            setNewPlace({ ...newPlace, mapUrl: text });
+                          }
+                        } catch (e) {}
+                      }}
+                      data-testid="input-place-mapurl"
+                    />
                   </div>
                   <div>
                     <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
