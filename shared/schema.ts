@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, real, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, real, boolean, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -105,3 +105,27 @@ export const insertExchangeRateSchema = createInsertSchema(exchangeRates).omit({
 
 export type InsertExchangeRate = z.infer<typeof insertExchangeRateSchema>;
 export type ExchangeRate = typeof exchangeRates.$inferSelect;
+
+export const businessInquiries = pgTable("business_inquiries", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  category: text("category").notNull(),
+  title: text("title").notNull(),
+  content: text("content").notNull(),
+  contactEmail: text("contact_email"),
+  contactPhone: text("contact_phone"),
+  status: text("status").notNull().default("pending"),
+  adminFeedback: text("admin_feedback"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertBusinessInquirySchema = createInsertSchema(businessInquiries).omit({
+  id: true,
+  status: true,
+  adminFeedback: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertBusinessInquiry = z.infer<typeof insertBusinessInquirySchema>;
+export type BusinessInquiry = typeof businessInquiries.$inferSelect;
