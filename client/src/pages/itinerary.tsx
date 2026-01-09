@@ -472,7 +472,7 @@ export default function ItineraryPage() {
                       </span>
                       {day.date && (
                         <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">
-                          {formatDate(day.date).split(" ")[0]}
+                          {formatDate(day.date)}
                         </span>
                       )}
                     </div>
