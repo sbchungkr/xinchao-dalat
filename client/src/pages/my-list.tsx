@@ -43,7 +43,7 @@ const PLACE_IMAGES: Record<string, string> = {
   "default": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop"
 };
 
-type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place" | "tip" | "premium" | "custom";
+type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place" | "tip" | "premium" | "custom" | "info";
 
 interface SavedItem {
   id: string;
@@ -77,7 +77,8 @@ const CATEGORY_CONFIG: Record<ItemType, CategoryConfig> = {
   place: { label: "추천업소", icon: Building2, color: "#795548" },
   tip: { label: "여행팁", icon: Lightbulb, color: "#FFC107" },
   premium: { label: "프리미엄정보", icon: Crown, color: "#9C27B0" },
-  custom: { label: "내가 추가한 곳", icon: Plus, color: "#5DBDBD" },
+  custom: { label: "내가 추가한 장소", icon: Plus, color: "#5DBDBD" },
+  info: { label: "내가 추가한 정보", icon: StickyNote, color: "#6366F1" },
 };
 
 const CUSTOM_CATEGORIES = [
@@ -119,12 +120,19 @@ export default function MyList() {
   const [memos, setMemos] = useState<Record<string, string>>({});
   // Map tab removed per user request
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const [isAddInfoDialogOpen, setIsAddInfoDialogOpen] = useState(false);
   const [newPlace, setNewPlace] = useState({
     name: "",
     category: "",
     address: "",
     memo: "",
     mapUrl: "",
+  });
+  const [newInfo, setNewInfo] = useState({
+    name: "",
+    category: "",
+    memo: "",
+    image: "",
   });
 
   useEffect(() => {
@@ -214,6 +222,38 @@ export default function MyList() {
     setIsAddDialogOpen(false);
   };
 
+  const INFO_CATEGORIES = [
+    { value: "지도", label: "지도" },
+    { value: "가격표", label: "가격표" },
+    { value: "메뉴판", label: "메뉴판" },
+    { value: "일정표", label: "일정표" },
+    { value: "쿠폰", label: "쿠폰/할인" },
+    { value: "연락처", label: "연락처" },
+    { value: "기타", label: "기타" },
+  ];
+
+  const addCustomInfo = () => {
+    if (!newInfo.name || !newInfo.category) return;
+    
+    const infoItem: SavedItem = {
+      id: `info-${Date.now()}`,
+      name: newInfo.name,
+      type: "info",
+      category: newInfo.category,
+      memo: newInfo.memo,
+      image: newInfo.image,
+      createdAt: new Date().toISOString(),
+      isCustom: true,
+    };
+    
+    const updated = [...savedItems, infoItem];
+    setSavedItems(updated);
+    localStorage.setItem("savedItems", JSON.stringify(updated));
+    
+    setNewInfo({ name: "", category: "", memo: "", image: "" });
+    setIsAddInfoDialogOpen(false);
+  };
+
   const groupedItems = savedItems.reduce((acc, item) => {
     const type = item.type || "spot";
     if (!acc[type]) {
@@ -223,7 +263,7 @@ export default function MyList() {
     return acc;
   }, {} as Record<ItemType, SavedItem[]>);
 
-  const categoryOrder: ItemType[] = ["custom", "spot", "restaurant", "place", "hotel", "exchange", "card", "atm", "tip", "premium"];
+  const categoryOrder: ItemType[] = ["custom", "info", "spot", "restaurant", "place", "hotel", "exchange", "card", "atm", "tip", "premium"];
   const sortedCategories = categoryOrder.filter(cat => groupedItems[cat]?.length > 0);
 
   const locationItems = savedItems.filter(item => 
@@ -372,7 +412,7 @@ export default function MyList() {
                       </div>
                       <div>
                         <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
-                          구글맵 링크
+                          구글맵 공유버튼 클릭 → 링크복사 후 붙여넣기
                         </label>
                         <Input
                           placeholder="구글맵에서 공유버튼 클릭, 링크복사 후 붙여넣기"
@@ -420,6 +460,92 @@ export default function MyList() {
                     className="w-full"
                     style={{ backgroundColor: primaryColor }}
                     data-testid="button-save-place"
+                  >
+                    <Check className="w-4 h-4 mr-1" />
+                    저장하기
+                  </Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 정보를 추가해 보세요.</span>
+              <Dialog open={isAddInfoDialogOpen} onOpenChange={setIsAddInfoDialogOpen}>
+              <DialogTrigger asChild>
+                <Button 
+                  style={{ backgroundColor: "#6366F1" }}
+                  className="text-white"
+                  data-testid="button-add-info"
+                >
+                  <StickyNote className="w-4 h-4 mr-1" />
+                  내 정보추가
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                  <DialogTitle>새 정보 추가</DialogTitle>
+                </DialogHeader>
+                <div className="space-y-4 py-4">
+                  <div>
+                    <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
+                      정보 이름 *
+                    </label>
+                    <Input
+                      placeholder="예: 다낭지도, 한시장 내부지도, 카페 제휴업체 지도등"
+                      value={newInfo.name}
+                      onChange={(e) => setNewInfo({ ...newInfo, name: e.target.value })}
+                      data-testid="input-info-name"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
+                      카테고리 *
+                    </label>
+                    <Select
+                      value={newInfo.category}
+                      onValueChange={(value) => setNewInfo({ ...newInfo, category: value })}
+                    >
+                      <SelectTrigger data-testid="select-info-category">
+                        <SelectValue placeholder="카테고리 선택" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {INFO_CATEGORIES.map((cat) => (
+                          <SelectItem key={cat.value} value={cat.value}>
+                            {cat.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
+                      이미지 URL (선택)
+                    </label>
+                    <Input
+                      placeholder="이미지 주소를 붙여넣기 하세요"
+                      value={newInfo.image}
+                      onChange={(e) => setNewInfo({ ...newInfo, image: e.target.value })}
+                      data-testid="input-info-image"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
+                      메모
+                    </label>
+                    <Textarea
+                      placeholder="메모를 입력하세요.."
+                      value={newInfo.memo}
+                      onChange={(e) => setNewInfo({ ...newInfo, memo: e.target.value })}
+                      className="min-h-[80px]"
+                      data-testid="input-info-memo"
+                    />
+                  </div>
+                  <Button 
+                    onClick={addCustomInfo}
+                    disabled={!newInfo.name || !newInfo.category}
+                    className="w-full"
+                    style={{ backgroundColor: "#6366F1" }}
+                    data-testid="button-save-info"
                   >
                     <Check className="w-4 h-4 mr-1" />
                     저장하기
