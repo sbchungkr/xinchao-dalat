@@ -452,10 +452,11 @@
       ]
     },
     {
-      "id": "danang-community",
-      "title": "다낭 커뮤니티",
+      "id": "danang-youtubers",
+      "title": "다낭주재 유튜버",
       "icon": "youtube",
       "section": "community",
+      "linkType": "youtube",
       "items": [
         { "title": "다낭이쁜이", "description": "구독자 20.3만명\n다낭 현지정보, 썬스파 운영\nhttps://www.youtube.com/@danangcutie" },
         { "title": "하씨와 박도린이", "description": "구독자 9.51만명\n한베커플, 에피소드, 현지정보\nhttps://www.youtube.com/@HassiDorin" },
@@ -479,6 +480,7 @@
       "title": "다낭관련 네이버카페",
       "icon": "message-square",
       "section": "community",
+      "linkType": "naver",
       "items": [
         { "title": "다낭도깨비", "description": "다낭 정보 공유 네이버 카페\nhttps://cafe.naver.com/happyibook" },
         { "title": "다낭고스트", "description": "다낭 여행 및 생활 정보\nhttps://cafe.naver.com/warcraftgamemap" },
@@ -493,6 +495,7 @@
       "title": "카카오톡 단톡방",
       "icon": "message-circle",
       "section": "community",
+      "linkType": "kakao",
       "items": [
         { "title": "씬짜오 다낭 여행 가이드", "description": "다낭 여행 정보 공유 카카오톡 오픈채팅\n실시간 질문 및 정보 교환 가능" }
       ]

@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useSearch } from "wouter";
 import premiumData from "@/data/premium-data.json";
 import * as LucideIcons from "lucide-react";
+import naverCafeIcon from "@assets/image_1767018577026.png";
+import kakaoTalkIcon from "@assets/image_1767018483597.png";
 
 interface SavedItem {
   id: string;
@@ -191,6 +193,53 @@ export default function Premium() {
                     {category.items.map((item: any, idx: number) => {
                       const itemId = `${category.id}-${idx}`;
                       const isItemExpanded = expandedItems.includes(itemId);
+                      const linkType = (category as any).linkType;
+                      const extractUrl = (desc: string) => {
+                        const urlMatch = desc.match(/https?:\/\/[^\s]+/);
+                        return urlMatch ? urlMatch[0] : null;
+                      };
+                      const itemUrl = extractUrl(item.description);
+                      const descWithoutUrl = item.description.replace(/\nhttps?:\/\/[^\s]+/, '');
+
+                      if (linkType) {
+                        return (
+                          <a
+                            key={idx}
+                            href={itemUrl || undefined}
+                            target={itemUrl ? "_blank" : undefined}
+                            rel={itemUrl ? "noopener noreferrer" : undefined}
+                            className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-[#F8F9FA] dark:hover:bg-[#353739] transition-colors ${
+                              idx < category.items!.length - 1 
+                                ? "border-b border-[#E0E0E0] dark:border-[#404244]" 
+                                : ""
+                            }`}
+                            data-testid={`item-${itemId}`}
+                          >
+                            {linkType === "youtube" && (
+                              <div className="w-8 h-8 bg-[#FF0000] rounded-lg flex items-center justify-center flex-shrink-0">
+                                <Play className="w-4 h-4 text-white fill-white" />
+                              </div>
+                            )}
+                            {linkType === "naver" && (
+                              <img src={naverCafeIcon} alt="Naver Cafe" className="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
+                            )}
+                            {linkType === "kakao" && (
+                              <img src={kakaoTalkIcon} alt="KakaoTalk" className="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
+                            )}
+                            <div className="flex-1 min-w-0">
+                              <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                                {item.title}
+                              </p>
+                              <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate">
+                                {descWithoutUrl.split('\n')[0]}
+                              </p>
+                            </div>
+                            {itemUrl && (
+                              <ExternalLink className="w-4 h-4 text-[#999999] flex-shrink-0" />
+                            )}
+                          </a>
+                        );
+                      }
 
                       return (
                         <button
