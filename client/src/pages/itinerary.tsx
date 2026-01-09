@@ -90,7 +90,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 const CATEGORIES = ["이동", "숙박", "관광", "식사", "쇼핑", "마사지", "카페", "휴양"];
 
-const HOURS = Array.from({ length: 18 }, (_, i) => String(i + 6).padStart(2, "0"));
+const HOURS = [...Array.from({ length: 18 }, (_, i) => String(i + 6).padStart(2, "0")), "24", "01"];
 const MINUTES = ["00", "30"];
 
 function TimePicker({ 
