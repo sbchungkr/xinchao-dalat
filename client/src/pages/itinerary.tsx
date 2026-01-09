@@ -1004,7 +1004,7 @@ export default function ItineraryPage() {
               새 일정표 만들기
             </h3>
             <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-              여행 날짜를 선택하면 자동으로 일정 생성
+              여행 날짜를 선택하면 자동으로 샘플일정이 생성되니 수정해서 사용하세요
             </p>
           </div>
           <ChevronRight className="w-5 h-5 text-[#999999]" />
@@ -1069,7 +1069,7 @@ export default function ItineraryPage() {
               아직 저장된 일정표가 없습니다
             </p>
             <p className="text-sm text-[#999999] mt-1">
-              여행 날짜를 선택하면 자동으로 일정이 만들어져요
+              여행 날짜를 선택하면 자동으로 샘플일정이 생성되니 수정해서 사용하세요
             </p>
           </div>
         )}
