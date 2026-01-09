@@ -46,6 +46,9 @@ import {
   Pencil,
   CalendarRange,
   Building2,
+  Copy,
+  Download,
+  Upload,
 } from "lucide-react";
 import templatesData from "@/data/itinerary-templates.json";
 import {
@@ -62,6 +65,10 @@ import {
   calculateTripDuration,
   findMatchingTemplate,
   formatDate,
+  formatDateWithYear,
+  duplicateItinerary,
+  exportItinerary,
+  importItinerary,
   TIME_SLOTS,
   type UserItinerary,
   type ItineraryItem,
@@ -204,6 +211,8 @@ export default function ItineraryPage() {
   const [tempHotel, setTempHotel] = useState("");
   const [editingDayTitle, setEditingDayTitle] = useState(false);
   const [tempDayTitle, setTempDayTitle] = useState("");
+  const [showImportDialog, setShowImportDialog] = useState(false);
+  const [importJson, setImportJson] = useState("");
 
   useEffect(() => {
     setItineraries(getAllItineraries());
@@ -263,6 +272,46 @@ export default function ItineraryPage() {
     if (selectedItinerary?.id === id) {
       setSelectedItinerary(null);
       setView("list");
+    }
+  };
+
+  const handleDuplicateItinerary = (id: string) => {
+    const copied = duplicateItinerary(id);
+    if (copied) {
+      toast({ title: "일정표가 복사되었습니다" });
+      setItineraries(getAllItineraries());
+    }
+  };
+
+  const handleExportItinerary = (id: string) => {
+    const json = exportItinerary(id);
+    if (json) {
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `itinerary-${id}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast({ title: "일정표가 내보내기되었습니다" });
+    }
+  };
+
+  const handleImportItinerary = () => {
+    if (!importJson.trim()) {
+      toast({ title: "JSON 데이터를 입력해주세요", variant: "destructive" });
+      return;
+    }
+    const imported = importItinerary(importJson);
+    if (imported) {
+      toast({ title: "일정표를 가져왔습니다" });
+      setItineraries(getAllItineraries());
+      setShowImportDialog(false);
+      setImportJson("");
+    } else {
+      toast({ title: "올바른 일정표 파일이 아닙니다", variant: "destructive" });
     }
   };
 
@@ -1009,6 +1058,28 @@ export default function ItineraryPage() {
           <ChevronRight className="w-5 h-5 text-[#999999]" />
         </button>
 
+        <button
+          onClick={() => setShowImportDialog(true)}
+          className="w-full bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] flex items-center gap-3"
+          data-testid="button-import-itinerary"
+        >
+          <div 
+            className="w-12 h-12 rounded-xl flex items-center justify-center"
+            style={{ backgroundColor: `${primaryColor}15` }}
+          >
+            <Upload className="w-6 h-6" style={{ color: primaryColor }} />
+          </div>
+          <div className="flex-1 text-left">
+            <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+              일정표 가져오기
+            </h3>
+            <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
+              공유받은 일정표 파일 불러오기
+            </p>
+          </div>
+          <ChevronRight className="w-5 h-5 text-[#999999]" />
+        </button>
+
         {itineraries.length > 0 && (
           <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
             <div className="px-4 py-3 border-b border-[#E0E0E0] dark:border-[#404244]">
@@ -1019,7 +1090,7 @@ export default function ItineraryPage() {
             {itineraries.map((itinerary) => (
               <div
                 key={itinerary.id}
-                className="flex items-center gap-3 px-4 py-3 border-b border-[#E0E0E0] dark:border-[#404244] last:border-b-0"
+                className="flex items-center gap-2 px-4 py-3 border-b border-[#E0E0E0] dark:border-[#404244] last:border-b-0"
               >
                 <button
                   onClick={() => {
@@ -1027,35 +1098,55 @@ export default function ItineraryPage() {
                     setSelectedDayIndex(1);
                     setView("detail");
                   }}
-                  className="flex-1 flex items-center gap-3 text-left"
+                  className="flex-1 flex items-center gap-3 text-left min-w-0"
                   data-testid={`itinerary-${itinerary.id}`}
                 >
-                  <Calendar className="w-5 h-5" style={{ color: primaryColor }} />
+                  <Calendar className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
                   <div className="flex-1 min-w-0">
                     <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
                       {itinerary.name}
                     </p>
                     <div className="flex items-center gap-2 text-xs text-[#666666] dark:text-[#BBBBBB]">
                       <span>{itinerary.nights}박 {itinerary.days}일</span>
-                      {itinerary.startDate && (
+                      {itinerary.startDate && itinerary.endDate && (
                         <>
                           <span>•</span>
-                          <span>{formatDate(itinerary.startDate)}</span>
+                          <span>{formatDateWithYear(itinerary.startDate)} ~ {formatDateWithYear(itinerary.endDate)}</span>
                         </>
                       )}
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#999999]" />
+                  <ChevronRight className="w-4 h-4 text-[#999999] flex-shrink-0" />
                 </button>
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  className="h-8 w-8 flex-shrink-0"
-                  onClick={() => handleDeleteItinerary(itinerary.id)}
-                  data-testid={`delete-${itinerary.id}`}
-                >
-                  <Trash2 className="w-4 h-4 text-red-500" />
-                </Button>
+                <div className="flex items-center gap-1 flex-shrink-0">
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="h-8 w-8"
+                    onClick={() => handleDuplicateItinerary(itinerary.id)}
+                    data-testid={`copy-${itinerary.id}`}
+                  >
+                    <Copy className="w-4 h-4 text-[#666666]" />
+                  </Button>
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="h-8 w-8"
+                    onClick={() => handleExportItinerary(itinerary.id)}
+                    data-testid={`export-${itinerary.id}`}
+                  >
+                    <Download className="w-4 h-4 text-[#666666]" />
+                  </Button>
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="h-8 w-8"
+                    onClick={() => handleDeleteItinerary(itinerary.id)}
+                    data-testid={`delete-${itinerary.id}`}
+                  >
+                    <Trash2 className="w-4 h-4 text-red-500" />
+                  </Button>
+                </div>
               </div>
             ))}
           </div>
@@ -1073,6 +1164,47 @@ export default function ItineraryPage() {
           </div>
         )}
       </main>
+
+      <Dialog open={showImportDialog} onOpenChange={setShowImportDialog}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>일정표 가져오기</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
+              공유받은 일정표 JSON 파일의 내용을 붙여넣기 하세요.
+            </p>
+            <textarea
+              className="w-full h-40 p-3 text-sm bg-[#F8F9FA] dark:bg-[#353739] rounded-lg border-none resize-none focus:outline-none focus:ring-2"
+              style={{ focusRing: primaryColor } as React.CSSProperties}
+              placeholder="JSON 데이터를 여기에 붙여넣기..."
+              value={importJson}
+              onChange={(e) => setImportJson(e.target.value)}
+              data-testid="textarea-import-json"
+            />
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                className="flex-1"
+                onClick={() => {
+                  setShowImportDialog(false);
+                  setImportJson("");
+                }}
+              >
+                취소
+              </Button>
+              <Button
+                className="flex-1 text-white"
+                style={{ backgroundColor: primaryColor }}
+                onClick={handleImportItinerary}
+                data-testid="button-confirm-import"
+              >
+                가져오기
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

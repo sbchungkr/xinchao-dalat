@@ -133,6 +133,70 @@ export function formatDate(dateString: string): string {
   return `${month}/${day} (${weekday})`;
 }
 
+export function formatDateWithYear(dateString: string): string {
+  const date = new Date(dateString);
+  const year = date.getFullYear();
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  return `${year}/${month}/${day}`;
+}
+
+export function duplicateItinerary(itineraryId: string): UserItinerary | null {
+  const original = getItinerary(itineraryId);
+  if (!original) return null;
+  
+  const newItinerary: UserItinerary = {
+    ...original,
+    id: generateId(),
+    name: `${original.name} (복사본)`,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    days_data: JSON.parse(JSON.stringify(original.days_data)),
+  };
+  
+  saveItinerary(newItinerary);
+  return newItinerary;
+}
+
+export function exportItinerary(itineraryId: string): string | null {
+  const itinerary = getItinerary(itineraryId);
+  if (!itinerary) return null;
+  
+  const exportData = {
+    version: "xinchao.export.v1",
+    exportedAt: new Date().toISOString(),
+    itinerary: itinerary,
+  };
+  
+  return JSON.stringify(exportData, null, 2);
+}
+
+export function importItinerary(jsonString: string): UserItinerary | null {
+  try {
+    const data = JSON.parse(jsonString);
+    
+    if (!data.version || !data.itinerary) {
+      throw new Error("Invalid export format");
+    }
+    
+    const imported = data.itinerary as UserItinerary;
+    
+    const newItinerary: UserItinerary = {
+      ...imported,
+      id: generateId(),
+      name: `${imported.name} (가져옴)`,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    
+    saveItinerary(newItinerary);
+    return newItinerary;
+  } catch (error) {
+    console.error("Failed to import itinerary:", error);
+    return null;
+  }
+}
+
 export function addDays(dateString: string, days: number): string {
   const date = new Date(dateString);
   date.setDate(date.getDate() + days);
