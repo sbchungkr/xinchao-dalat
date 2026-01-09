@@ -567,14 +567,15 @@ export default function ItineraryPage() {
                 <Input
                   value={tempName}
                   onChange={(e) => setTempName(e.target.value)}
-                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none text-sm h-8 flex-1"
+                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none text-sm h-7"
                   autoFocus
                 />
-                <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => setEditingName(false)}>
-                  <X className="w-4 h-4" />
+                <div className="flex-1" />
+                <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => setEditingName(false)}>
+                  <X className="w-3 h-3" />
                 </Button>
-                <Button size="icon" className="h-8 w-8" style={{ backgroundColor: primaryColor }} onClick={handleUpdateName}>
-                  <Check className="w-4 h-4 text-white" />
+                <Button size="icon" className="h-7 w-7" style={{ backgroundColor: primaryColor }} onClick={handleUpdateName}>
+                  <Check className="w-3 h-3 text-white" />
                 </Button>
               </div>
             ) : (
@@ -636,9 +637,10 @@ export default function ItineraryPage() {
                     <Input
                       value={tempDayTitle}
                       onChange={(e) => setTempDayTitle(e.target.value)}
-                      className="bg-[#F8F9FA] dark:bg-[#353739] border-none text-sm h-8 flex-1"
+                      className="bg-[#F8F9FA] dark:bg-[#353739] border-none text-sm h-7"
                       autoFocus
                     />
+                    <div className="flex-1" />
                     <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => setEditingDayTitle(false)}>
                       <X className="w-3 h-3" />
                     </Button>
@@ -664,50 +666,52 @@ export default function ItineraryPage() {
                 )}
               </div>
               
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  {currentDay.date && (
-                    <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-                      {formatDate(currentDay.date)}
-                    </p>
-                  )}
-                  
-                  <div className="flex items-center gap-1.5 px-2 py-1 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
-                    <Building2 className="w-3.5 h-3.5 text-[#666666] dark:text-[#BBBBBB]" />
-                    {editingHotel ? (
-                      <div className="flex items-center gap-1">
-                        <Input
-                          value={tempHotel}
-                          onChange={(e) => setTempHotel(e.target.value)}
-                          placeholder="숙소명"
-                          className="bg-white dark:bg-[#2A2C2E] border-none text-sm h-7 w-40"
-                          autoFocus
-                        />
-                        <Button size="icon" variant="ghost" className="h-5 w-5" onClick={() => setEditingHotel(false)}>
-                          <X className="w-3 h-3" />
-                        </Button>
-                        <Button size="icon" className="h-5 w-5" style={{ backgroundColor: primaryColor }} onClick={handleUpdateDayHotel}>
-                          <Check className="w-3 h-3 text-white" />
-                        </Button>
-                      </div>
-                    ) : (
-                      <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
-                        {currentDay.hotelName || "숙소이름 입력"}
-                      </span>
-                    )}
+              <div className="flex items-center gap-2">
+                {editingHotel ? (
+                  <div className="flex items-center gap-2 flex-1">
+                    <div className="flex items-center gap-1.5 px-2 py-1 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
+                      <Building2 className="w-3.5 h-3.5 text-[#666666] dark:text-[#BBBBBB]" />
+                      <Input
+                        value={tempHotel}
+                        onChange={(e) => setTempHotel(e.target.value)}
+                        placeholder="숙소명"
+                        className="bg-white dark:bg-[#2A2C2E] border-none text-sm h-7 w-48"
+                        autoFocus
+                      />
+                    </div>
+                    <div className="flex-1" />
+                    <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => setEditingHotel(false)}>
+                      <X className="w-3 h-3" />
+                    </Button>
+                    <Button size="icon" className="h-7 w-7" style={{ backgroundColor: primaryColor }} onClick={handleUpdateDayHotel}>
+                      <Check className="w-3 h-3 text-white" />
+                    </Button>
                   </div>
-                </div>
-                
-                {!editingHotel && (
-                  <Button 
-                    variant="ghost" 
-                    size="sm"
-                    className="gap-1 h-7 px-2 text-xs text-[#666666] dark:text-[#BBBBBB]"
-                    onClick={() => { setTempHotel(currentDay.hotelName || ""); setEditingHotel(true); }}
-                  >
-                    <Pencil className="w-3 h-3" />
-                    수정
-                  </Button>
+                ) : (
+                  <>
+                    <div className="flex items-center gap-2 flex-1">
+                      {currentDay.date && (
+                        <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
+                          {formatDate(currentDay.date)}
+                        </p>
+                      )}
+                      <div className="flex items-center gap-1.5 px-2 py-1 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
+                        <Building2 className="w-3.5 h-3.5 text-[#666666] dark:text-[#BBBBBB]" />
+                        <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                          {currentDay.hotelName || "숙소이름 입력"}
+                        </span>
+                      </div>
+                    </div>
+                    <Button 
+                      variant="ghost" 
+                      size="sm"
+                      className="gap-1 h-7 px-2 text-xs text-[#666666] dark:text-[#BBBBBB]"
+                      onClick={() => { setTempHotel(currentDay.hotelName || ""); setEditingHotel(true); }}
+                    >
+                      <Pencil className="w-3 h-3" />
+                      수정
+                    </Button>
+                  </>
                 )}
               </div>
             </div>
