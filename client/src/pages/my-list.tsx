@@ -18,6 +18,8 @@ import kimYenImage from "@assets/Kim_Yen_1766911197811.png";
 import yongdariImage from "@assets/용다리_환전소_1766911214452.png";
 import kimMyKimImage from "@assets/KIM_MY_KIM_1766911253414.png";
 import { getSpotImage } from "@/lib/spot-images";
+import premiumData from "@/data/premium-data.json";
+import travelTipsData from "@/data/travel-tips.json";
 
 const EXCHANGE_IMAGES: Record<string, string> = {
   "1": kimGiaImage,
@@ -92,6 +94,22 @@ const CUSTOM_CATEGORIES = [
   { value: "마트", label: "마트/편의점", icon: ShoppingCart },
   { value: "기타", label: "기타", icon: Building2 },
 ];
+
+const getPremiumItemInfo = (id: string): { title: string; linkType?: string } | null => {
+  const category = premiumData.categories.find((cat: any) => cat.id === id);
+  if (category) {
+    return { title: category.title, linkType: (category as any).linkType };
+  }
+  return null;
+};
+
+const getTipItemInfo = (id: string): { title: string } | null => {
+  const section = travelTipsData.sections.find((sec: any) => sec.id === id);
+  if (section) {
+    return { title: section.title };
+  }
+  return null;
+};
 
 export default function MyList() {
   const { primaryColor } = useTheme();
@@ -481,10 +499,15 @@ export default function MyList() {
                       imageUrl = PLACE_IMAGES["default"];
                     }
                     
+                    const premiumInfo = item.type === 'premium' ? getPremiumItemInfo(item.id) : null;
+                    const tipInfo = item.type === 'tip' ? getTipItemInfo(item.id) : null;
+                    const displayName = premiumInfo?.title || tipInfo?.title || item.name;
+                    const linkType = premiumInfo?.linkType || item.category;
+                    
                     const hasMapLink = item.mapUrl && (item.type === 'exchange' || item.type === 'card' || item.type === 'spot' || item.type === 'custom');
                     const isNavigable = item.type === 'spot' || item.type === 'restaurant' || item.type === 'hotel' || item.type === 'place' || item.type === 'tip' || item.type === 'premium';
                     
-                    const isPremiumCommunity = item.type === 'premium' && ['youtube', 'naver', 'kakao'].includes(item.category || '');
+                    const isPremiumCommunity = item.type === 'premium' && ['youtube', 'naver', 'kakao'].includes(linkType || '');
                     
                     const handleClick = () => {
                       if (item.type === 'custom' && item.mapUrl) {
@@ -509,8 +532,6 @@ export default function MyList() {
                     };
                     
                     if (isPremiumCommunity) {
-                      const linkType = item.category;
-                      
                       return (
                         <div 
                           key={`${item.type}-${item.id}`}
@@ -532,7 +553,7 @@ export default function MyList() {
                                 <img src={kakaoTalkIcon} alt="KakaoTalk" className="w-8 h-8 rounded-lg object-cover" />
                               )}
                               <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
-                                {item.name}
+                                {displayName}
                               </h3>
                             </div>
                             <div className="flex items-center gap-1">
@@ -566,7 +587,7 @@ export default function MyList() {
                           <div className="relative w-full h-20">
                             <img 
                               src={imageUrl} 
-                              alt={item.name}
+                              alt={displayName}
                               className="w-full h-full object-cover"
                               onError={(e) => {
                                 (e.target as HTMLImageElement).style.display = 'none';
@@ -578,7 +599,7 @@ export default function MyList() {
                           <div className="flex items-start justify-between gap-1">
                             <div className="flex-1 min-w-0">
                               <h3 className="font-medium text-xs text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
-                                {item.name}
+                                {displayName}
                               </h3>
                               {item.category && !isRestaurantType && !isPremiumCommunity && (
                                 <Badge variant="secondary" className="text-[9px] mt-1">
