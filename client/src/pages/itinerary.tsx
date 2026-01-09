@@ -742,7 +742,7 @@ export default function ItineraryPage() {
                     </button>
                     <div className="flex-1 p-1 relative">
                       {isEditing ? (
-                        <div className="p-2 space-y-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg absolute left-1 right-1 z-20" style={{ top: 0, height: `${span * SLOT_HEIGHT - 8}px`, minHeight: '160px' }}>
+                        <div className="p-2 space-y-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg absolute left-1 right-1 z-20" style={{ top: 0, minHeight: '220px' }}>
                           <div className="flex gap-2 items-center">
                             <TimePicker
                               value={editingItem.time}
