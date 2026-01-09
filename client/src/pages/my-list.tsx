@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save } from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import { Button } from "@/components/ui/button";
@@ -540,11 +540,11 @@ export default function MyList() {
                   <Button 
                     onClick={addCustomPlace}
                     disabled={!newPlace.name || !newPlace.category || (newPlace.category === "직접입력" && !newPlace.customCategory) || !hasLocationInfo}
-                    className="w-full"
-                    style={{ backgroundColor: primaryColor }}
+                    className="w-full text-white border-0"
+                    style={{ backgroundColor: "#1E3A5F" }}
                     data-testid="button-save-place"
                   >
-                    <Check className="w-4 h-4 mr-1" />
+                    <Save className="w-4 h-4 mr-1" />
                     저장하기
                   </Button>
                 </div>
@@ -958,11 +958,11 @@ export default function MyList() {
                                 <Button 
                                   onClick={addCustomInfo}
                                   disabled={!newInfo.name || !newInfo.category || (newInfo.category === "직접입력" && !newInfo.customCategory)}
-                                  className="w-full"
-                                  style={{ backgroundColor: "#6366F1" }}
+                                  className="w-full text-white border-0"
+                                  style={{ backgroundColor: "#1E3A5F" }}
                                   data-testid="button-save-info"
                                 >
-                                  <Check className="w-4 h-4 mr-1" />
+                                  <Save className="w-4 h-4 mr-1" />
                                   저장하기
                                 </Button>
                               </div>
