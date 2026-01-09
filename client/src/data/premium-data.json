@@ -450,6 +450,52 @@
         { "title": "펫샵 & 용품", "description": "PetMart, 로컬 펫샵 다수.\n사료, 간식 한국보다 저렴.\n수입 브랜드는 비슷하거나 비쌈." },
         { "title": "펫시터 서비스", "description": "외국인 대상 펫시터 있음.\n하루 30-50만동.\n카톡/Zalo로 예약." }
       ]
+    },
+    {
+      "id": "danang-community",
+      "title": "다낭 커뮤니티",
+      "icon": "youtube",
+      "section": "community",
+      "items": [
+        { "title": "다낭이쁜이", "description": "구독자 20.3만명\n다낭 현지정보, 썬스파 운영\nhttps://www.youtube.com/@danangcutie" },
+        { "title": "하씨와 박도린이", "description": "구독자 9.51만명\n한베커플, 에피소드, 현지정보\nhttps://www.youtube.com/@HassiDorin" },
+        { "title": "뷰모리", "description": "구독자 8.4만명\n다낭·나트랑 여행정보, 뷰모리 기념품샵 운영\nhttps://www.youtube.com/@viewmory" },
+        { "title": "다낭오가네", "description": "구독자 7.5만명\n한베커플 가족 에피소드, 골프여행사 운영\nhttps://www.youtube.com/@다낭오가네" },
+        { "title": "다낭 홈타이거", "description": "구독자 7.23만명\n베트남 밤문화, 유흥정보 중심\nhttps://www.youtube.com/@jayd3533" },
+        { "title": "노는남자 꾸기", "description": "구독자 6.76만명\n한베커플 생활 에피소드, 유흥업소 소개\nhttps://www.youtube.com/@ggoogi" },
+        { "title": "다낭맨", "description": "구독자 4.12만명\n한베커플 가족 에피소드, 베리굿샵 운영\nhttps://www.youtube.com/@danangman1341" },
+        { "title": "브이몽TV", "description": "구독자 4만명\n현지정보, 브이몽 기념품샵 운영\nhttps://www.youtube.com/@vmongtv" },
+        { "title": "베트남 돌총각", "description": "구독자 2.63만명\n현지정보, 동마켓 운영\nhttps://www.youtube.com/@dolchonggak-vn" },
+        { "title": "서도리", "description": "구독자 1.36만명\n현지정보, 로컬맛집 먹방\nhttps://www.youtube.com/@seo.do_ri" },
+        { "title": "다낭스타", "description": "구독자 8.48천명\n한베커플 현지정보, 여행정보, 로컬맛집\nhttps://www.youtube.com/@danangstar" },
+        { "title": "다낭이지", "description": "구독자 8.45천명\n현지정보, 로컬맛집, 마사지, 카페 정보\nhttps://www.youtube.com/@danangeasy" },
+        { "title": "다낭조타낭", "description": "구독자 8.1천명\n현지정보, 다낭 생활 정보\nhttps://www.youtube.com/@다낭조타낭" },
+        { "title": "망고크루", "description": "구독자 7.25천명\n생활정보, 쇼핑정보\nhttps://www.youtube.com/@망고크루_MangoCrew" },
+        { "title": "다낭왕 레오", "description": "구독자 2.71천명\n식당정보 중심\nhttps://www.youtube.com/@danangkingleo" }
+      ]
+    },
+    {
+      "id": "naver-cafe",
+      "title": "다낭관련 네이버카페",
+      "icon": "message-square",
+      "section": "community",
+      "items": [
+        { "title": "다낭도깨비", "description": "다낭 정보 공유 네이버 카페\nhttps://cafe.naver.com/happyibook" },
+        { "title": "다낭고스트", "description": "다낭 여행 및 생활 정보\nhttps://cafe.naver.com/warcraftgamemap" },
+        { "title": "베트남보물창고", "description": "베트남 전반 정보 공유\nhttps://cafe.naver.com/grownman" },
+        { "title": "다사남", "description": "다낭을 사랑하는 남자들\nhttps://cafe.naver.com/luvya" },
+        { "title": "다낭아지트", "description": "다낭 현지 정보 및 교류\nhttps://cafe.naver.com/fobn" },
+        { "title": "베트남플레이", "description": "베트남 여행 정보 공유\nhttps://cafe.naver.com/bnteam1" }
+      ]
+    },
+    {
+      "id": "kakao-chat",
+      "title": "카카오톡 단톡방",
+      "icon": "message-circle",
+      "section": "community",
+      "items": [
+        { "title": "씬짜오 다낭 여행 가이드", "description": "다낭 여행 정보 공유 카카오톡 오픈채팅\n실시간 질문 및 정보 교환 가능" }
+      ]
     }
   ]
 }
