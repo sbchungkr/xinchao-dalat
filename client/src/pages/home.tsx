@@ -61,24 +61,17 @@ const dashboardCards = [
     href: "/spots"
   },
   {
-    title: "BEST 추천스팟",
-    subtitle: "호텔/식당/카페/마사지/기타",
-    icon: Building2,
-    href: "/places",
-    titleStyle: "themed" as const
-  },
-  {
     title: "다낭여행 꿀팁",
     subtitle: "교통/음식/쇼핑/문화 가이드",
     icon: Lightbulb,
     href: "/travel-tips"
   },
   {
-    title: "긴급상황 발생시",
-    subtitle: "영사관/공안/병원",
-    icon: AlertTriangle,
-    href: "/emergency",
-    isEmergency: true
+    title: "BEST 추천스팟",
+    subtitle: "호텔/식당/카페/마사지/기타",
+    icon: Building2,
+    href: "/places",
+    titleStyle: "themed" as const
   },
   {
     title: "프리미엄 정보/장기거주자용 정보",
@@ -87,6 +80,13 @@ const dashboardCards = [
     href: "/long-term",
     badge: "프리미엄 서비스",
     badgeVariant: "premium" as const
+  },
+  {
+    title: "긴급상황 발생시",
+    subtitle: "영사관/공안/병원",
+    icon: AlertTriangle,
+    href: "/emergency",
+    isEmergency: true
   }
 ];
 
