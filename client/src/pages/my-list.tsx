@@ -423,7 +423,7 @@ export default function MyList() {
               <DialogTrigger asChild>
                 <Button 
                   className="text-white border-0"
-                  style={{ backgroundColor: "#1D4ED8" }}
+                  style={{ backgroundColor: "#1E3A5F" }}
                   data-testid="button-add-place"
                 >
                   <Plus className="w-4 h-4 mr-1" />
@@ -881,7 +881,7 @@ export default function MyList() {
                             <DialogTrigger asChild>
                               <Button 
                                 className="text-white border-0"
-                                style={{ backgroundColor: "#1D4ED8" }}
+                                style={{ backgroundColor: "#1E3A5F" }}
                                 data-testid="button-add-info"
                               >
                                 <StickyNote className="w-4 h-4 mr-1" />
@@ -1101,7 +1101,7 @@ export default function MyList() {
                 <p className="text-sm text-[#999999] text-center py-4">추가된 내용이 없습니다.</p>
               )}
               <div className="flex gap-2">
-                <Button className="flex-1 text-white border-0" style={{ backgroundColor: "#1D4ED8" }} onClick={() => selectedInfoItem && startEditingInfo(selectedInfoItem)}>
+                <Button className="flex-1 text-white border-0" style={{ backgroundColor: "#1E3A5F" }} onClick={() => selectedInfoItem && startEditingInfo(selectedInfoItem)}>
                   <Pencil className="w-4 h-4 mr-1" />수정
                 </Button>
                 <Button className="flex-1 text-white border-0" style={{ backgroundColor: "#6B7280" }} onClick={() => setSelectedInfoItem(null)}>닫기</Button>
@@ -1181,7 +1181,7 @@ export default function MyList() {
                 <p className="text-sm text-[#999999] text-center py-4">추가된 내용이 없습니다.</p>
               )}
               <div className="flex gap-2">
-                <Button className="flex-1 text-white border-0" style={{ backgroundColor: "#1D4ED8" }} onClick={() => selectedCustomItem && startEditingCustom(selectedCustomItem)}>
+                <Button className="flex-1 text-white border-0" style={{ backgroundColor: "#1E3A5F" }} onClick={() => selectedCustomItem && startEditingCustom(selectedCustomItem)}>
                   <Pencil className="w-4 h-4 mr-1" />수정
                 </Button>
                 <Button className="flex-1 text-white border-0" style={{ backgroundColor: "#6B7280" }} onClick={() => setSelectedCustomItem(null)}>닫기</Button>
