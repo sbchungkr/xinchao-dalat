@@ -12,11 +12,11 @@ Font.register({
   family: "NotoSansKR",
   fonts: [
     {
-      src: "https://cdn.jsdelivr.net/gh/webfontworld/noto-sans-kr/NotoSansKR-Regular.ttf",
+      src: "https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.0.1/files/noto-sans-kr-korean-400-normal.woff",
       fontWeight: 400,
     },
     {
-      src: "https://cdn.jsdelivr.net/gh/webfontworld/noto-sans-kr/NotoSansKR-Bold.ttf",
+      src: "https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.0.1/files/noto-sans-kr-korean-700-normal.woff",
       fontWeight: 700,
     },
   ],
@@ -125,7 +125,6 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     backgroundColor: "#E8F4FD",
     color: "#1E3A5F",
-    alignSelf: "flex-start",
   },
   titleText: {
     fontSize: 10,
@@ -140,9 +139,9 @@ const styles = StyleSheet.create({
     bottom: 20,
     left: 30,
     right: 30,
-    textAlign: "center",
-    fontSize: 8,
-    color: "#999999",
+    textAlign: "right",
+    fontSize: 9,
+    color: "#1E3A5F",
     borderTop: "1px solid #E0E0E0",
     paddingTop: 10,
   },
@@ -168,11 +167,23 @@ function formatDate(dateStr: string): string {
   return `${month}/${day}(${weekday})`;
 }
 
+function formatFullDate(dateStr: string): string {
+  const date = new Date(dateStr);
+  const year = date.getFullYear();
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  return `${year}.${month}.${day}`;
+}
+
 interface ItineraryPdfDocumentProps {
   itinerary: UserItinerary;
 }
 
 export function ItineraryPdfDocument({ itinerary }: ItineraryPdfDocumentProps) {
+  const dateRangeText = itinerary.startDate && itinerary.endDate
+    ? `${formatFullDate(itinerary.startDate)} ~ ${formatFullDate(itinerary.endDate)}`
+    : `${itinerary.nights}박 ${itinerary.days}일`;
+
   return (
     <Document>
       <Page size="A4" style={styles.page}>
@@ -181,11 +192,7 @@ export function ItineraryPdfDocument({ itinerary }: ItineraryPdfDocumentProps) {
           <Text style={styles.subtitle}>
             {itinerary.nights}박 {itinerary.days}일 다낭 여행
           </Text>
-          {itinerary.startDate && itinerary.endDate && (
-            <Text style={styles.dateRange}>
-              {formatDate(itinerary.startDate)} ~ {formatDate(itinerary.endDate)}
-            </Text>
-          )}
+          <Text style={styles.dateRange}>{dateRangeText}</Text>
         </View>
 
         {itinerary.days_data.map((day) => (
@@ -250,7 +257,7 @@ export function ItineraryPdfDocument({ itinerary }: ItineraryPdfDocumentProps) {
         ))}
 
         <Text style={styles.footer}>
-          XinChao DaNang - 다낭 여행 가이드
+          다낭여행의 시작 신짜오 다낭 (xinchao.co.kr)
         </Text>
       </Page>
     </Document>
