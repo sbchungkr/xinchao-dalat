@@ -171,12 +171,9 @@ export default function Premium() {
                       </div>
                     )}
                     <div className="flex-1">
-                      <h3 className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                      <h3 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
                         {category.title}
                       </h3>
-                      <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">
-                        {category.items?.length || 0}개 항목
-                      </p>
                     </div>
                   </button>
                   <button
