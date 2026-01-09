@@ -137,6 +137,7 @@ export default function MyList() {
     image: "",
   });
   const [selectedInfoItem, setSelectedInfoItem] = useState<SavedItem | null>(null);
+  const [selectedCustomItem, setSelectedCustomItem] = useState<SavedItem | null>(null);
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -571,8 +572,9 @@ export default function MyList() {
                     const isPremiumCommunity = item.type === 'premium' && ['youtube', 'naver', 'kakao'].includes(linkType || '');
                     
                     const handleClick = () => {
-                      if (item.type === 'custom' && item.mapUrl) {
-                        window.open(item.mapUrl, '_blank');
+                      if (item.type === 'custom') {
+                        setSelectedCustomItem(item);
+                        return;
                       } else if (item.type === 'spot' && item.mapUrl) {
                         window.open(item.mapUrl, '_blank');
                       } else if (item.type === 'spot' && !item.mapUrl) {
@@ -741,70 +743,6 @@ export default function MyList() {
                               <Trash2 className="w-3 h-3" />
                             </Button>
                           </div>
-                          {item.type === 'custom' && item.mapUrl && (
-                            <div className="flex gap-1 mt-2">
-                              <button
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  window.open(item.mapUrl, '_blank');
-                                }}
-                                className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg text-white text-[10px] font-medium"
-                                style={{ backgroundColor: primaryColor }}
-                                data-testid={`button-map-${item.id}`}
-                              >
-                                <Map className="w-3 h-3" />
-                                지도보기
-                              </button>
-                              <button
-                                onClick={async (e) => {
-                                  e.stopPropagation();
-                                  // Use Vietnamese address for Grab compatibility
-                                  let locationText = item.address || `${item.name}, Da Nang, Vietnam`;
-                                  
-                                  // Korean to Vietnamese/English address translations
-                                  const translations: Record<string, string> = {
-                                    '다낭': 'Da Nang',
-                                    '꽝남성': 'Quang Nam',
-                                    '호이안': 'Hoi An',
-                                    '거리 선착장': 'Pier',
-                                    '거리': 'Street',
-                                  };
-                                  
-                                  for (const [korean, vietnamese] of Object.entries(translations)) {
-                                    locationText = locationText.replace(new RegExp(korean, 'g'), vietnamese);
-                                  }
-                                  
-                                  // Ensure it ends with Vietnam if not already
-                                  if (!locationText.toLowerCase().includes('vietnam')) {
-                                    locationText += ', Vietnam';
-                                  }
-                                  
-                                  try {
-                                    await navigator.clipboard.writeText(locationText);
-                                    toast({
-                                      title: "주소가 복사되었습니다",
-                                      description: "Grab 앱에서 목적지에 붙여넣기 하세요",
-                                    });
-                                    
-                                    setTimeout(() => {
-                                      window.location.href = "grab://open";
-                                    }, 500);
-                                  } catch (err) {
-                                    // Clipboard failed - show location in toast for manual copying
-                                    toast({
-                                      title: "직접 복사해주세요",
-                                      description: locationText,
-                                      duration: 10000,
-                                    });
-                                  }
-                                }}
-                                className="flex-1 flex items-center justify-center py-1.5 rounded-lg bg-[#00B14F] text-white text-[10px] font-medium"
-                                data-testid={`button-grab-${item.id}`}
-                              >
-                                Grab
-                              </button>
-                            </div>
-                          )}
                         </div>
                       </div>
                     );
@@ -1015,17 +953,117 @@ export default function MyList() {
               </p>
             )}
             <Button
-              variant="destructive"
+              variant="outline"
               className="w-full"
-              onClick={() => {
-                if (selectedInfoItem) {
-                  removeItem(selectedInfoItem.id, selectedInfoItem.type);
-                  setSelectedInfoItem(null);
-                }
-              }}
+              onClick={() => setSelectedInfoItem(null)}
             >
-              <Trash2 className="w-4 h-4 mr-1" />
-              삭제하기
+              닫기
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Custom Place Detail Dialog */}
+      <Dialog open={!!selectedCustomItem} onOpenChange={(open) => !open && setSelectedCustomItem(null)}>
+        <DialogContent className="sm:max-w-[500px] max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <MapPin className="w-5 h-5" style={{ color: CATEGORY_CONFIG.custom.color }} />
+              {selectedCustomItem?.name}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 py-2">
+            {selectedCustomItem?.category && (
+              <Badge style={{ backgroundColor: CATEGORY_CONFIG.custom.color }} className="text-white">
+                {selectedCustomItem.category}
+              </Badge>
+            )}
+            {selectedCustomItem?.address && (
+              <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] p-3 rounded-lg">
+                <p className="text-xs text-[#999999] mb-1">주소/위치</p>
+                <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
+                  {selectedCustomItem.address}
+                </p>
+              </div>
+            )}
+            {selectedCustomItem?.memo && (
+              <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] p-3 rounded-lg">
+                <p className="text-xs text-[#999999] mb-1">메모</p>
+                <p className="text-sm text-[#666666] dark:text-[#BBBBBB] whitespace-pre-wrap">
+                  {selectedCustomItem.memo}
+                </p>
+              </div>
+            )}
+            {!selectedCustomItem?.address && !selectedCustomItem?.memo && (
+              <p className="text-sm text-[#999999] text-center py-4">
+                추가된 내용이 없습니다.
+              </p>
+            )}
+            {selectedCustomItem?.mapUrl && (
+              <div className="flex gap-2">
+                <Button
+                  className="flex-1 text-white"
+                  style={{ backgroundColor: primaryColor }}
+                  onClick={() => {
+                    if (selectedCustomItem?.mapUrl) {
+                      window.open(selectedCustomItem.mapUrl, '_blank');
+                    }
+                  }}
+                >
+                  <Map className="w-4 h-4 mr-1" />
+                  지도보기
+                </Button>
+                <Button
+                  className="flex-1 bg-[#00B14F] hover:bg-[#00B14F]/90 text-white"
+                  onClick={async () => {
+                    if (!selectedCustomItem) return;
+                    let locationText = selectedCustomItem.address || `${selectedCustomItem.name}, Da Nang, Vietnam`;
+                    
+                    const translations: Record<string, string> = {
+                      '다낭': 'Da Nang',
+                      '꽝남성': 'Quang Nam',
+                      '호이안': 'Hoi An',
+                      '거리 선착장': 'Pier',
+                      '거리': 'Street',
+                    };
+                    
+                    for (const [korean, vietnamese] of Object.entries(translations)) {
+                      locationText = locationText.replace(new RegExp(korean, 'g'), vietnamese);
+                    }
+                    
+                    if (!locationText.toLowerCase().includes('vietnam')) {
+                      locationText += ', Vietnam';
+                    }
+                    
+                    try {
+                      await navigator.clipboard.writeText(locationText);
+                      toast({
+                        title: "주소가 복사되었습니다",
+                        description: "Grab 앱에서 목적지에 붙여넣기 하세요",
+                      });
+                      
+                      setTimeout(() => {
+                        window.location.href = "grab://open";
+                      }, 500);
+                    } catch (err) {
+                      toast({
+                        title: "직접 복사해주세요",
+                        description: locationText,
+                        duration: 10000,
+                      });
+                    }
+                  }}
+                >
+                  Grab
+                </Button>
+              </div>
+            )}
+            <Button
+              variant="outline"
+              className="w-full"
+              onClick={() => setSelectedCustomItem(null)}
+            >
+              닫기
             </Button>
           </div>
         </DialogContent>
