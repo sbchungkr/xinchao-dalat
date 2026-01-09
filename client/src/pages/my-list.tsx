@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, MessageCircle } from "lucide-react";
-import premiumData from "@/data/premium-data.json";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play } from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import { Button } from "@/components/ui/button";
@@ -510,17 +509,16 @@ export default function MyList() {
                     };
                     
                     if (isPremiumCommunity) {
-                      const premiumCategory = premiumData.categories.find((cat: any) => cat.id === item.id);
-                      const premiumItems = premiumCategory?.items || [];
                       const linkType = item.category;
                       
                       return (
                         <div 
                           key={`${item.type}-${item.id}`}
-                          className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
+                          className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] cursor-pointer hover-elevate"
+                          onClick={handleClick}
                           data-testid={`saved-item-${item.type}-${item.id}`}
                         >
-                          <div className="p-3 border-b border-[#E0E0E0] dark:border-[#404244] flex items-center justify-between">
+                          <div className="p-3 flex items-center justify-between">
                             <div className="flex items-center gap-2">
                               {linkType === 'youtube' && (
                                 <div className="w-8 h-8 bg-[#FF0000] rounded-lg flex items-center justify-center">
@@ -537,72 +535,22 @@ export default function MyList() {
                                 {item.name}
                               </h3>
                             </div>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="h-6 w-6 text-[#999999] hover:text-[#F44336]"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                removeItem(item.id, item.type);
-                              }}
-                              data-testid={`button-remove-${item.type}-${item.id}`}
-                            >
-                              <Trash2 className="w-3 h-3" />
-                            </Button>
+                            <div className="flex items-center gap-1">
+                              <ExternalLink className="w-4 h-4 text-[#999999]" />
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-6 w-6 text-[#999999] hover:text-[#F44336]"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  removeItem(item.id, item.type);
+                                }}
+                                data-testid={`button-remove-${item.type}-${item.id}`}
+                              >
+                                <Trash2 className="w-3 h-3" />
+                              </Button>
+                            </div>
                           </div>
-                          <div className="max-h-60 overflow-y-auto">
-                            {premiumItems.slice(0, 10).map((pItem: any, idx: number) => {
-                              const extractUrl = (desc: string) => {
-                                const urlMatch = desc.match(/https?:\/\/[^\s]+/);
-                                return urlMatch ? urlMatch[0] : null;
-                              };
-                              const itemUrl = extractUrl(pItem.description);
-                              const descWithoutUrl = pItem.description.replace(/\nhttps?:\/\/[^\s]+/, '');
-                              
-                              return (
-                                <a
-                                  key={idx}
-                                  href={itemUrl || undefined}
-                                  target={itemUrl ? "_blank" : undefined}
-                                  rel={itemUrl ? "noopener noreferrer" : undefined}
-                                  className={`flex items-center gap-2 px-3 py-2 hover:bg-[#F8F9FA] dark:hover:bg-[#353739] ${
-                                    idx < premiumItems.length - 1 && idx < 9 ? "border-b border-[#E0E0E0] dark:border-[#404244]" : ""
-                                  }`}
-                                  onClick={(e) => e.stopPropagation()}
-                                >
-                                  {linkType === 'youtube' && (
-                                    <div className="w-6 h-6 bg-[#FF0000] rounded flex items-center justify-center flex-shrink-0">
-                                      <Play className="w-3 h-3 text-white fill-white" />
-                                    </div>
-                                  )}
-                                  {linkType === 'naver' && (
-                                    <div className="w-6 h-6 bg-[#03C75A] rounded flex items-center justify-center flex-shrink-0">
-                                      <span className="text-white text-xs font-bold">N</span>
-                                    </div>
-                                  )}
-                                  {linkType === 'kakao' && (
-                                    <div className="w-6 h-6 bg-[#FEE500] rounded flex items-center justify-center flex-shrink-0">
-                                      <MessageCircle className="w-3 h-3 text-[#391B1B] fill-[#391B1B]" />
-                                    </div>
-                                  )}
-                                  <div className="flex-1 min-w-0">
-                                    <p className="font-medium text-xs text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{pItem.title}</p>
-                                    <p className="text-[10px] text-[#666666] dark:text-[#BBBBBB] truncate">{descWithoutUrl.split('\n')[0]}</p>
-                                  </div>
-                                  {itemUrl && <ExternalLink className="w-3 h-3 text-[#999999] flex-shrink-0" />}
-                                </a>
-                              );
-                            })}
-                          </div>
-                          {premiumItems.length > 10 && (
-                            <button
-                              onClick={handleClick}
-                              className="w-full py-2 text-xs font-medium text-center border-t border-[#E0E0E0] dark:border-[#404244]"
-                              style={{ color: primaryColor }}
-                            >
-                              더보기 ({premiumItems.length - 10}개 더)
-                            </button>
-                          )}
                         </div>
                       );
                     }
