@@ -11,6 +11,8 @@ interface PageHeaderProps {
   showProgress?: boolean;
   progress?: number;
   progressText?: string;
+  showBack?: boolean;
+  onBack?: () => void;
 }
 
 export function PageHeader({ 
@@ -20,9 +22,27 @@ export function PageHeader({
   rightAction,
   showProgress,
   progress = 0,
-  progressText
+  progressText,
+  showBack,
+  onBack
 }: PageHeaderProps) {
   const { primaryColor } = useTheme();
+
+  const handleBack = () => {
+    if (onBack) {
+      onBack();
+    }
+  };
+
+  const BackButton = (
+    <button 
+      className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center transition-opacity hover:bg-white/30"
+      data-testid="button-back"
+      onClick={onBack ? handleBack : undefined}
+    >
+      <ArrowLeft className="w-5 h-5 text-white" />
+    </button>
+  );
 
   return (
     <header 
@@ -31,14 +51,13 @@ export function PageHeader({
     >
       <div className="max-w-lg mx-auto">
         <div className="grid grid-cols-[40px_1fr_40px] items-center gap-2">
-          <Link href="/">
-            <button 
-              className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center transition-opacity hover:bg-white/30"
-              data-testid="button-back"
-            >
-              <ArrowLeft className="w-5 h-5 text-white" />
-            </button>
-          </Link>
+          {onBack ? (
+            BackButton
+          ) : (
+            <Link href="/">
+              {BackButton}
+            </Link>
+          )}
           <div className="flex flex-col items-center justify-center text-center">
             <div className="flex items-center gap-2 justify-center">
               {Icon && <Icon className="w-5 h-5 text-white" />}

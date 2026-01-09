@@ -65,10 +65,7 @@ export default function BusinessInquiryPage() {
 
   const createMutation = useMutation({
     mutationFn: async (data: { category: string; title: string; content: string; contactEmail?: string; contactPhone?: string }) => {
-      return apiRequest("/api/business-inquiries", {
-        method: "POST",
-        body: JSON.stringify(data),
-      });
+      return apiRequest("POST", "/api/business-inquiries", data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/business-inquiries"] });
