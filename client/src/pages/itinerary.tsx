@@ -10,6 +10,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { useTheme } from "@/components/theme-provider";
 import {
@@ -28,10 +34,11 @@ import {
   Coffee,
   Heart,
   ChevronRight,
-  ChevronDown,
-  ChevronUp,
   Check,
   X,
+  List,
+  CalendarDays,
+  Pencil,
 } from "lucide-react";
 import templatesData from "@/data/itinerary-templates.json";
 import {
@@ -42,10 +49,14 @@ import {
   addItemToDay,
   removeItemFromDay,
   updateItemInDay,
-  saveItinerary,
+  updateItineraryStartDate,
+  updateItineraryName,
+  getAllItemsSorted,
+  formatDate,
+  TIME_SLOTS,
+  getItemsForSlot,
   type UserItinerary,
   type ItineraryItem,
-  type ItineraryDay,
 } from "@/lib/itinerary-storage";
 
 const CATEGORY_ICONS: Record<string, typeof Clock> = {
@@ -59,22 +70,40 @@ const CATEGORY_ICONS: Record<string, typeof Clock> = {
   "휴양": Heart,
 };
 
+const CATEGORY_COLORS: Record<string, string> = {
+  "이동": "#3B82F6",
+  "숙박": "#8B5CF6",
+  "관광": "#F59E0B",
+  "식사": "#EF4444",
+  "쇼핑": "#EC4899",
+  "마사지": "#14B8A6",
+  "카페": "#6366F1",
+  "휴양": "#10B981",
+};
+
 const CATEGORIES = ["이동", "숙박", "관광", "식사", "쇼핑", "마사지", "카페", "휴양"];
 
 function getCategoryIcon(category: string) {
   return CATEGORY_ICONS[category] || MapPin;
 }
 
+function getCategoryColor(category: string) {
+  return CATEGORY_COLORS[category] || "#666666";
+}
+
 export default function ItineraryPage() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
-  const [view, setView] = useState<"list" | "detail" | "templates">("list");
+  const [view, setView] = useState<"list" | "detail" | "templates" | "overview">("list");
   const [itineraries, setItineraries] = useState<UserItinerary[]>([]);
   const [selectedItinerary, setSelectedItinerary] = useState<UserItinerary | null>(null);
   const [selectedDayIndex, setSelectedDayIndex] = useState(1);
-  const [showAddItem, setShowAddItem] = useState(false);
+  const [showAddDialog, setShowAddDialog] = useState(false);
   const [editingItem, setEditingItem] = useState<ItineraryItem | null>(null);
   const [newItem, setNewItem] = useState({ time: "09:00", title: "", category: "관광", memo: "" });
+  const [newStartDate, setNewStartDate] = useState("");
+  const [editingName, setEditingName] = useState(false);
+  const [tempName, setTempName] = useState("");
 
   useEffect(() => {
     setItineraries(getAllItineraries());
@@ -89,11 +118,16 @@ export default function ItineraryPage() {
   };
 
   const handleCreateFromTemplate = (template: typeof templatesData.templates[0]) => {
-    const newItinerary = createItineraryFromTemplate(template);
+    if (!newStartDate) {
+      toast({ title: "여행 시작 날짜를 선택해주세요", variant: "destructive" });
+      return;
+    }
+    const newItinerary = createItineraryFromTemplate(template, undefined, newStartDate);
     toast({ title: "일정표가 생성되었습니다" });
     setItineraries(getAllItineraries());
     setSelectedItinerary(newItinerary);
     setSelectedDayIndex(1);
+    setNewStartDate("");
     setView("detail");
   };
 
@@ -107,6 +141,23 @@ export default function ItineraryPage() {
     }
   };
 
+  const handleUpdateStartDate = (date: string) => {
+    if (!selectedItinerary) return;
+    const updated = updateItineraryStartDate(selectedItinerary.id, date);
+    if (updated) {
+      setSelectedItinerary(updated);
+      toast({ title: "여행 날짜가 변경되었습니다" });
+    }
+  };
+
+  const handleUpdateName = () => {
+    if (!selectedItinerary || !tempName.trim()) return;
+    updateItineraryName(selectedItinerary.id, tempName.trim());
+    refreshItineraries();
+    setEditingName(false);
+    toast({ title: "일정표 이름이 변경되었습니다" });
+  };
+
   const handleAddItem = () => {
     if (!selectedItinerary || !newItem.title) {
       toast({ title: "일정 제목을 입력해주세요", variant: "destructive" });
@@ -114,7 +165,7 @@ export default function ItineraryPage() {
     }
     addItemToDay(selectedItinerary.id, selectedDayIndex, newItem);
     setNewItem({ time: "09:00", title: "", category: "관광", memo: "" });
-    setShowAddItem(false);
+    setShowAddDialog(false);
     refreshItineraries();
     toast({ title: "일정이 추가되었습니다" });
   };
@@ -140,40 +191,144 @@ export default function ItineraryPage() {
     return (
       <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
         <PageHeader 
-          title="샘플 일정표"
+          title="새 일정표 만들기"
           subtitle="템플릿 선택"
           onBack={() => setView("list")}
         />
-        <main className="px-4 py-4 max-w-lg lg:max-w-2xl mx-auto space-y-3">
-          {templatesData.templates.map((template) => (
-            <button
-              key={template.id}
-              onClick={() => handleCreateFromTemplate(template)}
-              className="w-full bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] text-left hover:shadow-md transition-shadow"
-              data-testid={`template-${template.id}`}
-            >
-              <div className="flex items-center gap-3">
-                <div 
-                  className="w-12 h-12 rounded-xl flex items-center justify-center"
-                  style={{ backgroundColor: `${primaryColor}15` }}
-                >
-                  <Calendar className="w-6 h-6" style={{ color: primaryColor }} />
+        <main className="px-4 py-4 max-w-lg lg:max-w-2xl mx-auto space-y-4">
+          <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
+            <label className="block text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">
+              여행 시작 날짜 선택
+            </label>
+            <Input
+              type="date"
+              value={newStartDate}
+              onChange={(e) => setNewStartDate(e.target.value)}
+              className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+              data-testid="input-start-date"
+            />
+            {newStartDate && (
+              <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mt-2">
+                선택한 날짜: {formatDate(newStartDate)}
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-sm font-semibold text-[#666666] dark:text-[#BBBBBB] px-1">
+              템플릿 선택
+            </h3>
+            {templatesData.templates.map((template) => (
+              <button
+                key={template.id}
+                onClick={() => handleCreateFromTemplate(template)}
+                className={`w-full bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] text-left transition-all ${
+                  newStartDate ? "hover:shadow-md" : "opacity-60"
+                }`}
+                disabled={!newStartDate}
+                data-testid={`template-${template.id}`}
+              >
+                <div className="flex items-center gap-3">
+                  <div 
+                    className="w-12 h-12 rounded-xl flex items-center justify-center"
+                    style={{ backgroundColor: `${primaryColor}15` }}
+                  >
+                    <Calendar className="w-6 h-6" style={{ color: primaryColor }} />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                      {template.title}
+                    </h3>
+                    <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
+                      {template.description}
+                    </p>
+                    <Badge variant="secondary" className="text-[10px] mt-1">{template.nights}박 {template.days}일</Badge>
+                  </div>
+                  <ChevronRight className="w-5 h-5 text-[#999999]" />
                 </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                    {template.title}
-                  </h3>
-                  <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-                    {template.description}
-                  </p>
-                  <div className="flex gap-2 mt-1">
-                    <Badge variant="secondary" className="text-[10px]">{template.nights}박 {template.days}일</Badge>
+              </button>
+            ))}
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (view === "overview" && selectedItinerary) {
+    const allItems = getAllItemsSorted(selectedItinerary);
+    let currentDayIdx = 0;
+
+    return (
+      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
+        <PageHeader 
+          title="전체 일정 보기"
+          subtitle={selectedItinerary.name}
+          onBack={() => setView("detail")}
+        />
+        <main className="px-4 py-4 max-w-lg lg:max-w-2xl mx-auto">
+          <div className="space-y-2">
+            {allItems.map((item, index) => {
+              const showDayHeader = item.dayIndex !== currentDayIdx;
+              if (showDayHeader) currentDayIdx = item.dayIndex;
+              const dayData = selectedItinerary.days_data.find(d => d.dayIndex === item.dayIndex);
+              const Icon = getCategoryIcon(item.category);
+              const color = getCategoryColor(item.category);
+
+              return (
+                <div key={`${item.dayIndex}-${item.id}`}>
+                  {showDayHeader && (
+                    <div 
+                      className="py-2 px-3 rounded-lg mt-4 first:mt-0 mb-2"
+                      style={{ backgroundColor: `${primaryColor}15` }}
+                    >
+                      <div className="flex items-center gap-2">
+                        <CalendarDays className="w-4 h-4" style={{ color: primaryColor }} />
+                        <span className="font-semibold text-sm" style={{ color: primaryColor }}>
+                          Day {item.dayIndex}
+                        </span>
+                        {dayData?.date && (
+                          <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">
+                            {formatDate(dayData.date)}
+                          </span>
+                        )}
+                        <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">
+                          - {dayData?.title}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                  <div className="flex items-center gap-3 bg-white dark:bg-[#2A2C2E] rounded-xl px-3 py-2 shadow-[0px_1px_2px_rgba(0,0,0,0.05)]">
+                    <div className="w-14 text-center flex-shrink-0">
+                      <span className="text-xs font-medium" style={{ color }}>{item.time}</span>
+                    </div>
+                    <div 
+                      className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                      style={{ backgroundColor: `${color}20` }}
+                    >
+                      <Icon className="w-4 h-4" style={{ color }} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                        {item.title}
+                      </p>
+                      {item.memo && (
+                        <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate">
+                          {item.memo}
+                        </p>
+                      )}
+                    </div>
+                    <Badge 
+                      variant="secondary" 
+                      className="text-[10px] flex-shrink-0"
+                      style={{ backgroundColor: `${color}20`, color }}
+                    >
+                      {item.category}
+                    </Badge>
                   </div>
                 </div>
-                <ChevronRight className="w-5 h-5 text-[#999999]" />
-              </div>
-            </button>
-          ))}
+              );
+            })}
+          </div>
         </main>
       </div>
     );
@@ -191,13 +346,63 @@ export default function ItineraryPage() {
           }}
         />
         
+        <div className="bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            {editingName ? (
+              <div className="flex items-center gap-2 flex-1">
+                <Input
+                  value={tempName}
+                  onChange={(e) => setTempName(e.target.value)}
+                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none text-sm h-8"
+                  autoFocus
+                />
+                <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => setEditingName(false)}>
+                  <X className="w-4 h-4" />
+                </Button>
+                <Button size="icon" className="h-8 w-8" style={{ backgroundColor: primaryColor }} onClick={handleUpdateName}>
+                  <Check className="w-4 h-4 text-white" />
+                </Button>
+              </div>
+            ) : (
+              <button 
+                className="flex items-center gap-1 text-sm text-[#666666] dark:text-[#BBBBBB]"
+                onClick={() => { setTempName(selectedItinerary.name); setEditingName(true); }}
+              >
+                <Pencil className="w-3 h-3" />
+                이름 수정
+              </button>
+            )}
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1"
+              onClick={() => setView("overview")}
+              data-testid="button-overview"
+            >
+              <List className="w-4 h-4" />
+              전체보기
+            </Button>
+          </div>
+          
+          <div className="flex items-center gap-2">
+            <CalendarDays className="w-4 h-4" style={{ color: primaryColor }} />
+            <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">여행 시작일:</span>
+            <Input
+              type="date"
+              value={selectedItinerary.startDate || ""}
+              onChange={(e) => handleUpdateStartDate(e.target.value)}
+              className="bg-[#F8F9FA] dark:bg-[#353739] border-none text-sm h-8 w-auto"
+            />
+          </div>
+        </div>
+        
         <div className="sticky top-[60px] z-30 bg-[#F8F9FA] dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#404244]">
           <div className="flex overflow-x-auto px-4 py-2 gap-2 no-scrollbar">
             {selectedItinerary.days_data.map((day) => (
               <button
                 key={day.dayIndex}
                 onClick={() => setSelectedDayIndex(day.dayIndex)}
-                className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-colors flex flex-col items-center ${
                   selectedDayIndex === day.dayIndex
                     ? "text-white"
                     : "bg-white dark:bg-[#2A2C2E] text-[#666666] dark:text-[#BBBBBB]"
@@ -205,7 +410,10 @@ export default function ItineraryPage() {
                 style={selectedDayIndex === day.dayIndex ? { backgroundColor: primaryColor } : {}}
                 data-testid={`day-tab-${day.dayIndex}`}
               >
-                {day.label}
+                <span>Day {day.dayIndex}</span>
+                {day.date && (
+                  <span className="text-[10px] opacity-80">{formatDate(day.date).split(" ")[0]}</span>
+                )}
               </button>
             ))}
           </div>
@@ -213,162 +421,213 @@ export default function ItineraryPage() {
 
         <main className="px-4 py-4 max-w-lg lg:max-w-2xl mx-auto">
           {currentDay && (
-            <div className="mb-4">
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                {currentDay.title}
-              </h2>
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                  {currentDay.title}
+                </h2>
+                {currentDay.date && (
+                  <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
+                    {formatDate(currentDay.date)}
+                  </p>
+                )}
+              </div>
+              <Button
+                size="sm"
+                className="gap-1"
+                style={{ backgroundColor: primaryColor }}
+                onClick={() => setShowAddDialog(true)}
+                data-testid="button-add-item"
+              >
+                <Plus className="w-4 h-4" />
+                일정 추가
+              </Button>
             </div>
           )}
 
-          <div className="space-y-3">
-            {currentDay?.items.map((item) => {
-              const Icon = getCategoryIcon(item.category);
-              const isEditing = editingItem?.id === item.id;
-              
+          <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
+            {TIME_SLOTS.map((slot) => {
+              const items = currentDay ? getItemsForSlot(currentDay.items, slot) : [];
+              const hasItems = items.length > 0;
+
               return (
-                <div
-                  key={item.id}
-                  className="bg-white dark:bg-[#2A2C2E] rounded-xl p-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
-                  data-testid={`item-${item.id}`}
+                <div 
+                  key={slot}
+                  className={`flex border-b border-[#F0F0F0] dark:border-[#404244] last:border-b-0 ${
+                    hasItems ? "" : "opacity-40"
+                  }`}
                 >
-                  {isEditing ? (
-                    <div className="space-y-3">
-                      <div className="flex gap-2">
-                        <Input
-                          type="time"
-                          value={editingItem.time}
-                          onChange={(e) => setEditingItem({ ...editingItem, time: e.target.value })}
-                          className="w-24 bg-[#F8F9FA] dark:bg-[#353739] border-none text-sm"
-                        />
-                        <Input
-                          value={editingItem.title}
-                          onChange={(e) => setEditingItem({ ...editingItem, title: e.target.value })}
-                          className="flex-1 bg-[#F8F9FA] dark:bg-[#353739] border-none text-sm"
-                        />
-                      </div>
-                      <div className="flex gap-2">
-                        <Select
-                          value={editingItem.category}
-                          onValueChange={(v) => setEditingItem({ ...editingItem, category: v })}
+                  <div className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] flex items-start justify-center">
+                    <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
+                      {slot}
+                    </span>
+                  </div>
+                  <div className="flex-1 min-h-[40px] p-1">
+                    {items.map((item) => {
+                      const Icon = getCategoryIcon(item.category);
+                      const color = getCategoryColor(item.category);
+                      const isEditing = editingItem?.id === item.id;
+
+                      if (isEditing) {
+                        return (
+                          <div key={item.id} className="p-2 space-y-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
+                            <div className="flex gap-2">
+                              <Input
+                                type="time"
+                                value={editingItem.time}
+                                onChange={(e) => setEditingItem({ ...editingItem, time: e.target.value })}
+                                className="w-24 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
+                              />
+                              <Input
+                                value={editingItem.title}
+                                onChange={(e) => setEditingItem({ ...editingItem, title: e.target.value })}
+                                className="flex-1 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
+                              />
+                            </div>
+                            <div className="flex gap-2">
+                              <Select
+                                value={editingItem.category}
+                                onValueChange={(v) => setEditingItem({ ...editingItem, category: v })}
+                              >
+                                <SelectTrigger className="w-24 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {CATEGORIES.map(cat => (
+                                    <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                              <Input
+                                value={editingItem.memo}
+                                onChange={(e) => setEditingItem({ ...editingItem, memo: e.target.value })}
+                                placeholder="메모"
+                                className="flex-1 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
+                              />
+                            </div>
+                            <div className="flex gap-2 justify-end">
+                              <Button size="sm" variant="ghost" onClick={() => setEditingItem(null)}>
+                                취소
+                              </Button>
+                              <Button size="sm" onClick={handleUpdateItem} style={{ backgroundColor: primaryColor }} className="text-white">
+                                저장
+                              </Button>
+                            </div>
+                          </div>
+                        );
+                      }
+
+                      return (
+                        <div
+                          key={item.id}
+                          className="flex items-center gap-2 p-1.5 rounded-lg group"
+                          style={{ backgroundColor: `${color}10` }}
+                          data-testid={`item-${item.id}`}
                         >
-                          <SelectTrigger className="w-28 bg-[#F8F9FA] dark:bg-[#353739] border-none text-sm">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {CATEGORIES.map(cat => (
-                              <SelectItem key={cat} value={cat}>{cat}</SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        <Input
-                          value={editingItem.memo}
-                          onChange={(e) => setEditingItem({ ...editingItem, memo: e.target.value })}
-                          placeholder="메모"
-                          className="flex-1 bg-[#F8F9FA] dark:bg-[#353739] border-none text-sm"
-                        />
-                      </div>
-                      <div className="flex gap-2 justify-end">
-                        <Button size="sm" variant="ghost" onClick={() => setEditingItem(null)}>
-                          <X className="w-4 h-4" />
-                        </Button>
-                        <Button size="sm" onClick={handleUpdateItem} style={{ backgroundColor: primaryColor }} className="text-white">
-                          <Check className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="flex items-start gap-3">
-                      <div 
-                        className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                        style={{ backgroundColor: `${primaryColor}15` }}
-                      >
-                        <Icon className="w-5 h-5" style={{ color: primaryColor }} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-medium" style={{ color: primaryColor }}>{item.time}</span>
-                          <Badge variant="secondary" className="text-[10px]">{item.category}</Badge>
+                          <div 
+                            className="w-6 h-6 rounded flex items-center justify-center flex-shrink-0"
+                            style={{ backgroundColor: `${color}30` }}
+                          >
+                            <Icon className="w-3.5 h-3.5" style={{ color }} />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-1">
+                              <span className="text-[10px] font-medium" style={{ color }}>{item.time}</span>
+                              <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                                {item.title}
+                              </span>
+                            </div>
+                            {item.memo && (
+                              <p className="text-[10px] text-[#666666] dark:text-[#BBBBBB] truncate">
+                                {item.memo}
+                              </p>
+                            )}
+                          </div>
+                          <div className="flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => setEditingItem(item)}>
+                              <Edit3 className="w-3 h-3 text-[#666666]" />
+                            </Button>
+                            <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => handleRemoveItem(item.id)}>
+                              <Trash2 className="w-3 h-3 text-red-500" />
+                            </Button>
+                          </div>
                         </div>
-                        <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mt-0.5">
-                          {item.title}
-                        </p>
-                        {item.memo && (
-                          <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mt-0.5">
-                            {item.memo}
-                          </p>
-                        )}
-                      </div>
-                      <div className="flex gap-1">
-                        <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => setEditingItem(item)}>
-                          <Edit3 className="w-4 h-4 text-[#666666]" />
-                        </Button>
-                        <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => handleRemoveItem(item.id)}>
-                          <Trash2 className="w-4 h-4 text-red-500" />
-                        </Button>
-                      </div>
-                    </div>
-                  )}
+                      );
+                    })}
+                  </div>
                 </div>
               );
             })}
-
-            {showAddItem ? (
-              <div className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] space-y-3">
-                <div className="flex gap-2">
-                  <Input
-                    type="time"
-                    value={newItem.time}
-                    onChange={(e) => setNewItem({ ...newItem, time: e.target.value })}
-                    className="w-24 bg-[#F8F9FA] dark:bg-[#353739] border-none"
-                  />
-                  <Input
-                    value={newItem.title}
-                    onChange={(e) => setNewItem({ ...newItem, title: e.target.value })}
-                    placeholder="일정 제목"
-                    className="flex-1 bg-[#F8F9FA] dark:bg-[#353739] border-none"
-                    data-testid="input-new-item-title"
-                  />
-                </div>
-                <div className="flex gap-2">
-                  <Select
-                    value={newItem.category}
-                    onValueChange={(v) => setNewItem({ ...newItem, category: v })}
-                  >
-                    <SelectTrigger className="w-28 bg-[#F8F9FA] dark:bg-[#353739] border-none">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {CATEGORIES.map(cat => (
-                        <SelectItem key={cat} value={cat}>{cat}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <Input
-                    value={newItem.memo}
-                    onChange={(e) => setNewItem({ ...newItem, memo: e.target.value })}
-                    placeholder="메모 (선택)"
-                    className="flex-1 bg-[#F8F9FA] dark:bg-[#353739] border-none"
-                  />
-                </div>
-                <div className="flex gap-2 justify-end">
-                  <Button variant="ghost" onClick={() => setShowAddItem(false)}>취소</Button>
-                  <Button onClick={handleAddItem} style={{ backgroundColor: primaryColor }} className="text-white">
-                    추가
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              <button
-                onClick={() => setShowAddItem(true)}
-                className="w-full py-3 border-2 border-dashed border-[#E0E0E0] dark:border-[#404244] rounded-xl flex items-center justify-center gap-2 text-[#666666] dark:text-[#BBBBBB] hover:border-[#999999] transition-colors"
-                data-testid="button-add-item"
-              >
-                <Plus className="w-5 h-5" />
-                <span>일정 추가</span>
-              </button>
-            )}
           </div>
         </main>
+
+        <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
+          <DialogContent className="max-w-sm">
+            <DialogHeader>
+              <DialogTitle>새 일정 추가</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <label className="text-sm font-medium text-[#666666] mb-1 block">시간</label>
+                <Input
+                  type="time"
+                  value={newItem.time}
+                  onChange={(e) => setNewItem({ ...newItem, time: e.target.value })}
+                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium text-[#666666] mb-1 block">일정 제목</label>
+                <Input
+                  value={newItem.title}
+                  onChange={(e) => setNewItem({ ...newItem, title: e.target.value })}
+                  placeholder="예: 바나힐 관광"
+                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                  data-testid="input-new-item-title"
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium text-[#666666] mb-1 block">카테고리</label>
+                <Select
+                  value={newItem.category}
+                  onValueChange={(v) => setNewItem({ ...newItem, category: v })}
+                >
+                  <SelectTrigger className="bg-[#F8F9FA] dark:bg-[#353739] border-none">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {CATEGORIES.map(cat => {
+                      const CatIcon = getCategoryIcon(cat);
+                      return (
+                        <SelectItem key={cat} value={cat}>
+                          <div className="flex items-center gap-2">
+                            <CatIcon className="w-4 h-4" style={{ color: getCategoryColor(cat) }} />
+                            {cat}
+                          </div>
+                        </SelectItem>
+                      );
+                    })}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <label className="text-sm font-medium text-[#666666] mb-1 block">메모 (선택)</label>
+                <Input
+                  value={newItem.memo}
+                  onChange={(e) => setNewItem({ ...newItem, memo: e.target.value })}
+                  placeholder="추가 정보 입력"
+                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                />
+              </div>
+              <div className="flex gap-2 justify-end pt-2">
+                <Button variant="ghost" onClick={() => setShowAddDialog(false)}>취소</Button>
+                <Button onClick={handleAddItem} style={{ backgroundColor: primaryColor }} className="text-white">
+                  추가
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     );
   }
@@ -430,9 +689,15 @@ export default function ItineraryPage() {
                     <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
                       {itinerary.name}
                     </p>
-                    <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">
-                      {itinerary.nights}박 {itinerary.days}일
-                    </p>
+                    <div className="flex items-center gap-2 text-xs text-[#666666] dark:text-[#BBBBBB]">
+                      <span>{itinerary.nights}박 {itinerary.days}일</span>
+                      {itinerary.startDate && (
+                        <>
+                          <span>•</span>
+                          <span>{formatDate(itinerary.startDate)}</span>
+                        </>
+                      )}
+                    </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-[#999999]" />
                 </button>
