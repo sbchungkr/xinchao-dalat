@@ -587,7 +587,7 @@ export default function ItineraryPage() {
                 <Button 
                   variant="ghost" 
                   size="sm"
-                  className="gap-1 text-[#666666] dark:text-[#BBBBBB]"
+                  className="gap-1 h-7 px-2 text-xs text-[#666666] dark:text-[#BBBBBB]"
                   onClick={() => { setTempName(selectedItinerary.name); setEditingName(true); }}
                 >
                   <Pencil className="w-3 h-3" />
@@ -656,7 +656,7 @@ export default function ItineraryPage() {
                     <Button 
                       variant="ghost" 
                       size="sm"
-                      className="gap-1 text-[#666666] dark:text-[#BBBBBB]"
+                      className="gap-1 h-7 px-2 text-xs text-[#666666] dark:text-[#BBBBBB]"
                       onClick={() => { setTempDayTitle(currentDay.title); setEditingDayTitle(true); }}
                     >
                       <Pencil className="w-3 h-3" />
@@ -704,11 +704,11 @@ export default function ItineraryPage() {
                   <Button 
                     variant="ghost" 
                     size="sm"
-                    className="gap-1 h-6 px-2 text-[#666666] dark:text-[#BBBBBB]"
+                    className="gap-1 h-7 px-2 text-xs text-[#666666] dark:text-[#BBBBBB]"
                     onClick={() => { setTempHotel(currentDay.hotelName || ""); setEditingHotel(true); }}
                   >
                     <Pencil className="w-3 h-3" />
-                    <span className="text-xs">수정</span>
+                    수정
                   </Button>
                 )}
               </div>
