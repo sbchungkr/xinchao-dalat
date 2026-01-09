@@ -154,12 +154,22 @@ export default function Premium() {
                     className="flex items-center gap-3 flex-1 text-left"
                     data-testid={`button-toggle-${category.id}`}
                   >
-                    <div 
-                      className="w-10 h-10 rounded-xl flex items-center justify-center"
-                      style={{ backgroundColor: "#8B5CF615" }}
-                    >
-                      <Icon className="w-5 h-5" style={{ color: "#8B5CF6" }} />
-                    </div>
+                    {(category as any).linkType === "youtube" ? (
+                      <div className="w-10 h-10 bg-[#FF0000] rounded-xl flex items-center justify-center">
+                        <Play className="w-5 h-5 text-white fill-white" />
+                      </div>
+                    ) : (category as any).linkType === "naver" ? (
+                      <img src={naverCafeIcon} alt="Naver Cafe" className="w-10 h-10 rounded-xl object-cover" />
+                    ) : (category as any).linkType === "kakao" ? (
+                      <img src={kakaoTalkIcon} alt="KakaoTalk" className="w-10 h-10 rounded-xl object-cover" />
+                    ) : (
+                      <div 
+                        className="w-10 h-10 rounded-xl flex items-center justify-center"
+                        style={{ backgroundColor: "#8B5CF615" }}
+                      >
+                        <Icon className="w-5 h-5" style={{ color: "#8B5CF6" }} />
+                      </div>
+                    )}
                     <div className="flex-1">
                       <h3 className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
                         {category.title}
