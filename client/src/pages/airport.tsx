@@ -90,6 +90,9 @@ export default function Airport() {
                 <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
                   <p>유료 서비스로 입국심사 대기줄을 건너뛰고 VIP 전용 통로로 빠르게 통과 가능</p>
                   <p>패스트 트랙으로 입국심사는 빠르게 통과해도 위탁수하물 수령시까지 시간이 꽤 걸릴 수 있음</p>
+                  <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mt-2">패스트트랙 비용</p>
+                  <p>입국 패스트트랙 비용 : 1인당 11,000~13,000원선</p>
+                  <p>출국 패스트트랙 비용 : 1인당 22,000~23,000원선</p>
                 </div>
               </div>
               <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
@@ -109,15 +112,8 @@ export default function Airport() {
                 <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">통관 검사</p>
                 <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
                   <p>관광객은 보통 간단히 통과</p>
-                  <p>전자담배 소지시 압수되므로 소지금지</p>
-                  <p>현금은 5000달러상당의 현금(원화, 달러, 금목걸이, 금팔찌 포함) 소지시 세관신고 필수</p>
-                </div>
-              </div>
-              <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">패스트트랙 비용</p>
-                <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
-                  <p>입국 패스트트랙 비용 : 1인당 11,000~13,000원선</p>
-                  <p>출국 패스트트랙 비용 : 1인당 22,000~23,000원선</p>
+                  <p>전자담배 소지시 압수되고 과태료가 부과될 수 있으므로 소지금지 (베트남내에서 전자담배 흡연 적발시 과태료부과)</p>
+                  <p>5000달러 이상의 현금(원화, 달러, 금목걸이, 금팔찌 포함) 소지시 세관신고 필수</p>
                 </div>
               </div>
             </div>
