@@ -270,7 +270,6 @@ export default function ItineraryPage() {
     updateItineraryName(selectedItinerary.id, tempName.trim());
     refreshItineraries();
     setEditingName(false);
-    toast({ title: "일정표 이름이 변경되었습니다" });
   };
 
   const handleUpdateDayHotel = () => {
@@ -278,7 +277,6 @@ export default function ItineraryPage() {
     updateDayHotel(selectedItinerary.id, selectedDayIndex, tempHotel.trim());
     refreshItineraries();
     setEditingHotel(false);
-    toast({ title: "호텔 정보가 저장되었습니다" });
   };
 
   const handleUpdateDayTitle = () => {
@@ -286,7 +284,6 @@ export default function ItineraryPage() {
     updateDayTitle(selectedItinerary.id, selectedDayIndex, tempDayTitle.trim());
     refreshItineraries();
     setEditingDayTitle(false);
-    toast({ title: "일정 제목이 변경되었습니다" });
   };
 
   const handleSlotClick = (slot: string) => {
@@ -321,7 +318,6 @@ export default function ItineraryPage() {
     updateItemInDay(selectedItinerary.id, selectedDayIndex, editingItem.id, editingItem);
     setEditingItem(null);
     refreshItineraries();
-    toast({ title: "일정이 수정되었습니다" });
   };
 
   const handleRemoveItem = (itemId: string) => {
