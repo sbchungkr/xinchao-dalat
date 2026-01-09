@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Destination, type InsertDestination, type Restaurant, type InsertRestaurant, type Accommodation, type InsertAccommodation, type ExchangeRate, type InsertExchangeRate } from "@shared/schema";
+import { type User, type InsertUser, type Destination, type InsertDestination, type Restaurant, type InsertRestaurant, type Accommodation, type InsertAccommodation, type ExchangeRate, type InsertExchangeRate, type BusinessInquiry, type InsertBusinessInquiry } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -20,6 +20,11 @@ export interface IStorage {
   
   getExchangeRates(): Promise<ExchangeRate[]>;
   upsertExchangeRate(rate: InsertExchangeRate): Promise<ExchangeRate>;
+  
+  getBusinessInquiries(): Promise<BusinessInquiry[]>;
+  getBusinessInquiry(id: string): Promise<BusinessInquiry | undefined>;
+  createBusinessInquiry(inquiry: InsertBusinessInquiry): Promise<BusinessInquiry>;
+  updateBusinessInquiryFeedback(id: string, feedback: string): Promise<BusinessInquiry | undefined>;
 }
 
 export class MemStorage implements IStorage {
@@ -28,6 +33,7 @@ export class MemStorage implements IStorage {
   private restaurants: Map<string, Restaurant>;
   private accommodations: Map<string, Accommodation>;
   private exchangeRates: Map<string, ExchangeRate>;
+  private businessInquiries: Map<string, BusinessInquiry>;
 
   constructor() {
     this.users = new Map();
@@ -35,6 +41,7 @@ export class MemStorage implements IStorage {
     this.restaurants = new Map();
     this.accommodations = new Map();
     this.exchangeRates = new Map();
+    this.businessInquiries = new Map();
     
     this.seedData();
   }
@@ -385,6 +392,47 @@ export class MemStorage implements IStorage {
       this.exchangeRates.set(id, rate);
       return rate;
     }
+  }
+
+  async getBusinessInquiries(): Promise<BusinessInquiry[]> {
+    return Array.from(this.businessInquiries.values()).sort((a, b) => {
+      const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return dateB - dateA;
+    });
+  }
+
+  async getBusinessInquiry(id: string): Promise<BusinessInquiry | undefined> {
+    return this.businessInquiries.get(id);
+  }
+
+  async createBusinessInquiry(insertInquiry: InsertBusinessInquiry): Promise<BusinessInquiry> {
+    const id = randomUUID();
+    const now = new Date();
+    const inquiry: BusinessInquiry = {
+      ...insertInquiry,
+      id,
+      status: "pending",
+      adminFeedback: null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.businessInquiries.set(id, inquiry);
+    return inquiry;
+  }
+
+  async updateBusinessInquiryFeedback(id: string, feedback: string): Promise<BusinessInquiry | undefined> {
+    const inquiry = this.businessInquiries.get(id);
+    if (!inquiry) return undefined;
+    
+    const updated: BusinessInquiry = {
+      ...inquiry,
+      adminFeedback: feedback,
+      status: "answered",
+      updatedAt: new Date(),
+    };
+    this.businessInquiries.set(id, updated);
+    return updated;
   }
 }
 

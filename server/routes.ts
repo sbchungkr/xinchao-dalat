@@ -99,5 +99,61 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/business-inquiries", async (req, res) => {
+    try {
+      const inquiries = await storage.getBusinessInquiries();
+      res.json(inquiries);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch inquiries" });
+    }
+  });
+
+  app.get("/api/business-inquiries/:id", async (req, res) => {
+    try {
+      const inquiry = await storage.getBusinessInquiry(req.params.id);
+      if (!inquiry) {
+        return res.status(404).json({ error: "Inquiry not found" });
+      }
+      res.json(inquiry);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch inquiry" });
+    }
+  });
+
+  app.post("/api/business-inquiries", async (req, res) => {
+    try {
+      const { category, title, content, contactEmail, contactPhone } = req.body;
+      if (!category || !title || !content) {
+        return res.status(400).json({ error: "Missing required fields" });
+      }
+      const inquiry = await storage.createBusinessInquiry({
+        category,
+        title,
+        content,
+        contactEmail: contactEmail || null,
+        contactPhone: contactPhone || null,
+      });
+      res.status(201).json(inquiry);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to create inquiry" });
+    }
+  });
+
+  app.patch("/api/business-inquiries/:id/feedback", async (req, res) => {
+    try {
+      const { feedback } = req.body;
+      if (!feedback) {
+        return res.status(400).json({ error: "Feedback is required" });
+      }
+      const inquiry = await storage.updateBusinessInquiryFeedback(req.params.id, feedback);
+      if (!inquiry) {
+        return res.status(404).json({ error: "Inquiry not found" });
+      }
+      res.json(inquiry);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update feedback" });
+    }
+  });
+
   return httpServer;
 }
