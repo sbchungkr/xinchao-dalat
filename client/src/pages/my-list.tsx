@@ -124,6 +124,7 @@ export default function MyList() {
   const [newPlace, setNewPlace] = useState({
     name: "",
     category: "",
+    customCategory: "",
     address: "",
     memo: "",
     mapUrl: "",
@@ -131,6 +132,7 @@ export default function MyList() {
   const [newInfo, setNewInfo] = useState({
     name: "",
     category: "",
+    customCategory: "",
     memo: "",
     image: "",
   });
@@ -200,14 +202,15 @@ export default function MyList() {
   const hasLocationInfo = newPlace.address || newPlace.mapUrl;
 
   const addCustomPlace = () => {
-    if (!newPlace.name || !newPlace.category) return;
+    const finalCategory = newPlace.category === "직접입력" ? newPlace.customCategory : newPlace.category;
+    if (!newPlace.name || !finalCategory) return;
     if (!hasLocationInfo) return;
     
     const customItem: SavedItem = {
       id: `custom-${Date.now()}`,
       name: newPlace.name,
       type: "custom",
-      category: newPlace.category,
+      category: finalCategory,
       address: newPlace.address,
       memo: newPlace.memo,
       mapUrl: newPlace.mapUrl,
@@ -220,7 +223,7 @@ export default function MyList() {
     setSavedItems(updated);
     localStorage.setItem("savedItems", JSON.stringify(updated));
     
-    setNewPlace({ name: "", category: "", address: "", memo: "", mapUrl: "" });
+    setNewPlace({ name: "", category: "", customCategory: "", address: "", memo: "", mapUrl: "" });
     setIsAddDialogOpen(false);
   };
 
@@ -235,13 +238,14 @@ export default function MyList() {
   ];
 
   const addCustomInfo = () => {
-    if (!newInfo.name || !newInfo.category) return;
+    const finalCategory = newInfo.category === "직접입력" ? newInfo.customCategory : newInfo.category;
+    if (!newInfo.name || !finalCategory) return;
     
     const infoItem: SavedItem = {
       id: `info-${Date.now()}`,
       name: newInfo.name,
       type: "info",
-      category: newInfo.category,
+      category: finalCategory,
       memo: newInfo.memo,
       image: newInfo.image,
       createdAt: new Date().toISOString(),
@@ -252,7 +256,7 @@ export default function MyList() {
     setSavedItems(updated);
     localStorage.setItem("savedItems", JSON.stringify(updated));
     
-    setNewInfo({ name: "", category: "", memo: "", image: "" });
+    setNewInfo({ name: "", category: "", customCategory: "", memo: "", image: "" });
     setIsAddInfoDialogOpen(false);
   };
 
@@ -382,7 +386,7 @@ export default function MyList() {
                     </label>
                     <Select
                       value={newPlace.category}
-                      onValueChange={(value) => setNewPlace({ ...newPlace, category: value })}
+                      onValueChange={(value) => setNewPlace({ ...newPlace, category: value, customCategory: value === "직접입력" ? "" : newPlace.customCategory })}
                     >
                       <SelectTrigger data-testid="select-category">
                         <SelectValue placeholder="카테고리 선택" />
@@ -396,8 +400,23 @@ export default function MyList() {
                             </div>
                           </SelectItem>
                         ))}
+                        <SelectItem value="직접입력">
+                          <div className="flex items-center gap-2">
+                            <Plus className="w-4 h-4" />
+                            직접 입력
+                          </div>
+                        </SelectItem>
                       </SelectContent>
                     </Select>
+                    {newPlace.category === "직접입력" && (
+                      <Input
+                        placeholder="카테고리를 직접 입력하세요"
+                        value={newPlace.customCategory}
+                        onChange={(e) => setNewPlace({ ...newPlace, customCategory: e.target.value })}
+                        className="mt-2"
+                        data-testid="input-custom-category"
+                      />
+                    )}
                   </div>
                   <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] p-3 rounded-lg">
                     <div className="space-y-3">
@@ -458,7 +477,7 @@ export default function MyList() {
                   </div>
                   <Button 
                     onClick={addCustomPlace}
-                    disabled={!newPlace.name || !newPlace.category || !hasLocationInfo}
+                    disabled={!newPlace.name || !newPlace.category || (newPlace.category === "직접입력" && !newPlace.customCategory) || !hasLocationInfo}
                     className="w-full"
                     style={{ backgroundColor: primaryColor }}
                     data-testid="button-save-place"
@@ -817,7 +836,7 @@ export default function MyList() {
                                     정보 이름 *
                                   </label>
                                   <Input
-                                    placeholder="예: 다낭지도, 한시장 내부지도, 카페 제휴업체 지도등"
+                                    placeholder="예: 한시장 가게번호, 카페제휴업체 지도등"
                                     value={newInfo.name}
                                     onChange={(e) => setNewInfo({ ...newInfo, name: e.target.value })}
                                     data-testid="input-info-name"
@@ -829,7 +848,7 @@ export default function MyList() {
                                   </label>
                                   <Select
                                     value={newInfo.category}
-                                    onValueChange={(value) => setNewInfo({ ...newInfo, category: value })}
+                                    onValueChange={(value) => setNewInfo({ ...newInfo, category: value, customCategory: value === "직접입력" ? "" : newInfo.customCategory })}
                                   >
                                     <SelectTrigger data-testid="select-info-category">
                                       <SelectValue placeholder="카테고리 선택" />
@@ -840,8 +859,20 @@ export default function MyList() {
                                           {cat.label}
                                         </SelectItem>
                                       ))}
+                                      <SelectItem value="직접입력">
+                                        직접 입력
+                                      </SelectItem>
                                     </SelectContent>
                                   </Select>
+                                  {newInfo.category === "직접입력" && (
+                                    <Input
+                                      placeholder="카테고리를 직접 입력하세요"
+                                      value={newInfo.customCategory}
+                                      onChange={(e) => setNewInfo({ ...newInfo, customCategory: e.target.value })}
+                                      className="mt-2"
+                                      data-testid="input-custom-info-category"
+                                    />
+                                  )}
                                 </div>
                                 <div>
                                   <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
@@ -868,7 +899,7 @@ export default function MyList() {
                                 </div>
                                 <Button 
                                   onClick={addCustomInfo}
-                                  disabled={!newInfo.name || !newInfo.category}
+                                  disabled={!newInfo.name || !newInfo.category || (newInfo.category === "직접입력" && !newInfo.customCategory)}
                                   className="w-full"
                                   style={{ backgroundColor: "#6366F1" }}
                                   data-testid="button-save-info"
