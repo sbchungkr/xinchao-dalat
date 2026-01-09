@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
-import { useSearch } from "wouter";
+import { useSearch, useLocation } from "wouter";
 import premiumData from "@/data/premium-data.json";
 import * as LucideIcons from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
@@ -18,6 +18,7 @@ interface SavedItem {
 export default function Premium() {
   const { primaryColor } = useTheme();
   const searchString = useSearch();
+  const [, navigate] = useLocation();
   const [selectedFilter, setSelectedFilter] = useState("all");
   const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
@@ -76,7 +77,11 @@ export default function Premium() {
     localStorage.setItem("savedItems", JSON.stringify(items));
   };
 
-  const toggleCategory = (id: string) => {
+  const toggleCategory = (id: string, category?: any) => {
+    if (category?.isSpecialLink && category?.linkTo) {
+      navigate(category.linkTo);
+      return;
+    }
     setExpandedCategories(prev => 
       prev.includes(id) ? prev.filter(s => s !== id) : [...prev, id]
     );
@@ -150,7 +155,7 @@ export default function Premium() {
               >
                 <div className="flex items-center gap-3 px-4 py-3">
                   <button
-                    onClick={() => toggleCategory(category.id)}
+                    onClick={() => toggleCategory(category.id, category)}
                     className="flex items-center gap-3 flex-1 text-left"
                     data-testid={`button-toggle-${category.id}`}
                   >
@@ -187,7 +192,7 @@ export default function Premium() {
                     />
                   </button>
                   <button
-                    onClick={() => toggleCategory(category.id)}
+                    onClick={() => toggleCategory(category.id, category)}
                     className="p-0.5"
                     data-testid={`button-chevron-${category.id}`}
                   >
