@@ -626,11 +626,24 @@ export default function MyList() {
                           onClick={() => setSelectedInfoItem(item)}
                           data-testid={`saved-item-${item.type}-${item.id}`}
                         >
-                          <div className="relative w-full h-20 flex items-center justify-center" style={{ backgroundColor: `${CATEGORY_CONFIG.info.color}15` }}>
-                            <span className="text-lg font-bold" style={{ color: CATEGORY_CONFIG.info.color }}>
-                              {item.category || '정보'}
-                            </span>
-                          </div>
+                          {item.image ? (
+                            <div className="relative w-full h-20">
+                              <img 
+                                src={item.image} 
+                                alt={item.name}
+                                className="w-full h-full object-cover"
+                                onError={(e) => {
+                                  (e.target as HTMLImageElement).style.display = 'none';
+                                }}
+                              />
+                            </div>
+                          ) : (
+                            <div className="relative w-full h-20 flex items-center justify-center" style={{ backgroundColor: `${CATEGORY_CONFIG.info.color}15` }}>
+                              <span className="text-lg font-bold" style={{ color: CATEGORY_CONFIG.info.color }}>
+                                {item.category || '정보'}
+                              </span>
+                            </div>
+                          )}
                           <div className="p-2">
                             <div className="flex items-start justify-between gap-1">
                               <div className="flex-1 min-w-0">
