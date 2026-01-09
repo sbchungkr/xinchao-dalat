@@ -1072,7 +1072,7 @@ export default function MyList() {
               </div>
               <div className="flex gap-2">
                 <Button variant="outline" className="flex-1" onClick={() => setIsEditingInfo(false)}>취소</Button>
-                <Button className="flex-1" style={{ backgroundColor: CATEGORY_CONFIG.info.color }} onClick={saveEditingInfo} disabled={!editingInfo.name || (!editingInfo.category || (editingInfo.category === "직접입력" && !editingInfo.customCategory))}>
+                <Button className="flex-1 text-white border-0" style={{ backgroundColor: "#1E3A5F" }} onClick={saveEditingInfo} disabled={!editingInfo.name || (!editingInfo.category || (editingInfo.category === "직접입력" && !editingInfo.customCategory))}>
                   <Check className="w-4 h-4 mr-1" />저장
                 </Button>
               </div>
@@ -1139,15 +1139,13 @@ export default function MyList() {
                   <Input placeholder="카테고리를 직접 입력하세요" value={editingCustom.customCategory} onChange={(e) => setEditingCustom({ ...editingCustom, customCategory: e.target.value })} className="mt-2" />
                 )}
               </div>
-              <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] p-3 rounded-lg space-y-3">
-                <div>
-                  <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">주소/위치 메모</label>
-                  <Input value={editingCustom.address} onChange={(e) => setEditingCustom({ ...editingCustom, address: e.target.value })} />
-                </div>
-                <div>
-                  <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">구글맵 링크</label>
-                  <Input value={editingCustom.mapUrl} onChange={(e) => setEditingCustom({ ...editingCustom, mapUrl: e.target.value })} />
-                </div>
+              <div>
+                <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">주소/위치 메모</label>
+                <Input value={editingCustom.address} onChange={(e) => setEditingCustom({ ...editingCustom, address: e.target.value })} />
+              </div>
+              <div>
+                <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">구글맵 링크</label>
+                <Input value={editingCustom.mapUrl} onChange={(e) => setEditingCustom({ ...editingCustom, mapUrl: e.target.value })} />
               </div>
               <div>
                 <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">메모</label>
@@ -1155,7 +1153,7 @@ export default function MyList() {
               </div>
               <div className="flex gap-2">
                 <Button variant="outline" className="flex-1" onClick={() => setIsEditingCustom(false)}>취소</Button>
-                <Button className="flex-1" style={{ backgroundColor: primaryColor }} onClick={saveEditingCustom} disabled={!editingCustom.name || (!editingCustom.category || (editingCustom.category === "직접입력" && !editingCustom.customCategory)) || (!editingCustom.address && !editingCustom.mapUrl)}>
+                <Button className="flex-1 text-white border-0" style={{ backgroundColor: "#1E3A5F" }} onClick={saveEditingCustom} disabled={!editingCustom.name || (!editingCustom.category || (editingCustom.category === "직접입력" && !editingCustom.customCategory)) || (!editingCustom.address && !editingCustom.mapUrl)}>
                   <Check className="w-4 h-4 mr-1" />저장
                 </Button>
               </div>
