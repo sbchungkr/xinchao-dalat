@@ -587,7 +587,7 @@ export default function ItineraryPage() {
                 )}
               </div>
               
-              <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
                 {currentDay.date && (
                   <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
                     {formatDate(currentDay.date)}
@@ -615,7 +615,7 @@ export default function ItineraryPage() {
                   ) : (
                     <div className="flex items-center gap-1">
                       <span className="text-xs text-[#1A1A1A] dark:text-[#ECEDEE]">
-                        {currentDay.hotelName || "숙소 미입력"}
+                        {currentDay.hotelName || "숙소이름 입력"}
                       </span>
                       <Button 
                         variant="ghost" 
