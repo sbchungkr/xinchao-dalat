@@ -754,17 +754,12 @@ export default function ItineraryPage() {
                               onChange={(v) => setEditingItem({ ...editingItem, endTime: v })}
                             />
                           </div>
-                          <Input
-                            value={editingItem.title}
-                            onChange={(e) => setEditingItem({ ...editingItem, title: e.target.value })}
-                            className="bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
-                          />
                           <div className="flex gap-2">
                             <Select
                               value={editingItem.category}
                               onValueChange={(v) => setEditingItem({ ...editingItem, category: v })}
                             >
-                              <SelectTrigger className="w-24 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8">
+                              <SelectTrigger className="w-20 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8">
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>
@@ -774,12 +769,19 @@ export default function ItineraryPage() {
                               </SelectContent>
                             </Select>
                             <Input
-                              value={editingItem.memo}
-                              onChange={(e) => setEditingItem({ ...editingItem, memo: e.target.value })}
-                              placeholder="메모"
+                              value={editingItem.title}
+                              onChange={(e) => setEditingItem({ ...editingItem, title: e.target.value })}
+                              placeholder="일정 이름"
                               className="flex-1 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
                             />
                           </div>
+                          <textarea
+                            value={editingItem.memo}
+                            onChange={(e) => setEditingItem({ ...editingItem, memo: e.target.value })}
+                            placeholder="메모"
+                            rows={2}
+                            className="w-full bg-white dark:bg-[#2A2C2E] border-none text-sm p-2 rounded-md resize-none focus:outline-none focus:ring-1 focus:ring-ring"
+                          />
                           <div className="flex gap-2 justify-end">
                             <Button size="sm" variant="ghost" onClick={() => setEditingItem(null)}>
                               취소
