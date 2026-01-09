@@ -21,6 +21,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { useToast } from "@/hooks/use-toast";
 import { useTheme } from "@/components/theme-provider";
 import {
@@ -359,24 +360,50 @@ export default function ItineraryPage() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-xs text-[#666666] dark:text-[#BBBBBB] mb-1 block">시작 날짜</label>
-                <Input
-                  type="date"
-                  value={startDate}
-                  onChange={(e) => setStartDate(e.target.value)}
-                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
-                  data-testid="input-start-date"
-                />
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      variant="outline"
+                      className="w-full justify-start text-left font-normal bg-[#F8F9FA] dark:bg-[#353739] border-none h-10"
+                      data-testid="input-start-date"
+                    >
+                      <Calendar className="mr-2 h-4 w-4" style={{ color: primaryColor }} />
+                      {startDate ? formatDate(startDate) : "날짜 선택"}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <CalendarComponent
+                      mode="single"
+                      selected={startDate ? new Date(startDate) : undefined}
+                      onSelect={(date) => date && setStartDate(date.toISOString().split('T')[0])}
+                      initialFocus
+                    />
+                  </PopoverContent>
+                </Popover>
               </div>
               <div>
                 <label className="text-xs text-[#666666] dark:text-[#BBBBBB] mb-1 block">종료 날짜</label>
-                <Input
-                  type="date"
-                  value={endDate}
-                  onChange={(e) => setEndDate(e.target.value)}
-                  min={startDate}
-                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
-                  data-testid="input-end-date"
-                />
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      variant="outline"
+                      className="w-full justify-start text-left font-normal bg-[#F8F9FA] dark:bg-[#353739] border-none h-10"
+                      data-testid="input-end-date"
+                    >
+                      <Calendar className="mr-2 h-4 w-4" style={{ color: primaryColor }} />
+                      {endDate ? formatDate(endDate) : "날짜 선택"}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <CalendarComponent
+                      mode="single"
+                      selected={endDate ? new Date(endDate) : undefined}
+                      onSelect={(date) => date && setEndDate(date.toISOString().split('T')[0])}
+                      disabled={(date) => startDate ? date < new Date(startDate) : false}
+                      initialFocus
+                    />
+                  </PopoverContent>
+                </Popover>
               </div>
             </div>
 
