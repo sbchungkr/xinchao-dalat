@@ -78,7 +78,7 @@ const dashboardCards = [
     title: "프리미엄 정보/장기거주자용 정보",
     subtitle: "",
     icon: Crown,
-    href: "/long-term",
+    href: "/premium",
     badge: "프리미엄 서비스",
     badgeVariant: "premium" as const
   },

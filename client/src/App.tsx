@@ -33,7 +33,6 @@ import Weather from "@/pages/weather";
 import Currency from "@/pages/currency";
 import Airport from "@/pages/airport";
 import Emergency from "@/pages/emergency";
-import LongTerm from "@/pages/long-term";
 import Community from "@/pages/community";
 import BusinessInquiry from "@/pages/business-inquiry";
 import Itinerary from "@/pages/itinerary";
@@ -59,7 +58,6 @@ function Routes() {
       <Route path="/currency" component={Currency} />
       <Route path="/airport" component={Airport} />
       <Route path="/emergency" component={Emergency} />
-      <Route path="/long-term" component={LongTerm} />
       <Route path="/community" component={Community} />
       <Route path="/business-inquiry" component={BusinessInquiry} />
       <Route path="/itinerary" component={Itinerary} />
