@@ -22,128 +22,102 @@ Font.register({
   ],
 });
 
+const primaryColor = "#1E3A5F";
+
 const styles = StyleSheet.create({
   page: {
-    padding: 30,
+    padding: 15,
     fontFamily: "NotoSansKR",
-    fontSize: 10,
+    fontSize: 7,
     backgroundColor: "#FFFFFF",
   },
   header: {
-    marginBottom: 20,
-    borderBottom: "2px solid #1E3A5F",
-    paddingBottom: 15,
+    marginBottom: 8,
+    borderBottom: `2px solid ${primaryColor}`,
+    paddingBottom: 6,
   },
   title: {
-    fontSize: 20,
+    fontSize: 14,
     fontWeight: 700,
-    color: "#1E3A5F",
-    marginBottom: 5,
+    color: primaryColor,
+    marginBottom: 2,
   },
   subtitle: {
-    fontSize: 12,
+    fontSize: 9,
     color: "#666666",
   },
   dateRange: {
-    fontSize: 11,
+    fontSize: 8,
     color: "#333333",
-    marginTop: 5,
+    marginTop: 2,
   },
-  daySection: {
-    marginBottom: 15,
-    breakInside: "avoid",
+  daysContainer: {
+    flexDirection: "row",
+    gap: 8,
+  },
+  dayColumn: {
+    flex: 1,
   },
   dayHeader: {
-    backgroundColor: "#1E3A5F",
-    padding: 8,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    borderRadius: 4,
-    marginBottom: 8,
-  },
-  dayTitle: {
-    fontSize: 12,
-    fontWeight: 700,
-    color: "#FFFFFF",
-  },
-  dayDate: {
-    fontSize: 10,
-    color: "#E0E0E0",
-  },
-  hotelRow: {
-    backgroundColor: "#F0F4F8",
-    padding: 6,
-    marginBottom: 8,
+    backgroundColor: `${primaryColor}15`,
+    padding: 4,
     borderRadius: 3,
+    marginBottom: 4,
+    alignItems: "center",
+  },
+  dayHeaderText: {
+    fontSize: 9,
+    fontWeight: 700,
+    color: primaryColor,
+  },
+  dayDateText: {
+    fontSize: 7,
+    color: "#666666",
+    marginTop: 1,
+  },
+  dayTitleText: {
+    fontSize: 6,
+    color: "#999999",
+    marginTop: 1,
   },
   hotelText: {
-    fontSize: 9,
+    fontSize: 6,
     color: "#666666",
+    marginTop: 2,
   },
-  table: {
-    width: "100%",
+  itemsList: {
+    gap: 3,
   },
-  tableHeader: {
-    flexDirection: "row",
-    backgroundColor: "#F8F9FA",
-    borderBottom: "1px solid #E0E0E0",
-    padding: 6,
-  },
-  tableHeaderText: {
-    fontWeight: 700,
-    fontSize: 9,
-    color: "#333333",
-  },
-  tableRow: {
-    flexDirection: "row",
-    borderBottom: "1px solid #F0F0F0",
-    padding: 6,
-    minHeight: 28,
-  },
-  timeCol: {
-    width: "15%",
-  },
-  categoryCol: {
-    width: "12%",
-  },
-  titleCol: {
-    width: "35%",
-  },
-  memoCol: {
-    width: "38%",
-  },
-  timeText: {
-    fontSize: 9,
-    color: "#1E3A5F",
-    fontWeight: 700,
-  },
-  categoryBadge: {
-    fontSize: 8,
-    paddingVertical: 2,
-    paddingHorizontal: 4,
+  itemBox: {
+    padding: 4,
     borderRadius: 3,
-    backgroundColor: "#E8F4FD",
-    color: "#1E3A5F",
+    marginBottom: 2,
   },
-  titleText: {
-    fontSize: 10,
+  itemTime: {
+    fontSize: 6,
+    fontWeight: 700,
+    marginBottom: 1,
+  },
+  itemTitle: {
+    fontSize: 7,
     color: "#1A1A1A",
+    fontWeight: 700,
   },
-  memoText: {
-    fontSize: 9,
+  itemCategory: {
+    fontSize: 5,
+    marginTop: 1,
+  },
+  itemMemo: {
+    fontSize: 5,
     color: "#666666",
+    marginTop: 1,
   },
   footer: {
     position: "absolute",
-    bottom: 20,
-    left: 30,
-    right: 30,
-    textAlign: "right",
-    fontSize: 9,
-    color: "#1E3A5F",
-    borderTop: "1px solid #E0E0E0",
-    paddingTop: 10,
+    bottom: 12,
+    right: 15,
+    fontSize: 7,
+    color: primaryColor,
   },
 });
 
@@ -186,7 +160,7 @@ export function ItineraryPdfDocument({ itinerary }: ItineraryPdfDocumentProps) {
 
   return (
     <Document>
-      <Page size="A4" style={styles.page}>
+      <Page size="A4" orientation="landscape" style={styles.page}>
         <View style={styles.header}>
           <Text style={styles.title}>{itinerary.name}</Text>
           <Text style={styles.subtitle}>
@@ -195,66 +169,57 @@ export function ItineraryPdfDocument({ itinerary }: ItineraryPdfDocumentProps) {
           <Text style={styles.dateRange}>{dateRangeText}</Text>
         </View>
 
-        {itinerary.days_data.map((day) => (
-          <View key={day.dayIndex} style={styles.daySection} wrap={false}>
-            <View style={styles.dayHeader}>
-              <Text style={styles.dayTitle}>
-                Day {day.dayIndex} - {day.title}
-              </Text>
-              {day.date && (
-                <Text style={styles.dayDate}>{formatDate(day.date)}</Text>
-              )}
-            </View>
+        <View style={styles.daysContainer}>
+          {itinerary.days_data.map((day) => {
+            const sortedItems = [...day.items].sort((a, b) => {
+              const timeA = a.time.split(":").map(Number);
+              const timeB = b.time.split(":").map(Number);
+              return (timeA[0] * 60 + timeA[1]) - (timeB[0] * 60 + timeB[1]);
+            });
 
-            {day.hotelName && (
-              <View style={styles.hotelRow}>
-                <Text style={styles.hotelText}>[숙소] {day.hotelName}</Text>
+            return (
+              <View key={day.dayIndex} style={styles.dayColumn}>
+                <View style={styles.dayHeader}>
+                  <Text style={styles.dayHeaderText}>Day {day.dayIndex}</Text>
+                  {day.date && (
+                    <Text style={styles.dayDateText}>{formatDate(day.date)}</Text>
+                  )}
+                  <Text style={styles.dayTitleText}>{day.title}</Text>
+                  {day.hotelName && (
+                    <Text style={styles.hotelText}>[숙소] {day.hotelName}</Text>
+                  )}
+                </View>
+
+                <View style={styles.itemsList}>
+                  {sortedItems.map((item) => {
+                    const catColor = CATEGORY_COLORS[item.category] || { bg: "#F3F4F6", text: "#374151" };
+                    const timeText = item.endTime 
+                      ? `${item.time} - ${item.endTime}`
+                      : item.time;
+
+                    return (
+                      <View 
+                        key={item.id} 
+                        style={[styles.itemBox, { backgroundColor: catColor.bg }]}
+                      >
+                        <Text style={[styles.itemTime, { color: catColor.text }]}>
+                          {timeText}
+                        </Text>
+                        <Text style={styles.itemTitle}>{item.title}</Text>
+                        <Text style={[styles.itemCategory, { color: catColor.text }]}>
+                          {item.category}
+                        </Text>
+                        {item.memo && (
+                          <Text style={styles.itemMemo}>{item.memo}</Text>
+                        )}
+                      </View>
+                    );
+                  })}
+                </View>
               </View>
-            )}
-
-            <View style={styles.table}>
-              <View style={styles.tableHeader}>
-                <View style={styles.timeCol}>
-                  <Text style={styles.tableHeaderText}>시간</Text>
-                </View>
-                <View style={styles.categoryCol}>
-                  <Text style={styles.tableHeaderText}>구분</Text>
-                </View>
-                <View style={styles.titleCol}>
-                  <Text style={styles.tableHeaderText}>일정</Text>
-                </View>
-                <View style={styles.memoCol}>
-                  <Text style={styles.tableHeaderText}>메모</Text>
-                </View>
-              </View>
-
-              {day.items.map((item: ItineraryItem) => {
-                const catColor = CATEGORY_COLORS[item.category] || { bg: "#F3F4F6", text: "#374151" };
-                return (
-                  <View key={item.id} style={styles.tableRow}>
-                    <View style={styles.timeCol}>
-                      <Text style={styles.timeText}>
-                        {item.time}
-                        {item.endTime && ` - ${item.endTime}`}
-                      </Text>
-                    </View>
-                    <View style={styles.categoryCol}>
-                      <Text style={[styles.categoryBadge, { backgroundColor: catColor.bg, color: catColor.text }]}>
-                        {item.category}
-                      </Text>
-                    </View>
-                    <View style={styles.titleCol}>
-                      <Text style={styles.titleText}>{item.title}</Text>
-                    </View>
-                    <View style={styles.memoCol}>
-                      <Text style={styles.memoText}>{item.memo || "-"}</Text>
-                    </View>
-                  </View>
-                );
-              })}
-            </View>
-          </View>
-        ))}
+            );
+          })}
+        </View>
 
         <Text style={styles.footer}>
           다낭여행의 시작 신짜오 다낭 (xinchao.co.kr)
