@@ -454,10 +454,10 @@ export default function ItineraryPage() {
         />
         
         <div className="overflow-hidden">
-          <ScrollArea className="w-full" type="always">
+          <ScrollArea className="w-full h-[calc(100vh-120px)]" type="always">
             <div className="min-w-max">
               <div className="flex sticky top-0 z-20 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244]">
-                <div className="w-16 flex-shrink-0 p-2 border-r border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739]">
+                <div className="w-16 flex-shrink-0 p-2 border-r border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739] flex items-end justify-center">
                   <span className="text-xs font-semibold text-[#666666] dark:text-[#BBBBBB]">시간</span>
                 </div>
                 {selectedItinerary.days_data.map((day) => (
@@ -466,14 +466,16 @@ export default function ItineraryPage() {
                     className="w-36 flex-shrink-0 p-2 border-r border-[#E0E0E0] dark:border-[#404244] text-center"
                     style={{ backgroundColor: `${primaryColor}10` }}
                   >
-                    <div className="font-semibold text-sm" style={{ color: primaryColor }}>
-                      Day {day.dayIndex}
+                    <div className="flex items-center justify-center gap-1.5">
+                      <span className="font-semibold text-sm" style={{ color: primaryColor }}>
+                        Day {day.dayIndex}
+                      </span>
+                      {day.date && (
+                        <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">
+                          {formatDate(day.date).split(" ")[0]}
+                        </span>
+                      )}
                     </div>
-                    {day.date && (
-                      <div className="text-xs text-[#666666] dark:text-[#BBBBBB]">
-                        {formatDate(day.date)}
-                      </div>
-                    )}
                     <div className="text-xs text-[#999999] truncate mt-0.5">
                       {day.title}
                     </div>
