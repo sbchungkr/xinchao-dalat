@@ -412,10 +412,10 @@ export default function MyList() {
                       </div>
                       <div>
                         <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
-                          구글맵 공유버튼 클릭 → 링크복사 후 붙여넣기
+                          구글맵 링크
                         </label>
                         <Input
-                          placeholder="구글맵에서 공유버튼 클릭, 링크복사 후 붙여넣기"
+                          placeholder="구글맵 공유버튼 클릭 → 링크복사 후 붙여넣기"
                           value={newPlace.mapUrl}
                           onChange={(e) => setNewPlace({ ...newPlace, mapUrl: e.target.value })}
                           onClick={async () => {
@@ -623,7 +623,13 @@ export default function MyList() {
                         onClick={handleClick}
                         data-testid={`saved-item-${item.type}-${item.id}`}
                       >
-                        {imageUrl && (
+                        {item.type === 'custom' ? (
+                          <div className="relative w-full h-20 flex items-center justify-center" style={{ backgroundColor: `${CATEGORY_CONFIG.custom.color}15` }}>
+                            <span className="text-lg font-bold" style={{ color: CATEGORY_CONFIG.custom.color }}>
+                              {item.category || '장소'}
+                            </span>
+                          </div>
+                        ) : imageUrl && (
                           <div className="relative w-full h-20">
                             <img 
                               src={imageUrl} 
