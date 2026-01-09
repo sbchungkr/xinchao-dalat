@@ -31,8 +31,8 @@ import {
 import type { BusinessInquiry } from "@shared/schema";
 
 const BUSINESS_TITLE_OPTIONS = [
-  { value: "샵 홈페이지/관리프로그램(앱) 견적문의", label: "샵 홈페이지/관리프로그램(앱) 견적문의" },
-  { value: "샵 홈페이지/관리프로그램(앱) 제작문의", label: "샵 홈페이지/관리프로그램(앱) 제작문의" },
+  { value: "샵 홈페이지 제작문의", label: "샵 홈페이지 제작문의" },
+  { value: "샵 관리 프로그램(앱) 제작문의", label: "샵 관리 프로그램(앱) 제작문의" },
   { value: "업체등록 신청", label: "업체등록 신청" },
   { value: "광고문의", label: "광고문의" },
   { value: "제휴문의", label: "제휴문의" },
@@ -40,7 +40,7 @@ const BUSINESS_TITLE_OPTIONS = [
 ];
 
 const INQUIRY_CATEGORIES = [
-  { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "광고, 협업, 파트너십 관련 문의" },
+  { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "홈페이지 제작, 관리프로그램, 광고, 협업, 파트너십 관련 문의" },
   { id: "suggestion", title: "제안", icon: Lightbulb, description: "서비스 개선 아이디어 및 제안" },
   { id: "report", title: "제보", icon: AlertCircle, description: "정보 오류 신고 및 새로운 정보 제보" },
   { id: "other", title: "기타 문의", icon: HelpCircle, description: "기타 문의사항" },
