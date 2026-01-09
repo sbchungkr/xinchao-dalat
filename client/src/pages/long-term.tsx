@@ -7,7 +7,7 @@ import {
   Key, Briefcase, Shield, BookOpen, MessageCircle, Package, Users, UserCheck, Grid, Map,
   ArrowLeft
 } from "lucide-react";
-import { Link, useSearch } from "wouter";
+import { Link, useSearch, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 import premiumData from "@/data/premium-data.json";
@@ -34,6 +34,8 @@ interface Category {
   items: CategoryItem[];
   isPremium?: boolean;
   section: SectionType;
+  isSpecialLink?: boolean;
+  linkTo?: string;
 }
 
 const iconMap: Record<string, typeof Crown> = {
@@ -146,7 +148,13 @@ export default function LongTerm() {
     ? categories
     : categories.filter(cat => cat.section === selectedSection);
 
-  const toggleCategory = (id: string) => {
+  const [, navigate] = useLocation();
+
+  const toggleCategory = (id: string, category?: Category) => {
+    if (category?.isSpecialLink && category?.linkTo) {
+      navigate(category.linkTo);
+      return;
+    }
     setExpandedCategory(expandedCategory === id ? null : id);
     if (expandedCategory !== id) {
       setExpandedItems([]);
@@ -244,7 +252,7 @@ export default function LongTerm() {
                 {/* Category Header */}
                 <div className="flex items-center gap-3 px-4 py-3">
                   <button
-                    onClick={() => toggleCategory(category.id)}
+                    onClick={() => toggleCategory(category.id, category)}
                     className="flex items-center gap-3 flex-1 text-left"
                     data-testid={`button-toggle-${category.id}`}
                   >
