@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,6 +21,12 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { useToast } from "@/hooks/use-toast";
 import { useTheme } from "@/components/theme-provider";
@@ -46,7 +52,12 @@ import {
   Pencil,
   CalendarRange,
   Building2,
+  Download,
+  FileText,
+  Image,
+  Loader2,
 } from "lucide-react";
+import { exportToPdf, exportToImage } from "@/lib/itinerary-export";
 import templatesData from "@/data/itinerary-templates.json";
 import {
   getAllItineraries,
@@ -205,6 +216,8 @@ export default function ItineraryPage() {
   const [tempHotel, setTempHotel] = useState("");
   const [editingDayTitle, setEditingDayTitle] = useState(false);
   const [tempDayTitle, setTempDayTitle] = useState("");
+  const [isExporting, setIsExporting] = useState(false);
+  const overviewRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setItineraries(getAllItineraries());
@@ -327,6 +340,32 @@ export default function ItineraryPage() {
     removeItemFromDay(selectedItinerary.id, selectedDayIndex, itemId);
     refreshItineraries();
     toast({ title: "일정이 삭제되었습니다" });
+  };
+
+  const handleExportPdf = async () => {
+    if (!selectedItinerary) return;
+    setIsExporting(true);
+    try {
+      await exportToPdf(selectedItinerary);
+      toast({ title: "PDF 파일이 다운로드되었습니다" });
+    } catch (error) {
+      toast({ title: "PDF 생성 중 오류가 발생했습니다", variant: "destructive" });
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  const handleExportImage = async () => {
+    if (!selectedItinerary || !overviewRef.current) return;
+    setIsExporting(true);
+    try {
+      await exportToImage(overviewRef.current, selectedItinerary);
+      toast({ title: "이미지 파일이 다운로드되었습니다" });
+    } catch (error) {
+      toast({ title: "이미지 생성 중 오류가 발생했습니다", variant: "destructive" });
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   const currentDay = selectedItinerary?.days_data.find(d => d.dayIndex === selectedDayIndex);
@@ -477,7 +516,37 @@ export default function ItineraryPage() {
           onBack={() => setView("detail")}
         />
         
-        <div className="overflow-hidden">
+        <div className="px-4 py-2 flex justify-end">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                className="h-9 px-3 gap-2"
+                disabled={isExporting}
+                data-testid="button-export-menu"
+              >
+                {isExporting ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Download className="w-4 h-4" />
+                )}
+                <span className="text-sm">내보내기</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={handleExportPdf} data-testid="button-export-pdf">
+                <FileText className="w-4 h-4 mr-2" />
+                PDF로 저장
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handleExportImage} data-testid="button-export-image">
+                <Image className="w-4 h-4 mr-2" />
+                이미지로 저장 (PNG)
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+        
+        <div className="overflow-hidden" ref={overviewRef}>
           <ScrollArea className="w-full h-[calc(100vh-120px)]" type="always">
             <div className="min-w-max">
               <div className="flex sticky top-0 z-20 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244]">
