@@ -114,8 +114,8 @@ export default function Premium() {
         icon={Crown}
       />
 
-      <div className="px-4 py-2 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] overflow-x-auto">
-        <div className="flex gap-2 max-w-lg lg:max-w-4xl mx-auto">
+      <div className="px-4 py-3 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] overflow-x-auto">
+        <div className="grid grid-rows-2 grid-flow-col gap-2 justify-start w-max">
           {premiumData.sectionFilters.map((filter) => {
             const Icon = getIcon(filter.icon);
             const isSelected = selectedFilter === filter.id;
