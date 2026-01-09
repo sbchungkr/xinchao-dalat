@@ -684,7 +684,7 @@ export default function ItineraryPage() {
                           value={tempHotel}
                           onChange={(e) => setTempHotel(e.target.value)}
                           placeholder="숙소명"
-                          className="bg-white dark:bg-[#2A2C2E] border-none text-xs h-6 w-28"
+                          className="bg-white dark:bg-[#2A2C2E] border-none text-sm h-7 w-40"
                           autoFocus
                         />
                         <Button size="icon" variant="ghost" className="h-5 w-5" onClick={() => setEditingHotel(false)}>
