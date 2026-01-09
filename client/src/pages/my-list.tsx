@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn } from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import { Button } from "@/components/ui/button";
@@ -134,6 +134,8 @@ export default function MyList() {
     memo: "",
     image: "",
   });
+  const [selectedInfoItem, setSelectedInfoItem] = useState<SavedItem | null>(null);
+  const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
 
   useEffect(() => {
     const savedMemos = localStorage.getItem("categoryMemos");
@@ -616,6 +618,47 @@ export default function MyList() {
                       );
                     }
                     
+                    if (item.type === 'info') {
+                      return (
+                        <div 
+                          key={`${item.type}-${item.id}`}
+                          className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] cursor-pointer hover-elevate"
+                          onClick={() => setSelectedInfoItem(item)}
+                          data-testid={`saved-item-${item.type}-${item.id}`}
+                        >
+                          <div className="relative w-full h-20 flex items-center justify-center" style={{ backgroundColor: `${CATEGORY_CONFIG.info.color}15` }}>
+                            <span className="text-lg font-bold" style={{ color: CATEGORY_CONFIG.info.color }}>
+                              {item.category || '정보'}
+                            </span>
+                          </div>
+                          <div className="p-2">
+                            <div className="flex items-start justify-between gap-1">
+                              <div className="flex-1 min-w-0">
+                                <h3 className="font-medium text-xs text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
+                                  {item.name}
+                                </h3>
+                                <Badge variant="secondary" className="text-[9px] mt-1">
+                                  {item.category}
+                                </Badge>
+                              </div>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-6 w-6 text-[#999999] hover:text-[#F44336] flex-shrink-0"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  removeItem(item.id, item.type);
+                                }}
+                                data-testid={`button-remove-${item.type}-${item.id}`}
+                              >
+                                <Trash2 className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    }
+                    
                     return (
                       <div 
                         key={`${item.type}-${item.id}`}
@@ -884,6 +927,86 @@ export default function MyList() {
             )}
         </div>
       </main>
+
+      {/* Info Detail Dialog */}
+      <Dialog open={!!selectedInfoItem} onOpenChange={(open) => !open && setSelectedInfoItem(null)}>
+        <DialogContent className="sm:max-w-[500px] max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <StickyNote className="w-5 h-5" style={{ color: CATEGORY_CONFIG.info.color }} />
+              {selectedInfoItem?.name}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 py-2">
+            {selectedInfoItem?.category && (
+              <Badge style={{ backgroundColor: CATEGORY_CONFIG.info.color }} className="text-white">
+                {selectedInfoItem.category}
+              </Badge>
+            )}
+            {selectedInfoItem?.image && (
+              <div 
+                className="relative w-full rounded-lg overflow-hidden cursor-pointer group"
+                onClick={() => setFullscreenImage(selectedInfoItem.image || null)}
+              >
+                <img 
+                  src={selectedInfoItem.image} 
+                  alt={selectedInfoItem.name}
+                  className="w-full object-contain max-h-64"
+                />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                  <ZoomIn className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+                </div>
+              </div>
+            )}
+            {selectedInfoItem?.memo && (
+              <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] p-3 rounded-lg">
+                <p className="text-sm text-[#666666] dark:text-[#BBBBBB] whitespace-pre-wrap">
+                  {selectedInfoItem.memo}
+                </p>
+              </div>
+            )}
+            {!selectedInfoItem?.memo && !selectedInfoItem?.image && (
+              <p className="text-sm text-[#999999] text-center py-4">
+                추가된 내용이 없습니다.
+              </p>
+            )}
+            <Button
+              variant="destructive"
+              className="w-full"
+              onClick={() => {
+                if (selectedInfoItem) {
+                  removeItem(selectedInfoItem.id, selectedInfoItem.type);
+                  setSelectedInfoItem(null);
+                }
+              }}
+            >
+              <Trash2 className="w-4 h-4 mr-1" />
+              삭제하기
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Fullscreen Image Modal */}
+      {fullscreenImage && (
+        <div 
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center"
+          onClick={() => setFullscreenImage(null)}
+        >
+          <button
+            className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors"
+            onClick={() => setFullscreenImage(null)}
+          >
+            <X className="w-6 h-6 text-white" />
+          </button>
+          <img 
+            src={fullscreenImage} 
+            alt="Full screen" 
+            className="max-w-full max-h-full object-contain p-4"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 }
