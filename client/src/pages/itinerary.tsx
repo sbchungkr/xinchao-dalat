@@ -487,7 +487,7 @@ export default function ItineraryPage() {
               
               <div className="bg-white dark:bg-[#2A2C2E]">
                 {TIME_SLOTS.map((slot, slotIdx) => {
-                  const SLOT_HEIGHT = 56;
+                  const SLOT_HEIGHT = 60;
                   return (
                     <div key={slot} className="flex border-b border-[#F0F0F0] dark:border-[#404244]" style={{ height: `${SLOT_HEIGHT}px` }}>
                       <div className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739] flex items-start justify-center sticky left-0 z-10">
@@ -720,7 +720,7 @@ export default function ItineraryPage() {
           <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
             {TIME_SLOTS.map((slot, slotIdx) => {
               const result = currentDay ? getItemAtSlot(currentDay.items, slotIdx) : null;
-              const SLOT_HEIGHT = 56;
+              const SLOT_HEIGHT = 60;
 
               if (result && result.isStart) {
                 const { item, span } = result;
