@@ -432,16 +432,11 @@ export default function ItineraryPage() {
                             style={{ height: `${span * 44}px` }}
                           >
                             <div
-                              className="h-full p-1.5 rounded-md flex flex-col"
+                              className="h-full p-1.5 rounded-md flex items-start gap-1"
                               style={{ backgroundColor: `${color}20` }}
                             >
-                              <div className="flex items-center gap-1">
-                                <Icon className="w-3 h-3 flex-shrink-0" style={{ color }} />
-                                <span className="text-[10px] font-medium" style={{ color }}>
-                                  {item.time}{item.endTime ? `~${item.endTime}` : ""}
-                                </span>
-                              </div>
-                              <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mt-0.5 line-clamp-2">
+                              <Icon className="w-3 h-3 flex-shrink-0 mt-0.5" style={{ color }} />
+                              <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-2">
                                 {item.title}
                               </p>
                             </div>
@@ -573,52 +568,59 @@ export default function ItineraryPage() {
                       {currentDay.title}
                     </h3>
                     <Button 
-                      size="icon" 
                       variant="ghost" 
-                      className="h-7 w-7"
+                      size="sm"
+                      className="gap-1 text-[#666666] dark:text-[#BBBBBB]"
                       onClick={() => { setTempDayTitle(currentDay.title); setEditingDayTitle(true); }}
                     >
-                      <Pencil className="w-3 h-3 text-[#666666]" />
+                      <Pencil className="w-3 h-3" />
+                      수정
                     </Button>
                   </>
                 )}
               </div>
-              {currentDay.date && (
-                <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-                  {formatDate(currentDay.date)}
-                </p>
-              )}
               
-              <div className="flex items-center gap-2 p-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
-                <Building2 className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
-                {editingHotel ? (
-                  <div className="flex items-center gap-2 flex-1">
-                    <Input
-                      value={tempHotel}
-                      onChange={(e) => setTempHotel(e.target.value)}
-                      placeholder="숙소 이름을 입력하세요"
-                      className="bg-white dark:bg-[#2A2C2E] border-none text-sm h-7 flex-1"
-                      autoFocus
-                    />
-                    <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => setEditingHotel(false)}>
-                      <X className="w-3 h-3" />
-                    </Button>
-                    <Button size="icon" className="h-7 w-7" style={{ backgroundColor: primaryColor }} onClick={handleUpdateDayHotel}>
-                      <Check className="w-3 h-3 text-white" />
-                    </Button>
-                  </div>
-                ) : (
-                  <button 
-                    className="flex-1 text-left text-sm"
-                    onClick={() => { setTempHotel(currentDay.hotelName || ""); setEditingHotel(true); }}
-                  >
-                    {currentDay.hotelName ? (
-                      <span className="text-[#1A1A1A] dark:text-[#ECEDEE]">{currentDay.hotelName}</span>
-                    ) : (
-                      <span className="text-[#999999]">오늘 숙소 입력</span>
-                    )}
-                  </button>
+              <div className="flex items-center gap-3 flex-wrap">
+                {currentDay.date && (
+                  <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
+                    {formatDate(currentDay.date)}
+                  </p>
                 )}
+                
+                <div className="flex items-center gap-1.5 px-2 py-1 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
+                  <Building2 className="w-3.5 h-3.5 text-[#666666] dark:text-[#BBBBBB]" />
+                  {editingHotel ? (
+                    <div className="flex items-center gap-1">
+                      <Input
+                        value={tempHotel}
+                        onChange={(e) => setTempHotel(e.target.value)}
+                        placeholder="숙소명"
+                        className="bg-white dark:bg-[#2A2C2E] border-none text-xs h-6 w-28"
+                        autoFocus
+                      />
+                      <Button size="icon" variant="ghost" className="h-5 w-5" onClick={() => setEditingHotel(false)}>
+                        <X className="w-3 h-3" />
+                      </Button>
+                      <Button size="icon" className="h-5 w-5" style={{ backgroundColor: primaryColor }} onClick={handleUpdateDayHotel}>
+                        <Check className="w-3 h-3 text-white" />
+                      </Button>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-1">
+                      <span className="text-xs text-[#1A1A1A] dark:text-[#ECEDEE]">
+                        {currentDay.hotelName || "숙소 미입력"}
+                      </span>
+                      <Button 
+                        size="icon" 
+                        variant="ghost" 
+                        className="h-5 w-5"
+                        onClick={() => { setTempHotel(currentDay.hotelName || ""); setEditingHotel(true); }}
+                      >
+                        <Pencil className="w-2.5 h-2.5 text-[#666666]" />
+                      </Button>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           )}
