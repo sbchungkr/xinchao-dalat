@@ -31,6 +31,8 @@ import {
 import type { BusinessInquiry } from "@shared/schema";
 
 const BUSINESS_TITLE_OPTIONS = [
+  { value: "샵 홈페이지/관리프로그램(앱) 견적문의", label: "샵 홈페이지/관리프로그램(앱) 견적문의" },
+  { value: "샵 홈페이지/관리프로그램(앱) 제작문의", label: "샵 홈페이지/관리프로그램(앱) 제작문의" },
   { value: "업체등록 신청", label: "업체등록 신청" },
   { value: "광고문의", label: "광고문의" },
   { value: "제휴문의", label: "제휴문의" },
@@ -225,8 +227,8 @@ export default function BusinessInquiryPage() {
 
               <Button 
                 type="submit" 
-                className="w-full text-white"
-                style={{ backgroundColor: primaryColor }}
+                className="w-full text-white border-0"
+                style={{ backgroundColor: "#1E3A5F" }}
                 disabled={createMutation.isPending}
                 data-testid="button-submit"
               >
