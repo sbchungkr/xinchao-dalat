@@ -491,7 +491,7 @@ export default function ItineraryPage() {
               
               <div className="bg-white dark:bg-[#2A2C2E]">
                 {TIME_SLOTS.map((slot, slotIdx) => {
-                  const SLOT_HEIGHT = 64;
+                  const SLOT_HEIGHT = 56;
                   return (
                     <div key={slot} className="flex border-b border-[#F0F0F0] dark:border-[#404244]" style={{ height: `${SLOT_HEIGHT}px` }}>
                       <div className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739] flex items-start justify-center sticky left-0 z-10">
@@ -695,7 +695,7 @@ export default function ItineraryPage() {
                         </Button>
                       </div>
                     ) : (
-                      <span className="text-xs text-[#1A1A1A] dark:text-[#ECEDEE]">
+                      <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
                         {currentDay.hotelName || "숙소이름 입력"}
                       </span>
                     )}
@@ -720,7 +720,7 @@ export default function ItineraryPage() {
           <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
             {TIME_SLOTS.map((slot, slotIdx) => {
               const result = currentDay ? getItemAtSlot(currentDay.items, slotIdx) : null;
-              const SLOT_HEIGHT = 64;
+              const SLOT_HEIGHT = 56;
 
               if (result && result.isStart) {
                 const { item, span } = result;
@@ -738,7 +738,7 @@ export default function ItineraryPage() {
                       onClick={() => handleSlotClick(slot)}
                       className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] flex items-start justify-center hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
                     >
-                      <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
+                      <span className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB]">
                         {slot}
                       </span>
                     </button>
@@ -842,7 +842,7 @@ export default function ItineraryPage() {
                       onClick={() => handleSlotClick(slot)}
                       className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] flex items-start justify-center hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
                     >
-                      <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
+                      <span className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB]">
                         {slot}
                       </span>
                     </button>
@@ -861,7 +861,7 @@ export default function ItineraryPage() {
                     onClick={() => handleSlotClick(slot)}
                     className="w-16 flex-shrink-0 py-2 px-2 border-r border-[#F0F0F0] dark:border-[#404244] flex items-start justify-center hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
                   >
-                    <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
+                    <span className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB]">
                       {slot}
                     </span>
                   </button>
