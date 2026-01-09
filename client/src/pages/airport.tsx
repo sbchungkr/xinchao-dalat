@@ -93,6 +93,15 @@ export default function Airport() {
                 </div>
               </div>
               <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">패스트트랙 (Fast Track)</p>
+                <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
+                  <p>유료 서비스로 입국심사 대기줄을 건너뛰고 VIP 전용 통로로 빠르게 통과 가능</p>
+                  <p>klook, kkday, 트립닷컴 등에서 사전예약 필수 (1인 약 25,000~35,000원)</p>
+                  <p>성수기나 동시 도착 항공편이 많을때 특히 유용</p>
+                  <p>예약시 항공편 정보 필요하며, 도착 후 직원이 안내해줌</p>
+                </div>
+              </div>
+              <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
                 <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">위탁수하물 수령</p>
                 <p className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed">
                   입국심사가 빨리 진행되도 위탁수하물 수령시까지 상당한 시간소요될 수 있음
