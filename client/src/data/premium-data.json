@@ -213,20 +213,6 @@
       ]
     },
     {
-      "id": "beauty",
-      "title": "미용 & 헤어샵",
-      "icon": "scissors",
-      "section": "essential",
-      "items": [
-        { "title": "한국인 헤어샵", "description": "다낭 한인 미용실 다수 운영.\n커트 15-25만동, 펌 80-150만동.\n염색 50-100만동.\n한국어 소통 가능하여 스타일 상담 편리." },
-        { "title": "로컬 미용실", "description": "베트남 로컬샵 커트 5-10만동으로 저렴.\n언어 소통 어려움, 사진 준비 필수.\n간단한 커트는 로컬샵도 괜찮음." },
-        { "title": "네일샵", "description": "젤네일 20-40만동, 페디큐어 15-25만동.\n세트 할인 많음.\n위생 상태 확인 필수." },
-        { "title": "피부관리샵", "description": "페이셜 케어 30-50만동.\n여드름 관리 40-60만동.\n한국식 피부관리샵도 있음." },
-        { "title": "왁싱 & 제모", "description": "브라질리언 왁싱 25-40만동.\n다리 왁싱 20-30만동.\n위생 상태 꼭 확인." },
-        { "title": "남성 바버샵", "description": "남성 전용 바버샵 증가 추세.\n커트+면도 10-20만동.\n클래식 스타일 전문.\n예약 없이 방문 가능한 곳 많음." }
-      ]
-    },
-    {
       "id": "rentcar",
       "title": "렌터카 & 픽업서비스",
       "icon": "truck",
@@ -523,24 +509,25 @@
       "isRestaurantList": true,
       "restaurantCategories": ["전체", "한국식 이발관", "로컬 이발관"],
       "restaurants": [
-        { "name": "서울이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/8wpuEZRYuHfX1PK78", "badge": "한시장" },
-        { "name": "다낭이발관 아지트", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/FXUbvvjDrXgeKfLU8", "badge": "한시장" },
-        { "name": "부산이발관 한시장점 원조", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/B4GZuxCt97vs9Ang9", "badge": "한시장" },
-        { "name": "다낭 부산이발관&뷰스파(본점)", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/hVf1RXabGMk7rPbJ9", "badge": "한시장" },
-        { "name": "다낭 88이발관&네일", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/T5VJb9ZSeb6Ce4XB7", "badge": "한시장" },
-        { "name": "스파필드 네일&이발소", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/zQJYFGCBs19VEDhv5", "badge": "한시장" },
-        { "name": "부산이발관 1호점", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/VDsbXupHYrbN3KZp7", "badge": "한시장" },
-        { "name": "다낭 황제 이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/RgA2McKEHDq7XeMdA", "badge": "한시장" },
-        { "name": "다낭 퀸즈네일&이발소", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/pP1nD58r5eoCKuzF8", "badge": "한시장" },
-        { "name": "하루스파 이발관&네일", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/zQJYFGCBs19VEDhv5", "badge": "한시장" },
-        { "name": "다낭 제일 이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/JrRJ5V2rkQH8eVtp7", "badge": "팜반동" },
-        { "name": "다낭 고향 이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/mGpWcEXkAK5ggeDk7", "badge": "팜반동" },
-        { "name": "크라운 이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/mSz6hBUQHVMQCrVJ9", "badge": "팜반동" },
-        { "name": "다낭 이발관 & 스파", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/WiFJCSA3Gn9SjpbZ9", "badge": "팜반동" },
-        { "name": "문문이발관&네일", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/MnCfN7LYrwQXsUDT8", "badge": "팜반동" },
-        { "name": "다낭 하늘이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/LBmC9n1BvYUk71Wd6", "badge": "팜반동" },
-        { "name": "낙원 이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/ibRkcRwZFrT2VD4eA", "badge": "안트엉" },
-        { "name": "럭셔리 이발소", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/n5sF9jvhmQjT2ETR9", "badge": "안트엉" },
+        { "name": "서울이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/8wpuEZRYuHfX1PK78", "badge": "한시장" },
+        { "name": "다낭이발관 아지트", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/FXUbvvjDrXgeKfLU8", "badge": "한시장" },
+        { "name": "부산이발관 한시장점 원조", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/B4GZuxCt97vs9Ang9", "badge": "한시장" },
+        { "name": "다낭 부산이발관&뷰스파(본점)", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/hVf1RXabGMk7rPbJ9", "badge": "한시장" },
+        { "name": "다낭 88이발관&네일", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/T5VJb9ZSeb6Ce4XB7", "badge": "한시장" },
+        { "name": "스파필드 네일&이발소", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/zQJYFGCBs19VEDhv5", "badge": "한시장" },
+        { "name": "부산이발관 1호점", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/VDsbXupHYrbN3KZp7", "badge": "한시장" },
+        { "name": "다낭 황제 이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/RgA2McKEHDq7XeMdA", "badge": "한시장" },
+        { "name": "다낭 퀸즈네일&이발소", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/pP1nD58r5eoCKuzF8", "badge": "한시장" },
+        { "name": "하루스파 이발관&네일", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/zQJYFGCBs19VEDhv5", "badge": "한시장" },
+        { "name": "다낭 제일 이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/JrRJ5V2rkQH8eVtp7", "badge": "팜반동" },
+        { "name": "다낭 고향 이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/mGpWcEXkAK5ggeDk7", "badge": "팜반동" },
+        { "name": "크라운 이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/mSz6hBUQHVMQCrVJ9", "badge": "팜반동" },
+        { "name": "다낭 이발관 & 스파", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/WiFJCSA3Gn9SjpbZ9", "badge": "팜반동" },
+        { "name": "문문이발관&네일", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/MnCfN7LYrwQXsUDT8", "badge": "팜반동" },
+        { "name": "다낭 하늘이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/LBmC9n1BvYUk71Wd6", "badge": "팜반동" },
+        { "name": "낙원 이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/ibRkcRwZFrT2VD4eA", "badge": "안트엉" },
+        { "name": "럭셔리 이발소", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/n5sF9jvhmQjT2ETR9", "badge": "안트엉" },
+        { "name": "Teacher Bong 헤어", "menu": "이발만 가능", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/6ZJDJ6Vpnk9Dwnyc8", "badge": "이발만" },
         { "name": "Hoàng Mạnh(황만) 1호점", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/7tKUqniBsETWEC5T7", "badge": "콤보" },
         { "name": "Hoàng Mạnh(황만) 2호점", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/h4H3TcmAFzNVGceRA", "badge": "콤보" },
         { "name": "30 shine(30샤인) 345점", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/C1zewq2eu5bpZ4rZ7", "badge": "콤보" },
@@ -550,7 +537,7 @@
         { "name": "Vương(브엉) Barber Shop CS1", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/Lz1egig626sXn6xWA", "badge": "콤보" },
         { "name": "Kylee(끼리) Barber shop", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/juYofXzQz8KZNSoE6", "badge": "콤보" },
         { "name": "SOLDIER(솔져) BARBER SHOP", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/aHErevH5EfCJaWpC8", "badge": "콤보" },
-        { "name": "Quốc Vương(꾸옥 브엉) Hair Salon", "menu": "이발만", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/BcQTvoQc9FU1ZGeD7", "badge": "이발만" }
+        { "name": "Quốc Vương(꾸옥 브엉) Hair Salon", "menu": "이발만 가능", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/BcQTvoQc9FU1ZGeD7", "badge": "이발만" }
       ]
     },
     {
