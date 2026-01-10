@@ -498,18 +498,20 @@ export default function Premium() {
                   </div>
                 )}
 
-                {isExpanded && category.items && !(category as any).isRestaurantList && !(category as any).isCommunicationCard && (
+                {isExpanded && category.items && category.items.length > 0 && !(category as any).isRestaurantList && !(category as any).isCommunicationCard && (
                   <div className="border-t border-[#E0E0E0] dark:border-[#404244]">
                     {category.items.map((item: any, idx: number) => {
                       const itemId = `${category.id}-${idx}`;
                       const isItemExpanded = expandedItems.includes(itemId);
                       const linkType = (category as any).linkType;
+                      const itemContent = item.content || item.description || '';
                       const extractUrl = (desc: string) => {
+                        if (!desc) return null;
                         const urlMatch = desc.match(/https?:\/\/[^\s]+/);
                         return urlMatch ? urlMatch[0] : null;
                       };
-                      const itemUrl = extractUrl(item.description);
-                      const descWithoutUrl = item.description.replace(/\nhttps?:\/\/[^\s]+/, '');
+                      const itemUrl = extractUrl(itemContent);
+                      const descWithoutUrl = itemContent.replace(/\nhttps?:\/\/[^\s]+/, '');
 
                       if (linkType) {
                         return (
@@ -574,7 +576,7 @@ export default function Premium() {
                           </div>
                           {isItemExpanded && (
                             <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-2 whitespace-pre-line">
-                              {item.description}
+                              {itemContent}
                             </p>
                           )}
                         </button>
