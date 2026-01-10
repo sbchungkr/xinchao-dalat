@@ -129,3 +129,100 @@ export const insertBusinessInquirySchema = createInsertSchema(businessInquiries)
 
 export type InsertBusinessInquiry = z.infer<typeof insertBusinessInquirySchema>;
 export type BusinessInquiry = typeof businessInquiries.$inferSelect;
+
+// Premium Section Filters (여행코스, 생활필수, 건강여가 등)
+export const premiumSections = pgTable("premium_sections", {
+  id: varchar("id").primaryKey(),
+  title: text("title").notNull(),
+  icon: text("icon").notNull(),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
+export const insertPremiumSectionSchema = createInsertSchema(premiumSections);
+export type InsertPremiumSection = z.infer<typeof insertPremiumSectionSchema>;
+export type PremiumSection = typeof premiumSections.$inferSelect;
+
+// Premium Categories (카테고리 목록)
+export const premiumCategories = pgTable("premium_categories", {
+  id: varchar("id").primaryKey(),
+  title: text("title").notNull(),
+  icon: text("icon").notNull(),
+  section: text("section").notNull(),
+  isSpecialLink: boolean("is_special_link").default(false),
+  linkTo: text("link_to"),
+  linkType: text("link_type"),
+  isRestaurantList: boolean("is_restaurant_list").default(false),
+  isCommunicationCard: boolean("is_communication_card").default(false),
+  restaurantCategories: text("restaurant_categories").array(),
+  cardCategories: text("card_categories").array(),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
+export const insertPremiumCategorySchema = createInsertSchema(premiumCategories);
+export type InsertPremiumCategory = z.infer<typeof insertPremiumCategorySchema>;
+export type PremiumCategory = typeof premiumCategories.$inferSelect;
+
+// Premium Items (각 카테고리의 아이템)
+export const premiumItems = pgTable("premium_items", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  categoryId: varchar("category_id").notNull(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
+export const insertPremiumItemSchema = createInsertSchema(premiumItems).omit({
+  id: true,
+});
+export type InsertPremiumItem = z.infer<typeof insertPremiumItemSchema>;
+export type PremiumItem = typeof premiumItems.$inferSelect;
+
+// Premium Barbershops (이발소)
+export const premiumBarbershops = pgTable("premium_barbershops", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  menu: text("menu"),
+  category: text("category").notNull(),
+  mapUrl: text("map_url"),
+  badge: text("badge"),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
+export const insertPremiumBarbershopSchema = createInsertSchema(premiumBarbershops).omit({
+  id: true,
+});
+export type InsertPremiumBarbershop = z.infer<typeof insertPremiumBarbershopSchema>;
+export type PremiumBarbershop = typeof premiumBarbershops.$inferSelect;
+
+// Premium Korean Restaurants (한식 맛집)
+export const premiumKoreanRestaurants = pgTable("premium_korean_restaurants", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  menu: text("menu"),
+  category: text("category").notNull(),
+  mapUrl: text("map_url"),
+  badge: text("badge"),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
+export const insertPremiumKoreanRestaurantSchema = createInsertSchema(premiumKoreanRestaurants).omit({
+  id: true,
+});
+export type InsertPremiumKoreanRestaurant = z.infer<typeof insertPremiumKoreanRestaurantSchema>;
+export type PremiumKoreanRestaurant = typeof premiumKoreanRestaurants.$inferSelect;
+
+// Communication Cards (소통카드)
+export const communicationCards = pgTable("communication_cards", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  category: text("category").notNull(),
+  korean: text("korean").notNull(),
+  vietnamese: text("vietnamese").notNull(),
+  image: text("image"),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
+export const insertCommunicationCardSchema = createInsertSchema(communicationCards).omit({
+  id: true,
+});
+export type InsertCommunicationCard = z.infer<typeof insertCommunicationCardSchema>;
+export type CommunicationCard = typeof communicationCards.$inferSelect;
