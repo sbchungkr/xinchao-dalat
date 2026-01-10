@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useSearch, useLocation } from "wouter";
@@ -25,7 +25,7 @@ export default function Premium() {
   const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
-  const [restaurantFilter, setRestaurantFilter] = useState<string>("전체");
+  const [restaurantFilters, setRestaurantFilters] = useState<Record<string, string>>({});
   const [showAllRestaurants, setShowAllRestaurants] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
@@ -216,11 +216,12 @@ export default function Premium() {
                           const count = cat === "전체" 
                             ? (category as any).restaurants.length 
                             : (category as any).restaurants.filter((r: any) => r.category === cat).length;
-                          const isActive = restaurantFilter === cat;
+                          const currentFilter = restaurantFilters[category.id] || "전체";
+                          const isActive = currentFilter === cat;
                           return (
                             <button
                               key={cat}
-                              onClick={() => setRestaurantFilter(cat)}
+                              onClick={() => setRestaurantFilters(prev => ({ ...prev, [category.id]: cat }))}
                               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                                 isActive 
                                   ? "text-white" 
@@ -242,9 +243,10 @@ export default function Premium() {
                     <div className="px-3 pb-3 space-y-2">
                       {(() => {
                         const allRestaurants = (category as any).restaurants as any[];
-                        const filtered = restaurantFilter === "전체" 
+                        const currentFilter = restaurantFilters[category.id] || "전체";
+                        const filtered = currentFilter === "전체" 
                           ? allRestaurants 
-                          : allRestaurants.filter((r: any) => r.category === restaurantFilter);
+                          : allRestaurants.filter((r: any) => r.category === currentFilter);
                         const showAll = showAllRestaurants[category.id] || false;
                         const displayList = showAll ? filtered : filtered.slice(0, 5);
                         const hasMore = filtered.length > 5;
@@ -261,7 +263,11 @@ export default function Premium() {
                                   className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
                                   style={{ backgroundColor: `${primaryColor}15` }}
                                 >
-                                  <Utensils className="w-5 h-5" style={{ color: primaryColor }} />
+                                  {category.id === "barbershops" ? (
+                                    <Scissors className="w-5 h-5" style={{ color: primaryColor }} />
+                                  ) : (
+                                    <Utensils className="w-5 h-5" style={{ color: primaryColor }} />
+                                  )}
                                 </div>
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-2">

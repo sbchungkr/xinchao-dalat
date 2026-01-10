@@ -516,6 +516,34 @@
       ]
     },
     {
+      "id": "barbershops",
+      "title": "이발관",
+      "icon": "scissors",
+      "section": "travel",
+      "isRestaurantList": true,
+      "restaurantCategories": ["전체", "한국식 이발관", "로컬 이발관"],
+      "restaurants": [
+        { "name": "서울이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/8wpuEZRYuHfX1PK78", "badge": "한시장" },
+        { "name": "다낭이발관 아지트", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/FXUbvvjDrXgeKfLU8", "badge": "한시장" },
+        { "name": "부산이발관 한시장점 원조", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/B4GZuxCt97vs9Ang9", "badge": "한시장" },
+        { "name": "다낭 부산이발관&뷰스파(본점)", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/hVf1RXabGMk7rPbJ9", "badge": "한시장" },
+        { "name": "다낭 88이발관&네일", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/T5VJb9ZSeb6Ce4XB7", "badge": "한시장" },
+        { "name": "스파필드 네일&이발소", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/zQJYFGCBs19VEDhv5", "badge": "한시장" },
+        { "name": "부산이발관 1호점", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/VDsbXupHYrbN3KZp7", "badge": "한시장" },
+        { "name": "다낭 황제 이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/RgA2McKEHDq7XeMdA", "badge": "한시장" },
+        { "name": "다낭 퀸즈네일&이발소", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/pP1nD58r5eoCKuzF8", "badge": "한시장" },
+        { "name": "하루스파 이발관&네일", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/zQJYFGCBs19VEDhv5", "badge": "한시장" },
+        { "name": "다낭 제일 이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/JrRJ5V2rkQH8eVtp7", "badge": "팜반동" },
+        { "name": "다낭 고향 이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/mGpWcEXkAK5ggeDk7", "badge": "팜반동" },
+        { "name": "크라운 이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/mSz6hBUQHVMQCrVJ9", "badge": "팜반동" },
+        { "name": "다낭 이발관 & 스파", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/WiFJCSA3Gn9SjpbZ9", "badge": "팜반동" },
+        { "name": "문문이발관&네일", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/MnCfN7LYrwQXsUDT8", "badge": "팜반동" },
+        { "name": "다낭 하늘이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/LBmC9n1BvYUk71Wd6", "badge": "팜반동" },
+        { "name": "낙원 이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/ibRkcRwZFrT2VD4eA", "badge": "안트엉" },
+        { "name": "럭셔리 이발소", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/n5sF9jvhmQjT2ETR9", "badge": "안트엉" }
+      ]
+    },
+    {
       "id": "korean-restaurants",
       "title": "다낭 한식 맛집 리스트",
       "icon": "utensils",
