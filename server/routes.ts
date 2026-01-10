@@ -263,9 +263,9 @@ export async function registerRoutes(
       let cardsByCategory: Record<string, any[]> = {};
       
       const categoriesWithItems = jsonData.categories.map((cat: any) => {
-        // Handle barbershops category
-        if (cat.id === 'barbershops' && cat.barbershops) {
-          barbershopList = cat.barbershops.map((b: any) => ({
+        // Handle barbershops category (stored as 'restaurants' in JSON)
+        if (cat.id === 'barbershops' && cat.restaurants) {
+          barbershopList = cat.restaurants.map((b: any) => ({
             name: b.name,
             menu: b.menu || null,
             category: b.category,
