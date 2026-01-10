@@ -585,7 +585,20 @@
           { "korean": "카드 결제 되나요?", "vietnamese": "Trả bằng thẻ được không?", "image": "batch_카드_결제_되나요_1768049445938.jpg" },
           { "korean": "계산할게요", "vietnamese": "Cho tôi tính tiền.", "image": "batch_계산할게요_1768049445933.jpg" }
         ],
-        "식당": [],
+        "식당": [
+          { "korean": "예약했어요", "vietnamese": "Tôi đã đặt bàn trước.", "image": "batch_예약했어요_1768049511201.jpg" },
+          { "korean": "지금 주문할게요", "vietnamese": "Bây giờ tôi gọi món.", "image": "batch_지금_주문할게요_1768049511203.jpg" },
+          { "korean": "이것 하나 주세요", "vietnamese": "Cho tôi món này.", "image": "batch_이거_하나_주세요_1768049511202.jpg" },
+          { "korean": "추천 메뉴 뭐예요?", "vietnamese": "Món nào bạn giới thiệu?", "image": "batch_추천메뉴_뭐예요_1768049511203.jpg" },
+          { "korean": "고수 빼주세요", "vietnamese": "Làm không có rau mùi nhé.", "image": "batch_고수_빼주세요_1768049511190.jpg" },
+          { "korean": "덜 맵게 해주세요", "vietnamese": "Làm ít cay giúp tôi nhé.", "image": "batch_덜_맵게_해주세요_1768049511191.jpg" },
+          { "korean": "물 좀 주세요", "vietnamese": "Cho tôi xin nước.", "image": "batch_물_좀_주세요_1768049511192.jpg" },
+          { "korean": "따뜻한 물 주세요", "vietnamese": "Cho tôi xin nước ấm.", "image": "batch_따뜻한_물주세요_1768049511191.jpg" },
+          { "korean": "제가 주문한 게 아니에요", "vietnamese": "Món này tôi không gọi.", "image": "batch_제가_주문한게_아니에요_1768049511202.jpg" },
+          { "korean": "포장해주세요", "vietnamese": "Cho tôi mang về.", "image": "batch_포장해주세요_1768049511204.jpg" },
+          { "korean": "카드 결제 되나요?", "vietnamese": "Trả bằng thẻ được không?", "image": "batch_카드결제되나요_1768049511204.jpg" },
+          { "korean": "계산할게요", "vietnamese": "Cho tôi tính tiền.", "image": "batch_계산_할게요_1768049511189.jpg" }
+        ],
         "쇼핑": [],
         "약국": [],
         "택시": []

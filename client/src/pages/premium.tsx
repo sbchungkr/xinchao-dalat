@@ -43,6 +43,18 @@ const communicationCardImages: Record<string, string> = {
   "batch_화장실_어디에_있어요_1768049445938.jpg": new URL("@assets/batch_화장실_어디에_있어요_1768049445938.jpg", import.meta.url).href,
   "batch_카드_결제_되나요_1768049445938.jpg": new URL("@assets/batch_카드_결제_되나요_1768049445938.jpg", import.meta.url).href,
   "batch_계산할게요_1768049445933.jpg": new URL("@assets/batch_계산할게요_1768049445933.jpg", import.meta.url).href,
+  "batch_예약했어요_1768049511201.jpg": new URL("@assets/batch_예약했어요_1768049511201.jpg", import.meta.url).href,
+  "batch_지금_주문할게요_1768049511203.jpg": new URL("@assets/batch_지금_주문할게요_1768049511203.jpg", import.meta.url).href,
+  "batch_이거_하나_주세요_1768049511202.jpg": new URL("@assets/batch_이거_하나_주세요_1768049511202.jpg", import.meta.url).href,
+  "batch_추천메뉴_뭐예요_1768049511203.jpg": new URL("@assets/batch_추천메뉴_뭐예요_1768049511203.jpg", import.meta.url).href,
+  "batch_고수_빼주세요_1768049511190.jpg": new URL("@assets/batch_고수_빼주세요_1768049511190.jpg", import.meta.url).href,
+  "batch_덜_맵게_해주세요_1768049511191.jpg": new URL("@assets/batch_덜_맵게_해주세요_1768049511191.jpg", import.meta.url).href,
+  "batch_물_좀_주세요_1768049511192.jpg": new URL("@assets/batch_물_좀_주세요_1768049511192.jpg", import.meta.url).href,
+  "batch_따뜻한_물주세요_1768049511191.jpg": new URL("@assets/batch_따뜻한_물주세요_1768049511191.jpg", import.meta.url).href,
+  "batch_제가_주문한게_아니에요_1768049511202.jpg": new URL("@assets/batch_제가_주문한게_아니에요_1768049511202.jpg", import.meta.url).href,
+  "batch_포장해주세요_1768049511204.jpg": new URL("@assets/batch_포장해주세요_1768049511204.jpg", import.meta.url).href,
+  "batch_카드결제되나요_1768049511204.jpg": new URL("@assets/batch_카드결제되나요_1768049511204.jpg", import.meta.url).href,
+  "batch_계산_할게요_1768049511189.jpg": new URL("@assets/batch_계산_할게요_1768049511189.jpg", import.meta.url).href,
 };
 
 interface SavedItem {
