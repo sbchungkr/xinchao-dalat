@@ -242,69 +242,72 @@ export async function registerRoutes(
     }
   });
 
-  // Get full premium data structure (for backward compatibility)
+  // Get full premium data structure (reads from JSON file for development)
   app.get("/api/premium/data", async (req, res) => {
     try {
-      const sections = await db.select().from(premiumSections).orderBy(asc(premiumSections.sortOrder));
-      const categories = await db.select().from(premiumCategories).orderBy(asc(premiumCategories.sortOrder));
-      const items = await db.select().from(premiumItems).orderBy(asc(premiumItems.sortOrder));
-      const barbershops = await db.select().from(premiumBarbershops).orderBy(asc(premiumBarbershops.sortOrder));
-      const koreanRestaurants = await db.select().from(premiumKoreanRestaurants).orderBy(asc(premiumKoreanRestaurants.sortOrder));
-      const cards = await db.select().from(communicationCards).orderBy(asc(communicationCards.sortOrder));
+      const fs = await import('fs');
+      const path = await import('path');
+      const jsonPath = path.join(process.cwd(), 'server', 'premium-data.json');
+      const jsonData = JSON.parse(fs.readFileSync(jsonPath, 'utf-8'));
       
-      // Transform to format matching frontend expectations
-      const sectionFilters = sections.map(s => ({
+      // Transform JSON to match frontend expectations
+      const sectionFilters = jsonData.sectionFilters.map((s: any) => ({
         id: s.id,
         name: s.title,
         icon: s.icon
       }));
       
-      const categoriesWithItems = categories.map(cat => ({
-        id: cat.id,
-        title: cat.title,
-        icon: cat.icon,
-        section: cat.section,
-        isSpecialLink: cat.isSpecialLink,
-        linkTo: cat.linkTo,
-        linkType: cat.linkType,
-        isRestaurantList: cat.isRestaurantList,
-        isCommunicationCard: cat.isCommunicationCard,
-        restaurantCategories: cat.restaurantCategories,
-        cardCategories: cat.cardCategories,
-        expanded: false,
-        items: items.filter(item => item.categoryId === cat.id).map(item => ({
-          title: item.title,
-          content: item.description
-        }))
-      }));
+      // Extract barbershops and restaurants from categories
+      let barbershopList: any[] = [];
+      let restaurantList: any[] = [];
+      let cardsByCategory: Record<string, any[]> = {};
       
-      const barbershopList = barbershops.map(b => ({
-        name: b.name,
-        menu: b.menu,
-        category: b.category,
-        mapUrl: b.mapUrl,
-        badge: b.badge
-      }));
-      
-      const restaurantList = koreanRestaurants.map(r => ({
-        name: r.name,
-        category: r.category,
-        menu: r.menu,
-        mapUrl: r.mapUrl,
-        badge: r.badge
-      }));
-      
-      // Group communication cards by category
-      const cardsByCategory: Record<string, any[]> = {};
-      cards.forEach(card => {
-        if (!cardsByCategory[card.category]) {
-          cardsByCategory[card.category] = [];
+      const categoriesWithItems = jsonData.categories.map((cat: any) => {
+        // Handle barbershops category
+        if (cat.id === 'barbershops' && cat.barbershops) {
+          barbershopList = cat.barbershops.map((b: any) => ({
+            name: b.name,
+            menu: b.menu || null,
+            category: b.category,
+            mapUrl: b.mapUrl || null,
+            badge: b.badge || null
+          }));
         }
-        cardsByCategory[card.category].push({
-          korean: card.korean,
-          vietnamese: card.vietnamese,
-          image: card.image
-        });
+        
+        // Handle korean-restaurants category
+        if (cat.id === 'korean-restaurants' && cat.restaurants) {
+          restaurantList = cat.restaurants.map((r: any) => ({
+            name: r.name,
+            category: r.category,
+            menu: r.menu || null,
+            mapUrl: r.mapUrl || null,
+            badge: r.badge || null
+          }));
+        }
+        
+        // Handle communication-cards category
+        if (cat.id === 'communication-cards' && cat.cards) {
+          cardsByCategory = cat.cards;
+        }
+        
+        return {
+          id: cat.id,
+          title: cat.title,
+          icon: cat.icon,
+          section: cat.section,
+          isSpecialLink: cat.isSpecialLink || false,
+          linkTo: cat.linkTo || null,
+          linkType: cat.linkType || null,
+          isRestaurantList: cat.isRestaurantList || false,
+          isCommunicationCard: cat.isCommunicationCard || false,
+          restaurantCategories: cat.restaurantCategories || null,
+          cardCategories: cat.cardCategories || null,
+          expanded: false,
+          items: (cat.items || []).map((item: any) => ({
+            title: item.title,
+            content: item.description || item.content || ''
+          }))
+        };
       });
       
       res.json({
