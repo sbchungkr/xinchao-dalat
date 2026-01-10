@@ -571,7 +571,20 @@
           { "korean": "팁은 얼마인가요?", "vietnamese": "Tiền tip là bao nhiêu?", "image": "batch_팁은_얼마인가요_1768048947513.jpg" },
           { "korean": "너무 좋아요, 감사합니다", "vietnamese": "Rất tốt, cảm ơn nhé.", "image": "batch_너무_좋아요,_감사합니다_1768048947509.jpg" }
         ],
-        "카페": [],
+        "카페": [
+          { "korean": "블랙커피 하나 주세요", "vietnamese": "Cho tôi một ly cà phê đen đá.", "image": "batch_블랙커피_하나_주세요_1768049445934.jpg" },
+          { "korean": "연유 커피 하나 주세요", "vietnamese": "Cho tôi một ly cà phê sữa đá.", "image": "batch_연유커피_하나_주세요_1768049445936.jpg" },
+          { "korean": "얼음 없이 주세요", "vietnamese": "Cho tôi không đá.", "image": "batch_얼음_없이_주세요_1768049445936.jpg" },
+          { "korean": "설탕 넣지 말아주세요", "vietnamese": "Cho tôi không đường.", "image": "batch_설탕_넣지_말아주세요_1768049445935.jpg" },
+          { "korean": "덜 달게 해주세요", "vietnamese": "Làm ít ngọt giúp tôi nhé.", "image": "batch_덜달게_해주세요_1768049445933.jpg" },
+          { "korean": "물 좀 주세요", "vietnamese": "Cho tôi xin nước.", "image": "batch_물좀_주세요_1768049445934.jpg" },
+          { "korean": "이거랑 같은 걸로 주세요", "vietnamese": "Cho tôi giống món này.", "image": "batch_이거랑_같은걸로_주세요_1768049445937.jpg" },
+          { "korean": "추천해주세요", "vietnamese": "Bạn giới thiệu món nào cho tôi?", "image": "batch_추천해주세요_1768049445937.jpg" },
+          { "korean": "Wi-Fi 비밀번호가 뭐예요?", "vietnamese": "Mật khẩu Wi-Fi là gì?", "image": "batch_wifi_비밀번호가_뭐예요_1768049445932.jpg" },
+          { "korean": "화장실 어디에 있어요?", "vietnamese": "Nhà vệ sinh ở đâu?", "image": "batch_화장실_어디에_있어요_1768049445938.jpg" },
+          { "korean": "카드 결제 되나요?", "vietnamese": "Trả bằng thẻ được không?", "image": "batch_카드_결제_되나요_1768049445938.jpg" },
+          { "korean": "계산할게요", "vietnamese": "Cho tôi tính tiền.", "image": "batch_계산할게요_1768049445933.jpg" }
+        ],
         "식당": [],
         "쇼핑": [],
         "약국": [],
