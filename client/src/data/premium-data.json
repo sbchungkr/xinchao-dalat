@@ -540,7 +540,17 @@
         { "name": "문문이발관&네일", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/MnCfN7LYrwQXsUDT8", "badge": "팜반동" },
         { "name": "다낭 하늘이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/LBmC9n1BvYUk71Wd6", "badge": "팜반동" },
         { "name": "낙원 이발관", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/ibRkcRwZFrT2VD4eA", "badge": "안트엉" },
-        { "name": "럭셔리 이발소", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/n5sF9jvhmQjT2ETR9", "badge": "안트엉" }
+        { "name": "럭셔리 이발소", "menu": "한국식 이발관", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/n5sF9jvhmQjT2ETR9", "badge": "안트엉" },
+        { "name": "Hoàng Mạnh(황만) 1호점", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/7tKUqniBsETWEC5T7", "badge": "콤보" },
+        { "name": "Hoàng Mạnh(황만) 2호점", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/h4H3TcmAFzNVGceRA", "badge": "콤보" },
+        { "name": "30 shine(30샤인) 345점", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/C1zewq2eu5bpZ4rZ7", "badge": "콤보" },
+        { "name": "30 shine(30샤인) 130점", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/q4zyu1C1A53Bg8VXA", "badge": "콤보" },
+        { "name": "Vương(브엉) Barber Shop", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/Seeb2v8FZcfud8BY7", "badge": "콤보" },
+        { "name": "Vương(브엉) Barber Shop - 416 Trần Cao Vân", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/MXt4Piohh868LX8u8", "badge": "콤보" },
+        { "name": "Vương(브엉) Barber Shop CS1", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/Lz1egig626sXn6xWA", "badge": "콤보" },
+        { "name": "Kylee(끼리) Barber shop", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/juYofXzQz8KZNSoE6", "badge": "콤보" },
+        { "name": "SOLDIER(솔져) BARBER SHOP", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/aHErevH5EfCJaWpC8", "badge": "콤보" },
+        { "name": "Quốc Vương(꾸옥 브엉) Hair Salon", "menu": "이발만", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/BcQTvoQc9FU1ZGeD7", "badge": "이발만" }
       ]
     },
     {
