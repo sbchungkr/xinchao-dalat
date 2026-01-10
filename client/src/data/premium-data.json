@@ -528,6 +528,7 @@
         { "name": "낙원 이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/ibRkcRwZFrT2VD4eA", "badge": "안트엉" },
         { "name": "럭셔리 이발소", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/n5sF9jvhmQjT2ETR9", "badge": "안트엉" },
         { "name": "Teacher Bong 헤어", "menu": "이발만 가능", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/6ZJDJ6Vpnk9Dwnyc8", "badge": "이발만" },
+        { "name": "보스 이발소&Boss spa", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/iWTiV9HxehYnh1wQ9" },
         { "name": "Hoàng Mạnh(황만) 1호점", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/7tKUqniBsETWEC5T7", "badge": "콤보" },
         { "name": "Hoàng Mạnh(황만) 2호점", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/h4H3TcmAFzNVGceRA", "badge": "콤보" },
         { "name": "30 shine(30샤인) 345점", "menu": "이발, 면도, 샴푸, 마사지, 귀청소 콤보", "category": "로컬 이발관", "mapUrl": "https://maps.app.goo.gl/C1zewq2eu5bpZ4rZ7", "badge": "콤보" },
