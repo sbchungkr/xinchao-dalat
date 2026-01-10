@@ -426,10 +426,10 @@ export default function Premium() {
                               <button
                                 key={idx}
                                 onClick={() => setSelectedCardImage({ cards, index: idx })}
-                                className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3 text-left hover-elevate"
+                                className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3 text-left hover-elevate flex flex-col justify-between h-24"
                                 data-testid={`card-${card.korean}`}
                               >
-                                <p className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] mb-1 line-clamp-2">
+                                <p className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-2">
                                   {card.korean}
                                 </p>
                                 <p className="text-xs text-[#666666] dark:text-[#BBBBBB] line-clamp-2">
