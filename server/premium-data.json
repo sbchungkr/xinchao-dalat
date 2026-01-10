@@ -371,27 +371,14 @@
     },
     {
       "id": "education",
-      "title": "교육",
+      "title": "베트남어 강좌",
       "icon": "book-open",
       "section": "info",
       "items": [
-        { "title": "대학교 어학당", "description": "다낭대학교 베트남어 과정.\n학기제 운영, 1학기 약 3개월.\n학생 비자 발급 가능." },
+        { "title": "다낭 외국어대 어학원", "description": "다낭대학교 베트남어 과정.\n학기제 운영, 1학기 약 3개월.\n학생 비자 발급 가능." },
         { "title": "123 어학원", "description": "📍 모나치아파트 근처\n\n[그룹반]\n• 기간: 10주 과정\n• 수업: 월·수·금 15:30-17:00 (90분)\n• 비용: 300만동/10주\n\n[1:1 개인수업]\n• 주 2회 90분: 200만동/월\n• 주 3회 90분: 300만동/월\n\n📞 0912-502-846\n💬 카톡: 123vietnamese\n📍 16b Trần Quang Diệu, An Hải Tây, Sơn Trà" },
         { "title": "한강 어학원", "description": "📍 팜반동 근처\n\n[그룹반]\n• 수업: 월·수·금 10:30-12:00 (90분)\n• 비용: 200만동/월\n\n[1:1 개인수업]\n• 수업: 월·수·금 10:30-12:00 (90분)\n• 비용: 360만동/월\n\n📞 0384-864-710\n💬 카톡: noni1\n📍 61 Lê Ninh, An Hải Bắc, Sơn Trà" },
         { "title": "ICLS 다낭", "description": "📍 다낭대 근처\n\n[1:1 개인수업]\n• 주 2회 (월 8회) 90분: 200만동/월\n• 주 2회 (월 8회) 60분: 160만동/월\n\n📞 0236-3695-506\n🌐 iclsdanang.net\n📍 169 Tố Hữu, Phường Khuê Trung, Quận Cẩm Lệ" }
-      ]
-    },
-    {
-      "id": "vietnamese",
-      "title": "베트남어 기초회화",
-      "icon": "message-circle",
-      "section": "info",
-      "items": [
-        { "title": "필수 표현 10가지", "description": "Xin chao (씬짜오/안녕).\nCam on (깜언/감사).\nBao nhieu (바오니에우/얼마).\nNgon (응온/맛있다).\nKhong (콩/아니오)." },
-        { "title": "숫자 & 가격", "description": "Mot(1) Hai(2) Ba(3) Bon(4) Nam(5).\nSau(6) Bay(7) Tam(8) Chin(9) Muoi(10).\n10만동 = Muoi Ngan." },
-        { "title": "발음 요령", "description": "성조 6개 주의.\n글자 그대로 발음하면 통하지 않음.\n유튜브 발음 강의 참고 권장." },
-        { "title": "베트남어 학원", "description": "다낭대 어학당, 한국인 운영 학원 있음.\n주 3회 월 200-400만동.\n1:1 과외도 가능." },
-        { "title": "학습 앱", "description": "Duolingo, Ling, Simply Learn Vietnamese.\n기초 학습에 유용.\n무료~월 1만원대." }
       ]
     },
     {
