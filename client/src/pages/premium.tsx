@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useSearch, useLocation } from "wouter";
@@ -9,6 +9,29 @@ import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+
+const communicationCardImages: Record<string, string> = {
+  "batch_전신_마사지_해주세요_1768048947512.jpg": new URL("@assets/batch_전신_마사지_해주세요_1768048947512.jpg", import.meta.url).href,
+  "batch_발_마사지만_받을게요_1768048947510.jpg": new URL("@assets/batch_발_마사지만_받을게요_1768048947510.jpg", import.meta.url).href,
+  "batch_오일_마사지로_해주세요_1768048947511.jpg": new URL("@assets/batch_오일_마사지로_해주세요_1768048947511.jpg", import.meta.url).href,
+  "batch_건식마사지로_해주세요_1768048947509.jpg": new URL("@assets/batch_건식마사지로_해주세요_1768048947509.jpg", import.meta.url).href,
+  "batch_조금_더_세게_해주세요_1768048947512.jpg": new URL("@assets/batch_조금_더_세게_해주세요_1768048947512.jpg", import.meta.url).href,
+  "batch_세게하지_말아주세요_1768048947510.jpg": new URL("@assets/batch_세게하지_말아주세요_1768048947510.jpg", import.meta.url).href,
+  "batch_천천히_해주세요_1768048947512.jpg": new URL("@assets/batch_천천히_해주세요_1768048947512.jpg", import.meta.url).href,
+  "batch_여기_아파요_1768048947511.jpg": new URL("@assets/batch_여기_아파요_1768048947511.jpg", import.meta.url).href,
+  "batch_어깨가_아파요_1768048947511.jpg": new URL("@assets/batch_어깨가_아파요_1768048947511.jpg", import.meta.url).href,
+  "batch_허리가_아파요_1768048947513.jpg": new URL("@assets/batch_허리가_아파요_1768048947513.jpg", import.meta.url).href,
+  "batch_이쪽은_하지_마세요_1768048947512.jpg": new URL("@assets/batch_이쪽은_하지_마세요_1768048947512.jpg", import.meta.url).href,
+  "batch_더이상_아프게_하지마세요_1768048947509.jpg": new URL("@assets/batch_더이상_아프게_하지마세요_1768048947509.jpg", import.meta.url).href,
+  "batch_얼굴_아래로_눕나요_1768048947511.jpg": new URL("@assets/batch_얼굴_아래로_눕나요_1768048947511.jpg", import.meta.url).href,
+  "batch_물온도가_너무_뜨거워요_1768048947510.jpg": new URL("@assets/batch_물온도가_너무_뜨거워요_1768048947510.jpg", import.meta.url).href,
+  "batch_수건좀_주세요_1768048947510.jpg": new URL("@assets/batch_수건좀_주세요_1768048947510.jpg", import.meta.url).href,
+  "batch_샤워할_수_있나요_1768048947510.jpg": new URL("@assets/batch_샤워할_수_있나요_1768048947510.jpg", import.meta.url).href,
+  "batch_카드결제_되나요_1768048947512.jpg": new URL("@assets/batch_카드결제_되나요_1768048947512.jpg", import.meta.url).href,
+  "batch_현금으로_결제할께요_1768048947508.jpg": new URL("@assets/batch_현금으로_결제할께요_1768048947508.jpg", import.meta.url).href,
+  "batch_팁은_얼마인가요_1768048947513.jpg": new URL("@assets/batch_팁은_얼마인가요_1768048947513.jpg", import.meta.url).href,
+  "batch_너무_좋아요,_감사합니다_1768048947509.jpg": new URL("@assets/batch_너무_좋아요,_감사합니다_1768048947509.jpg", import.meta.url).href,
+};
 
 interface SavedItem {
   id: string;
@@ -27,6 +50,8 @@ export default function Premium() {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [restaurantFilters, setRestaurantFilters] = useState<Record<string, string>>({});
   const [showAllRestaurants, setShowAllRestaurants] = useState<Record<string, boolean>>({});
+  const [cardCategoryFilters, setCardCategoryFilters] = useState<Record<string, string>>({});
+  const [selectedCardImage, setSelectedCardImage] = useState<{ cards: any[], index: number } | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(searchString);
@@ -324,7 +349,78 @@ export default function Premium() {
                   </div>
                 )}
 
-                {isExpanded && category.items && !(category as any).isRestaurantList && (
+                {isExpanded && (category as any).isCommunicationCard && (
+                  <div className="border-t border-[#E0E0E0] dark:border-[#404244]">
+                    <div className="px-3 py-3 overflow-x-auto">
+                      <div className="flex gap-2 w-max">
+                        {((category as any).cardCategories as string[]).map((cat: string) => {
+                          const cards = (category as any).cards[cat] || [];
+                          const currentFilter = cardCategoryFilters[category.id] || (category as any).cardCategories[0];
+                          const isActive = currentFilter === cat;
+                          const hasCards = cards.length > 0;
+                          return (
+                            <button
+                              key={cat}
+                              onClick={() => setCardCategoryFilters(prev => ({ ...prev, [category.id]: cat }))}
+                              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+                                isActive 
+                                  ? "text-white" 
+                                  : hasCards
+                                    ? "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
+                                    : "bg-[#F0F0F0] dark:bg-[#353739] text-[#AAAAAA] dark:text-[#666666]"
+                              }`}
+                              style={isActive ? { backgroundColor: primaryColor } : {}}
+                              data-testid={`filter-card-${cat}`}
+                            >
+                              {cat}
+                              <span className={`text-xs ${isActive ? "text-white/80" : "text-[#999999]"}`}>
+                                {cards.length}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    
+                    <div className="px-3 pb-3">
+                      {(() => {
+                        const currentFilter = cardCategoryFilters[category.id] || (category as any).cardCategories[0];
+                        const cards = (category as any).cards[currentFilter] || [];
+                        
+                        if (cards.length === 0) {
+                          return (
+                            <div className="text-center py-8 text-[#999999]">
+                              <MessageCircle className="w-10 h-10 mx-auto mb-2 opacity-50" />
+                              <p className="text-sm">준비중입니다</p>
+                            </div>
+                          );
+                        }
+                        
+                        return (
+                          <div className="grid grid-cols-2 gap-2">
+                            {cards.map((card: any, idx: number) => (
+                              <button
+                                key={idx}
+                                onClick={() => setSelectedCardImage({ cards, index: idx })}
+                                className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3 text-left hover-elevate"
+                                data-testid={`card-${card.korean}`}
+                              >
+                                <p className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] mb-1 line-clamp-2">
+                                  {card.korean}
+                                </p>
+                                <p className="text-xs text-[#666666] dark:text-[#BBBBBB] line-clamp-2">
+                                  {card.vietnamese}
+                                </p>
+                              </button>
+                            ))}
+                          </div>
+                        );
+                      })()}
+                    </div>
+                  </div>
+                )}
+
+                {isExpanded && category.items && !(category as any).isRestaurantList && !(category as any).isCommunicationCard && (
                   <div className="border-t border-[#E0E0E0] dark:border-[#404244]">
                     {category.items.map((item: any, idx: number) => {
                       const itemId = `${category.id}-${idx}`;
@@ -413,6 +509,61 @@ export default function Premium() {
           })}
         </div>
       </main>
+
+      {selectedCardImage && (
+        <div 
+          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center"
+          onClick={() => setSelectedCardImage(null)}
+        >
+          <button
+            onClick={() => setSelectedCardImage(null)}
+            className="absolute top-4 right-4 p-2 text-white/80 hover:text-white"
+            data-testid="button-close-card-viewer"
+          >
+            <X className="w-8 h-8" />
+          </button>
+          
+          {selectedCardImage.index > 0 && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setSelectedCardImage(prev => prev ? { ...prev, index: prev.index - 1 } : null);
+              }}
+              className="absolute left-2 top-1/2 -translate-y-1/2 p-2 text-white/80 hover:text-white bg-black/30 rounded-full"
+              data-testid="button-prev-card"
+            >
+              <ChevronLeft className="w-8 h-8" />
+            </button>
+          )}
+          
+          {selectedCardImage.index < selectedCardImage.cards.length - 1 && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setSelectedCardImage(prev => prev ? { ...prev, index: prev.index + 1 } : null);
+              }}
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-white/80 hover:text-white bg-black/30 rounded-full"
+              data-testid="button-next-card"
+            >
+              <ChevronRight className="w-8 h-8" />
+            </button>
+          )}
+          
+          <div 
+            className="max-w-md w-full mx-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={communicationCardImages[selectedCardImage.cards[selectedCardImage.index].image]}
+              alt={selectedCardImage.cards[selectedCardImage.index].korean}
+              className="w-full rounded-2xl"
+            />
+            <div className="text-center mt-4 text-white/60 text-sm">
+              {selectedCardImage.index + 1} / {selectedCardImage.cards.length}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

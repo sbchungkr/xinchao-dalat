@@ -542,6 +542,43 @@
       ]
     },
     {
+      "id": "communication-cards",
+      "title": "한국어-베트남어 소통카드",
+      "icon": "message-circle",
+      "section": "essential",
+      "isCommunicationCard": true,
+      "cardCategories": ["마사지샵", "카페", "식당", "쇼핑", "약국", "택시"],
+      "cards": {
+        "마사지샵": [
+          { "korean": "전신 마사지 해주세요", "vietnamese": "Cho tôi massage toàn thân.", "image": "batch_전신_마사지_해주세요_1768048947512.jpg" },
+          { "korean": "발 마사지만 받을게요", "vietnamese": "Tôi chỉ làm massage chân thôi.", "image": "batch_발_마사지만_받을게요_1768048947510.jpg" },
+          { "korean": "오일 마사지로 해주세요", "vietnamese": "Cho tôi massage bằng dầu.", "image": "batch_오일_마사지로_해주세요_1768048947511.jpg" },
+          { "korean": "건식 마사지로 해주세요", "vietnamese": "Cho tôi massage khô.", "image": "batch_건식마사지로_해주세요_1768048947509.jpg" },
+          { "korean": "조금 더 세게 해주세요", "vietnamese": "Làm mạnh hơn giúp tôi nhé.", "image": "batch_조금_더_세게_해주세요_1768048947512.jpg" },
+          { "korean": "세게 하지 말아주세요", "vietnamese": "Làm nhẹ thôi giúp tôi nhé.", "image": "batch_세게하지_말아주세요_1768048947510.jpg" },
+          { "korean": "천천히 해주세요", "vietnamese": "Làm từ từ giúp tôi nhé.", "image": "batch_천천히_해주세요_1768048947512.jpg" },
+          { "korean": "여기 아파요", "vietnamese": "Chỗ này bị đau.", "image": "batch_여기_아파요_1768048947511.jpg" },
+          { "korean": "어깨가 아파요", "vietnamese": "Tôi bị đau vai.", "image": "batch_어깨가_아파요_1768048947511.jpg" },
+          { "korean": "허리가 아파요", "vietnamese": "Tôi bị đau lưng.", "image": "batch_허리가_아파요_1768048947513.jpg" },
+          { "korean": "이쪽은 하지 마세요", "vietnamese": "Đừng massage chỗ này.", "image": "batch_이쪽은_하지_마세요_1768048947512.jpg" },
+          { "korean": "더 이상 아프게 하지 마세요", "vietnamese": "Đừng làm đau nữa nhé.", "image": "batch_더이상_아프게_하지마세요_1768048947509.jpg" },
+          { "korean": "얼굴 아래로 눕나요?", "vietnamese": "Tôi nằm sấp à?", "image": "batch_얼굴_아래로_눕나요_1768048947511.jpg" },
+          { "korean": "물 온도가 너무 뜨거워요", "vietnamese": "Nước nóng quá.", "image": "batch_물온도가_너무_뜨거워요_1768048947510.jpg" },
+          { "korean": "수건 좀 주세요", "vietnamese": "Cho tôi xin khăn.", "image": "batch_수건좀_주세요_1768048947510.jpg" },
+          { "korean": "샤워 할 수 있나요?", "vietnamese": "Tôi có thể tắm được không?", "image": "batch_샤워할_수_있나요_1768048947510.jpg" },
+          { "korean": "카드 결제 되나요?", "vietnamese": "Trả bằng thẻ được không?", "image": "batch_카드결제_되나요_1768048947512.jpg" },
+          { "korean": "현금으로 결제할게요", "vietnamese": "Tôi trả bằng tiền mặt.", "image": "batch_현금으로_결제할께요_1768048947508.jpg" },
+          { "korean": "팁은 얼마인가요?", "vietnamese": "Tiền tip là bao nhiêu?", "image": "batch_팁은_얼마인가요_1768048947513.jpg" },
+          { "korean": "너무 좋아요, 감사합니다", "vietnamese": "Rất tốt, cảm ơn nhé.", "image": "batch_너무_좋아요,_감사합니다_1768048947509.jpg" }
+        ],
+        "카페": [],
+        "식당": [],
+        "쇼핑": [],
+        "약국": [],
+        "택시": []
+      }
+    },
+    {
       "id": "korean-restaurants",
       "title": "다낭 한식 맛집 리스트",
       "icon": "utensils",
