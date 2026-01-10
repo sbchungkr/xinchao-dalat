@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useSearch, useLocation } from "wouter";
@@ -7,6 +7,8 @@ import premiumData from "@/data/premium-data.json";
 import * as LucideIcons from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 interface SavedItem {
   id: string;
@@ -23,6 +25,8 @@ export default function Premium() {
   const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
+  const [restaurantFilter, setRestaurantFilter] = useState<string>("전체");
+  const [showAllRestaurants, setShowAllRestaurants] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const params = new URLSearchParams(searchString);
@@ -204,7 +208,117 @@ export default function Premium() {
                   </button>
                 </div>
 
-                {isExpanded && category.items && (
+                {isExpanded && (category as any).isRestaurantList && (
+                  <div className="border-t border-[#E0E0E0] dark:border-[#404244]">
+                    <div className="px-3 py-3 overflow-x-auto">
+                      <div className="flex gap-2 w-max">
+                        {((category as any).restaurantCategories as string[]).map((cat: string) => {
+                          const count = cat === "전체" 
+                            ? (category as any).restaurants.length 
+                            : (category as any).restaurants.filter((r: any) => r.category === cat).length;
+                          const isActive = restaurantFilter === cat;
+                          return (
+                            <button
+                              key={cat}
+                              onClick={() => setRestaurantFilter(cat)}
+                              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+                                isActive 
+                                  ? "text-white" 
+                                  : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
+                              }`}
+                              style={isActive ? { backgroundColor: primaryColor } : {}}
+                              data-testid={`filter-restaurant-${cat}`}
+                            >
+                              {cat}
+                              <span className={`text-xs ${isActive ? "text-white/80" : "text-[#999999]"}`}>
+                                {count}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    
+                    <div className="px-3 pb-3 space-y-2">
+                      {(() => {
+                        const allRestaurants = (category as any).restaurants as any[];
+                        const filtered = restaurantFilter === "전체" 
+                          ? allRestaurants 
+                          : allRestaurants.filter((r: any) => r.category === restaurantFilter);
+                        const showAll = showAllRestaurants[category.id] || false;
+                        const displayList = showAll ? filtered : filtered.slice(0, 5);
+                        const hasMore = filtered.length > 5;
+
+                        return (
+                          <>
+                            {displayList.map((restaurant: any, idx: number) => (
+                              <div
+                                key={idx}
+                                className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3 flex items-center gap-3"
+                                data-testid={`restaurant-${restaurant.name}`}
+                              >
+                                <div 
+                                  className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                                  style={{ backgroundColor: `${primaryColor}15` }}
+                                >
+                                  <Utensils className="w-5 h-5" style={{ color: primaryColor }} />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center gap-2">
+                                    <p className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                                      {restaurant.name}
+                                    </p>
+                                    {restaurant.badge && (
+                                      <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
+                                        {restaurant.badge}
+                                      </Badge>
+                                    )}
+                                  </div>
+                                  <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate">
+                                    {restaurant.menu}
+                                  </p>
+                                </div>
+                                <a
+                                  href={restaurant.mapUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="flex-shrink-0"
+                                  data-testid={`button-map-${restaurant.name}`}
+                                >
+                                  <Button size="icon" variant="outline" className="h-9 w-9">
+                                    <MapPin className="w-4 h-4" style={{ color: primaryColor }} />
+                                  </Button>
+                                </a>
+                              </div>
+                            ))}
+                            {hasMore && !showAll && (
+                              <button
+                                onClick={() => setShowAllRestaurants(prev => ({ ...prev, [category.id]: true }))}
+                                className="w-full py-2 text-sm font-medium text-center rounded-lg hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
+                                style={{ color: primaryColor }}
+                                data-testid="button-show-more-restaurants"
+                              >
+                                +{filtered.length - 5}개 더보기
+                              </button>
+                            )}
+                            {showAll && hasMore && (
+                              <button
+                                onClick={() => setShowAllRestaurants(prev => ({ ...prev, [category.id]: false }))}
+                                className="w-full py-2 text-sm font-medium text-center rounded-lg hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
+                                style={{ color: primaryColor }}
+                                data-testid="button-show-less-restaurants"
+                              >
+                                접기
+                              </button>
+                            )}
+                          </>
+                        );
+                      })()}
+                    </div>
+                  </div>
+                )}
+
+                {isExpanded && category.items && !(category as any).isRestaurantList && (
                   <div className="border-t border-[#E0E0E0] dark:border-[#404244]">
                     {category.items.map((item: any, idx: number) => {
                       const itemId = `${category.id}-${idx}`;
