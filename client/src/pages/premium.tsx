@@ -196,9 +196,22 @@ export default function Premium() {
     );
   }
 
+  const categoriesWithData = premiumData.categories.map(cat => {
+    if (cat.id === "barbershops") {
+      return { ...cat, restaurants: premiumData.barbershops || [] };
+    }
+    if (cat.id === "korean-restaurants") {
+      return { ...cat, restaurants: premiumData.koreanRestaurants || [] };
+    }
+    if (cat.isCommunicationCard) {
+      return { ...cat, cards: premiumData.communicationCards || {} };
+    }
+    return cat;
+  });
+
   const filteredCategories = selectedFilter === "all" 
-    ? premiumData.categories 
-    : premiumData.categories.filter(cat => cat.section === selectedFilter);
+    ? categoriesWithData 
+    : categoriesWithData.filter(cat => cat.section === selectedFilter);
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
