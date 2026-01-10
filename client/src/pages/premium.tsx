@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useSearch, useLocation } from "wouter";
-import premiumData from "@/data/premium-data.json";
+import { useQuery } from "@tanstack/react-query";
 import * as LucideIcons from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
@@ -64,6 +64,28 @@ interface SavedItem {
   category?: string;
 }
 
+interface PremiumData {
+  sectionFilters: Array<{ id: string; name: string; icon: string }>;
+  categories: Array<{
+    id: string;
+    title: string;
+    icon: string;
+    section: string;
+    isSpecialLink?: boolean;
+    linkTo?: string;
+    linkType?: string;
+    isRestaurantList?: boolean;
+    isCommunicationCard?: boolean;
+    restaurantCategories?: string[];
+    cardCategories?: string[];
+    expanded: boolean;
+    items: Array<{ title: string; content: string }>;
+  }>;
+  barbershops: Array<{ name: string; menu?: string; category: string; mapUrl?: string; badge?: string }>;
+  koreanRestaurants: Array<{ name: string; category: string; menu?: string; mapUrl?: string; badge?: string }>;
+  communicationCards: Record<string, Array<{ korean: string; vietnamese: string; image?: string }>>;
+}
+
 export default function Premium() {
   const { primaryColor } = useTheme();
   const searchString = useSearch();
@@ -76,6 +98,10 @@ export default function Premium() {
   const [showAllRestaurants, setShowAllRestaurants] = useState<Record<string, boolean>>({});
   const [cardCategoryFilters, setCardCategoryFilters] = useState<Record<string, string>>({});
   const [selectedCardImage, setSelectedCardImage] = useState<{ cards: any[], index: number } | null>(null);
+
+  const { data: premiumData, isLoading } = useQuery<PremiumData>({
+    queryKey: ["/api/premium/data"],
+  });
 
   useEffect(() => {
     const params = new URLSearchParams(searchString);
@@ -155,6 +181,21 @@ export default function Premium() {
     return Icon || LucideIcons.Crown;
   };
 
+  if (isLoading || !premiumData) {
+    return (
+      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
+        <PageHeader 
+          title="프리미엄 가이드"
+          subtitle="다낭 여행 상세 정보"
+          icon={Crown}
+        />
+        <div className="flex items-center justify-center py-20">
+          <Loader2 className="w-8 h-8 animate-spin" style={{ color: primaryColor }} />
+        </div>
+      </div>
+    );
+  }
+
   const filteredCategories = selectedFilter === "all" 
     ? premiumData.categories 
     : premiumData.categories.filter(cat => cat.section === selectedFilter);
@@ -185,7 +226,7 @@ export default function Premium() {
                 data-testid={`filter-${filter.id}`}
               >
                 <Icon className="w-4 h-4" />
-                {filter.title}
+                {filter.name}
               </button>
             );
           })}
