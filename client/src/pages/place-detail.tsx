@@ -5,6 +5,8 @@ import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import placesDetailData from "@/data/places-detail.json";
+import mikazukiImage from "@assets/미카즈키온천_1766918427816.jpg";
+import hotSpringParkImage from "@assets/핫스프링파크_1766918431636.jpg";
 
 interface PriceItem {
   name: string;
@@ -30,6 +32,11 @@ interface PlaceDetail {
   longitude?: number;
 }
 
+const PLACE_IMAGES_BY_ID: Record<string, string> = {
+  "17": mikazukiImage,
+  "18": hotSpringParkImage,
+};
+
 const SAMPLE_IMAGES: Record<string, string> = {
   "마사지": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&h=400&fit=crop",
   "식당": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&h=400&fit=crop",
@@ -41,7 +48,12 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "클럽": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?w=800&h=400&fit=crop",
   "주점": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&h=400&fit=crop",
   "마트": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=800&h=400&fit=crop",
+  "워터파크": "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=400&fit=crop",
 };
+
+function getPlaceImage(placeId: string, category: string): string {
+  return PLACE_IMAGES_BY_ID[placeId] || SAMPLE_IMAGES[category] || SAMPLE_IMAGES["마사지"];
+}
 
 export default function PlaceDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -52,7 +64,7 @@ export default function PlaceDetailPage() {
   const [isFavorite, setIsFavorite] = useState(false);
   
   const place: PlaceDetail | undefined = id ? (placesDetailData as Record<string, PlaceDetail>)[id] : undefined;
-  const heroImage = place ? SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["마사지"] : "";
+  const heroImage = place && id ? getPlaceImage(id, place.category) : "";
 
   useEffect(() => {
     if (id) {
@@ -71,7 +83,7 @@ export default function PlaceDetailPage() {
       const idx = savedItems.findIndex((item: any) => item.id === id && (item.type === "place" || item.type === "restaurant"));
       if (idx > -1) savedItems.splice(idx, 1);
     } else {
-      const imageUrl = SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["마사지"];
+      const imageUrl = getPlaceImage(id, place.category);
       savedItems.push({ 
         id, 
         name: place.name, 

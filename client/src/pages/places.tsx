@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Building2, Heart, Eye, LayoutGrid, Hotel, Utensils, Coffee, Sparkles, ShoppingBag, Pill, Bike, Music, Wine, ShoppingCart } from "lucide-react";
+import { Building2, Heart, Eye, LayoutGrid, Hotel, Utensils, Coffee, Sparkles, ShoppingBag, Pill, Bike, Music, Wine, ShoppingCart, Waves } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
+import mikazukiImage from "@assets/미카즈키온천_1766918427816.jpg";
+import hotSpringParkImage from "@assets/핫스프링파크_1766918431636.jpg";
 
 const CATEGORY_ICONS: Record<string, any> = {
   "전체": LayoutGrid,
@@ -17,6 +19,12 @@ const CATEGORY_ICONS: Record<string, any> = {
   "클럽": Music,
   "주점": Wine,
   "마트": ShoppingCart,
+  "워터파크": Waves,
+};
+
+const PLACE_IMAGES_BY_ID: Record<string, string> = {
+  "17": mikazukiImage,
+  "18": hotSpringParkImage,
 };
 
 const SAMPLE_IMAGES: Record<string, string> = {
@@ -30,7 +38,12 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "클럽": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?w=400&h=300&fit=crop",
   "주점": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=400&h=300&fit=crop",
   "마트": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=400&h=300&fit=crop",
+  "워터파크": "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&h=300&fit=crop",
 };
+
+function getPlaceImage(placeId: string, category: string): string {
+  return PLACE_IMAGES_BY_ID[placeId] || SAMPLE_IMAGES[category] || SAMPLE_IMAGES["마사지"];
+}
 
 export default function Places() {
   const { primaryColor } = useTheme();
@@ -66,7 +79,7 @@ export default function Places() {
       setFavorites(prev => prev.filter(f => f !== id));
     } else {
       const place = placesData.places.find(p => p.id === id);
-      const imageUrl = SAMPLE_IMAGES[place?.category || "마사지"] || SAMPLE_IMAGES["마사지"];
+      const imageUrl = getPlaceImage(place?.id || "", place?.category || "마사지");
       savedItems.push({ 
         id, 
         name, 
@@ -134,7 +147,7 @@ export default function Places() {
             >
               <Link href={`/places/${place.id}`} className="block relative">
                 <img
-                  src={SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["마사지"]}
+                  src={getPlaceImage(place.id, place.category)}
                   alt={place.name}
                   className="w-full aspect-[16/9] object-cover"
                   onError={(e) => {
