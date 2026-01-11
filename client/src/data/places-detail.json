@@ -284,5 +284,45 @@
       { "name": "아파트 중개 서비스", "price": "별도 문의" }
     ],
     "priceListTitle": "오토바이 월렌탈 & 서비스"
+  },
+  "17": {
+    "name": "미카즈키 온천",
+    "category": "워터파크",
+    "rating": 4.6,
+    "reviews": "850개 리뷰",
+    "description": "일본 미카즈키 그룹이 운영하는 대형 온천 리조트입니다. 일본식 노천온천, 다양한 온천탕, 워터슬라이드가 있는 워터파크, 스파 시설을 갖추고 있습니다. 가족 단위 여행객과 커플에게 인기 있는 힐링 명소입니다.",
+    "address": "Da Nang, Vietnam",
+    "hours": "오전 9:00 - 오후 10:00",
+    "phone": "+84 236 3888 999",
+    "mapUrl": "https://maps.google.com/?q=Mikazuki+Resort+Da+Nang",
+    "services": ["노천온천", "워터파크", "스파", "레스토랑"],
+    "image": "mikazuki-resort.jpg",
+    "priceList": [
+      { "name": "온천 + 워터파크 (성인)", "price": "650,000 VND" },
+      { "name": "온천 + 워터파크 (어린이)", "price": "450,000 VND" },
+      { "name": "온천만 이용 (성인)", "price": "400,000 VND" },
+      { "name": "프리미엄 스파 패키지", "price": "1,200,000 VND" }
+    ],
+    "priceListTitle": "이용 요금"
+  },
+  "18": {
+    "name": "핫스프링 파크",
+    "category": "워터파크",
+    "rating": 4.5,
+    "reviews": "720개 리뷰",
+    "description": "누이탄따이(Nui Than Tai) 산 중턱에 위치한 천연 온천 테마파크입니다. 머드스파, 온천탕, 폭포 수영장 등 자연과 어우러진 다양한 시설을 즐길 수 있습니다. 다낭 시내에서 약 30분 거리에 위치해 있습니다.",
+    "address": "Hoa Phu, Hoa Vang, Da Nang",
+    "hours": "오전 8:30 - 오후 5:30",
+    "phone": "+84 236 3888 666",
+    "mapUrl": "https://maps.google.com/?q=Nui+Than+Tai+Hot+Spring",
+    "services": ["머드스파", "온천탕", "폭포수영장", "마사지"],
+    "image": "hot-spring-park.jpg",
+    "priceList": [
+      { "name": "종일권 (성인)", "price": "550,000 VND" },
+      { "name": "종일권 (어린이)", "price": "350,000 VND" },
+      { "name": "머드스파 추가", "price": "100,000 VND" },
+      { "name": "셔틀버스 (왕복)", "price": "150,000 VND" }
+    ],
+    "priceListTitle": "이용 요금"
   }
 }

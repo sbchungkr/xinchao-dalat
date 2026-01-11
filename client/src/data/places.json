@@ -1,5 +1,5 @@
 {
-  "categories": ["전체", "호텔", "식당", "마사지", "카페", "쇼핑", "약국", "주점", "클럽", "마트", "바이크렌탈"],
+  "categories": ["전체", "호텔", "식당", "마사지", "카페", "쇼핑", "약국", "주점", "클럽", "마트", "바이크렌탈", "워터파크"],
   "places": [
     {
       "id": "1",
@@ -141,6 +141,28 @@
       "address": "Da Nang, Vietnam",
       "image": "k-apt-rental.jpg",
       "mapUrl": "https://maps.app.goo.gl/Tauj32WAfK95iJNr9"
+    },
+    {
+      "id": "17",
+      "name": "미카즈키 온천",
+      "category": "워터파크",
+      "rating": 4.6,
+      "reviews": "850개 리뷰",
+      "description": "일본식 온천과 워터파크를 즐길 수 있는 리조트",
+      "address": "Da Nang, Vietnam",
+      "image": "mikazuki-resort.jpg",
+      "mapUrl": "https://maps.google.com/?q=Mikazuki+Resort+Da+Nang"
+    },
+    {
+      "id": "18",
+      "name": "핫스프링 파크",
+      "category": "워터파크",
+      "rating": 4.5,
+      "reviews": "720개 리뷰",
+      "description": "온천과 머드스파를 즐길수 있는 워터파크",
+      "address": "Da Nang, Vietnam",
+      "image": "hot-spring-park.jpg",
+      "mapUrl": "https://maps.google.com/?q=Nui+Than+Tai+Hot+Spring"
     }
   ]
 }
