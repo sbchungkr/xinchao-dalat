@@ -251,6 +251,9 @@ export default function Currency() {
               환전시세 정보가 없습니다
             </div>
           )}
+          <div className="text-xs text-[#999999] mt-2 text-center">
+            차후 실시간 업데이트 예정입니다.
+          </div>
         </div>
 
         <div className="mb-5">
