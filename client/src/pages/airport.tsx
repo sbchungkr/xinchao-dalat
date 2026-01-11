@@ -200,7 +200,10 @@ export default function Airport() {
               <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
                 <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">환전소</p>
                 <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-                  입국장 바깥쪽에 환전소 있음 (5만원권 환전가능, 시내까지 이동 할 소액만 환전추천)
+                  입국장 바깥쪽에 환전소 있음(새벽까지 운영)
+                </p>
+                <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1">
+                  5만원권 환전가능 (시내까지 이동시 필요한 소액만 환전추천)
                 </p>
               </div>
               <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
@@ -209,7 +212,7 @@ export default function Airport() {
                   입국장을 나와 오른쪽에 BIDV ATM, 출국장 2층에 Vietin ATM 있음
                 </p>
                 <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1">
-                  (두 ATM 모두 하나 트래블로그 유니온페이만 수수료 무료)
+                  두 ATM 모두 하나 트래블로그 유니온페이 카드만 출금 수수료 무료
                 </p>
               </div>
             </div>
