@@ -251,8 +251,11 @@ export default function Currency() {
               환전시세 정보가 없습니다
             </div>
           )}
-          <div className="text-xs text-[#999999] mt-2 text-center">
-            차후 실시간 업데이트 예정입니다.
+          <div className="flex items-center gap-1.5 mt-2">
+            <AlertCircle className="w-3.5 h-3.5 text-[#999]" />
+            <span className="text-sm text-[#999999] tracking-tight">
+              차후 실시간 업데이트 예정입니다.
+            </span>
           </div>
         </div>
 

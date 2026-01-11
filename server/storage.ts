@@ -272,18 +272,18 @@ export class MemStorage implements IStorage {
       {
         shopName: "Kim Gia 환전소",
         usdAmount: 100,
-        usdToVnd: "2,680,000",
+        usdToVnd: "2,665,000",
         krwAmount: 50000,
-        krwToVnd: "940,000",
-        lastUpdated: "2025-01-02",
+        krwToVnd: "892,000",
+        lastUpdated: "2026-01-11",
       },
       {
         shopName: "Kim Yen 환전소",
         usdAmount: 100,
-        usdToVnd: "2,680,000",
+        usdToVnd: "2,665,000",
         krwAmount: 50000,
-        krwToVnd: "940,000",
-        lastUpdated: "2025-01-02",
+        krwToVnd: "892,000",
+        lastUpdated: "2026-01-11",
       },
     ];
 
