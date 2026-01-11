@@ -326,6 +326,22 @@ export default function Currency() {
         <div className="mb-5 -mt-5">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">카드별 무료 ATM/인출한도</h2>
           
+          <div 
+            className="rounded-xl p-3 mb-4" 
+            style={{ backgroundColor: `${primaryColor}10` }}
+            data-testid="travel-card-tip"
+          >
+            <div className="flex items-center mb-2">
+              <span className="text-base font-bold" style={{ color: primaryColor }}>트래블 카드 Tip!</span>
+            </div>
+            <div className="flex items-start gap-2">
+              <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+              <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">
+                여러 트래블 카드 중 아래 트래블 카드가 무료수수료 인출금액과 무료수수료 혜택이 가장 좋습니다.
+              </span>
+            </div>
+          </div>
+
           <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 mb-4 shadow-sm overflow-x-auto" data-testid="travel-card-table">
             <table className="w-full text-xs border-collapse min-w-[500px]">
               <thead>
