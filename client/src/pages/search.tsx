@@ -89,43 +89,47 @@ export default function Search() {
     });
 
     travelTipsData.sections.forEach((section) => {
-      section.items.forEach((item, itemIndex) => {
-        if (
-          item.title.toLowerCase().includes(searchTerm) ||
-          item.content.toLowerCase().includes(searchTerm) ||
-          section.title.toLowerCase().includes(searchTerm)
-        ) {
-          allResults.push({
-            id: `tip-${section.id}-${itemIndex}`,
-            name: item.title,
-            description: item.content.substring(0, 100) + (item.content.length > 100 ? "..." : ""),
-            type: "tip",
-            category: section.title,
-            sectionId: section.id,
-            itemIndex: itemIndex
-          });
-        }
-      });
+      if (section.items && Array.isArray(section.items)) {
+        section.items.forEach((item, itemIndex) => {
+          if (
+            item.title.toLowerCase().includes(searchTerm) ||
+            item.content.toLowerCase().includes(searchTerm) ||
+            section.title.toLowerCase().includes(searchTerm)
+          ) {
+            allResults.push({
+              id: `tip-${section.id}-${itemIndex}`,
+              name: item.title,
+              description: item.content.substring(0, 100) + (item.content.length > 100 ? "..." : ""),
+              type: "tip",
+              category: section.title,
+              sectionId: section.id,
+              itemIndex: itemIndex
+            });
+          }
+        });
+      }
     });
 
     premiumData.categories.forEach((category) => {
-      category.items.forEach((item, itemIndex) => {
-        if (
-          item.title.toLowerCase().includes(searchTerm) ||
-          item.description.toLowerCase().includes(searchTerm) ||
-          category.title.toLowerCase().includes(searchTerm)
-        ) {
-          allResults.push({
-            id: `premium-${category.id}-${itemIndex}`,
-            name: item.title,
-            description: item.description.substring(0, 100) + (item.description.length > 100 ? "..." : ""),
-            type: "premium",
-            category: category.title,
-            sectionId: category.id,
-            itemIndex: itemIndex
-          });
-        }
-      });
+      if (category.items && Array.isArray(category.items)) {
+        category.items.forEach((item, itemIndex) => {
+          if (
+            item.title.toLowerCase().includes(searchTerm) ||
+            (item.description && item.description.toLowerCase().includes(searchTerm)) ||
+            category.title.toLowerCase().includes(searchTerm)
+          ) {
+            allResults.push({
+              id: `premium-${category.id}-${itemIndex}`,
+              name: item.title,
+              description: item.description ? (item.description.substring(0, 100) + (item.description.length > 100 ? "..." : "")) : "",
+              type: "premium",
+              category: category.title,
+              sectionId: category.id,
+              itemIndex: itemIndex
+            });
+          }
+        });
+      }
     });
 
     EXCHANGE_LOCATIONS.forEach((location) => {
