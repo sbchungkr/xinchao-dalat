@@ -242,12 +242,16 @@ export async function registerRoutes(
     }
   });
 
-  // Get full premium data structure (reads from JSON file for development)
+  // Get full premium data structure (reads from JSON file)
   app.get("/api/premium/data", async (req, res) => {
     try {
       const fs = await import('fs');
       const path = await import('path');
-      const jsonPath = path.join(process.cwd(), 'server', 'premium-data.json');
+      // In production, JSON is in dist folder; in development, it's in server folder
+      const isProd = process.env.NODE_ENV === 'production';
+      const jsonPath = isProd 
+        ? path.join(process.cwd(), 'dist', 'premium-data.json')
+        : path.join(process.cwd(), 'server', 'premium-data.json');
       const jsonData = JSON.parse(fs.readFileSync(jsonPath, 'utf-8'));
       
       // Transform JSON to match frontend expectations
