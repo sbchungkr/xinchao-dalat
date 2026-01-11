@@ -324,31 +324,106 @@ export default function Currency() {
         </div>
 
         <div className="mb-5 -mt-5">
-          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">트래블카드별 수수료무료 ATM</h2>
+          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">카드별 무료 ATM/인출한도</h2>
           
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm" data-testid="travel-card-tip">
-            <div 
-              className="rounded-xl p-3 mb-4" 
-              style={{ backgroundColor: `${primaryColor}10` }}
-            >
-              <div className="flex items-center mb-2">
-                <span className="text-base font-bold" style={{ color: primaryColor }}>트래블 카드 Tip!</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-                <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">
-                  여러 트래블 카드 중 아래 트래블 카드가 무료수수료 인출금액과 무료수수료 혜택이 가장 좋습니다.
-                </span>
-              </div>
-            </div>
-            <div className="space-y-3">
-              {TRAVEL_CARDS.map((card) => (
-                <div key={card.id} className="flex flex-col gap-1">
-                  <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{card.name.replace('\n', ' ')}</span>
-                  <span className="text-xs text-[#999999]">{card.description}</span>
-                </div>
-              ))}
-            </div>
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 mb-4 shadow-sm overflow-x-auto" data-testid="travel-card-table">
+            <table className="w-full text-xs border-collapse min-w-[500px]">
+              <thead>
+                <tr style={{ backgroundColor: '#FFEB3B' }}>
+                  <th className="border border-[#333] p-1.5 text-center font-bold text-[#1A1A1A]">구분</th>
+                  <th className="border border-[#333] p-1.5 text-center font-bold text-[#1A1A1A]">
+                    <div>하나 트래블로그</div>
+                    <div>Master</div>
+                  </th>
+                  <th className="border border-[#333] p-1.5 text-center font-bold text-[#1A1A1A]">
+                    <div>하나 트래블로그</div>
+                    <div>UnionPay</div>
+                  </th>
+                  <th className="border border-[#333] p-1.5 text-center font-bold text-[#1A1A1A]">
+                    <div>하나 트래블로그</div>
+                    <div>Visa</div>
+                  </th>
+                  <th className="border border-[#333] p-1.5 text-center font-bold text-[#1A1A1A]">
+                    <div>신한 SOL</div>
+                    <div>Master</div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="text-[#1A1A1A] dark:text-[#ECEDEE]">
+                {[
+                  { bank: 'VP BANK', values: ['O', 'X', 'O', 'O'] },
+                  { bank: 'EXIM BANK', values: ['O', 'O', 'O', 'O'] },
+                  { bank: 'VIET BANK', values: ['O', 'X', 'O', 'O'] },
+                  { bank: 'OCB BANK', values: ['O', 'X', 'O', 'O'] },
+                  { bank: '신한은행', values: ['X', 'X', 'X', 'O'] },
+                  { bank: 'AB BANK', values: ['X', 'X', 'X', 'O'] },
+                  { bank: 'SCB BANK', values: ['O', 'X', 'O', 'O'] },
+                  { bank: 'BIDV BANK', values: ['X', 'O', 'X', 'X'] },
+                  { bank: 'VIETIN BANK', values: ['X', 'O', 'X', 'X'] },
+                  { bank: 'AGRI BANK', values: ['X', 'O', 'X', 'X'] },
+                ].map((row, idx) => (
+                  <tr key={idx} className="bg-white dark:bg-[#2A2C2E]">
+                    <td className="border border-[#ccc] dark:border-[#555] p-1.5 font-medium">{row.bank}</td>
+                    {row.values.map((val, i) => (
+                      <td key={i} className={`border border-[#ccc] dark:border-[#555] p-1.5 text-center ${val === 'O' ? 'text-green-600 dark:text-green-400 font-bold' : 'text-red-500 dark:text-red-400'}`}>
+                        {val}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+                <tr className="bg-[#f5f5f5] dark:bg-[#333]">
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 font-medium">ATM 인출한도</td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                    <div>1회 $1,000</div>
+                    <div>일 $6,000</div>
+                    <div>월 $10,000</div>
+                  </td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                    <div>1회 $1,000</div>
+                    <div>일 $6,000</div>
+                    <div>월 $10,000</div>
+                  </td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                    <div>1회 $1,000</div>
+                    <div>일 $6,000</div>
+                    <div>월 $10,000</div>
+                  </td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                    <div>일 $10,000</div>
+                    <div>월 $10,000</div>
+                  </td>
+                </tr>
+                <tr className="bg-[#f5f5f5] dark:bg-[#333]">
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 font-medium">오프라인 결제한도</td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                    <div>1일 $5,000</div>
+                    <div>월 $10,000</div>
+                  </td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                    <div>1일 $5,000</div>
+                    <div>월 $10,000</div>
+                  </td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                    <div>1일 $5,000</div>
+                    <div>월 $10,000</div>
+                  </td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                    <div>1일 $6,000</div>
+                    <div>월 $20,000</div>
+                  </td>
+                </tr>
+                <tr className="bg-[#f5f5f5] dark:bg-[#333]">
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 font-medium">외화 충전한도</td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center">300만원</td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center">300만원</td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center">300만원</td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                    <div>일 $5,000</div>
+                    <div>총액 $50,000</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
           <div className="text-sm text-[#999999] mb-3">트래블 카드별 수수료 무료 ATM을 지도에서 찾아보세요</div>
