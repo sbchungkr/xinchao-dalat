@@ -215,7 +215,7 @@ export default function Currency() {
               {liveRates.map((rate) => (
                 <div 
                   key={rate.id} 
-                  className="bg-white dark:bg-[#1A1A1A] rounded-xl p-3 shadow-sm min-h-[110px] flex flex-col justify-between"
+                  className="bg-white dark:bg-[#1A1A1A] rounded-xl p-4 shadow-sm min-h-[130px] flex flex-col justify-between"
                   data-testid={`live-rate-${rate.id}`}
                 >
                   <div className="flex items-center gap-1.5 mb-2">
