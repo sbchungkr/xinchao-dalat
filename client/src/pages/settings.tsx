@@ -121,16 +121,16 @@ export default function Settings() {
           </h3>
           <div className="space-y-3">
             <div className="flex justify-between items-center py-2 border-b border-[#E0E0E0] dark:border-[#404244]">
-              <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">버전</span>
-              <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">2.0.0</span>
+              <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">최신버전</span>
+              <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">26.3</span>
             </div>
             <div className="flex justify-between items-center py-2 border-b border-[#E0E0E0] dark:border-[#404244]">
               <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">개발자</span>
-              <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">SmartGuide Team</span>
+              <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">XinChao DaNang Team</span>
             </div>
             <div className="flex justify-between items-center py-2">
               <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">업데이트</span>
-              <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">2024.12.26</span>
+              <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">2026.03.03</span>
             </div>
           </div>
         </div>
