@@ -39,7 +39,8 @@ export default function Airport() {
   const transportOptions = [
     { method: "그랩 (Grab)", time: "20-30분", price: "10-15만동", tip: "가장 추천! 바가지 없음" },
     { method: "택시", time: "20-30분", price: "15-20만동", tip: "비나선/마이린 택시만 이용" },
-    { method: "호텔 픽업", time: "20-30분", price: "무료~유료", tip: "호텔에 사전 요청" }
+    { method: "호텔 픽업", time: "20-30분", price: "무료~유료", tip: "호텔에 사전 요청" },
+    { method: "픽업 서비스", time: "20-30분", price: "20-30만동", tip: "픽업 서비스업체에 미리 예약" }
   ];
 
   const usimTips = [
@@ -273,16 +274,6 @@ export default function Airport() {
           </button>
           {isExpanded('grab') && (
             <div className="px-4 pb-4 space-y-4">
-              <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-                <div className="flex items-center gap-2 mb-2">
-                  <MapPin className="w-4 h-4" style={{ color: primaryColor }} />
-                  <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">그랩존 위치</span>
-                </div>
-                <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
-                  국제선 입국장 나와서 → 횡단보도 건넌후 → 좌측으로 그랩존 안내판을 따라 이동
-                </p>
-              </div>
-
               <div>
                 <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">그랩 이용방법</p>
                 <ol className="space-y-2">
