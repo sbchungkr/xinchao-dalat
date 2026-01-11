@@ -130,6 +130,17 @@
       "description": "다낭에서 가장 유명한 신선한 해산물 전문 식당",
       "address": "Da Nang, Vietnam",
       "image": "mok-restaurant.jpg"
+    },
+    {
+      "id": "16",
+      "name": "K-Apt&오토바이렌탈",
+      "category": "바이크렌탈",
+      "rating": 4.7,
+      "reviews": "320개 리뷰",
+      "description": "한국인 운영 오토바이 및 아파트 렌탈 서비스",
+      "address": "Da Nang, Vietnam",
+      "image": "k-apt-rental.jpg",
+      "mapUrl": "https://maps.app.goo.gl/Tauj32WAfK95iJNr9"
     }
   ]
 }
