@@ -95,7 +95,8 @@
       "subcategories": [
         { "id": "5star", "name": "5성급 호텔" },
         { "id": "4star", "name": "4성급 호텔" },
-        { "id": "korean-run", "name": "한국인운영 호텔" }
+        { "id": "korean-run", "name": "한국인운영 호텔" },
+        { "id": "resort", "name": "리조트" }
       ]
     },
     {
@@ -643,6 +644,28 @@
       "description": "한국인 운영, 한국어 가능",
       "address": "Da Nang, Vietnam",
       "mapUrl": "https://maps.app.goo.gl/example37"
+    },
+    {
+      "id": "110",
+      "name": "빈펄 리조트 다낭",
+      "category": "hotel",
+      "subcategory": "resort",
+      "rating": 4.8,
+      "reviews": "1.2천개 리뷰",
+      "description": "프라이빗 비치, 워터파크 포함 대형 리조트",
+      "address": "Truong Sa, Ngu Hanh Son, Da Nang",
+      "mapUrl": "https://maps.app.goo.gl/vinpearldanang"
+    },
+    {
+      "id": "111",
+      "name": "프리미어 빌리지 다낭",
+      "category": "hotel",
+      "subcategory": "resort",
+      "rating": 4.9,
+      "reviews": "890개 리뷰",
+      "description": "프라이빗 풀빌라 리조트, 해변가 위치",
+      "address": "99 Vo Nguyen Giap, Da Nang",
+      "mapUrl": "https://maps.app.goo.gl/premiervillage"
     },
     {
       "id": "38",
