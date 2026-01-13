@@ -682,7 +682,7 @@ export default function Currency() {
         </div>
 
         <div className="mb-5 -mt-5">
-          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">카드별 무료 ATM/인출한도</h2>
+          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">트래블 카드별 무료수수료 ATM/인출한도</h2>
           
           <div 
             className="rounded-xl p-3 mb-4" 
@@ -806,19 +806,20 @@ export default function Currency() {
             {TRAVEL_CARDS.map((card) => (
               <div
                 key={card.id}
-                className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 flex flex-col items-center gap-2 shadow-sm cursor-pointer transition-opacity hover:opacity-90 h-full"
+                className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-2.5 flex flex-col gap-1.5 shadow-sm cursor-pointer transition-opacity hover:opacity-90"
                 onClick={() => openMap(card.mapUrl)}
                 data-testid={`atm-card-${card.id}`}
               >
-                <div className="flex items-center justify-between w-full">
+                <div className="flex items-center gap-2 w-full">
                   <div 
-                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                    className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
                     style={{ backgroundColor: `${primaryColor}20` }}
                   >
-                    <CreditCard className="w-5 h-5" style={{ color: primaryColor }} />
+                    <CreditCard className="w-3.5 h-3.5" style={{ color: primaryColor }} />
                   </div>
+                  <div className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight flex-1 whitespace-pre-line">{card.name}</div>
                   <button
-                    className="w-8 h-8 flex items-center justify-center border-none bg-transparent cursor-pointer flex-shrink-0"
+                    className="w-6 h-6 flex items-center justify-center border-none bg-transparent cursor-pointer flex-shrink-0"
                     onClick={(e) => {
                       e.stopPropagation();
                       toggleFavorite('card', card.id, card.name.replace('\n', ' '), undefined, card.mapUrl);
@@ -826,18 +827,17 @@ export default function Currency() {
                     data-testid={`favorite-atm-${card.id}`}
                   >
                     <Heart 
-                      className="w-5 h-5" 
+                      className="w-4 h-4" 
                       fill={isFavorite(card.id, 'card') ? "#FF6B6B" : "none"}
                       stroke={isFavorite(card.id, 'card') ? "#FF6B6B" : "#AAA"}
                     />
                   </button>
                 </div>
-                <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center leading-tight flex-1 flex items-center whitespace-pre-line">{card.name}</div>
                 <div 
-                  className="w-full h-9 rounded-lg flex items-center justify-center gap-1 mt-auto"
+                  className="w-full h-7 rounded-lg flex items-center justify-center gap-1"
                   style={{ backgroundColor: `${primaryColor}15` }}
                 >
-                  <MapPin className="w-4 h-4" style={{ color: primaryColor }} />
+                  <MapPin className="w-3.5 h-3.5" style={{ color: primaryColor }} />
                   <span className="text-xs font-medium" style={{ color: primaryColor }}>지도 보기</span>
                 </div>
               </div>
