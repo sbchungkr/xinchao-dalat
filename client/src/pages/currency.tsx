@@ -806,13 +806,13 @@ export default function Currency() {
             {TRAVEL_CARDS.map((card) => (
               <div
                 key={card.id}
-                className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-2.5 flex flex-col gap-2.5 shadow-sm cursor-pointer transition-opacity hover:opacity-90"
+                className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-2.5 flex flex-col gap-2.5 shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
                 onClick={() => openMap(card.mapUrl)}
                 data-testid={`atm-card-${card.id}`}
               >
                 <div className="flex items-start gap-2 w-full">
                   <div 
-                    className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 hover:scale-110 hover:shadow-md transition-all duration-200"
+                    className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
                     style={{ backgroundColor: `${primaryColor}20` }}
                   >
                     <CreditCard className="w-3.5 h-3.5" style={{ color: primaryColor }} />
