@@ -1819,9 +1819,39 @@
       "subcategory": "korean-scrub",
       "rating": 4.6,
       "reviews": "280개 리뷰",
-      "description": "정통 한국식 때밀이 서비스",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example26"
+      "description": "정통 한국식 때밀이를 다낭에서 경험할 수 있는 스파입니다. 한국인 때밀이 전문가가 직접 시술하며, 피로 회복과 피부 관리를 동시에 받을 수 있습니다. 깨끗한 시설과 친절한 서비스로 한국인 고객들에게 큰 인기를 얻고 있습니다.",
+      "address": "An Thượng 4, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-400-4001",
+      "hours": "10:00 - 22:00",
+      "mapUrl": "https://maps.app.goo.gl/example26",
+      "services": ["한국인 때밀이사", "정통 한국식", "피부관리", "남녀 분리", "한국어 가능"],
+      "menuTitle": "때밀이 & 스파 메뉴",
+      "menu": [
+        {"name": "기본 때밀이", "price": "300,000 VND"},
+        {"name": "때밀이 + 오일 마사지 (60분)", "price": "500,000 VND"},
+        {"name": "때밀이 + 전신 마사지 (90분)", "price": "700,000 VND"},
+        {"name": "프리미엄 풀코스 (때밀이+마사지+팩)", "price": "900,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-26-1",
+          "type": "discount",
+          "title": "평일 오전 20% 할인",
+          "message": "평일 12시 이전 방문 시 전 메뉴 20% 할인",
+          "details": "평일 오전 특가!\n\n• 적용 시간: 평일 10:00-12:00\n• 할인율: 전 메뉴 20%\n• 예약 권장\n\n카카오톡으로 예약해주세요.",
+          "isActive": true
+        },
+        {
+          "id": "alert-26-2",
+          "type": "notice",
+          "title": "남녀 시간대 분리 운영",
+          "message": "오전: 여성 전용 / 오후: 남성 전용",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/ddaemiri",
+      "latitude": 16.0512,
+      "longitude": 108.2456
     },
     {
       "id": "27",
@@ -1830,9 +1860,39 @@
       "subcategory": "jjimjilbang",
       "rating": 4.5,
       "reviews": "320개 리뷰",
-      "description": "한국식 찜질방, 불가마 체험",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example27"
+      "description": "다낭 최초의 한국식 찜질방입니다. 불가마, 얼음방, 소금방 등 다양한 찜질 시설을 갖추고 있으며, 식혜와 구운 계란도 즐길 수 있습니다. 24시간 운영으로 늦은 밤이나 새벽에도 이용 가능합니다.",
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-400-4002",
+      "hours": "24시간 영업",
+      "mapUrl": "https://maps.app.goo.gl/example27",
+      "services": ["24시간", "불가마", "얼음방", "소금방", "식혜/계란", "수면실"],
+      "menuTitle": "찜질방 이용 요금",
+      "menu": [
+        {"name": "기본 입장 (무제한)", "price": "200,000 VND"},
+        {"name": "찜질복 대여", "price": "30,000 VND"},
+        {"name": "때밀이 추가", "price": "250,000 VND"},
+        {"name": "식혜 + 구운계란 세트", "price": "50,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-27-1",
+          "type": "event",
+          "title": "심야 할인",
+          "message": "자정 이후 입장 시 30% 할인",
+          "details": "심야 타임 특가!\n\n• 적용 시간: 00:00-06:00\n• 할인율: 입장료 30%\n• 수면실 이용 포함\n\n비행기 늦게 도착하셨다면 편하게 오세요!",
+          "isActive": true
+        },
+        {
+          "id": "alert-27-2",
+          "type": "notice",
+          "title": "24시간 운영",
+          "message": "언제든 편하게 방문하세요",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/jjimjil",
+      "latitude": 16.0523,
+      "longitude": 108.2467
     },
     {
       "id": "28",
@@ -1841,9 +1901,39 @@
       "subcategory": "japanese",
       "rating": 4.7,
       "reviews": "890개 리뷰",
-      "description": "일본식 온천 리조트",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example28"
+      "description": "일본 미카즈키 그룹이 운영하는 정통 일본식 온천 리조트입니다. 다양한 노천탕과 실내탕, 사우나 시설을 갖추고 있으며, 다낭 해변을 바라보며 온천을 즐길 수 있습니다. 워터파크와 스파 시설도 함께 이용 가능합니다.",
+      "address": "Võ Nguyên Giáp, Sơn Trà, Đà Nẵng",
+      "phone": "+84-236-396-7777",
+      "hours": "06:00 - 23:00",
+      "mapUrl": "https://maps.app.goo.gl/mikazuki",
+      "website": "https://mikazuki.com.vn",
+      "services": ["정통 일본 온천", "노천탕", "워터파크", "해변 전망", "레스토랑"],
+      "menuTitle": "온천 이용 요금",
+      "menu": [
+        {"name": "온천 입장 (성인)", "price": "450,000 VND"},
+        {"name": "온천 입장 (어린이)", "price": "250,000 VND"},
+        {"name": "온천 + 워터파크 패키지", "price": "650,000 VND"},
+        {"name": "프라이빗 온천룸 (2인)", "price": "1,200,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-28-1",
+          "type": "discount",
+          "title": "평일 조조 할인",
+          "message": "평일 오전 9시 이전 입장 시 30% 할인",
+          "details": "평일 조조 특가!\n\n• 적용 시간: 평일 06:00-09:00\n• 할인율: 입장료 30%\n• 온천 시설만 적용\n\n이른 아침 여유로운 온천을 즐겨보세요.",
+          "isActive": true
+        },
+        {
+          "id": "alert-28-2",
+          "type": "event",
+          "title": "일몰 시간대 추천",
+          "message": "17:00-19:00 노천탕에서 아름다운 일몰 감상",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0601,
+      "longitude": 108.2523
     },
     {
       "id": "29",
@@ -1852,9 +1942,41 @@
       "subcategory": "foreign",
       "rating": 4.6,
       "reviews": "750개 리뷰",
-      "description": "온천 테마파크",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example29"
+      "description": "다낭 근교에 위치한 대형 온천 테마파크입니다. 천연 온천수를 사용한 다양한 풀과 머드 스파, 허브 스파 등을 즐길 수 있습니다. 가족 단위 방문객에게 인기가 높으며, 셔틀버스도 운행합니다.",
+      "address": "Hòa Phú, Hòa Vang, Đà Nẵng",
+      "phone": "+84-236-384-1111",
+      "hours": "08:00 - 18:00",
+      "mapUrl": "https://maps.app.goo.gl/hotspring",
+      "website": "https://hotspringpark.vn",
+      "services": ["천연 온천", "머드 스파", "허브 스파", "워터슬라이드", "셔틀버스", "가족 추천"],
+      "menuTitle": "온천파크 이용 요금",
+      "menu": [
+        {"name": "종일권 (성인)", "price": "600,000 VND"},
+        {"name": "종일권 (어린이)", "price": "350,000 VND"},
+        {"name": "머드 스파 추가", "price": "200,000 VND"},
+        {"name": "프라이빗 빌라 (4인)", "price": "2,500,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-29-1",
+          "type": "discount",
+          "title": "가족 패키지 할인",
+          "message": "4인 이상 방문 시 20% 할인",
+          "details": "가족 패키지 특가!\n\n• 적용 조건: 4인 이상 동반 입장\n• 할인율: 입장료 20%\n• 어린이 포함 가능\n\n온 가족이 함께 즐기는 온천 여행!",
+          "isActive": true
+        },
+        {
+          "id": "alert-29-2",
+          "type": "notice",
+          "title": "무료 셔틀버스 운행",
+          "message": "다낭 시내에서 무료 셔틀 운행 (예약 필수)",
+          "details": "무료 셔틀버스 안내\n\n• 출발: 다낭 시내 주요 호텔\n• 운행 시간: 08:00, 10:00, 13:00\n• 복귀: 15:00, 17:00\n• 사전 예약 필수\n\n예약은 카카오톡 또는 전화로 문의해주세요.",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/hotspring",
+      "latitude": 16.0234,
+      "longitude": 108.1567
     },
     {
       "id": "30",
