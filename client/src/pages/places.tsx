@@ -29,7 +29,68 @@ interface PlaceAlert {
   linkLabel?: string;
   linkUrl?: string;
   isActive: boolean;
+  discountRate?: string;
 }
+
+const DiscountCard = ({ placeName, discountRate }: { placeName: string; discountRate: string }) => {
+  return (
+    <div 
+      className="relative mt-4 select-none"
+      style={{ 
+        WebkitUserSelect: 'none',
+        userSelect: 'none',
+        WebkitTouchCallout: 'none',
+      }}
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      <div 
+        className="relative overflow-hidden rounded-2xl p-5 shadow-lg"
+        style={{
+          background: 'linear-gradient(135deg, #FF6B6B 0%, #FF8E53 50%, #FFA07A 100%)',
+          minHeight: '180px',
+        }}
+      >
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-4 left-4 w-20 h-20 rounded-full border-4 border-white/30" />
+          <div className="absolute bottom-4 right-4 w-32 h-32 rounded-full border-4 border-white/20" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full border-2 border-white/10" />
+        </div>
+        
+        <div className="relative z-10 flex flex-col h-full justify-between" style={{ minHeight: '150px' }}>
+          <div className="text-center">
+            <p className="text-white/90 text-sm font-medium tracking-wide">신짜오다낭 회원 할인</p>
+            <h3 className="text-white text-lg font-bold mt-1 px-2 truncate">{placeName}</h3>
+          </div>
+          
+          <div className="text-center my-4">
+            <div className="inline-block bg-white/20 backdrop-blur-sm rounded-xl px-6 py-3">
+              <span className="text-white text-4xl font-black tracking-tight">{discountRate}</span>
+              <span className="text-white text-2xl font-bold ml-1">OFF</span>
+            </div>
+          </div>
+          
+          <div className="flex items-end justify-between">
+            <p className="text-white/80 text-xs">사장님 감사합니다~</p>
+            <div className="flex items-center gap-1 bg-white/20 backdrop-blur-sm rounded-lg px-2 py-1">
+              <span className="text-white text-[10px] font-bold">XinChào</span>
+              <span className="text-white/80 text-[10px]">다낭</span>
+            </div>
+          </div>
+        </div>
+        
+        <div 
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.03) 10px, rgba(255,255,255,0.03) 20px)',
+          }}
+        />
+      </div>
+      <p className="text-center text-[10px] text-gray-400 dark:text-gray-500 mt-2">
+        * 결제 전 화면을 보여주세요 (캡처 불가)
+      </p>
+    </div>
+  );
+};
 
 interface Place {
   id: string;
@@ -354,11 +415,14 @@ export default function Places() {
                               </div>
                             </button>
                             
-                            {isExpanded && hasDetails && (
+                            {isExpanded && (hasDetails || alert.type === 'discount') && (
                               <div className="px-4 pb-4 pt-0">
                                 <div className="border-t border-current/10 pt-3">
                                   {alert.details && (
                                     <p className={`text-xs ${style.text} opacity-70 leading-relaxed whitespace-pre-line`}>{alert.details}</p>
+                                  )}
+                                  {alert.type === 'discount' && alert.discountRate && (
+                                    <DiscountCard placeName={place.name} discountRate={alert.discountRate} />
                                   )}
                                   {alert.linkUrl && alert.linkLabel && (
                                     <button 
@@ -614,11 +678,14 @@ export default function Places() {
                               </div>
                             </button>
                             
-                            {isExpanded && hasDetails && (
+                            {isExpanded && (hasDetails || alert.type === 'discount') && (
                               <div className="px-4 pb-4 pt-0">
                                 <div className="border-t border-current/10 pt-3">
                                   {alert.details && (
                                     <p className={`text-xs ${style.text} opacity-70 leading-relaxed whitespace-pre-line`}>{alert.details}</p>
+                                  )}
+                                  {alert.type === 'discount' && alert.discountRate && (
+                                    <DiscountCard placeName={restaurant.name} discountRate={alert.discountRate} />
                                   )}
                                   {alert.linkUrl && alert.linkLabel && (
                                     <button 
