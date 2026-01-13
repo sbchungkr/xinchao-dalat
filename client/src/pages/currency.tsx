@@ -248,44 +248,44 @@ export default function Currency() {
 
       <div className="px-4 py-4 max-w-4xl mx-auto">
         <div 
-          className="rounded-[20px] p-5 mb-5 text-white"
-          style={{ backgroundColor: primaryColor }}
+          className="rounded-[20px] p-5 mb-5 bg-white dark:bg-[#1A1A1A] shadow-sm"
           data-testid="rate-header-card"
         >
           <div className="flex justify-between items-center mb-4">
             <div style={{ width: 32 }} />
-            <span className="text-xl font-bold text-white text-center flex-1">실시간 환율</span>
+            <span className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] text-center flex-1">실시간 환율</span>
             <button
-              className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center border-none cursor-pointer transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+              style={{ backgroundColor: `${primaryColor}20` }}
               onClick={refetch}
               disabled={loading}
               data-testid="button-refresh-rate"
             >
               {loading ? (
-                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
               ) : (
-                <RefreshCw className="w-4 h-4 text-white" />
+                <RefreshCw className="w-4 h-4" style={{ color: primaryColor }} />
               )}
             </button>
           </div>
           <div className="flex justify-between items-center">
             <div className="flex-1 text-center">
-              <div className="text-xs text-white/80 mb-1">원 - 달러</div>
-              <div className="text-sm font-semibold text-white">$1 = {rateDisplay.krwPerUsd.toLocaleString()}원</div>
+              <div className="text-xs text-[#999999] mb-1">원 - 달러</div>
+              <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">$1 = {rateDisplay.krwPerUsd.toLocaleString()}원</div>
             </div>
-            <div className="w-px h-9 bg-white/30" />
+            <div className="w-px h-9 bg-[#E0E0E0] dark:bg-[#404244]" />
             <div className="flex-1 text-center">
-              <div className="text-xs text-white/80 mb-1">원 - 동</div>
-              <div className="text-sm font-semibold text-white">1원 = {rateDisplay.vndPerKrw}동</div>
+              <div className="text-xs text-[#999999] mb-1">원 - 동</div>
+              <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">1원 = {rateDisplay.vndPerKrw}동</div>
             </div>
-            <div className="w-px h-9 bg-white/30" />
+            <div className="w-px h-9 bg-[#E0E0E0] dark:bg-[#404244]" />
             <div className="flex-1 text-center">
-              <div className="text-xs text-white/80 mb-1">달러 - 동</div>
-              <div className="text-sm font-semibold text-white">$1 = {rateDisplay.vndPerUsd.toLocaleString()}동</div>
+              <div className="text-xs text-[#999999] mb-1">달러 - 동</div>
+              <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">$1 = {rateDisplay.vndPerUsd.toLocaleString()}동</div>
             </div>
           </div>
           {lastUpdated && (
-            <div className="text-center text-xs text-white/70 mt-3">마지막 업데이트: {lastUpdated}</div>
+            <div className="text-center text-xs text-[#999999] mt-3">마지막 업데이트: {lastUpdated}</div>
           )}
         </div>
 
@@ -440,7 +440,10 @@ export default function Currency() {
         </div>
 
         <div className="mb-5">
-          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">실시간 환전시세</h2>
+          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+            <Store className="w-5 h-5" style={{ color: primaryColor }} />
+            실시간 환전시세
+          </h2>
           {ratesLoading ? (
             <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
               <div className="flex items-center justify-center py-4">
