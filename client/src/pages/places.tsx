@@ -188,7 +188,7 @@ export default function Places() {
             <img 
               src={place.images?.[0] || SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
               alt={place.name}
-              className="w-full aspect-[16/7] object-cover"
+              className="w-full aspect-video object-cover"
             />
             <button
               onClick={onClose}
@@ -358,7 +358,7 @@ export default function Places() {
                   className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left"
                   data-testid={`category-${category.id}`}
                 >
-                  <div className="aspect-[4/3] relative overflow-hidden">
+                  <div className="aspect-[3/2] relative overflow-hidden">
                     <img 
                       src={SAMPLE_IMAGES[category.id] || SAMPLE_IMAGES["massage"]}
                       alt={category.name}
@@ -366,7 +366,7 @@ export default function Places() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                     <div className="absolute bottom-2 left-2 right-2">
-                      <h3 className="font-bold text-white text-sm">{category.name}</h3>
+                      <h3 className="font-bold text-white text-lg">{category.name}</h3>
                     </div>
                   </div>
                 </button>
