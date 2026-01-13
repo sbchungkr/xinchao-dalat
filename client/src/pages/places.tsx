@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Building2, Heart, MapPin, ChevronDown, ChevronRight, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, ExternalLink, Star, Bike } from "lucide-react";
+import { Building2, Heart, MapPin, ChevronDown, ChevronRight, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, ExternalLink, Bike, Phone, Globe, Clock, X, MessageSquare, Car } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
@@ -28,6 +28,14 @@ interface Place {
   description: string;
   address: string;
   mapUrl: string;
+  phone?: string;
+  website?: string;
+  hours?: string;
+  menu?: { name: string; price: string }[];
+  notices?: string[];
+  kakaoUrl?: string;
+  grabUrl?: string;
+  images?: string[];
 }
 
 interface KoreanRestaurant {
@@ -82,6 +90,7 @@ export default function Places() {
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [selectedSubcategory, setSelectedSubcategory] = useState<{categoryId: string, subcategoryId: string} | null>(null);
   const [selectedKoreanSubcat, setSelectedKoreanSubcat] = useState<string>("전체");
+  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
 
   const categories = placesData.categories as Category[];
   const places = placesData.places as Place[];
@@ -165,6 +174,146 @@ export default function Places() {
 
   const openMap = (url: string) => {
     window.open(url, '_blank');
+  };
+
+  const openLink = (url: string) => {
+    window.open(url, '_blank');
+  };
+
+  const PlaceDetailView = ({ place, onClose }: { place: Place; onClose: () => void }) => {
+    return (
+      <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end justify-center">
+        <div className="bg-white dark:bg-[#2A2C2E] w-full max-w-lg rounded-t-3xl max-h-[90vh] overflow-y-auto animate-in slide-in-from-bottom duration-300">
+          <div className="relative">
+            <img 
+              src={place.images?.[0] || SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
+              alt={place.name}
+              className="w-full aspect-video object-cover"
+            />
+            <button
+              onClick={onClose}
+              className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 flex items-center justify-center"
+              data-testid="button-close-detail"
+            >
+              <X className="w-5 h-5 text-white" />
+            </button>
+            <button
+              onClick={(e) => toggleFavorite(e, place.id, place.name, place.category)}
+              className="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/50 flex items-center justify-center"
+              data-testid="button-favorite-detail"
+            >
+              <Heart 
+                className={`w-5 h-5 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
+              />
+            </button>
+          </div>
+          
+          <div className="p-4 space-y-4">
+            <div>
+              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{place.name}</h2>
+              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1">{place.description}</p>
+            </div>
+            
+            <div className="space-y-3">
+              {place.hours && (
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#F0F0F0] dark:bg-[#444444] flex items-center justify-center">
+                    <Clock className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
+                  </div>
+                  <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.hours}</span>
+                </div>
+              )}
+              
+              {place.phone && (
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#F0F0F0] dark:bg-[#444444] flex items-center justify-center">
+                    <Phone className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
+                  </div>
+                  <a href={`tel:${place.phone}`} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.phone}</a>
+                </div>
+              )}
+              
+              {place.website && (
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#F0F0F0] dark:bg-[#444444] flex items-center justify-center">
+                    <Globe className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
+                  </div>
+                  <a href={place.website} target="_blank" rel="noopener noreferrer" className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] underline">{place.website}</a>
+                </div>
+              )}
+              
+              {place.address && (
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#F0F0F0] dark:bg-[#444444] flex items-center justify-center">
+                    <MapPin className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
+                  </div>
+                  <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.address}</span>
+                </div>
+              )}
+            </div>
+            
+            {place.menu && place.menu.length > 0 && (
+              <div>
+                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">메뉴 가격표</h3>
+                <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl p-3 space-y-2">
+                  {place.menu.map((item, idx) => (
+                    <div key={idx} className="flex justify-between items-center">
+                      <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
+                      <span className="text-sm font-medium" style={{ color: primaryColor }}>{item.price}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            
+            {place.notices && place.notices.length > 0 && (
+              <div>
+                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">업소 공지사항</h3>
+                <div className="bg-[#FFF8E1] dark:bg-[#3D3000] rounded-xl p-3 space-y-1">
+                  {place.notices.map((notice, idx) => (
+                    <p key={idx} className="text-sm text-[#8B6914] dark:text-[#FFD54F]">• {notice}</p>
+                  ))}
+                </div>
+              </div>
+            )}
+            
+            <div className="grid grid-cols-3 gap-2 pt-2">
+              {place.kakaoUrl && (
+                <button
+                  onClick={() => openLink(place.kakaoUrl!)}
+                  className="py-3 rounded-xl text-sm font-medium bg-[#FEE500] text-[#3C1E1E] flex flex-col items-center gap-1"
+                  data-testid="button-kakao"
+                >
+                  <MessageSquare className="w-5 h-5" />
+                  카카오톡
+                </button>
+              )}
+              
+              <button
+                onClick={() => openMap(place.mapUrl)}
+                className="py-3 rounded-xl text-sm font-medium text-white flex flex-col items-center gap-1"
+                style={{ backgroundColor: primaryColor }}
+                data-testid="button-detail-map"
+              >
+                <MapPin className="w-5 h-5" />
+                지도보기
+              </button>
+              
+              {place.grabUrl && (
+                <button
+                  onClick={() => openLink(place.grabUrl!)}
+                  className="py-3 rounded-xl text-sm font-medium bg-[#00B14F] text-white flex flex-col items-center gap-1"
+                  data-testid="button-grab"
+                >
+                  <Car className="w-5 h-5" />
+                  그랩
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
   };
 
   const isKoreanRestaurantSelected = selectedSubcategory?.categoryId === "restaurant" && selectedSubcategory?.subcategoryId === "korean";
@@ -277,7 +426,8 @@ export default function Places() {
                     {categoryPlaces.map((place) => (
                       <div
                         key={place.id}
-                        className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm"
+                        onClick={() => setSelectedPlace(place)}
+                        className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-shadow"
                         data-testid={`place-card-${place.id}`}
                       >
                         <div className="aspect-[4/3] relative">
@@ -288,25 +438,19 @@ export default function Places() {
                           />
                           <button
                             onClick={(e) => toggleFavorite(e, place.id, place.name, place.category)}
-                            className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center bg-white/80 dark:bg-black/50 backdrop-blur-sm"
+                            className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center bg-black/50 backdrop-blur-sm"
                             data-testid={`button-favorite-${place.id}`}
                           >
                             <Heart 
-                              className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#666666]"}`}
+                              className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
                             />
                           </button>
                         </div>
                         <div className="p-3">
-                          <div className="flex items-center justify-between mb-1">
-                            <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate flex-1">{place.name}</h3>
-                            <div className="flex items-center gap-0.5 ml-1 shrink-0">
-                              <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
-                              <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">{place.rating}</span>
-                            </div>
-                          </div>
+                          <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate mb-1">{place.name}</h3>
                           <p className="text-xs text-[#999999] line-clamp-1 mb-2">{place.description}</p>
                           <button
-                            onClick={() => openMap(place.mapUrl)}
+                            onClick={(e) => { e.stopPropagation(); openMap(place.mapUrl); }}
                             className="w-full py-2 rounded-lg text-xs font-medium text-white flex items-center justify-center gap-1"
                             style={{ backgroundColor: primaryColor }}
                             data-testid={`button-map-${place.id}`}
@@ -344,7 +488,8 @@ export default function Places() {
                 {filteredPlaces.map((place) => (
                   <div
                     key={place.id}
-                    className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm"
+                    onClick={() => setSelectedPlace(place)}
+                    className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-shadow"
                     data-testid={`place-card-${place.id}`}
                   >
                     <div className="aspect-[4/3] relative">
@@ -355,25 +500,19 @@ export default function Places() {
                       />
                       <button
                         onClick={(e) => toggleFavorite(e, place.id, place.name, place.category)}
-                        className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center bg-white/80 dark:bg-black/50 backdrop-blur-sm"
+                        className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center bg-black/50 backdrop-blur-sm"
                         data-testid={`button-favorite-${place.id}`}
                       >
                         <Heart 
-                          className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#666666]"}`}
+                          className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
                         />
                       </button>
                     </div>
                     <div className="p-3">
-                      <div className="flex items-center justify-between mb-1">
-                        <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate flex-1">{place.name}</h3>
-                        <div className="flex items-center gap-0.5 ml-1 shrink-0">
-                          <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
-                          <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">{place.rating}</span>
-                        </div>
-                      </div>
+                      <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate mb-1">{place.name}</h3>
                       <p className="text-xs text-[#999999] line-clamp-1 mb-2">{place.description}</p>
                       <button
-                        onClick={() => openMap(place.mapUrl)}
+                        onClick={(e) => { e.stopPropagation(); openMap(place.mapUrl); }}
                         className="w-full py-2 rounded-lg text-xs font-medium text-white flex items-center justify-center gap-1"
                         style={{ backgroundColor: primaryColor }}
                         data-testid={`button-map-${place.id}`}
@@ -467,6 +606,10 @@ export default function Places() {
         )}
 
       </main>
+      
+      {selectedPlace && (
+        <PlaceDetailView place={selectedPlace} onClose={() => setSelectedPlace(null)} />
+      )}
     </div>
   );
 }

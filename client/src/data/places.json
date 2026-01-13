@@ -183,9 +183,21 @@
       "subcategory": "premium",
       "rating": 4.8,
       "reviews": "520개 리뷰",
-      "description": "프리미엄 스파 서비스, 고급 인테리어",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example1"
+      "description": "프리미엄 스파 서비스, 고급 인테리어. 숙련된 테라피스트들이 제공하는 최상의 힐링 경험을 느껴보세요.",
+      "address": "234 Vo Nguyen Giap, Son Tra, Da Nang",
+      "mapUrl": "https://maps.app.goo.gl/example1",
+      "phone": "+84-236-123-4567",
+      "website": "https://heraspa.vn",
+      "hours": "09:00 - 23:00 (연중무휴)",
+      "menu": [
+        {"name": "아로마 전신 마사지 60분", "price": "450,000 VND"},
+        {"name": "타이 전신 마사지 90분", "price": "600,000 VND"},
+        {"name": "핫스톤 테라피 120분", "price": "850,000 VND"},
+        {"name": "커플 스파 패키지", "price": "1,500,000 VND"}
+      ],
+      "notices": ["예약 시 10% 할인", "카카오톡 문의 환영"],
+      "kakaoUrl": "https://pf.kakao.com/heraspa",
+      "grabUrl": "https://grab.com/vn"
     },
     {
       "id": "2",
@@ -194,9 +206,18 @@
       "subcategory": "value",
       "rating": 4.5,
       "reviews": "380개 리뷰",
-      "description": "합리적인 가격의 마사지 서비스",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example2"
+      "description": "합리적인 가격의 마사지 서비스. 미케 비치 근처에서 편하게 즐길 수 있는 가성비 좋은 마사지샵입니다.",
+      "address": "156 An Thuong 4, Ngu Hanh Son, Da Nang",
+      "mapUrl": "https://maps.app.goo.gl/example2",
+      "phone": "+84-236-234-5678",
+      "hours": "10:00 - 22:00",
+      "menu": [
+        {"name": "전신 마사지 60분", "price": "250,000 VND"},
+        {"name": "발 마사지 45분", "price": "150,000 VND"},
+        {"name": "등/어깨 마사지 30분", "price": "120,000 VND"}
+      ],
+      "notices": ["현금 결제 시 5% 추가 할인"],
+      "kakaoUrl": "https://pf.kakao.com/mykebeach"
     },
     {
       "id": "3",
@@ -205,9 +226,15 @@
       "subcategory": "local",
       "rating": 4.3,
       "reviews": "150개 리뷰",
-      "description": "현지인들이 즐겨찾는 마사지샵",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example3"
+      "description": "현지인들이 즐겨찾는 마사지샵. 정통 타이 마사지를 저렴한 가격에 경험할 수 있습니다.",
+      "address": "78 Le Duan, Hai Chau, Da Nang",
+      "mapUrl": "https://maps.app.goo.gl/example3",
+      "phone": "+84-236-345-6789",
+      "hours": "08:00 - 21:00",
+      "menu": [
+        {"name": "타이 전신 마사지 60분", "price": "180,000 VND"},
+        {"name": "발 마사지 30분", "price": "80,000 VND"}
+      ]
     },
     {
       "id": "4",
@@ -216,9 +243,18 @@
       "subcategory": "nail",
       "rating": 4.6,
       "reviews": "220개 리뷰",
-      "description": "네일케어 및 풋마사지 전문",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example4"
+      "description": "네일케어 및 풋마사지 전문. 최신 트렌드의 네일아트와 함께 편안한 풋케어를 받으실 수 있습니다.",
+      "address": "45 Tran Phu, Hai Chau, Da Nang",
+      "mapUrl": "https://maps.app.goo.gl/example4",
+      "phone": "+84-236-456-7890",
+      "website": "https://beautynailspa.vn",
+      "hours": "09:00 - 20:00 (일요일 휴무)",
+      "menu": [
+        {"name": "젤네일 풀세트", "price": "300,000 VND"},
+        {"name": "페디큐어 + 풋마사지", "price": "250,000 VND"},
+        {"name": "네일아트 (디자인별)", "price": "50,000~150,000 VND"}
+      ],
+      "kakaoUrl": "https://pf.kakao.com/beautynail"
     },
     {
       "id": "5",
@@ -227,9 +263,18 @@
       "subcategory": "face",
       "rating": 4.7,
       "reviews": "180개 리뷰",
-      "description": "페이셜 관리 및 피부 케어 전문",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example5"
+      "description": "페이셜 관리 및 피부 케어 전문. 한국식 피부관리를 베트남에서 경험해보세요.",
+      "address": "89 Bach Dang, Hai Chau, Da Nang",
+      "mapUrl": "https://maps.app.goo.gl/example5",
+      "phone": "+84-236-567-8901",
+      "hours": "10:00 - 19:00",
+      "menu": [
+        {"name": "기본 페이셜 케어", "price": "400,000 VND"},
+        {"name": "딥클렌징 + 수분관리", "price": "550,000 VND"},
+        {"name": "안티에이징 스페셜", "price": "750,000 VND"}
+      ],
+      "notices": ["첫 방문 시 20% 할인"],
+      "kakaoUrl": "https://pf.kakao.com/faceskincare"
     },
     {
       "id": "6",
@@ -238,9 +283,17 @@
       "subcategory": "men",
       "rating": 4.4,
       "reviews": "120개 리뷰",
-      "description": "남성 전용 마사지 및 스파",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example6"
+      "description": "남성 전용 마사지 및 스파. 편안한 환경에서 스트레스를 해소하세요.",
+      "address": "123 Nguyen Van Linh, Hai Chau, Da Nang",
+      "mapUrl": "https://maps.app.goo.gl/example6",
+      "phone": "+84-236-678-9012",
+      "hours": "11:00 - 24:00",
+      "menu": [
+        {"name": "남성 전신 마사지 60분", "price": "350,000 VND"},
+        {"name": "스포츠 마사지 90분", "price": "500,000 VND"},
+        {"name": "VIP 패키지 120분", "price": "800,000 VND"}
+      ],
+      "notices": ["회원 가입 시 첫 마사지 무료"]
     },
     {
       "id": "7",
