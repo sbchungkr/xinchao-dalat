@@ -20,6 +20,16 @@ interface Subcategory {
   subSubcategories?: string[];
 }
 
+interface PlaceAlert {
+  id: string;
+  type: "notice" | "event" | "discount" | "coupon";
+  title: string;
+  message?: string;
+  linkLabel?: string;
+  linkUrl?: string;
+  isActive: boolean;
+}
+
 interface Place {
   id: string;
   name: string;
@@ -38,6 +48,9 @@ interface Place {
   kakaoUrl?: string;
   grabUrl?: string;
   images?: string[];
+  services?: string[];
+  alerts?: PlaceAlert[];
+  menuTitle?: string;
 }
 
 interface KoreanRestaurant {
@@ -188,7 +201,30 @@ export default function Places() {
     window.open(url, '_blank');
   };
 
+  const getAlertTypeStyle = (type: string) => {
+    switch (type) {
+      case "notice":
+        return { bg: "bg-blue-100 dark:bg-blue-900/30", text: "text-blue-700 dark:text-blue-300", label: "공지" };
+      case "event":
+        return { bg: "bg-purple-100 dark:bg-purple-900/30", text: "text-purple-700 dark:text-purple-300", label: "이벤트" };
+      case "discount":
+        return { bg: "bg-red-100 dark:bg-red-900/30", text: "text-red-700 dark:text-red-300", label: "할인" };
+      case "coupon":
+        return { bg: "bg-green-100 dark:bg-green-900/30", text: "text-green-700 dark:text-green-300", label: "쿠폰" };
+      default:
+        return { bg: "bg-gray-100 dark:bg-gray-800", text: "text-gray-700 dark:text-gray-300", label: "알림" };
+    }
+  };
+
+  const currentCategoryForDetail = (categoryId: string) => {
+    return categories.find(c => c.id === categoryId);
+  };
+
   const PlaceDetailView = ({ place, onClose }: { place: Place; onClose: () => void }) => {
+    const categoryInfo = currentCategoryForDetail(place.category);
+    const subcategoryName = categoryInfo?.subcategories.find(s => s.id === place.subcategory)?.name || place.subcategory;
+    const activeAlerts = place.alerts?.filter(a => a.isActive) || [];
+
     return (
       <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end justify-center">
         <div className="bg-white dark:bg-[#2A2C2E] w-full max-w-lg rounded-t-3xl max-h-[90vh] overflow-y-auto animate-in slide-in-from-bottom duration-300">
@@ -198,16 +234,17 @@ export default function Places() {
               alt={place.name}
               className="w-full aspect-video object-cover"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 flex items-center justify-center"
+              className="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/50 flex items-center justify-center"
               data-testid="button-close-detail"
             >
               <X className="w-5 h-5 text-white" />
             </button>
             <button
               onClick={(e) => toggleFavorite(e, place.id, place.name, place.category)}
-              className="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/50 flex items-center justify-center"
+              className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 flex items-center justify-center"
               data-testid="button-favorite-detail"
             >
               <Heart 
@@ -218,54 +255,79 @@ export default function Places() {
           
           <div className="p-4 space-y-4">
             <div>
-              <h2 className="text-2xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{place.name}</h2>
-              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1">{place.description}</p>
+              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{place.name}</h2>
+              <p className="text-xs text-[#999999] dark:text-[#888888] mt-0.5">{subcategoryName}</p>
+              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-2 leading-relaxed">{place.description}</p>
             </div>
-            
-            <div className="space-y-3">
-              {place.hours && (
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#F0F0F0] dark:bg-[#444444] flex items-center justify-center">
-                    <Clock className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
-                  </div>
-                  <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.hours}</span>
+
+            {activeAlerts.length > 0 && (
+              <div>
+                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
+                  <span className="w-1.5 h-4 rounded-full" style={{ backgroundColor: primaryColor }} />
+                  업소알림
+                </h3>
+                <div className="space-y-2">
+                  {activeAlerts.map((alert) => {
+                    const style = getAlertTypeStyle(alert.type);
+                    return (
+                      <div key={alert.id} className={`${style.bg} rounded-xl p-3`}>
+                        <div className="flex items-start gap-2">
+                          <span className={`text-[10px] px-2 py-0.5 rounded-full ${style.text} font-medium border border-current`}>
+                            {style.label}
+                          </span>
+                          <div className="flex-1">
+                            <p className={`text-sm font-medium ${style.text}`}>{alert.title}</p>
+                            {alert.message && (
+                              <p className={`text-xs ${style.text} opacity-80 mt-0.5`}>{alert.message}</p>
+                            )}
+                            {alert.linkUrl && alert.linkLabel && (
+                              <button 
+                                onClick={() => openLink(alert.linkUrl!)}
+                                className={`text-xs ${style.text} underline mt-1`}
+                              >
+                                {alert.linkLabel}
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-              )}
-              
-              {place.phone && (
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#F0F0F0] dark:bg-[#444444] flex items-center justify-center">
-                    <Phone className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
-                  </div>
-                  <a href={`tel:${place.phone}`} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.phone}</a>
+              </div>
+            )}
+
+            {place.services && place.services.length > 0 && (
+              <div>
+                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
+                  <span className="w-1.5 h-4 rounded-full" style={{ backgroundColor: primaryColor }} />
+                  서비스
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {place.services.map((service, idx) => (
+                    <span 
+                      key={idx}
+                      className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E0E0E0] dark:border-[#444444] text-[#666666] dark:text-[#BBBBBB] bg-white dark:bg-[#333333]"
+                    >
+                      ✓ {service}
+                    </span>
+                  ))}
                 </div>
-              )}
-              
-              {place.website && (
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#F0F0F0] dark:bg-[#444444] flex items-center justify-center">
-                    <Globe className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
-                  </div>
-                  <a href={place.website} target="_blank" rel="noopener noreferrer" className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] underline">{place.website}</a>
-                </div>
-              )}
-              
-              {place.address && (
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#F0F0F0] dark:bg-[#444444] flex items-center justify-center">
-                    <MapPin className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
-                  </div>
-                  <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.address}</span>
-                </div>
-              )}
-            </div>
+              </div>
+            )}
             
             {place.menu && place.menu.length > 0 && (
               <div>
-                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">메뉴 가격표</h3>
-                <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl p-3 space-y-2">
+                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
+                  <span className="w-1.5 h-4 rounded-full" style={{ backgroundColor: primaryColor }} />
+                  {place.menuTitle || "메뉴 가격표"}
+                </h3>
+                <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl overflow-hidden">
                   {place.menu.map((item, idx) => (
-                    <div key={idx} className="flex justify-between items-center">
+                    <div 
+                      key={idx} 
+                      className={`flex justify-between items-center px-4 py-3 ${idx !== place.menu!.length - 1 ? 'border-b border-[#E8E8E8] dark:border-[#333333]' : ''}`}
+                    >
                       <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
                       <span className="text-sm font-medium" style={{ color: primaryColor }}>{item.price}</span>
                     </div>
@@ -274,47 +336,58 @@ export default function Places() {
               </div>
             )}
             
-            {place.notices && place.notices.length > 0 && (
-              <div>
-                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">업소 공지사항</h3>
-                <div className="bg-[#FFF8E1] dark:bg-[#3D3000] rounded-xl p-3 space-y-1">
-                  {place.notices.map((notice, idx) => (
-                    <p key={idx} className="text-sm text-[#8B6914] dark:text-[#FFD54F]">• {notice}</p>
-                  ))}
+            <div className="space-y-2 pt-2">
+              {place.address && (
+                <div className="flex items-center gap-3 py-2">
+                  <MapPin className="w-4 h-4 text-[#999999]" />
+                  <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.address}</span>
                 </div>
-              </div>
-            )}
+              )}
+              
+              {place.hours && (
+                <div className="flex items-center gap-3 py-2">
+                  <Clock className="w-4 h-4 text-[#999999]" />
+                  <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.hours}</span>
+                </div>
+              )}
+              
+              {place.phone && (
+                <div className="flex items-center gap-3 py-2">
+                  <Phone className="w-4 h-4 text-[#999999]" />
+                  <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.phone}</span>
+                </div>
+              )}
+            </div>
             
-            <div className="grid grid-cols-3 gap-2 pt-2">
+            <div className="flex gap-2 pt-2 pb-4">
               {place.kakaoUrl && (
                 <button
                   onClick={() => openLink(place.kakaoUrl!)}
-                  className="py-3 rounded-xl text-sm font-medium bg-[#FEE500] text-[#3C1E1E] flex flex-col items-center gap-1"
+                  className="flex-1 py-3 rounded-full text-sm font-medium bg-[#FEE500] text-[#3C1E1E] flex items-center justify-center gap-2"
                   data-testid="button-kakao"
                 >
-                  <MessageSquare className="w-5 h-5" />
-                  카카오톡
+                  <MessageSquare className="w-4 h-4" />
+                  카톡문의
                 </button>
               )}
               
               <button
                 onClick={() => openMap(place.mapUrl)}
-                className="py-3 rounded-xl text-sm font-medium text-white flex flex-col items-center gap-1"
-                style={{ backgroundColor: primaryColor }}
+                className="flex-1 py-3 rounded-full text-sm font-medium text-white flex items-center justify-center gap-2"
+                style={{ backgroundColor: "#888888" }}
                 data-testid="button-detail-map"
               >
-                <MapPin className="w-5 h-5" />
-                지도보기
+                <MapPin className="w-4 h-4" />
+                위치보기
               </button>
               
               {place.grabUrl && (
                 <button
                   onClick={() => openLink(place.grabUrl!)}
-                  className="py-3 rounded-xl text-sm font-medium bg-[#00B14F] text-white flex flex-col items-center gap-1"
+                  className="flex-1 py-3 rounded-full text-sm font-medium bg-[#00B14F] text-white flex items-center justify-center gap-2"
                   data-testid="button-grab"
                 >
-                  <Car className="w-5 h-5" />
-                  그랩
+                  Grab
                 </button>
               )}
             </div>

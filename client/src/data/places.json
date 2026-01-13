@@ -953,14 +953,42 @@
     },
     {
       "id": "58",
-      "name": "K-Apt & 오토바이 렌탈샵",
+      "name": "K-Apt&오토바이렌탈",
       "category": "motorbike",
       "subcategory": "korean-run",
       "rating": 4.7,
       "reviews": "380개 리뷰",
-      "description": "한국인 운영, 숙소+오토바이 패키지 가능",
+      "description": "한국인이 운영하는 오토바이 렌탈 및 아파트 임대 전문 업체입니다. 깨끗하게 관리된 오토바이와 스쿠터를 합리적인 가격에 렌탈할 수 있으며, 장기 체류자를 위한 아파트 중개 서비스도 제공합니다. 한국어 상담 가능하며, 친절한 서비스로 인기입니다.",
       "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/kaptmoto"
+      "mapUrl": "https://maps.app.goo.gl/kaptmoto",
+      "phone": "카카오톡 문의",
+      "hours": "오전 8:00 - 오후 8:00",
+      "kakaoUrl": "https://open.kakao.com/example",
+      "grabUrl": "https://grab.com/vn",
+      "services": ["한국어 상담", "아파트 중개", "장기렌탈 할인", "공항 픽업"],
+      "menuTitle": "오토바이 월렌탈 & 서비스",
+      "menu": [
+        { "name": "Honda Vision 110cc", "price": "1,400,000 VND/월" },
+        { "name": "Honda Air Blade 125cc", "price": "1,700,000 VND/월" },
+        { "name": "Yamaha Exciter 155cc", "price": "2,000,000 VND/월" },
+        { "name": "Honda SH 125cc", "price": "2,800,000 VND/월" },
+        { "name": "아파트 중개 서비스", "price": "별도 문의" }
+      ],
+      "alerts": [
+        {
+          "id": "alert-58-1",
+          "type": "discount",
+          "title": "1월 신규 고객 10% 할인",
+          "message": "첫 렌탈 고객 대상 특별 할인 이벤트",
+          "isActive": true
+        },
+        {
+          "id": "alert-58-2",
+          "type": "notice",
+          "title": "설날 연휴 정상 영업",
+          "isActive": true
+        }
+      ]
     },
     {
       "id": "59",
