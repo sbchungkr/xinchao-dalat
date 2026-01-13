@@ -1,168 +1,815 @@
 {
-  "categories": ["전체", "호텔", "식당", "마사지", "카페", "쇼핑", "약국", "주점", "클럽", "마트", "바이크렌탈", "워터파크"],
+  "categories": [
+    {
+      "id": "massage",
+      "name": "마사지&네일샵",
+      "icon": "Sparkles",
+      "subcategories": [
+        { "id": "premium", "name": "프리미엄 마사지샵" },
+        { "id": "value", "name": "가성비 마사지샵" },
+        { "id": "local", "name": "로컬 마사지샵" },
+        { "id": "nail", "name": "네일/풋마사지샵" },
+        { "id": "face", "name": "페이스관리 전문샵" },
+        { "id": "men", "name": "남성 전문샵" }
+      ]
+    },
+    {
+      "id": "restaurant",
+      "name": "식당",
+      "icon": "Utensils",
+      "subcategories": [
+        { 
+          "id": "korean", 
+          "name": "한식",
+          "hasSubcategories": true,
+          "subSubcategories": ["전체", "한식/백반", "분식", "삼겹살/고기", "탕/국물", "족발/보쌈", "중식", "횟집", "포차", "돈까스/기타"]
+        },
+        { "id": "seafood", "name": "씨푸드" },
+        { "id": "japanese", "name": "일식" },
+        { "id": "chinese", "name": "중식" },
+        { "id": "western", "name": "양식" },
+        { "id": "snack", "name": "분식" },
+        { "id": "buffet", "name": "뷔페" },
+        { "id": "michelin", "name": "미슐랭가이드 맛집" },
+        { "id": "vietnam-tourist", "name": "베트남 관광식당" },
+        { "id": "vietnam-local", "name": "베트남 로컬식당" }
+      ]
+    },
+    {
+      "id": "barbershop",
+      "name": "이발관",
+      "icon": "Scissors",
+      "subcategories": [
+        { "id": "men-package", "name": "남성전문 패키지" },
+        { "id": "unisex", "name": "남녀공용" },
+        { "id": "local", "name": "로컬 이발관" },
+        { "id": "haircut-only", "name": "이발만" }
+      ]
+    },
+    {
+      "id": "cafe",
+      "name": "카페",
+      "icon": "Coffee",
+      "subcategories": [
+        { "id": "bakery", "name": "베이커리 카페" },
+        { "id": "dessert", "name": "디저트카페" },
+        { "id": "bingsu", "name": "빙수카페" },
+        { "id": "rooftop", "name": "루프탑카페" },
+        { "id": "brunch", "name": "브런치카페" },
+        { "id": "local", "name": "로컬카페" }
+      ]
+    },
+    {
+      "id": "sauna",
+      "name": "사우나/찜질방",
+      "icon": "Flame",
+      "subcategories": [
+        { "id": "korean-scrub", "name": "한국식 때밀이" },
+        { "id": "jjimjilbang", "name": "찜질방" },
+        { "id": "japanese", "name": "일본식 사우나" },
+        { "id": "foreign", "name": "외국 사우나" }
+      ]
+    },
+    {
+      "id": "mart",
+      "name": "마트",
+      "icon": "ShoppingCart",
+      "subcategories": [
+        { "id": "large", "name": "대형마트" },
+        { "id": "korean-conv", "name": "한국편의점" },
+        { "id": "local-conv", "name": "로컬편의점" }
+      ]
+    },
+    {
+      "id": "realestate",
+      "name": "부동산",
+      "icon": "Building",
+      "subcategories": [
+        { "id": "korean", "name": "한국인 부동산" },
+        { "id": "local", "name": "로컬 부동산" }
+      ]
+    },
+    {
+      "id": "hotel",
+      "name": "호텔/아파트",
+      "icon": "Hotel",
+      "subcategories": [
+        { "id": "5star", "name": "5성급 호텔" },
+        { "id": "4star", "name": "4성급 호텔" },
+        { "id": "korean-run", "name": "한국인운영 호텔" }
+      ]
+    },
+    {
+      "id": "golf",
+      "name": "골프",
+      "icon": "Flag",
+      "subcategories": [
+        { "id": "course", "name": "골프장" },
+        { "id": "screen", "name": "스크린골프" },
+        { "id": "practice", "name": "골프연습장" }
+      ]
+    },
+    {
+      "id": "souvenir",
+      "name": "기념품샵",
+      "icon": "Gift",
+      "subcategories": [
+        { "id": "korean", "name": "한국인 기념품샵" },
+        { "id": "coffee-tea", "name": "커피/차" },
+        { "id": "craft", "name": "공예품" },
+        { "id": "clothing", "name": "의류" },
+        { "id": "etc", "name": "기타" }
+      ]
+    },
+    {
+      "id": "imitation",
+      "name": "이미테이션샵",
+      "icon": "ShoppingBag",
+      "subcategories": []
+    },
+    {
+      "id": "bar",
+      "name": "포차/주점",
+      "icon": "Wine",
+      "subcategories": [
+        { "id": "korean-pocha", "name": "한국식포차" },
+        { "id": "rooftop", "name": "루프탑바" },
+        { "id": "live-pub", "name": "라이브공연펍" },
+        { "id": "cocktail", "name": "칵테일바" }
+      ]
+    },
+    {
+      "id": "talkingbar",
+      "name": "토킹바",
+      "icon": "MessageCircle",
+      "subcategories": [
+        { "id": "korean-run", "name": "한국인운영 토킹바" },
+        { "id": "lounge", "name": "라운지" }
+      ]
+    },
+    {
+      "id": "karaoke",
+      "name": "가라오케",
+      "icon": "Mic",
+      "subcategories": [
+        { "id": "karaoke", "name": "가라오케" },
+        { "id": "korean-noraebang", "name": "한국식 노래방" }
+      ]
+    },
+    {
+      "id": "poolvilla",
+      "name": "풀빌라",
+      "icon": "Waves",
+      "subcategories": [
+        { "id": "private", "name": "프라이빗 풀빌라" },
+        { "id": "group", "name": "단체 풀빌라" }
+      ]
+    }
+  ],
   "places": [
     {
       "id": "1",
       "name": "헤라 스파 & 마사지",
-      "category": "마사지",
-      "rating": 4.7,
+      "category": "massage",
+      "subcategory": "premium",
+      "rating": 4.8,
       "reviews": "520개 리뷰",
-      "description": "한국식 서비스의 프리미엄 스파 경험",
+      "description": "프리미엄 스파 서비스, 고급 인테리어",
       "address": "Da Nang, Vietnam",
-      "image": "hera-spa.jpg"
+      "mapUrl": "https://maps.app.goo.gl/example1"
     },
     {
       "id": "2",
+      "name": "미케비치 마사지",
+      "category": "massage",
+      "subcategory": "value",
+      "rating": 4.5,
+      "reviews": "380개 리뷰",
+      "description": "합리적인 가격의 마사지 서비스",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example2"
+    },
+    {
+      "id": "3",
+      "name": "로컬 타이마사지",
+      "category": "massage",
+      "subcategory": "local",
+      "rating": 4.3,
+      "reviews": "150개 리뷰",
+      "description": "현지인들이 즐겨찾는 마사지샵",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example3"
+    },
+    {
+      "id": "4",
+      "name": "뷰티 네일 스파",
+      "category": "massage",
+      "subcategory": "nail",
+      "rating": 4.6,
+      "reviews": "220개 리뷰",
+      "description": "네일케어 및 풋마사지 전문",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example4"
+    },
+    {
+      "id": "5",
+      "name": "페이스 스킨케어",
+      "category": "massage",
+      "subcategory": "face",
+      "rating": 4.7,
+      "reviews": "180개 리뷰",
+      "description": "페이셜 관리 및 피부 케어 전문",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example5"
+    },
+    {
+      "id": "6",
+      "name": "맨즈 스파 다낭",
+      "category": "massage",
+      "subcategory": "men",
+      "rating": 4.4,
+      "reviews": "120개 리뷰",
+      "description": "남성 전용 마사지 및 스파",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example6"
+    },
+    {
+      "id": "7",
       "name": "하이산꽌 레스토랑",
-      "category": "식당",
+      "category": "restaurant",
+      "subcategory": "seafood",
       "rating": 4.5,
       "reviews": "1.2천개 리뷰",
       "description": "바다 전망과 함께하는 신선한 해산물",
       "address": "Da Nang, Vietnam",
-      "image": "hai-san-quan.jpg"
+      "mapUrl": "https://maps.app.goo.gl/example7"
     },
     {
-      "id": "3",
-      "name": "퓨전 스위트 다낭",
-      "category": "호텔",
+      "id": "8",
+      "name": "스시 다이닝 하루",
+      "category": "restaurant",
+      "subcategory": "japanese",
       "rating": 4.6,
+      "reviews": "450개 리뷰",
+      "description": "정통 일본 스시 및 사케 바",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example8"
+    },
+    {
+      "id": "9",
+      "name": "베이징 덕",
+      "category": "restaurant",
+      "subcategory": "chinese",
+      "rating": 4.4,
+      "reviews": "320개 리뷰",
+      "description": "정통 중화요리 전문점",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example9"
+    },
+    {
+      "id": "10",
+      "name": "라 메종",
+      "category": "restaurant",
+      "subcategory": "western",
+      "rating": 4.7,
+      "reviews": "280개 리뷰",
+      "description": "프렌치 레스토랑, 와인 페어링",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example10"
+    },
+    {
+      "id": "11",
+      "name": "김떡순 다낭점",
+      "category": "restaurant",
+      "subcategory": "snack",
+      "rating": 4.3,
+      "reviews": "180개 리뷰",
+      "description": "한국 분식 전문점",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example11"
+    },
+    {
+      "id": "12",
+      "name": "바바뷔페",
+      "category": "restaurant",
+      "subcategory": "buffet",
+      "rating": 4.5,
+      "reviews": "520개 리뷰",
+      "description": "중식 뷔페, 다양한 메뉴",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example12"
+    },
+    {
+      "id": "13",
+      "name": "미슐랭 베트남",
+      "category": "restaurant",
+      "subcategory": "michelin",
+      "rating": 4.9,
       "reviews": "890개 리뷰",
-      "description": "스파가 포함된 모던 비치프론트 호텔",
+      "description": "미슐랭 스타 레스토랑",
       "address": "Da Nang, Vietnam",
-      "image": "fusion-suites.jpg"
+      "mapUrl": "https://maps.app.goo.gl/example13"
     },
     {
-      "id": "4",
-      "name": "43 팩토리 커피",
-      "category": "카페",
-      "rating": 4.8,
-      "reviews": "650개 리뷰",
-      "description": "인더스트리얼 분위기의 스페셜티 커피",
-      "address": "Da Nang, Vietnam",
-      "image": "43-factory.jpg"
-    },
-    {
-      "id": "5",
-      "name": "한시장",
-      "category": "쇼핑",
-      "rating": 4.2,
-      "reviews": "2.1천개 리뷰",
-      "description": "기념품과 현지 특산품이 가득한 전통시장",
-      "address": "Da Nang, Vietnam",
-      "image": "han-market-shopping.jpg"
-    },
-    {
-      "id": "6",
+      "id": "14",
       "name": "마담란 레스토랑",
-      "category": "식당",
+      "category": "restaurant",
+      "subcategory": "vietnam-tourist",
       "rating": 4.4,
       "reviews": "980개 리뷰",
       "description": "우아한 분위기의 정통 베트남 요리",
       "address": "Da Nang, Vietnam",
-      "image": "madame-lan.jpg"
+      "mapUrl": "https://maps.app.goo.gl/example14"
     },
     {
-      "id": "8",
-      "name": "파마시티 약국",
-      "category": "약국",
-      "rating": 4.3,
-      "reviews": "180개 리뷰",
-      "description": "한국어 가능한 직원이 있는 약국",
-      "address": "Da Nang, Vietnam",
-      "image": "pharmacy.jpg"
-    },
-    {
-      "id": "9",
-      "name": "JP Motors Rental Shop",
-      "category": "바이크렌탈",
+      "id": "15",
+      "name": "반미푸옹 로컬",
+      "category": "restaurant",
+      "subcategory": "vietnam-local",
       "rating": 4.6,
-      "reviews": "450개 리뷰",
-      "description": "합리적인 가격의 바이크 렌탈 서비스",
-      "address": "35 Phan Tôn, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
-      "image": "jp-motors.jpg"
-    },
-    {
-      "id": "10",
-      "name": "스카이36 클럽",
-      "category": "클럽",
-      "rating": 4.4,
-      "reviews": "720개 리뷰",
-      "description": "다낭 최고층 루프탑 나이트클럽",
+      "reviews": "650개 리뷰",
+      "description": "현지인 맛집, 정통 반미",
       "address": "Da Nang, Vietnam",
-      "image": "sky36.jpg"
+      "mapUrl": "https://maps.app.goo.gl/example15"
     },
     {
-      "id": "11",
-      "name": "한인타운 포차",
-      "category": "주점",
-      "rating": 4.2,
-      "reviews": "280개 리뷰",
-      "description": "한국식 포장마차 분위기의 주점",
-      "address": "Da Nang, Vietnam",
-      "image": "korean-bar.jpg"
-    },
-    {
-      "id": "12",
-      "name": "Go마트 다낭점",
-      "category": "마트",
+      "id": "16",
+      "name": "K-바버샵",
+      "category": "barbershop",
+      "subcategory": "men-package",
       "rating": 4.5,
-      "reviews": "1.5천개 리뷰",
-      "description": "생필품부터 기념품까지 한번에",
+      "reviews": "150개 리뷰",
+      "description": "남성 전문 헤어 + 스킨케어 패키지",
       "address": "Da Nang, Vietnam",
-      "image": "go-mart.jpg"
+      "mapUrl": "https://maps.app.goo.gl/example16"
     },
     {
-      "id": "13",
+      "id": "17",
+      "name": "유니섹스 헤어살롱",
+      "category": "barbershop",
+      "subcategory": "unisex",
+      "rating": 4.4,
+      "reviews": "220개 리뷰",
+      "description": "남녀공용 헤어 스타일링",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example17"
+    },
+    {
+      "id": "18",
+      "name": "로컬 바버",
+      "category": "barbershop",
+      "subcategory": "local",
+      "rating": 4.2,
+      "reviews": "80개 리뷰",
+      "description": "합리적인 가격의 로컬 이발관",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example18"
+    },
+    {
+      "id": "19",
+      "name": "퀵 커트",
+      "category": "barbershop",
+      "subcategory": "haircut-only",
+      "rating": 4.1,
+      "reviews": "100개 리뷰",
+      "description": "빠른 이발 전문, 예약 불필요",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example19"
+    },
+    {
+      "id": "20",
+      "name": "파리바게뜨 다낭",
+      "category": "cafe",
+      "subcategory": "bakery",
+      "rating": 4.5,
+      "reviews": "380개 리뷰",
+      "description": "한국식 베이커리 카페",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example20"
+    },
+    {
+      "id": "21",
+      "name": "스위트 디저트",
+      "category": "cafe",
+      "subcategory": "dessert",
+      "rating": 4.6,
+      "reviews": "290개 리뷰",
+      "description": "케이크, 마카롱 전문 디저트카페",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example21"
+    },
+    {
+      "id": "22",
+      "name": "설빙 다낭점",
+      "category": "cafe",
+      "subcategory": "bingsu",
+      "rating": 4.7,
+      "reviews": "420개 리뷰",
+      "description": "한국식 빙수 전문점",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example22"
+    },
+    {
+      "id": "23",
+      "name": "스카이 라운지 카페",
+      "category": "cafe",
+      "subcategory": "rooftop",
+      "rating": 4.8,
+      "reviews": "550개 리뷰",
+      "description": "시내 전망 루프탑 카페",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example23"
+    },
+    {
+      "id": "24",
+      "name": "더 브런치",
+      "category": "cafe",
+      "subcategory": "brunch",
+      "rating": 4.5,
+      "reviews": "310개 리뷰",
+      "description": "올데이 브런치 & 커피",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example24"
+    },
+    {
+      "id": "25",
+      "name": "43 팩토리 커피",
+      "category": "cafe",
+      "subcategory": "local",
+      "rating": 4.8,
+      "reviews": "650개 리뷰",
+      "description": "인더스트리얼 분위기의 스페셜티 커피",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example25"
+    },
+    {
+      "id": "26",
+      "name": "한국 때밀이 스파",
+      "category": "sauna",
+      "subcategory": "korean-scrub",
+      "rating": 4.6,
+      "reviews": "280개 리뷰",
+      "description": "정통 한국식 때밀이 서비스",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example26"
+    },
+    {
+      "id": "27",
+      "name": "다낭 찜질방",
+      "category": "sauna",
+      "subcategory": "jjimjilbang",
+      "rating": 4.5,
+      "reviews": "320개 리뷰",
+      "description": "한국식 찜질방, 불가마 체험",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example27"
+    },
+    {
+      "id": "28",
+      "name": "미카즈키 온천",
+      "category": "sauna",
+      "subcategory": "japanese",
+      "rating": 4.7,
+      "reviews": "890개 리뷰",
+      "description": "일본식 온천 리조트",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example28"
+    },
+    {
+      "id": "29",
+      "name": "핫스프링 파크",
+      "category": "sauna",
+      "subcategory": "foreign",
+      "rating": 4.6,
+      "reviews": "750개 리뷰",
+      "description": "온천 테마파크",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example29"
+    },
+    {
+      "id": "30",
       "name": "롯데마트 다낭점",
-      "category": "마트",
+      "category": "mart",
+      "subcategory": "large",
       "rating": 4.6,
       "reviews": "980개 리뷰",
       "description": "한국 식품과 생필품이 가득한 마트",
       "address": "Da Nang, Vietnam",
-      "image": "lotte-mart.jpg"
+      "mapUrl": "https://maps.app.goo.gl/example30"
     },
     {
-      "id": "15",
-      "name": "목식당",
-      "category": "식당",
-      "rating": 4.8,
-      "reviews": "1.5천개 리뷰",
-      "description": "다낭에서 가장 유명한 신선한 해산물 전문 식당",
+      "id": "31",
+      "name": "GS25 다낭",
+      "category": "mart",
+      "subcategory": "korean-conv",
+      "rating": 4.3,
+      "reviews": "180개 리뷰",
+      "description": "한국 편의점, 24시간 운영",
       "address": "Da Nang, Vietnam",
-      "image": "mok-restaurant.jpg"
+      "mapUrl": "https://maps.app.goo.gl/example31"
     },
     {
-      "id": "16",
-      "name": "K-Apt&오토바이렌탈",
-      "category": "바이크렌탈",
+      "id": "32",
+      "name": "써클K",
+      "category": "mart",
+      "subcategory": "local-conv",
+      "rating": 4.2,
+      "reviews": "150개 리뷰",
+      "description": "로컬 편의점, 24시간",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example32"
+    },
+    {
+      "id": "33",
+      "name": "다낭 한인 부동산",
+      "category": "realestate",
+      "subcategory": "korean",
+      "rating": 4.4,
+      "reviews": "85개 리뷰",
+      "description": "한국어 상담 가능, 장단기 렌탈",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example33"
+    },
+    {
+      "id": "34",
+      "name": "로컬 부동산 중개",
+      "category": "realestate",
+      "subcategory": "local",
+      "rating": 4.1,
+      "reviews": "45개 리뷰",
+      "description": "현지 부동산 전문",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example34"
+    },
+    {
+      "id": "35",
+      "name": "인터컨티넨탈 다낭",
+      "category": "hotel",
+      "subcategory": "5star",
+      "rating": 4.9,
+      "reviews": "2.5천개 리뷰",
+      "description": "럭셔리 5성급 비치 리조트",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example35"
+    },
+    {
+      "id": "36",
+      "name": "하얏트 리젠시 다낭",
+      "category": "hotel",
+      "subcategory": "4star",
       "rating": 4.7,
-      "reviews": "320개 리뷰",
-      "description": "한국인 운영 오토바이 및 아파트 렌탈 서비스",
+      "reviews": "1.8천개 리뷰",
+      "description": "4성급 비치프론트 호텔",
       "address": "Da Nang, Vietnam",
-      "image": "k-apt-rental.jpg",
-      "mapUrl": "https://maps.app.goo.gl/Tauj32WAfK95iJNr9"
+      "mapUrl": "https://maps.app.goo.gl/example36"
     },
     {
-      "id": "17",
-      "name": "미카즈키 온천",
-      "category": "워터파크",
-      "rating": 4.6,
-      "reviews": "850개 리뷰",
-      "description": "일본식 온천과 워터파크를 즐길 수 있는 리조트",
-      "address": "Da Nang, Vietnam",
-      "image": "mikazuki-resort.jpg",
-      "mapUrl": "https://maps.google.com/?q=Mikazuki+Resort+Da+Nang"
-    },
-    {
-      "id": "18",
-      "name": "핫스프링 파크",
-      "category": "워터파크",
+      "id": "37",
+      "name": "코리안 게스트하우스",
+      "category": "hotel",
+      "subcategory": "korean-run",
       "rating": 4.5,
-      "reviews": "720개 리뷰",
-      "description": "온천과 머드스파를 즐길수 있는 워터파크",
+      "reviews": "320개 리뷰",
+      "description": "한국인 운영, 한국어 가능",
       "address": "Da Nang, Vietnam",
-      "image": "hot-spring-park.jpg",
-      "mapUrl": "https://maps.google.com/?q=Nui+Than+Tai+Hot+Spring"
+      "mapUrl": "https://maps.app.goo.gl/example37"
+    },
+    {
+      "id": "38",
+      "name": "BRG 다낭 골프클럽",
+      "category": "golf",
+      "subcategory": "course",
+      "rating": 4.8,
+      "reviews": "650개 리뷰",
+      "description": "18홀 챔피언십 코스",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example38"
+    },
+    {
+      "id": "39",
+      "name": "스크린골프 다낭",
+      "category": "golf",
+      "subcategory": "screen",
+      "rating": 4.5,
+      "reviews": "180개 리뷰",
+      "description": "실내 스크린골프, 한국 시스템",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example39"
+    },
+    {
+      "id": "40",
+      "name": "골프 연습장",
+      "category": "golf",
+      "subcategory": "practice",
+      "rating": 4.3,
+      "reviews": "90개 리뷰",
+      "description": "드라이빙 레인지, 레슨 가능",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example40"
+    },
+    {
+      "id": "41",
+      "name": "한인 기념품샵",
+      "category": "souvenir",
+      "subcategory": "korean",
+      "rating": 4.4,
+      "reviews": "220개 리뷰",
+      "description": "한국어 가능, 다양한 기념품",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example41"
+    },
+    {
+      "id": "42",
+      "name": "쭝응웬 커피숍",
+      "category": "souvenir",
+      "subcategory": "coffee-tea",
+      "rating": 4.6,
+      "reviews": "380개 리뷰",
+      "description": "베트남 커피 원두 전문",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example42"
+    },
+    {
+      "id": "43",
+      "name": "호이안 공예품샵",
+      "category": "souvenir",
+      "subcategory": "craft",
+      "rating": 4.5,
+      "reviews": "150개 리뷰",
+      "description": "수공예 기념품, 도자기",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example43"
+    },
+    {
+      "id": "44",
+      "name": "아오자이 부티크",
+      "category": "souvenir",
+      "subcategory": "clothing",
+      "rating": 4.7,
+      "reviews": "280개 리뷰",
+      "description": "맞춤 아오자이 제작",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example44"
+    },
+    {
+      "id": "45",
+      "name": "한시장 기념품",
+      "category": "souvenir",
+      "subcategory": "etc",
+      "rating": 4.2,
+      "reviews": "450개 리뷰",
+      "description": "다양한 기념품 쇼핑",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example45"
+    },
+    {
+      "id": "46",
+      "name": "이미테이션 마켓",
+      "category": "imitation",
+      "subcategory": "",
+      "rating": 4.0,
+      "reviews": "320개 리뷰",
+      "description": "가방, 시계, 의류 등",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example46"
+    },
+    {
+      "id": "47",
+      "name": "한인타운 포차",
+      "category": "bar",
+      "subcategory": "korean-pocha",
+      "rating": 4.4,
+      "reviews": "280개 리뷰",
+      "description": "한국식 포장마차 분위기의 주점",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example47"
+    },
+    {
+      "id": "48",
+      "name": "스카이36 바",
+      "category": "bar",
+      "subcategory": "rooftop",
+      "rating": 4.6,
+      "reviews": "720개 리뷰",
+      "description": "다낭 최고층 루프탑 바",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example48"
+    },
+    {
+      "id": "49",
+      "name": "라이브 뮤직 펍",
+      "category": "bar",
+      "subcategory": "live-pub",
+      "rating": 4.5,
+      "reviews": "180개 리뷰",
+      "description": "라이브 밴드 공연, 맥주",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example49"
+    },
+    {
+      "id": "50",
+      "name": "칵테일 라운지",
+      "category": "bar",
+      "subcategory": "cocktail",
+      "rating": 4.7,
+      "reviews": "220개 리뷰",
+      "description": "시그니처 칵테일 전문",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example50"
+    },
+    {
+      "id": "51",
+      "name": "한국인 토킹바",
+      "category": "talkingbar",
+      "subcategory": "korean-run",
+      "rating": 4.3,
+      "reviews": "150개 리뷰",
+      "description": "한국인 운영 토킹바",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example51"
+    },
+    {
+      "id": "52",
+      "name": "VIP 라운지",
+      "category": "talkingbar",
+      "subcategory": "lounge",
+      "rating": 4.5,
+      "reviews": "120개 리뷰",
+      "description": "프라이빗 라운지 서비스",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example52"
+    },
+    {
+      "id": "53",
+      "name": "가라오케 클럽",
+      "category": "karaoke",
+      "subcategory": "karaoke",
+      "rating": 4.4,
+      "reviews": "280개 리뷰",
+      "description": "프라이빗 룸, VIP 서비스",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example53"
+    },
+    {
+      "id": "54",
+      "name": "코인 노래방",
+      "category": "karaoke",
+      "subcategory": "korean-noraebang",
+      "rating": 4.2,
+      "reviews": "180개 리뷰",
+      "description": "한국식 노래방, TJ 노래 시스템",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example54"
+    },
+    {
+      "id": "55",
+      "name": "프라이빗 풀빌라 A",
+      "category": "poolvilla",
+      "subcategory": "private",
+      "rating": 4.8,
+      "reviews": "320개 리뷰",
+      "description": "커플/가족용 프라이빗 풀빌라",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example55"
+    },
+    {
+      "id": "56",
+      "name": "파티 풀빌라",
+      "category": "poolvilla",
+      "subcategory": "group",
+      "rating": 4.6,
+      "reviews": "180개 리뷰",
+      "description": "단체 모임용 대형 풀빌라",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/example56"
     }
-  ]
+  ],
+  "koreanRestaurants": [
+    { "name": "아잉낌식당", "menu": "한식, 분식", "category": "분식", "mapUrl": "https://maps.app.goo.gl/mHkhbAtbrVdyRaf67" },
+    { "name": "오감", "menu": "한정식, 생선구이, 떡갈비, 알탕", "category": "한식/백반", "mapUrl": "https://maps.app.goo.gl/aiFzktL7RQyXKpox5" },
+    { "name": "삼덕화백집", "menu": "한식당, 샤브전골, 감자탕, 비빔밥", "category": "한식/백반", "mapUrl": "https://maps.app.goo.gl/GLQD6bFa3eTN9DYi9" },
+    { "name": "정릉집", "menu": "추어탕, 나주곰탕", "category": "탕/국물", "mapUrl": "https://maps.app.goo.gl/5NvMLic9wa8DP3MF7" },
+    { "name": "도도한삼계탕", "menu": "닭볶음탕, 갈비탕, 삼계탕", "category": "탕/국물", "mapUrl": "https://maps.app.goo.gl/fQCQssFmQAiMuegF7" },
+    { "name": "소소한갈비", "menu": "소갈비, 된장찌개, 냉면", "category": "삼겹살/고기", "mapUrl": "https://maps.app.goo.gl/oZBUMDumAJHYFK6A7" },
+    { "name": "김떡순", "menu": "분식", "category": "분식", "mapUrl": "https://maps.app.goo.gl/6xsJeNvWotbFSDFj8" },
+    { "name": "광주김밥", "menu": "분식", "category": "분식", "mapUrl": "https://maps.app.goo.gl/cB2cm96eCneoVzc69" },
+    { "name": "바바뷔페", "menu": "중식뷔페", "category": "중식", "mapUrl": "https://maps.app.goo.gl/gomwm1MNUvs2wT837" },
+    { "name": "진미족발", "menu": "족발, 보쌈, 뼈해장국", "category": "족발/보쌈", "mapUrl": "https://maps.app.goo.gl/bHNyMi1KkHeLstmn8" },
+    { "name": "돼지발꼬락", "menu": "족발, 보쌈, 막국수", "category": "족발/보쌈", "mapUrl": "https://maps.app.goo.gl/XKuSNzJQJ3DRVugKA" },
+    { "name": "한강라면 카페", "menu": "한국라면 (24시간)", "category": "분식", "mapUrl": "https://maps.app.goo.gl/vn2UiVBWEjBkcJqcA", "badge": "24시간" },
+    { "name": "고향집", "menu": "한식, 백반", "category": "한식/백반", "mapUrl": "https://maps.app.goo.gl/9cdNaCNF9JSNYojr6" },
+    { "name": "칠성돈까스", "menu": "돈까스", "category": "돈까스/기타", "mapUrl": "https://maps.app.goo.gl/sui6RWxGFkE9iukz8" },
+    { "name": "소문난 부산돼지국밥", "menu": "국밥", "category": "탕/국물", "mapUrl": "https://maps.app.goo.gl/fBojMMJQC2FemfY97" },
+    { "name": "온달설렁탕", "menu": "곰탕, 설렁탕, 뼈해장국", "category": "탕/국물", "mapUrl": "https://maps.app.goo.gl/TBeVJDHJBTQotNf96" },
+    { "name": "초원식당", "menu": "한식백반, 순대국, 해장국", "category": "한식/백반", "mapUrl": "https://maps.app.goo.gl/zkCfYUVpc5LMSmAJ6" },
+    { "name": "무쇠고기쌀롱", "menu": "삼겹살, 김치찌개, 냉면", "category": "삼겹살/고기", "mapUrl": "https://maps.app.goo.gl/TwMWgQPCDzT1dWkf9" },
+    { "name": "삼덕면옥", "menu": "냉면, 육전", "category": "돈까스/기타", "mapUrl": "https://maps.app.goo.gl/yexd6FUfgcnATBvi6" },
+    { "name": "먹쌈한정식", "menu": "한정식", "category": "한식/백반", "mapUrl": "https://maps.app.goo.gl/k35Mui8spXKWaUVo8" },
+    { "name": "솔향", "menu": "한정식", "category": "한식/백반", "mapUrl": "https://maps.app.goo.gl/GtjFRz36NMN3Qd2z5" },
+    { "name": "호호식당", "menu": "쭈삼, 오삼, 삼겹살, 덮밥", "category": "한식/백반", "mapUrl": "https://maps.app.goo.gl/cbRzfejj4JksMy1E6" },
+    { "name": "참나무집", "menu": "닭볶음탕, 닭한마리, 초계국수", "category": "탕/국물", "mapUrl": "https://maps.app.goo.gl/K3cMdFyysvBGxg6m9" },
+    { "name": "오늘은등갈비", "menu": "김치등갈비찜, 등갈비구이", "category": "삼겹살/고기", "mapUrl": "https://maps.app.goo.gl/fxY4dfBxxQSrps1DA" },
+    { "name": "목구멍", "menu": "삼겹살", "category": "삼겹살/고기", "mapUrl": "https://maps.app.goo.gl/Q8Wr1iuAirA8kuAE8" }
+  ],
+  "koreanRestaurantCategories": ["전체", "한식/백반", "분식", "삼겹살/고기", "탕/국물", "족발/보쌈", "중식", "횟집", "포차", "돈까스/기타"]
 }
