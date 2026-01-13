@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar, TrendingUp, Settings, Lock, X } from "lucide-react";
+import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar, TrendingUp, Settings, Lock, X, Calculator, Landmark } from "lucide-react";
 import { useCurrency } from "@/hooks/useCurrency";
 import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
 import { useTheme } from "@/components/theme-provider";
@@ -365,7 +365,10 @@ export default function Currency() {
           </div>
         </div>
 
-        <h2 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환율 계산기</h2>
+        <h2 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+          <Calculator className="w-5 h-5" style={{ color: primaryColor }} />
+          환율 계산기
+        </h2>
         <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm mb-2" data-testid="currency-calculator-card">
           <div className="flex items-center justify-between mb-3" data-testid="currency-row-usd">
             <div className="flex items-center gap-2">
@@ -610,7 +613,10 @@ export default function Currency() {
         </div>
 
         <div className="mb-5">
-          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환전소 위치</h2>
+          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+            <Store className="w-5 h-5" style={{ color: primaryColor }} />
+            환전소 위치
+          </h2>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {EXCHANGE_LOCATIONS.map((location) => (
               <div
@@ -680,8 +686,10 @@ export default function Currency() {
         </div>
 
         <div className="mb-5 -mt-5">
-          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">트래블 카드별 무료수수료 ATM/인출한도</h2>
-          
+          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1 flex items-center gap-2">
+            <CreditCard className="w-5 h-5" style={{ color: primaryColor }} />
+            트래블 카드별 무료수수료 ATM/인출한도
+          </h2>
           <div 
             className="rounded-xl p-3 mb-1" 
             style={{ backgroundColor: `${primaryColor}10` }}
@@ -798,7 +806,10 @@ export default function Currency() {
             </table>
           </div>
 
-          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 mt-5">무료 수수료 ATM위치</h2>
+          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 mt-5 flex items-center gap-2">
+            <Landmark className="w-5 h-5" style={{ color: primaryColor }} />
+            무료 수수료 ATM위치
+          </h2>
           <div className="text-sm text-[#999999] mb-3">트래블 카드별 수수료 무료 ATM을 지도에서 찾아보세요</div>
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
             {TRAVEL_CARDS.map((card) => (
