@@ -172,12 +172,29 @@ export default function Currency() {
     260: '3.0M',
   };
 
-  // 차트 데이터를 비선형 스케일로 변환
-  const transformedChartData = kimGiaHistoryData?.chartData?.map(d => ({
-    ...d,
-    scaledUsdToVnd: toScaledY(d.usdToVnd),
-    scaledKrwToVnd: toScaledY(d.krwToVnd),
-  })) || [];
+  // 차트 데이터를 비선형 스케일로 변환 및 X축 라벨 처리
+  const processChartData = () => {
+    if (!kimGiaHistoryData?.chartData) return [];
+    
+    const data = kimGiaHistoryData.chartData.map(d => ({
+      ...d,
+      scaledUsdToVnd: toScaledY(d.usdToVnd),
+      scaledKrwToVnd: toScaledY(d.krwToVnd),
+      dayOfWeek: d.date ? new Date(d.date).getDay() : -1, // 0 = Sunday
+    }));
+    
+    // 월별 차트: 일요일만 라벨 표시 (데이터는 유지, 라벨만 필터링)
+    if (kimGiaChartRange === 'month') {
+      return data.map(d => ({
+        ...d,
+        displayDate: d.dayOfWeek === 0 ? d.displayDate : '', // 일요일만 표시
+      }));
+    }
+    
+    return data;
+  };
+  
+  const transformedChartData = processChartData();
 
   const handlePasswordSubmit = () => {
     // Simple password check
@@ -528,16 +545,16 @@ export default function Currency() {
                     <XAxis 
                       dataKey="displayDate" 
                       tick={{ fontSize: 10, fill: '#666' }}
-                      tickLine={false}
-                      axisLine={{ stroke: '#E0E0E0' }}
-                      interval="preserveStartEnd"
+                      tickLine={{ stroke: '#666' }}
+                      axisLine={{ stroke: '#666' }}
+                      interval={kimGiaChartRange === 'week' ? 0 : 'preserveStartEnd'}
                     />
                     <YAxis 
                       domain={[0, 260]}
                       ticks={scaledTicks}
                       interval={0}
                       tick={{ fontSize: 10, fill: '#666' }}
-                      tickLine={false}
+                      tickLine={{ stroke: '#666' }}
                       axisLine={{ stroke: '#666' }}
                       tickFormatter={(value) => tickLabels[value] || `${(value/100).toFixed(1)}M`}
                       width={45}
