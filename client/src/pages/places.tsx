@@ -382,27 +382,21 @@ export default function Places() {
                 </div>
 
                 {place.galleryImages && place.galleryImages.length > 0 && (
-                  <div>
-                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                      사장님 사진
-                    </h3>
-                    <div className="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1 scrollbar-hide">
-                      {place.galleryImages.slice(0, 4).map((img, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => {
-                            setLightboxImages(place.galleryImages!);
-                            setLightboxIndex(idx);
-                            setLightboxImage(img);
-                          }}
-                          className="flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition-all"
-                          data-testid={`gallery-image-${idx}`}
-                        >
-                          <img src={img} alt={`사진 ${idx + 1}`} className="w-full h-full object-cover" />
-                        </button>
-                      ))}
-                    </div>
+                  <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-hide">
+                    {place.galleryImages.slice(0, 4).map((img, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => {
+                          setLightboxImages(place.galleryImages!);
+                          setLightboxIndex(idx);
+                          setLightboxImage(img);
+                        }}
+                        className="flex-shrink-0 w-20 h-20 rounded-md overflow-hidden"
+                        data-testid={`gallery-image-${idx}`}
+                      >
+                        <img src={img} alt={`사진 ${idx + 1}`} className="w-full h-full object-cover" />
+                      </button>
+                    ))}
                   </div>
                 )}
 
@@ -671,27 +665,21 @@ export default function Places() {
                 </div>
 
                 {restaurant.galleryImages && restaurant.galleryImages.length > 0 && (
-                  <div>
-                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                      사장님 사진
-                    </h3>
-                    <div className="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1 scrollbar-hide">
-                      {restaurant.galleryImages.slice(0, 4).map((img, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => {
-                            setLightboxImages(restaurant.galleryImages!);
-                            setLightboxIndex(idx);
-                            setLightboxImage(img);
-                          }}
-                          className="flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition-all"
-                          data-testid={`gallery-image-kr-${idx}`}
-                        >
-                          <img src={img} alt={`사진 ${idx + 1}`} className="w-full h-full object-cover" />
-                        </button>
-                      ))}
-                    </div>
+                  <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-hide">
+                    {restaurant.galleryImages.slice(0, 4).map((img, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => {
+                          setLightboxImages(restaurant.galleryImages!);
+                          setLightboxIndex(idx);
+                          setLightboxImage(img);
+                        }}
+                        className="flex-shrink-0 w-20 h-20 rounded-md overflow-hidden"
+                        data-testid={`gallery-image-kr-${idx}`}
+                      >
+                        <img src={img} alt={`사진 ${idx + 1}`} className="w-full h-full object-cover" />
+                      </button>
+                    ))}
                   </div>
                 )}
 
