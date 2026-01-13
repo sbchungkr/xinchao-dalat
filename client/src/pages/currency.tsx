@@ -474,77 +474,74 @@ export default function Currency() {
                 <div className="w-6 h-6 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
               </div>
             ) : kimGiaHistoryData?.chartData && kimGiaHistoryData.chartData.length > 0 ? (
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">100달러 환전 시</h3>
-                  <ResponsiveContainer width="100%" height={140}>
-                    <LineChart data={kimGiaHistoryData.chartData}>
-                      <XAxis 
-                        dataKey="displayDate" 
-                        tick={{ fontSize: 10, fill: '#999' }}
-                        tickLine={false}
-                        axisLine={{ stroke: '#E0E0E0' }}
-                        interval="preserveStartEnd"
-                      />
-                      <YAxis 
-                        domain={['auto', 'auto']}
-                        tick={{ fontSize: 10, fill: '#999' }}
-                        tickLine={false}
-                        axisLine={{ stroke: '#E0E0E0' }}
-                        tickFormatter={(value) => `${(value/1000000).toFixed(1)}M`}
-                        width={45}
-                      />
-                      <Tooltip 
-                        contentStyle={{ backgroundColor: 'white', border: '1px solid #E0E0E0', borderRadius: '8px', fontSize: '12px' }}
-                        formatter={(value: number) => [`${value.toLocaleString()}동`, '100달러']}
-                        labelFormatter={(label) => label}
-                      />
-                      <Line 
-                        type="monotone" 
-                        dataKey="usdToVnd" 
-                        stroke="#4CAF50" 
-                        strokeWidth={2}
-                        dot={true}
-                        activeDot={{ r: 4, fill: '#4CAF50' }}
-                      />
-                    </LineChart>
-                  </ResponsiveContainer>
+              <div>
+                <div className="flex items-center justify-center gap-4 mb-3">
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#4CAF50' }} />
+                    <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">100달러</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#2196F3' }} />
+                    <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">5만원</span>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">5만원 환전 시</h3>
-                  <ResponsiveContainer width="100%" height={140}>
-                    <LineChart data={kimGiaHistoryData.chartData}>
-                      <XAxis 
-                        dataKey="displayDate" 
-                        tick={{ fontSize: 10, fill: '#999' }}
-                        tickLine={false}
-                        axisLine={{ stroke: '#E0E0E0' }}
-                        interval="preserveStartEnd"
-                      />
-                      <YAxis 
-                        domain={['auto', 'auto']}
-                        tick={{ fontSize: 10, fill: '#999' }}
-                        tickLine={false}
-                        axisLine={{ stroke: '#E0E0E0' }}
-                        tickFormatter={(value) => `${(value/1000).toFixed(0)}k`}
-                        width={45}
-                      />
-                      <Tooltip 
-                        contentStyle={{ backgroundColor: 'white', border: '1px solid #E0E0E0', borderRadius: '8px', fontSize: '12px' }}
-                        formatter={(value: number) => [`${value.toLocaleString()}동`, '5만원']}
-                        labelFormatter={(label) => label}
-                      />
-                      <Line 
-                        type="monotone" 
-                        dataKey="krwToVnd" 
-                        stroke="#2196F3" 
-                        strokeWidth={2}
-                        dot={true}
-                        activeDot={{ r: 4, fill: '#2196F3' }}
-                      />
-                    </LineChart>
-                  </ResponsiveContainer>
-                </div>
+                <ResponsiveContainer width="100%" height={220}>
+                  <LineChart data={kimGiaHistoryData.chartData}>
+                    <XAxis 
+                      dataKey="displayDate" 
+                      tick={{ fontSize: 10, fill: '#999' }}
+                      tickLine={false}
+                      axisLine={{ stroke: '#E0E0E0' }}
+                      interval="preserveStartEnd"
+                    />
+                    <YAxis 
+                      yAxisId="usd"
+                      orientation="left"
+                      domain={['auto', 'auto']}
+                      tick={{ fontSize: 10, fill: '#4CAF50' }}
+                      tickLine={false}
+                      axisLine={{ stroke: '#4CAF50' }}
+                      tickFormatter={(value) => `${(value/1000000).toFixed(1)}M`}
+                      width={45}
+                    />
+                    <YAxis 
+                      yAxisId="krw"
+                      orientation="right"
+                      domain={['auto', 'auto']}
+                      tick={{ fontSize: 10, fill: '#2196F3' }}
+                      tickLine={false}
+                      axisLine={{ stroke: '#2196F3' }}
+                      tickFormatter={(value) => `${(value/1000).toFixed(0)}k`}
+                      width={45}
+                    />
+                    <Tooltip 
+                      contentStyle={{ backgroundColor: 'white', border: '1px solid #E0E0E0', borderRadius: '8px', fontSize: '12px' }}
+                      formatter={(value: number, name: string) => [
+                        `${value.toLocaleString()}동`, 
+                        name === 'usdToVnd' ? '100달러' : '5만원'
+                      ]}
+                      labelFormatter={(label) => label}
+                    />
+                    <Line 
+                      yAxisId="usd"
+                      type="monotone" 
+                      dataKey="usdToVnd" 
+                      stroke="#4CAF50" 
+                      strokeWidth={2}
+                      dot={true}
+                      activeDot={{ r: 4, fill: '#4CAF50' }}
+                    />
+                    <Line 
+                      yAxisId="krw"
+                      type="monotone" 
+                      dataKey="krwToVnd" 
+                      stroke="#2196F3" 
+                      strokeWidth={2}
+                      dot={true}
+                      activeDot={{ r: 4, fill: '#2196F3' }}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
               </div>
             ) : (
               <div className="h-[300px] flex flex-col items-center justify-center text-[#999999]">
