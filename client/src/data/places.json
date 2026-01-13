@@ -3570,31 +3570,43 @@
       "subcategory": "korean-run",
       "rating": 4.8,
       "reviews": "450개 리뷰",
-      "description": "한국인 운영, 스쿠터/오토바이 렌탈 전문. 다낭 최대 규모의 한국인 오토바이 렌탈샵으로 안전하고 깨끗한 차량을 제공합니다. 무료 헬멧, 우비 제공 및 24시간 긴급 출동 서비스가 포함됩니다.",
-      "address": "68 Lê Quang Đạo, Mỹ An, Ngũ Hành Sơn, Đà Nẵng, Vietnam",
-      "mapUrl": "https://maps.google.com/?q=16.0489,108.2412",
-      "latitude": 16.0489,
-      "longitude": 108.2412,
+      "description": "다낭 최대 규모의 한국인 오토바이 렌탈샵입니다. 깨끗하게 관리된 스쿠터와 오토바이를 합리적인 가격에 렌탈할 수 있습니다. 무료 헬멧 2개, 우비 제공은 물론 24시간 긴급 출동 서비스까지 포함되어 안심하고 이용하실 수 있습니다. 호텔/공항 배달 및 픽업 서비스도 무료입니다.",
+      "address": "68 Lê Quang Đạo, Mỹ An, Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-123-4567",
-      "website": "https://jpmotors.vn",
       "hours": "매일 07:00 - 22:00",
+      "mapUrl": "https://maps.google.com/?q=16.0489,108.2412",
+      "website": "https://jpmotors.vn",
+      "services": ["한국인 운영", "24시간 긴급출동", "무료 헬멧/우비", "호텔 배달", "공항 픽업", "장기렌탈 할인"],
+      "menuTitle": "렌탈 요금표",
       "menu": [
-        {"name": "스쿠터 (반일)", "price": "150,000₫"},
-        {"name": "스쿠터 (1일)", "price": "200,000₫"},
-        {"name": "오토바이 125cc (1일)", "price": "250,000₫"},
-        {"name": "오토바이 150cc (1일)", "price": "300,000₫"},
-        {"name": "장기 렌탈 (1주)", "price": "1,200,000₫"},
-        {"name": "장기 렌탈 (1개월)", "price": "4,000,000₫"}
+        {"name": "스쿠터 (반일/4시간)", "price": "150,000 VND"},
+        {"name": "스쿠터 (1일)", "price": "200,000 VND"},
+        {"name": "오토바이 125cc (1일)", "price": "250,000 VND"},
+        {"name": "오토바이 150cc (1일)", "price": "300,000 VND"},
+        {"name": "장기 렌탈 (1주)", "price": "1,200,000 VND"},
+        {"name": "장기 렌탈 (1개월)", "price": "4,000,000 VND"}
       ],
-      "notices": [
-        "여권 또는 국제면허증 필수",
-        "보증금 200만동 (반환)",
-        "무료 헬멧 2개 제공",
-        "24시간 긴급 출동 서비스",
-        "차량 배달/픽업 무료"
+      "alerts": [
+        {
+          "id": "alert-57-1",
+          "type": "notice",
+          "title": "렌탈 시 필요 서류",
+          "message": "여권 또는 국제면허증 필수",
+          "details": "JP Motors 렌탈 안내\n\n필요 서류:\n• 여권 (사본 가능)\n• 국제면허증 (권장)\n\n보증금:\n• 200만동 (퇴실 시 전액 반환)\n• 여권 보관 대신 보증금 선택 가능\n\n포함 사항:\n• 무료 헬멧 2개\n• 우비 제공\n• 24시간 긴급 출동\n• 호텔/공항 배달 무료",
+          "isActive": true
+        },
+        {
+          "id": "alert-57-2",
+          "type": "discount",
+          "title": "장기 렌탈 할인",
+          "message": "1주 이상 렌탈 시 10% 할인",
+          "details": "장기 렌탈 할인 안내\n\n• 1주 렌탈: 10% 할인\n• 2주 렌탈: 15% 할인\n• 1개월 렌탈: 20% 할인\n• 3개월 이상: 별도 협의\n\n장기 체류자분들께 강력 추천!",
+          "isActive": true
+        }
       ],
       "kakaoUrl": "https://pf.kakao.com/jpmotors",
-      "grabUrl": "https://grab.com/vn/jpmotors"
+      "latitude": 16.0489,
+      "longitude": 108.2412
     },
     {
       "id": "58",
@@ -3657,9 +3669,39 @@
       "subcategory": "local",
       "rating": 4.3,
       "reviews": "120개 리뷰",
-      "description": "저렴한 로컬 오토바이 렌탈",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/localmotor"
+      "description": "현지인이 운영하는 저렴한 오토바이 렌탈샵입니다. 가격이 저렴하고 다양한 오토바이 종류를 보유하고 있습니다. 기본적인 영어 소통이 가능하며, 간단한 수리 서비스도 제공합니다. 현지 분위기 그대로 경험하고 싶은 분께 추천합니다.",
+      "address": "Nguyễn Văn Thoại, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-935-456-7890",
+      "hours": "06:00 - 21:00",
+      "mapUrl": "https://maps.app.goo.gl/localmotor",
+      "services": ["저렴한 가격", "다양한 차종", "현장 수리", "영어 가능", "현금 결제"],
+      "menuTitle": "렌탈 요금표",
+      "menu": [
+        {"name": "혼다 웨이브 (1일)", "price": "120,000 VND"},
+        {"name": "혼다 비전 (1일)", "price": "150,000 VND"},
+        {"name": "혼다 에어블레이드 (1일)", "price": "180,000 VND"},
+        {"name": "야마하 엑시터 (1일)", "price": "220,000 VND"},
+        {"name": "장기 렌탈 (1개월)", "price": "3,000,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-59-1",
+          "type": "notice",
+          "title": "렌탈 시 주의사항",
+          "message": "여권 원본 보관 또는 보증금 선택",
+          "details": "다낭 로컬 모토 렌탈 안내\n\n보증금 방식:\n• 여권 원본 보관 (일반적)\n• 현금 보증금 300만동 선택 가능\n\n포함 사항:\n• 헬멧 1개 제공\n• 간단한 수리 무료\n\n미포함:\n• 우비 (별도 구매)\n• 보험 (권장)\n\n※ 한국어 소통 어려울 수 있음",
+          "isActive": true
+        },
+        {
+          "id": "alert-59-2",
+          "type": "discount",
+          "title": "현금 결제 할인",
+          "message": "현금 결제 시 10% 할인",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0534,
+      "longitude": 108.2456
     }
   ],
   "koreanRestaurants": [
