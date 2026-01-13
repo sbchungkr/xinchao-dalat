@@ -685,7 +685,7 @@ export default function Currency() {
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">트래블 카드별 무료수수료 ATM/인출한도</h2>
           
           <div 
-            className="rounded-xl p-3 mb-2" 
+            className="rounded-xl p-3 mb-1" 
             style={{ backgroundColor: `${primaryColor}10` }}
             data-testid="travel-card-tip"
           >
@@ -739,7 +739,7 @@ export default function Currency() {
                   <tr key={idx} className="bg-white dark:bg-[#2A2C2E]">
                     <td className="border border-[#ccc] dark:border-[#555] p-1.5 font-medium">{row.bank}</td>
                     {row.values.map((val, i) => (
-                      <td key={i} className={`border border-[#ccc] dark:border-[#555] p-1.5 text-center ${val === 'O' ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-red-500 dark:text-red-400'}`}>
+                      <td key={i} className={`border border-[#ccc] dark:border-[#555] p-1.5 text-center text-base ${val === 'O' ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-red-500 dark:text-red-400'}`}>
                         {val}
                       </td>
                     ))}
