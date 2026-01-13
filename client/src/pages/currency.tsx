@@ -817,7 +817,7 @@ export default function Currency() {
                   >
                     <CreditCard className="w-3.5 h-3.5" style={{ color: primaryColor }} />
                   </div>
-                  <div className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight flex-1 whitespace-pre-line">{card.name}</div>
+                  <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight flex-1 whitespace-pre-line text-center">{card.name}</div>
                   <button
                     className="w-6 h-6 flex items-center justify-center border-none bg-transparent cursor-pointer flex-shrink-0"
                     onClick={(e) => {
