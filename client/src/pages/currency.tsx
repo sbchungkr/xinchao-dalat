@@ -158,15 +158,19 @@ export default function Currency() {
     }
   };
 
-  // Y축 눈금 값들 (비선형 스케일된 값)
-  const scaledTicks = [
-    toScaledY(500000),   // 0.5M
-    toScaledY(1000000),  // 1.0M
-    toScaledY(1500000),  // 1.5M
-    toScaledY(2000000),  // 2.0M
-    toScaledY(2500000),  // 2.5M
-    toScaledY(3000000),  // 3.0M
-  ];
+  // Y축 눈금 값들 (비선형 스케일된 값) - 직접 계산
+  // 0.5M → 0, 1.0M → 100, 1.5M → 120, 2.0M → 140, 2.5M → 160, 3.0M → 260
+  const scaledTicks = [0, 100, 120, 140, 160, 260];
+  
+  // 눈금 라벨 매핑
+  const tickLabels: Record<number, string> = {
+    0: '0.5M',
+    100: '1.0M',
+    120: '1.5M',
+    140: '2.0M',
+    160: '2.5M',
+    260: '3.0M',
+  };
 
   // 차트 데이터를 비선형 스케일로 변환
   const transformedChartData = kimGiaHistoryData?.chartData?.map(d => ({
@@ -534,7 +538,7 @@ export default function Currency() {
                       tick={{ fontSize: 10, fill: '#666' }}
                       tickLine={false}
                       axisLine={{ stroke: '#666' }}
-                      tickFormatter={(value) => `${(fromScaledY(value)/1000000).toFixed(1)}M`}
+                      tickFormatter={(value) => tickLabels[value] || `${(value/100).toFixed(1)}M`}
                       width={45}
                     />
                     <Tooltip 
