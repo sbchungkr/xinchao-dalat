@@ -432,9 +432,41 @@
       "subcategory": "seafood",
       "rating": 4.5,
       "reviews": "1.2천개 리뷰",
-      "description": "바다 전망과 함께하는 신선한 해산물",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example7"
+      "description": "바다 전망과 함께하는 신선한 해산물 레스토랑입니다. 미케비치 앞에 위치하여 석양을 보며 식사할 수 있으며, 매일 새벽 경매에서 직접 공수한 신선한 해산물을 제공합니다.",
+      "address": "Lô 3 Võ Nguyên Giáp, Phước Mỹ, Sơn Trà, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0512,108.2489",
+      "phone": "+84-236-393-8888",
+      "website": "https://haisanquan.vn",
+      "hours": "10:00 - 22:00",
+      "services": ["바다 전망", "신선한 해산물", "단체석", "주차 가능", "영어 메뉴"],
+      "menuTitle": "해산물 요리",
+      "menu": [
+        {"name": "킹크랩 (1kg)", "price": "1,800,000 VND"},
+        {"name": "랍스터 구이 (마리)", "price": "1,200,000 VND"},
+        {"name": "새우 버터구이 (6마리)", "price": "350,000 VND"},
+        {"name": "해산물 모둠 (2인)", "price": "800,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-7-1",
+          "type": "discount",
+          "title": "점심 특선 20% 할인",
+          "message": "평일 점심 11시-14시 방문 고객",
+          "details": "평일 점심 시간대 방문 고객에게 전 메뉴 20% 할인을 제공합니다.\n\n• 적용 시간: 월-금 11:00-14:00\n• 주말 및 공휴일 제외\n• 단체 예약(10인 이상) 별도 문의",
+          "isActive": true
+        },
+        {
+          "id": "alert-7-2",
+          "type": "event",
+          "title": "석양 디너 패키지",
+          "message": "로맨틱한 석양과 함께하는 특별 코스",
+          "details": "미케비치의 아름다운 석양을 보며 즐기는 프리미엄 해산물 코스!\n\n포함 메뉴 (2인 기준):\n• 랍스터 테르미도르\n• 킹프라운 그릴\n• 해산물 볶음밥\n• 와인 1병\n• 디저트\n\n가격: 2,500,000 VND (2인)\n사전 예약 필수",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/haisanquan",
+      "latitude": 16.0512,
+      "longitude": 108.2489
     },
     {
       "id": "8",
@@ -443,9 +475,40 @@
       "subcategory": "japanese",
       "rating": 4.6,
       "reviews": "450개 리뷰",
-      "description": "정통 일본 스시 및 사케 바",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example8"
+      "description": "정통 일본 스시 및 사케 바입니다. 도쿄에서 10년간 수련한 셰프가 직접 운영하며, 매일 공수되는 신선한 생선으로 오마카세 코스를 제공합니다.",
+      "address": "35 Trần Phú, Hải Châu, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0723,108.2198",
+      "phone": "+84-236-356-7890",
+      "website": "https://sushiharu.vn",
+      "hours": "11:30 - 14:00, 17:30 - 22:00 (월요일 휴무)",
+      "services": ["오마카세", "프라이빗룸", "사케 바", "예약 필수", "주차 가능"],
+      "menuTitle": "스시 & 사시미",
+      "menu": [
+        {"name": "런치 오마카세 (10pc)", "price": "650,000 VND"},
+        {"name": "디너 오마카세 (15pc)", "price": "1,200,000 VND"},
+        {"name": "프리미엄 오마카세", "price": "2,000,000 VND"},
+        {"name": "사시미 모둠 (2인)", "price": "800,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-8-1",
+          "type": "notice",
+          "title": "예약 필수 안내",
+          "message": "오마카세는 사전 예약제로 운영됩니다",
+          "details": "오마카세 코스는 신선한 재료 준비를 위해 최소 하루 전 예약이 필요합니다.\n\n예약 방법:\n• 카카오톡 문의\n• 전화 예약\n\n당일 예약은 자리 여유 시에만 가능합니다.",
+          "isActive": true
+        },
+        {
+          "id": "alert-8-2",
+          "type": "event",
+          "title": "신메뉴 출시: 와규 스시",
+          "message": "A5 등급 와규로 만든 프리미엄 스시",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/sushiharu",
+      "latitude": 16.0723,
+      "longitude": 108.2198
     },
     {
       "id": "9",
@@ -454,9 +517,31 @@
       "subcategory": "chinese",
       "rating": 4.4,
       "reviews": "320개 리뷰",
-      "description": "정통 중화요리 전문점",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example9"
+      "description": "정통 중화요리 전문점입니다. 베이징 오리구이를 비롯한 본토 중국 요리를 맛볼 수 있으며, 넓은 단체석과 개인실을 갖추고 있습니다.",
+      "address": "88 Nguyễn Văn Linh, Hải Châu, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0534,108.2134",
+      "phone": "+84-236-362-8888",
+      "hours": "11:00 - 22:00",
+      "services": ["단체석", "개인실", "주차 가능", "영어/중국어 메뉴", "테이크아웃"],
+      "menuTitle": "중화요리",
+      "menu": [
+        {"name": "베이징 오리구이 (통)", "price": "1,500,000 VND"},
+        {"name": "베이징 오리구이 (반)", "price": "800,000 VND"},
+        {"name": "딤섬 모둠 (8종)", "price": "450,000 VND"},
+        {"name": "마파두부", "price": "180,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-9-1",
+          "type": "discount",
+          "title": "단체 예약 10% 할인",
+          "message": "10인 이상 단체 예약 시 적용",
+          "details": "10인 이상 단체 예약 고객에게 10% 할인을 제공합니다.\n\n• 사전 예약 필수 (최소 2일 전)\n• 개인실 무료 이용\n• 메뉴 사전 협의 가능",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0534,
+      "longitude": 108.2134
     },
     {
       "id": "10",
@@ -465,9 +550,42 @@
       "subcategory": "western",
       "rating": 4.7,
       "reviews": "280개 리뷰",
-      "description": "프렌치 레스토랑, 와인 페어링",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example10"
+      "description": "프렌치 레스토랑, 와인 페어링 전문입니다. 프랑스에서 수입한 프리미엄 식재료와 와인으로 정통 프렌치 코스를 선보이며, 로맨틱한 분위기의 인테리어가 특징입니다.",
+      "address": "24 Trần Phú, Hải Châu, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0718,108.2203",
+      "phone": "+84-236-358-9999",
+      "website": "https://lamaison-danang.com",
+      "hours": "18:00 - 23:00 (일요일 휴무)",
+      "services": ["와인 페어링", "프라이빗룸", "기념일 이벤트", "발렛파킹", "드레스코드"],
+      "menuTitle": "프렌치 코스",
+      "menu": [
+        {"name": "런치 코스 (3코스)", "price": "850,000 VND"},
+        {"name": "디너 코스 (5코스)", "price": "1,500,000 VND"},
+        {"name": "셰프 테이스팅 (7코스)", "price": "2,500,000 VND"},
+        {"name": "와인 페어링 추가", "price": "800,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-10-1",
+          "type": "event",
+          "title": "기념일 스페셜 패키지",
+          "message": "생일, 결혼기념일 축하 이벤트",
+          "details": "소중한 기념일을 라 메종에서 특별하게!\n\n기념일 패키지 포함:\n• 셰프 테이스팅 코스 (2인)\n• 샴페인 1병\n• 기념일 케이크\n• 장미 꽃다발\n• 사진 촬영 서비스\n\n패키지 가격: 6,000,000 VND\n\n3일 전 예약 필수",
+          "linkLabel": "카카오톡 예약",
+          "linkUrl": "https://pf.kakao.com/lamaison",
+          "isActive": true
+        },
+        {
+          "id": "alert-10-2",
+          "type": "notice",
+          "title": "드레스코드 안내",
+          "message": "스마트 캐주얼 이상 착용 요청",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/lamaison",
+      "latitude": 16.0718,
+      "longitude": 108.2203
     },
     {
       "id": "11",
@@ -476,9 +594,41 @@
       "subcategory": "snack",
       "rating": 4.3,
       "reviews": "180개 리뷰",
-      "description": "한국 분식 전문점",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example11"
+      "description": "한국 분식 전문점입니다. 떡볶이, 순대, 튀김 등 정통 한국 분식을 다낭에서 맛볼 수 있습니다. 한국인이 직접 운영하여 본토 그대로의 맛을 재현합니다.",
+      "address": "42 An Thượng 4, Ngũ Hành Sơn, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0508,108.2467",
+      "phone": "+84-905-234-5678",
+      "hours": "11:00 - 21:00",
+      "services": ["한국인 운영", "배달 가능", "테이크아웃", "한국어 메뉴"],
+      "menuTitle": "분식 메뉴",
+      "menu": [
+        {"name": "떡볶이", "price": "75,000 VND"},
+        {"name": "순대", "price": "65,000 VND"},
+        {"name": "튀김 모둠", "price": "80,000 VND"},
+        {"name": "라볶이", "price": "90,000 VND"},
+        {"name": "김밥", "price": "60,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-11-1",
+          "type": "discount",
+          "title": "세트 메뉴 할인",
+          "message": "떡볶이+순대+튀김 세트 10% 할인",
+          "details": "인기 메뉴 3가지를 세트로 주문하시면 10% 할인!\n\n세트 구성:\n• 떡볶이 1인분\n• 순대 1인분\n• 튀김 모둠\n\n정가 220,000 VND → 세트가 198,000 VND",
+          "isActive": true
+        },
+        {
+          "id": "alert-11-2",
+          "type": "notice",
+          "title": "배달 서비스 오픈",
+          "message": "미케비치 주변 무료 배달",
+          "details": "미케비치 반경 3km 이내 무료 배달!\n\n• 최소 주문: 150,000 VND\n• 배달 시간: 30-45분\n• 카카오톡으로 주문 가능",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/kimddeoksoon",
+      "latitude": 16.0508,
+      "longitude": 108.2467
     },
     {
       "id": "12",
@@ -487,9 +637,41 @@
       "subcategory": "buffet",
       "rating": 4.5,
       "reviews": "520개 리뷰",
-      "description": "중식 뷔페, 다양한 메뉴",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example12"
+      "description": "중식 뷔페, 다양한 메뉴를 무제한으로 즐길 수 있습니다. 100가지 이상의 요리와 신선한 해산물, 디저트까지 모두 포함된 올인클루시브 뷔페입니다.",
+      "address": "120 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0589,108.2478",
+      "phone": "+84-236-396-8888",
+      "website": "https://bababuffet.vn",
+      "hours": "11:00 - 14:00, 18:00 - 21:30",
+      "services": ["뷔페", "해산물 무제한", "단체석", "어린이 메뉴", "주차 가능"],
+      "menuTitle": "뷔페 요금",
+      "menu": [
+        {"name": "런치 뷔페 (성인)", "price": "399,000 VND"},
+        {"name": "디너 뷔페 (성인)", "price": "499,000 VND"},
+        {"name": "어린이 (4-10세)", "price": "199,000 VND"},
+        {"name": "프리미엄 뷔페 (랍스터 포함)", "price": "699,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-12-1",
+          "type": "discount",
+          "title": "평일 런치 30% 할인",
+          "message": "월-금 점심 시간 특별 프로모션",
+          "details": "평일 점심 시간대 뷔페 30% 할인!\n\n• 적용 시간: 월-금 11:00-14:00\n• 성인 기준: 399,000 → 279,300 VND\n• 주말 및 공휴일 제외\n• 사전 예약 시 추가 음료 서비스",
+          "isActive": true
+        },
+        {
+          "id": "alert-12-2",
+          "type": "event",
+          "title": "생일자 무료 식사",
+          "message": "생일 당일 방문 시 본인 무료",
+          "details": "생일 당일 방문하시면 생일자 식사 무료!\n\n조건:\n• 생일 당일 방문\n• 신분증 확인 필요\n• 동반 3인 이상 시 적용\n• 프리미엄 뷔페 제외",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/bababuffet",
+      "latitude": 16.0589,
+      "longitude": 108.2478
     },
     {
       "id": "13",
@@ -498,9 +680,41 @@
       "subcategory": "michelin",
       "rating": 4.9,
       "reviews": "890개 리뷰",
-      "description": "미슐랭 스타 레스토랑",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example13"
+      "description": "미슐랭 스타 레스토랑입니다. 베트남 전통 요리를 현대적으로 재해석한 파인다이닝을 선보이며, 베트남 최고의 셰프가 직접 요리합니다.",
+      "address": "5 Bạch Đằng, Hải Châu, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0701,108.2245",
+      "phone": "+84-236-351-8888",
+      "website": "https://michelin-vietnam.com",
+      "hours": "18:00 - 22:00 (월, 화 휴무)",
+      "services": ["미슐랭 스타", "파인다이닝", "와인 셀러", "프라이빗룸", "발렛파킹"],
+      "menuTitle": "테이스팅 메뉴",
+      "menu": [
+        {"name": "시그니처 코스 (7코스)", "price": "3,500,000 VND"},
+        {"name": "프리미엄 코스 (10코스)", "price": "5,500,000 VND"},
+        {"name": "와인 페어링", "price": "1,500,000 VND"},
+        {"name": "프리미엄 와인 페어링", "price": "3,000,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-13-1",
+          "type": "notice",
+          "title": "예약 필수",
+          "message": "최소 1주일 전 예약을 권장합니다",
+          "details": "미슐랭 레스토랑 특성상 좌석이 제한되어 있습니다.\n\n예약 안내:\n• 최소 1주일 전 예약 권장\n• 카카오톡 또는 전화 예약\n• 노쇼 시 보증금 환불 불가\n• 드레스코드: 세미포멀 이상",
+          "isActive": true
+        },
+        {
+          "id": "alert-13-2",
+          "type": "event",
+          "title": "셰프 테이블 오픈",
+          "message": "셰프와 직접 소통하는 프리미엄 경험",
+          "details": "주방 내 셰프 테이블에서 특별한 미식 경험을!\n\n• 최대 6인 착석\n• 셰프 직접 설명 및 서빙\n• 오프 메뉴 특별 요리 제공\n• 가격: 1인 8,000,000 VND\n\n한 달 전 예약 필수",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/michelinvn",
+      "latitude": 16.0701,
+      "longitude": 108.2245
     },
     {
       "id": "14",
@@ -509,9 +723,41 @@
       "subcategory": "vietnam-tourist",
       "rating": 4.4,
       "reviews": "980개 리뷰",
-      "description": "우아한 분위기의 정통 베트남 요리",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example14"
+      "description": "우아한 분위기의 정통 베트남 요리 레스토랑입니다. 관광객들에게 인기 있는 레스토랑으로, 깔끔한 인테리어와 위생적인 환경에서 베트남 전통 요리를 즐길 수 있습니다.",
+      "address": "16 Bạch Đằng, Hải Châu, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0695,108.2238",
+      "phone": "+84-236-356-1234",
+      "website": "https://madamlan.vn",
+      "hours": "10:00 - 22:00",
+      "services": ["영어 메뉴", "관광객 추천", "단체석", "에어컨", "깔끔한 화장실"],
+      "menuTitle": "베트남 정통 요리",
+      "menu": [
+        {"name": "쌀국수 (Phở)", "price": "85,000 VND"},
+        {"name": "분짜 (Bún Chả)", "price": "95,000 VND"},
+        {"name": "반미 (Bánh Mì)", "price": "45,000 VND"},
+        {"name": "스프링롤 모둠", "price": "120,000 VND"},
+        {"name": "까오러우 (Cao Lầu)", "price": "90,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-14-1",
+          "type": "notice",
+          "title": "관광객 추천 맛집",
+          "message": "TripAdvisor 4.5점, 한국인 리뷰 다수",
+          "details": "다낭 방문 한국인 관광객들이 가장 많이 찾는 베트남 음식점!\n\n추천 포인트:\n• 깔끔한 환경과 위생\n• 한국인 입맛에 맞는 맛 조절\n• 영어/한국어 메뉴판\n• 친절한 서비스",
+          "isActive": true
+        },
+        {
+          "id": "alert-14-2",
+          "type": "discount",
+          "title": "음료 무료 서비스",
+          "message": "15만동 이상 주문 시 음료 1잔 무료",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/madamlan",
+      "latitude": 16.0695,
+      "longitude": 108.2238
     },
     {
       "id": "15",
@@ -520,9 +766,38 @@
       "subcategory": "vietnam-local",
       "rating": 4.6,
       "reviews": "650개 리뷰",
-      "description": "현지인 맛집, 정통 반미",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example15"
+      "description": "현지인 맛집, 정통 반미 전문점입니다. 1980년부터 3대째 이어온 반미 명가로, 현지인들이 줄 서서 먹는 진정한 로컬 맛집입니다.",
+      "address": "216 Hoàng Diệu, Hải Châu, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0745,108.2156",
+      "phone": "+84-905-678-1234",
+      "hours": "06:00 - 15:00 (재료 소진 시 조기 마감)",
+      "services": ["현지인 맛집", "저렴한 가격", "테이크아웃 전문", "40년 전통"],
+      "menuTitle": "반미 & 현지 음식",
+      "menu": [
+        {"name": "반미 클래식", "price": "25,000 VND"},
+        {"name": "반미 스페셜 (에그)", "price": "35,000 VND"},
+        {"name": "반미 파테", "price": "30,000 VND"},
+        {"name": "쌀국수 (Phở)", "price": "40,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-15-1",
+          "type": "notice",
+          "title": "조기 마감 주의",
+          "message": "인기 메뉴는 오전 중 품절될 수 있습니다",
+          "details": "반미푸옹은 매일 한정 수량만 판매합니다.\n\n• 오전 10시 이전 방문 권장\n• 주말은 더 일찍 마감\n• 반미 클래식이 가장 먼저 품절\n\n현지인처럼 아침에 방문하세요!",
+          "isActive": true
+        },
+        {
+          "id": "alert-15-2",
+          "type": "event",
+          "title": "3대째 이어온 비법",
+          "message": "1980년 창업, 다낭 반미의 원조",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0745,
+      "longitude": 108.2156
     },
     {
       "id": "16",
