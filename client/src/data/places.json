@@ -1315,6 +1315,7 @@
           "isActive": true
         }
       ],
+      "kakaoUrl": "https://pf.kakao.com/danangbarberspa",
       "latitude": 16.0578,
       "longitude": 108.2501
     },
@@ -1347,6 +1348,7 @@
           "isActive": true
         }
       ],
+      "kakaoUrl": "https://pf.kakao.com/munmunbarber",
       "latitude": 16.0589,
       "longitude": 108.2512
     },
