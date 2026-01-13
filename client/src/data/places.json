@@ -2383,44 +2383,212 @@
     },
     {
       "id": "38",
-      "name": "BRG 다낭 골프클럽",
+      "name": "레전드 다낭 골프 리조트",
       "category": "golf",
       "subcategory": "course",
-      "rating": 4.8,
-      "reviews": "650개 리뷰",
-      "description": "다낭 대표 18홀 챔피언십 골프장입니다. 니클라우스 디자인의 세계적인 수준의 코스로, 아름다운 해안 경관과 함께 라운딩을 즐길 수 있습니다. 프로샵, 레스토랑, 라커룸 등 최고급 시설을 갖추고 있습니다.",
+      "rating": 4.9,
+      "reviews": "1,250개 리뷰",
+      "description": "다낭 최고급 골프 리조트입니다. 그렉 노먼과 잭 니클라우스가 설계한 2개의 월드클래스 코스(노먼코스 AB, 니클라우스코스 CD)를 보유하고 있습니다. 오션뷰 링크스 스타일의 아름다운 경관과 최상급 시설을 자랑합니다. 다낭 시내에서 약 20분 거리입니다.",
       "address": "Hòa Hải, Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-236-395-8111",
-      "hours": "06:00 - 18:00",
-      "mapUrl": "https://maps.app.goo.gl/brgdanang",
-      "website": "https://bfrggolf.com/danang",
-      "services": ["18홀", "니클라우스 디자인", "캐디 포함", "카트 포함", "프로샵", "레스토랑"],
-      "menuTitle": "그린피 요금",
+      "hours": "06:00 - 18:30 (티오프 06:00-12:30)",
+      "mapUrl": "https://maps.app.goo.gl/legenddanang",
+      "website": "https://legenddananggolf.com",
+      "services": ["36홀 (2코스)", "그렉 노먼 설계", "니클라우스 설계", "캐디 포함", "카트 포함", "프로샵", "레스토랑", "라커룸"],
+      "menuTitle": "그린피 요금 (캐디+카트 포함)",
       "menu": [
-        {"name": "평일 (18홀)", "price": "2,800,000 VND"},
-        {"name": "주말/공휴일 (18홀)", "price": "3,500,000 VND"},
-        {"name": "트와일라잇 (14시 이후)", "price": "1,800,000 VND"},
-        {"name": "캐디피 (별도)", "price": "450,000 VND"}
+        {"name": "노먼코스 평일 (18홀)", "price": "2,950,000 VND"},
+        {"name": "노먼코스 주말 (18홀)", "price": "3,550,000 VND"},
+        {"name": "니클라우스코스 평일 (18홀)", "price": "3,250,000 VND"},
+        {"name": "니클라우스코스 주말 (18홀)", "price": "3,850,000 VND"},
+        {"name": "캐디팁 (권장)", "price": "450,000 - 500,000 VND"}
       ],
       "alerts": [
         {
           "id": "alert-38-1",
           "type": "discount",
-          "title": "얼리버드 할인",
-          "message": "7시 이전 티오프 시 20% 할인",
-          "details": "얼리버드 특가!\n\n• 티오프 시간: 06:00-07:00\n• 할인율: 그린피 20%\n• 사전 예약 필수\n\n아침 일찍 시원한 라운딩을 즐기세요!",
+          "title": "얼리버드 20% 할인",
+          "message": "06:00-07:00 티오프 시 그린피 20% 할인",
+          "details": "얼리버드 특가!\n\n• 티오프 시간: 06:00-07:00\n• 할인율: 그린피 20%\n• 사전 예약 필수\n• 두 코스 모두 적용\n\n아침 일찍 시원한 라운딩을 즐기세요!",
           "isActive": true
         },
         {
           "id": "alert-38-2",
           "type": "event",
-          "title": "숙박 패키지",
-          "message": "인근 호텔 연계 골프 패키지 가능",
+          "title": "숙박+골프 패키지",
+          "message": "리조트 숙박 시 그린피 할인",
           "isActive": true
         }
       ],
+      "kakaoUrl": "https://pf.kakao.com/legenddanang",
       "latitude": 16.0234,
       "longitude": 108.2345
+    },
+    {
+      "id": "208",
+      "name": "몽고메리 링크스 골프클럽",
+      "category": "golf",
+      "subcategory": "course",
+      "rating": 4.8,
+      "reviews": "980개 리뷰",
+      "description": "콜린 몽고메리가 설계한 링크스 스타일의 챔피언십 골프장입니다. 2010년, 2011년 베트남 최고의 골프장으로 선정되었으며, 다수의 벙커와 강한 해풍으로 중상급 난이도를 자랑합니다. 다낭 시내에서 약 25분 거리에 위치합니다.",
+      "address": "Điện Ngọc, Điện Bàn, Quảng Nam",
+      "phone": "+84-235-394-1111",
+      "hours": "06:00 - 18:00 (티오프 06:00-12:30)",
+      "mapUrl": "https://maps.app.goo.gl/montgomerilinks",
+      "website": "https://montgomerielinks.com",
+      "services": ["18홀", "콜린 몽고메리 설계", "링크스 스타일", "캐디 포함", "카트 포함", "프로샵", "레스토랑", "연습장"],
+      "menuTitle": "그린피 요금 (캐디+카트 포함)",
+      "menu": [
+        {"name": "평일 (18홀)", "price": "2,950,000 VND"},
+        {"name": "주말/공휴일 (18홀)", "price": "3,550,000 VND"},
+        {"name": "트와일라잇 (14시 이후)", "price": "1,800,000 VND"},
+        {"name": "캐디팁 (권장)", "price": "400,000 - 500,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-208-1",
+          "type": "notice",
+          "title": "강한 해풍 주의",
+          "message": "오후 시간대 해풍이 강해집니다",
+          "details": "링크스 스타일 코스 특성상 해풍이 강합니다.\n\n• 추천 티오프: 오전 시간대\n• 바람막이 점퍼 준비\n• 클럽 선택에 유의\n\n중상급 골퍼에게 도전적인 라운딩!",
+          "isActive": true
+        },
+        {
+          "id": "alert-208-2",
+          "type": "discount",
+          "title": "연습장 라운딩 할인",
+          "message": "당일 라운딩 예약 시 연습볼 50% 할인",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/montgomery",
+      "latitude": 15.9234,
+      "longitude": 108.2567
+    },
+    {
+      "id": "209",
+      "name": "바나힐 골프클럽",
+      "category": "golf",
+      "subcategory": "course",
+      "rating": 4.7,
+      "reviews": "720개 리뷰",
+      "description": "루크 도널드가 설계한 산악 계곡 코스의 골프장입니다. 바나힐 관광지 인근에 위치하여 골프와 관광을 함께 즐길 수 있습니다. 평일과 주말 그린피가 동일하며, 야간 골프도 가능한 것이 특징입니다. 다낭 시내에서 약 30분 거리입니다.",
+      "address": "Hòa Ninh, Hòa Vang, Đà Nẵng",
+      "phone": "+84-236-392-6666",
+      "hours": "06:00 - 21:00 (야간 골프 가능)",
+      "mapUrl": "https://maps.app.goo.gl/banahillsgolf",
+      "website": "https://banahillsgolf.com",
+      "services": ["18홀", "루크 도널드 설계", "산악 코스", "야간 골프", "캐디 포함", "카트 포함", "바나힐 인접"],
+      "menuTitle": "그린피 요금 (캐디+카트 포함)",
+      "menu": [
+        {"name": "주중/주말 동일 (18홀)", "price": "2,950,000 VND"},
+        {"name": "야간 골프 (9홀)", "price": "1,800,000 VND"},
+        {"name": "야간 골프 (18홀)", "price": "3,200,000 VND"},
+        {"name": "캐디팁 (권장)", "price": "400,000 - 500,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-209-1",
+          "type": "event",
+          "title": "평일=주말 동일 요금",
+          "message": "주말 추가 요금 없이 라운딩 가능!",
+          "isActive": true
+        },
+        {
+          "id": "alert-209-2",
+          "type": "notice",
+          "title": "야간 골프 운영",
+          "message": "조명 시설 완비, 저녁 라운딩 가능",
+          "details": "야간 골프 안내\n\n• 조명 시설 완비\n• 9홀/18홀 선택 가능\n• 시원한 저녁 라운딩\n• 사전 예약 필수\n\n낮에는 바나힐 관광, 저녁에는 골프!",
+          "isActive": true
+        }
+      ],
+      "latitude": 15.9956,
+      "longitude": 107.9945
+    },
+    {
+      "id": "210",
+      "name": "빈펄 남호이안 골프클럽",
+      "category": "golf",
+      "subcategory": "course",
+      "rating": 4.6,
+      "reviews": "560개 리뷰",
+      "description": "2018년에 오픈한 빈펄 리조트 내 골프장입니다. 평지 코스로 중급 난이도이며, 페어웨이와 그린 관리가 우수합니다. 빈펄랜드 테마파크, 사파리와 함께 가족 여행객에게 인기가 높습니다. 다낭 시내에서 약 60분 거리입니다.",
+      "address": "Bình Minh, Thăng Bình, Quảng Nam",
+      "phone": "+84-235-367-9999",
+      "hours": "06:00 - 18:00 (티오프 06:00-12:30)",
+      "mapUrl": "https://maps.app.goo.gl/vinpearlhoian",
+      "website": "https://vinpearl.com/golf",
+      "services": ["18홀", "평지 코스", "중급 난이도", "캐디 포함", "카트 포함", "빈펄랜드 인접", "사파리 인접"],
+      "menuTitle": "그린피 요금 (캐디+카트 포함)",
+      "menu": [
+        {"name": "평일 (18홀)", "price": "2,950,000 VND"},
+        {"name": "주말/공휴일 (18홀)", "price": "3,550,000 VND"},
+        {"name": "트와일라잇 (14시 이후)", "price": "1,600,000 VND"},
+        {"name": "캐디팁 (권장)", "price": "400,000 - 500,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-210-1",
+          "type": "discount",
+          "title": "빈펄 투숙객 할인",
+          "message": "빈펄 리조트 투숙 시 30% 할인",
+          "details": "빈펄 리조트 투숙객 혜택!\n\n• 그린피 30% 할인\n• 빈펄랜드 무료 입장\n• 사파리 할인\n• 셔틀버스 무료\n\n골프+리조트+테마파크 올인원!",
+          "isActive": true
+        },
+        {
+          "id": "alert-210-2",
+          "type": "event",
+          "title": "가족 패키지",
+          "message": "골프+빈펄랜드+사파리 패키지 할인",
+          "isActive": true
+        }
+      ],
+      "latitude": 15.8234,
+      "longitude": 108.3567
+    },
+    {
+      "id": "211",
+      "name": "호이아나 쇼어스 골프클럽",
+      "category": "golf",
+      "subcategory": "course",
+      "rating": 4.9,
+      "reviews": "450개 리뷰",
+      "description": "다낭/호이안 지역에서 최고 품질과 최신 시설을 자랑하는 프리미엄 골프장입니다. 대형 복합 리조트 내에 위치하며, 빠르게 예약이 마감될 정도로 인기가 높습니다. 다낭 시내에서 약 60분 거리이지만 그만한 가치가 있는 코스입니다.",
+      "address": "Duy Xuyên, Quảng Nam",
+      "phone": "+84-235-362-8888",
+      "hours": "06:00 - 18:00 (티오프 06:00-12:30)",
+      "mapUrl": "https://maps.app.goo.gl/hoianashores",
+      "website": "https://hoianashoresgolf.com",
+      "services": ["18홀", "프리미엄 시설", "복합 리조트", "캐디 포함", "카트 포함", "카지노 리조트 인접"],
+      "menuTitle": "그린피 요금 (캐디+카트 포함)",
+      "menu": [
+        {"name": "평일 (18홀)", "price": "3,600,000 VND"},
+        {"name": "주말/공휴일 (18홀)", "price": "4,200,000 VND"},
+        {"name": "트와일라잇 (14시 이후)", "price": "2,200,000 VND"},
+        {"name": "캐디팁 (권장)", "price": "450,000 - 500,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-211-1",
+          "type": "notice",
+          "title": "조기 예약 필수",
+          "message": "인기 코스로 조기 마감됩니다",
+          "details": "호이아나 쇼어스 예약 안내\n\n• 최소 1주일 전 예약 권장\n• 주말/공휴일 조기 마감\n• 온라인 사전 예약 필수\n\n다낭 지역 최고 품질의 코스!",
+          "isActive": true
+        },
+        {
+          "id": "alert-211-2",
+          "type": "event",
+          "title": "리조트 패키지",
+          "message": "호이아나 리조트 숙박+골프 패키지 가능",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/hoianashores",
+      "latitude": 15.8567,
+      "longitude": 108.3234
     },
     {
       "id": "200",
