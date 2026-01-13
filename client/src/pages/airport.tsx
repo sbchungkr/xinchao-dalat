@@ -5,6 +5,7 @@ import { useTheme } from "@/components/theme-provider";
 import { useSearch } from "wouter";
 import grabImage from "@assets/Grab_1768319780437.webp";
 import usimImage from "@assets/stock_images/sim_card_usim_mobile_3cdf4356.jpg";
+import immigrationImage from "@assets/stock_images/airport_immigration__ec31dde7.jpg";
 
 export default function Airport() {
   const { primaryColor } = useTheme();
@@ -46,7 +47,7 @@ export default function Airport() {
   ];
 
   const sections = [
-    { id: 'immigration', icon: ClipboardCheck, name: '입국수속', image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400&h=300&fit=crop' },
+    { id: 'immigration', icon: ClipboardCheck, name: '입국수속', image: immigrationImage },
     { id: 'usim', icon: Smartphone, name: '유심', image: usimImage },
     { id: 'exchange', icon: Banknote, name: '공항환전/ATM', image: 'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=400&h=300&fit=crop' },
     { id: 'transport', icon: Car, name: '시내 이동방법', image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&h=300&fit=crop' },
