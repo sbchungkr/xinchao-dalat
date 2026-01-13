@@ -685,7 +685,7 @@ export default function Currency() {
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">트래블 카드별 무료수수료 ATM/인출한도</h2>
           
           <div 
-            className="rounded-xl p-3 mb-4" 
+            className="rounded-xl p-3 mb-2" 
             style={{ backgroundColor: `${primaryColor}10` }}
             data-testid="travel-card-tip"
           >
