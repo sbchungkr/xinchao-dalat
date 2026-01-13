@@ -763,8 +763,8 @@ export default function MyList() {
                       >
                         {item.type === 'custom' ? (
                           <div className="relative w-full h-20 flex items-center justify-center" style={{ backgroundColor: `${CATEGORY_CONFIG.custom.color}15` }}>
-                            <span className="text-lg font-bold" style={{ color: CATEGORY_CONFIG.custom.color }}>
-                              {item.category || '장소'}
+                            <span className="text-sm font-bold text-center px-2 line-clamp-2" style={{ color: CATEGORY_CONFIG.custom.color }}>
+                              {item.name || '장소'}
                             </span>
                           </div>
                         ) : imageUrl && (
@@ -782,9 +782,11 @@ export default function MyList() {
                         <div className="p-2">
                           <div className="flex items-start justify-between gap-1">
                             <div className="flex-1 min-w-0">
-                              <h3 className="font-medium text-xs text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
-                                {displayName}
-                              </h3>
+                              {item.type !== 'custom' && (
+                                <h3 className="font-medium text-xs text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
+                                  {displayName}
+                                </h3>
+                              )}
                               {item.category && !isRestaurantType && !isPremiumCommunity && (
                                 <Badge variant="secondary" className="text-[9px] mt-1">
                                   {item.category}
