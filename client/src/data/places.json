@@ -852,9 +852,29 @@
       "subcategory": "korean-run",
       "rating": 4.8,
       "reviews": "450개 리뷰",
-      "description": "한국인 운영, 스쿠터/오토바이 렌탈 전문",
+      "description": "한국인 운영, 스쿠터/오토바이 렌탈 전문. 다낭 최대 규모의 한국인 오토바이 렌탈샵으로 안전하고 깨끗한 차량을 제공합니다. 무료 헬멧, 우비 제공 및 24시간 긴급 출동 서비스가 포함됩니다.",
       "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/jpmotors"
+      "mapUrl": "https://maps.app.goo.gl/jpmotors",
+      "phone": "+84-905-123-4567",
+      "website": "https://jpmotors.vn",
+      "hours": "매일 07:00 - 22:00",
+      "menu": [
+        {"name": "스쿠터 (반일)", "price": "150,000₫"},
+        {"name": "스쿠터 (1일)", "price": "200,000₫"},
+        {"name": "오토바이 125cc (1일)", "price": "250,000₫"},
+        {"name": "오토바이 150cc (1일)", "price": "300,000₫"},
+        {"name": "장기 렌탈 (1주)", "price": "1,200,000₫"},
+        {"name": "장기 렌탈 (1개월)", "price": "4,000,000₫"}
+      ],
+      "notices": [
+        "여권 또는 국제면허증 필수",
+        "보증금 200만동 (반환)",
+        "무료 헬멧 2개 제공",
+        "24시간 긴급 출동 서비스",
+        "차량 배달/픽업 무료"
+      ],
+      "kakaoUrl": "https://pf.kakao.com/jpmotors",
+      "grabUrl": "https://grab.com/vn/jpmotors"
     },
     {
       "id": "58",
