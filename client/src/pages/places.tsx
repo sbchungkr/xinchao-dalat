@@ -188,7 +188,7 @@ export default function Places() {
             <img 
               src={place.images?.[0] || SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
               alt={place.name}
-              className="w-full aspect-video object-cover"
+              className="w-full aspect-[16/7] object-cover"
             />
             <button
               onClick={onClose}
@@ -210,7 +210,7 @@ export default function Places() {
           
           <div className="p-4 space-y-4">
             <div>
-              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{place.name}</h2>
+              <h2 className="text-2xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{place.name}</h2>
               <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1">{place.description}</p>
             </div>
             
@@ -367,9 +367,6 @@ export default function Places() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                     <div className="absolute bottom-2 left-2 right-2">
                       <h3 className="font-bold text-white text-sm">{category.name}</h3>
-                      <p className="text-xs text-white/80">
-                        {hasSubcategories ? `${category.subcategories.length}개 세부` : `${count}개 업소`}
-                      </p>
                     </div>
                   </div>
                 </button>
