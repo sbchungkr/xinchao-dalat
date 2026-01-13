@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Building2, Heart, MapPin, ChevronDown, ChevronRight, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, ExternalLink, Bike, Phone, Globe, Clock, X, MessageSquare, Car } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Building2, Heart, MapPin, ChevronRight, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, ExternalLink, Bike, Phone, Globe, Clock, X, MessageSquare, Car, Eye } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
@@ -88,9 +88,11 @@ export default function Places() {
   const { primaryColor } = useTheme();
   const [favorites, setFavorites] = useState<string[]>([]);
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
-  const [selectedSubcategory, setSelectedSubcategory] = useState<{categoryId: string, subcategoryId: string} | null>(null);
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>("전체");
   const [selectedKoreanSubcat, setSelectedKoreanSubcat] = useState<string>("전체");
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+  const [hoveredCard, setHoveredCard] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const categories = placesData.categories as Category[];
   const places = placesData.places as Place[];
@@ -140,28 +142,31 @@ export default function Places() {
   const toggleCategory = (categoryId: string) => {
     if (expandedCategory === categoryId) {
       setExpandedCategory(null);
-      setSelectedSubcategory(null);
+      setSelectedSubcategory("전체");
     } else {
       setExpandedCategory(categoryId);
-      setSelectedSubcategory(null);
+      setSelectedSubcategory("전체");
+      setSelectedKoreanSubcat("전체");
     }
   };
 
-  const selectSubcategory = (categoryId: string, subcategoryId: string) => {
-    setSelectedSubcategory({ categoryId, subcategoryId });
-    setSelectedKoreanSubcat("전체");
+  const getCurrentCategory = () => {
+    return categories.find(c => c.id === expandedCategory);
   };
 
   const getFilteredPlaces = () => {
-    if (!selectedSubcategory) return [];
+    if (!expandedCategory) return [];
     
-    if (selectedSubcategory.categoryId === "restaurant" && selectedSubcategory.subcategoryId === "korean") {
-      return [];
+    const category = getCurrentCategory();
+    if (!category) return [];
+
+    if (selectedSubcategory === "전체") {
+      return places.filter(p => p.category === expandedCategory);
     }
     
     return places.filter(p => 
-      p.category === selectedSubcategory.categoryId && 
-      p.subcategory === selectedSubcategory.subcategoryId
+      p.category === expandedCategory && 
+      p.subcategory === selectedSubcategory
     );
   };
 
@@ -316,40 +321,32 @@ export default function Places() {
     );
   };
 
-  const isKoreanRestaurantSelected = selectedSubcategory?.categoryId === "restaurant" && selectedSubcategory?.subcategoryId === "korean";
-
+  const isKoreanRestaurantSelected = expandedCategory === "restaurant" && selectedSubcategory === "korean";
   const filteredPlaces = getFilteredPlaces();
   const filteredKoreanRestaurants = isKoreanRestaurantSelected ? getFilteredKoreanRestaurants() : [];
+  const currentCategory = getCurrentCategory();
 
-  const getCategoryCount = (categoryId: string) => {
-    if (categoryId === "imitation") {
-      return places.filter(p => p.category === categoryId).length;
+  const getPlacesCount = () => {
+    if (!expandedCategory) return 0;
+    if (isKoreanRestaurantSelected) {
+      return filteredKoreanRestaurants.length;
     }
-    return places.filter(p => p.category === categoryId).length;
-  };
-
-  const getSubcategoryCount = (categoryId: string, subcategoryId: string) => {
-    if (categoryId === "restaurant" && subcategoryId === "korean") {
-      return koreanRestaurants.length;
-    }
-    return places.filter(p => p.category === categoryId && p.subcategory === subcategoryId).length;
+    return filteredPlaces.length;
   };
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader 
         title="추천 업소"
-        subtitle={`${categories.length}개 카테고리`}
+        subtitle={expandedCategory && currentCategory ? `${getPlacesCount()}곳` : `${categories.length}개 카테고리`}
         icon={Building2}
       />
 
       <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
-        {!expandedCategory && !selectedSubcategory && (
+        {!expandedCategory && (
           <div className="grid grid-cols-2 gap-3">
             {categories.map((category) => {
               const IconComponent = CATEGORY_ICONS[category.icon] || Building2;
-              const hasSubcategories = category.subcategories && category.subcategories.length > 0;
-              const count = getCategoryCount(category.id);
 
               return (
                 <button
@@ -378,10 +375,13 @@ export default function Places() {
           </div>
         )}
 
-        {expandedCategory && !selectedSubcategory && (
+        {expandedCategory && currentCategory && (
           <div>
             <button
-              onClick={() => setExpandedCategory(null)}
+              onClick={() => {
+                setExpandedCategory(null);
+                setSelectedSubcategory("전체");
+              }}
               className="flex items-center gap-2 text-sm text-[#666666] dark:text-[#BBBBBB] mb-4 hover:text-[#1A1A1A] dark:hover:text-white transition-colors"
               data-testid="button-back-categories"
             >
@@ -390,132 +390,196 @@ export default function Places() {
             </button>
             
             <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
-              {categories.find(c => c.id === expandedCategory)?.name}
+              {currentCategory.name}
             </h2>
             
-            {(() => {
-              const category = categories.find(c => c.id === expandedCategory);
-              if (!category) return null;
-              
-              const hasSubcategories = category.subcategories && category.subcategories.length > 0;
-              
-              if (hasSubcategories) {
-                return (
-                  <div className="grid grid-cols-2 gap-3">
-                    {category.subcategories.map((sub) => {
-                      const subCount = getSubcategoryCount(category.id, sub.id);
-                      
-                      return (
-                        <button
-                          key={sub.id}
-                          onClick={() => selectSubcategory(category.id, sub.id)}
-                          className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow text-left"
-                          data-testid={`subcategory-${category.id}-${sub.id}`}
-                        >
-                          <h4 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{sub.name}</h4>
-                          <p className="text-xs text-[#999999]">{subCount}개 업소</p>
-                        </button>
-                      );
-                    })}
-                  </div>
-                );
-              } else {
-                const categoryPlaces = places.filter(p => p.category === category.id);
-                return (
-                  <div className="grid grid-cols-2 gap-3">
-                    {categoryPlaces.map((place) => (
-                      <div
-                        key={place.id}
-                        onClick={() => setSelectedPlace(place)}
-                        className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-shadow"
-                        data-testid={`place-card-${place.id}`}
-                      >
-                        <div className="aspect-[4/3] relative">
-                          <img 
-                            src={SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
-                            alt={place.name}
-                            className="w-full h-full object-cover"
-                          />
-                          <button
-                            onClick={(e) => toggleFavorite(e, place.id, place.name, place.category)}
-                            className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center bg-black/50 backdrop-blur-sm"
-                            data-testid={`button-favorite-${place.id}`}
-                          >
-                            <Heart 
-                              className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
-                            />
-                          </button>
-                        </div>
-                        <div className="p-3">
-                          <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate mb-1">{place.name}</h3>
-                          <p className="text-xs text-[#999999] line-clamp-1 mb-2">{place.description}</p>
-                          <button
-                            onClick={(e) => { e.stopPropagation(); openMap(place.mapUrl); }}
-                            className="w-full py-2 rounded-lg text-xs font-medium text-white flex items-center justify-center gap-1"
-                            style={{ backgroundColor: primaryColor }}
-                            data-testid={`button-map-${place.id}`}
-                          >
-                            <MapPin className="w-3 h-3" />
-                            지도보기
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                );
-              }
-            })()}
-          </div>
-        )}
+            {currentCategory.subcategories && currentCategory.subcategories.length > 0 && (
+              <div 
+                ref={scrollRef}
+                className="overflow-x-auto mb-4 -mx-4 px-4 scrollbar-hide"
+              >
+                <div className="flex flex-wrap gap-2 max-w-full" style={{ maxHeight: '76px' }}>
+                  <button
+                    onClick={() => {
+                      setSelectedSubcategory("전체");
+                      setSelectedKoreanSubcat("전체");
+                    }}
+                    className="px-3 py-1.5 rounded-full text-sm font-medium transition-all whitespace-nowrap"
+                    style={{
+                      backgroundColor: selectedSubcategory === "전체" ? primaryColor : '#F0F0F0',
+                      color: selectedSubcategory === "전체" ? '#FFFFFF' : '#666666',
+                    }}
+                    data-testid="filter-all"
+                  >
+                    전체
+                  </button>
+                  {currentCategory.subcategories.map((sub) => (
+                    <button
+                      key={sub.id}
+                      onClick={() => {
+                        setSelectedSubcategory(sub.id);
+                        if (sub.id === "korean") {
+                          setSelectedKoreanSubcat("전체");
+                        }
+                      }}
+                      className="px-3 py-1.5 rounded-full text-sm font-medium transition-all whitespace-nowrap"
+                      style={{
+                        backgroundColor: selectedSubcategory === sub.id ? primaryColor : '#F0F0F0',
+                        color: selectedSubcategory === sub.id ? '#FFFFFF' : '#666666',
+                      }}
+                      data-testid={`filter-${sub.id}`}
+                    >
+                      {sub.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
-        {selectedSubcategory && !isKoreanRestaurantSelected && (
-          <div>
-            <button
-              onClick={() => setSelectedSubcategory(null)}
-              className="flex items-center gap-2 text-sm text-[#666666] dark:text-[#BBBBBB] mb-4 hover:text-[#1A1A1A] dark:hover:text-white transition-colors"
-              data-testid="button-back-subcategories"
-            >
-              <ChevronRight className="w-4 h-4 rotate-180" />
-              {categories.find(c => c.id === selectedSubcategory.categoryId)?.name}
-            </button>
-            
-            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
-              {categories.find(c => c.id === selectedSubcategory.categoryId)?.subcategories.find(s => s.id === selectedSubcategory.subcategoryId)?.name}
-            </h2>
-            
-            {filteredPlaces.length > 0 ? (
+            {isKoreanRestaurantSelected && (
+              <div className="overflow-x-auto mb-4 -mx-4 px-4 scrollbar-hide">
+                <div className="flex gap-1.5 w-max">
+                  {koreanRestaurantCategories.map((cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => setSelectedKoreanSubcat(cat)}
+                      className="px-3 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap border"
+                      style={{
+                        backgroundColor: selectedKoreanSubcat === cat ? `${primaryColor}20` : 'transparent',
+                        borderColor: selectedKoreanSubcat === cat ? primaryColor : '#E0E0E0',
+                        color: selectedKoreanSubcat === cat ? primaryColor : '#666666',
+                      }}
+                      data-testid={`korean-filter-${cat}`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {!isKoreanRestaurantSelected && filteredPlaces.length > 0 && (
               <div className="grid grid-cols-2 gap-3">
                 {filteredPlaces.map((place) => (
                   <div
                     key={place.id}
-                    onClick={() => setSelectedPlace(place)}
-                    className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-shadow"
+                    className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
+                    onMouseEnter={() => setHoveredCard(place.id)}
+                    onMouseLeave={() => setHoveredCard(null)}
                     data-testid={`place-card-${place.id}`}
                   >
-                    <div className="aspect-[4/3] relative">
+                    <div className="aspect-[3/2] relative">
                       <img 
-                        src={SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
+                        src={place.images?.[0] || SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
                         alt={place.name}
                         className="w-full h-full object-cover"
                       />
                       <button
                         onClick={(e) => toggleFavorite(e, place.id, place.name, place.category)}
-                        className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center bg-black/50 backdrop-blur-sm"
+                        className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center bg-black/50"
                         data-testid={`button-favorite-${place.id}`}
                       >
                         <Heart 
-                          className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
+                          className="w-5 h-5" 
+                          fill={favorites.includes(place.id) ? "#FF6B6B" : "none"}
+                          stroke={favorites.includes(place.id) ? "#FF6B6B" : "white"}
                         />
                       </button>
+                      {hoveredCard === place.id && (
+                        <div className="absolute inset-0 bg-black/30 flex items-center justify-center transition-opacity">
+                          <button
+                            onClick={() => setSelectedPlace(place)}
+                            className="px-4 py-2 rounded-full text-sm font-medium text-white flex items-center gap-1.5"
+                            style={{ backgroundColor: primaryColor }}
+                            data-testid={`button-detail-${place.id}`}
+                          >
+                            <Eye className="w-4 h-4" />
+                            상세보기
+                          </button>
+                        </div>
+                      )}
                     </div>
                     <div className="p-3">
                       <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate mb-1">{place.name}</h3>
-                      <p className="text-xs text-[#999999] line-clamp-1 mb-2">{place.description}</p>
+                      <p className="text-xs text-[#999999]">
+                        {currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || place.subcategory}
+                      </p>
+                    </div>
+                    <div className="px-3 pb-3">
                       <button
-                        onClick={(e) => { e.stopPropagation(); openMap(place.mapUrl); }}
+                        onClick={() => setSelectedPlace(place)}
                         className="w-full py-2 rounded-lg text-xs font-medium text-white flex items-center justify-center gap-1"
                         style={{ backgroundColor: primaryColor }}
-                        data-testid={`button-map-${place.id}`}
+                        data-testid={`button-view-${place.id}`}
+                      >
+                        <Eye className="w-3 h-3" />
+                        상세보기
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {isKoreanRestaurantSelected && filteredKoreanRestaurants.length > 0 && (
+              <div className="grid grid-cols-2 gap-3">
+                {filteredKoreanRestaurants.map((restaurant, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
+                    onMouseEnter={() => setHoveredCard(`korean-${idx}`)}
+                    onMouseLeave={() => setHoveredCard(null)}
+                    data-testid={`korean-restaurant-${idx}`}
+                  >
+                    <div className="aspect-[3/2] relative">
+                      <img 
+                        src={SAMPLE_IMAGES["restaurant"]}
+                        alt={restaurant.name}
+                        className="w-full h-full object-cover"
+                      />
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleFavorite(e, `korean-${idx}`, restaurant.name, "restaurant");
+                        }}
+                        className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center bg-black/50"
+                        data-testid={`button-favorite-korean-${idx}`}
+                      >
+                        <Heart 
+                          className="w-5 h-5" 
+                          fill={favorites.includes(`korean-${idx}`) ? "#FF6B6B" : "none"}
+                          stroke={favorites.includes(`korean-${idx}`) ? "#FF6B6B" : "white"}
+                        />
+                      </button>
+                      {restaurant.badge && (
+                        <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#FF6B6B] text-white text-[10px] font-medium">
+                          {restaurant.badge}
+                        </div>
+                      )}
+                      {hoveredCard === `korean-${idx}` && (
+                        <div className="absolute inset-0 bg-black/30 flex items-center justify-center transition-opacity">
+                          <button
+                            onClick={() => openMap(restaurant.mapUrl)}
+                            className="px-4 py-2 rounded-full text-sm font-medium text-white flex items-center gap-1.5"
+                            style={{ backgroundColor: primaryColor }}
+                            data-testid={`button-map-korean-${idx}`}
+                          >
+                            <MapPin className="w-4 h-4" />
+                            지도보기
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                    <div className="p-3">
+                      <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate mb-1">{restaurant.name}</h3>
+                      <p className="text-xs text-[#999999]">{restaurant.category}</p>
+                    </div>
+                    <div className="px-3 pb-3">
+                      <button
+                        onClick={() => openMap(restaurant.mapUrl)}
+                        className="w-full py-2 rounded-lg text-xs font-medium text-white flex items-center justify-center gap-1"
+                        style={{ backgroundColor: primaryColor }}
+                        data-testid={`button-view-korean-${idx}`}
                       >
                         <MapPin className="w-3 h-3" />
                         지도보기
@@ -524,7 +588,9 @@ export default function Places() {
                   </div>
                 ))}
               </div>
-            ) : (
+            )}
+
+            {!isKoreanRestaurantSelected && filteredPlaces.length === 0 && (
               <div className="text-center py-12">
                 <Building2 className="w-12 h-12 mx-auto text-[#CCCCCC] mb-3" />
                 <p className="text-[#999999]">등록된 업소가 없습니다</p>
@@ -532,79 +598,6 @@ export default function Places() {
             )}
           </div>
         )}
-
-        {isKoreanRestaurantSelected && (
-          <div>
-            <button
-              onClick={() => setSelectedSubcategory(null)}
-              className="flex items-center gap-2 text-sm text-[#666666] dark:text-[#BBBBBB] mb-4 hover:text-[#1A1A1A] dark:hover:text-white transition-colors"
-              data-testid="button-back-korean"
-            >
-              <ChevronRight className="w-4 h-4 rotate-180" />
-              식당
-            </button>
-            
-            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
-              다낭 한식 맛집 리스트
-            </h2>
-            
-            <div className="overflow-x-auto mb-4 -mx-4 px-4">
-              <div className="flex gap-1.5 w-max">
-                {koreanRestaurantCategories.map((cat) => (
-                  <button
-                    key={cat}
-                    onClick={() => setSelectedKoreanSubcat(cat)}
-                    className="px-3 py-1.5 rounded-full text-sm font-medium transition-all whitespace-nowrap"
-                    style={{
-                      backgroundColor: selectedKoreanSubcat === cat ? primaryColor : '#F0F0F0',
-                      color: selectedKoreanSubcat === cat ? '#FFFFFF' : '#666666',
-                    }}
-                    data-testid={`korean-filter-${cat}`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              {filteredKoreanRestaurants.map((restaurant, idx) => (
-                <div
-                  key={idx}
-                  onClick={() => openMap(restaurant.mapUrl)}
-                  className="bg-white dark:bg-[#2A2C2E] rounded-xl p-3.5 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
-                  data-testid={`korean-restaurant-${idx}`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-0.5">
-                        <h4 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-sm">{restaurant.name}</h4>
-                        {restaurant.badge && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#FF6B6B] text-white">
-                            {restaurant.badge}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-[#999999]">{restaurant.menu}</p>
-                    </div>
-                    <div className="flex items-center gap-2 ml-3">
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-[#F5F5F5] dark:bg-[#444444] text-[#666666] dark:text-[#BBBBBB]">
-                        {restaurant.category}
-                      </span>
-                      <div 
-                        className="w-8 h-8 rounded-full flex items-center justify-center"
-                        style={{ backgroundColor: `${primaryColor}15` }}
-                      >
-                        <ExternalLink className="w-4 h-4" style={{ color: primaryColor }} />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
       </main>
       
       {selectedPlace && (
