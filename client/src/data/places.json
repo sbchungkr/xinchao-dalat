@@ -802,47 +802,627 @@
     },
     {
       "id": "16",
-      "name": "K-바버샵",
+      "name": "서울이발관",
       "category": "barbershop",
       "subcategory": "men-package",
-      "rating": 4.5,
-      "reviews": "150개 리뷰",
-      "description": "남성 전문 헤어 + 스킨케어 패키지",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example16"
+      "rating": 4.6,
+      "reviews": "280개 리뷰",
+      "description": "한시장 인근 한국인 운영 이발관입니다. 정통 한국식 남성 컷과 면도, 스킨케어까지 원스톱으로 제공합니다. 숙련된 한국인 원장이 직접 시술하며, 편안한 분위기에서 한국 스타일의 서비스를 받을 수 있습니다.",
+      "address": "한시장 인근, Hải Châu, Đà Nẵng",
+      "phone": "+84-905-100-1001",
+      "hours": "09:00 - 20:00",
+      "mapUrl": "https://maps.app.goo.gl/8wpuEZRYuHfX1PK78",
+      "services": ["한국인 원장", "남성 전문", "면도", "스킨케어", "한국어 가능"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "150,000 VND"},
+        {"name": "컷 + 면도", "price": "220,000 VND"},
+        {"name": "컷 + 스킨케어", "price": "280,000 VND"},
+        {"name": "풀패키지 (컷+면도+스킨케어)", "price": "350,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-16-1",
+          "type": "discount",
+          "title": "첫 방문 20% 할인",
+          "message": "신규 고객 대상 첫 컷 할인",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/seoulbarber",
+      "latitude": 16.0678,
+      "longitude": 108.2201
     },
     {
       "id": "17",
-      "name": "유니섹스 헤어살롱",
+      "name": "다낭이발관 아지트",
       "category": "barbershop",
-      "subcategory": "unisex",
-      "rating": 4.4,
-      "reviews": "220개 리뷰",
-      "description": "남녀공용 헤어 스타일링",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example17"
+      "subcategory": "men-package",
+      "rating": 4.5,
+      "reviews": "195개 리뷰",
+      "description": "한시장 근처 아늑한 분위기의 남성 전문 이발관입니다. 한국식 컷과 펌, 스킨케어를 제공하며 편안한 휴식 공간도 마련되어 있습니다.",
+      "address": "한시장 인근, Hải Châu, Đà Nẵng",
+      "phone": "+84-905-100-1002",
+      "hours": "09:30 - 20:30",
+      "mapUrl": "https://maps.app.goo.gl/FXUbvvjDrXgeKfLU8",
+      "services": ["남성 전문", "펌", "스킨케어", "휴식 공간"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "140,000 VND"},
+        {"name": "남성 펌", "price": "350,000 VND"},
+        {"name": "컷 + 면도", "price": "200,000 VND"},
+        {"name": "프리미엄 패키지", "price": "400,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-17-1",
+          "type": "event",
+          "title": "평일 오전 할인",
+          "message": "평일 12시 이전 방문 시 10% 할인",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0682,
+      "longitude": 108.2198
     },
     {
       "id": "18",
-      "name": "로컬 바버",
+      "name": "부산이발관 한시장점 원조",
       "category": "barbershop",
-      "subcategory": "local",
-      "rating": 4.2,
-      "reviews": "80개 리뷰",
-      "description": "합리적인 가격의 로컬 이발관",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example18"
+      "subcategory": "men-package",
+      "rating": 4.7,
+      "reviews": "320개 리뷰",
+      "description": "다낭 한시장 부산이발관의 원조 본점입니다. 부산 스타일의 깔끔한 커트와 세심한 면도 서비스로 유명합니다. 한국인 손님들에게 가장 인기 있는 이발관 중 하나입니다.",
+      "address": "한시장, Hải Châu, Đà Nẵng",
+      "phone": "+84-905-100-1003",
+      "hours": "08:30 - 21:00",
+      "mapUrl": "https://maps.app.goo.gl/B4GZuxCt97vs9Ang9",
+      "services": ["원조 본점", "부산 스타일", "면도 전문", "한국어 가능"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "130,000 VND"},
+        {"name": "컷 + 면도", "price": "180,000 VND"},
+        {"name": "컷 + 샴푸", "price": "160,000 VND"},
+        {"name": "풀패키지", "price": "300,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-18-1",
+          "type": "notice",
+          "title": "한시장 원조 부산이발관",
+          "message": "다낭 최초 한국인 이발관입니다",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/busanbarber",
+      "latitude": 16.0689,
+      "longitude": 108.2189
     },
     {
       "id": "19",
-      "name": "퀵 커트",
+      "name": "다낭 부산이발관&뷰스파(본점)",
       "category": "barbershop",
-      "subcategory": "haircut-only",
-      "rating": 4.1,
-      "reviews": "100개 리뷰",
-      "description": "빠른 이발 전문, 예약 불필요",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example19"
+      "subcategory": "men-package",
+      "rating": 4.8,
+      "reviews": "450개 리뷰",
+      "description": "부산이발관과 뷰스파가 결합된 프리미엄 남성 케어샵입니다. 이발은 물론 마사지, 스킨케어까지 한 곳에서 받을 수 있어 인기가 높습니다. 넓고 쾌적한 시설이 자랑입니다.",
+      "address": "한시장, Hải Châu, Đà Nẵng",
+      "phone": "+84-905-100-1004",
+      "hours": "09:00 - 22:00",
+      "mapUrl": "https://maps.app.goo.gl/hVf1RXabGMk7rPbJ9",
+      "services": ["이발+스파", "마사지", "스킨케어", "프리미엄 시설", "한국어 가능"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "150,000 VND"},
+        {"name": "컷 + 스파 (60분)", "price": "400,000 VND"},
+        {"name": "컷 + 페이셜", "price": "300,000 VND"},
+        {"name": "VIP 풀패키지", "price": "600,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-19-1",
+          "type": "discount",
+          "title": "스파 이용 시 컷 50% 할인",
+          "message": "스파 60분 이상 이용 시 커트 반값!",
+          "details": "뷰스파 60분 이상 이용 고객께 커트 50% 할인 혜택을 드립니다.\n\n• 적용 메뉴: 전 스파 메뉴\n• 할인 적용: 남성 컷 75,000 VND\n• 예약 필수",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/busanviewspa",
+      "latitude": 16.0675,
+      "longitude": 108.2195
+    },
+    {
+      "id": "100",
+      "name": "다낭 88이발관&네일",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.4,
+      "reviews": "165개 리뷰",
+      "description": "이발과 네일 서비스를 함께 제공하는 복합 샵입니다. 남성 컷은 물론 발마사지와 네일케어까지 한 번에 받을 수 있어 편리합니다.",
+      "address": "한시장, Hải Châu, Đà Nẵng",
+      "phone": "+84-905-100-1005",
+      "hours": "09:00 - 21:00",
+      "mapUrl": "https://maps.app.goo.gl/T5VJb9ZSeb6Ce4XB7",
+      "services": ["이발", "네일", "발마사지", "복합 서비스"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "120,000 VND"},
+        {"name": "컷 + 네일케어", "price": "200,000 VND"},
+        {"name": "컷 + 발마사지", "price": "220,000 VND"},
+        {"name": "올인원 패키지", "price": "300,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-100-1",
+          "type": "event",
+          "title": "커플 방문 시 할인",
+          "message": "커플 동반 시 네일 20% 할인",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0680,
+      "longitude": 108.2203
+    },
+    {
+      "id": "101",
+      "name": "스파필드 네일&이발소",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.5,
+      "reviews": "210개 리뷰",
+      "description": "스파, 네일, 이발을 모두 즐길 수 있는 종합 뷰티샵입니다. 넓은 공간에서 여유롭게 서비스를 받을 수 있으며, 친절한 스태프가 자랑입니다.",
+      "address": "한시장, Hải Châu, Đà Nẵng",
+      "phone": "+84-905-100-1006",
+      "hours": "09:00 - 21:30",
+      "mapUrl": "https://maps.app.goo.gl/zQJYFGCBs19VEDhv5",
+      "services": ["스파", "네일", "이발", "종합 뷰티"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "130,000 VND"},
+        {"name": "컷 + 네일", "price": "210,000 VND"},
+        {"name": "컷 + 스파 마사지", "price": "350,000 VND"},
+        {"name": "프리미엄 패키지", "price": "450,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-101-1",
+          "type": "discount",
+          "title": "오후 타임 할인",
+          "message": "14:00-17:00 방문 시 전 메뉴 10% 할인",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0685,
+      "longitude": 108.2207
+    },
+    {
+      "id": "102",
+      "name": "부산이발관 1호점",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.6,
+      "reviews": "290개 리뷰",
+      "description": "부산이발관 체인의 1호점입니다. 오랜 노하우를 바탕으로 깔끔하고 세련된 남성 스타일을 제안합니다. 단골 고객이 많은 검증된 이발관입니다.",
+      "address": "한시장, Hải Châu, Đà Nẵng",
+      "phone": "+84-905-100-1007",
+      "hours": "08:30 - 20:30",
+      "mapUrl": "https://maps.app.goo.gl/VDsbXupHYrbN3KZp7",
+      "services": ["1호점", "단골 추천", "남성 전문", "한국어 가능"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "140,000 VND"},
+        {"name": "컷 + 면도", "price": "190,000 VND"},
+        {"name": "컷 + 샴푸 + 마사지", "price": "250,000 VND"},
+        {"name": "VIP 패키지", "price": "350,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-102-1",
+          "type": "notice",
+          "title": "예약 필수",
+          "message": "인기가 많아 사전 예약을 권장합니다",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/busan1ho",
+      "latitude": 16.0672,
+      "longitude": 108.2192
+    },
+    {
+      "id": "103",
+      "name": "다낭 황제 이발관",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.7,
+      "reviews": "340개 리뷰",
+      "description": "황제처럼 대접받는 프리미엄 남성 이발관입니다. 고급스러운 인테리어와 VIP 서비스로 특별한 경험을 선사합니다. 웰컴 음료와 함께 여유로운 시간을 보내세요.",
+      "address": "한시장, Hải Châu, Đà Nẵng",
+      "phone": "+84-905-100-1008",
+      "hours": "09:00 - 21:00",
+      "mapUrl": "https://maps.app.goo.gl/RgA2McKEHDq7XeMdA",
+      "services": ["VIP 서비스", "프리미엄", "웰컴 음료", "고급 인테리어"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "180,000 VND"},
+        {"name": "황제 컷 (음료+스낵)", "price": "250,000 VND"},
+        {"name": "황제 풀패키지", "price": "500,000 VND"},
+        {"name": "VIP 스페셜", "price": "700,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-103-1",
+          "type": "event",
+          "title": "황제 체험 이벤트",
+          "message": "첫 방문 시 웰컴 드링크 & 스낵 무료",
+          "details": "다낭 황제 이발관의 첫 방문 고객께 특별 환영 서비스를 제공합니다.\n\n• 웰컴 드링크 (커피/주스 선택)\n• 프리미엄 스낵\n• 핫타올 서비스\n\n예약 시 '첫 방문' 언급해주세요!",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/hwangje",
+      "latitude": 16.0670,
+      "longitude": 108.2188
+    },
+    {
+      "id": "104",
+      "name": "다낭 퀸즈네일&이발소",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.4,
+      "reviews": "175개 리뷰",
+      "description": "네일과 이발을 함께 제공하는 복합 뷰티샵입니다. 여성 네일 서비스와 남성 이발을 동시에 받을 수 있어 커플 방문에 좋습니다.",
+      "address": "한시장, Hải Châu, Đà Nẵng",
+      "phone": "+84-905-100-1009",
+      "hours": "09:30 - 21:00",
+      "mapUrl": "https://maps.app.goo.gl/pP1nD58r5eoCKuzF8",
+      "services": ["네일", "이발", "커플 추천", "복합 서비스"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "130,000 VND"},
+        {"name": "컷 + 손톱 케어", "price": "180,000 VND"},
+        {"name": "컷 + 발 마사지", "price": "230,000 VND"},
+        {"name": "커플 패키지", "price": "400,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-104-1",
+          "type": "discount",
+          "title": "커플 할인",
+          "message": "커플 동반 시 총 금액 15% 할인",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0677,
+      "longitude": 108.2205
+    },
+    {
+      "id": "105",
+      "name": "하루스파 이발관&네일",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.5,
+      "reviews": "225개 리뷰",
+      "description": "하루의 피로를 풀 수 있는 스파와 이발, 네일 서비스를 제공합니다. 편안한 분위기에서 힐링하며 케어받을 수 있는 공간입니다.",
+      "address": "한시장, Hải Châu, Đà Nẵng",
+      "phone": "+84-905-100-1010",
+      "hours": "10:00 - 22:00",
+      "mapUrl": "https://maps.app.goo.gl/zQJYFGCBs19VEDhv5",
+      "services": ["스파", "이발", "네일", "힐링 공간"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "135,000 VND"},
+        {"name": "컷 + 두피 마사지", "price": "200,000 VND"},
+        {"name": "컷 + 바디 마사지 (60분)", "price": "400,000 VND"},
+        {"name": "하루 힐링 패키지", "price": "550,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-105-1",
+          "type": "event",
+          "title": "저녁 타임 특가",
+          "message": "19시 이후 마사지 20% 할인",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/haruspa",
+      "latitude": 16.0683,
+      "longitude": 108.2210
+    },
+    {
+      "id": "106",
+      "name": "다낭 제일 이발관",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.6,
+      "reviews": "260개 리뷰",
+      "description": "팜반동 지역 대표 한국인 이발관입니다. '제일'이라는 이름처럼 최고의 서비스를 목표로 합니다. 숙련된 기술과 친절한 서비스가 특징입니다.",
+      "address": "Phạm Văn Đồng, Sơn Trà, Đà Nẵng",
+      "phone": "+84-905-200-2001",
+      "hours": "09:00 - 20:30",
+      "mapUrl": "https://maps.app.goo.gl/JrRJ5V2rkQH8eVtp7",
+      "services": ["한국인 운영", "남성 전문", "면도", "한국어 가능"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "140,000 VND"},
+        {"name": "컷 + 면도", "price": "200,000 VND"},
+        {"name": "컷 + 스킨케어", "price": "270,000 VND"},
+        {"name": "제일 풀패키지", "price": "380,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-106-1",
+          "type": "discount",
+          "title": "단골 고객 할인",
+          "message": "5회 방문 시 다음 컷 무료!",
+          "details": "제일 이발관 단골 고객 혜택!\n\n• 5회 방문 시: 컷 1회 무료\n• 10회 방문 시: 풀패키지 50% 할인\n\n방문 시 스탬프를 찍어드립니다.",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/jeil",
+      "latitude": 16.0534,
+      "longitude": 108.2456
+    },
+    {
+      "id": "107",
+      "name": "다낭 고향 이발관",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.5,
+      "reviews": "195개 리뷰",
+      "description": "고향에 온 듯 편안한 분위기의 이발관입니다. 정감 있는 서비스와 합리적인 가격으로 다낭 장기 체류자들에게 인기가 높습니다.",
+      "address": "Phạm Văn Đồng, Sơn Trà, Đà Nẵng",
+      "phone": "+84-905-200-2002",
+      "hours": "09:00 - 20:00",
+      "mapUrl": "https://maps.app.goo.gl/mGpWcEXkAK5ggeDk7",
+      "services": ["편안한 분위기", "합리적 가격", "장기체류 추천"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "120,000 VND"},
+        {"name": "컷 + 면도", "price": "170,000 VND"},
+        {"name": "컷 + 샴푸", "price": "150,000 VND"},
+        {"name": "고향 패키지", "price": "280,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-107-1",
+          "type": "notice",
+          "title": "장기 체류자 환영",
+          "message": "월정액 회원권 문의 가능",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0545,
+      "longitude": 108.2467
+    },
+    {
+      "id": "108",
+      "name": "보스이발소&Boss spa",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.7,
+      "reviews": "310개 리뷰",
+      "description": "보스처럼 멋진 스타일을 완성해주는 프리미엄 이발관입니다. 이발과 스파 서비스를 함께 제공하며, 세련된 인테리어가 특징입니다.",
+      "address": "Phạm Văn Đồng, Sơn Trà, Đà Nẵng",
+      "phone": "+84-905-200-2003",
+      "hours": "09:00 - 21:30",
+      "mapUrl": "https://maps.app.goo.gl/iWTiV9HxehYnh1wQ9",
+      "services": ["프리미엄", "이발+스파", "세련된 인테리어", "한국어 가능"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "160,000 VND"},
+        {"name": "보스 컷 (음료 포함)", "price": "220,000 VND"},
+        {"name": "컷 + 스파 마사지", "price": "400,000 VND"},
+        {"name": "보스 VIP 패키지", "price": "600,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-108-1",
+          "type": "event",
+          "title": "보스 데이 이벤트",
+          "message": "매주 목요일 스파 30% 할인",
+          "details": "매주 목요일 '보스 데이'!\n\n• 전 스파 메뉴 30% 할인\n• 웰컴 드링크 무료\n• 사전 예약 필수\n\n카카오톡으로 예약해주세요.",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/bossspa",
+      "latitude": 16.0556,
+      "longitude": 108.2478
+    },
+    {
+      "id": "109",
+      "name": "크라운 이발관",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.5,
+      "reviews": "235개 리뷰",
+      "description": "왕관처럼 품격 있는 서비스를 제공하는 이발관입니다. 세심한 컨설팅과 정성스러운 시술로 최고의 헤어스타일을 완성합니다.",
+      "address": "Phạm Văn Đồng, Sơn Trà, Đà Nẵng",
+      "phone": "+84-905-200-2004",
+      "hours": "09:30 - 20:30",
+      "mapUrl": "https://maps.app.goo.gl/mSz6hBUQHVMQCrVJ9",
+      "services": ["스타일 컨설팅", "정성 시술", "품격 서비스"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "150,000 VND"},
+        {"name": "컷 + 스타일링", "price": "200,000 VND"},
+        {"name": "컷 + 두피케어", "price": "280,000 VND"},
+        {"name": "크라운 패키지", "price": "400,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-109-1",
+          "type": "discount",
+          "title": "재방문 할인",
+          "message": "재방문 시 10% 할인 쿠폰 증정",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0567,
+      "longitude": 108.2489
+    },
+    {
+      "id": "110",
+      "name": "다낭 이발관 & 스파",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.4,
+      "reviews": "180개 리뷰",
+      "description": "다낭의 대표 이발관과 스파를 결합한 복합 샵입니다. 이발 후 마사지로 피로를 풀 수 있어 여행자들에게 인기입니다.",
+      "address": "Phạm Văn Đồng, Sơn Trà, Đà Nẵng",
+      "phone": "+84-905-200-2005",
+      "hours": "09:00 - 21:00",
+      "mapUrl": "https://maps.app.goo.gl/WiFJCSA3Gn9SjpbZ9",
+      "services": ["이발", "스파", "마사지", "여행자 추천"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "130,000 VND"},
+        {"name": "컷 + 어깨 마사지", "price": "200,000 VND"},
+        {"name": "컷 + 전신 마사지 (60분)", "price": "380,000 VND"},
+        {"name": "여행자 힐링 패키지", "price": "500,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-110-1",
+          "type": "event",
+          "title": "여행자 특가",
+          "message": "호텔 키 제시 시 마사지 20% 할인",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0578,
+      "longitude": 108.2501
+    },
+    {
+      "id": "111",
+      "name": "문문이발관&네일",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.3,
+      "reviews": "145개 리뷰",
+      "description": "친근한 분위기의 이발관 겸 네일샵입니다. 합리적인 가격에 꼼꼼한 서비스를 제공하며, 예약 없이도 방문 가능합니다.",
+      "address": "Phạm Văn Đồng, Sơn Trà, Đà Nẵng",
+      "phone": "+84-905-200-2006",
+      "hours": "09:00 - 20:00",
+      "mapUrl": "https://maps.app.goo.gl/MnCfN7LYrwQXsUDT8",
+      "services": ["이발", "네일", "합리적 가격", "워크인 가능"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "110,000 VND"},
+        {"name": "컷 + 네일케어", "price": "170,000 VND"},
+        {"name": "컷 + 면도", "price": "160,000 VND"},
+        {"name": "올케어 패키지", "price": "250,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-111-1",
+          "type": "notice",
+          "title": "예약 없이 방문 OK",
+          "message": "워크인 고객 환영합니다",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0589,
+      "longitude": 108.2512
+    },
+    {
+      "id": "112",
+      "name": "다낭 하늘이발관",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.6,
+      "reviews": "275개 리뷰",
+      "description": "하늘 아래 가장 깔끔한 컷을 추구하는 이발관입니다. 트렌디한 스타일부터 클래식 컷까지 다양한 스타일을 소화합니다.",
+      "address": "Phạm Văn Đồng, Sơn Trà, Đà Nẵng",
+      "phone": "+84-905-200-2007",
+      "hours": "08:30 - 20:00",
+      "mapUrl": "https://maps.app.goo.gl/LBmC9n1BvYUk71Wd6",
+      "services": ["트렌디 스타일", "클래식 컷", "한국인 원장"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "140,000 VND"},
+        {"name": "트렌디 컷 (스타일링)", "price": "180,000 VND"},
+        {"name": "컷 + 면도 + 샴푸", "price": "230,000 VND"},
+        {"name": "하늘 프리미엄", "price": "350,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-112-1",
+          "type": "discount",
+          "title": "아침 일찍 할인",
+          "message": "오전 10시 이전 방문 시 15% 할인",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/haneul",
+      "latitude": 16.0601,
+      "longitude": 108.2523
+    },
+    {
+      "id": "113",
+      "name": "낙원 이발관",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.5,
+      "reviews": "220개 리뷰",
+      "description": "안트엉 해변 근처에 위치한 낙원 같은 이발관입니다. 이발 후 해변 산책까지 즐길 수 있는 최고의 위치를 자랑합니다.",
+      "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-300-3001",
+      "hours": "09:00 - 21:00",
+      "mapUrl": "https://maps.app.goo.gl/ibRkcRwZFrT2VD4eA",
+      "services": ["해변 인근", "여유로운 분위기", "남성 전문"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "145,000 VND"},
+        {"name": "컷 + 면도", "price": "200,000 VND"},
+        {"name": "컷 + 두피마사지", "price": "250,000 VND"},
+        {"name": "낙원 힐링 패키지", "price": "380,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-113-1",
+          "type": "event",
+          "title": "해변 뷰 무료 음료",
+          "message": "시술 중 시원한 음료 무료 제공",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/nakwon",
+      "latitude": 16.0512,
+      "longitude": 108.2456
+    },
+    {
+      "id": "114",
+      "name": "럭셔리 이발소",
+      "category": "barbershop",
+      "subcategory": "men-package",
+      "rating": 4.8,
+      "reviews": "380개 리뷰",
+      "description": "안트엉의 럭셔리 남성 전용 이발소입니다. 최고급 시설과 VIP 서비스로 특별한 경험을 선사합니다. 프라이빗한 공간에서 여유롭게 케어받으실 수 있습니다.",
+      "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-300-3002",
+      "hours": "10:00 - 22:00",
+      "mapUrl": "https://maps.app.goo.gl/n5sF9jvhmQjT2ETR9",
+      "services": ["VIP 서비스", "프라이빗 룸", "최고급 시설", "한국어 가능"],
+      "menuTitle": "남성 패키지 메뉴",
+      "menu": [
+        {"name": "남성 컷", "price": "200,000 VND"},
+        {"name": "럭셔리 컷 (음료+스낵)", "price": "300,000 VND"},
+        {"name": "컷 + VIP 페이셜", "price": "450,000 VND"},
+        {"name": "럭셔리 올인원", "price": "800,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-114-1",
+          "type": "discount",
+          "title": "VIP 멤버십 혜택",
+          "message": "멤버십 가입 시 전 메뉴 25% 할인",
+          "details": "럭셔리 이발소 VIP 멤버십 혜택!\n\n• 가입비: 1,000,000 VND\n• 전 메뉴 25% 상시 할인\n• 무료 음료 & 스낵\n• 우선 예약권\n• 생일 무료 시술 (1회)\n\n멤버십 유효기간: 1년",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/luxury",
+      "latitude": 16.0501,
+      "longitude": 108.2467
     },
     {
       "id": "20",
