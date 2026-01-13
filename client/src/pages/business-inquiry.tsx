@@ -49,7 +49,7 @@ const INFO_REQUEST_TITLE_OPTIONS = [
 ];
 
 const INQUIRY_CATEGORIES = [
-  { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "홈페이지 제작, 관리프로그램, 광고, 협업, 파트너십 관련 문의" },
+  { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "입점문의, 광고 협업, 파트너쉽, 관리프로그램 제작관련 문의" },
   { id: "suggestion", title: "제안", icon: Lightbulb, description: "서비스 개선 아이디어 및 제안" },
   { id: "report", title: "제보", icon: AlertCircle, description: "정보 오류 신고 및 새로운 정보 제보" },
   { id: "infoRequest", title: "정보요청", icon: Search, description: "맛집, 관광지, 숙소, 교통 등 정보 요청" },
@@ -275,7 +275,7 @@ export default function BusinessInquiryPage() {
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader 
         title="비즈니스 문의"
-        subtitle="입점문의, 광고 협업, 파트너쉽, 관리프로그램 제작관련 문의"
+        subtitle="비즈니스 문의, 제안, 제보, 정보요청 문의"
         showBack
       />
       
