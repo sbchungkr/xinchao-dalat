@@ -327,7 +327,7 @@ export default function Airport() {
             onClick={() => setExpandedSection(null)}
           >
             <div 
-              className="bg-white dark:bg-[#2A2C2E] w-full max-w-lg rounded-t-3xl max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom duration-300"
+              className="bg-white dark:bg-[#2A2C2E] w-full max-w-lg rounded-t-3xl max-h-[90vh] overflow-y-auto animate-in slide-in-from-bottom duration-300"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="sticky top-0 bg-white dark:bg-[#2A2C2E] p-4 flex items-center justify-between border-b border-[#E0E0E0] dark:border-[#404244] z-10">
@@ -343,7 +343,7 @@ export default function Airport() {
                   <X className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
                 </button>
               </div>
-              <div className="p-4">
+              <div className="p-4 pb-8">
                 {renderSectionContent(expandedSection)}
               </div>
             </div>
