@@ -3,6 +3,7 @@ import { Plane, Car, ClipboardCheck, Smartphone, Banknote, Lightbulb, AlertTrian
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useSearch } from "wouter";
+import grabImage from "@assets/Grab_1768319780437.webp";
 
 export default function Airport() {
   const { primaryColor } = useTheme();
@@ -48,7 +49,7 @@ export default function Airport() {
     { id: 'usim', icon: Smartphone, name: '유심', image: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=400&h=300&fit=crop' },
     { id: 'exchange', icon: Banknote, name: '공항환전/ATM', image: 'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=400&h=300&fit=crop' },
     { id: 'transport', icon: Car, name: '시내 이동방법', image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&h=300&fit=crop' },
-    { id: 'grab', icon: Car, name: '그랩 가이드', image: '/attached_assets/Grab_1768319780437.webp' },
+    { id: 'grab', icon: Car, name: '그랩 가이드', image: grabImage },
   ];
 
   const renderSectionContent = (sectionId: string) => {
