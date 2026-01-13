@@ -6,6 +6,21 @@ import { useTheme } from "@/components/theme-provider";
 import { useWeather } from "@/hooks/useWeather";
 import { WeatherData, ForecastDay, WEATHER_ICON_COLORS, getLocalTime, WeatherIconName, getWeatherTips } from "@/lib/weather-data";
 
+import sunnyBg from "@assets/stock_images/sunny_day_blue_sky_t_29bc6367.jpg";
+import cloudyBg from "@assets/stock_images/cloudy_sky_overcast__39364df8.jpg";
+import rainyBg from "@assets/stock_images/rain_rainy_weather_d_bdceef6f.jpg";
+import stormBg from "@assets/stock_images/thunderstorm_lightni_96c3f0f0.jpg";
+
+const WEATHER_BACKGROUNDS: Record<WeatherIconName, string> = {
+  "sunny-outline": sunnyBg,
+  "partly-sunny-outline": sunnyBg,
+  "cloudy-outline": cloudyBg,
+  "cloud-outline": cloudyBg,
+  "rainy-outline": rainyBg,
+  "snow-outline": rainyBg,
+  "thunderstorm-outline": stormBg,
+};
+
 interface WeatherIconProps {
   icon: WeatherIconName;
   size?: number;
@@ -73,44 +88,54 @@ export default function Weather() {
     </div>
   );
 
-  const renderDanangCard = (data: WeatherData) => (
-    <div 
-      className="rounded-2xl p-4 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] text-white"
-      style={{ backgroundColor: primaryColor }}
-      data-testid="card-danang-main"
-    >
-      <div className="flex justify-between items-start mb-2">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="text-xl font-bold">{data.location}</span>
-            <div className="flex items-center gap-1">
-              <FiClock size={12} className="text-white/90" />
-              <span className="text-sm font-semibold text-white/90">{getLocalTime(data.timezone, currentTime)}</span>
+  const renderDanangCard = (data: WeatherData) => {
+    const bgImage = WEATHER_BACKGROUNDS[data.icon] || sunnyBg;
+    
+    return (
+      <div 
+        className="rounded-2xl p-4 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] text-white relative overflow-hidden"
+        data-testid="card-danang-main"
+      >
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${bgImage})` }}
+        />
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="relative z-10">
+          <div className="flex justify-between items-start mb-2">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xl font-bold">{data.location}</span>
+                <div className="flex items-center gap-1">
+                  <FiClock size={12} className="text-white/90" />
+                  <span className="text-sm font-semibold text-white/90">{getLocalTime(data.timezone, currentTime)}</span>
+                </div>
+              </div>
+              <span className="text-sm text-white/80">{data.country}</span>
+            </div>
+            <div className="text-right">
+              <span className="text-sm text-white/80">습도</span>
+              <p className="text-xl font-bold">{data.humidity}%</p>
             </div>
           </div>
-          <span className="text-sm text-white/80">{data.country}</span>
-        </div>
-        <div className="text-right">
-          <span className="text-sm text-white/80">습도</span>
-          <p className="text-xl font-bold">{data.humidity}%</p>
+          <div className="mb-1">
+            <div className="flex items-center mb-1">
+              <WeatherIcon icon={data.icon} size={40} color="#FFFFFF" />
+              <span className="text-4xl font-bold ml-2">{data.temp}°C</span>
+            </div>
+            <span className="text-sm text-white/80">{data.condition}</span>
+          </div>
+          <div className="flex justify-between items-center mt-2">
+            <div className="flex items-center gap-1">
+              <FiWind size={12} className="text-white/70" />
+              <span className="text-sm text-white/80">바람: {data.windSpeed} km/h</span>
+            </div>
+            <span className="text-sm text-white/80">업데이트: {data.lastUpdated}</span>
+          </div>
         </div>
       </div>
-      <div className="mb-1">
-        <div className="flex items-center mb-1">
-          <WeatherIcon icon={data.icon} size={40} color={WEATHER_ICON_COLORS[data.icon]} />
-          <span className="text-4xl font-bold ml-2">{data.temp}°C</span>
-        </div>
-        <span className="text-sm text-white/80">{data.condition}</span>
-      </div>
-      <div className="flex justify-between items-center mt-2">
-        <div className="flex items-center gap-1">
-          <FiWind size={12} className="text-white/70" />
-          <span className="text-sm text-white/80">바람: {data.windSpeed} km/h</span>
-        </div>
-        <span className="text-sm text-white/80">업데이트: {data.lastUpdated}</span>
-      </div>
-    </div>
-  );
+    );
+  };
 
   const renderTimeBasedOutfit = () => {
     if (!timeBasedOutfit) return null;
@@ -196,7 +221,7 @@ export default function Weather() {
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
       <PageHeader 
-        title="실시간 날씨"
+        title="실시간 한국, 다낭 날씨"
         subtitle="서울, 부산 vs 다낭 날씨 비교"
         icon={Cloud}
       />
