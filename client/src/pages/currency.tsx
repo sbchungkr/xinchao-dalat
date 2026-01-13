@@ -1,11 +1,16 @@
 import { useState, useEffect } from "react";
-import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar } from "lucide-react";
+import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar, TrendingUp, Settings, Lock, X, BarChart3 } from "lucide-react";
 import { useCurrency } from "@/hooks/useCurrency";
 import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
 import { useTheme } from "@/components/theme-provider";
 import { PageHeader } from "@/components/page-header";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { queryClient, apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import type { ExchangeRate } from "@shared/schema";
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, Cell, Legend } from "recharts";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 import kimGiaImage from "@assets/Kim_Gia_1766911161335.png";
 import kimYenImage from "@assets/Kim_Yen_1766911197811.png";
@@ -30,8 +35,14 @@ interface SavedItem {
   mapUrl?: string;
 }
 
+interface ExchangeHistoryData {
+  chartData: { date: string; rate: number; displayDate: string }[];
+  range: string;
+}
+
 export default function Currency() {
   const { primaryColor } = useTheme();
+  const { toast } = useToast();
   const {
     rateDisplay,
     loading,
@@ -52,9 +63,97 @@ export default function Currency() {
     return saved ? JSON.parse(saved) : [];
   });
 
+  // Chart state
+  const [chartRange, setChartRange] = useState<"day" | "week" | "month">("week");
+  
+  // Exchange rate history query
+  const { data: historyData, isLoading: historyLoading } = useQuery<ExchangeHistoryData>({
+    queryKey: ['/api/exchange-history', chartRange],
+    queryFn: async () => {
+      const response = await fetch(`/api/exchange-history?range=${chartRange}`);
+      if (!response.ok) throw new Error("Failed to fetch");
+      return response.json();
+    },
+  });
+
+  // Admin modal state
+  const [showAdminModal, setShowAdminModal] = useState(false);
+  const [adminPassword, setAdminPassword] = useState("");
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [editingRates, setEditingRates] = useState<Record<string, { usdToVnd: string; krwToVnd: string }>>({});
+
+  // Update mutation
+  const updateRateMutation = useMutation({
+    mutationFn: async (data: { shopId: string; usdToVnd: string; krwToVnd: string }) => {
+      return apiRequest("PUT", "/api/exchange-rates/update", {
+        password: adminPassword,
+        shopId: data.shopId,
+        usdToVnd: data.usdToVnd,
+        krwToVnd: data.krwToVnd,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/exchange-rates'] });
+      toast({ title: "환율이 업데이트되었습니다" });
+    },
+    onError: () => {
+      toast({ title: "업데이트 실패", variant: "destructive" });
+    },
+  });
+
+  // Initialize editing rates when liveRates loads
+  useEffect(() => {
+    if (liveRates.length > 0 && Object.keys(editingRates).length === 0) {
+      const initialRates: Record<string, { usdToVnd: string; krwToVnd: string }> = {};
+      liveRates.forEach(rate => {
+        initialRates[rate.id] = { usdToVnd: rate.usdToVnd, krwToVnd: rate.krwToVnd };
+      });
+      setEditingRates(initialRates);
+    }
+  }, [liveRates]);
+
   useEffect(() => {
     localStorage.setItem("savedItems", JSON.stringify(savedItems));
   }, [savedItems]);
+
+  // Calculate comparison data for 100 USD and 50000 KRW
+  const getComparisonData = () => {
+    if (liveRates.length === 0) return { usdData: [], krwData: [] };
+    
+    const usdData = liveRates.map(rate => ({
+      name: rate.shopName,
+      value: parseInt(rate.usdToVnd.replace(/[,.]/g, '')) || 0,
+    }));
+    
+    const krwData = liveRates.map(rate => ({
+      name: rate.shopName,
+      value: parseInt(rate.krwToVnd.replace(/[,.]/g, '')) || 0,
+    }));
+    
+    return { usdData, krwData };
+  };
+
+  const handlePasswordSubmit = () => {
+    // Simple password check
+    if (adminPassword === "xinchao2024") {
+      setIsAuthenticated(true);
+    } else {
+      toast({ title: "비밀번호가 틀렸습니다", variant: "destructive" });
+    }
+  };
+
+  const handleSaveRate = (shopId: string) => {
+    const rateToUpdate = editingRates[shopId];
+    if (rateToUpdate) {
+      updateRateMutation.mutate({
+        shopId,
+        usdToVnd: rateToUpdate.usdToVnd,
+        krwToVnd: rateToUpdate.krwToVnd,
+      });
+    }
+  };
+
+  const chartColors = ["#4CAF50", "#2196F3", "#FF9800", "#9C27B0"];
 
   const toggleFavorite = (itemType: 'exchange' | 'card', id: string, name: string, image?: string, mapUrl?: string) => {
     setSavedItems(prev => {
@@ -202,6 +301,82 @@ export default function Currency() {
           </span>
         </div>
 
+        {/* USD-KRW Chart Section */}
+        <div className="mb-5">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <TrendingUp className="w-5 h-5" style={{ color: primaryColor }} />
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">원-달러 환율 차트</h2>
+            </div>
+            <div className="flex gap-1">
+              {(["day", "week", "month"] as const).map((range) => (
+                <button
+                  key={range}
+                  onClick={() => setChartRange(range)}
+                  className={`px-3 py-1 text-xs rounded-full transition-colors ${
+                    chartRange === range
+                      ? "text-white"
+                      : "bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB]"
+                  }`}
+                  style={chartRange === range ? { backgroundColor: primaryColor } : {}}
+                  data-testid={`chart-range-${range}`}
+                >
+                  {range === "day" ? "일별" : range === "week" ? "주별" : "월별"}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+            {historyLoading ? (
+              <div className="h-[200px] flex items-center justify-center">
+                <div className="w-6 h-6 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
+              </div>
+            ) : historyData?.chartData && historyData.chartData.length > 0 ? (
+              <ResponsiveContainer width="100%" height={200}>
+                <LineChart data={historyData.chartData}>
+                  <XAxis 
+                    dataKey="displayDate" 
+                    tick={{ fontSize: 10, fill: '#999' }}
+                    tickLine={false}
+                    axisLine={{ stroke: '#E0E0E0' }}
+                    interval="preserveStartEnd"
+                  />
+                  <YAxis 
+                    domain={['auto', 'auto']}
+                    tick={{ fontSize: 10, fill: '#999' }}
+                    tickLine={false}
+                    axisLine={{ stroke: '#E0E0E0' }}
+                    tickFormatter={(value) => `${Math.round(value).toLocaleString()}`}
+                    width={50}
+                  />
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: 'white', 
+                      border: '1px solid #E0E0E0',
+                      borderRadius: '8px',
+                      fontSize: '12px'
+                    }}
+                    formatter={(value: number) => [`${value.toLocaleString()}원`, 'USD/KRW']}
+                    labelFormatter={(label) => label}
+                  />
+                  <Line 
+                    type="monotone" 
+                    dataKey="rate" 
+                    stroke={primaryColor} 
+                    strokeWidth={2}
+                    dot={false}
+                    activeDot={{ r: 4, fill: primaryColor }}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="h-[200px] flex items-center justify-center text-[#999999]">
+                차트 데이터를 불러올 수 없습니다
+              </div>
+            )}
+          </div>
+        </div>
+
         <div className="mb-5">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">실시간 환전시세</h2>
           {ratesLoading ? (
@@ -251,13 +426,71 @@ export default function Currency() {
               환전시세 정보가 없습니다
             </div>
           )}
-          <div className="flex items-center gap-1.5 mt-2">
-            <AlertCircle className="w-3.5 h-3.5 text-[#999]" />
-            <span className="text-sm text-[#999999] tracking-tight">
-              차후 실시간 업데이트 예정입니다.
-            </span>
+          <div className="flex items-center justify-between mt-2">
+            <div className="flex items-center gap-1.5">
+              <AlertCircle className="w-3.5 h-3.5 text-[#999]" />
+              <span className="text-sm text-[#999999] tracking-tight">
+                차후 실시간 업데이트 예정입니다.
+              </span>
+            </div>
+            <button
+              onClick={() => setShowAdminModal(true)}
+              className="flex items-center gap-1 px-2 py-1 text-xs rounded-md bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB] hover:bg-[#D0D0D0] dark:hover:bg-[#505254] transition-colors"
+              data-testid="button-admin-rates"
+            >
+              <Settings className="w-3 h-3" />
+              관리
+            </button>
           </div>
         </div>
+
+        {/* Exchange Comparison Chart */}
+        {liveRates.length > 0 && (
+          <div className="mb-5">
+            <div className="flex items-center gap-2 mb-3">
+              <BarChart3 className="w-5 h-5" style={{ color: primaryColor }} />
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">환전소별 환전 비교</h2>
+            </div>
+            <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+              <div className="mb-4">
+                <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">100달러 환전 시</h3>
+                <ResponsiveContainer width="100%" height={120}>
+                  <BarChart data={getComparisonData().usdData} layout="vertical">
+                    <XAxis type="number" tick={{ fontSize: 10, fill: '#999' }} tickFormatter={(v) => `${(v/1000).toFixed(0)}k`} />
+                    <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: '#666' }} width={70} />
+                    <Tooltip 
+                      contentStyle={{ backgroundColor: 'white', border: '1px solid #E0E0E0', borderRadius: '8px', fontSize: '12px' }}
+                      formatter={(value: number) => [`${value.toLocaleString()}동`, '환전금액']}
+                    />
+                    <Bar dataKey="value" radius={[0, 4, 4, 0]}>
+                      {getComparisonData().usdData.map((_, index) => (
+                        <Cell key={`cell-usd-${index}`} fill={chartColors[index % chartColors.length]} />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">5만원권 환전 시</h3>
+                <ResponsiveContainer width="100%" height={120}>
+                  <BarChart data={getComparisonData().krwData} layout="vertical">
+                    <XAxis type="number" tick={{ fontSize: 10, fill: '#999' }} tickFormatter={(v) => `${(v/1000).toFixed(0)}k`} />
+                    <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: '#666' }} width={70} />
+                    <Tooltip 
+                      contentStyle={{ backgroundColor: 'white', border: '1px solid #E0E0E0', borderRadius: '8px', fontSize: '12px' }}
+                      formatter={(value: number) => [`${value.toLocaleString()}동`, '환전금액']}
+                    />
+                    <Bar dataKey="value" radius={[0, 4, 4, 0]}>
+                      {getComparisonData().krwData.map((_, index) => (
+                        <Cell key={`cell-krw-${index}`} fill={chartColors[index % chartColors.length]} />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="mb-5">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환전소 위치</h2>
@@ -492,6 +725,104 @@ export default function Currency() {
           </div>
         </div>
       </div>
+
+      {/* Admin Modal */}
+      {showAdminModal && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl w-full max-w-md max-h-[80vh] overflow-y-auto shadow-xl">
+            <div className="flex items-center justify-between p-4 border-b border-[#E0E0E0] dark:border-[#404244]">
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">환전소 환율 관리</h2>
+              <button
+                onClick={() => {
+                  setShowAdminModal(false);
+                  setIsAuthenticated(false);
+                  setAdminPassword("");
+                }}
+                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
+                data-testid="button-close-admin"
+              >
+                <X className="w-5 h-5 text-[#666666]" />
+              </button>
+            </div>
+
+            <div className="p-4">
+              {!isAuthenticated ? (
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2 text-[#666666] dark:text-[#BBBBBB] text-sm">
+                    <Lock className="w-4 h-4" />
+                    <span>관리자 비밀번호를 입력하세요</span>
+                  </div>
+                  <Input
+                    type="password"
+                    value={adminPassword}
+                    onChange={(e) => setAdminPassword(e.target.value)}
+                    placeholder="비밀번호"
+                    className="bg-[#F8F9FA] dark:bg-[#353739]"
+                    onKeyDown={(e) => e.key === "Enter" && handlePasswordSubmit()}
+                    data-testid="input-admin-password"
+                  />
+                  <Button
+                    onClick={handlePasswordSubmit}
+                    className="w-full text-white"
+                    style={{ backgroundColor: primaryColor }}
+                    data-testid="button-submit-password"
+                  >
+                    확인
+                  </Button>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {liveRates.filter(r => r.shopName === "Kim Gia" || r.shopName === "Kim Yen").map((rate) => (
+                    <div key={rate.id} className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Store className="w-4 h-4" style={{ color: primaryColor }} />
+                        <span className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{rate.shopName}</span>
+                      </div>
+                      <div className="space-y-2">
+                        <div>
+                          <label className="text-xs text-[#666666] dark:text-[#BBBBBB]">100달러 환전시 (동)</label>
+                          <Input
+                            value={editingRates[rate.id]?.usdToVnd || ""}
+                            onChange={(e) => setEditingRates(prev => ({
+                              ...prev,
+                              [rate.id]: { ...prev[rate.id], usdToVnd: e.target.value }
+                            }))}
+                            placeholder="예: 2,520,000"
+                            className="bg-white dark:bg-[#2A2C2E] mt-1"
+                            data-testid={`input-usd-${rate.id}`}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-xs text-[#666666] dark:text-[#BBBBBB]">5만원 환전시 (동)</label>
+                          <Input
+                            value={editingRates[rate.id]?.krwToVnd || ""}
+                            onChange={(e) => setEditingRates(prev => ({
+                              ...prev,
+                              [rate.id]: { ...prev[rate.id], krwToVnd: e.target.value }
+                            }))}
+                            placeholder="예: 920,000"
+                            className="bg-white dark:bg-[#2A2C2E] mt-1"
+                            data-testid={`input-krw-${rate.id}`}
+                          />
+                        </div>
+                        <Button
+                          onClick={() => handleSaveRate(rate.id)}
+                          disabled={updateRateMutation.isPending}
+                          className="w-full text-white mt-2"
+                          style={{ backgroundColor: primaryColor }}
+                          data-testid={`button-save-${rate.id}`}
+                        >
+                          {updateRateMutation.isPending ? "저장 중..." : "저장"}
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

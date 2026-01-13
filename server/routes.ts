@@ -5,6 +5,10 @@ import { db } from "./db";
 import { premiumSections, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards } from "@shared/schema";
 import { eq, asc } from "drizzle-orm";
 
+// Cache for exchange rate history
+let exchangeHistoryCache: { data: any; timestamp: number; range: string } | null = null;
+const CACHE_DURATION = 15 * 60 * 1000; // 15 minutes
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -97,6 +101,109 @@ export async function registerRoutes(
         lastUpdated,
       });
       res.json(rate);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update exchange rate" });
+    }
+  });
+
+  // Exchange rate history API (USD-KRW)
+  app.get("/api/exchange-history", async (req, res) => {
+    try {
+      const range = (req.query.range as string) || "week";
+      
+      // Check cache
+      if (exchangeHistoryCache && 
+          exchangeHistoryCache.range === range && 
+          Date.now() - exchangeHistoryCache.timestamp < CACHE_DURATION) {
+        return res.json(exchangeHistoryCache.data);
+      }
+
+      // Calculate date range
+      const endDate = new Date();
+      let startDate = new Date();
+      
+      switch (range) {
+        case "day":
+          startDate.setDate(endDate.getDate() - 7); // Last 7 days for daily view
+          break;
+        case "week":
+          startDate.setDate(endDate.getDate() - 30); // Last 30 days for weekly view
+          break;
+        case "month":
+          startDate.setMonth(endDate.getMonth() - 6); // Last 6 months for monthly view
+          break;
+        default:
+          startDate.setDate(endDate.getDate() - 30);
+      }
+
+      const formatDate = (d: Date) => d.toISOString().split('T')[0];
+      
+      // Fetch from Frankfurter API (free, no API key required)
+      const apiUrl = `https://api.frankfurter.app/${formatDate(startDate)}..${formatDate(endDate)}?from=USD&to=KRW`;
+      
+      const response = await fetch(apiUrl);
+      if (!response.ok) {
+        throw new Error("Failed to fetch exchange rates");
+      }
+      
+      const data = await response.json();
+      
+      // Transform data for chart
+      const chartData = Object.entries(data.rates).map(([date, rates]: [string, any]) => ({
+        date,
+        rate: rates.KRW,
+        displayDate: new Date(date).toLocaleDateString('ko-KR', { 
+          month: 'short', 
+          day: 'numeric' 
+        })
+      }));
+
+      // Cache the result
+      exchangeHistoryCache = {
+        data: { chartData, range },
+        timestamp: Date.now(),
+        range
+      };
+
+      res.json({ chartData, range });
+    } catch (error) {
+      console.error("Exchange history error:", error);
+      res.status(500).json({ error: "Failed to fetch exchange history" });
+    }
+  });
+
+  // Update exchange rate with password protection
+  app.put("/api/exchange-rates/update", async (req, res) => {
+    try {
+      const { password, shopId, usdToVnd, krwToVnd } = req.body;
+      
+      // Simple password check (in production, use proper auth)
+      const adminPassword = process.env.EXCHANGE_ADMIN_PASSWORD || "xinchao2024";
+      if (password !== adminPassword) {
+        return res.status(401).json({ error: "Invalid password" });
+      }
+      
+      const rates = await storage.getExchangeRates();
+      const existingRate = rates.find(r => r.id === shopId);
+      
+      if (!existingRate) {
+        return res.status(404).json({ error: "Shop not found" });
+      }
+      
+      const updatedRate = await storage.upsertExchangeRate({
+        shopName: existingRate.shopName,
+        usdAmount: existingRate.usdAmount,
+        usdToVnd,
+        krwAmount: existingRate.krwAmount,
+        krwToVnd,
+        lastUpdated: new Date().toLocaleDateString('ko-KR', { 
+          year: 'numeric', 
+          month: '2-digit', 
+          day: '2-digit' 
+        }).replace(/\. /g, '.').replace('.', ''),
+      });
+      
+      res.json(updatedRate);
     } catch (error) {
       res.status(500).json({ error: "Failed to update exchange rate" });
     }
