@@ -30,7 +30,6 @@
         { "id": "western", "name": "양식" },
         { "id": "snack", "name": "분식" },
         { "id": "buffet", "name": "뷔페" },
-        { "id": "michelin", "name": "미슐랭가이드 맛집" },
         { "id": "vietnam-tourist", "name": "베트남 관광식당" },
         { "id": "vietnam-local", "name": "베트남 로컬식당" }
       ]
