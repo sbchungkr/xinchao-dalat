@@ -656,11 +656,8 @@ export default function Currency() {
                   </button>
                 </div>
                 <div className="p-3">
-                  <div className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1 whitespace-nowrap overflow-hidden text-ellipsis">
+                  <div className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 whitespace-nowrap overflow-hidden text-ellipsis">
                     {location.name}
-                  </div>
-                  <div className="text-[13px] text-[#999999] mb-2 line-clamp-2">
-                    {location.description}
                   </div>
                   <div className="flex items-center gap-1 cursor-pointer">
                     <Map className="w-3 h-3" style={{ color: primaryColor }} />
