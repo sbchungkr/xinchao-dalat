@@ -397,7 +397,7 @@ export default function Places() {
                 ref={scrollRef}
                 className="overflow-x-auto mb-4 -mx-4 px-4 scrollbar-hide"
               >
-                <div className="grid grid-rows-2 grid-flow-col gap-2 w-max">
+                <div className="flex flex-wrap gap-2" style={{ maxHeight: '76px', width: 'max-content', minWidth: '100%' }}>
                   <button
                     onClick={() => {
                       setSelectedSubcategory("전체");
@@ -465,7 +465,10 @@ export default function Places() {
                     className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
                     data-testid={`place-card-${place.id}`}
                   >
-                    <div className="aspect-[3/2] relative">
+                    <div 
+                      className="aspect-[3/2] relative cursor-pointer"
+                      onClick={() => setSelectedPlace(place)}
+                    >
                       <img 
                         src={place.images?.[0] || SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
                         alt={place.name}
@@ -513,7 +516,10 @@ export default function Places() {
                     className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
                     data-testid={`korean-restaurant-${idx}`}
                   >
-                    <div className="aspect-[3/2] relative">
+                    <div 
+                      className="aspect-[3/2] relative cursor-pointer"
+                      onClick={() => openMap(restaurant.mapUrl)}
+                    >
                       <img 
                         src={SAMPLE_IMAGES["restaurant"]}
                         alt={restaurant.name}
