@@ -140,21 +140,21 @@ export default function Currency() {
       // 0.5M ~ 1.0M: 0 ~ 100 (간격 2배 = 100 단위)
       return ((value - 500000) / 500000) * 100;
     } else if (value <= 2500000) {
-      // 1.0M ~ 2.5M: 100 ~ 130 (간격 압축 = 30 단위)
-      return 100 + ((value - 1000000) / 1500000) * 30;
+      // 1.0M ~ 2.5M: 100 ~ 160 (간격 압축 = 60 단위, 눈금 보이도록 확대)
+      return 100 + ((value - 1000000) / 1500000) * 60;
     } else {
-      // 2.5M ~ 3.0M: 130 ~ 230 (간격 2배 = 100 단위)
-      return 130 + ((value - 2500000) / 500000) * 100;
+      // 2.5M ~ 3.0M: 160 ~ 260 (간격 2배 = 100 단위)
+      return 160 + ((value - 2500000) / 500000) * 100;
     }
   };
 
   const fromScaledY = (scaled: number): number => {
     if (scaled <= 100) {
       return 500000 + (scaled / 100) * 500000;
-    } else if (scaled <= 130) {
-      return 1000000 + ((scaled - 100) / 30) * 1500000;
+    } else if (scaled <= 160) {
+      return 1000000 + ((scaled - 100) / 60) * 1500000;
     } else {
-      return 2500000 + ((scaled - 130) / 100) * 500000;
+      return 2500000 + ((scaled - 160) / 100) * 500000;
     }
   };
 
@@ -529,7 +529,7 @@ export default function Currency() {
                       interval="preserveStartEnd"
                     />
                     <YAxis 
-                      domain={[0, 230]}
+                      domain={[0, 260]}
                       ticks={scaledTicks}
                       tick={{ fontSize: 10, fill: '#666' }}
                       tickLine={false}
