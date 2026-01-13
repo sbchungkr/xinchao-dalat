@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music } from "lucide-react";
+import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
@@ -110,6 +110,7 @@ interface Place {
   kakaoUrl?: string;
   grabUrl?: string;
   images?: string[];
+  galleryImages?: string[];
   services?: string[];
   alerts?: PlaceAlert[];
   menuTitle?: string;
@@ -130,6 +131,7 @@ interface KoreanRestaurant {
   website?: string;
   services?: string[];
   menuItems?: { name: string; price: string }[];
+  galleryImages?: string[];
   alerts?: PlaceAlert[];
   kakaoUrl?: string;
   latitude?: number;
@@ -184,6 +186,9 @@ export default function Places() {
   const [selectedKoreanSubcat, setSelectedKoreanSubcat] = useState<string>("전체");
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
   const [selectedKoreanRestaurant, setSelectedKoreanRestaurant] = useState<KoreanRestaurant | null>(null);
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [lightboxImages, setLightboxImages] = useState<string[]>([]);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const categories = placesData.categories as Category[];
@@ -375,6 +380,31 @@ export default function Places() {
                   <p className="text-xs text-[#999999] dark:text-[#888888] mt-0.5">{subcategoryName}</p>
                   <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-3 leading-relaxed">{place.description}</p>
                 </div>
+
+                {place.galleryImages && place.galleryImages.length > 0 && (
+                  <div>
+                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                      사장님 사진
+                    </h3>
+                    <div className="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1 scrollbar-hide">
+                      {place.galleryImages.slice(0, 4).map((img, idx) => (
+                        <button
+                          key={idx}
+                          onClick={() => {
+                            setLightboxImages(place.galleryImages!);
+                            setLightboxIndex(idx);
+                            setLightboxImage(img);
+                          }}
+                          className="flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition-all"
+                          data-testid={`gallery-image-${idx}`}
+                        >
+                          <img src={img} alt={`사진 ${idx + 1}`} className="w-full h-full object-cover" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {activeAlerts.length > 0 && (
                   <div>
@@ -639,6 +669,31 @@ export default function Places() {
                     <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-3 leading-relaxed">{restaurant.description}</p>
                   )}
                 </div>
+
+                {restaurant.galleryImages && restaurant.galleryImages.length > 0 && (
+                  <div>
+                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                      사장님 사진
+                    </h3>
+                    <div className="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1 scrollbar-hide">
+                      {restaurant.galleryImages.slice(0, 4).map((img, idx) => (
+                        <button
+                          key={idx}
+                          onClick={() => {
+                            setLightboxImages(restaurant.galleryImages!);
+                            setLightboxIndex(idx);
+                            setLightboxImage(img);
+                          }}
+                          className="flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition-all"
+                          data-testid={`gallery-image-kr-${idx}`}
+                        >
+                          <img src={img} alt={`사진 ${idx + 1}`} className="w-full h-full object-cover" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {activeAlerts.length > 0 && (
                   <div>
@@ -1093,6 +1148,75 @@ export default function Places() {
 
       {selectedKoreanRestaurant && (
         <KoreanRestaurantDetailView restaurant={selectedKoreanRestaurant} onClose={() => setSelectedKoreanRestaurant(null)} />
+      )}
+
+      {lightboxImage && (
+        <div 
+          className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center"
+          onClick={() => setLightboxImage(null)}
+        >
+          <button
+            onClick={() => setLightboxImage(null)}
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center z-10"
+            data-testid="button-close-lightbox"
+          >
+            <X className="w-6 h-6 text-white" />
+          </button>
+          
+          {lightboxImages.length > 1 && lightboxIndex > 0 && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                const newIndex = lightboxIndex - 1;
+                setLightboxIndex(newIndex);
+                setLightboxImage(lightboxImages[newIndex]);
+              }}
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center"
+              data-testid="button-lightbox-prev"
+            >
+              <ChevronLeft className="w-6 h-6 text-white" />
+            </button>
+          )}
+          
+          {lightboxImages.length > 1 && lightboxIndex < lightboxImages.length - 1 && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                const newIndex = lightboxIndex + 1;
+                setLightboxIndex(newIndex);
+                setLightboxImage(lightboxImages[newIndex]);
+              }}
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center"
+              data-testid="button-lightbox-next"
+            >
+              <ChevronRight className="w-6 h-6 text-white" />
+            </button>
+          )}
+          
+          <img 
+            src={lightboxImage} 
+            alt="확대 이미지" 
+            className="max-w-[90vw] max-h-[85vh] object-contain rounded-lg"
+            onClick={(e) => e.stopPropagation()}
+          />
+          
+          {lightboxImages.length > 1 && (
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+              {lightboxImages.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightboxIndex(idx);
+                    setLightboxImage(lightboxImages[idx]);
+                  }}
+                  className={`w-2 h-2 rounded-full transition-all ${idx === lightboxIndex ? 'bg-white w-4' : 'bg-white/50'}`}
+                  data-testid={`lightbox-dot-${idx}`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
       )}
     </div>
   );

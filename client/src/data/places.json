@@ -194,6 +194,12 @@
       "rating": 4.8,
       "reviews": "520개 리뷰",
       "description": "프리미엄 스파 서비스, 고급 인테리어. 숙련된 테라피스트들이 제공하는 최상의 힐링 경험을 느껴보세요. 청결하고 고급스러운 분위기에서 편안한 휴식을 취할 수 있습니다.",
+      "galleryImages": [
+        "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=600&h=600&fit=crop"
+      ],
       "address": "234 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng, Vietnam",
       "mapUrl": "https://maps.google.com/?q=16.0678,108.2456",
       "phone": "+84-236-123-4567",
@@ -320,6 +326,11 @@
       "rating": 4.6,
       "reviews": "220개 리뷰",
       "description": "네일케어 및 풋마사지 전문. 최신 트렌드의 네일아트와 함께 편안한 풋케어를 받으실 수 있습니다. 한국에서 경력을 쌓은 네일아티스트가 직접 시술합니다.",
+      "galleryImages": [
+        "https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600&h=600&fit=crop"
+      ],
       "address": "45 Trần Phú, Hải Châu, Đà Nẵng, Vietnam",
       "mapUrl": "https://maps.google.com/?q=16.0745,108.2189",
       "phone": "+84-236-456-7890",
