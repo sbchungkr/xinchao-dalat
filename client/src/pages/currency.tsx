@@ -800,6 +800,7 @@ export default function Currency() {
             </table>
           </div>
 
+          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 mt-5">무료 수수료 ATM위치</h2>
           <div className="text-sm text-[#999999] mb-3">트래블 카드별 수수료 무료 ATM을 지도에서 찾아보세요</div>
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
             {TRAVEL_CARDS.map((card) => (
