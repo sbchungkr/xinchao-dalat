@@ -5,7 +5,7 @@ import { useTheme } from "@/components/theme-provider";
 import { useSearch } from "wouter";
 import grabImage from "@assets/Grab_1768319780437.webp";
 import usimImage from "@assets/stock_images/sim_card_usim_mobile_3cdf4356.jpg";
-import immigrationImage from "@assets/stock_images/airport_immigration__ec31dde7.jpg";
+import immigrationImage from "@assets/stock_images/passport_boarding_pa_4dc3b1ef.jpg";
 
 export default function Airport() {
   const { primaryColor } = useTheme();
