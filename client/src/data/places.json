@@ -192,21 +192,41 @@
       "subcategory": "premium",
       "rating": 4.8,
       "reviews": "520개 리뷰",
-      "description": "프리미엄 스파 서비스, 고급 인테리어. 숙련된 테라피스트들이 제공하는 최상의 힐링 경험을 느껴보세요.",
-      "address": "234 Vo Nguyen Giap, Son Tra, Da Nang",
-      "mapUrl": "https://maps.app.goo.gl/example1",
+      "description": "프리미엄 스파 서비스, 고급 인테리어. 숙련된 테라피스트들이 제공하는 최상의 힐링 경험을 느껴보세요. 청결하고 고급스러운 분위기에서 편안한 휴식을 취할 수 있습니다.",
+      "address": "234 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0678,108.2456",
       "phone": "+84-236-123-4567",
       "website": "https://heraspa.vn",
       "hours": "09:00 - 23:00 (연중무휴)",
+      "services": ["한국어 가능", "커플룸", "개인실", "무료 음료", "발렛파킹"],
+      "menuTitle": "마사지 메뉴",
       "menu": [
         {"name": "아로마 전신 마사지 60분", "price": "450,000 VND"},
         {"name": "타이 전신 마사지 90분", "price": "600,000 VND"},
         {"name": "핫스톤 테라피 120분", "price": "850,000 VND"},
         {"name": "커플 스파 패키지", "price": "1,500,000 VND"}
       ],
-      "notices": ["예약 시 10% 할인", "카카오톡 문의 환영"],
+      "alerts": [
+        {
+          "id": "alert-1-1",
+          "type": "discount",
+          "title": "카카오톡 예약 시 10% 할인",
+          "message": "온라인 예약 고객 대상 특별 할인",
+          "details": "카카오톡으로 예약하시면 전 메뉴 10% 할인을 받으실 수 있습니다.\n\n• 적용 대상: 카카오톡 사전 예약 고객\n• 할인율: 전 메뉴 10%\n• 중복 할인 불가\n\n예약 시 '할인' 키워드를 말씀해주세요!",
+          "isActive": true
+        },
+        {
+          "id": "alert-1-2",
+          "type": "event",
+          "title": "커플 스파 패키지 출시",
+          "message": "연인과 함께하는 특별한 힐링 타임",
+          "details": "커플을 위한 프라이빗 스파 패키지가 새롭게 출시되었습니다!\n\n포함 서비스:\n• 전신 아로마 마사지 90분 (2인)\n• 페이셜 케어 30분 (2인)\n• 웰컴 드링크 & 과일 플레이트\n• 프라이빗 커플룸 이용\n\n정가 2,000,000 VND → 특가 1,500,000 VND",
+          "isActive": true
+        }
+      ],
       "kakaoUrl": "https://pf.kakao.com/heraspa",
-      "grabUrl": "https://grab.com/vn"
+      "latitude": 16.0678,
+      "longitude": 108.2456
     },
     {
       "id": "2",
@@ -215,18 +235,38 @@
       "subcategory": "value",
       "rating": 4.5,
       "reviews": "380개 리뷰",
-      "description": "합리적인 가격의 마사지 서비스. 미케 비치 근처에서 편하게 즐길 수 있는 가성비 좋은 마사지샵입니다.",
-      "address": "156 An Thuong 4, Ngu Hanh Son, Da Nang",
-      "mapUrl": "https://maps.app.goo.gl/example2",
+      "description": "합리적인 가격의 마사지 서비스. 미케 비치 근처에서 편하게 즐길 수 있는 가성비 좋은 마사지샵입니다. 친절한 스태프와 깨끗한 시설이 장점입니다.",
+      "address": "156 An Thượng 4, Ngũ Hành Sơn, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0512,108.2478",
       "phone": "+84-236-234-5678",
       "hours": "10:00 - 22:00",
+      "services": ["한국어 가능", "깨끗한 시설", "친절한 서비스", "미케비치 도보 5분"],
+      "menuTitle": "마사지 메뉴",
       "menu": [
         {"name": "전신 마사지 60분", "price": "250,000 VND"},
         {"name": "발 마사지 45분", "price": "150,000 VND"},
         {"name": "등/어깨 마사지 30분", "price": "120,000 VND"}
       ],
-      "notices": ["현금 결제 시 5% 추가 할인"],
-      "kakaoUrl": "https://pf.kakao.com/mykebeach"
+      "alerts": [
+        {
+          "id": "alert-2-1",
+          "type": "discount",
+          "title": "현금 결제 시 5% 추가 할인",
+          "message": "카드 수수료 절감분을 고객에게 환원",
+          "details": "현금 결제 시 모든 메뉴에서 5% 추가 할인을 받으실 수 있습니다.\n\n• VND 현금 결제만 해당\n• 카카오톡 할인과 중복 적용 가능",
+          "isActive": true
+        },
+        {
+          "id": "alert-2-2",
+          "type": "notice",
+          "title": "설 연휴 정상 영업",
+          "message": "베트남 설날 기간에도 정상 운영합니다",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/mykebeach",
+      "latitude": 16.0512,
+      "longitude": 108.2478
     },
     {
       "id": "3",
@@ -235,15 +275,30 @@
       "subcategory": "local",
       "rating": 4.3,
       "reviews": "150개 리뷰",
-      "description": "현지인들이 즐겨찾는 마사지샵. 정통 타이 마사지를 저렴한 가격에 경험할 수 있습니다.",
-      "address": "78 Le Duan, Hai Chau, Da Nang",
-      "mapUrl": "https://maps.app.goo.gl/example3",
+      "description": "현지인들이 즐겨찾는 마사지샵. 정통 타이 마사지를 저렴한 가격에 경험할 수 있습니다. 태국에서 수련한 테라피스트가 직접 시술합니다.",
+      "address": "78 Lê Duẩn, Hải Châu, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0689,108.2201",
       "phone": "+84-236-345-6789",
       "hours": "08:00 - 21:00",
+      "services": ["정통 타이 마사지", "저렴한 가격", "현지인 추천", "영어 소통 가능"],
+      "menuTitle": "마사지 메뉴",
       "menu": [
         {"name": "타이 전신 마사지 60분", "price": "180,000 VND"},
-        {"name": "발 마사지 30분", "price": "80,000 VND"}
-      ]
+        {"name": "발 마사지 30분", "price": "80,000 VND"},
+        {"name": "등/어깨 집중 45분", "price": "130,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-3-1",
+          "type": "notice",
+          "title": "예약 없이 방문 가능",
+          "message": "워크인 손님 환영합니다",
+          "details": "예약 없이 바로 방문하셔도 됩니다. 대기 시간이 길 경우 인근 카페에서 대기 후 연락드립니다.",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0689,
+      "longitude": 108.2201
     },
     {
       "id": "4",
@@ -252,18 +307,40 @@
       "subcategory": "nail",
       "rating": 4.6,
       "reviews": "220개 리뷰",
-      "description": "네일케어 및 풋마사지 전문. 최신 트렌드의 네일아트와 함께 편안한 풋케어를 받으실 수 있습니다.",
-      "address": "45 Tran Phu, Hai Chau, Da Nang",
-      "mapUrl": "https://maps.app.goo.gl/example4",
+      "description": "네일케어 및 풋마사지 전문. 최신 트렌드의 네일아트와 함께 편안한 풋케어를 받으실 수 있습니다. 한국에서 경력을 쌓은 네일아티스트가 직접 시술합니다.",
+      "address": "45 Trần Phú, Hải Châu, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0745,108.2189",
       "phone": "+84-236-456-7890",
       "website": "https://beautynailspa.vn",
       "hours": "09:00 - 20:00 (일요일 휴무)",
+      "services": ["한국인 네일아티스트", "최신 트렌드", "위생적인 도구", "풋마사지"],
+      "menuTitle": "네일 & 케어 메뉴",
       "menu": [
         {"name": "젤네일 풀세트", "price": "300,000 VND"},
         {"name": "페디큐어 + 풋마사지", "price": "250,000 VND"},
-        {"name": "네일아트 (디자인별)", "price": "50,000~150,000 VND"}
+        {"name": "네일아트 (디자인별)", "price": "50,000~150,000 VND"},
+        {"name": "젤 제거", "price": "50,000 VND"}
       ],
-      "kakaoUrl": "https://pf.kakao.com/beautynail"
+      "alerts": [
+        {
+          "id": "alert-4-1",
+          "type": "event",
+          "title": "1월 신상 디자인 출시",
+          "message": "2026 S/S 트렌드 네일아트 컬렉션",
+          "details": "2026년 봄/여름 시즌을 위한 신상 네일아트 디자인이 출시되었습니다!\n\n• 파스텔 그라데이션\n• 플라워 아트\n• 크롬 & 매트 믹스\n• 미니멀 라인아트\n\n인스타그램에서 디자인 미리보기 가능합니다.",
+          "isActive": true
+        },
+        {
+          "id": "alert-4-2",
+          "type": "discount",
+          "title": "첫 방문 고객 20% 할인",
+          "message": "신규 고객 웰컴 프로모션",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/beautynail",
+      "latitude": 16.0745,
+      "longitude": 108.2189
     },
     {
       "id": "5",
@@ -272,18 +349,40 @@
       "subcategory": "face",
       "rating": 4.7,
       "reviews": "180개 리뷰",
-      "description": "페이셜 관리 및 피부 케어 전문. 한국식 피부관리를 베트남에서 경험해보세요.",
-      "address": "89 Bach Dang, Hai Chau, Da Nang",
-      "mapUrl": "https://maps.app.goo.gl/example5",
+      "description": "페이셜 관리 및 피부 케어 전문. 한국식 피부관리를 베트남에서 경험해보세요. 한국 정품 화장품만 사용하며 피부 타입별 맞춤 관리를 제공합니다.",
+      "address": "89 Bạch Đằng, Hải Châu, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0698,108.2234",
       "phone": "+84-236-567-8901",
       "hours": "10:00 - 19:00",
+      "services": ["한국식 피부관리", "한국 정품 화장품", "피부 타입별 맞춤", "개인 위생"],
+      "menuTitle": "스킨케어 메뉴",
       "menu": [
         {"name": "기본 페이셜 케어", "price": "400,000 VND"},
         {"name": "딥클렌징 + 수분관리", "price": "550,000 VND"},
-        {"name": "안티에이징 스페셜", "price": "750,000 VND"}
+        {"name": "안티에이징 스페셜", "price": "750,000 VND"},
+        {"name": "여드름 집중 케어", "price": "600,000 VND"}
       ],
-      "notices": ["첫 방문 시 20% 할인"],
-      "kakaoUrl": "https://pf.kakao.com/faceskincare"
+      "alerts": [
+        {
+          "id": "alert-5-1",
+          "type": "discount",
+          "title": "첫 방문 시 20% 할인",
+          "message": "신규 고객 특별 프로모션",
+          "details": "첫 방문 고객에게 20% 할인 혜택을 드립니다.\n\n• 적용 대상: 첫 방문 고객\n• 할인율: 전 메뉴 20%\n• 사전 예약 필수\n\n카카오톡으로 예약해주세요!",
+          "isActive": true
+        },
+        {
+          "id": "alert-5-2",
+          "type": "notice",
+          "title": "정품 한국 화장품 사용",
+          "message": "믿을 수 있는 브랜드만 사용합니다",
+          "details": "사용 브랜드:\n• 설화수\n• 헤라\n• 이니스프리\n• 더마케어\n\n모든 제품은 한국에서 직접 수입한 정품입니다.",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/faceskincare",
+      "latitude": 16.0698,
+      "longitude": 108.2234
     },
     {
       "id": "6",
@@ -292,17 +391,39 @@
       "subcategory": "men",
       "rating": 4.4,
       "reviews": "120개 리뷰",
-      "description": "남성 전용 마사지 및 스파. 편안한 환경에서 스트레스를 해소하세요.",
-      "address": "123 Nguyen Van Linh, Hai Chau, Da Nang",
-      "mapUrl": "https://maps.app.goo.gl/example6",
+      "description": "남성 전용 마사지 및 스파. 편안한 환경에서 스트레스를 해소하세요. 프라이버시가 보장되는 개인실에서 전문 테라피스트의 관리를 받으실 수 있습니다.",
+      "address": "123 Nguyễn Văn Linh, Hải Châu, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0567,108.2156",
       "phone": "+84-236-678-9012",
       "hours": "11:00 - 24:00",
+      "services": ["남성 전용", "개인실 보장", "심야 영업", "주차 가능"],
+      "menuTitle": "남성 전용 마사지",
       "menu": [
         {"name": "남성 전신 마사지 60분", "price": "350,000 VND"},
         {"name": "스포츠 마사지 90분", "price": "500,000 VND"},
-        {"name": "VIP 패키지 120분", "price": "800,000 VND"}
+        {"name": "VIP 패키지 120분", "price": "800,000 VND"},
+        {"name": "두피 & 어깨 집중 45분", "price": "280,000 VND"}
       ],
-      "notices": ["회원 가입 시 첫 마사지 무료"]
+      "alerts": [
+        {
+          "id": "alert-6-1",
+          "type": "coupon",
+          "title": "회원 가입 시 첫 마사지 무료",
+          "message": "정회원 가입 고객 대상",
+          "details": "정회원 가입 시 첫 마사지(60분)를 무료로 제공합니다!\n\n회원 혜택:\n• 첫 마사지 무료 (350,000 VND 상당)\n• 이후 방문 시 10% 상시 할인\n• 생일 달 1회 무료 마사지\n• VIP룸 우선 예약\n\n연회비: 1,000,000 VND",
+          "isActive": true
+        },
+        {
+          "id": "alert-6-2",
+          "type": "notice",
+          "title": "심야 영업 안내",
+          "message": "밤 12시까지 운영합니다",
+          "details": "퇴근 후 늦은 시간에도 이용 가능합니다.\n\n• 마지막 예약: 22:30\n• 워크인: 22:00까지\n\n늦은 시간 방문 시 사전 예약을 권장합니다.",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0567,
+      "longitude": 108.2156
     },
     {
       "id": "7",
