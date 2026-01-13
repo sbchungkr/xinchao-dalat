@@ -1002,17 +1002,19 @@ export default function Places() {
                         {currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || place.subcategory}
                       </p>
                     </div>
-                    <div className="px-3 pb-3">
-                      <button
-                        onClick={() => setSelectedPlace(place)}
-                        className="w-full py-2 rounded-lg text-xs font-medium text-white flex items-center justify-center gap-1"
-                        style={{ backgroundColor: primaryColor }}
-                        data-testid={`button-view-${place.id}`}
-                      >
-                        <Eye className="w-3 h-3" />
-                        상세보기
-                      </button>
-                    </div>
+                    {place.category !== 'massage' && (
+                      <div className="px-3 pb-3">
+                        <button
+                          onClick={() => setSelectedPlace(place)}
+                          className="w-full py-2 rounded-lg text-xs font-medium text-white flex items-center justify-center gap-1"
+                          style={{ backgroundColor: primaryColor }}
+                          data-testid={`button-view-${place.id}`}
+                        >
+                          <Eye className="w-3 h-3" />
+                          상세보기
+                        </button>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
