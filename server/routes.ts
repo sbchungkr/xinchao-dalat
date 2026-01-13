@@ -225,22 +225,22 @@ export async function registerRoutes(
     try {
       const range = (req.query.range as string) || "week";
       
-      // Calculate date range
+      // Calculate date range: day=1일, week=7일, month=30일
       const endDate = new Date();
       let startDate = new Date();
       
       switch (range) {
         case "day":
-          startDate.setDate(startDate.getDate() - 7);
+          startDate.setDate(startDate.getDate() - 1); // 1일 전
           break;
         case "week":
-          startDate.setDate(startDate.getDate() - 30);
+          startDate.setDate(startDate.getDate() - 7); // 7일 전
           break;
         case "month":
-          startDate.setMonth(startDate.getMonth() - 6);
+          startDate.setDate(startDate.getDate() - 30); // 30일 전
           break;
         default:
-          startDate.setDate(startDate.getDate() - 30);
+          startDate.setDate(startDate.getDate() - 7);
       }
       
       const history = await db
@@ -249,8 +249,15 @@ export async function registerRoutes(
         .where(eq(exchangeRateHistory.shopName, "Kim Gia 환전소"))
         .orderBy(asc(exchangeRateHistory.recordedAt));
       
+      // Filter by date range
+      const filteredHistory = history.filter((h) => {
+        if (!h.recordedAt) return false;
+        const recordDate = new Date(h.recordedAt);
+        return recordDate >= startDate && recordDate <= endDate;
+      });
+      
       // Transform data for chart
-      const chartData = history.map((h) => ({
+      const chartData = filteredHistory.map((h) => ({
         date: h.recordedAt?.toISOString().split('T')[0] || '',
         usdToVnd: h.usdToVnd,
         krwToVnd: h.krwToVnd,

@@ -476,7 +476,10 @@ export default function Currency() {
             ) : kimGiaHistoryData?.chartData && kimGiaHistoryData.chartData.length > 0 ? (
               <div>
                 <ResponsiveContainer width="100%" height={220}>
-                  <LineChart data={kimGiaHistoryData.chartData}>
+                  <LineChart 
+                    data={kimGiaHistoryData.chartData}
+                    margin={{ top: 5, right: 10, left: 0, bottom: 5 }}
+                  >
                     <XAxis 
                       dataKey="displayDate" 
                       tick={{ fontSize: 10, fill: '#666' }}
@@ -485,12 +488,14 @@ export default function Currency() {
                       interval="preserveStartEnd"
                     />
                     <YAxis 
-                      domain={['auto', 'auto']}
+                      domain={[500000, 3000000]}
+                      ticks={[500000, 1000000, 2500000, 3000000]}
                       tick={{ fontSize: 10, fill: '#666' }}
                       tickLine={false}
                       axisLine={{ stroke: '#666' }}
                       tickFormatter={(value) => `${(value/1000000).toFixed(1)}M`}
                       width={45}
+                      scale="linear"
                     />
                     <Tooltip 
                       contentStyle={{ backgroundColor: 'white', border: '1px solid #E0E0E0', borderRadius: '8px', fontSize: '12px' }}
@@ -518,7 +523,7 @@ export default function Currency() {
                     />
                   </LineChart>
                 </ResponsiveContainer>
-                <div className="flex items-center justify-center gap-4 mt-3">
+                <div className="flex items-center justify-center gap-4 -mt-1">
                   <div className="flex items-center gap-1.5">
                     <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#4CAF50' }} />
                     <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">100달러</span>
