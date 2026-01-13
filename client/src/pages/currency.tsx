@@ -535,6 +535,7 @@ export default function Currency() {
                     <YAxis 
                       domain={[0, 260]}
                       ticks={scaledTicks}
+                      interval={0}
                       tick={{ fontSize: 10, fill: '#666' }}
                       tickLine={false}
                       axisLine={{ stroke: '#666' }}
