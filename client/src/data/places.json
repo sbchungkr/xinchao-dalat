@@ -857,7 +857,7 @@
       "hours": "07:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/example20",
       "services": ["베이커리", "케이크 주문", "테이크아웃", "에어컨"],
-      "menuItems": [
+      "menu": [
         {"name": "아메리카노", "price": "45,000 VND"},
         {"name": "카페라떼", "price": "55,000 VND"},
         {"name": "크로아상", "price": "35,000 VND"},
@@ -872,6 +872,7 @@
           "isActive": true
         }
       ],
+      "kakaoUrl": "https://pf.kakao.com/parisbaguette",
       "latitude": 16.0589,
       "longitude": 108.2478
     },
@@ -888,7 +889,7 @@
       "hours": "09:00 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/example21",
       "services": ["디저트 전문", "케이크 주문제작", "포장 가능", "와이파이"],
-      "menuItems": [
+      "menu": [
         {"name": "마카롱 (6개)", "price": "120,000 VND"},
         {"name": "티라미수", "price": "75,000 VND"},
         {"name": "딸기 케이크", "price": "85,000 VND"},
@@ -921,7 +922,7 @@
       "hours": "10:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/example22",
       "services": ["한국 빙수", "토스트", "에어컨", "넓은 좌석"],
-      "menuItems": [
+      "menu": [
         {"name": "인절미 빙수", "price": "89,000 VND"},
         {"name": "망고치즈 빙수", "price": "99,000 VND"},
         {"name": "생딸기 빙수", "price": "109,000 VND"},
@@ -936,6 +937,7 @@
           "isActive": true
         }
       ],
+      "kakaoUrl": "https://pf.kakao.com/sulbing",
       "latitude": 16.0512,
       "longitude": 108.2489
     },
@@ -952,7 +954,7 @@
       "hours": "15:00 - 24:00",
       "mapUrl": "https://maps.app.goo.gl/example23",
       "services": ["루프탑", "전망", "칵테일", "라이브 음악"],
-      "menuItems": [
+      "menu": [
         {"name": "아메리카노", "price": "65,000 VND"},
         {"name": "카푸치노", "price": "75,000 VND"},
         {"name": "모히또", "price": "120,000 VND"},
@@ -968,6 +970,7 @@
           "isActive": true
         }
       ],
+      "kakaoUrl": "https://pf.kakao.com/skylounge",
       "latitude": 16.0678,
       "longitude": 108.2201
     },
@@ -984,7 +987,7 @@
       "hours": "08:00 - 16:00",
       "mapUrl": "https://maps.app.goo.gl/example24",
       "services": ["브런치 전문", "올데이", "와이파이", "반려동물 동반"],
-      "menuItems": [
+      "menu": [
         {"name": "에그 베네딕트", "price": "135,000 VND"},
         {"name": "팬케이크", "price": "95,000 VND"},
         {"name": "아보카도 토스트", "price": "110,000 VND"},
@@ -1016,7 +1019,7 @@
       "hours": "07:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/example25",
       "services": ["스페셜티 커피", "직접 로스팅", "포토존", "넓은 공간"],
-      "menuItems": [
+      "menu": [
         {"name": "스페셜티 아메리카노", "price": "55,000 VND"},
         {"name": "에스프레소", "price": "45,000 VND"},
         {"name": "콜드브루", "price": "65,000 VND"},
@@ -1031,6 +1034,7 @@
           "isActive": true
         }
       ],
+      "kakaoUrl": "https://pf.kakao.com/43factory",
       "latitude": 16.0712,
       "longitude": 108.2178
     },
@@ -1047,7 +1051,7 @@
       "hours": "08:00 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/crATbWZ4eSdtYxcR7",
       "services": ["한국인 운영", "과일 배달", "컵과일", "스무디"],
-      "menuItems": [
+      "menu": [
         {"name": "망고 컵과일", "price": "50,000 VND"},
         {"name": "과일 믹스 (대)", "price": "80,000 VND"},
         {"name": "망고 스무디", "price": "45,000 VND"},
@@ -1079,7 +1083,7 @@
       "hours": "08:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/h2UTZCNQgnKCyw4T7",
       "services": ["한국인 운영", "해변 배달", "컵과일", "스무디"],
-      "menuItems": [
+      "menu": [
         {"name": "망고 컵과일", "price": "50,000 VND"},
         {"name": "두리안 (1kg)", "price": "150,000 VND"},
         {"name": "코코넛 스무디", "price": "45,000 VND"},
@@ -1112,7 +1116,7 @@
       "hours": "09:00 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/TsZaZ3KavEdH1V8h6",
       "services": ["과일빙수", "스무디", "테이크아웃", "가성비"],
-      "menuItems": [
+      "menu": [
         {"name": "망고 빙수", "price": "65,000 VND"},
         {"name": "과일 빙수 (대)", "price": "85,000 VND"},
         {"name": "망고 스틱", "price": "40,000 VND"},
@@ -1127,6 +1131,7 @@
           "isActive": true
         }
       ],
+      "kakaoUrl": "https://pf.kakao.com/mimifruits1",
       "latitude": 16.0534,
       "longitude": 108.2456
     },
@@ -1143,7 +1148,7 @@
       "hours": "08:30 - 21:30",
       "mapUrl": "https://maps.app.goo.gl/bpQQURDHZS8QSDee7",
       "services": ["과일빙수", "컵과일", "포장 가능", "에어컨"],
-      "menuItems": [
+      "menu": [
         {"name": "과일 모듬 (대)", "price": "90,000 VND"},
         {"name": "망고 아이스크림", "price": "55,000 VND"},
         {"name": "패션후르츠 스무디", "price": "45,000 VND"},
@@ -1158,6 +1163,7 @@
           "isActive": true
         }
       ],
+      "kakaoUrl": "https://pf.kakao.com/mimifruits2",
       "latitude": 16.0701,
       "longitude": 108.2212
     },
@@ -1174,7 +1180,7 @@
       "hours": "07:00 - 20:00",
       "mapUrl": "https://maps.app.goo.gl/a2pFhxExEpbFKebe8",
       "services": ["로컬 가격", "과일 kg 판매", "즉석 과일", "현금 할인"],
-      "menuItems": [
+      "menu": [
         {"name": "망고 (1kg)", "price": "50,000 VND"},
         {"name": "드래곤프룻 (1kg)", "price": "35,000 VND"},
         {"name": "파인애플", "price": "25,000 VND"},
@@ -1189,6 +1195,7 @@
           "isActive": true
         }
       ],
+      "kakaoUrl": "https://pf.kakao.com/rocketfruits",
       "latitude": 16.0656,
       "longitude": 108.2189
     },
@@ -1205,7 +1212,7 @@
       "hours": "06:30 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/CcxFnEp2GuvdFooGA",
       "services": ["로컬 가격", "친절한 서비스", "컵과일", "이른 아침 영업"],
-      "menuItems": [
+      "menu": [
         {"name": "망고 컵", "price": "35,000 VND"},
         {"name": "과일 믹스 컵", "price": "45,000 VND"},
         {"name": "수박 (반통)", "price": "40,000 VND"},
@@ -1221,6 +1228,7 @@
           "isActive": true
         }
       ],
+      "kakaoUrl": "https://pf.kakao.com/bubufruits",
       "latitude": 16.0512,
       "longitude": 108.2423
     },
