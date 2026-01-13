@@ -812,12 +812,12 @@ export default function Currency() {
               >
                 <div className="flex items-start gap-2 w-full">
                   <div 
-                    className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform hover:scale-110 cursor-pointer"
+                    className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 hover:scale-110 hover:shadow-md transition-all duration-200"
                     style={{ backgroundColor: `${primaryColor}20` }}
                   >
                     <CreditCard className="w-3.5 h-3.5" style={{ color: primaryColor }} />
                   </div>
-                  <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight flex-1 whitespace-pre-line text-center">{card.name}</div>
+                  <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight flex-1 whitespace-pre-line text-center mt-2">{card.name}</div>
                   <button
                     className="w-6 h-6 flex items-center justify-center border-none bg-transparent cursor-pointer flex-shrink-0"
                     onClick={(e) => {
