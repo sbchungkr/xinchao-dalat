@@ -366,7 +366,10 @@ export default function Places() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                     <div className="absolute bottom-2 left-2 right-2">
-                      <h3 className="font-bold text-white text-base">{category.name}</h3>
+                      <h3 className="font-bold text-white text-base flex items-center gap-1.5">
+                        <IconComponent className="w-4 h-4" />
+                        {category.name}
+                      </h3>
                     </div>
                   </div>
                 </button>
