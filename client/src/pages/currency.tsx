@@ -448,7 +448,7 @@ export default function Currency() {
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <TrendingUp className="w-5 h-5" style={{ color: primaryColor }} />
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">Kim Gia 환전소 환율 추이</h2>
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">환전소 환전율 추이</h2>
             </div>
             <div className="flex gap-1">
               {(["day", "week", "month"] as const).map((range) => (
@@ -836,7 +836,7 @@ export default function Currency() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {liveRates.filter(r => r.shopName === "Kim Gia" || r.shopName === "Kim Yen").map((rate) => (
+                  {liveRates.filter(r => r.shopName.includes("Kim Gia") || r.shopName.includes("Kim Yen")).map((rate) => (
                     <div key={rate.id} className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
                       <div className="flex items-center gap-2 mb-3">
                         <Store className="w-4 h-4" style={{ color: primaryColor }} />
