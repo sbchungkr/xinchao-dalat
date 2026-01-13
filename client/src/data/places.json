@@ -47,7 +47,7 @@
     },
     {
       "id": "cafe",
-      "name": "카페",
+      "name": "카페/디저트",
       "icon": "Coffee",
       "subcategories": [
         { "id": "bakery", "name": "베이커리 카페" },
@@ -55,7 +55,8 @@
         { "id": "bingsu", "name": "빙수카페" },
         { "id": "rooftop", "name": "루프탑카페" },
         { "id": "brunch", "name": "브런치카페" },
-        { "id": "local", "name": "로컬카페" }
+        { "id": "local", "name": "로컬카페" },
+        { "id": "fruit", "name": "과일디저트" }
       ]
     },
     {
@@ -850,9 +851,29 @@
       "subcategory": "bakery",
       "rating": 4.5,
       "reviews": "380개 리뷰",
-      "description": "한국식 베이커리 카페",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example20"
+      "description": "한국에서 온 정통 베이커리 카페입니다. 신선한 빵과 케이크, 샌드위치를 즐길 수 있으며 한국인 입맛에 딱 맞는 메뉴를 제공합니다.",
+      "address": "Võ Nguyên Giáp, Sơn Trà, Đà Nẵng",
+      "phone": "+84-236-396-2020",
+      "hours": "07:00 - 22:00",
+      "mapUrl": "https://maps.app.goo.gl/example20",
+      "services": ["베이커리", "케이크 주문", "테이크아웃", "에어컨"],
+      "menuItems": [
+        {"name": "아메리카노", "price": "45,000 VND"},
+        {"name": "카페라떼", "price": "55,000 VND"},
+        {"name": "크로아상", "price": "35,000 VND"},
+        {"name": "생크림 케이크", "price": "85,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-20-1",
+          "type": "discount",
+          "title": "오전 10시 이전 빵 10% 할인",
+          "message": "갓 구운 빵을 할인된 가격에!",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0589,
+      "longitude": 108.2478
     },
     {
       "id": "21",
@@ -861,9 +882,31 @@
       "subcategory": "dessert",
       "rating": 4.6,
       "reviews": "290개 리뷰",
-      "description": "케이크, 마카롱 전문 디저트카페",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example21"
+      "description": "케이크와 마카롱 전문 디저트 카페입니다. 프랑스 스타일의 고급 디저트를 다낭에서 즐겨보세요. 주문 제작 케이크도 가능합니다.",
+      "address": "An Thượng 4, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-212-3456",
+      "hours": "09:00 - 21:00",
+      "mapUrl": "https://maps.app.goo.gl/example21",
+      "services": ["디저트 전문", "케이크 주문제작", "포장 가능", "와이파이"],
+      "menuItems": [
+        {"name": "마카롱 (6개)", "price": "120,000 VND"},
+        {"name": "티라미수", "price": "75,000 VND"},
+        {"name": "딸기 케이크", "price": "85,000 VND"},
+        {"name": "녹차 라떼", "price": "55,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-21-1",
+          "type": "event",
+          "title": "생일 케이크 무료 배송",
+          "message": "생일 케이크 주문 시 미케비치 지역 무료 배송",
+          "details": "미케비치 지역 내 생일 케이크 주문 시 무료 배송 서비스!\n\n• 24시간 전 예약 필수\n• 최소 주문 금액: 300,000 VND\n• 배송 시간: 10:00-20:00",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/sweetdessert",
+      "latitude": 16.0523,
+      "longitude": 108.2467
     },
     {
       "id": "22",
@@ -872,9 +915,29 @@
       "subcategory": "bingsu",
       "rating": 4.7,
       "reviews": "420개 리뷰",
-      "description": "한국식 빙수 전문점",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example22"
+      "description": "한국 정통 빙수 전문점 설빙입니다. 인절미 빙수, 망고치즈 빙수 등 다양한 빙수 메뉴를 시원하게 즐겨보세요.",
+      "address": "Vincom Plaza, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-236-397-2222",
+      "hours": "10:00 - 22:00",
+      "mapUrl": "https://maps.app.goo.gl/example22",
+      "services": ["한국 빙수", "토스트", "에어컨", "넓은 좌석"],
+      "menuItems": [
+        {"name": "인절미 빙수", "price": "89,000 VND"},
+        {"name": "망고치즈 빙수", "price": "99,000 VND"},
+        {"name": "생딸기 빙수", "price": "109,000 VND"},
+        {"name": "초코 빙수", "price": "89,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-22-1",
+          "type": "discount",
+          "title": "빙수 2개 주문 시 10% 할인",
+          "message": "친구와 함께 시원한 빙수를!",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0512,
+      "longitude": 108.2489
     },
     {
       "id": "23",
@@ -883,9 +946,30 @@
       "subcategory": "rooftop",
       "rating": 4.8,
       "reviews": "550개 리뷰",
-      "description": "시내 전망 루프탑 카페",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example23"
+      "description": "다낭 시내와 바다를 한눈에 볼 수 있는 루프탑 카페입니다. 석양을 보며 칵테일과 커피를 즐기기 좋습니다.",
+      "address": "Trần Phú, Hải Châu, Đà Nẵng",
+      "phone": "+84-236-398-2323",
+      "hours": "15:00 - 24:00",
+      "mapUrl": "https://maps.app.goo.gl/example23",
+      "services": ["루프탑", "전망", "칵테일", "라이브 음악"],
+      "menuItems": [
+        {"name": "아메리카노", "price": "65,000 VND"},
+        {"name": "카푸치노", "price": "75,000 VND"},
+        {"name": "모히또", "price": "120,000 VND"},
+        {"name": "선셋 칵테일", "price": "150,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-23-1",
+          "type": "event",
+          "title": "선셋 해피아워 (17:00-19:00)",
+          "message": "칵테일 전 메뉴 30% 할인",
+          "details": "석양을 보며 즐기는 해피아워!\n\n• 시간: 매일 17:00-19:00\n• 전 칵테일 메뉴 30% 할인\n• 안주류 20% 할인",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0678,
+      "longitude": 108.2201
     },
     {
       "id": "24",
@@ -894,9 +978,30 @@
       "subcategory": "brunch",
       "rating": 4.5,
       "reviews": "310개 리뷰",
-      "description": "올데이 브런치 & 커피",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example24"
+      "description": "올데이 브런치를 즐길 수 있는 카페입니다. 에그 베네딕트, 팬케이크, 프렌치토스트 등 정통 브런치 메뉴를 제공합니다.",
+      "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-242-4242",
+      "hours": "08:00 - 16:00",
+      "mapUrl": "https://maps.app.goo.gl/example24",
+      "services": ["브런치 전문", "올데이", "와이파이", "반려동물 동반"],
+      "menuItems": [
+        {"name": "에그 베네딕트", "price": "135,000 VND"},
+        {"name": "팬케이크", "price": "95,000 VND"},
+        {"name": "아보카도 토스트", "price": "110,000 VND"},
+        {"name": "브런치 플래터", "price": "185,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-24-1",
+          "type": "notice",
+          "title": "주말 예약 추천",
+          "message": "주말은 대기가 길 수 있어요",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/thebrunch",
+      "latitude": 16.0501,
+      "longitude": 108.2456
     },
     {
       "id": "25",
@@ -905,9 +1010,219 @@
       "subcategory": "local",
       "rating": 4.8,
       "reviews": "650개 리뷰",
-      "description": "인더스트리얼 분위기의 스페셜티 커피",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example25"
+      "description": "다낭에서 가장 핫한 로컬 스페셜티 커피숍입니다. 인더스트리얼 인테리어와 직접 로스팅한 원두가 특징입니다. SNS 인생샷 명소로도 유명합니다.",
+      "address": "43 Trần Phú, Hải Châu, Đà Nẵng",
+      "phone": "+84-236-399-4343",
+      "hours": "07:00 - 22:00",
+      "mapUrl": "https://maps.app.goo.gl/example25",
+      "services": ["스페셜티 커피", "직접 로스팅", "포토존", "넓은 공간"],
+      "menuItems": [
+        {"name": "스페셜티 아메리카노", "price": "55,000 VND"},
+        {"name": "에스프레소", "price": "45,000 VND"},
+        {"name": "콜드브루", "price": "65,000 VND"},
+        {"name": "코코넛 커피", "price": "60,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-25-1",
+          "type": "event",
+          "title": "원두 구매 시 음료 무료",
+          "message": "500g 이상 원두 구매 시 음료 1잔 서비스",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0712,
+      "longitude": 108.2178
+    },
+    {
+      "id": "60",
+      "name": "유가네 과일 한시장점",
+      "category": "cafe",
+      "subcategory": "fruit",
+      "rating": 4.8,
+      "reviews": "520개 리뷰",
+      "description": "한시장 근처의 신선한 열대과일 전문점입니다. 한국인 사장님이 운영하며 망고, 코코넛, 두리안 등 다양한 열대과일과 과일 스무디를 판매합니다.",
+      "address": "Hàn Market, Hải Châu, Đà Nẵng",
+      "phone": "+84-905-601-1111",
+      "hours": "08:00 - 21:00",
+      "mapUrl": "https://maps.app.goo.gl/crATbWZ4eSdtYxcR7",
+      "services": ["한국인 운영", "과일 배달", "컵과일", "스무디"],
+      "menuItems": [
+        {"name": "망고 컵과일", "price": "50,000 VND"},
+        {"name": "과일 믹스 (대)", "price": "80,000 VND"},
+        {"name": "망고 스무디", "price": "45,000 VND"},
+        {"name": "코코넛 아이스크림", "price": "60,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-60-1",
+          "type": "discount",
+          "title": "컵과일 2+1 이벤트",
+          "message": "컵과일 2개 구매 시 1개 무료 증정",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/yugane",
+      "latitude": 16.0689,
+      "longitude": 108.2234
+    },
+    {
+      "id": "61",
+      "name": "유가네 과일 미케비치점",
+      "category": "cafe",
+      "subcategory": "fruit",
+      "rating": 4.7,
+      "reviews": "380개 리뷰",
+      "description": "미케비치 해변 근처의 유가네 과일 2호점입니다. 해변에서 시원한 과일 스무디를 즐기기 좋습니다. 배달도 가능합니다.",
+      "address": "An Thượng 4, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-612-2222",
+      "hours": "08:00 - 22:00",
+      "mapUrl": "https://maps.app.goo.gl/h2UTZCNQgnKCyw4T7",
+      "services": ["한국인 운영", "해변 배달", "컵과일", "스무디"],
+      "menuItems": [
+        {"name": "망고 컵과일", "price": "50,000 VND"},
+        {"name": "두리안 (1kg)", "price": "150,000 VND"},
+        {"name": "코코넛 스무디", "price": "45,000 VND"},
+        {"name": "열대과일 믹스", "price": "70,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-61-1",
+          "type": "event",
+          "title": "해변 배달 가능",
+          "message": "미케비치 해변까지 무료 배달!",
+          "details": "미케비치 해변 무료 배달 서비스!\n\n• 최소 주문: 100,000 VND\n• 배달 시간: 10:00-20:00\n• 카톡으로 위치 전송해 주세요",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/yugane2",
+      "latitude": 16.0523,
+      "longitude": 108.2467
+    },
+    {
+      "id": "62",
+      "name": "미미 후르츠 목식당점",
+      "category": "cafe",
+      "subcategory": "fruit",
+      "rating": 4.6,
+      "reviews": "290개 리뷰",
+      "description": "목식당 거리에 위치한 신선한 과일 디저트 전문점입니다. 과일 빙수와 아이스크림이 인기이며, 합리적인 가격으로 양도 푸짐합니다.",
+      "address": "목식당 거리, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-623-3333",
+      "hours": "09:00 - 21:00",
+      "mapUrl": "https://maps.app.goo.gl/TsZaZ3KavEdH1V8h6",
+      "services": ["과일빙수", "스무디", "테이크아웃", "가성비"],
+      "menuItems": [
+        {"name": "망고 빙수", "price": "65,000 VND"},
+        {"name": "과일 빙수 (대)", "price": "85,000 VND"},
+        {"name": "망고 스틱", "price": "40,000 VND"},
+        {"name": "수박 주스", "price": "35,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-62-1",
+          "type": "discount",
+          "title": "빙수 + 음료 세트 15% 할인",
+          "message": "시원하게 세트로 즐기세요",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0534,
+      "longitude": 108.2456
+    },
+    {
+      "id": "63",
+      "name": "미미 후르츠 한시장점",
+      "category": "cafe",
+      "subcategory": "fruit",
+      "rating": 4.7,
+      "reviews": "350개 리뷰",
+      "description": "한시장 근처의 미미 후르츠 지점입니다. 신선한 열대과일과 다양한 과일 디저트를 즐길 수 있습니다.",
+      "address": "Hàn Market 근처, Hải Châu, Đà Nẵng",
+      "phone": "+84-905-634-4444",
+      "hours": "08:30 - 21:30",
+      "mapUrl": "https://maps.app.goo.gl/bpQQURDHZS8QSDee7",
+      "services": ["과일빙수", "컵과일", "포장 가능", "에어컨"],
+      "menuItems": [
+        {"name": "과일 모듬 (대)", "price": "90,000 VND"},
+        {"name": "망고 아이스크림", "price": "55,000 VND"},
+        {"name": "패션후르츠 스무디", "price": "45,000 VND"},
+        {"name": "코코넛 아이스크림", "price": "60,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-63-1",
+          "type": "notice",
+          "title": "신선한 과일만 사용",
+          "message": "매일 아침 시장에서 직접 구매한 과일",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0701,
+      "longitude": 108.2212
+    },
+    {
+      "id": "64",
+      "name": "로켓 후르츠",
+      "category": "cafe",
+      "subcategory": "fruit",
+      "rating": 4.4,
+      "reviews": "180개 리뷰",
+      "description": "로컬 분위기의 과일 가게입니다. 현지인들도 즐겨 찾는 곳으로 저렴한 가격에 신선한 열대과일을 구매할 수 있습니다.",
+      "address": "Hải Châu, Đà Nẵng",
+      "phone": "+84-905-645-5555",
+      "hours": "07:00 - 20:00",
+      "mapUrl": "https://maps.app.goo.gl/a2pFhxExEpbFKebe8",
+      "services": ["로컬 가격", "과일 kg 판매", "즉석 과일", "현금 할인"],
+      "menuItems": [
+        {"name": "망고 (1kg)", "price": "50,000 VND"},
+        {"name": "드래곤프룻 (1kg)", "price": "35,000 VND"},
+        {"name": "파인애플", "price": "25,000 VND"},
+        {"name": "과일 스무디", "price": "30,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-64-1",
+          "type": "discount",
+          "title": "현금 결제 5% 할인",
+          "message": "현금 결제 시 추가 할인!",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0656,
+      "longitude": 108.2189
+    },
+    {
+      "id": "65",
+      "name": "부부 후르츠",
+      "category": "cafe",
+      "subcategory": "fruit",
+      "rating": 4.5,
+      "reviews": "220개 리뷰",
+      "description": "베트남 부부가 운영하는 친절한 과일 가게입니다. 로컬 가격으로 신선한 과일을 구매할 수 있으며, 컵과일도 판매합니다.",
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-656-6666",
+      "hours": "06:30 - 21:00",
+      "mapUrl": "https://maps.app.goo.gl/CcxFnEp2GuvdFooGA",
+      "services": ["로컬 가격", "친절한 서비스", "컵과일", "이른 아침 영업"],
+      "menuItems": [
+        {"name": "망고 컵", "price": "35,000 VND"},
+        {"name": "과일 믹스 컵", "price": "45,000 VND"},
+        {"name": "수박 (반통)", "price": "40,000 VND"},
+        {"name": "바나나 (1다발)", "price": "20,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-65-1",
+          "type": "event",
+          "title": "아침 7시 전 방문 시 서비스",
+          "message": "이른 아침 구매 고객에게 과일 서비스",
+          "details": "아침 7시 이전 방문 시 과일 서비스 증정!\n\n• 5만동 이상 구매 시 적용\n• 바나나 또는 귤 서비스\n• 매일 선착순 10명",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0512,
+      "longitude": 108.2423
     },
     {
       "id": "26",
