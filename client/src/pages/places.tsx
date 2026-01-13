@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, X, MessageSquare, Car, Eye, Music } from "lucide-react";
+import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, Car, Eye, Music } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
@@ -255,12 +255,21 @@ export default function Places() {
     const categoryInfo = currentCategoryForDetail(place.category);
     const subcategoryName = categoryInfo?.subcategories.find(s => s.id === place.subcategory)?.name || place.subcategory;
     const activeAlerts = place.alerts?.filter(a => a.isActive) || [];
+    const [expandedAlerts, setExpandedAlerts] = useState<string[]>([]);
+
+    const toggleAlert = (alertId: string) => {
+      setExpandedAlerts(prev => 
+        prev.includes(alertId) 
+          ? prev.filter(id => id !== alertId)
+          : [...prev, alertId]
+      );
+    };
 
     return (
-      <div className="fixed inset-0 z-50 bg-black animate-in fade-in duration-300">
+      <div className="fixed inset-0 z-50 bg-[#E8E8E8] dark:bg-[#1A1A1A] animate-in fade-in duration-300">
         <div className="h-full w-full overflow-y-auto">
           <div className="relative min-h-full">
-            <div className="relative h-[45vh] w-full">
+            <div className="relative w-full aspect-[3/2]">
               <img 
                 src={place.images?.[0] || SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
                 alt={place.name}
@@ -273,7 +282,7 @@ export default function Places() {
                 className="absolute top-12 left-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
                 data-testid="button-close-detail"
               >
-                <X className="w-5 h-5 text-white" />
+                <ChevronLeft className="w-6 h-6 text-white" />
               </button>
               <button
                 onClick={(e) => toggleFavorite(e, place.id, place.name, place.category)}
@@ -303,30 +312,56 @@ export default function Places() {
                     <div className="space-y-3">
                       {activeAlerts.map((alert) => {
                         const style = getAlertTypeStyle(alert.type);
+                        const isExpanded = expandedAlerts.includes(alert.id);
+                        const hasDetails = alert.details || alert.linkUrl;
+                        
                         return (
-                          <div key={alert.id} className={`${style.bg} rounded-xl p-4`}>
-                            <div className="flex items-start gap-2">
-                              <span className={`text-[10px] px-2 py-0.5 rounded-full ${style.text} font-medium border border-current shrink-0`}>
-                                {style.label}
-                              </span>
-                              <div className="flex-1">
-                                <p className={`text-sm font-medium ${style.text}`}>{alert.title}</p>
-                                {alert.message && (
-                                  <p className={`text-xs ${style.text} opacity-80 mt-1`}>{alert.message}</p>
-                                )}
-                                {alert.details && (
-                                  <p className={`text-xs ${style.text} opacity-70 mt-2 leading-relaxed whitespace-pre-line`}>{alert.details}</p>
-                                )}
-                                {alert.linkUrl && alert.linkLabel && (
-                                  <button 
-                                    onClick={() => openLink(alert.linkUrl!)}
-                                    className={`text-xs ${style.text} underline mt-2 font-medium`}
-                                  >
-                                    {alert.linkLabel}
-                                  </button>
-                                )}
+                          <div key={alert.id} className={`${style.bg} rounded-xl overflow-hidden`}>
+                            <button
+                              onClick={() => hasDetails && toggleAlert(alert.id)}
+                              className={`w-full p-4 text-left ${hasDetails ? 'cursor-pointer' : 'cursor-default'}`}
+                              data-testid={`alert-toggle-${alert.id}`}
+                            >
+                              <div className="flex items-start gap-2">
+                                <span className={`text-[10px] px-2 py-0.5 rounded-full ${style.text} font-medium border border-current shrink-0`}>
+                                  {style.label}
+                                </span>
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <p className={`text-sm font-medium ${style.text}`}>{alert.title}</p>
+                                    {hasDetails && (
+                                      isExpanded 
+                                        ? <ChevronUp className={`w-4 h-4 ${style.text} shrink-0`} />
+                                        : <ChevronDown className={`w-4 h-4 ${style.text} shrink-0`} />
+                                    )}
+                                  </div>
+                                  {alert.message && (
+                                    <p className={`text-xs ${style.text} opacity-80 mt-1`}>{alert.message}</p>
+                                  )}
+                                </div>
                               </div>
-                            </div>
+                            </button>
+                            
+                            {isExpanded && hasDetails && (
+                              <div className="px-4 pb-4 pt-0">
+                                <div className="border-t border-current/10 pt-3">
+                                  {alert.details && (
+                                    <p className={`text-xs ${style.text} opacity-70 leading-relaxed whitespace-pre-line`}>{alert.details}</p>
+                                  )}
+                                  {alert.linkUrl && alert.linkLabel && (
+                                    <button 
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        openLink(alert.linkUrl!);
+                                      }}
+                                      className={`text-xs ${style.text} underline mt-3 font-medium`}
+                                    >
+                                      {alert.linkLabel}
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            )}
                           </div>
                         );
                       })}
@@ -394,27 +429,23 @@ export default function Places() {
                       <a href={`tel:${place.phone}`} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.phone}</a>
                     </div>
                   )}
+                  
+                  {place.website && (
+                    <div className="flex items-center gap-3 py-2">
+                      <Globe className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                      <a 
+                        href={place.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm underline"
+                        style={{ color: primaryColor }}
+                        data-testid="link-website"
+                      >
+                        {place.website}
+                      </a>
+                    </div>
+                  )}
                 </div>
-
-                {place.website && (
-                  <div className="pt-2">
-                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                      홈페이지
-                    </h3>
-                    <a 
-                      href={place.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm underline flex items-center gap-2"
-                      style={{ color: primaryColor }}
-                      data-testid="link-website"
-                    >
-                      <Globe className="w-4 h-4" />
-                      {place.website}
-                    </a>
-                  </div>
-                )}
                 
                 <div className="flex gap-2 pt-4">
                   {place.kakaoUrl && (
@@ -423,14 +454,17 @@ export default function Places() {
                       className="flex-1 py-3.5 rounded-full text-sm font-medium bg-[#FEE500] text-[#3C1E1E] flex items-center justify-center gap-2"
                       data-testid="button-kakao"
                     >
-                      <MessageSquare className="w-4 h-4" />
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#3C1E1E">
+                        <path d="M12 3C6.48 3 2 6.58 2 11c0 2.8 1.86 5.27 4.66 6.67-.15.52-.58 2.03-.67 2.35-.1.38.14.37.3.27.12-.08 1.94-1.32 2.73-1.86.64.1 1.3.15 1.98.15 5.52 0 10-3.58 10-8S17.52 3 12 3z"/>
+                      </svg>
                       카톡문의
                     </button>
                   )}
                   
                   <button
                     onClick={() => openGoogleMaps(place.mapUrl)}
-                    className="flex-1 py-3.5 rounded-full text-sm font-medium bg-[#4285F4] text-white flex items-center justify-center gap-2"
+                    className="flex-1 py-3.5 rounded-full text-sm font-medium text-white flex items-center justify-center gap-2"
+                    style={{ backgroundColor: primaryColor }}
                     data-testid="button-detail-map"
                   >
                     <MapPin className="w-4 h-4" />
@@ -451,7 +485,7 @@ export default function Places() {
               </div>
             </div>
             
-            <div className="h-6 bg-white dark:bg-[#2A2C2E]" />
+            <div className="h-6 bg-[#E8E8E8] dark:bg-[#1A1A1A]" />
           </div>
         </div>
       </div>
