@@ -1045,19 +1045,6 @@ export default function Places() {
                         {currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || place.subcategory}
                       </p>
                     </div>
-                    {place.category !== 'massage' && (
-                      <div className="px-3 pb-3">
-                        <button
-                          onClick={() => setSelectedPlace(place)}
-                          className="w-full py-2 rounded-lg text-xs font-medium text-white flex items-center justify-center gap-1"
-                          style={{ backgroundColor: primaryColor }}
-                          data-testid={`button-view-${place.id}`}
-                        >
-                          <Eye className="w-3 h-3" />
-                          상세보기
-                        </button>
-                      </div>
-                    )}
                   </div>
                 ))}
               </div>
@@ -1103,17 +1090,6 @@ export default function Places() {
                     <div className="p-3">
                       <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate mb-1">{restaurant.name}</h3>
                       <p className="text-xs text-[#999999]">{restaurant.category}</p>
-                    </div>
-                    <div className="px-3 pb-3">
-                      <button
-                        onClick={() => setSelectedKoreanRestaurant(restaurant)}
-                        className="w-full py-2 rounded-lg text-xs font-medium text-white flex items-center justify-center gap-1"
-                        style={{ backgroundColor: primaryColor }}
-                        data-testid={`button-view-korean-${idx}`}
-                      >
-                        <ChevronRight className="w-3 h-3" />
-                        상세보기
-                      </button>
                     </div>
                   </div>
                 ))}
