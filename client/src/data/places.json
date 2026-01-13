@@ -90,7 +90,7 @@
     },
     {
       "id": "hotel",
-      "name": "호텔/아파트",
+      "name": "호텔/리조트",
       "icon": "Hotel",
       "subcategories": [
         { "id": "5star", "name": "5성급 호텔" },
