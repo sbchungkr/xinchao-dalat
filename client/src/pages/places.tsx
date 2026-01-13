@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, X, MessageSquare, Car, Eye } from "lucide-react";
+import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, X, MessageSquare, Car, Eye, Music } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
@@ -63,6 +63,7 @@ const CATEGORY_ICONS: Record<string, any> = {
   "Mic": Mic,
   "Waves": Waves,
   "Bike": Bike,
+  "Music": Music,
 };
 
 const SAMPLE_IMAGES: Record<string, string> = {
@@ -82,6 +83,7 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "karaoke": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
   "poolvilla": "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=400&h=300&fit=crop",
   "motorbike": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop",
+  "club": "https://images.unsplash.com/photo-1571204829887-3b8d69e4094d?w=400&h=300&fit=crop",
 };
 
 export default function Places() {

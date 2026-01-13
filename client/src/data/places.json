@@ -122,7 +122,7 @@
     },
     {
       "id": "imitation",
-      "name": "이미테이션샵",
+      "name": "명품스타일샵",
       "icon": "ShoppingBag",
       "subcategories": []
     },
@@ -153,6 +153,15 @@
       "subcategories": [
         { "id": "karaoke", "name": "가라오케" },
         { "id": "korean-noraebang", "name": "한국식 노래방" }
+      ]
+    },
+    {
+      "id": "club",
+      "name": "클럽",
+      "icon": "Music",
+      "subcategories": [
+        { "id": "edm-dj", "name": "EDM/DJ클럽" },
+        { "id": "live-band", "name": "라이브밴드클럽" }
       ]
     },
     {
@@ -821,6 +830,50 @@
       "description": "한국식 노래방, TJ 노래 시스템",
       "address": "Da Nang, Vietnam",
       "mapUrl": "https://maps.app.goo.gl/example54"
+    },
+    {
+      "id": "100",
+      "name": "SKY36 클럽",
+      "category": "club",
+      "subcategory": "edm-dj",
+      "rating": 4.6,
+      "reviews": "520개 리뷰",
+      "description": "다낭 최고층 루프탑 클럽, EDM/DJ 파티",
+      "address": "Novotel Danang, 36 Bach Dang, Da Nang",
+      "mapUrl": "https://maps.app.goo.gl/sky36danang"
+    },
+    {
+      "id": "101",
+      "name": "New Phương Đông",
+      "category": "club",
+      "subcategory": "edm-dj",
+      "rating": 4.5,
+      "reviews": "380개 리뷰",
+      "description": "다낭 대형 EDM 클럽, 최신 사운드 시스템",
+      "address": "20 Dong Da, Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/newphuongdong"
+    },
+    {
+      "id": "102",
+      "name": "7 Bridges Brewing",
+      "category": "club",
+      "subcategory": "live-band",
+      "rating": 4.4,
+      "reviews": "220개 리뷰",
+      "description": "라이브 밴드 공연, 수제 맥주",
+      "address": "An Thuong, Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/7bridges"
+    },
+    {
+      "id": "103",
+      "name": "On The Radio",
+      "category": "club",
+      "subcategory": "live-band",
+      "rating": 4.3,
+      "reviews": "180개 리뷰",
+      "description": "라이브 음악 펍, 밴드 공연",
+      "address": "An Thuong Beach, Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/ontheradio"
     },
     {
       "id": "55",
