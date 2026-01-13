@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X } from "lucide-react";
+import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
@@ -956,13 +956,14 @@ export default function Places() {
                       setSelectedSubcategory("전체");
                       setSelectedKoreanSubcat("전체");
                     }}
-                    className="px-3 py-1.5 rounded-full text-sm font-medium transition-all whitespace-nowrap"
+                    className="px-3 py-1.5 rounded-full text-sm font-medium transition-all whitespace-nowrap flex items-center gap-1"
                     style={{
                       backgroundColor: selectedSubcategory === "전체" ? primaryColor : '#F0F0F0',
                       color: selectedSubcategory === "전체" ? '#FFFFFF' : '#666666',
                     }}
                     data-testid="filter-all"
                   >
+                    <LayoutGrid className="w-3.5 h-3.5" />
                     전체
                   </button>
                   {currentCategory.subcategories.map((sub) => (
@@ -1040,7 +1041,7 @@ export default function Places() {
                       </button>
                     </div>
                     <div className="p-3">
-                      <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate mb-1">{place.name}</h3>
+                      <h3 className="font-semibold text-base text-[#1A1A1A] dark:text-[#ECEDEE] truncate mb-1">{place.name}</h3>
                       <p className="text-xs text-[#999999]">
                         {currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || place.subcategory}
                       </p>
@@ -1088,7 +1089,7 @@ export default function Places() {
                       )}
                     </div>
                     <div className="p-3">
-                      <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate mb-1">{restaurant.name}</h3>
+                      <h3 className="font-semibold text-base text-[#1A1A1A] dark:text-[#ECEDEE] truncate mb-1">{restaurant.name}</h3>
                       <p className="text-xs text-[#999999]">{restaurant.category}</p>
                     </div>
                   </div>
