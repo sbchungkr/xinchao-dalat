@@ -700,7 +700,7 @@ export default function Currency() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 mb-4 shadow-sm overflow-x-auto" data-testid="travel-card-table">
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 mb-2 shadow-sm overflow-x-auto" data-testid="travel-card-table">
             <table className="w-full text-xs border-collapse min-w-[500px]">
               <thead>
                 <tr style={{ backgroundColor: '#FFEB3B' }}>
@@ -739,7 +739,7 @@ export default function Currency() {
                   <tr key={idx} className="bg-white dark:bg-[#2A2C2E]">
                     <td className="border border-[#ccc] dark:border-[#555] p-1.5 font-medium">{row.bank}</td>
                     {row.values.map((val, i) => (
-                      <td key={i} className={`border border-[#ccc] dark:border-[#555] p-1.5 text-center ${val === 'O' ? 'text-green-600 dark:text-green-400 font-bold' : 'text-red-500 dark:text-red-400'}`}>
+                      <td key={i} className={`border border-[#ccc] dark:border-[#555] p-1.5 text-center ${val === 'O' ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-red-500 dark:text-red-400'}`}>
                         {val}
                       </td>
                     ))}
