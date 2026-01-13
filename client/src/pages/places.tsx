@@ -395,9 +395,9 @@ export default function Places() {
             {currentCategory.subcategories && currentCategory.subcategories.length > 0 && (
               <div 
                 ref={scrollRef}
-                className="overflow-x-auto mb-4 -mx-4 px-4 scrollbar-hide"
+                className="mb-4"
               >
-                <div className="flex flex-wrap gap-2" style={{ maxHeight: '76px', width: 'max-content', minWidth: '100%' }}>
+                <div className="flex flex-wrap gap-2">
                   <button
                     onClick={() => {
                       setSelectedSubcategory("전체");
