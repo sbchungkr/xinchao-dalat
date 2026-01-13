@@ -22,7 +22,7 @@
           "id": "korean", 
           "name": "한식",
           "hasSubcategories": true,
-          "subSubcategories": ["전체", "한식/백반", "분식", "삼겹살/고기", "탕/국물", "족발/보쌈", "중식", "횟집", "포차", "돈까스/기타"]
+          "subSubcategories": ["전체", "한정식/백반", "분식", "삼겹살/고기", "탕/국물", "족발/보쌈", "중식", "횟집", "포차", "돈까스", "기타"]
         },
         { "id": "seafood", "name": "씨푸드" },
         { "id": "japanese", "name": "일식" },
@@ -925,5 +925,5 @@
     { "name": "오늘은등갈비", "menu": "김치등갈비찜, 등갈비구이", "category": "삼겹살/고기", "mapUrl": "https://maps.app.goo.gl/fxY4dfBxxQSrps1DA" },
     { "name": "목구멍", "menu": "삼겹살", "category": "삼겹살/고기", "mapUrl": "https://maps.app.goo.gl/Q8Wr1iuAirA8kuAE8" }
   ],
-  "koreanRestaurantCategories": ["전체", "한식/백반", "분식", "삼겹살/고기", "탕/국물", "족발/보쌈", "중식", "횟집", "포차", "돈까스/기타"]
+  "koreanRestaurantCategories": ["전체", "한정식/백반", "분식", "삼겹살/고기", "탕/국물", "족발/보쌈", "중식", "횟집", "포차", "돈까스", "기타"]
 }
