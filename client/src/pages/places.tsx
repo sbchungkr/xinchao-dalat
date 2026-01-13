@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Building2, Heart, MapPin, ChevronRight, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, ExternalLink, Bike, Phone, Globe, Clock, X, MessageSquare, Car, Eye } from "lucide-react";
+import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, X, MessageSquare, Car, Eye } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
@@ -91,7 +91,6 @@ export default function Places() {
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>("전체");
   const [selectedKoreanSubcat, setSelectedKoreanSubcat] = useState<string>("전체");
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
-  const [hoveredCard, setHoveredCard] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const categories = placesData.categories as Category[];
@@ -334,12 +333,23 @@ export default function Places() {
     return filteredPlaces.length;
   };
 
+  const handleBackPress = () => {
+    if (expandedCategory) {
+      setExpandedCategory(null);
+      setSelectedSubcategory("전체");
+      setSelectedKoreanSubcat("전체");
+    }
+  };
+
+  const CategoryIcon = currentCategory ? CATEGORY_ICONS[currentCategory.icon] || Building2 : Building2;
+
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader 
         title="추천 업소"
         subtitle={expandedCategory && currentCategory ? `${getPlacesCount()}곳` : `${categories.length}개 카테고리`}
         icon={Building2}
+        onBack={expandedCategory ? handleBackPress : undefined}
       />
 
       <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
@@ -377,19 +387,8 @@ export default function Places() {
 
         {expandedCategory && currentCategory && (
           <div>
-            <button
-              onClick={() => {
-                setExpandedCategory(null);
-                setSelectedSubcategory("전체");
-              }}
-              className="flex items-center gap-2 text-sm text-[#666666] dark:text-[#BBBBBB] mb-4 hover:text-[#1A1A1A] dark:hover:text-white transition-colors"
-              data-testid="button-back-categories"
-            >
-              <ChevronRight className="w-4 h-4 rotate-180" />
-              전체 카테고리
-            </button>
-            
-            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
+            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+              <CategoryIcon className="w-5 h-5" style={{ color: primaryColor }} />
               {currentCategory.name}
             </h2>
             
@@ -398,7 +397,7 @@ export default function Places() {
                 ref={scrollRef}
                 className="overflow-x-auto mb-4 -mx-4 px-4 scrollbar-hide"
               >
-                <div className="flex flex-wrap gap-2 max-w-full" style={{ maxHeight: '76px' }}>
+                <div className="grid grid-rows-2 grid-flow-col gap-2 w-max">
                   <button
                     onClick={() => {
                       setSelectedSubcategory("전체");
@@ -464,8 +463,6 @@ export default function Places() {
                   <div
                     key={place.id}
                     className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
-                    onMouseEnter={() => setHoveredCard(place.id)}
-                    onMouseLeave={() => setHoveredCard(null)}
                     data-testid={`place-card-${place.id}`}
                   >
                     <div className="aspect-[3/2] relative">
@@ -485,19 +482,6 @@ export default function Places() {
                           stroke={favorites.includes(place.id) ? "#FF6B6B" : "white"}
                         />
                       </button>
-                      {hoveredCard === place.id && (
-                        <div className="absolute inset-0 bg-black/30 flex items-center justify-center transition-opacity">
-                          <button
-                            onClick={() => setSelectedPlace(place)}
-                            className="px-4 py-2 rounded-full text-sm font-medium text-white flex items-center gap-1.5"
-                            style={{ backgroundColor: primaryColor }}
-                            data-testid={`button-detail-${place.id}`}
-                          >
-                            <Eye className="w-4 h-4" />
-                            상세보기
-                          </button>
-                        </div>
-                      )}
                     </div>
                     <div className="p-3">
                       <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate mb-1">{place.name}</h3>
@@ -527,8 +511,6 @@ export default function Places() {
                   <div
                     key={idx}
                     className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
-                    onMouseEnter={() => setHoveredCard(`korean-${idx}`)}
-                    onMouseLeave={() => setHoveredCard(null)}
                     data-testid={`korean-restaurant-${idx}`}
                   >
                     <div className="aspect-[3/2] relative">
@@ -554,19 +536,6 @@ export default function Places() {
                       {restaurant.badge && (
                         <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#FF6B6B] text-white text-[10px] font-medium">
                           {restaurant.badge}
-                        </div>
-                      )}
-                      {hoveredCard === `korean-${idx}` && (
-                        <div className="absolute inset-0 bg-black/30 flex items-center justify-center transition-opacity">
-                          <button
-                            onClick={() => openMap(restaurant.mapUrl)}
-                            className="px-4 py-2 rounded-full text-sm font-medium text-white flex items-center gap-1.5"
-                            style={{ backgroundColor: primaryColor }}
-                            data-testid={`button-map-korean-${idx}`}
-                          >
-                            <MapPin className="w-4 h-4" />
-                            지도보기
-                          </button>
                         </div>
                       )}
                     </div>
