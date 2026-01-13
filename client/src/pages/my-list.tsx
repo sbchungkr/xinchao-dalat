@@ -763,7 +763,7 @@ export default function MyList() {
                       >
                         {item.type === 'custom' ? (
                           <div className="relative w-full h-20 flex items-center justify-center" style={{ backgroundColor: `${CATEGORY_CONFIG.custom.color}15` }}>
-                            <span className="text-sm font-bold text-center px-2 line-clamp-2" style={{ color: CATEGORY_CONFIG.custom.color }}>
+                            <span className="text-base font-bold text-center px-2 line-clamp-2" style={{ color: CATEGORY_CONFIG.custom.color }}>
                               {item.name || '장소'}
                             </span>
                           </div>
