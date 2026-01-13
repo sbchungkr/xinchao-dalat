@@ -2388,31 +2388,315 @@
       "subcategory": "course",
       "rating": 4.8,
       "reviews": "650개 리뷰",
-      "description": "18홀 챔피언십 코스",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example38"
+      "description": "다낭 대표 18홀 챔피언십 골프장입니다. 니클라우스 디자인의 세계적인 수준의 코스로, 아름다운 해안 경관과 함께 라운딩을 즐길 수 있습니다. 프로샵, 레스토랑, 라커룸 등 최고급 시설을 갖추고 있습니다.",
+      "address": "Hòa Hải, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-236-395-8111",
+      "hours": "06:00 - 18:00",
+      "mapUrl": "https://maps.app.goo.gl/brgdanang",
+      "website": "https://bfrggolf.com/danang",
+      "services": ["18홀", "니클라우스 디자인", "캐디 포함", "카트 포함", "프로샵", "레스토랑"],
+      "menuTitle": "그린피 요금",
+      "menu": [
+        {"name": "평일 (18홀)", "price": "2,800,000 VND"},
+        {"name": "주말/공휴일 (18홀)", "price": "3,500,000 VND"},
+        {"name": "트와일라잇 (14시 이후)", "price": "1,800,000 VND"},
+        {"name": "캐디피 (별도)", "price": "450,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-38-1",
+          "type": "discount",
+          "title": "얼리버드 할인",
+          "message": "7시 이전 티오프 시 20% 할인",
+          "details": "얼리버드 특가!\n\n• 티오프 시간: 06:00-07:00\n• 할인율: 그린피 20%\n• 사전 예약 필수\n\n아침 일찍 시원한 라운딩을 즐기세요!",
+          "isActive": true
+        },
+        {
+          "id": "alert-38-2",
+          "type": "event",
+          "title": "숙박 패키지",
+          "message": "인근 호텔 연계 골프 패키지 가능",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0234,
+      "longitude": 108.2345
     },
     {
-      "id": "39",
-      "name": "스크린골프 다낭",
+      "id": "200",
+      "name": "MAXX Golf Club",
       "category": "golf",
-      "subcategory": "screen",
+      "subcategory": "practice",
       "rating": 4.5,
-      "reviews": "180개 리뷰",
-      "description": "실내 스크린골프, 한국 시스템",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example39"
+      "reviews": "145개 리뷰",
+      "description": "다낭에서 가성비 좋은 인도어 골프 연습장입니다. 넓은 타석과 최신 장비를 갖추고 있으며, 합리적인 가격에 연습할 수 있습니다. 초보자부터 상급자까지 모두 이용 가능합니다.",
+      "address": "Đà Nẵng, Vietnam",
+      "phone": "+84-905-700-7001",
+      "hours": "06:00 - 22:00",
+      "mapUrl": "https://maps.app.goo.gl/6kFgjq8xVPpnmEJ29",
+      "services": ["인도어", "드라이빙 레인지", "저렴한 가격", "주차 가능"],
+      "menuTitle": "이용 요금",
+      "menu": [
+        {"name": "50볼", "price": "100,000 VND"},
+        {"name": "100볼", "price": "160,000 VND"},
+        {"name": "클럽 대여", "price": "50,000 VND"},
+        {"name": "장갑", "price": "30,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-200-1",
+          "type": "discount",
+          "title": "오전 할인",
+          "message": "오전 10시 이전 100볼 140,000동",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0456,
+      "longitude": 108.2234
     },
     {
-      "id": "40",
-      "name": "골프 연습장",
+      "id": "201",
+      "name": "Sân Tập Golf Đa Phước",
+      "category": "golf",
+      "subcategory": "practice",
+      "rating": 4.4,
+      "reviews": "120개 리뷰",
+      "description": "다푸억에 위치한 넓은 야외 골프 연습장입니다. 탁 트인 시야에서 드라이버 연습이 가능하며, 저렴한 가격으로 많은 한국인 골퍼들이 이용합니다.",
+      "address": "Đa Phước, Liên Chiểu, Đà Nẵng",
+      "phone": "+84-236-384-5678",
+      "hours": "05:30 - 21:00",
+      "mapUrl": "https://maps.app.goo.gl/FnGUCvUyAguZ3Vtx7",
+      "services": ["야외 연습장", "넓은 레인지", "저렴한 가격", "새벽 오픈"],
+      "menuTitle": "이용 요금",
+      "menu": [
+        {"name": "150볼", "price": "150,000 VND"},
+        {"name": "300볼", "price": "280,000 VND"},
+        {"name": "클럽 대여", "price": "40,000 VND"},
+        {"name": "레슨 (1시간)", "price": "300,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-201-1",
+          "type": "notice",
+          "title": "새벽 5시 30분 오픈",
+          "message": "이른 아침 연습 가능합니다",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0678,
+      "longitude": 108.1234
+    },
+    {
+      "id": "202",
+      "name": "Sân Tập Golf DNC Đà Nẵng",
       "category": "golf",
       "subcategory": "practice",
       "rating": 4.3,
-      "reviews": "90개 리뷰",
-      "description": "드라이빙 레인지, 레슨 가능",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example40"
+      "reviews": "95개 리뷰",
+      "description": "DNC 다낭 골프 연습장입니다. 시내에서 접근이 편리하고 쾌적한 시설을 갖추고 있습니다. 초보자 레슨 프로그램도 운영하고 있습니다.",
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-236-392-3456",
+      "hours": "06:00 - 21:30",
+      "mapUrl": "https://maps.app.goo.gl/BE2EYDVYSwUsDKtL8",
+      "services": ["인도어", "시내 위치", "레슨 가능", "에어컨"],
+      "menuTitle": "이용 요금",
+      "menu": [
+        {"name": "50볼", "price": "180,000 VND"},
+        {"name": "100볼", "price": "200,000 VND"},
+        {"name": "레슨 (30분)", "price": "200,000 VND"},
+        {"name": "레슨 (1시간)", "price": "350,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-202-1",
+          "type": "event",
+          "title": "초보자 레슨 패키지",
+          "message": "5회 레슨 패키지 20% 할인",
+          "details": "골프 입문자를 위한 특별 패키지!\n\n• 5회 레슨: 1,400,000동 (정가 1,750,000)\n• 10회 레슨: 2,500,000동 (정가 3,500,000)\n• 연습볼 100볼 포함\n\n프로 강사의 1:1 맞춤 레슨!",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0512,
+      "longitude": 108.2389
+    },
+    {
+      "id": "203",
+      "name": "몽고메리 CC 연습장",
+      "category": "golf",
+      "subcategory": "practice",
+      "rating": 4.6,
+      "reviews": "180개 리뷰",
+      "description": "몽고메리 골프장 내 위치한 프리미엄 드라이빙 레인지입니다. 실제 코스와 같은 잔디에서 연습할 수 있으며, 클럽하우스 시설도 이용 가능합니다.",
+      "address": "Điện Ngọc, Điện Bàn, Quảng Nam",
+      "phone": "+84-235-394-1111",
+      "hours": "06:00 - 18:00",
+      "mapUrl": "https://maps.app.goo.gl/AaBGN1stHe6YnQQ48",
+      "services": ["CC 내 연습장", "프리미엄 시설", "잔디 타석", "클럽하우스"],
+      "menuTitle": "이용 요금",
+      "menu": [
+        {"name": "50볼", "price": "130,000 VND"},
+        {"name": "100볼", "price": "200,000 VND"},
+        {"name": "잔디 타석 (추가)", "price": "50,000 VND"},
+        {"name": "프로 레슨 (1시간)", "price": "500,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-203-1",
+          "type": "discount",
+          "title": "라운딩 고객 연습 할인",
+          "message": "당일 라운딩 예약 시 연습볼 50% 할인",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/montgomery",
+      "latitude": 15.9234,
+      "longitude": 108.2567
+    },
+    {
+      "id": "204",
+      "name": "골프존 다낭",
+      "category": "golf",
+      "subcategory": "screen",
+      "rating": 4.7,
+      "reviews": "320개 리뷰",
+      "description": "한국 골프존 시스템을 그대로 도입한 정통 스크린골프장입니다. 최신 GDR 시스템과 쾌적한 시설, 한국어 서비스로 편하게 이용하실 수 있습니다. 음료와 간식도 준비되어 있습니다.",
+      "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-700-7004",
+      "hours": "09:00 - 24:00",
+      "mapUrl": "https://maps.app.goo.gl/dhPpN83VkEr6itmDA",
+      "services": ["골프존 시스템", "한국어 서비스", "음료 제공", "주차 가능", "GDR"],
+      "menuTitle": "이용 요금",
+      "menu": [
+        {"name": "평일 (1시간)", "price": "200,000 VND"},
+        {"name": "주말 (1시간)", "price": "300,000 VND"},
+        {"name": "평일 18홀 (약 4시간)", "price": "500,000 VND"},
+        {"name": "주말 18홀 (약 4시간)", "price": "700,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-204-1",
+          "type": "discount",
+          "title": "심야 할인",
+          "message": "22시 이후 50% 할인",
+          "details": "심야 특가 타임!\n\n• 적용 시간: 22:00-24:00\n• 할인율: 50%\n• 예약 필수\n\n늦은 밤 시원하게 라운딩하세요!",
+          "isActive": true
+        },
+        {
+          "id": "alert-204-2",
+          "type": "notice",
+          "title": "한국어 서비스",
+          "message": "한국인 스태프 상주",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/golfzondanang",
+      "latitude": 16.0501,
+      "longitude": 108.2467
+    },
+    {
+      "id": "205",
+      "name": "다낭스크린 골프",
+      "category": "golf",
+      "subcategory": "screen",
+      "rating": 4.5,
+      "reviews": "165개 리뷰",
+      "description": "다낭 한인타운에 위치한 스크린골프장입니다. 합리적인 가격과 편안한 분위기로 인기가 높습니다. 맥주와 안주도 함께 즐길 수 있습니다.",
+      "address": "An Thượng 4, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-700-7005",
+      "hours": "10:00 - 23:00",
+      "mapUrl": "https://maps.app.goo.gl/QdfWfMbbPnqiNH897",
+      "services": ["스크린골프", "한인타운", "맥주/안주", "편안한 분위기"],
+      "menuTitle": "이용 요금",
+      "menu": [
+        {"name": "평일 (1시간)", "price": "180,000 VND"},
+        {"name": "주말 (1시간)", "price": "250,000 VND"},
+        {"name": "9홀 패키지", "price": "300,000 VND"},
+        {"name": "맥주 (생맥주)", "price": "40,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-205-1",
+          "type": "event",
+          "title": "맥주 무한리필 이벤트",
+          "message": "18홀 이용 시 생맥주 무한리필!",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0512,
+      "longitude": 108.2456
+    },
+    {
+      "id": "206",
+      "name": "다낭 스크린골프 벙커",
+      "category": "golf",
+      "subcategory": "screen",
+      "rating": 4.4,
+      "reviews": "130개 리뷰",
+      "description": "아늑한 분위기의 스크린골프 전문점입니다. 프라이빗한 공간에서 친구들과 편하게 골프를 즐길 수 있습니다. 다양한 코스 선택이 가능합니다.",
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-700-7006",
+      "hours": "11:00 - 23:00",
+      "mapUrl": "https://maps.app.goo.gl/Azn37dJf2stFRqBu5",
+      "services": ["프라이빗 룸", "다양한 코스", "음료 서비스", "그룹 추천"],
+      "menuTitle": "이용 요금",
+      "menu": [
+        {"name": "평일 (1시간)", "price": "200,000 VND"},
+        {"name": "주말 (1시간)", "price": "280,000 VND"},
+        {"name": "프라이빗 룸 (추가)", "price": "100,000 VND"},
+        {"name": "음료 세트 (4인)", "price": "200,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-206-1",
+          "type": "discount",
+          "title": "4인 그룹 할인",
+          "message": "4인 이상 방문 시 20% 할인",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0534,
+      "longitude": 108.2478
+    },
+    {
+      "id": "207",
+      "name": "다낭 골프존 모나치점",
+      "category": "golf",
+      "subcategory": "screen",
+      "rating": 4.6,
+      "reviews": "210개 리뷰",
+      "description": "모나치 지역에 위치한 골프존 공식 매장입니다. 최신 시스템과 프리미엄 시설을 갖추고 있으며, VIP룸도 운영합니다. 정기 회원 할인 혜택이 있습니다.",
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-700-7007",
+      "hours": "09:00 - 24:00",
+      "mapUrl": "https://maps.app.goo.gl/QDvN2QMCCPZBu5uA7",
+      "services": ["골프존 공식", "VIP룸", "정기 회원", "프리미엄 시설"],
+      "menuTitle": "이용 요금",
+      "menu": [
+        {"name": "평일 (1시간)", "price": "220,000 VND"},
+        {"name": "주말 (1시간)", "price": "320,000 VND"},
+        {"name": "VIP룸 (1시간)", "price": "400,000 VND"},
+        {"name": "월정액 (무제한)", "price": "3,000,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-207-1",
+          "type": "discount",
+          "title": "월정액 회원 특가",
+          "message": "월 300만동으로 무제한 이용!",
+          "details": "골프존 모나치점 정기 회원 혜택!\n\n• 월정액: 3,000,000 VND\n• 무제한 이용 (평일/주말 동일)\n• VIP룸 30% 할인\n• 음료 10% 할인\n\n장기 체류자분들께 강력 추천!",
+          "isActive": true
+        },
+        {
+          "id": "alert-207-2",
+          "type": "event",
+          "title": "신규 회원 이벤트",
+          "message": "첫 방문 시 1시간 50% 할인",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/golfzonmonarch",
+      "latitude": 16.0545,
+      "longitude": 108.2489
     },
     {
       "id": "41",
