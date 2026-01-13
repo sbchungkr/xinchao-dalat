@@ -475,43 +475,21 @@ export default function Currency() {
               </div>
             ) : kimGiaHistoryData?.chartData && kimGiaHistoryData.chartData.length > 0 ? (
               <div>
-                <div className="flex items-center justify-center gap-4 mb-3">
-                  <div className="flex items-center gap-1.5">
-                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#4CAF50' }} />
-                    <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">100달러</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#2196F3' }} />
-                    <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">5만원</span>
-                  </div>
-                </div>
                 <ResponsiveContainer width="100%" height={220}>
                   <LineChart data={kimGiaHistoryData.chartData}>
                     <XAxis 
                       dataKey="displayDate" 
-                      tick={{ fontSize: 10, fill: '#999' }}
+                      tick={{ fontSize: 10, fill: '#666' }}
                       tickLine={false}
                       axisLine={{ stroke: '#E0E0E0' }}
                       interval="preserveStartEnd"
                     />
                     <YAxis 
-                      yAxisId="usd"
-                      orientation="left"
                       domain={['auto', 'auto']}
-                      tick={{ fontSize: 10, fill: '#4CAF50' }}
+                      tick={{ fontSize: 10, fill: '#666' }}
                       tickLine={false}
-                      axisLine={{ stroke: '#4CAF50' }}
+                      axisLine={{ stroke: '#666' }}
                       tickFormatter={(value) => `${(value/1000000).toFixed(1)}M`}
-                      width={45}
-                    />
-                    <YAxis 
-                      yAxisId="krw"
-                      orientation="right"
-                      domain={['auto', 'auto']}
-                      tick={{ fontSize: 10, fill: '#2196F3' }}
-                      tickLine={false}
-                      axisLine={{ stroke: '#2196F3' }}
-                      tickFormatter={(value) => `${(value/1000).toFixed(0)}k`}
                       width={45}
                     />
                     <Tooltip 
@@ -523,7 +501,6 @@ export default function Currency() {
                       labelFormatter={(label) => label}
                     />
                     <Line 
-                      yAxisId="usd"
                       type="monotone" 
                       dataKey="usdToVnd" 
                       stroke="#4CAF50" 
@@ -532,7 +509,6 @@ export default function Currency() {
                       activeDot={{ r: 4, fill: '#4CAF50' }}
                     />
                     <Line 
-                      yAxisId="krw"
                       type="monotone" 
                       dataKey="krwToVnd" 
                       stroke="#2196F3" 
@@ -542,6 +518,16 @@ export default function Currency() {
                     />
                   </LineChart>
                 </ResponsiveContainer>
+                <div className="flex items-center justify-center gap-4 mt-3">
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#4CAF50' }} />
+                    <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">100달러</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#2196F3' }} />
+                    <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">5만원</span>
+                  </div>
+                </div>
               </div>
             ) : (
               <div className="h-[300px] flex flex-col items-center justify-center text-[#999999]">
