@@ -134,42 +134,40 @@ export default function Currency() {
     },
   });
 
-  // 비선형 Y축 스케일 함수: 0.5M~1.0M과 2.5M~3.0M 간격은 2배, 1.0M~2.5M은 압축
+  // 비선형 Y축 스케일 함수: 0.8M~1.0M과 2.5M~2.8M 간격은 확대, 1.0M~2.5M은 압축
   const toScaledY = (value: number): number => {
     if (value <= 1000000) {
-      // 0.5M ~ 1.0M: 0 ~ 100 (간격 2배 = 100 단위)
-      return ((value - 500000) / 500000) * 100;
+      // 0.8M ~ 1.0M: 0 ~ 100 (간격 확대)
+      return ((value - 800000) / 200000) * 100;
     } else if (value <= 2500000) {
-      // 1.0M ~ 2.5M: 100 ~ 160 (간격 압축 = 60 단위, 눈금 보이도록 확대)
-      return 100 + ((value - 1000000) / 1500000) * 60;
+      // 1.0M ~ 2.5M: 100 ~ 120 (간격 압축, 눈금 없음)
+      return 100 + ((value - 1000000) / 1500000) * 20;
     } else {
-      // 2.5M ~ 3.0M: 160 ~ 260 (간격 2배 = 100 단위)
-      return 160 + ((value - 2500000) / 500000) * 100;
+      // 2.5M ~ 2.8M: 120 ~ 220 (간격 확대)
+      return 120 + ((value - 2500000) / 300000) * 100;
     }
   };
 
   const fromScaledY = (scaled: number): number => {
     if (scaled <= 100) {
-      return 500000 + (scaled / 100) * 500000;
-    } else if (scaled <= 160) {
-      return 1000000 + ((scaled - 100) / 60) * 1500000;
+      return 800000 + (scaled / 100) * 200000;
+    } else if (scaled <= 120) {
+      return 1000000 + ((scaled - 100) / 20) * 1500000;
     } else {
-      return 2500000 + ((scaled - 160) / 100) * 500000;
+      return 2500000 + ((scaled - 120) / 100) * 300000;
     }
   };
 
-  // Y축 눈금 값들 (비선형 스케일된 값) - 직접 계산
-  // 0.5M → 0, 1.0M → 100, 1.5M → 120, 2.0M → 140, 2.5M → 160, 3.0M → 260
-  const scaledTicks = [0, 100, 120, 140, 160, 260];
+  // Y축 눈금 값들 (비선형 스케일된 값) - 1.5M, 2.0M 제거
+  // 0.8M → 0, 1.0M → 100, 2.5M → 120, 2.8M → 220
+  const scaledTicks = [0, 100, 120, 220];
   
   // 눈금 라벨 매핑
   const tickLabels: Record<number, string> = {
-    0: '0.5M',
+    0: '0.8M',
     100: '1.0M',
-    120: '1.5M',
-    140: '2.0M',
-    160: '2.5M',
-    260: '3.0M',
+    120: '2.5M',
+    220: '2.8M',
   };
 
   // 차트 데이터를 비선형 스케일로 변환 및 X축 라벨 처리
@@ -550,7 +548,7 @@ export default function Currency() {
                       interval={kimGiaChartRange === 'week' ? 0 : 'preserveStartEnd'}
                     />
                     <YAxis 
-                      domain={[0, 260]}
+                      domain={[0, 220]}
                       ticks={scaledTicks}
                       interval={0}
                       tick={{ fontSize: 10, fill: '#666' }}
