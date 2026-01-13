@@ -164,6 +164,15 @@
         { "id": "private", "name": "프라이빗 풀빌라" },
         { "id": "group", "name": "단체 풀빌라" }
       ]
+    },
+    {
+      "id": "motorbike",
+      "name": "오토바이렌탈",
+      "icon": "Bike",
+      "subcategories": [
+        { "id": "korean-run", "name": "한국인운영 렌탈샵" },
+        { "id": "local", "name": "로컬 렌탈샵" }
+      ]
     }
   ],
   "places": [
@@ -782,6 +791,39 @@
       "description": "단체 모임용 대형 풀빌라",
       "address": "Da Nang, Vietnam",
       "mapUrl": "https://maps.app.goo.gl/example56"
+    },
+    {
+      "id": "57",
+      "name": "JP Motors 렌탈샵",
+      "category": "motorbike",
+      "subcategory": "korean-run",
+      "rating": 4.8,
+      "reviews": "450개 리뷰",
+      "description": "한국인 운영, 스쿠터/오토바이 렌탈 전문",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/jpmotors"
+    },
+    {
+      "id": "58",
+      "name": "K-Apt & 오토바이 렌탈샵",
+      "category": "motorbike",
+      "subcategory": "korean-run",
+      "rating": 4.7,
+      "reviews": "380개 리뷰",
+      "description": "한국인 운영, 숙소+오토바이 패키지 가능",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/kaptmoto"
+    },
+    {
+      "id": "59",
+      "name": "다낭 로컬 모토",
+      "category": "motorbike",
+      "subcategory": "local",
+      "rating": 4.3,
+      "reviews": "120개 리뷰",
+      "description": "저렴한 로컬 오토바이 렌탈",
+      "address": "Da Nang, Vietnam",
+      "mapUrl": "https://maps.app.goo.gl/localmotor"
     }
   ],
   "koreanRestaurants": [

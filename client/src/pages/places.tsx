@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Building2, Heart, MapPin, ChevronDown, ChevronRight, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, ExternalLink, Star } from "lucide-react";
+import { Building2, Heart, MapPin, ChevronDown, ChevronRight, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, ExternalLink, Star, Bike } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
@@ -54,6 +54,7 @@ const CATEGORY_ICONS: Record<string, any> = {
   "MessageCircle": MessageCircle,
   "Mic": Mic,
   "Waves": Waves,
+  "Bike": Bike,
 };
 
 const SAMPLE_IMAGES: Record<string, string> = {
@@ -72,6 +73,7 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "talkingbar": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?w=400&h=300&fit=crop",
   "karaoke": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
   "poolvilla": "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=400&h=300&fit=crop",
+  "motorbike": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop",
 };
 
 export default function Places() {
@@ -307,44 +309,47 @@ export default function Places() {
             <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
               {categories.find(c => c.id === selectedSubcategory.categoryId)?.subcategories.find(s => s.id === selectedSubcategory.subcategoryId)?.name}
             </h2>
-            <div className="space-y-2">
+            <div className="grid grid-cols-2 gap-3">
               {filteredPlaces.map((place) => (
                 <div
                   key={place.id}
-                  className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-sm"
+                  className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm"
                   data-testid={`place-card-${place.id}`}
                 >
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{place.name}</h3>
-                        <div className="flex items-center gap-0.5">
-                          <Star className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
-                          <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">{place.rating}</span>
-                        </div>
+                  <div className="aspect-[4/3] relative">
+                    <img 
+                      src={SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
+                      alt={place.name}
+                      className="w-full h-full object-cover"
+                    />
+                    <button
+                      onClick={(e) => toggleFavorite(e, place.id, place.name, place.category)}
+                      className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center bg-white/80 dark:bg-black/50 backdrop-blur-sm"
+                      data-testid={`button-favorite-${place.id}`}
+                    >
+                      <Heart 
+                        className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#666666]"}`}
+                      />
+                    </button>
+                  </div>
+                  <div className="p-3">
+                    <div className="flex items-center justify-between mb-1">
+                      <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate flex-1">{place.name}</h3>
+                      <div className="flex items-center gap-0.5 ml-1 shrink-0">
+                        <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
+                        <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">{place.rating}</span>
                       </div>
-                      <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mb-1">{place.description}</p>
-                      <p className="text-xs text-[#999999]">{place.reviews}</p>
                     </div>
-                    <div className="flex items-center gap-2 ml-3">
-                      <button
-                        onClick={(e) => toggleFavorite(e, place.id, place.name, place.category)}
-                        className="w-9 h-9 rounded-full flex items-center justify-center bg-[#F5F5F5] dark:bg-[#444444]"
-                        data-testid={`button-favorite-${place.id}`}
-                      >
-                        <Heart 
-                          className={`w-4 h-4 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
-                        />
-                      </button>
-                      <button
-                        onClick={() => openMap(place.mapUrl)}
-                        className="w-9 h-9 rounded-full flex items-center justify-center text-white"
-                        style={{ backgroundColor: primaryColor }}
-                        data-testid={`button-map-${place.id}`}
-                      >
-                        <MapPin className="w-4 h-4" />
-                      </button>
-                    </div>
+                    <p className="text-xs text-[#999999] line-clamp-1 mb-2">{place.description}</p>
+                    <button
+                      onClick={() => openMap(place.mapUrl)}
+                      className="w-full py-2 rounded-lg text-xs font-medium text-white flex items-center justify-center gap-1"
+                      style={{ backgroundColor: primaryColor }}
+                      data-testid={`button-map-${place.id}`}
+                    >
+                      <MapPin className="w-3 h-3" />
+                      지도보기
+                    </button>
                   </div>
                 </div>
               ))}
