@@ -134,6 +134,47 @@ export default function Currency() {
     },
   });
 
+  // 비선형 Y축 스케일 함수: 0.5M~1.0M과 2.5M~3.0M 간격은 2배, 1.0M~2.5M은 압축
+  const toScaledY = (value: number): number => {
+    if (value <= 1000000) {
+      // 0.5M ~ 1.0M: 0 ~ 100 (간격 2배 = 100 단위)
+      return ((value - 500000) / 500000) * 100;
+    } else if (value <= 2500000) {
+      // 1.0M ~ 2.5M: 100 ~ 130 (간격 압축 = 30 단위)
+      return 100 + ((value - 1000000) / 1500000) * 30;
+    } else {
+      // 2.5M ~ 3.0M: 130 ~ 230 (간격 2배 = 100 단위)
+      return 130 + ((value - 2500000) / 500000) * 100;
+    }
+  };
+
+  const fromScaledY = (scaled: number): number => {
+    if (scaled <= 100) {
+      return 500000 + (scaled / 100) * 500000;
+    } else if (scaled <= 130) {
+      return 1000000 + ((scaled - 100) / 30) * 1500000;
+    } else {
+      return 2500000 + ((scaled - 130) / 100) * 500000;
+    }
+  };
+
+  // Y축 눈금 값들 (비선형 스케일된 값)
+  const scaledTicks = [
+    toScaledY(500000),   // 0.5M
+    toScaledY(1000000),  // 1.0M
+    toScaledY(1500000),  // 1.5M
+    toScaledY(2000000),  // 2.0M
+    toScaledY(2500000),  // 2.5M
+    toScaledY(3000000),  // 3.0M
+  ];
+
+  // 차트 데이터를 비선형 스케일로 변환
+  const transformedChartData = kimGiaHistoryData?.chartData?.map(d => ({
+    ...d,
+    scaledUsdToVnd: toScaledY(d.usdToVnd),
+    scaledKrwToVnd: toScaledY(d.krwToVnd),
+  })) || [];
+
   const handlePasswordSubmit = () => {
     // Simple password check
     if (adminPassword === "9595") {
@@ -473,11 +514,11 @@ export default function Currency() {
               <div className="h-[300px] flex items-center justify-center">
                 <div className="w-6 h-6 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
               </div>
-            ) : kimGiaHistoryData?.chartData && kimGiaHistoryData.chartData.length > 0 ? (
+            ) : transformedChartData.length > 0 ? (
               <div>
                 <ResponsiveContainer width="100%" height={220}>
                   <LineChart 
-                    data={kimGiaHistoryData.chartData}
+                    data={transformedChartData}
                     margin={{ top: 5, right: 10, left: 0, bottom: 5 }}
                   >
                     <XAxis 
@@ -488,26 +529,30 @@ export default function Currency() {
                       interval="preserveStartEnd"
                     />
                     <YAxis 
-                      domain={[500000, 3000000]}
-                      ticks={[500000, 1000000, 2500000, 3000000]}
+                      domain={[0, 230]}
+                      ticks={scaledTicks}
                       tick={{ fontSize: 10, fill: '#666' }}
                       tickLine={false}
                       axisLine={{ stroke: '#666' }}
-                      tickFormatter={(value) => `${(value/1000000).toFixed(1)}M`}
+                      tickFormatter={(value) => `${(fromScaledY(value)/1000000).toFixed(1)}M`}
                       width={45}
-                      scale="linear"
                     />
                     <Tooltip 
                       contentStyle={{ backgroundColor: 'white', border: '1px solid #E0E0E0', borderRadius: '8px', fontSize: '12px' }}
-                      formatter={(value: number, name: string) => [
-                        `${value.toLocaleString()}동`, 
-                        name === 'usdToVnd' ? '100달러' : '5만원'
-                      ]}
+                      formatter={(value: number, name: string) => {
+                        const originalValue = name === 'scaledUsdToVnd' 
+                          ? transformedChartData.find(d => d.scaledUsdToVnd === value)?.usdToVnd 
+                          : transformedChartData.find(d => d.scaledKrwToVnd === value)?.krwToVnd;
+                        return [
+                          `${(originalValue || 0).toLocaleString()}동`, 
+                          name === 'scaledUsdToVnd' ? '100달러' : '5만원'
+                        ];
+                      }}
                       labelFormatter={(label) => label}
                     />
                     <Line 
                       type="monotone" 
-                      dataKey="usdToVnd" 
+                      dataKey="scaledUsdToVnd" 
                       stroke="#4CAF50" 
                       strokeWidth={2}
                       dot={true}
@@ -515,7 +560,7 @@ export default function Currency() {
                     />
                     <Line 
                       type="monotone" 
-                      dataKey="krwToVnd" 
+                      dataKey="scaledKrwToVnd" 
                       stroke="#2196F3" 
                       strokeWidth={2}
                       dot={true}
