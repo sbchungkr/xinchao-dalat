@@ -746,52 +746,52 @@ export default function Currency() {
                   </tr>
                 ))}
                 <tr className="bg-[#f5f5f5] dark:bg-[#333]">
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 font-medium">ATM 인출한도</td>
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 font-medium text-sm">ATM 인출한도</td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-xs leading-tight">
                     <div>1회 $1,000</div>
                     <div>일 $6,000</div>
                     <div>월 $10,000</div>
                   </td>
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-xs leading-tight">
                     <div>1회 $1,000</div>
                     <div>일 $6,000</div>
                     <div>월 $10,000</div>
                   </td>
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-xs leading-tight">
                     <div>1회 $1,000</div>
                     <div>일 $6,000</div>
                     <div>월 $10,000</div>
                   </td>
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-xs leading-tight">
                     <div>일 $10,000</div>
                     <div>월 $10,000</div>
                   </td>
                 </tr>
                 <tr className="bg-[#f5f5f5] dark:bg-[#333]">
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 font-medium">오프라인 결제한도</td>
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 font-medium text-sm">오프라인 결제한도</td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-xs leading-tight">
                     <div>1일 $5,000</div>
                     <div>월 $10,000</div>
                   </td>
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-xs leading-tight">
                     <div>1일 $5,000</div>
                     <div>월 $10,000</div>
                   </td>
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-xs leading-tight">
                     <div>1일 $5,000</div>
                     <div>월 $10,000</div>
                   </td>
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-xs leading-tight">
                     <div>1일 $6,000</div>
                     <div>월 $20,000</div>
                   </td>
                 </tr>
                 <tr className="bg-[#f5f5f5] dark:bg-[#333]">
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 font-medium">외화 충전한도</td>
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center">300만원</td>
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center">300만원</td>
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center">300만원</td>
-                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-[10px] leading-tight">
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 font-medium text-sm">외화 충전한도</td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-sm">300만원</td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-sm">300만원</td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-sm">300만원</td>
+                  <td className="border border-[#ccc] dark:border-[#555] p-1.5 text-center text-xs leading-tight">
                     <div>일 $5,000</div>
                     <div>총액 $50,000</div>
                   </td>
