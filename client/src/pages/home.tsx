@@ -90,8 +90,8 @@ const dashboardCards = [
     isEmergency: true
   },
   {
-    title: "비즈니스 문의/제안/제보",
-    subtitle: "비즈니스문의/제안/제보",
+    title: "비즈니스 문의/제안/제보/정보요청",
+    subtitle: "비즈니스 문의/제안/제보/정보요청",
     icon: Briefcase,
     href: "/business-inquiry"
   }
