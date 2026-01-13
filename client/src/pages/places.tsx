@@ -436,9 +436,9 @@ export default function Places() {
             )}
 
             {isKoreanRestaurantSelected && (
-              <div className="overflow-x-auto mb-4 -mx-4 px-4 scrollbar-hide">
-                <div className="flex gap-1.5 w-max">
-                  {koreanRestaurantCategories.map((cat) => (
+              <div className="mb-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {koreanRestaurantCategories.filter(cat => cat !== "전체").map((cat) => (
                     <button
                       key={cat}
                       onClick={() => setSelectedKoreanSubcat(cat)}
