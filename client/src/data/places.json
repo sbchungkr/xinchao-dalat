@@ -928,8 +928,10 @@
       "rating": 4.8,
       "reviews": "450개 리뷰",
       "description": "한국인 운영, 스쿠터/오토바이 렌탈 전문. 다낭 최대 규모의 한국인 오토바이 렌탈샵으로 안전하고 깨끗한 차량을 제공합니다. 무료 헬멧, 우비 제공 및 24시간 긴급 출동 서비스가 포함됩니다.",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/jpmotors",
+      "address": "68 Lê Quang Đạo, Mỹ An, Ngũ Hành Sơn, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0489,108.2412",
+      "latitude": 16.0489,
+      "longitude": 108.2412,
       "phone": "+84-905-123-4567",
       "website": "https://jpmotors.vn",
       "hours": "매일 07:00 - 22:00",
@@ -959,12 +961,12 @@
       "rating": 4.7,
       "reviews": "380개 리뷰",
       "description": "한국인이 운영하는 오토바이 렌탈 및 아파트 임대 전문 업체입니다. 깨끗하게 관리된 오토바이와 스쿠터를 합리적인 가격에 렌탈할 수 있으며, 장기 체류자를 위한 아파트 중개 서비스도 제공합니다. 한국어 상담 가능하며, 친절한 서비스로 인기입니다.",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/kaptmoto",
+      "address": "45 An Thượng 4, Mỹ An, Ngũ Hành Sơn, Đà Nẵng, Vietnam",
+      "mapUrl": "https://maps.google.com/?q=16.0544,108.2456",
       "phone": "카카오톡 문의",
       "hours": "오전 8:00 - 오후 8:00",
-      "kakaoUrl": "https://open.kakao.com/example",
-      "grabUrl": "https://grab.com/vn",
+      "kakaoUrl": "https://pf.kakao.com/_example",
+      "website": "https://kapt-danang.com",
       "services": ["한국어 상담", "아파트 중개", "장기렌탈 할인", "공항 픽업"],
       "menuTitle": "오토바이 월렌탈 & 서비스",
       "menu": [
@@ -980,15 +982,30 @@
           "type": "discount",
           "title": "1월 신규 고객 10% 할인",
           "message": "첫 렌탈 고객 대상 특별 할인 이벤트",
+          "details": "2026년 1월 한 달간 진행되는 신규 고객 할인 이벤트입니다.\n\n• 적용 대상: 첫 렌탈 고객\n• 할인율: 월 렌탈비 10% 할인\n• 적용 기간: 2026년 1월 1일 ~ 1월 31일\n• 중복 할인 불가\n\n카카오톡으로 문의 시 '1월 할인' 멘션해주세요!",
           "isActive": true
         },
         {
           "id": "alert-58-2",
           "type": "notice",
           "title": "설날 연휴 정상 영업",
+          "message": "베트남 설날(뗏) 기간에도 정상 영업합니다",
+          "details": "베트남 설날 연휴 기간(1월 25일~31일) 동안에도 정상 영업합니다.\n영업시간: 오전 9시 ~ 오후 6시 (연휴 기간 단축 운영)\n\n긴급 출동 서비스는 24시간 운영되며, 카카오톡으로 연락 주시면 빠르게 응대해 드립니다.",
+          "isActive": true
+        },
+        {
+          "id": "alert-58-3",
+          "type": "event",
+          "title": "장기 렌탈 특별 프로모션",
+          "message": "3개월 이상 렌탈 시 추가 혜택 제공",
+          "details": "장기 체류 고객을 위한 특별 프로모션!\n\n🏍️ 3개월 렌탈: 5% 추가 할인\n🏍️ 6개월 렌탈: 10% 추가 할인 + 무료 정비 1회\n🏍️ 12개월 렌탈: 15% 추가 할인 + 무료 정비 2회 + 아파트 중개 수수료 50% 할인\n\n렌탈+숙소 패키지 문의도 환영합니다!",
+          "linkLabel": "카카오톡 문의하기",
+          "linkUrl": "https://pf.kakao.com/_example",
           "isActive": true
         }
-      ]
+      ],
+      "latitude": 16.0544,
+      "longitude": 108.2456
     },
     {
       "id": "59",
