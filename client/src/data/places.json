@@ -1416,31 +1416,702 @@
     }
   ],
   "koreanRestaurants": [
-    { "name": "아잉낌식당", "menu": "한식, 분식", "category": "분식", "mapUrl": "https://maps.app.goo.gl/mHkhbAtbrVdyRaf67" },
-    { "name": "오감", "menu": "한정식, 생선구이, 떡갈비, 알탕", "category": "한정식/백반", "mapUrl": "https://maps.app.goo.gl/aiFzktL7RQyXKpox5" },
-    { "name": "삼덕화백집", "menu": "한식당, 샤브전골, 감자탕, 비빔밥", "category": "한정식/백반", "mapUrl": "https://maps.app.goo.gl/GLQD6bFa3eTN9DYi9" },
-    { "name": "정릉집", "menu": "추어탕, 나주곰탕", "category": "탕/국물", "mapUrl": "https://maps.app.goo.gl/5NvMLic9wa8DP3MF7" },
-    { "name": "도도한삼계탕", "menu": "닭볶음탕, 갈비탕, 삼계탕", "category": "탕/국물", "mapUrl": "https://maps.app.goo.gl/fQCQssFmQAiMuegF7" },
-    { "name": "소소한갈비", "menu": "소갈비, 된장찌개, 냉면", "category": "삼겹살/고기", "mapUrl": "https://maps.app.goo.gl/oZBUMDumAJHYFK6A7" },
-    { "name": "김떡순", "menu": "분식", "category": "분식", "mapUrl": "https://maps.app.goo.gl/6xsJeNvWotbFSDFj8" },
-    { "name": "광주김밥", "menu": "분식", "category": "분식", "mapUrl": "https://maps.app.goo.gl/cB2cm96eCneoVzc69" },
-    { "name": "바바뷔페", "menu": "중식뷔페", "category": "중식", "mapUrl": "https://maps.app.goo.gl/gomwm1MNUvs2wT837" },
-    { "name": "진미족발", "menu": "족발, 보쌈, 뼈해장국", "category": "족발/보쌈", "mapUrl": "https://maps.app.goo.gl/bHNyMi1KkHeLstmn8" },
-    { "name": "돼지발꼬락", "menu": "족발, 보쌈, 막국수", "category": "족발/보쌈", "mapUrl": "https://maps.app.goo.gl/XKuSNzJQJ3DRVugKA" },
-    { "name": "한강라면 카페", "menu": "한국라면 (24시간)", "category": "분식", "mapUrl": "https://maps.app.goo.gl/vn2UiVBWEjBkcJqcA", "badge": "24시간" },
-    { "name": "고향집", "menu": "한식, 백반", "category": "한정식/백반", "mapUrl": "https://maps.app.goo.gl/9cdNaCNF9JSNYojr6" },
-    { "name": "칠성돈까스", "menu": "돈까스", "category": "돈까스", "mapUrl": "https://maps.app.goo.gl/sui6RWxGFkE9iukz8" },
-    { "name": "소문난 부산돼지국밥", "menu": "국밥", "category": "탕/국물", "mapUrl": "https://maps.app.goo.gl/fBojMMJQC2FemfY97" },
-    { "name": "온달설렁탕", "menu": "곰탕, 설렁탕, 뼈해장국", "category": "탕/국물", "mapUrl": "https://maps.app.goo.gl/TBeVJDHJBTQotNf96" },
-    { "name": "초원식당", "menu": "한식백반, 순대국, 해장국", "category": "한정식/백반", "mapUrl": "https://maps.app.goo.gl/zkCfYUVpc5LMSmAJ6" },
-    { "name": "무쇠고기쌀롱", "menu": "삼겹살, 김치찌개, 냉면", "category": "삼겹살/고기", "mapUrl": "https://maps.app.goo.gl/TwMWgQPCDzT1dWkf9" },
-    { "name": "삼덕면옥", "menu": "냉면, 육전", "category": "기타", "mapUrl": "https://maps.app.goo.gl/yexd6FUfgcnATBvi6" },
-    { "name": "먹쌈한정식", "menu": "한정식", "category": "한정식/백반", "mapUrl": "https://maps.app.goo.gl/k35Mui8spXKWaUVo8" },
-    { "name": "솔향", "menu": "한정식", "category": "한정식/백반", "mapUrl": "https://maps.app.goo.gl/GtjFRz36NMN3Qd2z5" },
-    { "name": "호호식당", "menu": "쭈삼, 오삼, 삼겹살, 덮밥", "category": "한정식/백반", "mapUrl": "https://maps.app.goo.gl/cbRzfejj4JksMy1E6" },
-    { "name": "참나무집", "menu": "닭볶음탕, 닭한마리, 초계국수", "category": "탕/국물", "mapUrl": "https://maps.app.goo.gl/K3cMdFyysvBGxg6m9" },
-    { "name": "오늘은등갈비", "menu": "김치등갈비찜, 등갈비구이", "category": "삼겹살/고기", "mapUrl": "https://maps.app.goo.gl/fxY4dfBxxQSrps1DA" },
-    { "name": "목구멍", "menu": "삼겹살", "category": "삼겹살/고기", "mapUrl": "https://maps.app.goo.gl/Q8Wr1iuAirA8kuAE8" }
+    {
+      "name": "아잉낌식당",
+      "menu": "한식, 분식",
+      "category": "분식",
+      "mapUrl": "https://maps.app.goo.gl/mHkhbAtbrVdyRaf67",
+      "description": "다낭에서 가장 유명한 한식 분식 전문점입니다. 한국인이 운영하며 정통 한국 맛을 그대로 재현합니다.",
+      "address": "An Thượng 4, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-111-2222",
+      "hours": "10:00 - 21:00",
+      "services": ["한국인 운영", "배달 가능", "테이크아웃"],
+      "menuItems": [
+        {"name": "떡볶이", "price": "70,000 VND"},
+        {"name": "김밥", "price": "55,000 VND"},
+        {"name": "라볶이", "price": "85,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-1-1",
+          "type": "discount",
+          "title": "세트 메뉴 10% 할인",
+          "message": "떡볶이+김밥+순대 세트 할인",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/aingkim",
+      "latitude": 16.0523,
+      "longitude": 108.2467
+    },
+    {
+      "name": "오감",
+      "menu": "한정식, 생선구이, 떡갈비, 알탕",
+      "category": "한정식/백반",
+      "mapUrl": "https://maps.app.goo.gl/aiFzktL7RQyXKpox5",
+      "description": "정성 가득한 한정식 전문점입니다. 신선한 재료로 매일 조리하며, 다양한 반찬과 함께 정통 한식을 즐길 수 있습니다.",
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-222-3333",
+      "hours": "11:00 - 21:30",
+      "services": ["한정식", "단체석", "예약 가능", "주차 가능"],
+      "menuItems": [
+        {"name": "생선구이 정식", "price": "180,000 VND"},
+        {"name": "떡갈비 정식", "price": "160,000 VND"},
+        {"name": "알탕", "price": "120,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-2-1",
+          "type": "event",
+          "title": "점심 특선 메뉴",
+          "message": "평일 런치 정식 특가",
+          "details": "평일 11:00-14:00 런치 정식을 특별가로 제공합니다.\n\n• 생선구이 정식: 150,000 VND\n• 떡갈비 정식: 140,000 VND\n• 음료 서비스 포함",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/ogam",
+      "latitude": 16.0534,
+      "longitude": 108.2478
+    },
+    {
+      "name": "삼덕화백집",
+      "menu": "한식당, 샤브전골, 감자탕, 비빔밥",
+      "category": "한정식/백반",
+      "mapUrl": "https://maps.app.goo.gl/GLQD6bFa3eTN9DYi9",
+      "description": "다양한 한식 메뉴를 즐길 수 있는 가정식 한식당입니다. 감자탕과 샤브전골이 특히 인기입니다.",
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-333-4444",
+      "hours": "10:30 - 22:00",
+      "services": ["가정식", "단체석", "샤브샤브"],
+      "menuItems": [
+        {"name": "감자탕 (2인)", "price": "280,000 VND"},
+        {"name": "샤브전골 (2인)", "price": "350,000 VND"},
+        {"name": "비빔밥", "price": "90,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-3-1",
+          "type": "discount",
+          "title": "전골류 주문 시 음료 서비스",
+          "message": "샤브전골, 감자탕 주문 시 음료 무료",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0545,
+      "longitude": 108.2489
+    },
+    {
+      "name": "정릉집",
+      "menu": "추어탕, 나주곰탕",
+      "category": "탕/국물",
+      "mapUrl": "https://maps.app.goo.gl/5NvMLic9wa8DP3MF7",
+      "description": "정통 한국식 탕요리 전문점입니다. 추어탕과 나주곰탕을 전문으로 하며 진한 국물 맛이 일품입니다.",
+      "address": "Hải Châu, Đà Nẵng",
+      "phone": "+84-905-444-5555",
+      "hours": "07:00 - 21:00",
+      "services": ["아침 식사 가능", "진한 국물", "해장 추천"],
+      "menuItems": [
+        {"name": "추어탕", "price": "100,000 VND"},
+        {"name": "나주곰탕", "price": "110,000 VND"},
+        {"name": "수육", "price": "150,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-4-1",
+          "type": "notice",
+          "title": "아침 7시부터 영업",
+          "message": "든든한 아침 식사로 추천합니다",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0678,
+      "longitude": 108.2201
+    },
+    {
+      "name": "도도한삼계탕",
+      "menu": "닭볶음탕, 갈비탕, 삼계탕",
+      "category": "탕/국물",
+      "mapUrl": "https://maps.app.goo.gl/fQCQssFmQAiMuegF7",
+      "description": "삼계탕과 닭요리 전문점입니다. 한국에서 공수한 재료로 정통 삼계탕의 맛을 재현합니다.",
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-555-6666",
+      "hours": "11:00 - 22:00",
+      "services": ["삼계탕 전문", "보양식", "단체석"],
+      "menuItems": [
+        {"name": "삼계탕", "price": "180,000 VND"},
+        {"name": "닭볶음탕 (2인)", "price": "320,000 VND"},
+        {"name": "갈비탕", "price": "140,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-5-1",
+          "type": "event",
+          "title": "여름 보양식 추천",
+          "message": "더운 날씨에 삼계탕으로 보양하세요",
+          "details": "삼계탕 주문 시 인삼주 1잔 서비스!\n\n한국산 재료로 직접 끓인 정통 삼계탕입니다.",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/dodosamgye",
+      "latitude": 16.0512,
+      "longitude": 108.2456
+    },
+    {
+      "name": "소소한갈비",
+      "menu": "소갈비, 된장찌개, 냉면",
+      "category": "삼겹살/고기",
+      "mapUrl": "https://maps.app.goo.gl/oZBUMDumAJHYFK6A7",
+      "description": "프리미엄 소갈비 전문점입니다. 최상급 소갈비와 함께 된장찌개, 냉면까지 즐길 수 있습니다.",
+      "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-666-7777",
+      "hours": "11:30 - 23:00",
+      "services": ["프리미엄 고기", "숯불구이", "냉면", "주차 가능"],
+      "menuItems": [
+        {"name": "소갈비 (200g)", "price": "280,000 VND"},
+        {"name": "된장찌개", "price": "80,000 VND"},
+        {"name": "물냉면", "price": "90,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-6-1",
+          "type": "discount",
+          "title": "갈비 2인분 주문 시 냉면 50% 할인",
+          "message": "고기와 함께 시원한 냉면을!",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/sosohan",
+      "latitude": 16.0501,
+      "longitude": 108.2478
+    },
+    {
+      "name": "김떡순",
+      "menu": "분식",
+      "category": "분식",
+      "mapUrl": "https://maps.app.goo.gl/6xsJeNvWotbFSDFj8",
+      "description": "정통 한국 분식 전문점입니다. 떡볶이, 순대, 김밥 등 추억의 맛을 다낭에서 즐겨보세요.",
+      "address": "An Thượng 4, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-234-5678",
+      "hours": "10:00 - 21:00",
+      "services": ["분식 전문", "테이크아웃", "배달 가능"],
+      "menuItems": [
+        {"name": "떡볶이", "price": "65,000 VND"},
+        {"name": "순대", "price": "55,000 VND"},
+        {"name": "김밥", "price": "50,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-7-1",
+          "type": "discount",
+          "title": "모둠 세트 특가",
+          "message": "떡순이 세트 (떡볶이+순대+튀김) 15% 할인",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/kimddeok",
+      "latitude": 16.0508,
+      "longitude": 108.2467
+    },
+    {
+      "name": "광주김밥",
+      "menu": "분식",
+      "category": "분식",
+      "mapUrl": "https://maps.app.goo.gl/cB2cm96eCneoVzc69",
+      "description": "광주 스타일 김밥 전문점입니다. 속이 꽉 찬 푸짐한 김밥을 합리적인 가격에 즐길 수 있습니다.",
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-777-8888",
+      "hours": "08:00 - 20:00",
+      "services": ["김밥 전문", "아침 영업", "테이크아웃"],
+      "menuItems": [
+        {"name": "참치김밥", "price": "55,000 VND"},
+        {"name": "소고기김밥", "price": "60,000 VND"},
+        {"name": "야채김밥", "price": "45,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-8-1",
+          "type": "notice",
+          "title": "아침 8시 오픈",
+          "message": "출근 전 간편하게 김밥 한 줄!",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0519,
+      "longitude": 108.2456
+    },
+    {
+      "name": "바바뷔페",
+      "menu": "중식뷔페",
+      "category": "중식",
+      "mapUrl": "https://maps.app.goo.gl/gomwm1MNUvs2wT837",
+      "description": "다양한 중식과 한식을 무제한으로 즐길 수 있는 뷔페입니다. 가족 단위 손님에게 인기입니다.",
+      "address": "Võ Nguyên Giáp, Sơn Trà, Đà Nẵng",
+      "phone": "+84-236-396-8888",
+      "hours": "11:00 - 14:00, 18:00 - 21:30",
+      "services": ["뷔페", "단체석", "어린이 메뉴", "주차 가능"],
+      "menuItems": [
+        {"name": "런치 뷔페", "price": "399,000 VND"},
+        {"name": "디너 뷔페", "price": "499,000 VND"},
+        {"name": "어린이", "price": "199,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-9-1",
+          "type": "discount",
+          "title": "평일 런치 30% 할인",
+          "message": "월-금 점심 특별 프로모션",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/bababuffet",
+      "latitude": 16.0589,
+      "longitude": 108.2478
+    },
+    {
+      "name": "진미족발",
+      "menu": "족발, 보쌈, 뼈해장국",
+      "category": "족발/보쌈",
+      "mapUrl": "https://maps.app.goo.gl/bHNyMi1KkHeLstmn8",
+      "description": "족발과 보쌈 전문점입니다. 쫄깃한 족발과 부드러운 보쌈을 다낭에서 맛보실 수 있습니다.",
+      "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-888-9999",
+      "hours": "16:00 - 24:00",
+      "services": ["족발 전문", "야식 추천", "배달 가능"],
+      "menuItems": [
+        {"name": "족발 (소)", "price": "280,000 VND"},
+        {"name": "보쌈 (소)", "price": "260,000 VND"},
+        {"name": "뼈해장국", "price": "100,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-10-1",
+          "type": "event",
+          "title": "야식 타임 특가",
+          "message": "21시 이후 족발 10% 할인",
+          "details": "밤 9시 이후 주문 시 족발 메뉴 10% 할인!\n\n야식으로 딱 좋은 쫄깃한 족발을 즐겨보세요.",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/jinmi",
+      "latitude": 16.0502,
+      "longitude": 108.2489
+    },
+    {
+      "name": "돼지발꼬락",
+      "menu": "족발, 보쌈, 막국수",
+      "category": "족발/보쌈",
+      "mapUrl": "https://maps.app.goo.gl/XKuSNzJQJ3DRVugKA",
+      "description": "족발과 막국수 전문점입니다. 쫄깃한 족발과 시원한 막국수의 조합이 일품입니다.",
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-999-0000",
+      "hours": "17:00 - 23:00",
+      "services": ["족발", "막국수", "야식"],
+      "menuItems": [
+        {"name": "족발 (중)", "price": "350,000 VND"},
+        {"name": "막국수", "price": "85,000 VND"},
+        {"name": "보쌈 (중)", "price": "320,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-11-1",
+          "type": "discount",
+          "title": "족발+막국수 세트 할인",
+          "message": "환상의 조합! 세트 주문 시 10% 할인",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0515,
+      "longitude": 108.2467
+    },
+    {
+      "name": "한강라면 카페",
+      "menu": "한국라면 (24시간)",
+      "category": "분식",
+      "mapUrl": "https://maps.app.goo.gl/vn2UiVBWEjBkcJqcA",
+      "badge": "24시간",
+      "description": "24시간 운영하는 한국 라면 카페입니다. 한강 편의점 감성으로 야외에서 라면을 즐길 수 있습니다.",
+      "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-247-2424",
+      "hours": "24시간 영업",
+      "services": ["24시간", "야외석", "다양한 라면"],
+      "menuItems": [
+        {"name": "신라면", "price": "45,000 VND"},
+        {"name": "짜파게티", "price": "50,000 VND"},
+        {"name": "불닭볶음면", "price": "55,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-12-1",
+          "type": "notice",
+          "title": "24시간 영업",
+          "message": "언제든 출출할 때 방문하세요!",
+          "details": "새벽에도 따끈한 라면을 즐길 수 있습니다.\n\n인기 메뉴:\n• 신라면\n• 짜파게티\n• 불닭볶음면\n\n음료, 맥주도 판매합니다.",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0498,
+      "longitude": 108.2478
+    },
+    {
+      "name": "고향집",
+      "menu": "한식, 백반",
+      "category": "한정식/백반",
+      "mapUrl": "https://maps.app.goo.gl/9cdNaCNF9JSNYojr6",
+      "description": "엄마 손맛 그대로의 한식 백반집입니다. 정성 가득한 반찬과 함께 집밥의 맛을 느껴보세요.",
+      "address": "Hải Châu, Đà Nẵng",
+      "phone": "+84-905-111-3333",
+      "hours": "10:00 - 21:00",
+      "services": ["가정식 백반", "반찬 무한리필", "도시락"],
+      "menuItems": [
+        {"name": "된장찌개 백반", "price": "85,000 VND"},
+        {"name": "김치찌개 백반", "price": "90,000 VND"},
+        {"name": "제육볶음 백반", "price": "100,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-13-1",
+          "type": "notice",
+          "title": "반찬 무한리필",
+          "message": "맛있는 반찬 마음껏 드세요",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0689,
+      "longitude": 108.2198
+    },
+    {
+      "name": "칠성돈까스",
+      "menu": "돈까스",
+      "category": "돈까스",
+      "mapUrl": "https://maps.app.goo.gl/sui6RWxGFkE9iukz8",
+      "description": "바삭한 돈까스 전문점입니다. 두툼한 수제 돈까스와 특제 소스가 일품입니다.",
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-222-4444",
+      "hours": "11:00 - 21:00",
+      "services": ["수제 돈까스", "우동", "카레"],
+      "menuItems": [
+        {"name": "등심 돈까스", "price": "120,000 VND"},
+        {"name": "안심 돈까스", "price": "130,000 VND"},
+        {"name": "치즈 돈까스", "price": "140,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-14-1",
+          "type": "discount",
+          "title": "런치 세트 특가",
+          "message": "돈까스+우동+샐러드 세트 15% 할인",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/chilsung",
+      "latitude": 16.0523,
+      "longitude": 108.2445
+    },
+    {
+      "name": "소문난 부산돼지국밥",
+      "menu": "국밥",
+      "category": "탕/국물",
+      "mapUrl": "https://maps.app.goo.gl/fBojMMJQC2FemfY97",
+      "description": "부산식 돼지국밥 전문점입니다. 진한 사골 육수에 푸짐한 고기가 들어간 국밥이 일품입니다.",
+      "address": "Hải Châu, Đà Nẵng",
+      "phone": "+84-905-333-5555",
+      "hours": "06:30 - 21:00",
+      "services": ["해장", "아침 식사", "수육"],
+      "menuItems": [
+        {"name": "돼지국밥", "price": "85,000 VND"},
+        {"name": "순대국밥", "price": "90,000 VND"},
+        {"name": "수육 (소)", "price": "150,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-15-1",
+          "type": "notice",
+          "title": "아침 6시 30분 오픈",
+          "message": "해장이 필요할 땐 뜨끈한 국밥!",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0701,
+      "longitude": 108.2189
+    },
+    {
+      "name": "온달설렁탕",
+      "menu": "곰탕, 설렁탕, 뼈해장국",
+      "category": "탕/국물",
+      "mapUrl": "https://maps.app.goo.gl/TBeVJDHJBTQotNf96",
+      "description": "정통 설렁탕 전문점입니다. 오랜 시간 우려낸 진한 사골 국물이 자랑입니다.",
+      "address": "Sơn Trà, Đà Nẵng",
+      "phone": "+84-905-444-6666",
+      "hours": "07:00 - 21:00",
+      "services": ["설렁탕", "곰탕", "해장"],
+      "menuItems": [
+        {"name": "설렁탕", "price": "100,000 VND"},
+        {"name": "곰탕", "price": "110,000 VND"},
+        {"name": "뼈해장국", "price": "95,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-16-1",
+          "type": "event",
+          "title": "밥 무한리필",
+          "message": "설렁탕 주문 시 공깃밥 무한리필",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0578,
+      "longitude": 108.2501
+    },
+    {
+      "name": "초원식당",
+      "menu": "한식백반, 순대국, 해장국",
+      "category": "한정식/백반",
+      "mapUrl": "https://maps.app.goo.gl/zkCfYUVpc5LMSmAJ6",
+      "description": "든든한 한식 백반과 국밥을 즐길 수 있는 식당입니다. 해장에도 딱 좋습니다.",
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-555-7777",
+      "hours": "08:00 - 21:00",
+      "services": ["백반", "순대국", "해장국"],
+      "menuItems": [
+        {"name": "순대국", "price": "85,000 VND"},
+        {"name": "해장국", "price": "90,000 VND"},
+        {"name": "제육백반", "price": "95,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-17-1",
+          "type": "discount",
+          "title": "아침 할인",
+          "message": "오전 10시 이전 방문 시 10% 할인",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0534,
+      "longitude": 108.2423
+    },
+    {
+      "name": "무쇠고기쌀롱",
+      "menu": "삼겹살, 김치찌개, 냉면",
+      "category": "삼겹살/고기",
+      "mapUrl": "https://maps.app.goo.gl/TwMWgQPCDzT1dWkf9",
+      "description": "프리미엄 삼겹살 전문점입니다. 무쇠 철판에서 구워내는 고기의 맛이 일품입니다.",
+      "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-666-8888",
+      "hours": "11:00 - 23:00",
+      "services": ["삼겹살", "무쇠철판", "냉면", "소주"],
+      "menuItems": [
+        {"name": "삼겹살 (200g)", "price": "180,000 VND"},
+        {"name": "목살 (200g)", "price": "170,000 VND"},
+        {"name": "김치찌개", "price": "80,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-18-1",
+          "type": "discount",
+          "title": "삼겹살 2인분 이상 냉면 반값",
+          "message": "고기와 함께 시원한 냉면을!",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/musoe",
+      "latitude": 16.0489,
+      "longitude": 108.2467
+    },
+    {
+      "name": "삼덕면옥",
+      "menu": "냉면, 육전",
+      "category": "기타",
+      "mapUrl": "https://maps.app.goo.gl/yexd6FUfgcnATBvi6",
+      "description": "냉면과 육전 전문점입니다. 시원한 냉면과 바삭한 육전의 조합이 일품입니다.",
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-777-9999",
+      "hours": "11:00 - 21:00",
+      "services": ["냉면 전문", "육전", "온면"],
+      "menuItems": [
+        {"name": "물냉면", "price": "90,000 VND"},
+        {"name": "비빔냉면", "price": "90,000 VND"},
+        {"name": "육전", "price": "120,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-19-1",
+          "type": "event",
+          "title": "여름 시즌 냉면 추천",
+          "message": "더운 날씨에 시원한 냉면 어때요?",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0545,
+      "longitude": 108.2478
+    },
+    {
+      "name": "먹쌈한정식",
+      "menu": "한정식",
+      "category": "한정식/백반",
+      "mapUrl": "https://maps.app.goo.gl/k35Mui8spXKWaUVo8",
+      "description": "정갈한 한정식 전문점입니다. 쌈채소와 다양한 반찬이 푸짐하게 나옵니다.",
+      "address": "Hải Châu, Đà Nẵng",
+      "phone": "+84-905-888-0000",
+      "hours": "11:00 - 21:30",
+      "services": ["한정식", "쌈채소 무한", "단체석"],
+      "menuItems": [
+        {"name": "삼겹살 정식", "price": "180,000 VND"},
+        {"name": "소불고기 정식", "price": "200,000 VND"},
+        {"name": "한정식 코스", "price": "350,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-20-1",
+          "type": "notice",
+          "title": "쌈채소 무한리필",
+          "message": "신선한 쌈채소 마음껏 드세요",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/meokssam",
+      "latitude": 16.0712,
+      "longitude": 108.2178
+    },
+    {
+      "name": "솔향",
+      "menu": "한정식",
+      "category": "한정식/백반",
+      "mapUrl": "https://maps.app.goo.gl/GtjFRz36NMN3Qd2z5",
+      "description": "고급 한정식 레스토랑입니다. 정성 들인 요리와 품격 있는 분위기가 특징입니다.",
+      "address": "Sơn Trà, Đà Nẵng",
+      "phone": "+84-905-999-1111",
+      "hours": "11:00 - 22:00",
+      "services": ["고급 한정식", "프라이빗룸", "비즈니스 미팅"],
+      "menuItems": [
+        {"name": "런치 한정식", "price": "280,000 VND"},
+        {"name": "디너 한정식", "price": "450,000 VND"},
+        {"name": "스페셜 코스", "price": "650,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-21-1",
+          "type": "event",
+          "title": "비즈니스 미팅 추천",
+          "message": "프라이빗룸 무료 이용 (4인 이상)",
+          "details": "4인 이상 예약 시 프라이빗룸을 무료로 이용하실 수 있습니다.\n\n• 사전 예약 필수\n• 비즈니스 미팅에 최적화된 공간\n• 프로젝터, 와이파이 제공",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/solhyang",
+      "latitude": 16.0601,
+      "longitude": 108.2512
+    },
+    {
+      "name": "호호식당",
+      "menu": "쭈삼, 오삼, 삼겹살, 덮밥",
+      "category": "한정식/백반",
+      "mapUrl": "https://maps.app.goo.gl/cbRzfejj4JksMy1E6",
+      "description": "다양한 볶음요리와 덮밥 전문점입니다. 쭈꾸미와 삼겹살 조합이 인기입니다.",
+      "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-000-2222",
+      "hours": "11:00 - 22:00",
+      "services": ["볶음요리", "덮밥", "소주"],
+      "menuItems": [
+        {"name": "쭈꾸미삼겹살 (2인)", "price": "320,000 VND"},
+        {"name": "오삼불고기 (2인)", "price": "280,000 VND"},
+        {"name": "제육덮밥", "price": "95,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-22-1",
+          "type": "discount",
+          "title": "볶음요리 주문 시 음료 서비스",
+          "message": "2인분 이상 주문 시 음료 2잔 무료",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0492,
+      "longitude": 108.2489
+    },
+    {
+      "name": "참나무집",
+      "menu": "닭볶음탕, 닭한마리, 초계국수",
+      "category": "탕/국물",
+      "mapUrl": "https://maps.app.goo.gl/K3cMdFyysvBGxg6m9",
+      "description": "닭요리 전문점입니다. 참나무 장작으로 구워낸 닭볶음탕이 별미입니다.",
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-111-3333",
+      "hours": "11:00 - 22:00",
+      "services": ["닭요리 전문", "참나무 조리", "단체석"],
+      "menuItems": [
+        {"name": "닭볶음탕 (2인)", "price": "300,000 VND"},
+        {"name": "닭한마리 (2인)", "price": "350,000 VND"},
+        {"name": "초계국수", "price": "100,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-23-1",
+          "type": "event",
+          "title": "닭볶음탕 주문 시 볶음밥 서비스",
+          "message": "맛있는 마무리, 볶음밥 무료!",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/chamnamu",
+      "latitude": 16.0556,
+      "longitude": 108.2445
+    },
+    {
+      "name": "오늘은등갈비",
+      "menu": "김치등갈비찜, 등갈비구이",
+      "category": "삼겹살/고기",
+      "mapUrl": "https://maps.app.goo.gl/fxY4dfBxxQSrps1DA",
+      "description": "등갈비 전문점입니다. 매콤달콤한 김치등갈비찜과 고소한 등갈비구이가 인기입니다.",
+      "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-222-4444",
+      "hours": "11:00 - 22:00",
+      "services": ["등갈비 전문", "김치찜", "단체석"],
+      "menuItems": [
+        {"name": "김치등갈비찜 (2인)", "price": "380,000 VND"},
+        {"name": "등갈비구이 (2인)", "price": "350,000 VND"},
+        {"name": "된장찌개", "price": "70,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-24-1",
+          "type": "discount",
+          "title": "2인분 이상 공깃밥 무료",
+          "message": "든든하게 드세요!",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/oneuldeung",
+      "latitude": 16.0478,
+      "longitude": 108.2501
+    },
+    {
+      "name": "목구멍",
+      "menu": "삼겹살",
+      "category": "삼겹살/고기",
+      "mapUrl": "https://maps.app.goo.gl/Q8Wr1iuAirA8kuAE8",
+      "description": "프리미엄 삼겹살 전문점입니다. 두툼한 삼겹살과 다양한 사이드 메뉴가 준비되어 있습니다.",
+      "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-905-333-5555",
+      "hours": "17:00 - 24:00",
+      "services": ["삼겹살", "야식", "소주"],
+      "menuItems": [
+        {"name": "삼겹살 (200g)", "price": "170,000 VND"},
+        {"name": "항정살 (200g)", "price": "190,000 VND"},
+        {"name": "된장찌개", "price": "70,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-kr-25-1",
+          "type": "event",
+          "title": "오픈 기념 소주 1병 무료",
+          "message": "고기 2인분 이상 주문 시 소주 서비스",
+          "details": "신규 오픈 기념 이벤트!\n\n고기 2인분 이상 주문 시 참이슬 또는 처음처럼 1병을 무료로 드립니다.\n\n• 이벤트 기간: 1월 한정\n• 1테이블 1회 제공",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/mokgumeong",
+      "latitude": 16.0467,
+      "longitude": 108.2478
+    }
   ],
   "koreanRestaurantCategories": ["전체", "한정식/백반", "분식", "삼겹살/고기", "탕/국물", "족발/보쌈", "중식", "횟집", "포차", "돈까스", "기타"]
 }

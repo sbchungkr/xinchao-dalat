@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, Car, Eye, Music } from "lucide-react";
+import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
@@ -62,6 +62,17 @@ interface KoreanRestaurant {
   category: string;
   mapUrl: string;
   badge?: string;
+  description?: string;
+  address?: string;
+  phone?: string;
+  hours?: string;
+  website?: string;
+  services?: string[];
+  menuItems?: { name: string; price: string }[];
+  alerts?: PlaceAlert[];
+  kakaoUrl?: string;
+  latitude?: number;
+  longitude?: number;
 }
 
 const CATEGORY_ICONS: Record<string, any> = {
@@ -111,6 +122,7 @@ export default function Places() {
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>("전체");
   const [selectedKoreanSubcat, setSelectedKoreanSubcat] = useState<string>("전체");
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+  const [selectedKoreanRestaurant, setSelectedKoreanRestaurant] = useState<KoreanRestaurant | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const categories = placesData.categories as Category[];
@@ -492,6 +504,265 @@ export default function Places() {
     );
   };
 
+  const KoreanRestaurantDetailView = ({ restaurant, onClose }: { restaurant: KoreanRestaurant; onClose: () => void }) => {
+    const activeAlerts = restaurant.alerts?.filter(a => a.isActive) || [];
+    const [expandedAlerts, setExpandedAlerts] = useState<string[]>([]);
+
+    const toggleAlert = (alertId: string) => {
+      setExpandedAlerts(prev => 
+        prev.includes(alertId) 
+          ? prev.filter(id => id !== alertId)
+          : [...prev, alertId]
+      );
+    };
+
+    const openGrabForKorean = () => {
+      if (restaurant.latitude && restaurant.longitude) {
+        const grabDeepLink = `grab://open?screenType=BOOKING&dropoffLatLng=${restaurant.latitude},${restaurant.longitude}&dropoffAddress=${encodeURIComponent(restaurant.address || restaurant.name)}`;
+        const grabWebFallback = `https://grab.onelink.me/2695613898?af_dp=${encodeURIComponent(grabDeepLink)}`;
+        
+        const iframe = document.createElement('iframe');
+        iframe.style.display = 'none';
+        iframe.src = grabDeepLink;
+        document.body.appendChild(iframe);
+        
+        setTimeout(() => {
+          document.body.removeChild(iframe);
+          window.open(grabWebFallback, '_blank');
+        }, 1500);
+      } else if (restaurant.address) {
+        const grabSearchUrl = `https://grab.onelink.me/2695613898?af_dp=${encodeURIComponent(`grab://open?screenType=BOOKING&dropoffAddress=${encodeURIComponent(restaurant.address)}`)}`;
+        window.open(grabSearchUrl, '_blank');
+      }
+    };
+
+    return (
+      <div className="fixed inset-0 z-50 bg-[#E8E8E8] dark:bg-[#1A1A1A] animate-in fade-in duration-300">
+        <div className="h-full w-full overflow-y-auto">
+          <div className="relative min-h-full">
+            <div className="relative w-full aspect-[3/2]">
+              <img 
+                src={SAMPLE_IMAGES["restaurant"]}
+                alt={restaurant.name}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
+              
+              <button
+                onClick={onClose}
+                className="absolute top-12 left-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
+                data-testid="button-close-korean-detail"
+              >
+                <ChevronLeft className="w-6 h-6 text-white" />
+              </button>
+              <button
+                onClick={(e) => toggleFavorite(e, `korean-${restaurant.name}`, restaurant.name, "restaurant")}
+                className="absolute top-12 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
+                data-testid="button-favorite-korean-detail"
+              >
+                <Heart 
+                  className={`w-5 h-5 ${favorites.includes(`korean-${restaurant.name}`) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
+                />
+              </button>
+            </div>
+
+            <div className="relative -mt-8 mx-3 bg-white dark:bg-[#2A2C2E] rounded-3xl shadow-2xl pb-6">
+              <div className="p-5 space-y-5">
+                <div>
+                  <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{restaurant.name}</h2>
+                  <p className="text-xs text-[#999999] dark:text-[#888888] mt-0.5">{restaurant.category} · {restaurant.menu}</p>
+                  {restaurant.description && (
+                    <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-3 leading-relaxed">{restaurant.description}</p>
+                  )}
+                </div>
+
+                {activeAlerts.length > 0 && (
+                  <div>
+                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                      업소알림
+                    </h3>
+                    <div className="space-y-3">
+                      {activeAlerts.map((alert) => {
+                        const style = getAlertTypeStyle(alert.type);
+                        const isExpanded = expandedAlerts.includes(alert.id);
+                        const hasDetails = alert.details || alert.linkUrl;
+                        
+                        return (
+                          <div key={alert.id} className={`${style.bg} rounded-xl overflow-hidden`}>
+                            <button
+                              onClick={() => hasDetails && toggleAlert(alert.id)}
+                              className={`w-full p-4 text-left ${hasDetails ? 'cursor-pointer' : 'cursor-default'}`}
+                            >
+                              <div className="flex items-start gap-2">
+                                <span className={`text-[10px] px-2 py-0.5 rounded-full ${style.text} font-medium border border-current shrink-0`}>
+                                  {style.label}
+                                </span>
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <p className={`text-sm font-medium ${style.text}`}>{alert.title}</p>
+                                    {hasDetails && (
+                                      isExpanded 
+                                        ? <ChevronUp className={`w-4 h-4 ${style.text} shrink-0`} />
+                                        : <ChevronDown className={`w-4 h-4 ${style.text} shrink-0`} />
+                                    )}
+                                  </div>
+                                  {alert.message && (
+                                    <p className={`text-xs ${style.text} opacity-80 mt-1`}>{alert.message}</p>
+                                  )}
+                                </div>
+                              </div>
+                            </button>
+                            
+                            {isExpanded && hasDetails && (
+                              <div className="px-4 pb-4 pt-0">
+                                <div className="border-t border-current/10 pt-3">
+                                  {alert.details && (
+                                    <p className={`text-xs ${style.text} opacity-70 leading-relaxed whitespace-pre-line`}>{alert.details}</p>
+                                  )}
+                                  {alert.linkUrl && alert.linkLabel && (
+                                    <button 
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        openLink(alert.linkUrl!);
+                                      }}
+                                      className={`text-xs ${style.text} underline mt-3 font-medium`}
+                                    >
+                                      {alert.linkLabel}
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {restaurant.services && restaurant.services.length > 0 && (
+                  <div>
+                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                      서비스
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {restaurant.services.map((service, idx) => (
+                        <span 
+                          key={idx}
+                          className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E0E0E0] dark:border-[#444444] text-[#666666] dark:text-[#BBBBBB] bg-[#F8F9FA] dark:bg-[#333333]"
+                        >
+                          {service}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                
+                {restaurant.menuItems && restaurant.menuItems.length > 0 && (
+                  <div>
+                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                      메뉴 가격표
+                    </h3>
+                    <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl overflow-hidden">
+                      {restaurant.menuItems.map((item, idx) => (
+                        <div 
+                          key={idx} 
+                          className={`flex justify-between items-center px-4 py-3 ${idx !== restaurant.menuItems!.length - 1 ? 'border-b border-[#E8E8E8] dark:border-[#333333]' : ''}`}
+                        >
+                          <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
+                          <span className="text-sm font-medium" style={{ color: primaryColor }}>{item.price}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                
+                <div className="space-y-1 pt-2">
+                  {restaurant.address && (
+                    <div className="flex items-start gap-3 py-2">
+                      <MapPin className="w-4 h-4 text-[#999999] mt-0.5 shrink-0" />
+                      <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">{restaurant.address}</span>
+                    </div>
+                  )}
+                  
+                  {restaurant.hours && (
+                    <div className="flex items-center gap-3 py-2">
+                      <Clock className="w-4 h-4 text-[#999999] shrink-0" />
+                      <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{restaurant.hours}</span>
+                    </div>
+                  )}
+                  
+                  {restaurant.phone && (
+                    <div className="flex items-center gap-3 py-2">
+                      <Phone className="w-4 h-4 text-[#999999] shrink-0" />
+                      <a href={`tel:${restaurant.phone}`} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{restaurant.phone}</a>
+                    </div>
+                  )}
+                  
+                  {restaurant.website && (
+                    <div className="flex items-center gap-3 py-2">
+                      <Globe className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                      <a 
+                        href={restaurant.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm underline"
+                        style={{ color: primaryColor }}
+                      >
+                        {restaurant.website}
+                      </a>
+                    </div>
+                  )}
+                </div>
+                
+                <div className="flex gap-2 pt-4">
+                  {restaurant.kakaoUrl && (
+                    <button
+                      onClick={() => openKakaoTalk(restaurant.kakaoUrl!)}
+                      className="flex-1 py-3.5 rounded-full text-sm font-medium bg-[#FEE500] text-[#3C1E1E] flex items-center justify-center gap-2"
+                      data-testid="button-kakao-korean"
+                    >
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#3C1E1E">
+                        <path d="M12 3C6.48 3 2 6.58 2 11c0 2.8 1.86 5.27 4.66 6.67-.15.52-.58 2.03-.67 2.35-.1.38.14.37.3.27.12-.08 1.94-1.32 2.73-1.86.64.1 1.3.15 1.98.15 5.52 0 10-3.58 10-8S17.52 3 12 3z"/>
+                      </svg>
+                      카톡문의
+                    </button>
+                  )}
+                  
+                  <button
+                    onClick={() => openGoogleMaps(restaurant.mapUrl)}
+                    className="flex-1 py-3.5 rounded-full text-sm font-medium text-white flex items-center justify-center gap-2"
+                    style={{ backgroundColor: primaryColor }}
+                    data-testid="button-map-korean"
+                  >
+                    <MapPin className="w-4 h-4" />
+                    위치보기
+                  </button>
+                  
+                  {(restaurant.latitude && restaurant.longitude) || restaurant.address ? (
+                    <button
+                      onClick={openGrabForKorean}
+                      className="flex-1 py-3.5 rounded-full text-sm font-medium bg-[#00B14F] text-white flex items-center justify-center gap-2"
+                      data-testid="button-grab-korean"
+                    >
+                      <Car className="w-4 h-4" />
+                      Grab
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+            
+            <div className="h-6 bg-[#E8E8E8] dark:bg-[#1A1A1A]" />
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   const isKoreanRestaurantSelected = expandedCategory === "restaurant" && selectedSubcategory === "korean";
   const filteredPlaces = getFilteredPlaces();
   const filteredKoreanRestaurants = isKoreanRestaurantSelected ? getFilteredKoreanRestaurants() : [];
@@ -690,7 +961,7 @@ export default function Places() {
                   >
                     <div 
                       className="aspect-[3/2] relative cursor-pointer"
-                      onClick={() => openMap(restaurant.mapUrl)}
+                      onClick={() => setSelectedKoreanRestaurant(restaurant)}
                     >
                       <img 
                         src={SAMPLE_IMAGES["restaurant"]}
@@ -723,13 +994,13 @@ export default function Places() {
                     </div>
                     <div className="px-3 pb-3">
                       <button
-                        onClick={() => openMap(restaurant.mapUrl)}
+                        onClick={() => setSelectedKoreanRestaurant(restaurant)}
                         className="w-full py-2 rounded-lg text-xs font-medium text-white flex items-center justify-center gap-1"
                         style={{ backgroundColor: primaryColor }}
                         data-testid={`button-view-korean-${idx}`}
                       >
-                        <MapPin className="w-3 h-3" />
-                        지도보기
+                        <ChevronRight className="w-3 h-3" />
+                        상세보기
                       </button>
                     </div>
                   </div>
@@ -749,6 +1020,10 @@ export default function Places() {
       
       {selectedPlace && (
         <PlaceDetailView place={selectedPlace} onClose={() => setSelectedPlace(null)} />
+      )}
+
+      {selectedKoreanRestaurant && (
+        <KoreanRestaurantDetailView restaurant={selectedKoreanRestaurant} onClose={() => setSelectedKoreanRestaurant(null)} />
       )}
     </div>
   );
