@@ -343,7 +343,7 @@ export default function Airport() {
                   <X className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
                 </button>
               </div>
-              <div className="p-4 pb-8">
+              <div className="p-4 pb-20">
                 {renderSectionContent(expandedSection)}
               </div>
             </div>
