@@ -1985,9 +1985,38 @@
       "subcategory": "large",
       "rating": 4.6,
       "reviews": "980개 리뷰",
-      "description": "한국 식품과 생필품이 가득한 마트",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example30"
+      "description": "다낭 최대 규모의 한국 대형마트입니다. 한국 라면, 과자, 음료, 조미료 등 다양한 한국 식품을 구매할 수 있으며, 생필품과 의류, 가전제품도 판매합니다. 넓은 주차장과 푸드코트도 이용 가능합니다.",
+      "address": "6 Nại Nam, Hải Châu, Đà Nẵng",
+      "phone": "+84-236-355-6666",
+      "hours": "08:00 - 22:00",
+      "mapUrl": "https://maps.app.goo.gl/lottemart",
+      "services": ["한국 식품", "대형마트", "푸드코트", "주차장", "ATM"],
+      "menuTitle": "인기 상품 가격",
+      "menu": [
+        {"name": "신라면 (5개입)", "price": "85,000 VND"},
+        {"name": "진라면 (5개입)", "price": "80,000 VND"},
+        {"name": "삼양라면 (5개입)", "price": "75,000 VND"},
+        {"name": "고추장 (500g)", "price": "120,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-30-1",
+          "type": "discount",
+          "title": "매주 수요일 회원 할인",
+          "message": "롯데마트 회원 전 품목 5% 추가 할인",
+          "details": "매주 수요일 롯데마트 회원 특가!\n\n• 적용 대상: 롯데마트 멤버십 회원\n• 할인율: 전 품목 5% 추가 할인\n• 일부 품목 제외\n\n회원 가입은 1층 카운터에서 가능합니다.",
+          "isActive": true
+        },
+        {
+          "id": "alert-30-2",
+          "type": "notice",
+          "title": "한국 식품 코너 확장",
+          "message": "2층 한국 식품 전문 코너 신설",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0567,
+      "longitude": 108.2189
     },
     {
       "id": "31",
@@ -1996,9 +2025,38 @@
       "subcategory": "korean-conv",
       "rating": 4.3,
       "reviews": "180개 리뷰",
-      "description": "한국 편의점, 24시간 운영",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example31"
+      "description": "한국 GS25 편의점이 다낭에도 있습니다! 24시간 운영으로 언제든 한국 간식과 음료, 도시락을 구매할 수 있습니다. 한국어 안내와 한국 결제 서비스(삼성페이)도 지원됩니다.",
+      "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+      "phone": "+84-236-398-2525",
+      "hours": "24시간 영업",
+      "mapUrl": "https://maps.app.goo.gl/gs25danang",
+      "services": ["24시간", "한국 편의점", "도시락", "ATM", "삼성페이"],
+      "menuTitle": "인기 상품 가격",
+      "menu": [
+        {"name": "삼각김밥", "price": "25,000 VND"},
+        {"name": "컵라면", "price": "35,000 VND"},
+        {"name": "도시락 (비빔밥)", "price": "55,000 VND"},
+        {"name": "바나나우유", "price": "28,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-31-1",
+          "type": "event",
+          "title": "1+1 행사 진행 중",
+          "message": "특정 음료 및 과자 1+1 이벤트",
+          "details": "이번 달 1+1 행사 품목!\n\n• 코카콜라 500ml\n• 포카리스웨트 500ml\n• 새우깡, 양파링\n• 초코파이\n\n재고 소진 시 종료",
+          "isActive": true
+        },
+        {
+          "id": "alert-31-2",
+          "type": "notice",
+          "title": "24시간 운영",
+          "message": "밤늦게도 편하게 방문하세요",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0512,
+      "longitude": 108.2456
     },
     {
       "id": "32",
@@ -2007,9 +2065,37 @@
       "subcategory": "local-conv",
       "rating": 4.2,
       "reviews": "150개 리뷰",
-      "description": "로컬 편의점, 24시간",
-      "address": "Da Nang, Vietnam",
-      "mapUrl": "https://maps.app.goo.gl/example32"
+      "description": "베트남 전역에서 볼 수 있는 로컬 편의점입니다. 24시간 운영으로 음료, 과자, 생필품을 저렴하게 구매할 수 있습니다. 베트남 로컬 간식도 다양하게 판매합니다.",
+      "address": "다낭 시내 곳곳 (여러 지점)",
+      "phone": "지점별 상이",
+      "hours": "24시간 영업",
+      "mapUrl": "https://maps.app.goo.gl/circlek",
+      "services": ["24시간", "로컬 편의점", "저렴한 가격", "다양한 지점"],
+      "menuTitle": "인기 상품 가격",
+      "menu": [
+        {"name": "베트남 커피 (캔)", "price": "12,000 VND"},
+        {"name": "반미 (샌드위치)", "price": "20,000 VND"},
+        {"name": "물 (500ml)", "price": "8,000 VND"},
+        {"name": "베트남 과자", "price": "15,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-32-1",
+          "type": "discount",
+          "title": "음료 2개 할인",
+          "message": "음료 2개 구매 시 10% 할인",
+          "isActive": true
+        },
+        {
+          "id": "alert-32-2",
+          "type": "notice",
+          "title": "다낭 시내 곳곳에 위치",
+          "message": "가까운 지점을 찾아보세요",
+          "isActive": true
+        }
+      ],
+      "latitude": 16.0601,
+      "longitude": 108.2234
     },
     {
       "id": "33",
