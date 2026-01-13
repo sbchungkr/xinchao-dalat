@@ -101,10 +101,7 @@ export default function Airport() {
               className="rounded-xl p-3"
               style={{ backgroundColor: `${primaryColor}10` }}
             >
-              <div className="flex items-center gap-2 mb-2">
-                <Lightbulb className="w-4 h-4" style={{ color: primaryColor }} />
-                <span className="text-sm font-semibold" style={{ color: primaryColor }}>유심 구입 및 교체 Tip!</span>
-              </div>
+              <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">유심 구입 및 교체 Tip!</h3>
               <ul className="space-y-2">
                 {usimTips.map((tip, idx) => (
                   <li key={idx} className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
