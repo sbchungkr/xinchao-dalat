@@ -37,7 +37,7 @@ const dashboardCards = [
     href: "/checklist"
   },
   {
-    title: "실시간 한국, 다낭 날씨",
+    title: "실시간 날씨",
     subtitle: "",
     icon: Cloud,
     href: "/weather",

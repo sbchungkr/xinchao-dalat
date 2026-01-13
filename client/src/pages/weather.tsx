@@ -221,8 +221,8 @@ export default function Weather() {
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
       <PageHeader 
-        title="실시간 한국, 다낭 날씨"
-        subtitle="서울, 부산 vs 다낭 날씨 비교"
+        title="실시간 날씨"
+        subtitle="실시간 한국, 다낭 날씨"
         icon={Cloud}
       />
       <div className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
