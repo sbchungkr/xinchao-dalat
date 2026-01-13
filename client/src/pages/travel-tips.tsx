@@ -222,7 +222,7 @@ export default function TravelTips() {
                       data-testid={`item-${itemId}`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                        <span className="font-medium text-base text-[#1A1A1A] dark:text-[#ECEDEE]">
                           {item.title}
                         </span>
                         {isItemExpanded ? (
