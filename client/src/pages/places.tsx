@@ -3,6 +3,8 @@ import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, 
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import placesData from "@/data/places.json";
+import karaokeImage from "@assets/karaoke_1768330394110.webp";
+import motorbikeImage from "@assets/bike_1768330406250.jpg";
 
 interface Category {
   id: string;
@@ -80,9 +82,9 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "imitation": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=400&h=300&fit=crop",
   "bar": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=400&h=300&fit=crop",
   "talkingbar": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?w=400&h=300&fit=crop",
-  "karaoke": "/attached_assets/karaoke_1768330394110.webp",
+  "karaoke": karaokeImage,
   "poolvilla": "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=400&h=300&fit=crop",
-  "motorbike": "/attached_assets/bike_1768330406250.jpg",
+  "motorbike": motorbikeImage,
   "club": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
 };
 
