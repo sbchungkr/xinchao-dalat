@@ -50,7 +50,7 @@ const dashboardCards = [
     href: "/currency"
   },
   {
-    title: "공항 입국가이드",
+    title: "다낭공항 입국가이드",
     subtitle: "공항입국 /시내이동 가이드",
     icon: Plane,
     href: "/airport"
