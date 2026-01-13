@@ -2,8 +2,8 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
-import { premiumSections, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards } from "@shared/schema";
-import { eq, asc } from "drizzle-orm";
+import { premiumSections, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory } from "@shared/schema";
+import { eq, asc, desc } from "drizzle-orm";
 
 // Cache for exchange rate history
 let exchangeHistoryCache: { data: any; timestamp: number; range: string } | null = null;
@@ -178,7 +178,7 @@ export async function registerRoutes(
       const { password, shopId, usdToVnd, krwToVnd } = req.body;
       
       // Simple password check (in production, use proper auth)
-      const adminPassword = process.env.EXCHANGE_ADMIN_PASSWORD || "xinchao2024";
+      const adminPassword = process.env.EXCHANGE_ADMIN_PASSWORD || "9595";
       if (password !== adminPassword) {
         return res.status(401).json({ error: "Invalid password" });
       }
@@ -190,22 +190,79 @@ export async function registerRoutes(
         return res.status(404).json({ error: "Shop not found" });
       }
       
+      const now = new Date();
+      const dateStr = now.toISOString().split('T')[0];
+      
       const updatedRate = await storage.upsertExchangeRate({
         shopName: existingRate.shopName,
         usdAmount: existingRate.usdAmount,
         usdToVnd,
         krwAmount: existingRate.krwAmount,
         krwToVnd,
-        lastUpdated: new Date().toLocaleDateString('ko-KR', { 
-          year: 'numeric', 
-          month: '2-digit', 
-          day: '2-digit' 
-        }).replace(/\. /g, '.').replace('.', ''),
+        lastUpdated: dateStr,
       });
+      
+      // Save to history (parse the VND values to integers)
+      const usdVndNum = parseInt(usdToVnd.replace(/[,.]/g, '')) || 0;
+      const krwVndNum = parseInt(krwToVnd.replace(/[,.]/g, '')) || 0;
+      
+      if (usdVndNum > 0 && krwVndNum > 0) {
+        await db.insert(exchangeRateHistory).values({
+          shopName: existingRate.shopName,
+          usdToVnd: usdVndNum,
+          krwToVnd: krwVndNum,
+        });
+      }
       
       res.json(updatedRate);
     } catch (error) {
       res.status(500).json({ error: "Failed to update exchange rate" });
+    }
+  });
+
+  // Get Kim Gia exchange rate history
+  app.get("/api/exchange-rate-history/kim-gia", async (req, res) => {
+    try {
+      const range = (req.query.range as string) || "week";
+      
+      // Calculate date range
+      const endDate = new Date();
+      let startDate = new Date();
+      
+      switch (range) {
+        case "day":
+          startDate.setDate(startDate.getDate() - 7);
+          break;
+        case "week":
+          startDate.setDate(startDate.getDate() - 30);
+          break;
+        case "month":
+          startDate.setMonth(startDate.getMonth() - 6);
+          break;
+        default:
+          startDate.setDate(startDate.getDate() - 30);
+      }
+      
+      const history = await db
+        .select()
+        .from(exchangeRateHistory)
+        .where(eq(exchangeRateHistory.shopName, "Kim Gia 환전소"))
+        .orderBy(asc(exchangeRateHistory.recordedAt));
+      
+      // Transform data for chart
+      const chartData = history.map((h) => ({
+        date: h.recordedAt?.toISOString().split('T')[0] || '',
+        usdToVnd: h.usdToVnd,
+        krwToVnd: h.krwToVnd,
+        displayDate: h.recordedAt 
+          ? new Date(h.recordedAt).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })
+          : ''
+      }));
+      
+      res.json({ chartData, range });
+    } catch (error) {
+      console.error("Kim Gia history error:", error);
+      res.status(500).json({ error: "Failed to fetch Kim Gia history" });
     }
   });
 

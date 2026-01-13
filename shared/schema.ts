@@ -106,6 +106,22 @@ export const insertExchangeRateSchema = createInsertSchema(exchangeRates).omit({
 export type InsertExchangeRate = z.infer<typeof insertExchangeRateSchema>;
 export type ExchangeRate = typeof exchangeRates.$inferSelect;
 
+export const exchangeRateHistory = pgTable("exchange_rate_history", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  shopName: text("shop_name").notNull(),
+  usdToVnd: integer("usd_to_vnd").notNull(),
+  krwToVnd: integer("krw_to_vnd").notNull(),
+  recordedAt: timestamp("recorded_at").defaultNow(),
+});
+
+export const insertExchangeRateHistorySchema = createInsertSchema(exchangeRateHistory).omit({
+  id: true,
+  recordedAt: true,
+});
+
+export type InsertExchangeRateHistory = z.infer<typeof insertExchangeRateHistorySchema>;
+export type ExchangeRateHistory = typeof exchangeRateHistory.$inferSelect;
+
 export const businessInquiries = pgTable("business_inquiries", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   category: text("category").notNull(),

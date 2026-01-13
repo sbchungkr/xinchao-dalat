@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar, TrendingUp, Settings, Lock, X, BarChart3 } from "lucide-react";
+import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar, TrendingUp, Settings, Lock, X } from "lucide-react";
 import { useCurrency } from "@/hooks/useCurrency";
 import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
 import { useTheme } from "@/components/theme-provider";
@@ -8,7 +8,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { ExchangeRate } from "@shared/schema";
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, Cell, Legend } from "recharts";
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -116,26 +116,27 @@ export default function Currency() {
     localStorage.setItem("savedItems", JSON.stringify(savedItems));
   }, [savedItems]);
 
-  // Calculate comparison data for 100 USD and 50000 KRW
-  const getComparisonData = () => {
-    if (liveRates.length === 0) return { usdData: [], krwData: [] };
-    
-    const usdData = liveRates.map(rate => ({
-      name: rate.shopName,
-      value: parseInt(rate.usdToVnd.replace(/[,.]/g, '')) || 0,
-    }));
-    
-    const krwData = liveRates.map(rate => ({
-      name: rate.shopName,
-      value: parseInt(rate.krwToVnd.replace(/[,.]/g, '')) || 0,
-    }));
-    
-    return { usdData, krwData };
-  };
+  // Kim Gia exchange rate history state
+  const [kimGiaChartRange, setKimGiaChartRange] = useState<"day" | "week" | "month">("week");
+  
+  // Kim Gia exchange rate history query
+  interface KimGiaHistoryData {
+    chartData: { date: string; usdToVnd: number; krwToVnd: number; displayDate: string }[];
+    range: string;
+  }
+  
+  const { data: kimGiaHistoryData, isLoading: kimGiaHistoryLoading } = useQuery<KimGiaHistoryData>({
+    queryKey: ['/api/exchange-rate-history/kim-gia', kimGiaChartRange],
+    queryFn: async () => {
+      const response = await fetch(`/api/exchange-rate-history/kim-gia?range=${kimGiaChartRange}`);
+      if (!response.ok) throw new Error("Failed to fetch");
+      return response.json();
+    },
+  });
 
   const handlePasswordSubmit = () => {
     // Simple password check
-    if (adminPassword === "xinchao2024") {
+    if (adminPassword === "9595") {
       setIsAuthenticated(true);
     } else {
       toast({ title: "비밀번호가 틀렸습니다", variant: "destructive" });
@@ -152,8 +153,6 @@ export default function Currency() {
       });
     }
   };
-
-  const chartColors = ["#4CAF50", "#2196F3", "#FF9800", "#9C27B0"];
 
   const toggleFavorite = (itemType: 'exchange' | 'card', id: string, name: string, image?: string, mapUrl?: string) => {
     setSavedItems(prev => {
@@ -230,78 +229,7 @@ export default function Currency() {
           )}
         </div>
 
-        <h2 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환율 계산기</h2>
-        <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm mb-2" data-testid="currency-calculator-card">
-          <div className="flex items-center justify-between mb-3" data-testid="currency-row-usd">
-            <div className="flex items-center gap-2">
-              <span className="text-xl">🇺🇸</span>
-              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">미국달러</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <input
-                type="text"
-                className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[140px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
-                value={getDisplayValue("usd")}
-                onChange={(e) => handleChangeText("usd", e.target.value)}
-                onFocus={() => handleFocus("usd")}
-                onBlur={handleBlur}
-                inputMode="decimal"
-                placeholder="0"
-                data-testid="input-usd"
-              />
-              <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">$</span>
-            </div>
-          </div>
-          <div className="flex items-center justify-between mb-3" data-testid="currency-row-krw">
-            <div className="flex items-center gap-2">
-              <span className="text-xl">🇰🇷</span>
-              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">한국원</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <input
-                type="text"
-                className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[140px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
-                value={getDisplayValue("krw")}
-                onChange={(e) => handleChangeText("krw", e.target.value)}
-                onFocus={() => handleFocus("krw")}
-                onBlur={handleBlur}
-                inputMode="decimal"
-                placeholder="0"
-                data-testid="input-krw"
-              />
-              <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">₩</span>
-            </div>
-          </div>
-          <div className="flex items-center justify-between" data-testid="currency-row-vnd">
-            <div className="flex items-center gap-2">
-              <span className="text-xl">🇻🇳</span>
-              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">베트남동</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <input
-                type="text"
-                className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[140px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
-                value={getDisplayValue("vnd")}
-                onChange={(e) => handleChangeText("vnd", e.target.value)}
-                onFocus={() => handleFocus("vnd")}
-                onBlur={handleBlur}
-                inputMode="decimal"
-                placeholder="0"
-                data-testid="input-vnd"
-              />
-              <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">₫</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5 mb-4">
-          <AlertCircle className="w-3.5 h-3.5 text-[#999]" />
-          <span className="text-sm text-[#999999] tracking-tight">
-            위 환율은 기준환율이므로 실제 환전금액과는 차이가 있습니다
-          </span>
-        </div>
-
-        {/* USD-KRW Chart Section */}
+        {/* USD-KRW Chart Section - moved here after real-time rate card */}
         <div className="mb-5">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
@@ -377,6 +305,77 @@ export default function Currency() {
           </div>
         </div>
 
+        <h2 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환율 계산기</h2>
+        <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm mb-2" data-testid="currency-calculator-card">
+          <div className="flex items-center justify-between mb-3" data-testid="currency-row-usd">
+            <div className="flex items-center gap-2">
+              <span className="text-xl">🇺🇸</span>
+              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">미국달러</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[140px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
+                value={getDisplayValue("usd")}
+                onChange={(e) => handleChangeText("usd", e.target.value)}
+                onFocus={() => handleFocus("usd")}
+                onBlur={handleBlur}
+                inputMode="decimal"
+                placeholder="0"
+                data-testid="input-usd"
+              />
+              <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">$</span>
+            </div>
+          </div>
+          <div className="flex items-center justify-between mb-3" data-testid="currency-row-krw">
+            <div className="flex items-center gap-2">
+              <span className="text-xl">🇰🇷</span>
+              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">한국원</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[140px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
+                value={getDisplayValue("krw")}
+                onChange={(e) => handleChangeText("krw", e.target.value)}
+                onFocus={() => handleFocus("krw")}
+                onBlur={handleBlur}
+                inputMode="decimal"
+                placeholder="0"
+                data-testid="input-krw"
+              />
+              <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">₩</span>
+            </div>
+          </div>
+          <div className="flex items-center justify-between" data-testid="currency-row-vnd">
+            <div className="flex items-center gap-2">
+              <span className="text-xl">🇻🇳</span>
+              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">베트남동</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[140px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
+                value={getDisplayValue("vnd")}
+                onChange={(e) => handleChangeText("vnd", e.target.value)}
+                onFocus={() => handleFocus("vnd")}
+                onBlur={handleBlur}
+                inputMode="decimal"
+                placeholder="0"
+                data-testid="input-vnd"
+              />
+              <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">₫</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1.5 mb-4">
+          <AlertCircle className="w-3.5 h-3.5 text-[#999]" />
+          <span className="text-sm text-[#999999] tracking-tight">
+            위 환율은 기준환율이므로 실제 환전금액과는 차이가 있습니다
+          </span>
+        </div>
+
         <div className="mb-5">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">실시간 환전시세</h2>
           {ratesLoading ? (
@@ -444,53 +443,118 @@ export default function Currency() {
           </div>
         </div>
 
-        {/* Exchange Comparison Chart */}
-        {liveRates.length > 0 && (
-          <div className="mb-5">
-            <div className="flex items-center gap-2 mb-3">
-              <BarChart3 className="w-5 h-5" style={{ color: primaryColor }} />
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">환전소별 환전 비교</h2>
+        {/* Kim Gia Exchange Rate History Chart */}
+        <div className="mb-5">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <TrendingUp className="w-5 h-5" style={{ color: primaryColor }} />
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">Kim Gia 환전소 환율 추이</h2>
             </div>
-            <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
-              <div className="mb-4">
-                <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">100달러 환전 시</h3>
-                <ResponsiveContainer width="100%" height={120}>
-                  <BarChart data={getComparisonData().usdData} layout="vertical">
-                    <XAxis type="number" tick={{ fontSize: 10, fill: '#999' }} tickFormatter={(v) => `${(v/1000).toFixed(0)}k`} />
-                    <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: '#666' }} width={70} />
-                    <Tooltip 
-                      contentStyle={{ backgroundColor: 'white', border: '1px solid #E0E0E0', borderRadius: '8px', fontSize: '12px' }}
-                      formatter={(value: number) => [`${value.toLocaleString()}동`, '환전금액']}
-                    />
-                    <Bar dataKey="value" radius={[0, 4, 4, 0]}>
-                      {getComparisonData().usdData.map((_, index) => (
-                        <Cell key={`cell-usd-${index}`} fill={chartColors[index % chartColors.length]} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">5만원권 환전 시</h3>
-                <ResponsiveContainer width="100%" height={120}>
-                  <BarChart data={getComparisonData().krwData} layout="vertical">
-                    <XAxis type="number" tick={{ fontSize: 10, fill: '#999' }} tickFormatter={(v) => `${(v/1000).toFixed(0)}k`} />
-                    <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: '#666' }} width={70} />
-                    <Tooltip 
-                      contentStyle={{ backgroundColor: 'white', border: '1px solid #E0E0E0', borderRadius: '8px', fontSize: '12px' }}
-                      formatter={(value: number) => [`${value.toLocaleString()}동`, '환전금액']}
-                    />
-                    <Bar dataKey="value" radius={[0, 4, 4, 0]}>
-                      {getComparisonData().krwData.map((_, index) => (
-                        <Cell key={`cell-krw-${index}`} fill={chartColors[index % chartColors.length]} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
+            <div className="flex gap-1">
+              {(["day", "week", "month"] as const).map((range) => (
+                <button
+                  key={`kim-gia-${range}`}
+                  onClick={() => setKimGiaChartRange(range)}
+                  className={`px-3 py-1 text-xs rounded-full transition-colors ${
+                    kimGiaChartRange === range
+                      ? "text-white"
+                      : "bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB]"
+                  }`}
+                  style={kimGiaChartRange === range ? { backgroundColor: primaryColor } : {}}
+                  data-testid={`kim-gia-chart-range-${range}`}
+                >
+                  {range === "day" ? "일별" : range === "week" ? "주별" : "월별"}
+                </button>
+              ))}
             </div>
           </div>
-        )}
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+            {kimGiaHistoryLoading ? (
+              <div className="h-[300px] flex items-center justify-center">
+                <div className="w-6 h-6 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
+              </div>
+            ) : kimGiaHistoryData?.chartData && kimGiaHistoryData.chartData.length > 0 ? (
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">100달러 환전 시</h3>
+                  <ResponsiveContainer width="100%" height={140}>
+                    <LineChart data={kimGiaHistoryData.chartData}>
+                      <XAxis 
+                        dataKey="displayDate" 
+                        tick={{ fontSize: 10, fill: '#999' }}
+                        tickLine={false}
+                        axisLine={{ stroke: '#E0E0E0' }}
+                        interval="preserveStartEnd"
+                      />
+                      <YAxis 
+                        domain={['auto', 'auto']}
+                        tick={{ fontSize: 10, fill: '#999' }}
+                        tickLine={false}
+                        axisLine={{ stroke: '#E0E0E0' }}
+                        tickFormatter={(value) => `${(value/1000000).toFixed(1)}M`}
+                        width={45}
+                      />
+                      <Tooltip 
+                        contentStyle={{ backgroundColor: 'white', border: '1px solid #E0E0E0', borderRadius: '8px', fontSize: '12px' }}
+                        formatter={(value: number) => [`${value.toLocaleString()}동`, '100달러']}
+                        labelFormatter={(label) => label}
+                      />
+                      <Line 
+                        type="monotone" 
+                        dataKey="usdToVnd" 
+                        stroke="#4CAF50" 
+                        strokeWidth={2}
+                        dot={true}
+                        activeDot={{ r: 4, fill: '#4CAF50' }}
+                      />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">5만원 환전 시</h3>
+                  <ResponsiveContainer width="100%" height={140}>
+                    <LineChart data={kimGiaHistoryData.chartData}>
+                      <XAxis 
+                        dataKey="displayDate" 
+                        tick={{ fontSize: 10, fill: '#999' }}
+                        tickLine={false}
+                        axisLine={{ stroke: '#E0E0E0' }}
+                        interval="preserveStartEnd"
+                      />
+                      <YAxis 
+                        domain={['auto', 'auto']}
+                        tick={{ fontSize: 10, fill: '#999' }}
+                        tickLine={false}
+                        axisLine={{ stroke: '#E0E0E0' }}
+                        tickFormatter={(value) => `${(value/1000).toFixed(0)}k`}
+                        width={45}
+                      />
+                      <Tooltip 
+                        contentStyle={{ backgroundColor: 'white', border: '1px solid #E0E0E0', borderRadius: '8px', fontSize: '12px' }}
+                        formatter={(value: number) => [`${value.toLocaleString()}동`, '5만원']}
+                        labelFormatter={(label) => label}
+                      />
+                      <Line 
+                        type="monotone" 
+                        dataKey="krwToVnd" 
+                        stroke="#2196F3" 
+                        strokeWidth={2}
+                        dot={true}
+                        activeDot={{ r: 4, fill: '#2196F3' }}
+                      />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            ) : (
+              <div className="h-[300px] flex flex-col items-center justify-center text-[#999999]">
+                <Store className="w-12 h-12 mb-2 opacity-50" />
+                <p>환율을 입력하면 차트가 표시됩니다</p>
+                <p className="text-xs mt-1">관리 버튼을 눌러 환율을 입력해주세요</p>
+              </div>
+            )}
+          </div>
+        </div>
 
         <div className="mb-5">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">환전소 위치</h2>
