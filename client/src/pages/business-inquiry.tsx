@@ -49,7 +49,7 @@ const INFO_REQUEST_TITLE_OPTIONS = [
 ];
 
 const INQUIRY_CATEGORIES = [
-  { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "입점문의, 광고 협업, 파트너쉽, 관리프로그램 제작관련 문의" },
+  { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "입점문의, 광고 협업, 관리프로그램 제작관련 문의" },
   { id: "suggestion", title: "제안", icon: Lightbulb, description: "서비스 개선 아이디어 및 제안" },
   { id: "report", title: "제보", icon: AlertCircle, description: "정보 오류 신고 및 새로운 정보 제보" },
   { id: "infoRequest", title: "정보요청", icon: Search, description: "맛집, 관광지, 숙소, 교통 등 정보 요청" },
