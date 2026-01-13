@@ -806,7 +806,7 @@ export default function Currency() {
             {TRAVEL_CARDS.map((card) => (
               <div
                 key={card.id}
-                className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-2.5 flex flex-col gap-1.5 shadow-sm cursor-pointer transition-opacity hover:opacity-90"
+                className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-2.5 flex flex-col gap-2.5 shadow-sm cursor-pointer transition-opacity hover:opacity-90"
                 onClick={() => openMap(card.mapUrl)}
                 data-testid={`atm-card-${card.id}`}
               >
@@ -817,7 +817,7 @@ export default function Currency() {
                   >
                     <CreditCard className="w-3.5 h-3.5" style={{ color: primaryColor }} />
                   </div>
-                  <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight flex-1 whitespace-pre-line text-center">{card.name}</div>
+                  <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight flex-1 whitespace-pre-line text-center mt-0.5">{card.name}</div>
                   <button
                     className="w-6 h-6 flex items-center justify-center border-none bg-transparent cursor-pointer flex-shrink-0"
                     onClick={(e) => {
