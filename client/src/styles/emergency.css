@@ -20,25 +20,43 @@
 }
 
 .emergency-card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
 }
 
-.emergency-card-grid .emergency-section {
+.emergency-card-grid > .emergency-section {
   height: 100%;
   display: flex;
   flex-direction: column;
+  margin: 0 !important;
 }
 
 .emergency-card-grid .steps-list {
   flex: 1;
 }
 
-@media (max-width: 640px) {
-  .emergency-card-grid {
-    grid-template-columns: 1fr;
-  }
+.emergency-card-grid .section-header {
+  margin-bottom: 8px;
+}
+
+.emergency-card-grid .section-title {
+  font-size: 15px;
+}
+
+.emergency-card-grid .step-text {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.emergency-card-grid .tip-box {
+  margin-top: 8px;
+  padding: 8px;
+}
+
+.emergency-card-grid .tip-text {
+  font-size: 11px;
+  line-height: 14px;
 }
 
 .emergency-section {
