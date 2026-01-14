@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save, AlertTriangle } from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import { Button } from "@/components/ui/button";
@@ -43,7 +43,7 @@ const PLACE_IMAGES: Record<string, string> = {
   "default": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop"
 };
 
-type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place" | "tip" | "premium" | "custom" | "info";
+type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place" | "tip" | "premium" | "custom" | "info" | "emergency";
 
 interface SavedItem {
   id: string;
@@ -79,6 +79,7 @@ const CATEGORY_CONFIG: Record<ItemType, CategoryConfig> = {
   premium: { label: "프리미엄정보", icon: Crown, color: "#9C27B0" },
   custom: { label: "내가 추가한 장소", icon: Plus, color: "#5DBDBD" },
   info: { label: "내가 추가한 정보", icon: StickyNote, color: "#6366F1" },
+  emergency: { label: "긴급상황", icon: AlertTriangle, color: "#FF4444" },
 };
 
 const CUSTOM_CATEGORIES = [
@@ -681,7 +682,7 @@ export default function MyList() {
                     const linkType = premiumInfo?.linkType || item.category;
                     
                     const hasMapLink = item.mapUrl && (item.type === 'exchange' || item.type === 'card' || item.type === 'spot' || item.type === 'custom');
-                    const isNavigable = item.type === 'spot' || item.type === 'restaurant' || item.type === 'hotel' || item.type === 'place' || item.type === 'tip' || item.type === 'premium';
+                    const isNavigable = item.type === 'spot' || item.type === 'restaurant' || item.type === 'hotel' || item.type === 'place' || item.type === 'tip' || item.type === 'premium' || item.type === 'emergency';
                     
                     const isPremiumCommunity = item.type === 'premium' && ['youtube', 'naver', 'kakao'].includes(linkType || '');
                     
@@ -699,6 +700,8 @@ export default function MyList() {
                         setLocation(`/travel-tips?section=${item.id}`);
                       } else if (item.type === 'premium') {
                         setLocation(`/premium?category=${item.id}`);
+                      } else if (item.type === 'emergency') {
+                        setLocation(`/emergency?section=${item.id}`);
                       } else if (isNavigable) {
                         if (item.type === 'restaurant' || item.type === 'place') {
                           setLocation(`/places?id=${item.id}`);

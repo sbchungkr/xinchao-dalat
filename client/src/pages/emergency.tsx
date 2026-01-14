@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { AlertTriangle, Phone, Shield, Flag, MapPin, Clock, Info, Map, MessageCircle, Lightbulb, ExternalLink, Heart, X } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { useSearch } from "wouter";
 import {
   EMERGENCY_NUMBERS,
   HOSPITALS,
@@ -14,10 +15,10 @@ import {
 } from "@/lib/emergency-data";
 import "@/styles/emergency.css";
 
-import emergencyCallImage from "@assets/generated_images/emergency_phone_call_image.png";
+import emergencyCallImage from "@assets/generated_images/emergency_phone_simple_image.png";
 import passportImage from "@assets/generated_images/lost_passport_image.png";
 import theftImage from "@assets/generated_images/theft_prevention_image.png";
-import accidentImage from "@assets/generated_images/medical_emergency_image.png";
+import accidentImage from "@assets/generated_images/ambulance_with_red_cross.png";
 import hospitalImage from "@assets/generated_images/hospital_building_image.png";
 import pharmacyImage from "@assets/generated_images/korean_pharmacy_image.png";
 
@@ -40,8 +41,17 @@ const EMERGENCY_SECTIONS: EmergencySection[] = [
 
 export default function Emergency() {
   const { primaryColor } = useTheme();
+  const searchString = useSearch();
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [favorites, setFavorites] = useState<string[]>([]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchString);
+    const sectionId = params.get("section");
+    if (sectionId) {
+      setExpandedSection(sectionId);
+    }
+  }, [searchString]);
 
   useEffect(() => {
     const saved = localStorage.getItem("savedItems");
