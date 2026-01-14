@@ -68,7 +68,7 @@ const dashboardCards = [
     href: "/travel-tips"
   },
   {
-    title: "BEST 추천스팟",
+    title: "BEST 추천업소",
     subtitle: "호텔/식당/카페/마사지/기타",
     icon: Building2,
     href: "/places",
