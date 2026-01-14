@@ -3,7 +3,6 @@ import { Link, useLocation } from "wouter";
 import { Menu, X, Search, Sun, Moon, MapPin, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
-import { useAuth } from "@/hooks/use-auth";
 
 const rotatingTitles = [
   { main: "XinChao DaNang", sub: "신짜오 다낭" },
@@ -22,10 +21,7 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [location] = useLocation();
   const { theme, toggleTheme } = useTheme();
-  const { user } = useAuth();
   const [titleIndex, setTitleIndex] = useState(0);
-  
-  const isAdmin = user?.role === "admin" || user?.role === "subadmin";
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -71,19 +67,17 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-1">
-            {isAdmin && (
-              <Link href="/admin">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="text-foreground/80 hover:text-foreground"
-                  aria-label="관리자"
-                  data-testid="button-admin"
-                >
-                  <Settings className="w-5 h-5" />
-                </Button>
-              </Link>
-            )}
+            <Link href="/admin">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-foreground/80 hover:text-foreground"
+                aria-label="관리자"
+                data-testid="button-admin"
+              >
+                <Settings className="w-5 h-5" />
+              </Button>
+            </Link>
             <button
               className="p-2 text-foreground/80 hover:text-foreground transition-colors"
               aria-label="검색"
@@ -130,19 +124,17 @@ export function Header() {
                 </Button>
               </Link>
             ))}
-            {isAdmin && (
-              <Link href="/admin">
-                <Button
-                  variant={location.startsWith("/admin") ? "secondary" : "ghost"}
-                  className="w-full justify-start font-medium gap-2"
-                  onClick={() => setIsMenuOpen(false)}
-                  data-testid="nav-mobile-link-admin"
-                >
-                  <Settings className="w-4 h-4" />
-                  관리자
-                </Button>
-              </Link>
-            )}
+            <Link href="/admin">
+              <Button
+                variant={location.startsWith("/admin") ? "secondary" : "ghost"}
+                className="w-full justify-start font-medium gap-2"
+                onClick={() => setIsMenuOpen(false)}
+                data-testid="nav-mobile-link-admin"
+              >
+                <Settings className="w-4 h-4" />
+                관리자
+              </Button>
+            </Link>
           </nav>
         </div>
       )}
