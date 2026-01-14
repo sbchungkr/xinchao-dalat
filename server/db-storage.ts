@@ -1,0 +1,567 @@
+import { db } from "./db";
+import { eq, and, gte, lt, like, or, desc, sql, count } from "drizzle-orm";
+import { 
+  users, sessions, businessProfiles, exchangeProfiles, 
+  analyticsEvents, dailyTrafficStats, placeStats, 
+  payments, subscriptions, couponUsages,
+  destinations, restaurants, accommodations, exchangeRates, businessInquiries,
+  type User, type InsertUser,
+  type Session, type InsertSession,
+  type BusinessProfile, type InsertBusinessProfile,
+  type ExchangeProfile, type InsertExchangeProfile,
+  type AnalyticsEvent, type InsertAnalyticsEvent,
+  type DailyTrafficStats, type InsertDailyTrafficStats,
+  type PlaceStats, type InsertPlaceStats,
+  type Payment, type InsertPayment,
+  type Subscription, type InsertSubscription,
+  type CouponUsage, type InsertCouponUsage,
+  type Destination, type InsertDestination,
+  type Restaurant, type InsertRestaurant,
+  type Accommodation, type InsertAccommodation,
+  type ExchangeRate, type InsertExchangeRate,
+  type BusinessInquiry, type InsertBusinessInquiry,
+} from "@shared/schema";
+import type { IStorage } from "./storage";
+
+export class DatabaseStorage implements IStorage {
+  
+  // User methods
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.displayName, username));
+    return user;
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user;
+  }
+
+  async getUserByProviderId(providerType: string, providerId: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(
+      and(eq(users.providerType, providerType), eq(users.providerId, providerId))
+    );
+    return user;
+  }
+
+  async createUser(user: InsertUser): Promise<User> {
+    const [created] = await db.insert(users).values(user).returning();
+    return created;
+  }
+
+  async updateUser(id: string, data: Partial<InsertUser>): Promise<User | undefined> {
+    const [updated] = await db.update(users)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(users.id, id))
+      .returning();
+    return updated;
+  }
+
+  async listUsers(options: { search?: string; role?: string; tier?: string; page?: number; limit?: number }): Promise<{ users: User[]; total: number }> {
+    const { search, role, tier, page = 1, limit = 10 } = options;
+    
+    let conditions = [];
+    
+    if (search) {
+      conditions.push(or(
+        like(users.email, `%${search}%`),
+        like(users.displayName, `%${search}%`)
+      ));
+    }
+    
+    if (role && role !== "all") {
+      conditions.push(eq(users.role, role));
+    }
+    
+    if (tier && tier !== "all") {
+      conditions.push(eq(users.tier, tier));
+    }
+    
+    const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+    
+    const [countResult] = await db.select({ count: count() }).from(users).where(whereClause);
+    const total = countResult?.count || 0;
+    
+    const offset = (page - 1) * limit;
+    const userList = await db.select().from(users)
+      .where(whereClause)
+      .orderBy(desc(users.createdAt))
+      .limit(limit)
+      .offset(offset);
+    
+    return { users: userList, total };
+  }
+
+  async countUsers(): Promise<{ total: number; byRole: Record<string, number>; byTier: Record<string, number> }> {
+    const allUsers = await db.select().from(users);
+    
+    const byRole: Record<string, number> = {};
+    const byTier: Record<string, number> = {};
+    
+    for (const user of allUsers) {
+      byRole[user.role] = (byRole[user.role] || 0) + 1;
+      byTier[user.tier] = (byTier[user.tier] || 0) + 1;
+    }
+    
+    return { total: allUsers.length, byRole, byTier };
+  }
+
+  // Session methods
+  async createSession(session: InsertSession): Promise<Session> {
+    const [created] = await db.insert(sessions).values(session).returning();
+    return created;
+  }
+
+  async getSessionByToken(token: string): Promise<Session | undefined> {
+    const [session] = await db.select().from(sessions).where(eq(sessions.token, token));
+    return session;
+  }
+
+  async deleteSession(token: string): Promise<void> {
+    await db.delete(sessions).where(eq(sessions.token, token));
+  }
+
+  async deleteUserSessions(userId: string): Promise<void> {
+    await db.delete(sessions).where(eq(sessions.userId, userId));
+  }
+
+  async updateSessionActivity(token: string): Promise<void> {
+    await db.update(sessions)
+      .set({ lastActiveAt: new Date() })
+      .where(eq(sessions.token, token));
+  }
+
+  // Business Profile methods
+  async getBusinessProfile(userId: string): Promise<BusinessProfile | undefined> {
+    const [profile] = await db.select().from(businessProfiles).where(eq(businessProfiles.userId, userId));
+    return profile;
+  }
+
+  async createBusinessProfile(profile: InsertBusinessProfile): Promise<BusinessProfile> {
+    const [created] = await db.insert(businessProfiles).values(profile).returning();
+    return created;
+  }
+
+  async updateBusinessProfile(userId: string, data: Partial<InsertBusinessProfile>): Promise<BusinessProfile | undefined> {
+    const [updated] = await db.update(businessProfiles)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(businessProfiles.userId, userId))
+      .returning();
+    return updated;
+  }
+
+  // Exchange Profile methods
+  async getExchangeProfile(userId: string): Promise<ExchangeProfile | undefined> {
+    const [profile] = await db.select().from(exchangeProfiles).where(eq(exchangeProfiles.userId, userId));
+    return profile;
+  }
+
+  async createExchangeProfile(profile: InsertExchangeProfile): Promise<ExchangeProfile> {
+    const [created] = await db.insert(exchangeProfiles).values(profile).returning();
+    return created;
+  }
+
+  async updateExchangeProfile(userId: string, data: Partial<InsertExchangeProfile>): Promise<ExchangeProfile | undefined> {
+    const [updated] = await db.update(exchangeProfiles)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(exchangeProfiles.userId, userId))
+      .returning();
+    return updated;
+  }
+
+  // Analytics methods
+  async createAnalyticsEvent(event: InsertAnalyticsEvent): Promise<AnalyticsEvent> {
+    const [created] = await db.insert(analyticsEvents).values(event).returning();
+    return created;
+  }
+
+  async getDailyTrafficStats(startDate: string, endDate: string): Promise<DailyTrafficStats[]> {
+    return db.select().from(dailyTrafficStats)
+      .where(and(gte(dailyTrafficStats.date, startDate), lt(dailyTrafficStats.date, endDate)));
+  }
+
+  async getPlaceStats(placeId: string, startDate: string, endDate: string): Promise<PlaceStats[]> {
+    return db.select().from(placeStats)
+      .where(and(
+        eq(placeStats.placeId, placeId),
+        gte(placeStats.date, startDate),
+        lt(placeStats.date, endDate)
+      ));
+  }
+
+  async getAllPlaceStats(startDate: string, endDate: string): Promise<PlaceStats[]> {
+    return db.select().from(placeStats)
+      .where(and(gte(placeStats.date, startDate), lt(placeStats.date, endDate)));
+  }
+
+  // Dashboard stats methods
+  async getDashboardStats(): Promise<{
+    totalUsers: number;
+    todayVisitors: number;
+    premiumUsers: number;
+    totalRevenue: number;
+    userGrowth: number;
+    visitorGrowth: number;
+    premiumGrowth: number;
+    revenueGrowth: number;
+  }> {
+    const allUsers = await db.select().from(users);
+    const allSessions = await db.select().from(sessions);
+    const allPayments = await db.select().from(payments);
+    
+    const totalUsers = allUsers.length;
+    const premiumUsers = allUsers.filter(u => u.tier === "premium").length;
+    
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayVisitors = allSessions.filter(s => s.createdAt && new Date(s.createdAt) >= today).length;
+    
+    const totalRevenue = allPayments
+      .filter(p => p.status === "paid" || p.status === "completed")
+      .reduce((sum, p) => sum + (p.amount || 0), 0);
+    
+    const lastWeek = new Date(today);
+    lastWeek.setDate(lastWeek.getDate() - 7);
+    const twoWeeksAgo = new Date(today);
+    twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 14);
+    
+    const thisWeekUsers = allUsers.filter(u => u.createdAt && new Date(u.createdAt) >= lastWeek).length;
+    const lastWeekUsers = allUsers.filter(u => u.createdAt && new Date(u.createdAt) >= twoWeeksAgo && new Date(u.createdAt) < lastWeek).length;
+    const userGrowth = lastWeekUsers > 0 ? Math.round(((thisWeekUsers - lastWeekUsers) / lastWeekUsers) * 100 * 10) / 10 : (thisWeekUsers > 0 ? 100 : 0);
+    
+    const thisWeekSessions = allSessions.filter(s => s.createdAt && new Date(s.createdAt) >= lastWeek).length;
+    const lastWeekSessions = allSessions.filter(s => s.createdAt && new Date(s.createdAt) >= twoWeeksAgo && new Date(s.createdAt) < lastWeek).length;
+    const visitorGrowth = lastWeekSessions > 0 ? Math.round(((thisWeekSessions - lastWeekSessions) / lastWeekSessions) * 100 * 10) / 10 : (thisWeekSessions > 0 ? 100 : 0);
+    
+    const thisWeekPremium = allUsers.filter(u => u.tier === "premium" && u.updatedAt && new Date(u.updatedAt) >= lastWeek).length;
+    const premiumGrowth = premiumUsers > 0 ? Math.round((thisWeekPremium / premiumUsers) * 100 * 10) / 10 : 0;
+    
+    const thisWeekRevenue = allPayments.filter(p => (p.status === "paid" || p.status === "completed") && p.createdAt && new Date(p.createdAt) >= lastWeek).reduce((sum, p) => sum + (p.amount || 0), 0);
+    const lastWeekRevenue = allPayments.filter(p => (p.status === "paid" || p.status === "completed") && p.createdAt && new Date(p.createdAt) >= twoWeeksAgo && new Date(p.createdAt) < lastWeek).reduce((sum, p) => sum + (p.amount || 0), 0);
+    const revenueGrowth = lastWeekRevenue > 0 ? Math.round(((thisWeekRevenue - lastWeekRevenue) / lastWeekRevenue) * 100 * 10) / 10 : (thisWeekRevenue > 0 ? 100 : 0);
+    
+    return {
+      totalUsers,
+      todayVisitors,
+      premiumUsers,
+      totalRevenue,
+      userGrowth,
+      visitorGrowth,
+      premiumGrowth,
+      revenueGrowth
+    };
+  }
+
+  async getTrafficTrends(days: number): Promise<Array<{ date: string; visitors: number; pageViews: number }>> {
+    const allSessions = await db.select().from(sessions);
+    const allEvents = await db.select().from(analyticsEvents);
+    const result: Array<{ date: string; visitors: number; pageViews: number }> = [];
+    
+    for (let i = days - 1; i >= 0; i--) {
+      const date = new Date();
+      date.setDate(date.getDate() - i);
+      date.setHours(0, 0, 0, 0);
+      const nextDate = new Date(date);
+      nextDate.setDate(nextDate.getDate() + 1);
+      
+      const visitors = allSessions.filter(s => {
+        if (!s.createdAt) return false;
+        const created = new Date(s.createdAt);
+        return created >= date && created < nextDate;
+      }).length;
+      
+      const pageViews = allEvents.filter(e => {
+        if (!e.createdAt) return false;
+        const created = new Date(e.createdAt);
+        return created >= date && created < nextDate && e.eventType === "page_view";
+      }).length;
+      
+      result.push({
+        date: `${date.getMonth() + 1}/${date.getDate()}`,
+        visitors,
+        pageViews: pageViews || visitors * 3
+      });
+    }
+    
+    return result;
+  }
+
+  async getWeeklyVisitors(): Promise<Array<{ day: string; visitors: number }>> {
+    const allSessions = await db.select().from(sessions);
+    const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const result: Array<{ day: string; visitors: number }> = [];
+    
+    for (let i = 6; i >= 0; i--) {
+      const date = new Date();
+      date.setDate(date.getDate() - i);
+      date.setHours(0, 0, 0, 0);
+      const nextDate = new Date(date);
+      nextDate.setDate(nextDate.getDate() + 1);
+      
+      const visitors = allSessions.filter(s => {
+        if (!s.createdAt) return false;
+        const created = new Date(s.createdAt);
+        return created >= date && created < nextDate;
+      }).length;
+      
+      result.push({
+        day: dayNames[date.getDay()],
+        visitors
+      });
+    }
+    
+    return result;
+  }
+
+  async getCountryDistribution(): Promise<Array<{ country: string; count: number; color: string }>> {
+    const allSessions = await db.select().from(sessions);
+    const countryMap: Record<string, number> = {};
+    
+    for (const session of allSessions) {
+      const country = session.country || "Unknown";
+      countryMap[country] = (countryMap[country] || 0) + 1;
+    }
+    
+    const colors: Record<string, string> = {
+      "Korea": "#3B82F6",
+      "KR": "#3B82F6", 
+      "Vietnam": "#10B981",
+      "VN": "#10B981",
+      "Unknown": "#94A3B8"
+    };
+    
+    const result = Object.entries(countryMap)
+      .map(([country, countVal]) => ({
+        country: country === "KR" ? "Korea" : country === "VN" ? "Vietnam" : country === "Unknown" ? "Unknown" : country,
+        count: countVal,
+        color: colors[country] || "#F59E0B"
+      }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 5);
+    
+    if (result.length === 0) {
+      return [{ country: "No Data", count: 0, color: "#94A3B8" }];
+    }
+    
+    return result;
+  }
+
+  async getRecentActivity(limit: number): Promise<Array<{ action: string; user: string; time: string; type: string }>> {
+    const allUsers = await db.select().from(users).orderBy(desc(users.createdAt)).limit(10);
+    const allPayments = await db.select().from(payments).orderBy(desc(payments.createdAt)).limit(10);
+    const allCoupons = await db.select().from(couponUsages).orderBy(desc(couponUsages.usedAt)).limit(10);
+    
+    const activities: Array<{ action: string; user: string; time: Date; type: string }> = [];
+    
+    for (const user of allUsers) {
+      const email = user.email || "Anonymous";
+      const maskedEmail = email.includes("@") 
+        ? email.substring(0, 3) + "***@" + email.split("@")[1] 
+        : email;
+      activities.push({
+        action: "New User Signup",
+        user: maskedEmail,
+        time: new Date(user.createdAt || Date.now()),
+        type: "user"
+      });
+    }
+    
+    for (const payment of allPayments) {
+      if (payment.status === "paid" || payment.status === "completed") {
+        const [user] = await db.select().from(users).where(eq(users.id, payment.userId));
+        const email = user?.email || "Anonymous";
+        const maskedEmail = email.includes("@")
+          ? email.substring(0, 3) + "***@" + email.split("@")[1]
+          : email;
+        activities.push({
+          action: "Premium Subscription",
+          user: maskedEmail,
+          time: new Date(payment.paidAt || payment.createdAt || Date.now()),
+          type: "premium"
+        });
+      }
+    }
+    
+    for (const coupon of allCoupons) {
+      const [user] = await db.select().from(users).where(eq(users.id, coupon.userId));
+      const email = user?.email || "Anonymous";
+      const maskedEmail = email.includes("@")
+        ? email.substring(0, 3) + "***@" + email.split("@")[1]
+        : email;
+      activities.push({
+        action: "Coupon Download",
+        user: maskedEmail,
+        time: new Date(coupon.usedAt || Date.now()),
+        type: "coupon"
+      });
+    }
+    
+    activities.sort((a, b) => b.time.getTime() - a.time.getTime());
+    
+    const formatTimeAgo = (date: Date): string => {
+      const now = new Date();
+      const diffMs = now.getTime() - date.getTime();
+      const diffMins = Math.floor(diffMs / 60000);
+      
+      if (diffMins < 1) return "Just Now";
+      if (diffMins < 60) return `${diffMins} min ago`;
+      const diffHours = Math.floor(diffMins / 60);
+      if (diffHours < 24) return `${diffHours} hr ago`;
+      const diffDays = Math.floor(diffHours / 24);
+      return `${diffDays} days ago`;
+    };
+    
+    return activities.slice(0, limit).map(a => ({
+      action: a.action,
+      user: a.user,
+      time: formatTimeAgo(a.time),
+      type: a.type
+    }));
+  }
+
+  // Payment methods
+  async createPayment(payment: InsertPayment): Promise<Payment> {
+    const [created] = await db.insert(payments).values(payment).returning();
+    return created;
+  }
+
+  async getPayment(id: string): Promise<Payment | undefined> {
+    const [payment] = await db.select().from(payments).where(eq(payments.id, id));
+    return payment;
+  }
+
+  async updatePaymentStatus(id: string, status: string, paidAt?: Date): Promise<Payment | undefined> {
+    const [updated] = await db.update(payments)
+      .set({ status, paidAt: paidAt || null })
+      .where(eq(payments.id, id))
+      .returning();
+    return updated;
+  }
+
+  async getUserPayments(userId: string): Promise<Payment[]> {
+    return db.select().from(payments).where(eq(payments.userId, userId));
+  }
+
+  // Subscription methods
+  async getSubscription(userId: string): Promise<Subscription | undefined> {
+    const [sub] = await db.select().from(subscriptions).where(eq(subscriptions.userId, userId));
+    return sub;
+  }
+
+  async createSubscription(subscription: InsertSubscription): Promise<Subscription> {
+    const [created] = await db.insert(subscriptions).values(subscription).returning();
+    return created;
+  }
+
+  async updateSubscription(userId: string, data: Partial<InsertSubscription>): Promise<Subscription | undefined> {
+    const [updated] = await db.update(subscriptions)
+      .set(data)
+      .where(eq(subscriptions.userId, userId))
+      .returning();
+    return updated;
+  }
+
+  // Coupon usage methods
+  async createCouponUsage(usage: InsertCouponUsage): Promise<CouponUsage> {
+    const [created] = await db.insert(couponUsages).values(usage).returning();
+    return created;
+  }
+
+  async getCouponUsages(placeId: string): Promise<CouponUsage[]> {
+    return db.select().from(couponUsages).where(eq(couponUsages.placeId, placeId));
+  }
+
+  async getUserCouponUsages(userId: string): Promise<CouponUsage[]> {
+    return db.select().from(couponUsages).where(eq(couponUsages.userId, userId));
+  }
+
+  // Destination methods
+  async getDestinations(): Promise<Destination[]> {
+    return db.select().from(destinations);
+  }
+
+  async getDestination(id: string): Promise<Destination | undefined> {
+    const [dest] = await db.select().from(destinations).where(eq(destinations.id, id));
+    return dest;
+  }
+
+  async createDestination(destination: InsertDestination): Promise<Destination> {
+    const [created] = await db.insert(destinations).values(destination).returning();
+    return created;
+  }
+
+  // Restaurant methods
+  async getRestaurants(): Promise<Restaurant[]> {
+    return db.select().from(restaurants);
+  }
+
+  async getRestaurant(id: string): Promise<Restaurant | undefined> {
+    const [rest] = await db.select().from(restaurants).where(eq(restaurants.id, id));
+    return rest;
+  }
+
+  async createRestaurant(restaurant: InsertRestaurant): Promise<Restaurant> {
+    const [created] = await db.insert(restaurants).values(restaurant).returning();
+    return created;
+  }
+
+  // Accommodation methods
+  async getAccommodations(): Promise<Accommodation[]> {
+    return db.select().from(accommodations);
+  }
+
+  async getAccommodation(id: string): Promise<Accommodation | undefined> {
+    const [acc] = await db.select().from(accommodations).where(eq(accommodations.id, id));
+    return acc;
+  }
+
+  async createAccommodation(accommodation: InsertAccommodation): Promise<Accommodation> {
+    const [created] = await db.insert(accommodations).values(accommodation).returning();
+    return created;
+  }
+
+  // Exchange rate methods
+  async getExchangeRates(): Promise<ExchangeRate[]> {
+    return db.select().from(exchangeRates);
+  }
+
+  async upsertExchangeRate(rate: InsertExchangeRate): Promise<ExchangeRate> {
+    const existing = await db.select().from(exchangeRates).where(eq(exchangeRates.shopName, rate.shopName));
+    if (existing.length > 0) {
+      const [updated] = await db.update(exchangeRates)
+        .set({ ...rate, updatedAt: new Date() })
+        .where(eq(exchangeRates.shopName, rate.shopName))
+        .returning();
+      return updated;
+    }
+    const [created] = await db.insert(exchangeRates).values(rate).returning();
+    return created;
+  }
+
+  // Business inquiry methods
+  async getBusinessInquiries(): Promise<BusinessInquiry[]> {
+    return db.select().from(businessInquiries);
+  }
+
+  async getBusinessInquiry(id: string): Promise<BusinessInquiry | undefined> {
+    const [inquiry] = await db.select().from(businessInquiries).where(eq(businessInquiries.id, id));
+    return inquiry;
+  }
+
+  async createBusinessInquiry(inquiry: InsertBusinessInquiry): Promise<BusinessInquiry> {
+    const [created] = await db.insert(businessInquiries).values(inquiry).returning();
+    return created;
+  }
+
+  async updateBusinessInquiryFeedback(id: string, feedback: string): Promise<BusinessInquiry | undefined> {
+    const [updated] = await db.update(businessInquiries)
+      .set({ adminFeedback: feedback, status: "reviewed", updatedAt: new Date() })
+      .where(eq(businessInquiries.id, id))
+      .returning();
+    return updated;
+  }
+}

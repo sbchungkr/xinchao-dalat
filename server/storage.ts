@@ -1068,4 +1068,7 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+import { DatabaseStorage } from "./db-storage";
+
+// Use DatabaseStorage for persistent data
+export const storage: IStorage = new DatabaseStorage();
