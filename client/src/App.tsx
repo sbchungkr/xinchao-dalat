@@ -40,6 +40,8 @@ import Login from "@/pages/login";
 import NotFound from "@/pages/not-found";
 import AdminDashboard from "@/pages/admin/dashboard";
 import AdminUsers from "@/pages/admin/users";
+import AdminBusinesses from "@/pages/admin/businesses";
+import AdminExchanges from "@/pages/admin/exchanges";
 import { AdminGuard } from "@/components/admin-guard";
 
 function Routes() {
@@ -77,6 +79,20 @@ function Routes() {
         {() => (
           <AdminGuard>
             <AdminUsers />
+          </AdminGuard>
+        )}
+      </Route>
+      <Route path="/admin/businesses">
+        {() => (
+          <AdminGuard>
+            <AdminBusinesses />
+          </AdminGuard>
+        )}
+      </Route>
+      <Route path="/admin/exchanges">
+        {() => (
+          <AdminGuard>
+            <AdminExchanges />
           </AdminGuard>
         )}
       </Route>

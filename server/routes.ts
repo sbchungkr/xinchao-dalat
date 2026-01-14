@@ -935,5 +935,205 @@ export async function registerRoutes(
     }
   });
 
+  // Admin: Get all business profiles with pagination and filtering
+  app.get("/api/admin/businesses", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { businessProfiles, users } = await import("@shared/schema");
+      const { sql, ilike, eq, and } = await import("drizzle-orm");
+      
+      const page = parseInt(req.query.page as string) || 1;
+      const limit = parseInt(req.query.limit as string) || 10;
+      const search = (req.query.search as string) || "";
+      const verifiedFilter = req.query.verified as string;
+      
+      const offset = (page - 1) * limit;
+      const conditions = [];
+      
+      if (search) {
+        conditions.push(ilike(businessProfiles.businessName, `%${search}%`));
+      }
+      
+      if (verifiedFilter === "true") {
+        conditions.push(eq(businessProfiles.verified, true));
+      } else if (verifiedFilter === "false") {
+        conditions.push(eq(businessProfiles.verified, false));
+      }
+      
+      let countQuery = db.select({ count: sql<number>`count(*)` }).from(businessProfiles);
+      if (conditions.length > 0) {
+        countQuery = countQuery.where(and(...conditions)) as typeof countQuery;
+      }
+      const countResult = await countQuery;
+      const total = Number(countResult[0]?.count || 0);
+      
+      let baseQuery = db.select({
+        id: businessProfiles.id,
+        userId: businessProfiles.userId,
+        businessName: businessProfiles.businessName,
+        placeIds: businessProfiles.placeIds,
+        contactPhone: businessProfiles.contactPhone,
+        contactEmail: businessProfiles.contactEmail,
+        verified: businessProfiles.verified,
+        createdAt: businessProfiles.createdAt,
+        userDisplayName: users.displayName,
+        userEmail: users.email,
+      })
+        .from(businessProfiles)
+        .leftJoin(users, eq(businessProfiles.userId, users.id));
+      
+      if (conditions.length > 0) {
+        baseQuery = baseQuery.where(and(...conditions)) as typeof baseQuery;
+      }
+      
+      const businessList = await baseQuery
+        .orderBy(sql`${businessProfiles.createdAt} desc`)
+        .limit(limit)
+        .offset(offset);
+      
+      const businesses = businessList.map(b => ({
+        id: b.id,
+        userId: b.userId,
+        businessName: b.businessName,
+        placeIds: b.placeIds,
+        contactPhone: b.contactPhone,
+        contactEmail: b.contactEmail,
+        verified: b.verified,
+        createdAt: b.createdAt,
+        user: {
+          displayName: b.userDisplayName,
+          email: b.userEmail,
+        },
+      }));
+      
+      res.json({ businesses, total, page, limit });
+    } catch (error) {
+      console.error("Failed to fetch businesses:", error);
+      res.status(500).json({ error: "Failed to fetch businesses" });
+    }
+  });
+
+  // Admin: Verify/unverify business profile
+  app.patch("/api/admin/businesses/:id/verify", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { businessProfiles } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+      
+      const { id } = req.params;
+      const { verified } = req.body;
+      
+      const result = await db.update(businessProfiles)
+        .set({ verified, updatedAt: new Date() })
+        .where(eq(businessProfiles.id, id))
+        .returning();
+      
+      if (result.length === 0) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      
+      res.json({ success: true, business: result[0] });
+    } catch (error) {
+      console.error("Failed to update business:", error);
+      res.status(500).json({ error: "Failed to update business" });
+    }
+  });
+
+  // Admin: Get all exchange profiles with pagination and filtering
+  app.get("/api/admin/exchanges", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { exchangeProfiles, users } = await import("@shared/schema");
+      const { sql, ilike, eq, and } = await import("drizzle-orm");
+      
+      const page = parseInt(req.query.page as string) || 1;
+      const limit = parseInt(req.query.limit as string) || 10;
+      const search = (req.query.search as string) || "";
+      const verifiedFilter = req.query.verified as string;
+      
+      const offset = (page - 1) * limit;
+      const conditions = [];
+      
+      if (search) {
+        conditions.push(ilike(exchangeProfiles.shopName, `%${search}%`));
+      }
+      
+      if (verifiedFilter === "true") {
+        conditions.push(eq(exchangeProfiles.verified, true));
+      } else if (verifiedFilter === "false") {
+        conditions.push(eq(exchangeProfiles.verified, false));
+      }
+      
+      let countQuery = db.select({ count: sql<number>`count(*)` }).from(exchangeProfiles);
+      if (conditions.length > 0) {
+        countQuery = countQuery.where(and(...conditions)) as typeof countQuery;
+      }
+      const countResult = await countQuery;
+      const total = Number(countResult[0]?.count || 0);
+      
+      let baseQuery = db.select({
+        id: exchangeProfiles.id,
+        userId: exchangeProfiles.userId,
+        shopName: exchangeProfiles.shopName,
+        exchangeRateId: exchangeProfiles.exchangeRateId,
+        verified: exchangeProfiles.verified,
+        createdAt: exchangeProfiles.createdAt,
+        userDisplayName: users.displayName,
+        userEmail: users.email,
+      })
+        .from(exchangeProfiles)
+        .leftJoin(users, eq(exchangeProfiles.userId, users.id));
+      
+      if (conditions.length > 0) {
+        baseQuery = baseQuery.where(and(...conditions)) as typeof baseQuery;
+      }
+      
+      const exchangeList = await baseQuery
+        .orderBy(sql`${exchangeProfiles.createdAt} desc`)
+        .limit(limit)
+        .offset(offset);
+      
+      const exchanges = exchangeList.map(e => ({
+        id: e.id,
+        userId: e.userId,
+        shopName: e.shopName,
+        exchangeRateId: e.exchangeRateId,
+        verified: e.verified,
+        createdAt: e.createdAt,
+        user: {
+          displayName: e.userDisplayName,
+          email: e.userEmail,
+        },
+      }));
+      
+      res.json({ exchanges, total, page, limit });
+    } catch (error) {
+      console.error("Failed to fetch exchanges:", error);
+      res.status(500).json({ error: "Failed to fetch exchanges" });
+    }
+  });
+
+  // Admin: Verify/unverify exchange profile
+  app.patch("/api/admin/exchanges/:id/verify", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { exchangeProfiles } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+      
+      const { id } = req.params;
+      const { verified } = req.body;
+      
+      const result = await db.update(exchangeProfiles)
+        .set({ verified, updatedAt: new Date() })
+        .where(eq(exchangeProfiles.id, id))
+        .returning();
+      
+      if (result.length === 0) {
+        return res.status(404).json({ error: "Exchange not found" });
+      }
+      
+      res.json({ success: true, exchange: result[0] });
+    } catch (error) {
+      console.error("Failed to update exchange:", error);
+      res.status(500).json({ error: "Failed to update exchange" });
+    }
+  });
+
   return httpServer;
 }

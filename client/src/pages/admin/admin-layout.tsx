@@ -4,6 +4,7 @@ import {
   LayoutDashboard, 
   Users, 
   Building2, 
+  Coins,
   FileEdit, 
   CreditCard, 
   TrendingUp, 
@@ -23,10 +24,11 @@ interface AdminLayoutProps {
 const menuItems = [
   { path: "/admin", icon: LayoutDashboard, label: "대시보드", exact: true },
   { path: "/admin/users", icon: Users, label: "사용자 관리" },
-  { path: "/admin/business", icon: Building2, label: "비즈니스 관리" },
+  { path: "/admin/businesses", icon: Building2, label: "비즈니스 관리" },
+  { path: "/admin/exchanges", icon: Coins, label: "환전소 관리" },
   { path: "/admin/content", icon: FileEdit, label: "콘텐츠 에디터" },
   { path: "/admin/payments", icon: CreditCard, label: "결제/구독" },
-  { path: "/admin/exchange", icon: TrendingUp, label: "환율 관리" },
+  { path: "/admin/exchange-rates", icon: TrendingUp, label: "환율 관리" },
   { path: "/admin/analytics", icon: BarChart3, label: "분석 리포트" },
 ];
 
