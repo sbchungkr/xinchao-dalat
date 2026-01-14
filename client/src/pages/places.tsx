@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -195,9 +196,130 @@ export default function Places() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const categories = placesData.categories as Category[];
-  const places = placesData.places as Place[];
+  const staticPlaces = placesData.places as Place[];
   const koreanRestaurants = placesData.koreanRestaurants as KoreanRestaurant[];
   const koreanRestaurantCategories = placesData.koreanRestaurantCategories as string[];
+
+  // Fetch approved business registrations from API
+  const { data: approvedBusinesses } = useQuery<{ registrations: any[]; total: number }>({
+    queryKey: ["/api/businesses"],
+    staleTime: 1000 * 60 * 5, // 5 minutes
+  });
+
+  // Merge static places with approved businesses
+  const places = useMemo(() => {
+    const registrations = approvedBusinesses?.registrations || [];
+    
+    const businessPlaces: Place[] = registrations.map((b: any) => {
+      // Safely extract business hours string
+      let hoursStr = "";
+      if (b.businessHours) {
+        try {
+          const bh = typeof b.businessHours === "string" ? JSON.parse(b.businessHours) : b.businessHours;
+          if (typeof bh === "object" && bh !== null) {
+            const parts: string[] = [];
+            if (bh.weekday && typeof bh.weekday === "string") parts.push(`평일: ${bh.weekday}`);
+            if (bh.weekend && typeof bh.weekend === "string") parts.push(`주말: ${bh.weekend}`);
+            if (bh.breakTime && typeof bh.breakTime === "string") parts.push(`브레이크: ${bh.breakTime}`);
+            if (bh.holiday && typeof bh.holiday === "string") parts.push(`휴무: ${bh.holiday}`);
+            hoursStr = parts.join(" | ");
+          }
+        } catch { hoursStr = ""; }
+      }
+      
+      // Safely extract menu items array
+      let menuItems: { name: string; price: string }[] = [];
+      if (b.menuItems) {
+        try {
+          const mi = typeof b.menuItems === "string" ? JSON.parse(b.menuItems) : b.menuItems;
+          if (Array.isArray(mi)) {
+            menuItems = mi.map((item: any) => ({
+              name: String(item?.name || ""),
+              price: String(item?.price || ""),
+            })).filter(item => item.name);
+          }
+        } catch { menuItems = []; }
+      }
+      
+      // Safely extract services array
+      let servicesArr: string[] = [];
+      if (b.services) {
+        try {
+          const svc = typeof b.services === "string" ? JSON.parse(b.services) : b.services;
+          if (Array.isArray(svc)) {
+            servicesArr = svc.filter((s: any) => typeof s === "string" && s.trim());
+          }
+        } catch { servicesArr = []; }
+      }
+      
+      // Safely extract gallery images
+      let galleryArr: string[] = [];
+      if (b.galleryImages) {
+        try {
+          const gi = typeof b.galleryImages === "string" ? JSON.parse(b.galleryImages) : b.galleryImages;
+          if (Array.isArray(gi)) {
+            galleryArr = gi.filter((g: any) => typeof g === "string" && g.trim());
+          }
+        } catch { galleryArr = []; }
+      }
+      
+      // Safely extract alerts with validation
+      let alertsArr: PlaceAlert[] = [];
+      if (b.alerts) {
+        try {
+          const al = typeof b.alerts === "string" ? JSON.parse(b.alerts) : b.alerts;
+          if (Array.isArray(al)) {
+            alertsArr = al.map((alert: any) => ({
+              id: String(alert?.id || `alert-${Date.now()}`),
+              type: ["notice", "event", "discount", "coupon"].includes(alert?.type) ? alert.type : "notice",
+              title: String(alert?.title || ""),
+              message: alert?.message ? String(alert.message) : undefined,
+              details: alert?.details ? String(alert.details) : undefined,
+              linkLabel: alert?.linkLabel ? String(alert.linkLabel) : undefined,
+              linkUrl: alert?.linkUrl ? String(alert.linkUrl) : undefined,
+              isActive: Boolean(alert?.isActive ?? true),
+              discountRate: alert?.discountRate ? String(alert.discountRate) : undefined,
+            })).filter((a: PlaceAlert) => a.title);
+          }
+        } catch { alertsArr = []; }
+      }
+      
+      // Get fallback image based on category
+      const categoryId = b.categoryId || "";
+      const fallbackImage = SAMPLE_IMAGES[categoryId] || SAMPLE_IMAGES["massage"];
+      const mainImage = b.mainImage || fallbackImage;
+      
+      return {
+        id: `business-${b.id}`,
+        name: b.name || "",
+        category: categoryId,
+        subcategory: b.subcategoryId || "",
+        rating: 0,
+        reviews: "신규",
+        description: b.description || "",
+        address: b.address || "",
+        mapUrl: b.mapUrl || "",
+        phone: b.phone || undefined,
+        website: b.website || undefined,
+        hours: hoursStr || undefined,
+        menu: menuItems.length > 0 ? menuItems : undefined,
+        kakaoUrl: b.kakaoUrl || undefined,
+        images: [mainImage],
+        galleryImages: galleryArr.length > 0 ? galleryArr : undefined,
+        services: servicesArr.length > 0 ? servicesArr : undefined,
+        alerts: alertsArr.length > 0 ? alertsArr : undefined,
+        menuTitle: b.menuTitle || undefined,
+        latitude: b.latitude || undefined,
+        longitude: b.longitude || undefined,
+      };
+    });
+    
+    // Featured businesses first, then static places, then regular businesses
+    const featuredBusinesses = businessPlaces.filter((_, i) => registrations[i]?.isFeatured);
+    const regularBusinesses = businessPlaces.filter((_, i) => !registrations[i]?.isFeatured);
+    
+    return [...featuredBusinesses, ...staticPlaces, ...regularBusinesses];
+  }, [staticPlaces, approvedBusinesses]);
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);

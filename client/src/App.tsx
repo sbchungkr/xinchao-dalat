@@ -51,6 +51,7 @@ const Community = lazy(() => import("@/pages/community"));
 const BusinessInquiry = lazy(() => import("@/pages/business-inquiry"));
 const Itinerary = lazy(() => import("@/pages/itinerary"));
 const Login = lazy(() => import("@/pages/login"));
+const MyBusiness = lazy(() => import("@/pages/my-business"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 const AdminDashboard = lazy(() => import("@/pages/admin/dashboard"));
@@ -62,6 +63,7 @@ const AdminPremiumGuides = lazy(() => import("@/pages/admin/premium-guides"));
 const AdminPremiumContent = lazy(() => import("@/pages/admin/premium-content"));
 const AdminPayments = lazy(() => import("@/pages/admin/payments"));
 const AdminAnalytics = lazy(() => import("@/pages/admin/analytics"));
+const AdminBusinessApprovals = lazy(() => import("@/pages/admin/business-approvals"));
 
 function Routes() {
   return (
@@ -89,6 +91,7 @@ function Routes() {
         <Route path="/business-inquiry" component={BusinessInquiry} />
         <Route path="/itinerary" component={Itinerary} />
         <Route path="/login" component={Login} />
+        <Route path="/my-business" component={MyBusiness} />
         <Route path="/admin">
           {() => (
             <AdminGuard>
@@ -149,6 +152,13 @@ function Routes() {
           {() => (
             <AdminGuard>
               <AdminAnalytics />
+            </AdminGuard>
+          )}
+        </Route>
+        <Route path="/admin/business-approvals">
+          {() => (
+            <AdminGuard>
+              <AdminBusinessApprovals />
             </AdminGuard>
           )}
         </Route>

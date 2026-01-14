@@ -141,10 +141,10 @@ export default function TravelTips() {
             const sectionImage = SECTION_IMAGES[section.id] || etcImage;
 
             return (
-              <button
+              <div
                 key={section.id}
                 onClick={() => toggleSection(section.id)}
-                className={`bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left ${expandedSection === section.id ? 'ring-2' : ''}`}
+                className={`bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left cursor-pointer ${expandedSection === section.id ? 'ring-2' : ''}`}
                 style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
                 data-testid={`section-card-${section.id}`}
               >
@@ -174,7 +174,7 @@ export default function TravelTips() {
                     </h3>
                   </div>
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>

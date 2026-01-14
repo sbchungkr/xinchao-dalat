@@ -2020,5 +2020,363 @@ export async function registerRoutes(
     }
   });
 
+  // ============================================
+  // Business Registration API (업소 소유자용)
+  // ============================================
+
+  // Get my business registrations (업소 소유자가 자신의 업소 목록 조회)
+  app.get("/api/my-businesses", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user!.id;
+      const registrations = await storage.getBusinessRegistrationsByUserId(userId);
+      res.json(registrations);
+    } catch (error) {
+      console.error("Failed to fetch my businesses:", error);
+      res.status(500).json({ error: "Failed to fetch businesses" });
+    }
+  });
+
+  // Get single business registration detail
+  app.get("/api/my-businesses/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const registration = await storage.getBusinessRegistration(req.params.id);
+      if (!registration) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      if (registration.userId !== req.user!.id && req.user!.role !== "admin") {
+        return res.status(403).json({ error: "Not authorized" });
+      }
+      res.json(registration);
+    } catch (error) {
+      console.error("Failed to fetch business:", error);
+      res.status(500).json({ error: "Failed to fetch business" });
+    }
+  });
+
+  // Create business registration (업소 등록 요청)
+  app.post("/api/my-businesses", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user!.id;
+      const {
+        name, categoryId, subcategoryId, description,
+        mainImage, galleryImages, services,
+        menuTitle, menuItems,
+        phone, kakaoUrl, website,
+        address, mapUrl, latitude, longitude,
+        businessHours, alerts
+      } = req.body;
+
+      if (!name || !categoryId) {
+        return res.status(400).json({ error: "업소 이름과 카테고리는 필수입니다" });
+      }
+
+      // Validate description length (200자)
+      if (description && description.length > 200) {
+        return res.status(400).json({ error: "업소 설명은 200자를 초과할 수 없습니다" });
+      }
+
+      // Validate services (최대 8개, 각 10자)
+      if (services && services.length > 8) {
+        return res.status(400).json({ error: "서비스 배지는 최대 8개까지 등록 가능합니다" });
+      }
+      if (services && services.some((s: string) => s.length > 10)) {
+        return res.status(400).json({ error: "서비스 배지는 각 10자 이내로 작성해주세요" });
+      }
+
+      // Validate menu items (최대 5개)
+      if (menuItems && menuItems.length > 5) {
+        return res.status(400).json({ error: "메뉴 항목은 최대 5개까지 등록 가능합니다" });
+      }
+
+      // Validate gallery images (최대 4장)
+      if (galleryImages && galleryImages.length > 4) {
+        return res.status(400).json({ error: "업소 사진은 최대 4장까지 업로드 가능합니다" });
+      }
+
+      const registration = await storage.createBusinessRegistration({
+        userId,
+        name,
+        categoryId,
+        subcategoryId: subcategoryId || null,
+        description: description || null,
+        mainImage: mainImage || null,
+        galleryImages: galleryImages || null,
+        services: services || null,
+        menuTitle: menuTitle || null,
+        menuItems: menuItems || null,
+        phone: phone || null,
+        kakaoUrl: kakaoUrl || null,
+        website: website || null,
+        address: address || null,
+        mapUrl: mapUrl || null,
+        latitude: latitude || null,
+        longitude: longitude || null,
+        businessHours: businessHours || null,
+        alerts: alerts || null,
+        status: "pending",
+        isActive: true,
+        isFeatured: false,
+        order: 0,
+      });
+
+      res.status(201).json(registration);
+    } catch (error) {
+      console.error("Failed to create business registration:", error);
+      res.status(500).json({ error: "Failed to create business registration" });
+    }
+  });
+
+  // Update business registration (업소 정보 수정)
+  app.patch("/api/my-businesses/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const registration = await storage.getBusinessRegistration(req.params.id);
+      if (!registration) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      if (registration.userId !== req.user!.id) {
+        return res.status(403).json({ error: "Not authorized" });
+      }
+
+      const {
+        name, categoryId, subcategoryId, description,
+        mainImage, galleryImages, services,
+        menuTitle, menuItems,
+        phone, kakaoUrl, website,
+        address, mapUrl, latitude, longitude,
+        businessHours, alerts
+      } = req.body;
+
+      // Validate description length
+      if (description && description.length > 200) {
+        return res.status(400).json({ error: "업소 설명은 200자를 초과할 수 없습니다" });
+      }
+
+      // Validate services
+      if (services && services.length > 8) {
+        return res.status(400).json({ error: "서비스 배지는 최대 8개까지 등록 가능합니다" });
+      }
+
+      // Validate menu items
+      if (menuItems && menuItems.length > 5) {
+        return res.status(400).json({ error: "메뉴 항목은 최대 5개까지 등록 가능합니다" });
+      }
+
+      // Validate gallery images
+      if (galleryImages && galleryImages.length > 4) {
+        return res.status(400).json({ error: "업소 사진은 최대 4장까지 업로드 가능합니다" });
+      }
+
+      const updateData: Record<string, any> = {};
+      if (name !== undefined) updateData.name = name;
+      if (categoryId !== undefined) updateData.categoryId = categoryId;
+      if (subcategoryId !== undefined) updateData.subcategoryId = subcategoryId;
+      if (description !== undefined) updateData.description = description;
+      if (mainImage !== undefined) updateData.mainImage = mainImage;
+      if (galleryImages !== undefined) updateData.galleryImages = galleryImages;
+      if (services !== undefined) updateData.services = services;
+      if (menuTitle !== undefined) updateData.menuTitle = menuTitle;
+      if (menuItems !== undefined) updateData.menuItems = menuItems;
+      if (phone !== undefined) updateData.phone = phone;
+      if (kakaoUrl !== undefined) updateData.kakaoUrl = kakaoUrl;
+      if (website !== undefined) updateData.website = website;
+      if (address !== undefined) updateData.address = address;
+      if (mapUrl !== undefined) updateData.mapUrl = mapUrl;
+      if (latitude !== undefined) updateData.latitude = latitude;
+      if (longitude !== undefined) updateData.longitude = longitude;
+      if (businessHours !== undefined) updateData.businessHours = businessHours;
+      if (alerts !== undefined) updateData.alerts = alerts;
+
+      const updated = await storage.updateBusinessRegistration(req.params.id, updateData);
+      res.json(updated);
+    } catch (error) {
+      console.error("Failed to update business:", error);
+      res.status(500).json({ error: "Failed to update business" });
+    }
+  });
+
+  // Delete business registration (업소 삭제 - 본인만)
+  app.delete("/api/my-businesses/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const registration = await storage.getBusinessRegistration(req.params.id);
+      if (!registration) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      if (registration.userId !== req.user!.id && req.user!.role !== "admin") {
+        return res.status(403).json({ error: "Not authorized" });
+      }
+      
+      await storage.deleteBusinessRegistration(req.params.id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete business:", error);
+      res.status(500).json({ error: "Failed to delete business" });
+    }
+  });
+
+  // ============================================
+  // Business Registration Admin API (관리자용)
+  // ============================================
+
+  // Get all business registrations (admin)
+  app.get("/api/admin/business-registrations", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { status, categoryId, page, limit } = req.query;
+      const result = await storage.getBusinessRegistrations({
+        status: status as string,
+        categoryId: categoryId as string,
+        page: page ? parseInt(page as string) : 1,
+        limit: limit ? parseInt(limit as string) : 20,
+      });
+      res.json(result);
+    } catch (error) {
+      console.error("Failed to fetch business registrations:", error);
+      res.status(500).json({ error: "Failed to fetch business registrations" });
+    }
+  });
+
+  // Get pending business registrations count (admin)
+  app.get("/api/admin/business-registrations/pending-count", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const result = await storage.getBusinessRegistrations({ status: "pending" });
+      res.json({ count: result.total });
+    } catch (error) {
+      console.error("Failed to fetch pending count:", error);
+      res.status(500).json({ error: "Failed to fetch pending count" });
+    }
+  });
+
+  // Approve business registration (admin)
+  app.post("/api/admin/business-registrations/:id/approve", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const adminId = req.user!.id;
+      const registration = await storage.approveBusinessRegistration(req.params.id, adminId);
+      if (!registration) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      
+      // Update user role to 'business' if not already
+      const user = await storage.getUser(registration.userId);
+      if (user && user.role === "general") {
+        await storage.updateUser(registration.userId, { role: "business" });
+      }
+      
+      res.json({ success: true, registration });
+    } catch (error: any) {
+      console.error("Failed to approve business:", error);
+      if (error.message?.includes("Cannot approve")) {
+        return res.status(400).json({ error: error.message });
+      }
+      res.status(500).json({ error: "Failed to approve business" });
+    }
+  });
+
+  // Reject business registration (admin)
+  app.post("/api/admin/business-registrations/:id/reject", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const adminId = req.user!.id;
+      const { reason } = req.body;
+      if (!reason) {
+        return res.status(400).json({ error: "거절 사유를 입력해주세요" });
+      }
+      
+      const registration = await storage.rejectBusinessRegistration(req.params.id, adminId, reason);
+      if (!registration) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      res.json({ success: true, registration });
+    } catch (error: any) {
+      console.error("Failed to reject business:", error);
+      if (error.message?.includes("Cannot reject")) {
+        return res.status(400).json({ error: error.message });
+      }
+      res.status(500).json({ error: "Failed to reject business" });
+    }
+  });
+
+  // Toggle business featured status (admin)
+  app.patch("/api/admin/business-registrations/:id/featured", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { isFeatured } = req.body;
+      const updated = await storage.updateBusinessRegistration(req.params.id, { isFeatured });
+      if (!updated) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      res.json({ success: true, registration: updated });
+    } catch (error) {
+      console.error("Failed to toggle featured:", error);
+      res.status(500).json({ error: "Failed to toggle featured status" });
+    }
+  });
+
+  // Update business order (admin)
+  app.patch("/api/admin/business-registrations/:id/order", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { order } = req.body;
+      const updated = await storage.updateBusinessRegistration(req.params.id, { order });
+      if (!updated) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      res.json({ success: true, registration: updated });
+    } catch (error) {
+      console.error("Failed to update order:", error);
+      res.status(500).json({ error: "Failed to update order" });
+    }
+  });
+
+  // Toggle business active status (admin)
+  app.patch("/api/admin/business-registrations/:id/active", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { isActive } = req.body;
+      const updated = await storage.updateBusinessRegistration(req.params.id, { isActive });
+      if (!updated) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      res.json({ success: true, registration: updated });
+    } catch (error) {
+      console.error("Failed to toggle active status:", error);
+      res.status(500).json({ error: "Failed to toggle active status" });
+    }
+  });
+
+  // ============================================
+  // Public API for approved businesses
+  // ============================================
+
+  // Get approved businesses (public - for places page)
+  app.get("/api/businesses", async (req, res) => {
+    try {
+      const { categoryId, subcategoryId, featured, page, limit } = req.query;
+      const result = await storage.getApprovedBusinesses({
+        categoryId: categoryId as string,
+        subcategoryId: subcategoryId as string,
+        isFeatured: featured === "true" ? true : undefined,
+        page: page ? parseInt(page as string) : 1,
+        limit: limit ? parseInt(limit as string) : 50,
+      });
+      res.json(result);
+    } catch (error) {
+      console.error("Failed to fetch businesses:", error);
+      res.status(500).json({ error: "Failed to fetch businesses" });
+    }
+  });
+
+  // Get single approved business (public)
+  app.get("/api/businesses/:id", async (req, res) => {
+    try {
+      const registration = await storage.getBusinessRegistration(req.params.id);
+      if (!registration || registration.status !== "approved" || !registration.isActive) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      
+      // Increment view count
+      await storage.incrementBusinessViewCount(req.params.id);
+      
+      res.json(registration);
+    } catch (error) {
+      console.error("Failed to fetch business:", error);
+      res.status(500).json({ error: "Failed to fetch business" });
+    }
+  });
+
   return httpServer;
 }

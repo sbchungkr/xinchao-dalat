@@ -14,7 +14,8 @@ import {
   ChevronLeft,
   LogOut,
   Menu,
-  X
+  X,
+  Store
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,7 @@ const menuItems = [
   { path: "/admin", icon: LayoutDashboard, label: "대시보드", exact: true },
   { path: "/admin/users", icon: Users, label: "사용자 관리" },
   { path: "/admin/businesses", icon: Building2, label: "비즈니스 관리" },
+  { path: "/admin/business-approvals", icon: Store, label: "업소 등록 승인" },
   { path: "/admin/exchanges", icon: Coins, label: "환전소 관리" },
   { path: "/admin/content", icon: FileEdit, label: "콘텐츠 에디터" },
   { path: "/admin/premium-guides", icon: BookOpen, label: "프리미엄 가이드" },

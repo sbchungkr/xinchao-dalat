@@ -1,4 +1,4 @@
-import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, LogOut, ChevronRight, Shield } from "lucide-react";
+import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, LogOut, ChevronRight, Shield, Store } from "lucide-react";
 import { Link } from "wouter";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -85,6 +85,19 @@ export default function Settings() {
                   </button>
                 </Link>
               )}
+
+              <Link href="/my-business">
+                <button
+                  className="w-full flex items-center justify-between py-3 px-4 rounded-xl bg-[#F5F5F5] dark:bg-[#353739] text-[#1A1A1A] dark:text-[#ECEDEE] font-medium hover-elevate"
+                  data-testid="button-my-business"
+                >
+                  <div className="flex items-center gap-2">
+                    <Store className="w-5 h-5" />
+                    내 업소 관리
+                  </div>
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </Link>
               
               <button
                 onClick={() => logout()}

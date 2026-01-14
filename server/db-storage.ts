@@ -5,7 +5,7 @@ import {
   analyticsEvents, dailyTrafficStats, placeStats, 
   payments, subscriptions, couponUsages,
   destinations, restaurants, accommodations, exchangeRates, businessInquiries,
-  premiumGuides,
+  premiumGuides, businessRegistrations,
   type User, type InsertUser,
   type Session, type InsertSession,
   type BusinessProfile, type InsertBusinessProfile,
@@ -22,6 +22,7 @@ import {
   type ExchangeRate, type InsertExchangeRate,
   type BusinessInquiry, type InsertBusinessInquiry,
   type PremiumGuide, type InsertPremiumGuide,
+  type BusinessRegistration, type InsertBusinessRegistration,
 } from "@shared/schema";
 import type { IStorage } from "./storage";
 
@@ -647,5 +648,167 @@ export class DatabaseStorage implements IStorage {
     await db.update(premiumGuides)
       .set({ viewCount: sql`${premiumGuides.viewCount} + 1` })
       .where(eq(premiumGuides.id, id));
+  }
+
+  // Business Registration CRUD methods
+  async getBusinessRegistrations(options: { 
+    userId?: string; 
+    status?: string; 
+    categoryId?: string;
+    page?: number; 
+    limit?: number 
+  }): Promise<{ registrations: BusinessRegistration[]; total: number }> {
+    const { userId, status, categoryId, page = 1, limit = 20 } = options;
+    
+    const conditions = [];
+    
+    if (userId) {
+      conditions.push(eq(businessRegistrations.userId, userId));
+    }
+    if (status && status !== "all") {
+      conditions.push(eq(businessRegistrations.status, status));
+    }
+    if (categoryId) {
+      conditions.push(eq(businessRegistrations.categoryId, categoryId));
+    }
+    
+    const offset = (page - 1) * limit;
+    
+    let total = 0;
+    let registrationList: BusinessRegistration[] = [];
+    
+    if (conditions.length > 0) {
+      const whereClause = and(...conditions);
+      const [countResult] = await db.select({ count: count() }).from(businessRegistrations).where(whereClause);
+      total = countResult?.count || 0;
+      registrationList = await db.select().from(businessRegistrations)
+        .where(whereClause)
+        .orderBy(desc(businessRegistrations.createdAt))
+        .limit(limit)
+        .offset(offset);
+    } else {
+      const [countResult] = await db.select({ count: count() }).from(businessRegistrations);
+      total = countResult?.count || 0;
+      registrationList = await db.select().from(businessRegistrations)
+        .orderBy(desc(businessRegistrations.createdAt))
+        .limit(limit)
+        .offset(offset);
+    }
+    
+    return { registrations: registrationList, total };
+  }
+
+  async getBusinessRegistration(id: string): Promise<BusinessRegistration | undefined> {
+    const [registration] = await db.select().from(businessRegistrations).where(eq(businessRegistrations.id, id));
+    return registration;
+  }
+
+  async getBusinessRegistrationsByUserId(userId: string): Promise<BusinessRegistration[]> {
+    return await db.select().from(businessRegistrations)
+      .where(eq(businessRegistrations.userId, userId))
+      .orderBy(desc(businessRegistrations.createdAt));
+  }
+
+  async getApprovedBusinesses(options: {
+    categoryId?: string;
+    subcategoryId?: string;
+    isFeatured?: boolean;
+    page?: number;
+    limit?: number;
+  }): Promise<{ businesses: BusinessRegistration[]; total: number }> {
+    const { categoryId, subcategoryId, isFeatured, page = 1, limit = 20 } = options;
+    
+    const conditions = [
+      eq(businessRegistrations.status, "approved"),
+      eq(businessRegistrations.isActive, true)
+    ];
+    
+    if (categoryId) {
+      conditions.push(eq(businessRegistrations.categoryId, categoryId));
+    }
+    if (subcategoryId) {
+      conditions.push(eq(businessRegistrations.subcategoryId, subcategoryId));
+    }
+    if (isFeatured !== undefined) {
+      conditions.push(eq(businessRegistrations.isFeatured, isFeatured));
+    }
+    
+    const offset = (page - 1) * limit;
+    const whereClause = and(...conditions);
+    
+    const [countResult] = await db.select({ count: count() }).from(businessRegistrations).where(whereClause);
+    const total = countResult?.count || 0;
+    
+    const businesses = await db.select().from(businessRegistrations)
+      .where(whereClause)
+      .orderBy(asc(businessRegistrations.order), desc(businessRegistrations.createdAt))
+      .limit(limit)
+      .offset(offset);
+    
+    return { businesses, total };
+  }
+
+  async createBusinessRegistration(data: InsertBusinessRegistration): Promise<BusinessRegistration> {
+    const [created] = await db.insert(businessRegistrations).values(data).returning();
+    return created;
+  }
+
+  async updateBusinessRegistration(id: string, data: Partial<InsertBusinessRegistration>): Promise<BusinessRegistration | undefined> {
+    const [updated] = await db.update(businessRegistrations)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(businessRegistrations.id, id))
+      .returning();
+    return updated;
+  }
+
+  async approveBusinessRegistration(id: string, adminId: string): Promise<BusinessRegistration | undefined> {
+    // State transition enforcement: only pending registrations can be approved
+    const [existing] = await db.select().from(businessRegistrations).where(eq(businessRegistrations.id, id));
+    if (!existing) return undefined;
+    if (existing.status !== "pending") {
+      throw new Error(`Cannot approve: current status is '${existing.status}', only 'pending' can be approved`);
+    }
+    
+    const [updated] = await db.update(businessRegistrations)
+      .set({ 
+        status: "approved", 
+        approvedAt: new Date(), 
+        approvedBy: adminId,
+        updatedAt: new Date() 
+      })
+      .where(eq(businessRegistrations.id, id))
+      .returning();
+    return updated;
+  }
+
+  async rejectBusinessRegistration(id: string, adminId: string, reason: string): Promise<BusinessRegistration | undefined> {
+    // State transition enforcement: only pending registrations can be rejected
+    const [existing] = await db.select().from(businessRegistrations).where(eq(businessRegistrations.id, id));
+    if (!existing) return undefined;
+    if (existing.status !== "pending") {
+      throw new Error(`Cannot reject: current status is '${existing.status}', only 'pending' can be rejected`);
+    }
+    
+    const [updated] = await db.update(businessRegistrations)
+      .set({ 
+        status: "rejected", 
+        rejectionReason: reason,
+        approvedBy: adminId,
+        updatedAt: new Date() 
+      })
+      .where(eq(businessRegistrations.id, id))
+      .returning();
+    return updated;
+  }
+
+  async deleteBusinessRegistration(id: string): Promise<boolean> {
+    const result = await db.delete(businessRegistrations).where(eq(businessRegistrations.id, id)).returning();
+    return result.length > 0;
+  }
+
+  async incrementBusinessViewCount(id: string): Promise<void> {
+    await db.update(businessRegistrations)
+      .set({ viewCount: sql`${businessRegistrations.viewCount} + 1` })
+      .where(eq(businessRegistrations.id, id));
   }
 }
