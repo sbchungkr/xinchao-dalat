@@ -29,6 +29,7 @@ export const users = pgTable("users", {
   // Role and Tier
   role: text("role").notNull().default("general"),
   tier: text("tier").notNull().default("free"),
+  status: text("status").notNull().default("active"),
   
   // Subscription
   subscriptionStatus: text("subscription_status").default("none"),
@@ -54,10 +55,21 @@ export const sessions = pgTable("sessions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").notNull(),
   token: text("token").notNull().unique(),
+  refreshToken: text("refresh_token"),
   expiresAt: timestamp("expires_at").notNull(),
+  userAgent: text("user_agent"),
+  ipAddress: text("ip_address"),
+  country: text("country"),
+  lastActiveAt: timestamp("last_active_at").defaultNow(),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+export const insertSessionSchema = createInsertSchema(sessions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertSession = z.infer<typeof insertSessionSchema>;
 export type Session = typeof sessions.$inferSelect;
 
 // Business Profiles for business owners
