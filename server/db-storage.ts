@@ -64,7 +64,7 @@ export class DatabaseStorage implements IStorage {
   async listUsers(options: { search?: string; role?: string; tier?: string; page?: number; limit?: number }): Promise<{ users: User[]; total: number }> {
     const { search, role, tier, page = 1, limit = 10 } = options;
     
-    let conditions = [];
+    const conditions = [];
     
     if (search) {
       conditions.push(or(
@@ -81,17 +81,28 @@ export class DatabaseStorage implements IStorage {
       conditions.push(eq(users.tier, tier));
     }
     
-    const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
-    
-    const [countResult] = await db.select({ count: count() }).from(users).where(whereClause);
-    const total = countResult?.count || 0;
-    
     const offset = (page - 1) * limit;
-    const userList = await db.select().from(users)
-      .where(whereClause)
-      .orderBy(desc(users.createdAt))
-      .limit(limit)
-      .offset(offset);
+    
+    let total = 0;
+    let userList: User[] = [];
+    
+    if (conditions.length > 0) {
+      const whereClause = and(...conditions);
+      const [countResult] = await db.select({ count: count() }).from(users).where(whereClause);
+      total = countResult?.count || 0;
+      userList = await db.select().from(users)
+        .where(whereClause)
+        .orderBy(desc(users.createdAt))
+        .limit(limit)
+        .offset(offset);
+    } else {
+      const [countResult] = await db.select({ count: count() }).from(users);
+      total = countResult?.count || 0;
+      userList = await db.select().from(users)
+        .orderBy(desc(users.createdAt))
+        .limit(limit)
+        .offset(offset);
+    }
     
     return { users: userList, total };
   }
