@@ -47,6 +47,14 @@ export async function registerRoutes(
   // Get current user
   app.get("/api/auth/user", getCurrentUser);
   
+  // Get current user (alias for compatibility)
+  app.get("/api/auth/me", (req: AuthenticatedRequest, res) => {
+    if (!req.user) {
+      return res.status(401).json({ error: "Not authenticated" });
+    }
+    res.json(req.user);
+  });
+  
   // Logout
   app.post("/api/auth/logout", logout);
   
