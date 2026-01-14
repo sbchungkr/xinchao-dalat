@@ -39,6 +39,7 @@ import Itinerary from "@/pages/itinerary";
 import Login from "@/pages/login";
 import NotFound from "@/pages/not-found";
 import AdminDashboard from "@/pages/admin/dashboard";
+import AdminUsers from "@/pages/admin/users";
 import { AdminGuard } from "@/components/admin-guard";
 
 function Routes() {
@@ -69,6 +70,13 @@ function Routes() {
         {() => (
           <AdminGuard>
             <AdminDashboard />
+          </AdminGuard>
+        )}
+      </Route>
+      <Route path="/admin/users">
+        {() => (
+          <AdminGuard>
+            <AdminUsers />
           </AdminGuard>
         )}
       </Route>

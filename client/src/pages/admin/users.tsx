@@ -1,0 +1,407 @@
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import AdminLayout from "./admin-layout";
+import { 
+  Search, 
+  Filter, 
+  MoreVertical,
+  Shield,
+  Crown,
+  User as UserIcon,
+  Mail,
+  Calendar,
+  ChevronLeft,
+  ChevronRight
+} from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
+
+interface User {
+  id: string;
+  email: string | null;
+  displayName: string | null;
+  profileImage: string | null;
+  providerType: string;
+  role: string;
+  tier: string;
+  status: string;
+  lastLoginAt: string | null;
+  createdAt: string;
+}
+
+interface UsersResponse {
+  users: User[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
+const roleOptions = [
+  { value: "general", label: "일반", color: "bg-gray-100 text-gray-700" },
+  { value: "business", label: "비즈니스", color: "bg-blue-100 text-blue-700" },
+  { value: "exchange", label: "환전소", color: "bg-green-100 text-green-700" },
+  { value: "subadmin", label: "부관리자", color: "bg-purple-100 text-purple-700" },
+  { value: "admin", label: "관리자", color: "bg-red-100 text-red-700" },
+];
+
+const tierOptions = [
+  { value: "guest", label: "게스트", color: "bg-gray-100 text-gray-700" },
+  { value: "free", label: "무료", color: "bg-blue-100 text-blue-700" },
+  { value: "premium", label: "프리미엄", color: "bg-yellow-100 text-yellow-700" },
+];
+
+function getRoleBadge(role: string) {
+  const option = roleOptions.find(r => r.value === role);
+  return option || { value: role, label: role, color: "bg-gray-100 text-gray-700" };
+}
+
+function getTierBadge(tier: string) {
+  const option = tierOptions.find(t => t.value === tier);
+  return option || { value: tier, label: tier, color: "bg-gray-100 text-gray-700" };
+}
+
+function formatDate(dateString: string | null) {
+  if (!dateString) return "-";
+  return new Date(dateString).toLocaleDateString("ko-KR", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+export default function AdminUsers() {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  const [search, setSearch] = useState("");
+  const [roleFilter, setRoleFilter] = useState<string>("all");
+  const [tierFilter, setTierFilter] = useState<string>("all");
+  const [page, setPage] = useState(1);
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [editRole, setEditRole] = useState("");
+  const [editTier, setEditTier] = useState("");
+
+  const { data, isLoading } = useQuery<UsersResponse>({
+    queryKey: ["/api/admin/users", { search, role: roleFilter, tier: tierFilter, page }],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      if (search) params.set("search", search);
+      if (roleFilter !== "all") params.set("role", roleFilter);
+      if (tierFilter !== "all") params.set("tier", tierFilter);
+      params.set("page", String(page));
+      params.set("limit", "10");
+      
+      const response = await fetch(`/api/admin/users?${params}`, { credentials: "include" });
+      if (!response.ok) {
+        return { users: [], total: 0, page: 1, limit: 10 };
+      }
+      return response.json();
+    },
+  });
+
+  const updateUserMutation = useMutation({
+    mutationFn: async ({ userId, role, tier }: { userId: string; role: string; tier: string }) => {
+      const response = await fetch(`/api/admin/users/${userId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ role, tier }),
+      });
+      if (!response.ok) throw new Error("Failed to update user");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
+      toast({ title: "사용자 정보가 업데이트되었습니다." });
+      setEditDialogOpen(false);
+      setSelectedUser(null);
+    },
+    onError: () => {
+      toast({ title: "업데이트 실패", description: "다시 시도해주세요.", variant: "destructive" });
+    },
+  });
+
+  const handleEditUser = (user: User) => {
+    setSelectedUser(user);
+    setEditRole(user.role);
+    setEditTier(user.tier);
+    setEditDialogOpen(true);
+  };
+
+  const handleSaveUser = () => {
+    if (!selectedUser) return;
+    updateUserMutation.mutate({
+      userId: selectedUser.id,
+      role: editRole,
+      tier: editTier,
+    });
+  };
+
+  const users = data?.users || [];
+  const total = data?.total || 0;
+  const totalPages = Math.ceil(total / 10);
+
+  return (
+    <AdminLayout>
+      <div className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">사용자 관리</h1>
+            <p className="text-[#64748B] dark:text-[#94A3B8] mt-1">
+              총 {total}명의 사용자
+            </p>
+          </div>
+        </div>
+
+        <Card className="p-4 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
+          <div className="flex flex-col sm:flex-row gap-4">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" />
+              <Input
+                placeholder="이메일 또는 이름으로 검색..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="pl-10 bg-[#F8FAFC] dark:bg-[#0F172A] border-[#E2E8F0] dark:border-[#334155]"
+                data-testid="input-user-search"
+              />
+            </div>
+            <div className="flex gap-2">
+              <Select value={roleFilter} onValueChange={setRoleFilter}>
+                <SelectTrigger className="w-[130px] bg-[#F8FAFC] dark:bg-[#0F172A]" data-testid="select-role-filter">
+                  <Filter className="w-4 h-4 mr-2" />
+                  <SelectValue placeholder="역할" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">모든 역할</SelectItem>
+                  {roleOptions.map((role) => (
+                    <SelectItem key={role.value} value={role.value}>{role.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select value={tierFilter} onValueChange={setTierFilter}>
+                <SelectTrigger className="w-[130px] bg-[#F8FAFC] dark:bg-[#0F172A]" data-testid="select-tier-filter">
+                  <Crown className="w-4 h-4 mr-2" />
+                  <SelectValue placeholder="등급" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">모든 등급</SelectItem>
+                  {tierOptions.map((tier) => (
+                    <SelectItem key={tier.value} value={tier.value}>{tier.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </Card>
+
+        <Card className="bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155] overflow-hidden">
+          {isLoading ? (
+            <div className="flex items-center justify-center py-12">
+              <div className="w-8 h-8 border-4 border-[#3B82F6] border-t-transparent rounded-full animate-spin" />
+            </div>
+          ) : users.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-12 text-[#64748B]">
+              <UserIcon className="w-12 h-12 mb-4 opacity-50" />
+              <p>사용자가 없습니다</p>
+            </div>
+          ) : (
+            <>
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead className="bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#334155]">
+                    <tr>
+                      <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">사용자</th>
+                      <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">역할</th>
+                      <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">등급</th>
+                      <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">가입일</th>
+                      <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">마지막 로그인</th>
+                      <th className="text-right px-6 py-4 text-sm font-medium text-[#64748B]">작업</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {users.map((user) => {
+                      const roleBadge = getRoleBadge(user.role);
+                      const tierBadge = getTierBadge(user.tier);
+                      return (
+                        <tr 
+                          key={user.id} 
+                          className="border-b border-[#E2E8F0] dark:border-[#334155] last:border-0 hover:bg-[#F8FAFC] dark:hover:bg-[#0F172A]/50 transition-colors"
+                          data-testid={`row-user-${user.id}`}
+                        >
+                          <td className="px-6 py-4">
+                            <div className="flex items-center gap-3">
+                              <div className="w-10 h-10 rounded-full bg-[#E2E8F0] dark:bg-[#334155] flex items-center justify-center overflow-hidden">
+                                {user.profileImage ? (
+                                  <img src={user.profileImage} alt="" className="w-full h-full object-cover" />
+                                ) : (
+                                  <UserIcon className="w-5 h-5 text-[#64748B]" />
+                                )}
+                              </div>
+                              <div>
+                                <p className="font-medium text-[#0F172A] dark:text-white">
+                                  {user.displayName || "이름 없음"}
+                                </p>
+                                <p className="text-sm text-[#64748B]">{user.email || "-"}</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="px-6 py-4">
+                            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${roleBadge.color}`}>
+                              <Shield className="w-3 h-3" />
+                              {roleBadge.label}
+                            </span>
+                          </td>
+                          <td className="px-6 py-4">
+                            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${tierBadge.color}`}>
+                              <Crown className="w-3 h-3" />
+                              {tierBadge.label}
+                            </span>
+                          </td>
+                          <td className="px-6 py-4 text-sm text-[#64748B]">
+                            <div className="flex items-center gap-1">
+                              <Calendar className="w-4 h-4" />
+                              {formatDate(user.createdAt)}
+                            </div>
+                          </td>
+                          <td className="px-6 py-4 text-sm text-[#64748B]">
+                            {formatDate(user.lastLoginAt)}
+                          </td>
+                          <td className="px-6 py-4 text-right">
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="icon" data-testid={`button-user-menu-${user.id}`}>
+                                  <MoreVertical className="w-4 h-4" />
+                                </Button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end">
+                                <DropdownMenuLabel>작업</DropdownMenuLabel>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem onClick={() => handleEditUser(user)}>
+                                  역할/등급 수정
+                                </DropdownMenuItem>
+                                <DropdownMenuItem className="text-red-600">
+                                  비활성화
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              {totalPages > 1 && (
+                <div className="flex items-center justify-between px-6 py-4 border-t border-[#E2E8F0] dark:border-[#334155]">
+                  <p className="text-sm text-[#64748B]">
+                    {((page - 1) * 10) + 1} - {Math.min(page * 10, total)} / {total}명
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      disabled={page === 1}
+                      onClick={() => setPage(p => p - 1)}
+                      data-testid="button-prev-page"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </Button>
+                    <span className="text-sm text-[#64748B]">
+                      {page} / {totalPages}
+                    </span>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      disabled={page === totalPages}
+                      onClick={() => setPage(p => p + 1)}
+                      data-testid="button-next-page"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+        </Card>
+
+        <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+          <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle>사용자 정보 수정</DialogTitle>
+              <DialogDescription>
+                {selectedUser?.displayName || selectedUser?.email}의 역할과 등급을 수정합니다.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-[#0F172A] dark:text-white">역할</label>
+                <Select value={editRole} onValueChange={setEditRole}>
+                  <SelectTrigger data-testid="select-edit-role">
+                    <SelectValue placeholder="역할 선택" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {roleOptions.map((role) => (
+                      <SelectItem key={role.value} value={role.value}>{role.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-[#0F172A] dark:text-white">등급</label>
+                <Select value={editTier} onValueChange={setEditTier}>
+                  <SelectTrigger data-testid="select-edit-tier">
+                    <SelectValue placeholder="등급 선택" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {tierOptions.map((tier) => (
+                      <SelectItem key={tier.value} value={tier.value}>{tier.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setEditDialogOpen(false)}>
+                취소
+              </Button>
+              <Button 
+                onClick={handleSaveUser} 
+                disabled={updateUserMutation.isPending}
+                data-testid="button-save-user"
+              >
+                {updateUserMutation.isPending ? "저장 중..." : "저장"}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </div>
+    </AdminLayout>
+  );
+}
