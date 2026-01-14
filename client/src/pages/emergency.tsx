@@ -19,7 +19,7 @@ import emergencyCallImage from "@assets/generated_images/emergency_phone_simple_
 import passportImage from "@assets/generated_images/lost_passport_image.png";
 import theftImage from "@assets/generated_images/theft_prevention_image.png";
 import accidentImage from "@assets/generated_images/ambulance_with_red_cross.png";
-import hospitalImage from "@assets/generated_images/hospital_with_green_sign.png";
+import hospitalImage from "@assets/generated_images/hospital_green_cross_centered.png";
 import pharmacyImage from "@assets/generated_images/korean_pharmacy_image.png";
 import policeBgImage from "@assets/generated_images/black_white_police_car.png";
 import ambulanceBgImage from "@assets/generated_images/ambulance_background_image.png";
