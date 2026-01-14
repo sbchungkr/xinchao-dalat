@@ -219,8 +219,38 @@ export const KAKAO_CONFIG = {
     : "http://localhost:5000/api/auth/kakao/callback",
 };
 
+// OAuth state management for CSRF protection
+const pendingStates = new Map<string, { provider: string; createdAt: number }>();
+
+function generateState(provider: string): string {
+  const state = generateToken();
+  pendingStates.set(state, { provider, createdAt: Date.now() });
+  // Clean up old states (older than 10 minutes)
+  const tenMinutesAgo = Date.now() - 10 * 60 * 1000;
+  for (const [key, value] of pendingStates.entries()) {
+    if (value.createdAt < tenMinutesAgo) {
+      pendingStates.delete(key);
+    }
+  }
+  return state;
+}
+
+function validateState(state: string, provider: string): boolean {
+  const pending = pendingStates.get(state);
+  if (!pending) return false;
+  if (pending.provider !== provider) return false;
+  // Check if state is not expired (10 minutes)
+  if (Date.now() - pending.createdAt > 10 * 60 * 1000) {
+    pendingStates.delete(state);
+    return false;
+  }
+  pendingStates.delete(state);
+  return true;
+}
+
 // Google OAuth handlers
 export function googleAuthUrl(): string {
+  const state = generateState("google");
   const params = new URLSearchParams({
     client_id: GOOGLE_CONFIG.clientId,
     redirect_uri: GOOGLE_CONFIG.redirectUri,
@@ -228,6 +258,7 @@ export function googleAuthUrl(): string {
     scope: "openid email profile",
     access_type: "offline",
     prompt: "consent",
+    state,
   });
   
   return `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
@@ -235,10 +266,16 @@ export function googleAuthUrl(): string {
 
 export async function handleGoogleCallback(
   code: string,
+  state: string | undefined,
   req: Request,
   res: Response
 ): Promise<void> {
   try {
+    // Validate state for CSRF protection
+    if (!state || !validateState(state, "google")) {
+      return res.redirect("/login?error=invalid_state");
+    }
+    
     // Exchange code for tokens
     const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
@@ -320,10 +357,12 @@ export function kakaoAuthUrl(): string {
     return "#"; // Not configured
   }
   
+  const state = generateState("kakao");
   const params = new URLSearchParams({
     client_id: KAKAO_CONFIG.clientId,
     redirect_uri: KAKAO_CONFIG.redirectUri,
     response_type: "code",
+    state,
   });
   
   return `https://kauth.kakao.com/oauth/authorize?${params.toString()}`;
@@ -331,10 +370,16 @@ export function kakaoAuthUrl(): string {
 
 export async function handleKakaoCallback(
   code: string,
+  state: string | undefined,
   req: Request,
   res: Response
 ): Promise<void> {
   try {
+    // Validate state for CSRF protection
+    if (!state || !validateState(state, "kakao")) {
+      return res.redirect("/login?error=invalid_state");
+    }
+    
     if (!KAKAO_CONFIG.clientId || !KAKAO_CONFIG.clientSecret) {
       throw new Error("Kakao OAuth not configured");
     }
