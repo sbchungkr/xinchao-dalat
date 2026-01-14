@@ -440,11 +440,12 @@ export default function MyBusiness() {
           </DialogHeader>
 
           <Tabs value={currentTab} onValueChange={setCurrentTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-4">
+            <TabsList className="grid w-full grid-cols-5">
               <TabsTrigger value="basic" data-testid="tab-basic">기본정보</TabsTrigger>
               <TabsTrigger value="menu" data-testid="tab-menu">메뉴/서비스</TabsTrigger>
               <TabsTrigger value="contact" data-testid="tab-contact">연락처</TabsTrigger>
               <TabsTrigger value="hours" data-testid="tab-hours">영업시간</TabsTrigger>
+              <TabsTrigger value="alerts" data-testid="tab-alerts">알림</TabsTrigger>
             </TabsList>
 
             <TabsContent value="basic" className="space-y-4 mt-4">
@@ -521,6 +522,75 @@ export default function MyBusiness() {
                   data-testid="input-main-image"
                 />
               </div>
+
+              <div>
+                <Label>갤러리 이미지 (최대 4장)</Label>
+                <p className="text-xs text-[#64748B] mb-2">업소 상세페이지에 표시될 추가 이미지입니다.</p>
+                <div className="grid grid-cols-2 gap-2 mb-2">
+                  {formData.galleryImages.map((url, index) => (
+                    <div key={index} className="relative aspect-video bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
+                      {url ? (
+                        <>
+                          <img src={url} alt={`갤러리 ${index + 1}`} className="w-full h-full object-cover" />
+                          <button 
+                            type="button"
+                            onClick={() => {
+                              const newImages = formData.galleryImages.filter((_, i) => i !== index);
+                              setFormData({ ...formData, galleryImages: newImages });
+                            }}
+                            className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1"
+                            data-testid={`button-remove-gallery-${index}`}
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        </>
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <ImageIcon className="w-8 h-8 text-[#64748B]" />
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                {formData.galleryImages.length < 4 && (
+                  <div className="flex gap-2">
+                    <Input 
+                      placeholder="이미지 URL을 입력하세요"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          const input = e.target as HTMLInputElement;
+                          if (input.value.trim() && formData.galleryImages.length < 4) {
+                            setFormData({ 
+                              ...formData, 
+                              galleryImages: [...formData.galleryImages, input.value.trim()] 
+                            });
+                            input.value = "";
+                          }
+                        }
+                      }}
+                      data-testid="input-gallery-url"
+                    />
+                    <Button 
+                      type="button" 
+                      variant="outline"
+                      onClick={(e) => {
+                        const input = (e.target as HTMLButtonElement).previousElementSibling as HTMLInputElement;
+                        if (input?.value?.trim() && formData.galleryImages.length < 4) {
+                          setFormData({ 
+                            ...formData, 
+                            galleryImages: [...formData.galleryImages, input.value.trim()] 
+                          });
+                          input.value = "";
+                        }
+                      }}
+                      data-testid="button-add-gallery"
+                    >
+                      추가
+                    </Button>
+                  </div>
+                )}
+              </div>
             </TabsContent>
 
             <TabsContent value="menu" className="space-y-4 mt-4">
@@ -565,7 +635,7 @@ export default function MyBusiness() {
                 <Label>메뉴 항목 (최대 5개)</Label>
                 <div className="space-y-2">
                   {formData.menuItems.map((item, index) => (
-                    <div key={index} className="flex gap-2">
+                    <div key={index} className="flex gap-2 items-center">
                       <Input 
                         value={item.name}
                         onChange={(e) => updateMenuItem(index, "name", e.target.value)}
@@ -573,13 +643,18 @@ export default function MyBusiness() {
                         className="flex-1"
                         data-testid={`input-menu-name-${index}`}
                       />
-                      <Input 
-                        value={item.price}
-                        onChange={(e) => updateMenuItem(index, "price", e.target.value)}
-                        placeholder="가격"
-                        className="w-32"
-                        data-testid={`input-menu-price-${index}`}
-                      />
+                      <div className="flex items-center gap-1">
+                        <Input 
+                          value={item.price}
+                          onChange={(e) => updateMenuItem(index, "price", e.target.value.replace(/[^0-9]/g, ''))}
+                          placeholder="가격"
+                          className="w-28"
+                          type="text"
+                          inputMode="numeric"
+                          data-testid={`input-menu-price-${index}`}
+                        />
+                        <span className="text-sm text-[#64748B] font-medium whitespace-nowrap">VND</span>
+                      </div>
                       {formData.menuItems.length > 1 && (
                         <Button 
                           type="button" 
@@ -715,6 +790,132 @@ export default function MyBusiness() {
                   data-testid="input-holiday"
                 />
               </div>
+            </TabsContent>
+
+            <TabsContent value="alerts" className="space-y-4 mt-4">
+              <div className="flex items-center justify-between mb-2">
+                <div>
+                  <Label>업소 알림</Label>
+                  <p className="text-xs text-[#64748B]">공지, 이벤트, 할인쿠폰 등을 등록하세요</p>
+                </div>
+                {formData.alerts.length < 5 && (
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => {
+                      const newAlert: Alert = {
+                        id: `alert_${Date.now()}`,
+                        type: "notice",
+                        title: "",
+                        message: "",
+                        isActive: true,
+                      };
+                      setFormData({ ...formData, alerts: [...formData.alerts, newAlert] });
+                    }}
+                    data-testid="button-add-alert"
+                  >
+                    <Plus className="w-4 h-4 mr-1" /> 알림 추가
+                  </Button>
+                )}
+              </div>
+
+              {formData.alerts.length === 0 ? (
+                <div className="text-center py-8 border-2 border-dashed rounded-lg">
+                  <AlertCircle className="w-8 h-8 mx-auto mb-2 text-[#64748B]" />
+                  <p className="text-sm text-[#64748B]">등록된 알림이 없습니다</p>
+                  <p className="text-xs text-[#64748B] mt-1">위의 "알림 추가" 버튼을 클릭하여 추가하세요</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {formData.alerts.map((alert, index) => (
+                    <Card key={alert.id} className="p-4 bg-gray-50 dark:bg-gray-800">
+                      <div className="flex items-start justify-between mb-3">
+                        <div className="flex items-center gap-2">
+                          <Select 
+                            value={alert.type} 
+                            onValueChange={(value) => {
+                              const newAlerts = [...formData.alerts];
+                              newAlerts[index] = { ...alert, type: value as Alert["type"] };
+                              setFormData({ ...formData, alerts: newAlerts });
+                            }}
+                          >
+                            <SelectTrigger className="w-28" data-testid={`select-alert-type-${index}`}>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="notice">공지</SelectItem>
+                              <SelectItem value="event">이벤트</SelectItem>
+                              <SelectItem value="discount">할인</SelectItem>
+                              <SelectItem value="coupon">쿠폰</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <div className="flex items-center gap-2">
+                            <Switch 
+                              checked={alert.isActive}
+                              onCheckedChange={(checked) => {
+                                const newAlerts = [...formData.alerts];
+                                newAlerts[index] = { ...alert, isActive: checked };
+                                setFormData({ ...formData, alerts: newAlerts });
+                              }}
+                              data-testid={`switch-alert-active-${index}`}
+                            />
+                            <span className="text-xs text-[#64748B]">{alert.isActive ? "활성" : "비활성"}</span>
+                          </div>
+                        </div>
+                        <Button
+                          type="button"
+                          size="icon"
+                          variant="ghost"
+                          onClick={() => {
+                            const newAlerts = formData.alerts.filter((_, i) => i !== index);
+                            setFormData({ ...formData, alerts: newAlerts });
+                          }}
+                          data-testid={`button-remove-alert-${index}`}
+                        >
+                          <X className="w-4 h-4" />
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Input 
+                          value={alert.title}
+                          onChange={(e) => {
+                            const newAlerts = [...formData.alerts];
+                            newAlerts[index] = { ...alert, title: e.target.value };
+                            setFormData({ ...formData, alerts: newAlerts });
+                          }}
+                          placeholder="알림 제목 (예: 오픈 기념 할인 이벤트)"
+                          data-testid={`input-alert-title-${index}`}
+                        />
+                        <Textarea 
+                          value={alert.message || ""}
+                          onChange={(e) => {
+                            const newAlerts = [...formData.alerts];
+                            newAlerts[index] = { ...alert, message: e.target.value };
+                            setFormData({ ...formData, alerts: newAlerts });
+                          }}
+                          placeholder="알림 내용을 입력하세요"
+                          rows={2}
+                          data-testid={`input-alert-message-${index}`}
+                        />
+                        {(alert.type === "discount" || alert.type === "coupon") && (
+                          <Input 
+                            value={alert.discountRate || ""}
+                            onChange={(e) => {
+                              const newAlerts = [...formData.alerts];
+                              newAlerts[index] = { ...alert, discountRate: e.target.value };
+                              setFormData({ ...formData, alerts: newAlerts });
+                            }}
+                            placeholder="할인율 (예: 20%)"
+                            data-testid={`input-alert-discount-${index}`}
+                          />
+                        )}
+                      </div>
+                    </Card>
+                  ))}
+                </div>
+              )}
             </TabsContent>
           </Tabs>
 
