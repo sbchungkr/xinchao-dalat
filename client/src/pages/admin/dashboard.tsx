@@ -110,7 +110,7 @@ function StatCard({
             <span className={`text-sm font-medium ${isPositive ? 'text-[#10B981]' : 'text-[#EF4444]'}`}>
               {isPositive ? '+' : ''}{growth}%
             </span>
-            <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">vs Last Week</span>
+            <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">지난주 대비</span>
           </div>
         </div>
         <div className={`p-3 rounded-xl ${iconBg}`}>
@@ -145,9 +145,9 @@ export default function AdminDashboard() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">Dashboard</h1>
+            <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">대시보드</h1>
             <p className="text-[#64748B] dark:text-[#94A3B8] mt-1">
-              View XinChao DaNang statistics at a glance
+              XinChao DaNang 통계를 한눈에 확인하세요
             </p>
           </div>
           <div className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1E293B] rounded-xl border border-[#E2E8F0] dark:border-[#334155]">
@@ -160,39 +160,39 @@ export default function AdminDashboard() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard
-            title="Total Users"
+            title="전체 회원"
             value={stats?.totalUsers || 0}
             growth={stats?.userGrowth || 0}
             icon={Users}
             iconBg="bg-[#3B82F6]"
-            suffix=""
+            suffix="명"
             isLoading={isLoading}
           />
           <StatCard
-            title="Today Visitors"
+            title="오늘 방문자"
             value={stats?.todayVisitors || 0}
             growth={stats?.visitorGrowth || 0}
             icon={Eye}
             iconBg="bg-[#10B981]"
-            suffix=""
+            suffix="명"
             isLoading={isLoading}
           />
           <StatCard
-            title="Premium Members"
+            title="프리미엄 회원"
             value={stats?.premiumUsers || 0}
             growth={stats?.premiumGrowth || 0}
             icon={Crown}
             iconBg="bg-[#F59E0B]"
-            suffix=""
+            suffix="명"
             isLoading={isLoading}
           />
           <StatCard
-            title="Total Revenue"
+            title="총 매출"
             value={stats?.totalRevenue || 0}
             growth={stats?.revenueGrowth || 0}
             icon={DollarSign}
             iconBg="bg-[#8B5CF6]"
-            prefix="KRW "
+            suffix="원"
             isLoading={isLoading}
           />
         </div>
@@ -201,14 +201,14 @@ export default function AdminDashboard() {
           <Card className="lg:col-span-2 p-6 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">Traffic Trends</h3>
-                <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">Visitors and page views for last 7 days</p>
+                <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">트래픽 추이</h3>
+                <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">최근 7일간 방문자 및 페이지뷰</p>
               </div>
             </div>
             <div className="h-[280px]">
               {isLoading ? (
                 <div className="w-full h-full flex items-center justify-center">
-                  <div className="animate-pulse text-[#64748B]">Loading...</div>
+                  <div className="animate-pulse text-[#64748B]">로딩중...</div>
                 </div>
               ) : trafficData.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
@@ -250,7 +250,7 @@ export default function AdminDashboard() {
                       stroke="#10B981" 
                       fillOpacity={1} 
                       fill="url(#colorPageViews)"
-                      name="Page Views"
+                      name="페이지뷰"
                     />
                     <Area 
                       type="monotone" 
@@ -258,37 +258,37 @@ export default function AdminDashboard() {
                       stroke="#3B82F6" 
                       fillOpacity={1} 
                       fill="url(#colorVisitors)"
-                      name="Visitors"
+                      name="방문자"
                     />
                   </AreaChart>
                 </ResponsiveContainer>
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-[#64748B]">
-                  No traffic data available
+                  트래픽 데이터가 없습니다
                 </div>
               )}
             </div>
             <div className="flex items-center justify-center gap-6 mt-4">
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-[#3B82F6]" />
-                <span className="text-sm text-[#64748B]">Visitors</span>
+                <span className="text-sm text-[#64748B]">방문자</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-[#10B981]" />
-                <span className="text-sm text-[#64748B]">Page Views</span>
+                <span className="text-sm text-[#64748B]">페이지뷰</span>
               </div>
             </div>
           </Card>
 
           <Card className="p-6 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
             <div className="mb-6">
-              <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">Weekly Visitors</h3>
-              <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">Visitors by day of week</p>
+              <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">주간 방문자</h3>
+              <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">요일별 방문자 현황</p>
             </div>
             <div className="h-[200px]">
               {isLoading ? (
                 <div className="w-full h-full flex items-center justify-center">
-                  <div className="animate-pulse text-[#64748B]">Loading...</div>
+                  <div className="animate-pulse text-[#64748B]">로딩중...</div>
                 </div>
               ) : weeklyData.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
@@ -319,13 +319,13 @@ export default function AdminDashboard() {
                       dataKey="visitors" 
                       fill="#3B82F6" 
                       radius={[4, 4, 0, 0]}
-                      name="Visitors"
+                      name="방문자"
                     />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-[#64748B]">
-                  No data available
+                  데이터가 없습니다
                 </div>
               )}
             </div>
@@ -335,14 +335,14 @@ export default function AdminDashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Card className="p-6 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
             <div className="mb-6">
-              <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">User Distribution by Country</h3>
-              <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">Overall user country breakdown</p>
+              <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">국가별 사용자 분포</h3>
+              <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">전체 사용자 국가 분포</p>
             </div>
             <div className="flex items-center gap-8">
               <div className="w-[180px] h-[180px]">
                 {isLoading ? (
                   <div className="w-full h-full flex items-center justify-center">
-                    <div className="animate-pulse text-[#64748B]">Loading...</div>
+                    <div className="animate-pulse text-[#64748B]">로딩중...</div>
                   </div>
                 ) : distribution.length > 0 && distribution[0].count > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
@@ -364,7 +364,7 @@ export default function AdminDashboard() {
                   </ResponsiveContainer>
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-[#64748B] text-sm">
-                    No data
+                    데이터 없음
                   </div>
                 )}
               </div>
@@ -385,7 +385,7 @@ export default function AdminDashboard() {
                     </div>
                   ))
                 ) : (
-                  <div className="text-sm text-[#64748B]">No user data available</div>
+                  <div className="text-sm text-[#64748B]">사용자 데이터가 없습니다</div>
                 )}
               </div>
             </div>
@@ -393,13 +393,13 @@ export default function AdminDashboard() {
 
           <Card className="p-6 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
             <div className="mb-6">
-              <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">Recent Activity</h3>
-              <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">Recent user activity log</p>
+              <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">최근 활동</h3>
+              <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">최근 사용자 활동 로그</p>
             </div>
             <div className="space-y-4">
               {isLoading ? (
                 <div className="flex items-center justify-center py-8">
-                  <div className="animate-pulse text-[#64748B]">Loading...</div>
+                  <div className="animate-pulse text-[#64748B]">로딩중...</div>
                 </div>
               ) : activities.length > 0 ? (
                 activities.map((activity, index) => (
@@ -420,7 +420,7 @@ export default function AdminDashboard() {
                 ))
               ) : (
                 <div className="text-center py-8 text-[#64748B]">
-                  No recent activity
+                  최근 활동이 없습니다
                 </div>
               )}
             </div>
