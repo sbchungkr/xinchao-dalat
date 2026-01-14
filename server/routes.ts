@@ -2,7 +2,7 @@ import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
-import { premiumSections, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory } from "@shared/schema";
+import { premiumSections, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide } from "@shared/schema";
 import { eq, asc, desc } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -19,6 +19,7 @@ import {
   type AuthenticatedRequest 
 } from "./auth";
 import cookieParser from "cookie-parser";
+import { registerObjectStorageRoutes } from "./replit_integrations/object_storage";
 
 // Cache for exchange rate history
 let exchangeHistoryCache: { data: any; timestamp: number; range: string } | null = null;
@@ -37,6 +38,9 @@ export async function registerRoutes(
   // Setup cookie parser and auth middleware
   app.use(cookieParser());
   app.use(authMiddleware);
+  
+  // Register object storage routes for file uploads
+  registerObjectStorageRoutes(app);
 
   // ============ CUSTOM AUTH ROUTES ============
   
@@ -1517,6 +1521,152 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Failed to delete content:", error);
       res.status(500).json({ error: "Failed to delete content" });
+    }
+  });
+
+  // ============ PREMIUM GUIDES API (Text-based content with media) ============
+  
+  // Get all premium guides
+  app.get("/api/admin/premium-guides", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { guideType, categoryId, isActive, page = "1", limit = "20" } = req.query;
+      const result = await storage.getPremiumGuides({
+        guideType: guideType as string,
+        categoryId: categoryId as string,
+        isActive: isActive === "true" ? true : isActive === "false" ? false : undefined,
+        page: parseInt(page as string),
+        limit: parseInt(limit as string),
+      });
+      res.json(result);
+    } catch (error) {
+      console.error("Failed to fetch premium guides:", error);
+      res.status(500).json({ error: "Failed to fetch premium guides" });
+    }
+  });
+
+  // Get single premium guide
+  app.get("/api/admin/premium-guides/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const guide = await storage.getPremiumGuide(req.params.id);
+      if (!guide) {
+        return res.status(404).json({ error: "Guide not found" });
+      }
+      res.json(guide);
+    } catch (error) {
+      console.error("Failed to fetch premium guide:", error);
+      res.status(500).json({ error: "Failed to fetch premium guide" });
+    }
+  });
+
+  // Create premium guide
+  app.post("/api/admin/premium-guides", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const guideData: InsertPremiumGuide = {
+        guideType: req.body.guideType,
+        title: req.body.title,
+        subtitle: req.body.subtitle,
+        content: req.body.content,
+        summary: req.body.summary,
+        coverImage: req.body.coverImage,
+        images: req.body.images || [],
+        videos: req.body.videos || [],
+        duration: req.body.duration,
+        difficulty: req.body.difficulty,
+        highlights: req.body.highlights || [],
+        locations: req.body.locations,
+        tags: req.body.tags || [],
+        order: req.body.order || 0,
+        isActive: req.body.isActive ?? true,
+        isPremiumOnly: req.body.isPremiumOnly ?? true,
+        categoryId: req.body.categoryId,
+      };
+      
+      const guide = await storage.createPremiumGuide(guideData);
+      res.json({ success: true, guide });
+    } catch (error) {
+      console.error("Failed to create premium guide:", error);
+      res.status(500).json({ error: "Failed to create premium guide" });
+    }
+  });
+
+  // Update premium guide
+  app.patch("/api/admin/premium-guides/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const updateData: Partial<InsertPremiumGuide> = {};
+      
+      if (req.body.guideType !== undefined) updateData.guideType = req.body.guideType;
+      if (req.body.title !== undefined) updateData.title = req.body.title;
+      if (req.body.subtitle !== undefined) updateData.subtitle = req.body.subtitle;
+      if (req.body.content !== undefined) updateData.content = req.body.content;
+      if (req.body.summary !== undefined) updateData.summary = req.body.summary;
+      if (req.body.coverImage !== undefined) updateData.coverImage = req.body.coverImage;
+      if (req.body.images !== undefined) updateData.images = req.body.images;
+      if (req.body.videos !== undefined) updateData.videos = req.body.videos;
+      if (req.body.duration !== undefined) updateData.duration = req.body.duration;
+      if (req.body.difficulty !== undefined) updateData.difficulty = req.body.difficulty;
+      if (req.body.highlights !== undefined) updateData.highlights = req.body.highlights;
+      if (req.body.locations !== undefined) updateData.locations = req.body.locations;
+      if (req.body.tags !== undefined) updateData.tags = req.body.tags;
+      if (req.body.order !== undefined) updateData.order = req.body.order;
+      if (req.body.isActive !== undefined) updateData.isActive = req.body.isActive;
+      if (req.body.isPremiumOnly !== undefined) updateData.isPremiumOnly = req.body.isPremiumOnly;
+      if (req.body.categoryId !== undefined) updateData.categoryId = req.body.categoryId;
+      
+      const guide = await storage.updatePremiumGuide(req.params.id, updateData);
+      if (!guide) {
+        return res.status(404).json({ error: "Guide not found" });
+      }
+      res.json({ success: true, guide });
+    } catch (error) {
+      console.error("Failed to update premium guide:", error);
+      res.status(500).json({ error: "Failed to update premium guide" });
+    }
+  });
+
+  // Delete premium guide
+  app.delete("/api/admin/premium-guides/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const deleted = await storage.deletePremiumGuide(req.params.id);
+      if (!deleted) {
+        return res.status(404).json({ error: "Guide not found" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete premium guide:", error);
+      res.status(500).json({ error: "Failed to delete premium guide" });
+    }
+  });
+
+  // Public endpoint for viewing guides (with access control)
+  app.get("/api/premium-guides", async (req: Request, res: Response) => {
+    try {
+      const { guideType, page = "1", limit = "20" } = req.query;
+      const result = await storage.getPremiumGuides({
+        guideType: guideType as string,
+        isActive: true,
+        page: parseInt(page as string),
+        limit: parseInt(limit as string),
+      });
+      res.json(result);
+    } catch (error) {
+      console.error("Failed to fetch premium guides:", error);
+      res.status(500).json({ error: "Failed to fetch premium guides" });
+    }
+  });
+
+  // Public endpoint for viewing single guide
+  app.get("/api/premium-guides/:id", async (req: Request, res: Response) => {
+    try {
+      const guide = await storage.getPremiumGuide(req.params.id);
+      if (!guide || !guide.isActive) {
+        return res.status(404).json({ error: "Guide not found" });
+      }
+      // Increment view count
+      await storage.incrementGuideViewCount(req.params.id);
+      res.json(guide);
+    } catch (error) {
+      console.error("Failed to fetch premium guide:", error);
+      res.status(500).json({ error: "Failed to fetch premium guide" });
     }
   });
 

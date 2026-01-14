@@ -419,3 +419,38 @@ export const communicationCards = pgTable("communication_cards", {
 });
 
 export type CommunicationCard = typeof communicationCards.$inferSelect;
+
+// Premium Guides - Text-based content with media (월간 다낭 생활, 여행 코스, 드라이브 루트 등)
+export const premiumGuides = pgTable("premium_guides", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  categoryId: varchar("category_id"),
+  guideType: text("guide_type").notNull(), // 'monthly', 'travel_course', 'drive_route', 'living_guide'
+  title: text("title").notNull(),
+  subtitle: text("subtitle"),
+  content: text("content"), // Main text content (rich text/markdown)
+  summary: text("summary"), // Short summary for card display
+  coverImage: text("cover_image"), // Main cover image path
+  images: text("images").array(), // Array of image paths from App Storage
+  videos: text("videos").array(), // Array of video paths from App Storage
+  duration: text("duration"), // e.g. "2시간", "반나절"
+  difficulty: text("difficulty"), // e.g. "쉬움", "보통", "어려움"
+  highlights: text("highlights").array(), // Key highlights
+  locations: jsonb("locations"), // Array of location objects with lat/lng
+  tags: text("tags").array(),
+  viewCount: integer("view_count").default(0),
+  order: integer("order").default(0),
+  isActive: boolean("is_active").default(true),
+  isPremiumOnly: boolean("is_premium_only").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertPremiumGuideSchema = createInsertSchema(premiumGuides).omit({
+  id: true,
+  viewCount: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertPremiumGuide = z.infer<typeof insertPremiumGuideSchema>;
+export type PremiumGuide = typeof premiumGuides.$inferSelect;

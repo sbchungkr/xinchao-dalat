@@ -1,10 +1,11 @@
 import { db } from "./db";
-import { eq, and, gte, lt, like, or, desc, sql, count } from "drizzle-orm";
+import { eq, and, gte, lt, like, or, desc, asc, sql, count } from "drizzle-orm";
 import { 
   users, sessions, businessProfiles, exchangeProfiles, 
   analyticsEvents, dailyTrafficStats, placeStats, 
   payments, subscriptions, couponUsages,
   destinations, restaurants, accommodations, exchangeRates, businessInquiries,
+  premiumGuides,
   type User, type InsertUser,
   type Session, type InsertSession,
   type BusinessProfile, type InsertBusinessProfile,
@@ -20,6 +21,7 @@ import {
   type Accommodation, type InsertAccommodation,
   type ExchangeRate, type InsertExchangeRate,
   type BusinessInquiry, type InsertBusinessInquiry,
+  type PremiumGuide, type InsertPremiumGuide,
 } from "@shared/schema";
 import type { IStorage } from "./storage";
 
@@ -574,5 +576,76 @@ export class DatabaseStorage implements IStorage {
       .where(eq(businessInquiries.id, id))
       .returning();
     return updated;
+  }
+
+  // Premium Guides CRUD methods
+  async getPremiumGuides(options: { guideType?: string; categoryId?: string; isActive?: boolean; page?: number; limit?: number }): Promise<{ guides: PremiumGuide[]; total: number }> {
+    const { guideType, categoryId, isActive, page = 1, limit = 20 } = options;
+    
+    const conditions = [];
+    
+    if (guideType) {
+      conditions.push(eq(premiumGuides.guideType, guideType));
+    }
+    if (categoryId) {
+      conditions.push(eq(premiumGuides.categoryId, categoryId));
+    }
+    if (isActive !== undefined) {
+      conditions.push(eq(premiumGuides.isActive, isActive));
+    }
+    
+    const offset = (page - 1) * limit;
+    
+    let total = 0;
+    let guideList: PremiumGuide[] = [];
+    
+    if (conditions.length > 0) {
+      const whereClause = and(...conditions);
+      const [countResult] = await db.select({ count: count() }).from(premiumGuides).where(whereClause);
+      total = countResult?.count || 0;
+      guideList = await db.select().from(premiumGuides)
+        .where(whereClause)
+        .orderBy(asc(premiumGuides.order), desc(premiumGuides.createdAt))
+        .limit(limit)
+        .offset(offset);
+    } else {
+      const [countResult] = await db.select({ count: count() }).from(premiumGuides);
+      total = countResult?.count || 0;
+      guideList = await db.select().from(premiumGuides)
+        .orderBy(asc(premiumGuides.order), desc(premiumGuides.createdAt))
+        .limit(limit)
+        .offset(offset);
+    }
+    
+    return { guides: guideList, total };
+  }
+
+  async getPremiumGuide(id: string): Promise<PremiumGuide | undefined> {
+    const [guide] = await db.select().from(premiumGuides).where(eq(premiumGuides.id, id));
+    return guide;
+  }
+
+  async createPremiumGuide(guide: InsertPremiumGuide): Promise<PremiumGuide> {
+    const [created] = await db.insert(premiumGuides).values(guide).returning();
+    return created;
+  }
+
+  async updatePremiumGuide(id: string, data: Partial<InsertPremiumGuide>): Promise<PremiumGuide | undefined> {
+    const [updated] = await db.update(premiumGuides)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(premiumGuides.id, id))
+      .returning();
+    return updated;
+  }
+
+  async deletePremiumGuide(id: string): Promise<boolean> {
+    const result = await db.delete(premiumGuides).where(eq(premiumGuides.id, id)).returning();
+    return result.length > 0;
+  }
+
+  async incrementGuideViewCount(id: string): Promise<void> {
+    await db.update(premiumGuides)
+      .set({ viewCount: sql`${premiumGuides.viewCount} + 1` })
+      .where(eq(premiumGuides.id, id));
   }
 }

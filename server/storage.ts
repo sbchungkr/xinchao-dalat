@@ -13,7 +13,8 @@ import {
   type PlaceStats, type InsertPlaceStats,
   type Payment, type InsertPayment,
   type Subscription, type InsertSubscription,
-  type CouponUsage, type InsertCouponUsage
+  type CouponUsage, type InsertCouponUsage,
+  type PremiumGuide, type InsertPremiumGuide
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -103,6 +104,14 @@ export interface IStorage {
   getBusinessInquiry(id: string): Promise<BusinessInquiry | undefined>;
   createBusinessInquiry(inquiry: InsertBusinessInquiry): Promise<BusinessInquiry>;
   updateBusinessInquiryFeedback(id: string, feedback: string): Promise<BusinessInquiry | undefined>;
+  
+  // Premium Guides methods
+  getPremiumGuides(options: { guideType?: string; categoryId?: string; isActive?: boolean; page?: number; limit?: number }): Promise<{ guides: PremiumGuide[]; total: number }>;
+  getPremiumGuide(id: string): Promise<PremiumGuide | undefined>;
+  createPremiumGuide(guide: InsertPremiumGuide): Promise<PremiumGuide>;
+  updatePremiumGuide(id: string, data: Partial<InsertPremiumGuide>): Promise<PremiumGuide | undefined>;
+  deletePremiumGuide(id: string): Promise<boolean>;
+  incrementGuideViewCount(id: string): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
