@@ -179,6 +179,34 @@ export async function registerRoutes(
 
   // ============ ADMIN ROUTES ============
   
+  // Admin: Get dashboard data
+  app.get("/api/admin/dashboard", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || !["admin", "subadmin"].includes(req.user.role)) {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const [stats, trafficTrends, weeklyVisitors, countryDistribution, recentActivity] = await Promise.all([
+        storage.getDashboardStats(),
+        storage.getTrafficTrends(7),
+        storage.getWeeklyVisitors(),
+        storage.getCountryDistribution(),
+        storage.getRecentActivity(5)
+      ]);
+      
+      res.json({
+        stats,
+        trafficTrends,
+        weeklyVisitors,
+        countryDistribution,
+        recentActivity
+      });
+    } catch (error) {
+      console.error("Admin dashboard error:", error);
+      res.status(500).json({ error: "Failed to fetch dashboard data" });
+    }
+  });
+  
   // Admin: Get all users
   app.get("/api/admin/users", requireAuth, async (req: AuthenticatedRequest, res) => {
     try {
