@@ -1,9 +1,12 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, real, boolean, timestamp, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, real, boolean, timestamp, jsonb, index } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-// User Roles Enum
+// Re-export auth models for Replit Auth integration
+export * from "./models/auth";
+
+// User Roles Enum (used for extended user features)
 export const userRoles = ["general", "business", "exchange", "subadmin", "admin"] as const;
 export type UserRole = typeof userRoles[number];
 
@@ -11,73 +14,7 @@ export type UserRole = typeof userRoles[number];
 export const userTiers = ["guest", "free", "premium"] as const;
 export type UserTier = typeof userTiers[number];
 
-// Auth Provider Enum
-export const authProviders = ["google", "kakao", "email"] as const;
-export type AuthProvider = typeof authProviders[number];
-
-// Extended Users Table with OAuth support
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  email: text("email").unique(),
-  displayName: text("display_name"),
-  profileImage: text("profile_image"),
-  
-  // OAuth fields
-  providerType: text("provider_type").notNull().default("email"), // google, kakao, email
-  providerId: text("provider_id"), // OAuth provider's user ID
-  
-  // Role and Tier
-  role: text("role").notNull().default("general"), // general, business, exchange, subadmin, admin
-  tier: text("tier").notNull().default("free"), // guest, free, premium
-  
-  // Subscription
-  subscriptionStatus: text("subscription_status").default("none"), // none, active, cancelled, expired
-  subscriptionExpiresAt: timestamp("subscription_expires_at"),
-  
-  // Legacy fields for backward compatibility
-  username: text("username").unique(),
-  password: text("password"),
-  
-  // Tracking
-  lastLoginAt: timestamp("last_login_at"),
-  lastLoginIp: text("last_login_ip"),
-  lastLoginCountry: text("last_login_country"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
-  status: text("status").notNull().default("active"), // active, suspended, deleted
-});
-
-export const insertUserSchema = createInsertSchema(users).omit({
-  id: true,
-  createdAt: true,
-  updatedAt: true,
-});
-
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
-
-// Sessions Table for authentication
-export const sessions = pgTable("sessions", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").notNull(),
-  token: text("token").notNull().unique(),
-  refreshToken: text("refresh_token"),
-  userAgent: text("user_agent"),
-  ipAddress: text("ip_address"),
-  country: text("country"),
-  expiresAt: timestamp("expires_at").notNull(),
-  createdAt: timestamp("created_at").defaultNow(),
-  lastActiveAt: timestamp("last_active_at").defaultNow(),
-});
-
-export const insertSessionSchema = createInsertSchema(sessions).omit({
-  id: true,
-  createdAt: true,
-  lastActiveAt: true,
-});
-
-export type InsertSession = z.infer<typeof insertSessionSchema>;
-export type Session = typeof sessions.$inferSelect;
+// Note: users and sessions tables are now defined in ./models/auth.ts for Replit Auth integration
 
 // Business Profiles for business owners
 export const businessProfiles = pgTable("business_profiles", {
