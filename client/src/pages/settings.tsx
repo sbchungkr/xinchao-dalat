@@ -73,14 +73,14 @@ export default function Settings() {
                 </div>
               </div>
               
-              <a
-                href="/api/logout"
+              <button
+                onClick={() => logout()}
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-[#E0E0E0] dark:border-[#505254] text-[#666666] dark:text-[#BBBBBB] font-medium hover:bg-[#F5F5F5] dark:hover:bg-[#353739] transition-colors"
                 data-testid="button-logout"
               >
                 <LogOut className="w-5 h-5" />
                 로그아웃
-              </a>
+              </button>
             </div>
           ) : (
             <Link href="/login">
