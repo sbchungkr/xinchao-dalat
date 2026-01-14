@@ -811,4 +811,96 @@ export class DatabaseStorage implements IStorage {
       .set({ viewCount: sql`${businessRegistrations.viewCount} + 1` })
       .where(eq(businessRegistrations.id, id));
   }
+
+  async trackBusinessInteraction(businessId: string, eventType: string, date: string): Promise<void> {
+    // Check if record exists for this business and date
+    const [existing] = await db.select().from(placeStats)
+      .where(and(eq(placeStats.placeId, businessId), eq(placeStats.date, date)));
+    
+    if (existing) {
+      // Update the appropriate counter
+      const updateField = this.getPlaceStatsField(eventType);
+      if (updateField) {
+        await db.update(placeStats)
+          .set({ [updateField]: sql`${placeStats[updateField as keyof typeof placeStats]} + 1` })
+          .where(eq(placeStats.id, existing.id));
+      }
+    } else {
+      // Create new record
+      const initialData: any = {
+        placeId: businessId,
+        date: date,
+        views: 0,
+        detailViews: 0,
+        kakaoClicks: 0,
+        mapClicks: 0,
+        grabClicks: 0,
+        couponDownloads: 0,
+      };
+      
+      const field = this.getPlaceStatsField(eventType);
+      if (field) {
+        initialData[field] = 1;
+      }
+      
+      await db.insert(placeStats).values(initialData);
+    }
+  }
+
+  private getPlaceStatsField(eventType: string): string | null {
+    const fieldMap: Record<string, string> = {
+      "card_click": "views",
+      "detail_view": "detailViews",
+      "kakao_click": "kakaoClicks",
+      "map_click": "mapClicks",
+      "grab_click": "grabClicks",
+      "coupon_click": "couponDownloads",
+      "discount_click": "couponDownloads",
+    };
+    return fieldMap[eventType] || null;
+  }
+
+  async getBusinessAnalytics(businessId: string, startDate?: string, endDate?: string): Promise<{
+    totalViews: number;
+    totalDetailViews: number;
+    totalKakaoClicks: number;
+    totalMapClicks: number;
+    totalGrabClicks: number;
+    totalCouponClicks: number;
+    dailyStats: any[];
+  }> {
+    const conditions = [eq(placeStats.placeId, businessId)];
+    
+    if (startDate) {
+      conditions.push(gte(placeStats.date, startDate));
+    }
+    if (endDate) {
+      conditions.push(lt(placeStats.date, endDate));
+    }
+    
+    const stats = await db.select().from(placeStats)
+      .where(and(...conditions))
+      .orderBy(desc(placeStats.date));
+    
+    const totals = stats.reduce((acc, stat) => ({
+      totalViews: acc.totalViews + (stat.views || 0),
+      totalDetailViews: acc.totalDetailViews + (stat.detailViews || 0),
+      totalKakaoClicks: acc.totalKakaoClicks + (stat.kakaoClicks || 0),
+      totalMapClicks: acc.totalMapClicks + (stat.mapClicks || 0),
+      totalGrabClicks: acc.totalGrabClicks + (stat.grabClicks || 0),
+      totalCouponClicks: acc.totalCouponClicks + (stat.couponDownloads || 0),
+    }), {
+      totalViews: 0,
+      totalDetailViews: 0,
+      totalKakaoClicks: 0,
+      totalMapClicks: 0,
+      totalGrabClicks: 0,
+      totalCouponClicks: 0,
+    });
+    
+    return {
+      ...totals,
+      dailyStats: stats,
+    };
+  }
 }

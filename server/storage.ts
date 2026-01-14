@@ -14,7 +14,8 @@ import {
   type Payment, type InsertPayment,
   type Subscription, type InsertSubscription,
   type CouponUsage, type InsertCouponUsage,
-  type PremiumGuide, type InsertPremiumGuide
+  type PremiumGuide, type InsertPremiumGuide,
+  type BusinessRegistration, type InsertBusinessRegistration
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -112,6 +113,30 @@ export interface IStorage {
   updatePremiumGuide(id: string, data: Partial<InsertPremiumGuide>): Promise<PremiumGuide | undefined>;
   deletePremiumGuide(id: string): Promise<boolean>;
   incrementGuideViewCount(id: string): Promise<void>;
+  
+  // Business Registration methods
+  getBusinessRegistrations(options: { status?: string; categoryId?: string; page?: number; limit?: number }): Promise<{ registrations: BusinessRegistration[]; total: number }>;
+  getBusinessRegistration(id: string): Promise<BusinessRegistration | undefined>;
+  getBusinessRegistrationsByUserId(userId: string): Promise<BusinessRegistration[]>;
+  getApprovedBusinesses(options: { categoryId?: string; subcategoryId?: string; isFeatured?: boolean; page?: number; limit?: number }): Promise<{ businesses: BusinessRegistration[]; total: number }>;
+  createBusinessRegistration(data: InsertBusinessRegistration): Promise<BusinessRegistration>;
+  updateBusinessRegistration(id: string, data: Partial<InsertBusinessRegistration>): Promise<BusinessRegistration | undefined>;
+  approveBusinessRegistration(id: string, adminId: string): Promise<BusinessRegistration | undefined>;
+  rejectBusinessRegistration(id: string, adminId: string, reason: string): Promise<BusinessRegistration | undefined>;
+  deleteBusinessRegistration(id: string): Promise<boolean>;
+  incrementBusinessViewCount(id: string): Promise<void>;
+  
+  // Business Analytics methods
+  trackBusinessInteraction(businessId: string, eventType: string, date: string): Promise<void>;
+  getBusinessAnalytics(businessId: string, startDate?: string, endDate?: string): Promise<{
+    totalViews: number;
+    totalDetailViews: number;
+    totalKakaoClicks: number;
+    totalMapClicks: number;
+    totalGrabClicks: number;
+    totalCouponClicks: number;
+    dailyStats: any[];
+  }>;
 }
 
 export class MemStorage implements IStorage {

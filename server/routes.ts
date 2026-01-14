@@ -2386,5 +2386,59 @@ export async function registerRoutes(
     }
   });
 
+  // ============================================
+  // Business Analytics Tracking API
+  // ============================================
+
+  // Track business interaction event (public)
+  app.post("/api/businesses/:id/track", async (req, res) => {
+    try {
+      const { eventType } = req.body;
+      const businessId = req.params.id;
+      
+      // Valid event types
+      const validEventTypes = ["card_click", "detail_view", "kakao_click", "map_click", "grab_click", "coupon_click", "discount_click"];
+      if (!eventType || !validEventTypes.includes(eventType)) {
+        return res.status(400).json({ error: "Invalid event type" });
+      }
+      
+      // Get today's date
+      const today = new Date().toISOString().split("T")[0];
+      
+      // Track the event in placeStats
+      await storage.trackBusinessInteraction(businessId, eventType, today);
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to track interaction:", error);
+      res.status(500).json({ error: "Failed to track interaction" });
+    }
+  });
+
+  // Get business analytics (business owner only)
+  app.get("/api/my-businesses/:id/analytics", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const registration = await storage.getBusinessRegistration(req.params.id);
+      if (!registration) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      if (registration.userId !== req.user!.id && req.user!.role !== "admin") {
+        return res.status(403).json({ error: "Not authorized" });
+      }
+      
+      const { startDate, endDate } = req.query;
+      const analytics = await storage.getBusinessAnalytics(
+        req.params.id, 
+        startDate as string, 
+        endDate as string
+      );
+      
+      res.json(analytics);
+    } catch (error) {
+      console.error("Failed to fetch analytics:", error);
+      res.status(500).json({ error: "Failed to fetch analytics" });
+    }
+  });
+
   return httpServer;
 }
