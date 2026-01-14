@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Plane, Car, ClipboardCheck, Smartphone, Banknote, Lightbulb, AlertTriangle, Wallet, X } from "lucide-react";
+import { Plane, Car, ClipboardCheck, Smartphone, Banknote, Lightbulb, AlertTriangle, Wallet, X, Heart } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useSearch } from "wouter";
@@ -11,6 +11,7 @@ export default function Airport() {
   const { primaryColor } = useTheme();
   const searchString = useSearch();
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
+  const [favorites, setFavorites] = useState<string[]>([]);
 
   useEffect(() => {
     const params = new URLSearchParams(searchString);
@@ -19,6 +20,39 @@ export default function Airport() {
       setExpandedSection(sectionId);
     }
   }, [searchString]);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("savedItems");
+    if (saved) {
+      const items = JSON.parse(saved);
+      const airportIds = items
+        .filter((item: any) => item.type === "airport")
+        .map((item: any) => item.id);
+      setFavorites(airportIds);
+    }
+  }, []);
+
+  const toggleFavorite = (e: React.MouseEvent, sectionId: string, sectionName: string) => {
+    e.stopPropagation();
+    const saved = localStorage.getItem("savedItems");
+    let items = saved ? JSON.parse(saved) : [];
+    
+    const exists = items.some((item: any) => item.id === sectionId && item.type === "airport");
+    
+    if (exists) {
+      items = items.filter((item: any) => !(item.id === sectionId && item.type === "airport"));
+      setFavorites(prev => prev.filter(id => id !== sectionId));
+    } else {
+      items.push({
+        id: sectionId,
+        name: sectionName,
+        type: "airport"
+      });
+      setFavorites(prev => [...prev, sectionId]);
+    }
+    
+    localStorage.setItem("savedItems", JSON.stringify(items));
+  };
 
   const toggleSection = (sectionId: string) => {
     setExpandedSection(prev => prev === sectionId ? null : sectionId);
@@ -294,11 +328,12 @@ export default function Airport() {
         <div className="grid grid-cols-1 gap-3">
           {sections.map((section) => {
             const IconComponent = section.icon;
+            const isFavorite = favorites.includes(section.id);
             return (
-              <button
+              <div
                 key={section.id}
                 onClick={() => toggleSection(section.id)}
-                className={`bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left ${expandedSection === section.id ? 'ring-2' : ''}`}
+                className={`bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left cursor-pointer ${expandedSection === section.id ? 'ring-2' : ''}`}
                 style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
                 data-testid={`section-card-${section.id}`}
               >
@@ -308,6 +343,17 @@ export default function Airport() {
                     alt={section.name}
                     className="w-full h-full object-cover"
                   />
+                  <button
+                    onClick={(e) => toggleFavorite(e, section.id, section.name)}
+                    className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/50 flex items-center justify-center"
+                    data-testid={`button-favorite-${section.id}`}
+                  >
+                    <Heart 
+                      className="w-5 h-5" 
+                      fill={isFavorite ? "#FF6B6B" : "none"}
+                      stroke={isFavorite ? "#FF6B6B" : "white"}
+                    />
+                  </button>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <div className="absolute bottom-2 left-2 right-2">
                     <h3 className="font-bold text-white text-base flex items-center gap-1.5">
@@ -316,7 +362,7 @@ export default function Airport() {
                     </h3>
                   </div>
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>

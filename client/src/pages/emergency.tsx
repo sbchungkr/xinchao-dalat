@@ -448,7 +448,7 @@ export default function Emergency() {
                 <div className="p-3">
                   <div className="flex items-center gap-2">
                     {getIconForSection(section.icon)}
-                    <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
+                    <h3 className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
                       {section.title}
                     </h3>
                   </div>

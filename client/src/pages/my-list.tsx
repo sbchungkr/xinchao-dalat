@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save, AlertTriangle } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save, AlertTriangle, Plane } from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,14 @@ const EMERGENCY_IMAGES: Record<string, string> = {
   "pharmacy": pharmacyImage,
 };
 
+const AIRPORT_IMAGES: Record<string, string> = {
+  "immigration": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400&h=300&fit=crop",
+  "usim": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=400&h=300&fit=crop",
+  "exchange": "https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=400&h=300&fit=crop",
+  "transport": "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&h=300&fit=crop",
+  "grab": "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&h=300&fit=crop",
+};
+
 const EXCHANGE_IMAGES: Record<string, string> = {
   "1": kimGiaImage,
   "2": kimYenImage,
@@ -59,7 +67,7 @@ const PLACE_IMAGES: Record<string, string> = {
   "default": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop"
 };
 
-type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place" | "tip" | "premium" | "custom" | "info" | "emergency";
+type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place" | "tip" | "premium" | "custom" | "info" | "emergency" | "airport";
 
 interface SavedItem {
   id: string;
@@ -96,6 +104,7 @@ const CATEGORY_CONFIG: Record<ItemType, CategoryConfig> = {
   custom: { label: "내가 추가한 장소", icon: Plus, color: "#5DBDBD" },
   info: { label: "내가 추가한 정보", icon: StickyNote, color: "#6366F1" },
   emergency: { label: "긴급상황", icon: AlertTriangle, color: "#FF4444" },
+  airport: { label: "공항가이드", icon: Plane, color: "#1976D2" },
 };
 
 const CUSTOM_CATEGORIES = [
@@ -405,7 +414,7 @@ export default function MyList() {
     return acc;
   }, {} as Record<ItemType, SavedItem[]>);
 
-  const categoryOrder: ItemType[] = ["custom", "info", "spot", "restaurant", "place", "hotel", "exchange", "card", "atm", "tip", "premium", "emergency"];
+  const categoryOrder: ItemType[] = ["custom", "info", "spot", "restaurant", "place", "hotel", "exchange", "card", "atm", "tip", "premium", "emergency", "airport"];
   const sortedCategories = categoryOrder.filter(cat => groupedItems[cat]?.length > 0);
 
   const locationItems = savedItems.filter(item => 
@@ -684,6 +693,8 @@ export default function MyList() {
                       imageUrl = EXCHANGE_IMAGES[item.id];
                     } else if (item.type === 'emergency' && EMERGENCY_IMAGES[item.id]) {
                       imageUrl = EMERGENCY_IMAGES[item.id];
+                    } else if (item.type === 'airport' && AIRPORT_IMAGES[item.id]) {
+                      imageUrl = AIRPORT_IMAGES[item.id];
                     } else if (item.type === 'spot') {
                       imageUrl = getSpotImage(item.id);
                     } else if (item.type === 'custom' && item.category) {
@@ -700,7 +711,7 @@ export default function MyList() {
                     const linkType = premiumInfo?.linkType || item.category;
                     
                     const hasMapLink = item.mapUrl && (item.type === 'exchange' || item.type === 'card' || item.type === 'spot' || item.type === 'custom');
-                    const isNavigable = item.type === 'spot' || item.type === 'restaurant' || item.type === 'hotel' || item.type === 'place' || item.type === 'tip' || item.type === 'premium' || item.type === 'emergency';
+                    const isNavigable = item.type === 'spot' || item.type === 'restaurant' || item.type === 'hotel' || item.type === 'place' || item.type === 'tip' || item.type === 'premium' || item.type === 'emergency' || item.type === 'airport';
                     
                     const isPremiumCommunity = item.type === 'premium' && ['youtube', 'naver', 'kakao'].includes(linkType || '');
                     
@@ -720,6 +731,8 @@ export default function MyList() {
                         setLocation(`/premium?category=${item.id}`);
                       } else if (item.type === 'emergency') {
                         setLocation(`/emergency?section=${item.id}`);
+                      } else if (item.type === 'airport') {
+                        setLocation(`/airport?section=${item.id}`);
                       } else if (isNavigable) {
                         if (item.type === 'restaurant' || item.type === 'place') {
                           setLocation(`/places?id=${item.id}`);
