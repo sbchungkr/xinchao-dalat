@@ -1,9 +1,8 @@
-import { useState } from "react";
-import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, LogOut, Crown } from "lucide-react";
+import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, LogOut, Crown, ChevronRight } from "lucide-react";
+import { Link } from "wouter";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
-import { LoginModal } from "@/components/auth/login-modal";
 
 const themeColors = [
   { id: "auto", name: "자동", color: "linear-gradient(135deg, #5DBDBD 25%, #F5A3B5 25%, #F5A3B5 50%, #FFA54F 50%, #FFA54F 75%, #5B7AA2 75%)" },
@@ -28,7 +27,6 @@ const displayModes = [
 export default function Settings() {
   const { theme, setTheme, appColor, setAppColor, primaryColor } = useTheme();
   const { user, isLoading, logout } = useAuth();
-  const [showLoginModal, setShowLoginModal] = useState(false);
 
   const tierLabels: Record<string, string> = {
     guest: "게스트",
@@ -114,15 +112,19 @@ export default function Settings() {
               </button>
             </div>
           ) : (
-            <button
-              onClick={() => setShowLoginModal(true)}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-white font-medium"
-              style={{ backgroundColor: primaryColor }}
-              data-testid="button-login"
-            >
-              <User className="w-5 h-5" />
-              로그인 / 회원가입
-            </button>
+            <Link href="/login">
+              <div
+                className="w-full flex items-center justify-between py-3 px-4 rounded-xl text-white font-medium cursor-pointer"
+                style={{ backgroundColor: primaryColor }}
+                data-testid="button-login"
+              >
+                <div className="flex items-center gap-2">
+                  <User className="w-5 h-5" />
+                  로그인 / 회원가입
+                </div>
+                <ChevronRight className="w-5 h-5" />
+              </div>
+            </Link>
           )}
         </div>
 
@@ -227,11 +229,6 @@ export default function Settings() {
           </div>
         </div>
       </main>
-
-      <LoginModal 
-        isOpen={showLoginModal} 
-        onClose={() => setShowLoginModal(false)} 
-      />
     </div>
   );
 }

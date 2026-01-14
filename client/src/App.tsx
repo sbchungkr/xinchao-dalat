@@ -37,6 +37,7 @@ import Emergency from "@/pages/emergency";
 import Community from "@/pages/community";
 import BusinessInquiry from "@/pages/business-inquiry";
 import Itinerary from "@/pages/itinerary";
+import Login from "@/pages/login";
 import NotFound from "@/pages/not-found";
 
 function Routes() {
@@ -62,6 +63,7 @@ function Routes() {
       <Route path="/community" component={Community} />
       <Route path="/business-inquiry" component={BusinessInquiry} />
       <Route path="/itinerary" component={Itinerary} />
+      <Route path="/login" component={Login} />
       <Route component={NotFound} />
     </Switch>
   );
