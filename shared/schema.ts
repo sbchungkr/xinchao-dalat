@@ -460,3 +460,90 @@ export const insertPremiumGuideSchema = createInsertSchema(premiumGuides).omit({
 
 export type InsertPremiumGuide = z.infer<typeof insertPremiumGuideSchema>;
 export type PremiumGuide = typeof premiumGuides.$inferSelect;
+
+// Business Registration Status
+export const businessRegistrationStatuses = ["pending", "approved", "rejected", "suspended"] as const;
+export type BusinessRegistrationStatus = typeof businessRegistrationStatuses[number];
+
+// Business Registrations - 업소 등록 요청 및 승인된 업소 정보
+export const businessRegistrations = pgTable("business_registrations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(), // 업소 소유자
+  
+  // 기본 정보
+  name: text("name").notNull(), // 업소 이름
+  categoryId: text("category_id").notNull(), // 카테고리 ID (massage, restaurant 등)
+  subcategoryId: text("subcategory_id"), // 서브카테고리 ID
+  description: text("description"), // 업소 설명 (최대 200자)
+  
+  // 이미지
+  mainImage: text("main_image"), // 대표 사진 (카드 및 상단 이미지)
+  galleryImages: text("gallery_images").array(), // 추가 사진 (최대 4장)
+  
+  // 서비스 배지 (최대 8개, 각 10자 이내)
+  services: text("services").array(),
+  
+  // 메뉴/가격 정보
+  menuTitle: text("menu_title"), // 메뉴 섹션 타이틀 (예: 추천메뉴, 대표메뉴, 서비스가격)
+  menuItems: jsonb("menu_items"), // [{name: string, price: string}] 최대 5개
+  
+  // 연락처
+  phone: text("phone"), // 전화번호 (베트남/한국)
+  kakaoUrl: text("kakao_url"), // 카카오톡 문의 링크
+  website: text("website"), // 홈페이지 (있는 경우만)
+  
+  // 위치 정보
+  address: text("address"), // 구글 주소
+  mapUrl: text("map_url"), // 구글맵 URL
+  latitude: real("latitude"),
+  longitude: real("longitude"),
+  
+  // 영업시간
+  businessHours: jsonb("business_hours"), // {weekday: string, weekend: string, breakTime: string, holiday: string}
+  
+  // 업소 알림 (공지, 이벤트, 할인쿠폰)
+  alerts: jsonb("alerts"), // [{id, type, title, message, details, discountRate, isActive}]
+  
+  // 상태 관리
+  status: text("status").notNull().default("pending"), // pending, approved, rejected, suspended
+  rejectionReason: text("rejection_reason"), // 거절 사유
+  
+  // 노출 설정
+  isActive: boolean("is_active").default(true),
+  isFeatured: boolean("is_featured").default(false), // 추천 업소 여부
+  order: integer("order").default(0),
+  
+  // 추적
+  viewCount: integer("view_count").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+  approvedAt: timestamp("approved_at"),
+  approvedBy: varchar("approved_by"),
+});
+
+export const insertBusinessRegistrationSchema = createInsertSchema(businessRegistrations).omit({
+  id: true,
+  viewCount: true,
+  createdAt: true,
+  updatedAt: true,
+  approvedAt: true,
+  approvedBy: true,
+});
+
+export type InsertBusinessRegistration = z.infer<typeof insertBusinessRegistrationSchema>;
+export type BusinessRegistration = typeof businessRegistrations.$inferSelect;
+
+// Business Registration Claims - 기존 업소 소유권 요청
+export const businessClaims = pgTable("business_claims", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  businessId: varchar("business_id").notNull(), // businessRegistrations id
+  verificationDocument: text("verification_document"), // 사업자등록증 등
+  status: text("status").notNull().default("pending"), // pending, approved, rejected
+  rejectionReason: text("rejection_reason"),
+  createdAt: timestamp("created_at").defaultNow(),
+  processedAt: timestamp("processed_at"),
+  processedBy: varchar("processed_by"),
+});
+
+export type BusinessClaim = typeof businessClaims.$inferSelect;
