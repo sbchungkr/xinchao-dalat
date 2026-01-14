@@ -133,8 +133,8 @@ export default function TravelTips() {
         icon={Lightbulb}
       />
 
-      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
-        <div className="grid grid-cols-2 gap-3">
+      <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
           {travelTipsData.sections.map((section) => {
             const Icon = getIcon(section.icon);
             const isFavorite = favorites.includes(section.id);

@@ -246,7 +246,7 @@ export default function Premium() {
         </div>
       </div>
 
-      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
+      <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
         <div className="space-y-2">
           {filteredCategories.map((category) => {
             const Icon = getIcon(category.icon);
@@ -475,7 +475,7 @@ export default function Premium() {
                         }
                         
                         return (
-                          <div className="grid grid-cols-2 gap-2">
+                          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
                             {cards.map((card: any, idx: number) => (
                               <button
                                 key={idx}

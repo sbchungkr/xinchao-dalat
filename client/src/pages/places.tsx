@@ -920,9 +920,9 @@ export default function Places() {
         onBack={expandedCategory ? handleBackPress : undefined}
       />
 
-      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
+      <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
         {!expandedCategory && (
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
             {categories.map((category) => {
               const IconComponent = CATEGORY_ICONS[category.icon] || Building2;
 
@@ -1027,7 +1027,7 @@ export default function Places() {
             )}
 
             {!isKoreanRestaurantSelected && filteredPlaces.length > 0 && (
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
                 {filteredPlaces.map((place) => (
                   <div
                     key={place.id}
@@ -1067,7 +1067,7 @@ export default function Places() {
             )}
 
             {isKoreanRestaurantSelected && filteredKoreanRestaurants.length > 0 && (
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
                 {filteredKoreanRestaurants.map((restaurant, idx) => (
                   <div
                     key={idx}

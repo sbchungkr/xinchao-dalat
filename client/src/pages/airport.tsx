@@ -324,8 +324,8 @@ export default function Airport() {
         icon={Plane}
       />
 
-      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
-        <div className="grid grid-cols-1 gap-3">
+      <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
           {sections.map((section) => {
             const IconComponent = section.icon;
             const isFavorite = favorites.includes(section.id);

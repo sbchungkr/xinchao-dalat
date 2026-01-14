@@ -72,7 +72,7 @@ export default function Spots() {
       />
 
       <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E0E0E0] dark:border-[#333333]">
-        <div className="flex flex-wrap gap-1 p-2 px-3 max-w-lg lg:max-w-6xl mx-auto">
+        <div className="flex flex-wrap gap-1 p-2 px-3 max-w-lg lg:max-w-7xl mx-auto">
           {categories.map((cat) => {
             const isSelected = activeCategory === cat;
             const showIcon = cat === "전체";
@@ -104,8 +104,8 @@ export default function Spots() {
         </div>
       </div>
 
-      <main className="px-4 py-4 max-w-lg lg:max-w-6xl mx-auto">
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
           {filteredSpots.map((spot) => (
             <Link 
               key={spot.id}
