@@ -13,6 +13,9 @@ import {
   handleGoogleCallback,
   kakaoAuthUrl,
   handleKakaoCallback,
+  hashPassword,
+  verifyPassword,
+  createSessionForUser,
   type AuthenticatedRequest 
 } from "./auth";
 import cookieParser from "cookie-parser";
@@ -50,7 +53,90 @@ export async function registerRoutes(
       kakao: kakaoAuthUrl(),
       googleConfigured: !!process.env.GOOGLE_CLIENT_ID,
       kakaoConfigured: !!process.env.KAKAO_CLIENT_ID,
+      emailConfigured: true,
     });
+  });
+  
+  // Email registration
+  app.post("/api/auth/register", async (req, res) => {
+    try {
+      const { email, password, displayName } = req.body;
+      
+      if (!email || !password) {
+        return res.status(400).json({ error: "이메일과 비밀번호를 입력해주세요." });
+      }
+      
+      if (password.length < 6) {
+        return res.status(400).json({ error: "비밀번호는 6자 이상이어야 합니다." });
+      }
+      
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return res.status(400).json({ error: "올바른 이메일 형식이 아닙니다." });
+      }
+      
+      const existingUser = await storage.getUserByEmail(email);
+      if (existingUser) {
+        return res.status(400).json({ error: "이미 등록된 이메일입니다." });
+      }
+      
+      const hashedPassword = hashPassword(password);
+      
+      const user = await storage.createUser({
+        email,
+        password: hashedPassword,
+        displayName: displayName || email.split("@")[0],
+        providerType: "email",
+        providerId: null,
+        role: "general",
+        tier: "free",
+      });
+      
+      if (!user) {
+        return res.status(500).json({ error: "회원가입 중 오류가 발생했습니다." });
+      }
+      
+      await createSessionForUser(user, req, res);
+      res.json({ success: true, user: { id: user.id, email: user.email, displayName: user.displayName } });
+    } catch (error) {
+      console.error("Registration error:", error);
+      res.status(500).json({ error: "회원가입 중 오류가 발생했습니다." });
+    }
+  });
+  
+  // Email login
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const { email, password } = req.body;
+      
+      if (!email || !password) {
+        return res.status(400).json({ error: "이메일과 비밀번호를 입력해주세요." });
+      }
+      
+      const user = await storage.getUserByEmail(email);
+      if (!user) {
+        return res.status(401).json({ error: "이메일 또는 비밀번호가 올바르지 않습니다." });
+      }
+      
+      if (!user.password) {
+        return res.status(401).json({ error: "이 계정은 소셜 로그인으로 가입되었습니다. 소셜 로그인을 이용해주세요." });
+      }
+      
+      const isValid = verifyPassword(password, user.password);
+      if (!isValid) {
+        return res.status(401).json({ error: "이메일 또는 비밀번호가 올바르지 않습니다." });
+      }
+      
+      if (user.status !== "active") {
+        return res.status(403).json({ error: "계정이 비활성화되었습니다." });
+      }
+      
+      await createSessionForUser(user, req, res);
+      res.json({ success: true, user: { id: user.id, email: user.email, displayName: user.displayName } });
+    } catch (error) {
+      console.error("Login error:", error);
+      res.status(500).json({ error: "로그인 중 오류가 발생했습니다." });
+    }
   });
   
   // Google OAuth redirect

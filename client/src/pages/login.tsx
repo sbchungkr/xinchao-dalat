@@ -1,16 +1,20 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { User, ArrowLeft, Crown, Loader2 } from "lucide-react";
+import { User, ArrowLeft, Crown, Loader2, Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { SiGoogle, SiKakaotalk } from "react-icons/si";
 import { useAuth } from "@/hooks/use-auth";
 import { useTheme } from "@/components/theme-provider";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { queryClient, apiRequest } from "@/lib/queryClient";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 interface AuthUrls {
   google: string;
   kakao: string;
   googleConfigured: boolean;
   kakaoConfigured: boolean;
+  emailConfigured: boolean;
 }
 
 export default function Login() {
@@ -18,10 +22,66 @@ export default function Login() {
   const { user, isLoading } = useAuth();
   const { primaryColor } = useTheme();
   const [error, setError] = useState<string | null>(null);
+  const [isRegisterMode, setIsRegisterMode] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [displayName, setDisplayName] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const { data: authUrls } = useQuery<AuthUrls>({
     queryKey: ["/api/auth/urls"],
   });
+
+  const loginMutation = useMutation({
+    mutationFn: async (data: { email: string; password: string }) => {
+      const response = await apiRequest("POST", "/api/auth/login", data);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      setLocation("/");
+    },
+    onError: async (error: any) => {
+      try {
+        const data = await error.json?.();
+        setError(data?.error || "로그인에 실패했습니다.");
+      } catch {
+        setError("로그인에 실패했습니다.");
+      }
+    },
+  });
+
+  const registerMutation = useMutation({
+    mutationFn: async (data: { email: string; password: string; displayName?: string }) => {
+      const response = await apiRequest("POST", "/api/auth/register", data);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      setLocation("/");
+    },
+    onError: async (error: any) => {
+      try {
+        const data = await error.json?.();
+        setError(data?.error || "회원가입에 실패했습니다.");
+      } catch {
+        setError("회원가입에 실패했습니다.");
+      }
+    },
+  });
+
+  const handleEmailSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    
+    if (isRegisterMode) {
+      registerMutation.mutate({ email, password, displayName: displayName || undefined });
+    } else {
+      loginMutation.mutate({ email, password });
+    }
+  };
+
+  const isSubmitting = loginMutation.isPending || registerMutation.isPending;
 
   useEffect(() => {
     if (user && !isLoading) {
@@ -100,6 +160,104 @@ export default function Login() {
 
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_8px_rgba(0,0,0,0.08)] p-6 mb-6">
           <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-4 text-center">
+            {isRegisterMode ? "이메일로 회원가입" : "이메일로 로그인"}
+          </h3>
+          
+          <form onSubmit={handleEmailSubmit} className="space-y-3">
+            {isRegisterMode && (
+              <div className="relative">
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
+                <Input
+                  type="text"
+                  placeholder="닉네임 (선택)"
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  className="pl-10 h-12 rounded-xl"
+                  data-testid="input-displayname"
+                />
+              </div>
+            )}
+            
+            <div className="relative">
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
+              <Input
+                type="email"
+                placeholder="이메일"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="pl-10 h-12 rounded-xl"
+                data-testid="input-email"
+              />
+            </div>
+            
+            <div className="relative">
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
+              <Input
+                type={showPassword ? "text" : "password"}
+                placeholder={isRegisterMode ? "비밀번호 (6자 이상)" : "비밀번호"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                minLength={isRegisterMode ? 6 : undefined}
+                className="pl-10 pr-10 h-12 rounded-xl"
+                data-testid="input-password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#999999] hover:text-[#666666]"
+                data-testid="button-toggle-password"
+              >
+                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+              </button>
+            </div>
+            
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full h-12 rounded-xl font-medium"
+              style={{ backgroundColor: primaryColor }}
+              data-testid="button-email-submit"
+            >
+              {isSubmitting ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                isRegisterMode ? "회원가입" : "로그인"
+              )}
+            </Button>
+          </form>
+          
+          <div className="mt-4 text-center">
+            <button
+              onClick={() => {
+                setIsRegisterMode(!isRegisterMode);
+                setError(null);
+                setEmail("");
+                setPassword("");
+                setDisplayName("");
+              }}
+              className="text-sm text-[#666666] dark:text-[#BBBBBB] hover:underline"
+              data-testid="button-toggle-mode"
+            >
+              {isRegisterMode ? "이미 계정이 있으신가요? 로그인" : "계정이 없으신가요? 회원가입"}
+            </button>
+          </div>
+        </div>
+
+        <div className="relative mb-6">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-[#E0E0E0] dark:border-[#404244]" />
+          </div>
+          <div className="relative flex justify-center text-sm">
+            <span className="px-4 bg-[#F8F9FA] dark:bg-[#1A1A1A] text-[#999999] dark:text-[#777777]">
+              또는
+            </span>
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_8px_rgba(0,0,0,0.08)] p-6 mb-6">
+          <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-4 text-center">
             소셜 로그인
           </h3>
           
@@ -142,12 +300,6 @@ export default function Login() {
               카카오로 로그인
             </a>
           </div>
-          
-          <p className="text-xs text-center text-[#999999] dark:text-[#777777] mt-4">
-            {authUrls?.googleConfigured || authUrls?.kakaoConfigured 
-              ? "간편하게 소셜 계정으로 로그인하세요"
-              : "로그인 서비스 준비 중입니다"}
-          </p>
         </div>
 
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_8px_rgba(0,0,0,0.08)] p-6">

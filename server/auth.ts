@@ -1,7 +1,21 @@
 import { Request, Response, NextFunction } from "express";
-import { randomBytes, createHash } from "crypto";
+import { randomBytes, createHash, pbkdf2Sync } from "crypto";
 import { storage } from "./storage";
 import type { User, Session, UserRole, UserTier } from "@shared/schema";
+
+// Password hashing
+export function hashPassword(password: string): string {
+  const salt = randomBytes(16).toString("hex");
+  const hash = pbkdf2Sync(password, salt, 100000, 64, "sha512").toString("hex");
+  return `${salt}:${hash}`;
+}
+
+export function verifyPassword(password: string, storedHash: string): boolean {
+  const [salt, hash] = storedHash.split(":");
+  if (!salt || !hash) return false;
+  const verifyHash = pbkdf2Sync(password, salt, 100000, 64, "sha512").toString("hex");
+  return hash === verifyHash;
+}
 
 // Types
 export interface AuthenticatedRequest extends Request {
