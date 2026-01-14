@@ -21,6 +21,22 @@ import { getSpotImage } from "@/lib/spot-images";
 import premiumData from "@/data/premium-data.json";
 import travelTipsData from "@/data/travel-tips.json";
 
+import emergencyPhoneImage from "@assets/generated_images/emergency_phone_simple_image.png";
+import passportImage from "@assets/generated_images/lost_passport_image.png";
+import theftImage from "@assets/generated_images/theft_prevention_image.png";
+import accidentImage from "@assets/generated_images/ambulance_with_red_cross.png";
+import hospitalImage from "@assets/generated_images/hospital_building_image.png";
+import pharmacyImage from "@assets/generated_images/korean_pharmacy_image.png";
+
+const EMERGENCY_IMAGES: Record<string, string> = {
+  "emergency": emergencyPhoneImage,
+  "passport": passportImage,
+  "theft": theftImage,
+  "accident": accidentImage,
+  "hospital": hospitalImage,
+  "pharmacy": pharmacyImage,
+};
+
 const EXCHANGE_IMAGES: Record<string, string> = {
   "1": kimGiaImage,
   "2": kimYenImage,
@@ -666,6 +682,8 @@ export default function MyList() {
                     
                     if (item.type === 'exchange' && EXCHANGE_IMAGES[item.id]) {
                       imageUrl = EXCHANGE_IMAGES[item.id];
+                    } else if (item.type === 'emergency' && EMERGENCY_IMAGES[item.id]) {
+                      imageUrl = EMERGENCY_IMAGES[item.id];
                     } else if (item.type === 'spot') {
                       imageUrl = getSpotImage(item.id);
                     } else if (item.type === 'custom' && item.category) {
