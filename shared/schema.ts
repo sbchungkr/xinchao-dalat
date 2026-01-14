@@ -319,7 +319,20 @@ export const businessInquiries = pgTable("business_inquiries", {
 
 export type BusinessInquiry = typeof businessInquiries.$inferSelect;
 
-// Premium Sections
+// Premium Section Filters (sectionFilters from JSON)
+export const premiumSectionFilters = pgTable("premium_section_filters", {
+  id: varchar("id").primaryKey(),
+  name: text("name").notNull(),
+  icon: text("icon"),
+  order: integer("order").default(0),
+  isActive: boolean("is_active").default(true),
+});
+
+export const insertPremiumSectionFilterSchema = createInsertSchema(premiumSectionFilters);
+export type InsertPremiumSectionFilter = z.infer<typeof insertPremiumSectionFilterSchema>;
+export type PremiumSectionFilter = typeof premiumSectionFilters.$inferSelect;
+
+// Premium Sections (legacy - keep for compatibility)
 export const premiumSections = pgTable("premium_sections", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   title: text("title").notNull(),
@@ -331,79 +344,71 @@ export const premiumSections = pgTable("premium_sections", {
 
 export type PremiumSection = typeof premiumSections.$inferSelect;
 
-// Premium Categories
+// Premium Categories (main content categories)
 export const premiumCategories = pgTable("premium_categories", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  sectionId: varchar("section_id").notNull(),
+  id: varchar("id").primaryKey(),
+  section: text("section").notNull(),
   title: text("title").notNull(),
-  description: text("description"),
   icon: text("icon"),
+  isSpecialLink: boolean("is_special_link").default(false),
+  linkTo: text("link_to"),
+  linkType: text("link_type"),
+  isRestaurantList: boolean("is_restaurant_list").default(false),
+  restaurantCategories: text("restaurant_categories").array(),
+  isCommunicationCard: boolean("is_communication_card").default(false),
+  cardCategories: text("card_categories").array(),
   order: integer("order").default(0),
   isActive: boolean("is_active").default(true),
 });
 
+export const insertPremiumCategorySchema = createInsertSchema(premiumCategories);
+export type InsertPremiumCategory = z.infer<typeof insertPremiumCategorySchema>;
 export type PremiumCategory = typeof premiumCategories.$inferSelect;
 
-// Premium Items
+// Premium Items (items within categories)
 export const premiumItems = pgTable("premium_items", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   categoryId: varchar("category_id").notNull(),
   title: text("title").notNull(),
-  subtitle: text("subtitle"),
   description: text("description"),
-  imageUrl: text("image_url"),
-  price: text("price"),
-  rating: real("rating"),
-  reviews: integer("reviews"),
-  tags: text("tags").array(),
-  contact: text("contact"),
-  address: text("address"),
-  mapUrl: text("map_url"),
   order: integer("order").default(0),
   isActive: boolean("is_active").default(true),
 });
 
+export const insertPremiumItemSchema = createInsertSchema(premiumItems).omit({ id: true });
+export type InsertPremiumItem = z.infer<typeof insertPremiumItemSchema>;
 export type PremiumItem = typeof premiumItems.$inferSelect;
 
-// Premium Barbershops
+// Premium Barbershops (from JSON barbershops array)
 export const premiumBarbershops = pgTable("premium_barbershops", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
-  description: text("description"),
-  imageUrl: text("image_url"),
-  rating: real("rating"),
-  reviews: integer("reviews"),
-  price: text("price"),
-  services: text("services").array(),
-  contact: text("contact"),
-  address: text("address"),
+  menu: text("menu"),
+  category: text("category"),
   mapUrl: text("map_url"),
-  openingHours: text("opening_hours"),
+  badge: text("badge"),
   order: integer("order").default(0),
   isActive: boolean("is_active").default(true),
 });
 
+export const insertPremiumBarbershopSchema = createInsertSchema(premiumBarbershops).omit({ id: true });
+export type InsertPremiumBarbershop = z.infer<typeof insertPremiumBarbershopSchema>;
 export type PremiumBarbershop = typeof premiumBarbershops.$inferSelect;
 
-// Premium Korean Restaurants
+// Premium Korean Restaurants (from JSON koreanRestaurants array)
 export const premiumKoreanRestaurants = pgTable("premium_korean_restaurants", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
-  description: text("description"),
-  imageUrl: text("image_url"),
-  rating: real("rating"),
-  reviews: integer("reviews"),
-  priceRange: text("price_range"),
-  cuisine: text("cuisine"),
-  specialties: text("specialties").array(),
-  contact: text("contact"),
-  address: text("address"),
+  menu: text("menu"),
+  category: text("category"),
   mapUrl: text("map_url"),
-  openingHours: text("opening_hours"),
+  badge: text("badge"),
   order: integer("order").default(0),
   isActive: boolean("is_active").default(true),
 });
 
+export const insertPremiumKoreanRestaurantSchema = createInsertSchema(premiumKoreanRestaurants).omit({ id: true });
+export type InsertPremiumKoreanRestaurant = z.infer<typeof insertPremiumKoreanRestaurantSchema>;
 export type PremiumKoreanRestaurant = typeof premiumKoreanRestaurants.$inferSelect;
 
 // Communication Cards
@@ -412,12 +417,13 @@ export const communicationCards = pgTable("communication_cards", {
   category: text("category").notNull(),
   korean: text("korean").notNull(),
   vietnamese: text("vietnamese").notNull(),
-  pronunciation: text("pronunciation"),
-  icon: text("icon"),
+  image: text("image"),
   order: integer("order").default(0),
   isActive: boolean("is_active").default(true),
 });
 
+export const insertCommunicationCardSchema = createInsertSchema(communicationCards).omit({ id: true });
+export type InsertCommunicationCard = z.infer<typeof insertCommunicationCardSchema>;
 export type CommunicationCard = typeof communicationCards.$inferSelect;
 
 // Premium Guides - Text-based content with media (월간 다낭 생활, 여행 코스, 드라이브 루트 등)
