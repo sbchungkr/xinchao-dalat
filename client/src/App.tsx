@@ -43,6 +43,7 @@ import AdminUsers from "@/pages/admin/users";
 import AdminBusinesses from "@/pages/admin/businesses";
 import AdminExchanges from "@/pages/admin/exchanges";
 import AdminContent from "@/pages/admin/content";
+import AdminPremiumGuides from "@/pages/admin/premium-guides";
 import AdminPayments from "@/pages/admin/payments";
 import AdminAnalytics from "@/pages/admin/analytics";
 import { AdminGuard } from "@/components/admin-guard";
@@ -103,6 +104,13 @@ function Routes() {
         {() => (
           <AdminGuard>
             <AdminContent />
+          </AdminGuard>
+        )}
+      </Route>
+      <Route path="/admin/premium-guides">
+        {() => (
+          <AdminGuard>
+            <AdminPremiumGuides />
           </AdminGuard>
         )}
       </Route>
