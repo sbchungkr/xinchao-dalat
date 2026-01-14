@@ -26,8 +26,7 @@ import {
   Send,
   Clock,
   CheckCircle,
-  ArrowLeft,
-  Search
+  ArrowLeft
 } from "lucide-react";
 import type { BusinessInquiry } from "@shared/schema";
 
@@ -39,20 +38,11 @@ const BUSINESS_TITLE_OPTIONS = [
   { value: "샵 관리 프로그램(앱) 제작문의", label: "샵 관리 프로그램(앱) 제작문의" },
 ];
 
-const INFO_REQUEST_TITLE_OPTIONS = [
-  { value: "맛집 정보 요청", label: "맛집 정보 요청" },
-  { value: "관광지 정보 요청", label: "관광지 정보 요청" },
-  { value: "숙소 정보 요청", label: "숙소 정보 요청" },
-  { value: "교통 정보 요청", label: "교통 정보 요청" },
-  { value: "현지 서비스 정보 요청", label: "현지 서비스 정보 요청" },
-  { value: "기타 정보 요청", label: "기타 정보 요청" },
-];
 
 const INQUIRY_CATEGORIES = [
   { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "입점문의, 광고 협업, 관리프로그램 제작관련 문의" },
   { id: "suggestion", title: "제안", icon: Lightbulb, description: "서비스 개선 아이디어 및 제안" },
   { id: "report", title: "제보", icon: AlertCircle, description: "정보 오류 신고 및 새로운 정보 제보" },
-  { id: "infoRequest", title: "정보요청", icon: Search, description: "맛집, 관광지, 숙소, 교통 등 정보 요청" },
   { id: "other", title: "기타 문의", icon: HelpCircle, description: "기타 문의사항" },
 ];
 
@@ -275,7 +265,7 @@ export default function BusinessInquiryPage() {
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader 
         title="비즈니스 문의"
-        subtitle="비즈니스 문의, 제안, 제보, 정보요청 문의"
+        subtitle="비즈니스 문의, 제안, 제보"
         showBack
       />
       
