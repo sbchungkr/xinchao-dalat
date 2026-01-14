@@ -12,7 +12,8 @@ import {
   AlertTriangle,
   Briefcase,
   Menu,
-  Search
+  Search,
+  Settings
 } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -153,11 +154,18 @@ export default function Home() {
             {slogans[sloganIndex]}
           </p>
         </div>
-        <Link href="/search">
-          <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20 border border-white/30 bg-white/10 rounded-full" data-testid="button-search">
-            <Search className="w-6 h-6" strokeWidth={3} />
-          </Button>
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link href="/admin">
+            <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20 border border-white/30 bg-white/10 rounded-full" data-testid="button-admin">
+              <Settings className="w-6 h-6" strokeWidth={2.5} />
+            </Button>
+          </Link>
+          <Link href="/search">
+            <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20 border border-white/30 bg-white/10 rounded-full" data-testid="button-search">
+              <Search className="w-6 h-6" strokeWidth={3} />
+            </Button>
+          </Link>
+        </div>
       </header>
 
       {/* Hero Banner with 5 scrolling images */}
