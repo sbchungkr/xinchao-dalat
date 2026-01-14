@@ -343,9 +343,10 @@ export default function Airport() {
                     alt={section.name}
                     className="w-full h-full object-cover"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <button
                     onClick={(e) => toggleFavorite(e, section.id, section.name)}
-                    className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/50 flex items-center justify-center"
+                    className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/50 flex items-center justify-center z-10"
                     data-testid={`button-favorite-${section.id}`}
                   >
                     <Heart 
@@ -354,7 +355,6 @@ export default function Airport() {
                       stroke={isFavorite ? "#FF6B6B" : "white"}
                     />
                   </button>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <div className="absolute bottom-2 left-2 right-2">
                     <h3 className="font-bold text-white text-base flex items-center gap-1.5">
                       <IconComponent className="w-4 h-4" />

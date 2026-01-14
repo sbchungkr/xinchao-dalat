@@ -222,7 +222,7 @@ export default function Premium() {
       />
 
       <div className="px-4 py-3 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] overflow-x-auto">
-        <div className="grid grid-rows-2 grid-flow-col gap-2 justify-start w-max">
+        <div className="flex flex-wrap gap-2 lg:flex-nowrap lg:overflow-x-auto">
           {premiumData.sectionFilters.map((filter) => {
             const Icon = getIcon(filter.icon);
             const isSelected = selectedFilter === filter.id;
@@ -475,7 +475,7 @@ export default function Premium() {
                         }
                         
                         return (
-                          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
                             {cards.map((card: any, idx: number) => (
                               <button
                                 key={idx}
