@@ -14,12 +14,12 @@ import {
 } from "@/lib/emergency-data";
 import "@/styles/emergency.css";
 
-import emergencyCallImage from "@assets/stock_images/emergency_first_aid__a12259cf.jpg";
-import passportImage from "@assets/stock_images/travel_itinerary_cal_e3a74726.jpg";
-import theftImage from "@assets/stock_images/shopping_bags_retail_9135f2aa.jpg";
-import accidentImage from "@assets/stock_images/spa_massage_relaxati_2b6743bb.jpg";
-import hospitalImage from "@assets/stock_images/restaurant_dining_ta_66a9790c.jpg";
-import pharmacyImage from "@assets/stock_images/coffee_cafe_latte_ar_244e3f73.jpg";
+import emergencyCallImage from "@assets/generated_images/emergency_phone_call_image.png";
+import passportImage from "@assets/generated_images/lost_passport_image.png";
+import theftImage from "@assets/generated_images/theft_prevention_image.png";
+import accidentImage from "@assets/generated_images/medical_emergency_image.png";
+import hospitalImage from "@assets/generated_images/hospital_building_image.png";
+import pharmacyImage from "@assets/generated_images/korean_pharmacy_image.png";
 
 interface EmergencySection {
   id: string;
@@ -361,10 +361,10 @@ export default function Emergency() {
             const isFavorite = favorites.includes(section.id);
 
             return (
-              <button
+              <div
                 key={section.id}
                 onClick={() => setExpandedSection(section.id)}
-                className={`bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left ${expandedSection === section.id ? 'ring-2' : ''}`}
+                className={`bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left cursor-pointer ${expandedSection === section.id ? 'ring-2' : ''}`}
                 style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
                 data-testid={`section-card-${section.id}`}
               >
@@ -385,12 +385,6 @@ export default function Emergency() {
                       stroke={isFavorite ? "#FF6B6B" : "white"}
                     />
                   </button>
-                  <div 
-                    className="absolute bottom-2 left-2 px-2 py-1 rounded-full text-[10px] font-bold text-white"
-                    style={{ backgroundColor: section.color }}
-                  >
-                    긴급
-                  </div>
                 </div>
                 <div className="p-3">
                   <div className="flex items-center gap-2">
@@ -400,7 +394,7 @@ export default function Emergency() {
                     </h3>
                   </div>
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>
