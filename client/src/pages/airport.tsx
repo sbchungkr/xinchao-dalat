@@ -302,7 +302,7 @@ export default function Airport() {
                 style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
                 data-testid={`section-card-${section.id}`}
               >
-                <div className="aspect-[3/2] relative overflow-hidden">
+                <div className="aspect-[2/1] relative overflow-hidden">
                   <img 
                     src={section.image}
                     alt={section.name}
