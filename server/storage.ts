@@ -51,6 +51,22 @@ export interface IStorage {
   getPlaceStats(placeId: string, startDate: string, endDate: string): Promise<PlaceStats[]>;
   getAllPlaceStats(startDate: string, endDate: string): Promise<PlaceStats[]>;
   
+  // Dashboard stats methods
+  getDashboardStats(): Promise<{
+    totalUsers: number;
+    todayVisitors: number;
+    premiumUsers: number;
+    totalRevenue: number;
+    userGrowth: number;
+    visitorGrowth: number;
+    premiumGrowth: number;
+    revenueGrowth: number;
+  }>;
+  getTrafficTrends(days: number): Promise<Array<{ date: string; visitors: number; pageViews: number }>>;
+  getWeeklyVisitors(): Promise<Array<{ day: string; visitors: number }>>;
+  getCountryDistribution(): Promise<Array<{ country: string; count: number; color: string }>>;
+  getRecentActivity(limit: number): Promise<Array<{ action: string; user: string; time: string; type: string }>>;
+  
   // Payment methods
   createPayment(payment: InsertPayment): Promise<Payment>;
   getPayment(id: string): Promise<Payment | undefined>;
@@ -617,6 +633,228 @@ export class MemStorage implements IStorage {
     return Array.from(this.placeStatsMap.values()).filter(
       s => s.date >= startDate && s.date <= endDate
     );
+  }
+
+  // Dashboard stats methods
+  async getDashboardStats(): Promise<{
+    totalUsers: number;
+    todayVisitors: number;
+    premiumUsers: number;
+    totalRevenue: number;
+    userGrowth: number;
+    visitorGrowth: number;
+    premiumGrowth: number;
+    revenueGrowth: number;
+  }> {
+    const users = Array.from(this.users.values());
+    const sessions = Array.from(this.sessions.values());
+    const payments = Array.from(this.paymentsMap.values());
+    
+    const totalUsers = users.length;
+    const premiumUsers = users.filter(u => u.tier === "premium").length;
+    
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayVisitors = sessions.filter(s => new Date(s.createdAt) >= today).length;
+    
+    const totalRevenue = payments
+      .filter(p => p.status === "paid" || p.status === "completed")
+      .reduce((sum, p) => sum + p.amount, 0);
+    
+    const lastWeek = new Date(today);
+    lastWeek.setDate(lastWeek.getDate() - 7);
+    const twoWeeksAgo = new Date(today);
+    twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 14);
+    
+    const thisWeekUsers = users.filter(u => new Date(u.createdAt) >= lastWeek).length;
+    const lastWeekUsers = users.filter(u => new Date(u.createdAt) >= twoWeeksAgo && new Date(u.createdAt) < lastWeek).length;
+    const userGrowth = lastWeekUsers > 0 ? Math.round(((thisWeekUsers - lastWeekUsers) / lastWeekUsers) * 100 * 10) / 10 : (thisWeekUsers > 0 ? 100 : 0);
+    
+    const thisWeekSessions = sessions.filter(s => new Date(s.createdAt) >= lastWeek).length;
+    const lastWeekSessions = sessions.filter(s => new Date(s.createdAt) >= twoWeeksAgo && new Date(s.createdAt) < lastWeek).length;
+    const visitorGrowth = lastWeekSessions > 0 ? Math.round(((thisWeekSessions - lastWeekSessions) / lastWeekSessions) * 100 * 10) / 10 : (thisWeekSessions > 0 ? 100 : 0);
+    
+    const thisWeekPremium = users.filter(u => u.tier === "premium" && new Date(u.updatedAt || u.createdAt) >= lastWeek).length;
+    const premiumGrowth = premiumUsers > 0 ? Math.round((thisWeekPremium / premiumUsers) * 100 * 10) / 10 : 0;
+    
+    const thisWeekRevenue = payments.filter(p => (p.status === "paid" || p.status === "completed") && new Date(p.createdAt) >= lastWeek).reduce((sum, p) => sum + p.amount, 0);
+    const lastWeekRevenue = payments.filter(p => (p.status === "paid" || p.status === "completed") && new Date(p.createdAt) >= twoWeeksAgo && new Date(p.createdAt) < lastWeek).reduce((sum, p) => sum + p.amount, 0);
+    const revenueGrowth = lastWeekRevenue > 0 ? Math.round(((thisWeekRevenue - lastWeekRevenue) / lastWeekRevenue) * 100 * 10) / 10 : (thisWeekRevenue > 0 ? 100 : 0);
+    
+    return {
+      totalUsers,
+      todayVisitors,
+      premiumUsers,
+      totalRevenue,
+      userGrowth,
+      visitorGrowth,
+      premiumGrowth,
+      revenueGrowth
+    };
+  }
+
+  async getTrafficTrends(days: number): Promise<Array<{ date: string; visitors: number; pageViews: number }>> {
+    const sessions = Array.from(this.sessions.values());
+    const events = Array.from(this.analyticsEvents.values());
+    const result: Array<{ date: string; visitors: number; pageViews: number }> = [];
+    
+    for (let i = days - 1; i >= 0; i--) {
+      const date = new Date();
+      date.setDate(date.getDate() - i);
+      date.setHours(0, 0, 0, 0);
+      const nextDate = new Date(date);
+      nextDate.setDate(nextDate.getDate() + 1);
+      
+      const visitors = sessions.filter(s => {
+        const created = new Date(s.createdAt);
+        return created >= date && created < nextDate;
+      }).length;
+      
+      const pageViews = events.filter(e => {
+        const created = new Date(e.createdAt);
+        return created >= date && created < nextDate && e.eventType === "page_view";
+      }).length;
+      
+      result.push({
+        date: `${date.getMonth() + 1}월 ${date.getDate()}일`,
+        visitors,
+        pageViews: pageViews || visitors * 3
+      });
+    }
+    
+    return result;
+  }
+
+  async getWeeklyVisitors(): Promise<Array<{ day: string; visitors: number }>> {
+    const sessions = Array.from(this.sessions.values());
+    const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
+    const result: Array<{ day: string; visitors: number }> = [];
+    
+    for (let i = 6; i >= 0; i--) {
+      const date = new Date();
+      date.setDate(date.getDate() - i);
+      date.setHours(0, 0, 0, 0);
+      const nextDate = new Date(date);
+      nextDate.setDate(nextDate.getDate() + 1);
+      
+      const visitors = sessions.filter(s => {
+        const created = new Date(s.createdAt);
+        return created >= date && created < nextDate;
+      }).length;
+      
+      result.push({
+        day: dayNames[date.getDay()],
+        visitors
+      });
+    }
+    
+    return result;
+  }
+
+  async getCountryDistribution(): Promise<Array<{ country: string; count: number; color: string }>> {
+    const sessions = Array.from(this.sessions.values());
+    const countryMap: Record<string, number> = {};
+    
+    for (const session of sessions) {
+      const country = session.country || "Unknown";
+      countryMap[country] = (countryMap[country] || 0) + 1;
+    }
+    
+    const colors: Record<string, string> = {
+      "Korea": "#3B82F6",
+      "KR": "#3B82F6", 
+      "Vietnam": "#10B981",
+      "VN": "#10B981",
+      "Unknown": "#94A3B8"
+    };
+    
+    const result = Object.entries(countryMap)
+      .map(([country, count]) => ({
+        country: country === "KR" ? "Korea" : country === "VN" ? "Vietnam" : country === "Unknown" ? "Unknown" : country,
+        count,
+        color: colors[country] || "#F59E0B"
+      }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 5);
+    
+    if (result.length === 0) {
+      return [{ country: "No Data", count: 0, color: "#94A3B8" }];
+    }
+    
+    return result;
+  }
+
+  async getRecentActivity(limit: number): Promise<Array<{ action: string; user: string; time: string; type: string }>> {
+    const users = Array.from(this.users.values());
+    const payments = Array.from(this.paymentsMap.values());
+    const coupons = Array.from(this.couponUsagesMap.values());
+    
+    const activities: Array<{ action: string; user: string; time: Date; type: string }> = [];
+    
+    for (const user of users) {
+      const email = user.email || "Anonymous";
+      const maskedEmail = email.includes("@") 
+        ? email.substring(0, 3) + "***@" + email.split("@")[1] 
+        : email;
+      activities.push({
+        action: "New User Signup",
+        user: maskedEmail,
+        time: new Date(user.createdAt),
+        type: "user"
+      });
+    }
+    
+    for (const payment of payments) {
+      if (payment.status === "paid" || payment.status === "completed") {
+        const user = users.find(u => u.id === payment.userId);
+        const email = user?.email || "Anonymous";
+        const maskedEmail = email.includes("@")
+          ? email.substring(0, 3) + "***@" + email.split("@")[1]
+          : email;
+        activities.push({
+          action: "Premium Subscription",
+          user: maskedEmail,
+          time: new Date(payment.paidAt || payment.createdAt),
+          type: "premium"
+        });
+      }
+    }
+    
+    for (const coupon of coupons) {
+      const user = users.find(u => u.id === coupon.userId);
+      const email = user?.email || "Anonymous";
+      const maskedEmail = email.includes("@")
+        ? email.substring(0, 3) + "***@" + email.split("@")[1]
+        : email;
+      activities.push({
+        action: "Coupon Download",
+        user: maskedEmail,
+        time: new Date(coupon.usedAt),
+        type: "coupon"
+      });
+    }
+    
+    activities.sort((a, b) => b.time.getTime() - a.time.getTime());
+    
+    const formatTimeAgo = (date: Date): string => {
+      const now = new Date();
+      const diffMs = now.getTime() - date.getTime();
+      const diffMins = Math.floor(diffMs / 60000);
+      
+      if (diffMins < 1) return "Just Now";
+      if (diffMins < 60) return `${diffMins} min ago`;
+      const diffHours = Math.floor(diffMins / 60);
+      if (diffHours < 24) return `${diffHours} hr ago`;
+      const diffDays = Math.floor(diffHours / 24);
+      return `${diffDays} days ago`;
+    };
+    
+    return activities.slice(0, limit).map(a => ({
+      action: a.action,
+      user: a.user,
+      time: formatTimeAgo(a.time),
+      type: a.type
+    }));
   }
 
   // Payment methods
