@@ -1,10 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { 
   Plus, Edit2, Trash2, Eye, Clock, CheckCircle, XCircle, 
   ChevronRight, Store, AlertCircle, Upload, X, MapPin,
-  Phone, Globe, MessageCircle, Image as ImageIcon
+  Phone, Globe, MessageCircle, Image as ImageIcon, Loader2
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -157,6 +157,103 @@ export default function MyBusiness() {
   const [newService, setNewService] = useState("");
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<BusinessRegistration | null>(null);
+  const [isUploadingMain, setIsUploadingMain] = useState(false);
+  const [isUploadingGallery, setIsUploadingGallery] = useState(false);
+  const mainImageInputRef = useRef<HTMLInputElement>(null);
+  const galleryImageInputRef = useRef<HTMLInputElement>(null);
+
+  const uploadImage = async (file: File): Promise<string> => {
+    const response = await fetch("/api/uploads/request-url", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: file.name,
+        size: file.size,
+        contentType: file.type,
+      }),
+    });
+    
+    if (!response.ok) {
+      throw new Error("업로드 URL 요청 실패");
+    }
+    
+    const { uploadURL, objectPath } = await response.json();
+    
+    const uploadResponse = await fetch(uploadURL, {
+      method: "PUT",
+      headers: { "Content-Type": file.type },
+      body: file,
+    });
+    
+    if (!uploadResponse.ok) {
+      throw new Error("이미지 업로드 실패");
+    }
+    
+    return objectPath;
+  };
+
+  const handleMainImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    if (!file.type.startsWith("image/")) {
+      toast({ title: "이미지 파일만 업로드 가능합니다", variant: "destructive" });
+      return;
+    }
+    
+    if (file.size > 5 * 1024 * 1024) {
+      toast({ title: "5MB 이하 파일만 업로드 가능합니다", variant: "destructive" });
+      return;
+    }
+    
+    setIsUploadingMain(true);
+    try {
+      const objectPath = await uploadImage(file);
+      setFormData({ ...formData, mainImage: objectPath });
+      toast({ title: "대표 이미지 업로드 완료" });
+    } catch (error) {
+      toast({ title: "업로드 실패", description: (error as Error).message, variant: "destructive" });
+    } finally {
+      setIsUploadingMain(false);
+      if (mainImageInputRef.current) {
+        mainImageInputRef.current.value = "";
+      }
+    }
+  };
+
+  const handleGalleryImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    if (!file.type.startsWith("image/")) {
+      toast({ title: "이미지 파일만 업로드 가능합니다", variant: "destructive" });
+      return;
+    }
+    
+    if (file.size > 5 * 1024 * 1024) {
+      toast({ title: "5MB 이하 파일만 업로드 가능합니다", variant: "destructive" });
+      return;
+    }
+    
+    if (formData.galleryImages.length >= 4) {
+      toast({ title: "갤러리 이미지는 최대 4장까지 가능합니다", variant: "destructive" });
+      return;
+    }
+    
+    setIsUploadingGallery(true);
+    try {
+      const objectPath = await uploadImage(file);
+      setFormData({ ...formData, galleryImages: [...formData.galleryImages, objectPath] });
+      toast({ title: "갤러리 이미지 업로드 완료" });
+    } catch (error) {
+      toast({ title: "업로드 실패", description: (error as Error).message, variant: "destructive" });
+    } finally {
+      setIsUploadingGallery(false);
+      if (galleryImageInputRef.current) {
+        galleryImageInputRef.current.value = "";
+      }
+    }
+  };
 
   const { data: businesses, isLoading } = useQuery<BusinessRegistration[]>({
     queryKey: ["/api/my-businesses"],
@@ -514,82 +611,104 @@ export default function MyBusiness() {
               </div>
 
               <div>
-                <Label>대표 이미지 URL</Label>
-                <Input 
-                  value={formData.mainImage}
-                  onChange={(e) => setFormData({ ...formData, mainImage: e.target.value })}
-                  placeholder="이미지 URL을 입력하세요"
-                  data-testid="input-main-image"
+                <Label>대표 이미지</Label>
+                <p className="text-xs text-[#64748B] mb-2">업소의 메인 이미지를 업로드하세요 (최대 5MB)</p>
+                <input
+                  ref={mainImageInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleMainImageUpload}
+                  className="hidden"
+                  data-testid="input-main-image-file"
                 />
+                {formData.mainImage ? (
+                  <div className="relative aspect-video bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden max-w-xs">
+                    <img 
+                      src={formData.mainImage} 
+                      alt="대표 이미지" 
+                      className="w-full h-full object-cover" 
+                    />
+                    <button 
+                      type="button"
+                      onClick={() => setFormData({ ...formData, mainImage: "" })}
+                      className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1"
+                      data-testid="button-remove-main-image"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => mainImageInputRef.current?.click()}
+                    disabled={isUploadingMain}
+                    className="w-full h-24 border-dashed"
+                    data-testid="button-upload-main-image"
+                  >
+                    {isUploadingMain ? (
+                      <div className="flex items-center gap-2">
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                        <span>업로드 중...</span>
+                      </div>
+                    ) : (
+                      <div className="flex flex-col items-center gap-1">
+                        <Upload className="w-6 h-6" />
+                        <span className="text-sm">이미지 업로드</span>
+                      </div>
+                    )}
+                  </Button>
+                )}
               </div>
 
               <div>
                 <Label>갤러리 이미지 (최대 4장)</Label>
-                <p className="text-xs text-[#64748B] mb-2">업소 상세페이지에 표시될 추가 이미지입니다.</p>
+                <p className="text-xs text-[#64748B] mb-2">업소 상세페이지에 표시될 추가 이미지입니다 (각 5MB 이하)</p>
+                <input
+                  ref={galleryImageInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleGalleryImageUpload}
+                  className="hidden"
+                  data-testid="input-gallery-image-file"
+                />
                 <div className="grid grid-cols-2 gap-2 mb-2">
                   {formData.galleryImages.map((url, index) => (
                     <div key={index} className="relative aspect-video bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
-                      {url ? (
-                        <>
-                          <img src={url} alt={`갤러리 ${index + 1}`} className="w-full h-full object-cover" />
-                          <button 
-                            type="button"
-                            onClick={() => {
-                              const newImages = formData.galleryImages.filter((_, i) => i !== index);
-                              setFormData({ ...formData, galleryImages: newImages });
-                            }}
-                            className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1"
-                            data-testid={`button-remove-gallery-${index}`}
-                          >
-                            <X className="w-3 h-3" />
-                          </button>
-                        </>
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <ImageIcon className="w-8 h-8 text-[#64748B]" />
-                        </div>
-                      )}
+                      <img src={url} alt={`갤러리 ${index + 1}`} className="w-full h-full object-cover" />
+                      <button 
+                        type="button"
+                        onClick={() => {
+                          const newImages = formData.galleryImages.filter((_, i) => i !== index);
+                          setFormData({ ...formData, galleryImages: newImages });
+                        }}
+                        className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1"
+                        data-testid={`button-remove-gallery-${index}`}
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
                     </div>
                   ))}
-                </div>
-                {formData.galleryImages.length < 4 && (
-                  <div className="flex gap-2">
-                    <Input 
-                      placeholder="이미지 URL을 입력하세요"
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") {
-                          e.preventDefault();
-                          const input = e.target as HTMLInputElement;
-                          if (input.value.trim() && formData.galleryImages.length < 4) {
-                            setFormData({ 
-                              ...formData, 
-                              galleryImages: [...formData.galleryImages, input.value.trim()] 
-                            });
-                            input.value = "";
-                          }
-                        }
-                      }}
-                      data-testid="input-gallery-url"
-                    />
-                    <Button 
-                      type="button" 
+                  {formData.galleryImages.length < 4 && (
+                    <Button
+                      type="button"
                       variant="outline"
-                      onClick={(e) => {
-                        const input = (e.target as HTMLButtonElement).previousElementSibling as HTMLInputElement;
-                        if (input?.value?.trim() && formData.galleryImages.length < 4) {
-                          setFormData({ 
-                            ...formData, 
-                            galleryImages: [...formData.galleryImages, input.value.trim()] 
-                          });
-                          input.value = "";
-                        }
-                      }}
-                      data-testid="button-add-gallery"
+                      onClick={() => galleryImageInputRef.current?.click()}
+                      disabled={isUploadingGallery}
+                      className="aspect-video border-dashed"
+                      data-testid="button-upload-gallery-image"
                     >
-                      추가
+                      {isUploadingGallery ? (
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                      ) : (
+                        <div className="flex flex-col items-center gap-1">
+                          <Plus className="w-5 h-5" />
+                          <span className="text-xs">이미지 추가</span>
+                        </div>
+                      )}
                     </Button>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             </TabsContent>
 
