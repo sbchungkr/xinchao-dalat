@@ -1678,5 +1678,347 @@ export async function registerRoutes(
     }
   });
 
+  // ============ ADMIN PREMIUM CONTENT CRUD ============
+
+  // Get all premium categories (admin)
+  app.get("/api/admin/premium-categories", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const categories = await db.select().from(premiumCategories).orderBy(asc(premiumCategories.order));
+      res.json(categories);
+    } catch (error) {
+      console.error("Failed to fetch premium categories:", error);
+      res.status(500).json({ error: "Failed to fetch premium categories" });
+    }
+  });
+
+  // Get single premium category (admin)
+  app.get("/api/admin/premium-categories/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const [category] = await db.select().from(premiumCategories).where(eq(premiumCategories.id, req.params.id));
+      if (!category) {
+        return res.status(404).json({ error: "Category not found" });
+      }
+      // Also get items for this category
+      const items = await db.select().from(premiumItems).where(eq(premiumItems.categoryId, req.params.id)).orderBy(asc(premiumItems.order));
+      res.json({ ...category, items });
+    } catch (error) {
+      console.error("Failed to fetch premium category:", error);
+      res.status(500).json({ error: "Failed to fetch premium category" });
+    }
+  });
+
+  // Update premium category (admin)
+  app.patch("/api/admin/premium-categories/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { title, icon, section, isSpecialLink, linkTo, linkType, isRestaurantList, restaurantCategories, isCommunicationCard, cardCategories, order, isActive } = req.body;
+      
+      const updateData: Record<string, any> = {};
+      if (title !== undefined) updateData.title = title;
+      if (icon !== undefined) updateData.icon = icon;
+      if (section !== undefined) updateData.section = section;
+      if (isSpecialLink !== undefined) updateData.isSpecialLink = isSpecialLink;
+      if (linkTo !== undefined) updateData.linkTo = linkTo;
+      if (linkType !== undefined) updateData.linkType = linkType;
+      if (isRestaurantList !== undefined) updateData.isRestaurantList = isRestaurantList;
+      if (restaurantCategories !== undefined) updateData.restaurantCategories = restaurantCategories;
+      if (isCommunicationCard !== undefined) updateData.isCommunicationCard = isCommunicationCard;
+      if (cardCategories !== undefined) updateData.cardCategories = cardCategories;
+      if (order !== undefined) updateData.order = order;
+      if (isActive !== undefined) updateData.isActive = isActive;
+      
+      const [updated] = await db.update(premiumCategories)
+        .set(updateData)
+        .where(eq(premiumCategories.id, req.params.id))
+        .returning();
+      
+      if (!updated) {
+        return res.status(404).json({ error: "Category not found" });
+      }
+      res.json({ success: true, category: updated });
+    } catch (error) {
+      console.error("Failed to update premium category:", error);
+      res.status(500).json({ error: "Failed to update premium category" });
+    }
+  });
+
+  // Get all premium items (admin)
+  app.get("/api/admin/premium-items", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const categoryId = req.query.categoryId as string | undefined;
+      if (categoryId) {
+        const items = await db.select().from(premiumItems).where(eq(premiumItems.categoryId, categoryId)).orderBy(asc(premiumItems.order));
+        res.json(items);
+      } else {
+        const items = await db.select().from(premiumItems).orderBy(asc(premiumItems.order));
+        res.json(items);
+      }
+    } catch (error) {
+      console.error("Failed to fetch premium items:", error);
+      res.status(500).json({ error: "Failed to fetch premium items" });
+    }
+  });
+
+  // Create premium item (admin)
+  app.post("/api/admin/premium-items", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { categoryId, title, description, order } = req.body;
+      if (!categoryId || !title) {
+        return res.status(400).json({ error: "categoryId and title are required" });
+      }
+      
+      const [item] = await db.insert(premiumItems).values({
+        categoryId,
+        title,
+        description: description || "",
+        order: order || 0,
+        isActive: true
+      }).returning();
+      
+      res.json({ success: true, item });
+    } catch (error) {
+      console.error("Failed to create premium item:", error);
+      res.status(500).json({ error: "Failed to create premium item" });
+    }
+  });
+
+  // Update premium item (admin)
+  app.patch("/api/admin/premium-items/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { title, description, order, isActive } = req.body;
+      
+      const updateData: Record<string, any> = {};
+      if (title !== undefined) updateData.title = title;
+      if (description !== undefined) updateData.description = description;
+      if (order !== undefined) updateData.order = order;
+      if (isActive !== undefined) updateData.isActive = isActive;
+      
+      const [updated] = await db.update(premiumItems)
+        .set(updateData)
+        .where(eq(premiumItems.id, req.params.id))
+        .returning();
+      
+      if (!updated) {
+        return res.status(404).json({ error: "Item not found" });
+      }
+      res.json({ success: true, item: updated });
+    } catch (error) {
+      console.error("Failed to update premium item:", error);
+      res.status(500).json({ error: "Failed to update premium item" });
+    }
+  });
+
+  // Delete premium item (admin)
+  app.delete("/api/admin/premium-items/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const [deleted] = await db.delete(premiumItems).where(eq(premiumItems.id, req.params.id)).returning();
+      if (!deleted) {
+        return res.status(404).json({ error: "Item not found" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete premium item:", error);
+      res.status(500).json({ error: "Failed to delete premium item" });
+    }
+  });
+
+  // Get section filters (admin)
+  app.get("/api/admin/premium-section-filters", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const filters = await db.select().from(premiumSectionFilters).orderBy(asc(premiumSectionFilters.order));
+      res.json(filters);
+    } catch (error) {
+      console.error("Failed to fetch section filters:", error);
+      res.status(500).json({ error: "Failed to fetch section filters" });
+    }
+  });
+
+  // Update section filter (admin)
+  app.patch("/api/admin/premium-section-filters/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { name, icon, order, isActive } = req.body;
+      
+      const updateData: Record<string, any> = {};
+      if (name !== undefined) updateData.name = name;
+      if (icon !== undefined) updateData.icon = icon;
+      if (order !== undefined) updateData.order = order;
+      if (isActive !== undefined) updateData.isActive = isActive;
+      
+      const [updated] = await db.update(premiumSectionFilters)
+        .set(updateData)
+        .where(eq(premiumSectionFilters.id, req.params.id))
+        .returning();
+      
+      if (!updated) {
+        return res.status(404).json({ error: "Filter not found" });
+      }
+      res.json({ success: true, filter: updated });
+    } catch (error) {
+      console.error("Failed to update section filter:", error);
+      res.status(500).json({ error: "Failed to update section filter" });
+    }
+  });
+
+  // Get korean restaurants (admin)
+  app.get("/api/admin/premium-korean-restaurants", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const restaurants = await db.select().from(premiumKoreanRestaurants).orderBy(asc(premiumKoreanRestaurants.order));
+      res.json(restaurants);
+    } catch (error) {
+      console.error("Failed to fetch korean restaurants:", error);
+      res.status(500).json({ error: "Failed to fetch korean restaurants" });
+    }
+  });
+
+  // Create korean restaurant (admin)
+  app.post("/api/admin/premium-korean-restaurants", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { name, menu, category, mapUrl, badge, order } = req.body;
+      if (!name) {
+        return res.status(400).json({ error: "name is required" });
+      }
+      
+      const [restaurant] = await db.insert(premiumKoreanRestaurants).values({
+        name,
+        menu: menu || null,
+        category: category || null,
+        mapUrl: mapUrl || null,
+        badge: badge || null,
+        order: order || 0,
+        isActive: true
+      }).returning();
+      
+      res.json({ success: true, restaurant });
+    } catch (error) {
+      console.error("Failed to create korean restaurant:", error);
+      res.status(500).json({ error: "Failed to create korean restaurant" });
+    }
+  });
+
+  // Update korean restaurant (admin)
+  app.patch("/api/admin/premium-korean-restaurants/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { name, menu, category, mapUrl, badge, order, isActive } = req.body;
+      
+      const updateData: Record<string, any> = {};
+      if (name !== undefined) updateData.name = name;
+      if (menu !== undefined) updateData.menu = menu;
+      if (category !== undefined) updateData.category = category;
+      if (mapUrl !== undefined) updateData.mapUrl = mapUrl;
+      if (badge !== undefined) updateData.badge = badge;
+      if (order !== undefined) updateData.order = order;
+      if (isActive !== undefined) updateData.isActive = isActive;
+      
+      const [updated] = await db.update(premiumKoreanRestaurants)
+        .set(updateData)
+        .where(eq(premiumKoreanRestaurants.id, req.params.id))
+        .returning();
+      
+      if (!updated) {
+        return res.status(404).json({ error: "Restaurant not found" });
+      }
+      res.json({ success: true, restaurant: updated });
+    } catch (error) {
+      console.error("Failed to update korean restaurant:", error);
+      res.status(500).json({ error: "Failed to update korean restaurant" });
+    }
+  });
+
+  // Delete korean restaurant (admin)
+  app.delete("/api/admin/premium-korean-restaurants/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const [deleted] = await db.delete(premiumKoreanRestaurants).where(eq(premiumKoreanRestaurants.id, req.params.id)).returning();
+      if (!deleted) {
+        return res.status(404).json({ error: "Restaurant not found" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete korean restaurant:", error);
+      res.status(500).json({ error: "Failed to delete korean restaurant" });
+    }
+  });
+
+  // Get communication cards (admin)
+  app.get("/api/admin/communication-cards", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const category = req.query.category as string | undefined;
+      if (category) {
+        const cards = await db.select().from(communicationCards).where(eq(communicationCards.category, category)).orderBy(asc(communicationCards.order));
+        res.json(cards);
+      } else {
+        const cards = await db.select().from(communicationCards).orderBy(asc(communicationCards.order));
+        res.json(cards);
+      }
+    } catch (error) {
+      console.error("Failed to fetch communication cards:", error);
+      res.status(500).json({ error: "Failed to fetch communication cards" });
+    }
+  });
+
+  // Create communication card (admin)
+  app.post("/api/admin/communication-cards", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { category, korean, vietnamese, image, order } = req.body;
+      if (!category || !korean || !vietnamese) {
+        return res.status(400).json({ error: "category, korean, and vietnamese are required" });
+      }
+      
+      const [card] = await db.insert(communicationCards).values({
+        category,
+        korean,
+        vietnamese,
+        image: image || null,
+        order: order || 0,
+        isActive: true
+      }).returning();
+      
+      res.json({ success: true, card });
+    } catch (error) {
+      console.error("Failed to create communication card:", error);
+      res.status(500).json({ error: "Failed to create communication card" });
+    }
+  });
+
+  // Update communication card (admin)
+  app.patch("/api/admin/communication-cards/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { category, korean, vietnamese, image, order, isActive } = req.body;
+      
+      const updateData: Record<string, any> = {};
+      if (category !== undefined) updateData.category = category;
+      if (korean !== undefined) updateData.korean = korean;
+      if (vietnamese !== undefined) updateData.vietnamese = vietnamese;
+      if (image !== undefined) updateData.image = image;
+      if (order !== undefined) updateData.order = order;
+      if (isActive !== undefined) updateData.isActive = isActive;
+      
+      const [updated] = await db.update(communicationCards)
+        .set(updateData)
+        .where(eq(communicationCards.id, req.params.id))
+        .returning();
+      
+      if (!updated) {
+        return res.status(404).json({ error: "Card not found" });
+      }
+      res.json({ success: true, card: updated });
+    } catch (error) {
+      console.error("Failed to update communication card:", error);
+      res.status(500).json({ error: "Failed to update communication card" });
+    }
+  });
+
+  // Delete communication card (admin)
+  app.delete("/api/admin/communication-cards/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const [deleted] = await db.delete(communicationCards).where(eq(communicationCards.id, req.params.id)).returning();
+      if (!deleted) {
+        return res.status(404).json({ error: "Card not found" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete communication card:", error);
+      res.status(500).json({ error: "Failed to delete communication card" });
+    }
+  });
+
   return httpServer;
 }
