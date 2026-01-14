@@ -107,31 +107,53 @@ export default function Emergency() {
   };
 
   const getIconForSection = (iconName: string) => {
-    switch (iconName) {
-      case "phone": return <Phone className="w-4 h-4" style={{ color: primaryColor }} />;
-      case "passport": return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill={primaryColor}>
-          <path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2H6zm6 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 14H6v-1c0-2 4-3.1 6-3.1s6 1.1 6 3.1v1z"/>
-        </svg>
-      );
-      case "theft": return <AlertTriangle className="w-4 h-4" style={{ color: primaryColor }} />;
-      case "accident": return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill={primaryColor}>
-          <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/>
-        </svg>
-      );
-      case "hospital": return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill={primaryColor}>
-          <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>
-        </svg>
-      );
-      case "pharmacy": return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill={primaryColor}>
-          <path d="M4.22 11.29l5.5-5.5c1.56-1.56 4.09-1.56 5.66 0 1.56 1.56 1.56 4.09 0 5.66l-5.5 5.5c-1.56 1.56-4.09 1.56-5.66 0-1.56-1.57-1.56-4.1 0-5.66zm10.32 1.92l1.41-1.41-4.95-4.95-1.41 1.41 4.95 4.95z"/>
-        </svg>
-      );
-      default: return <AlertTriangle className="w-4 h-4" style={{ color: primaryColor }} />;
-    }
+    const iconBgColors: Record<string, string> = {
+      phone: "#D32F2F",
+      passport: "#1565C0",
+      theft: "#FF9800",
+      accident: "#E53935",
+      hospital: "#2E7D32",
+      pharmacy: "#00897B"
+    };
+    
+    const bgColor = iconBgColors[iconName] || primaryColor;
+    
+    const renderIcon = () => {
+      switch (iconName) {
+        case "phone": return <Phone className="w-3.5 h-3.5 text-white" />;
+        case "passport": return (
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+            <path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2H6zm6 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 14H6v-1c0-2 4-3.1 6-3.1s6 1.1 6 3.1v1z"/>
+          </svg>
+        );
+        case "theft": return <AlertTriangle className="w-3.5 h-3.5 text-white" />;
+        case "accident": return (
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/>
+          </svg>
+        );
+        case "hospital": return (
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+            <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>
+          </svg>
+        );
+        case "pharmacy": return (
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+            <path d="M4.22 11.29l5.5-5.5c1.56-1.56 4.09-1.56 5.66 0 1.56 1.56 1.56 4.09 0 5.66l-5.5 5.5c-1.56 1.56-4.09 1.56-5.66 0-1.56-1.57-1.56-4.1 0-5.66zm10.32 1.92l1.41-1.41-4.95-4.95-1.41 1.41 4.95 4.95z"/>
+          </svg>
+        );
+        default: return <AlertTriangle className="w-3.5 h-3.5 text-white" />;
+      }
+    };
+    
+    return (
+      <div 
+        className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0"
+        style={{ backgroundColor: bgColor }}
+      >
+        {renderIcon()}
+      </div>
+    );
   };
 
   const renderSectionContent = (sectionId: string) => {
