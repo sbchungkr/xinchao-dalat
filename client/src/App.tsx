@@ -6,7 +6,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
-import { AuthProvider } from "@/hooks/use-auth";
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -74,16 +73,14 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <TooltipProvider>
-          <AuthProvider>
-            <Router>
-              <ScrollToTop />
-              <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A]">
-                <Routes />
-                <BottomTabNav />
-              </div>
-            </Router>
-            <Toaster />
-          </AuthProvider>
+          <Router>
+            <ScrollToTop />
+            <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A]">
+              <Routes />
+              <BottomTabNav />
+            </div>
+          </Router>
+          <Toaster />
         </TooltipProvider>
       </ThemeProvider>
     </QueryClientProvider>

@@ -1,4 +1,4 @@
-import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, LogOut, Crown, ChevronRight } from "lucide-react";
+import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, LogOut, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -26,21 +26,11 @@ const displayModes = [
 
 export default function Settings() {
   const { theme, setTheme, appColor, setAppColor, primaryColor } = useTheme();
-  const { user, isLoading, logout } = useAuth();
+  const { user, isLoading, isAuthenticated, logout } = useAuth();
 
-  const tierLabels: Record<string, string> = {
-    guest: "게스트",
-    free: "무료 회원",
-    premium: "프리미엄"
-  };
-
-  const roleLabels: Record<string, string> = {
-    general: "일반 사용자",
-    business: "비즈니스",
-    exchange: "환전소",
-    subadmin: "부관리자",
-    admin: "관리자"
-  };
+  const displayName = user ? 
+    (user.firstName && user.lastName ? `${user.firstName} ${user.lastName}` : user.firstName || user.email || "사용자") 
+    : null;
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
@@ -63,53 +53,34 @@ export default function Settings() {
             <div className="flex items-center justify-center py-4">
               <div className="w-6 h-6 border-2 border-t-transparent rounded-full animate-spin" style={{ borderColor: primaryColor, borderTopColor: 'transparent' }} />
             </div>
-          ) : user ? (
+          ) : isAuthenticated && user ? (
             <div className="space-y-3">
               <div className="flex items-center gap-3 p-3 bg-[#F5F5F5] dark:bg-[#353739] rounded-xl">
                 <div className="w-12 h-12 rounded-full bg-[#E0E0E0] dark:bg-[#505254] flex items-center justify-center overflow-hidden">
-                  {user.profileImage ? (
-                    <img src={user.profileImage} alt={user.displayName || "프로필"} className="w-full h-full object-cover" />
+                  {user.profileImageUrl ? (
+                    <img src={user.profileImageUrl} alt={displayName || "프로필"} className="w-full h-full object-cover" />
                   ) : (
                     <User className="w-6 h-6 text-[#999999]" />
                   )}
                 </div>
                 <div className="flex-1">
                   <div className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
-                    {user.displayName || user.email}
+                    {displayName}
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-[#666666] dark:text-[#BBBBBB]">
-                    <span className="px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: primaryColor }}>
-                      {tierLabels[user.tier] || user.tier}
-                    </span>
-                    {user.role !== "general" && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#E0E0E0] dark:bg-[#505254]">
-                        {roleLabels[user.role] || user.role}
-                      </span>
-                    )}
+                  <div className="text-xs text-[#666666] dark:text-[#BBBBBB]">
+                    {user.email}
                   </div>
                 </div>
               </div>
               
-              {user.tier !== "premium" && (
-                <button
-                  onClick={() => window.location.href = "/premium"}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-white font-medium"
-                  style={{ backgroundColor: primaryColor }}
-                  data-testid="button-upgrade-premium"
-                >
-                  <Crown className="w-5 h-5" />
-                  프리미엄 업그레이드
-                </button>
-              )}
-              
-              <button
-                onClick={() => logout()}
+              <a
+                href="/api/logout"
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-[#E0E0E0] dark:border-[#505254] text-[#666666] dark:text-[#BBBBBB] font-medium hover:bg-[#F5F5F5] dark:hover:bg-[#353739] transition-colors"
                 data-testid="button-logout"
               >
                 <LogOut className="w-5 h-5" />
                 로그아웃
-              </button>
+              </a>
             </div>
           ) : (
             <Link href="/login">

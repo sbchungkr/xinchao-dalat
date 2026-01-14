@@ -1,39 +1,19 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { User, ArrowLeft, Crown } from "lucide-react";
-import { SiGoogle, SiKakaotalk } from "react-icons/si";
 import { useAuth } from "@/hooks/use-auth";
 import { useTheme } from "@/components/theme-provider";
 
 export default function Login() {
   const [, setLocation] = useLocation();
-  const { user, isLoading, loginWithGoogle, loginWithKakao } = useAuth();
+  const { user, isLoading } = useAuth();
   const { primaryColor } = useTheme();
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (user && !isLoading) {
       setLocation("/settings");
     }
   }, [user, isLoading, setLocation]);
-
-  const handleGoogleLogin = async () => {
-    setIsSubmitting(true);
-    try {
-      await loginWithGoogle();
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleKakaoLogin = async () => {
-    setIsSubmitting(true);
-    try {
-      await loginWithKakao();
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   if (isLoading) {
     return (
@@ -83,26 +63,20 @@ export default function Login() {
           </h3>
           
           <div className="space-y-3">
-            <button
-              onClick={handleGoogleLogin}
-              disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-3 py-3.5 rounded-xl bg-white border border-[#E0E0E0] dark:border-[#505254] dark:bg-[#353739] text-[#1A1A1A] dark:text-[#ECEDEE] font-medium hover:bg-[#F5F5F5] dark:hover:bg-[#404244] transition-colors disabled:opacity-50"
-              data-testid="button-google-login"
+            <a
+              href="/api/login"
+              className="w-full flex items-center justify-center gap-3 py-3.5 rounded-xl text-white font-medium transition-colors"
+              style={{ backgroundColor: primaryColor }}
+              data-testid="button-login"
             >
-              <SiGoogle className="w-5 h-5 text-[#4285F4]" />
-              Google로 계속하기
-            </button>
-            
-            <button
-              onClick={handleKakaoLogin}
-              disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-3 py-3.5 rounded-xl bg-[#FEE500] text-[#000000] font-medium hover:bg-[#F5DC00] transition-colors disabled:opacity-50"
-              data-testid="button-kakao-login"
-            >
-              <SiKakaotalk className="w-5 h-5" />
-              카카오로 계속하기
-            </button>
+              <User className="w-5 h-5" />
+              로그인하기
+            </a>
           </div>
+          
+          <p className="text-xs text-center text-[#999999] dark:text-[#777777] mt-4">
+            Google, GitHub, Apple 등으로 로그인할 수 있습니다
+          </p>
         </div>
 
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_8px_rgba(0,0,0,0.08)] p-6">

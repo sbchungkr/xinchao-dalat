@@ -4,79 +4,40 @@ import { storage } from "./storage";
 import { db } from "./db";
 import { premiumSections, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory } from "@shared/schema";
 import { eq, asc, desc } from "drizzle-orm";
-import cookieParser from "cookie-parser";
-import {
-  authMiddleware,
-  requireAuth,
-  requireRole,
-  requireTier,
-  logout,
-  getCurrentUser,
-  googleAuthUrl,
-  handleGoogleCallback,
-  kakaoAuthUrl,
-  handleKakaoCallback,
-  getCountryFromIp,
-  type AuthenticatedRequest,
-} from "./auth";
+import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
 
 // Cache for exchange rate history
 let exchangeHistoryCache: { data: any; timestamp: number; range: string } | null = null;
 const CACHE_DURATION = 15 * 60 * 1000; // 15 minutes
+
+// Extended Request type for authenticated requests
+interface AuthenticatedRequest extends Request {
+  user?: {
+    claims?: {
+      sub: string;
+      email?: string;
+      first_name?: string;
+      last_name?: string;
+      profile_image_url?: string;
+    };
+    id?: string;
+    role?: string;
+  };
+}
+
+// Simple country detection (placeholder - can be enhanced with IP geolocation service)
+async function getCountryFromIp(ip: string): Promise<string> {
+  return "unknown";
+}
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
   
-  // Middleware
-  app.use(cookieParser());
-  app.use(authMiddleware);
-
-  // ============ AUTH ROUTES ============
-  
-  // Get current user
-  app.get("/api/auth/me", getCurrentUser);
-
-  // Logout
-  app.post("/api/auth/logout", logout);
-
-  // Google OAuth
-  app.get("/api/auth/google", (req: Request, res: Response) => {
-    const url = googleAuthUrl();
-    if (!url || url === "#") {
-      return res.status(503).json({ error: "Google OAuth not configured" });
-    }
-    res.redirect(url);
-  });
-
-  app.get("/api/auth/google/callback", async (req: Request, res: Response) => {
-    const code = req.query.code as string;
-    if (!code) {
-      return res.redirect("/?error=no_code");
-    }
-    await handleGoogleCallback(code, req, res);
-  });
-
-  // Kakao OAuth (placeholder - to be configured later)
-  app.get("/api/auth/kakao", (req: Request, res: Response) => {
-    const url = kakaoAuthUrl();
-    if (!url || url === "#") {
-      return res.status(503).json({ 
-        error: "Kakao OAuth not configured",
-        message: "카카오 로그인은 준비 중입니다."
-      });
-    }
-    res.redirect(url);
-  });
-
-  app.get("/api/auth/kakao/callback", async (req: Request, res: Response) => {
-    const code = req.query.code as string;
-    if (!code) {
-      return res.redirect("/?error=no_code");
-    }
-    await handleKakaoCallback(code, req, res);
-  });
+  // Setup Replit Auth (BEFORE other routes)
+  await setupAuth(app);
+  registerAuthRoutes(app);
 
   // ============ ANALYTICS ROUTES ============
 
@@ -91,11 +52,12 @@ export async function registerRoutes(
 
       const ip = req.ip || req.socket.remoteAddress || "";
       const country = await getCountryFromIp(ip);
+      const userId = req.user?.claims?.sub || null;
 
       await storage.createAnalyticsEvent({
         eventType,
-        userId: req.user?.id || null,
-        sessionId: req.session?.id || null,
+        userId,
+        sessionId: null,
         placeId: placeId || null,
         metadata: metadata || null,
         ipAddress: ip,
@@ -113,7 +75,8 @@ export async function registerRoutes(
   // Track coupon usage
   app.post("/api/analytics/coupon", async (req: AuthenticatedRequest, res: Response) => {
     try {
-      if (!req.user) {
+      const userId = req.user?.claims?.sub;
+      if (!userId) {
         return res.status(401).json({ error: "Authentication required" });
       }
 
@@ -124,7 +87,7 @@ export async function registerRoutes(
       }
 
       await storage.createCouponUsage({
-        userId: req.user.id,
+        userId,
         placeId,
         alertId,
       });
@@ -135,7 +98,7 @@ export async function registerRoutes(
       
       await storage.createAnalyticsEvent({
         eventType: "coupon_use",
-        userId: req.user.id,
+        userId,
         placeId,
         metadata: { alertId },
         ipAddress: ip,
@@ -151,7 +114,7 @@ export async function registerRoutes(
   });
 
   // Get traffic stats (admin only)
-  app.get("/api/admin/stats/traffic", requireAuth, requireRole("admin", "subadmin"), async (req: AuthenticatedRequest, res: Response) => {
+  app.get("/api/admin/stats/traffic", isAuthenticated, async (req: AuthenticatedRequest, res: Response) => {
     try {
       const { startDate, endDate } = req.query;
       const stats = await storage.getDailyTrafficStats(
@@ -165,7 +128,7 @@ export async function registerRoutes(
   });
 
   // Get place stats (admin or business owner)
-  app.get("/api/admin/stats/places", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  app.get("/api/admin/stats/places", isAuthenticated, async (req: AuthenticatedRequest, res: Response) => {
     try {
       const { startDate, endDate, placeId } = req.query;
       const start = startDate as string || new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
