@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { useParams, useLocation } from "wouter";
-import { ArrowLeft, Heart, Check, MapPin, Clock, Phone, Globe, MessageSquare } from "lucide-react";
+import { ArrowLeft, Heart, Check, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Gift, X, Bell } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
+import { useQuery } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 import placesDetailData from "@/data/places-detail.json";
 import placesData from "@/data/places.json";
 import mikazukiImage from "@assets/미카즈키온천_1766918427816.jpg";
@@ -139,11 +141,33 @@ export default function PlaceDetailPage() {
   const { toast } = useToast();
   
   const [isFavorite, setIsFavorite] = useState(false);
+  const [alertModalOpen, setAlertModalOpen] = useState(false);
+  const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
+  
+  // Try to fetch from API first (for registered businesses)
+  const { data: apiBusiness } = useQuery<any>({
+    queryKey: ["/api/businesses", id],
+    enabled: !!id,
+  });
   
   const placeFromDetailJson: PlaceDetail | undefined = id ? (placesDetailData as Record<string, PlaceDetail>)[id] : undefined;
   const placeFromPlacesJson = id ? findPlaceFromPlacesJson(id) : undefined;
   const place = placeFromDetailJson || placeFromPlacesJson;
-  const heroImage = place && id ? getPlaceImage(id, place.category) : "";
+  const heroImage = place && id ? getPlaceImage(id, place.category) : apiBusiness?.images?.[0] || "";
+  
+  // Get alerts from API business if available
+  const alerts: Alert[] = apiBusiness?.alerts?.filter((a: Alert) => a.isActive) || [];
+  const hasActiveAlerts = alerts.length > 0;
+  
+  // Track user interactions for analytics
+  const trackInteraction = async (eventType: string) => {
+    if (!id) return;
+    try {
+      await apiRequest("POST", `/api/businesses/${id}/track`, { eventType });
+    } catch {
+      // Silent fail for tracking
+    }
+  };
 
   useEffect(() => {
     if (id) {
@@ -181,6 +205,7 @@ export default function PlaceDetailPage() {
   };
 
   const openMaps = () => {
+    trackInteraction("map_click");
     if (place?.mapUrl) {
       window.open(place.mapUrl, '_blank', 'noopener,noreferrer');
     } else if (place) {
@@ -190,6 +215,7 @@ export default function PlaceDetailPage() {
   };
 
   const openKakaoTalk = () => {
+    trackInteraction("kakao_click");
     if (place?.kakaoUrl) {
       window.open(place.kakaoUrl, '_blank', 'noopener,noreferrer');
     } else {
@@ -198,6 +224,7 @@ export default function PlaceDetailPage() {
   };
 
   const openGrab = async () => {
+    trackInteraction("grab_click");
     if (!place) return;
     
     // Use Vietnamese address for Grab compatibility
@@ -394,6 +421,42 @@ export default function PlaceDetailPage() {
         </div>
       </div>
 
+      {/* Alert/Coupon/Discount Buttons */}
+      {hasActiveAlerts && (
+        <div className="flex flex-wrap gap-2 mx-4 mt-4">
+          {alerts.map((alert) => {
+            const isCoupon = alert.type === "coupon";
+            const isDiscount = alert.type === "discount";
+            const isNotice = alert.type === "notice";
+            const isEvent = alert.type === "event";
+            
+            return (
+              <button
+                key={alert.id}
+                onClick={() => {
+                  trackInteraction(isCoupon ? "coupon_click" : isDiscount ? "discount_click" : "card_click");
+                  setSelectedAlert(alert);
+                  setAlertModalOpen(true);
+                }}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-opacity hover:opacity-80 ${
+                  isCoupon ? "bg-[#FF6B6B]" : 
+                  isDiscount ? "bg-[#FF9F43]" : 
+                  isEvent ? "bg-[#6C5CE7]" :
+                  "bg-[#00B894]"
+                }`}
+                data-testid={`button-alert-${alert.type}-${alert.id}`}
+              >
+                {isCoupon && <Gift className="w-4 h-4 text-white" />}
+                {isDiscount && <Tag className="w-4 h-4 text-white" />}
+                {isEvent && <Bell className="w-4 h-4 text-white" />}
+                {isNotice && <Bell className="w-4 h-4 text-white" />}
+                <span className="text-sm font-semibold text-white">{alert.title}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div className="flex gap-3 mx-4 mt-4 pb-5">
         <button 
           onClick={openKakaoTalk}
@@ -423,6 +486,80 @@ export default function PlaceDetailPage() {
         </button>
       </div>
       </div>
+
+      {/* Alert Modal */}
+      {alertModalOpen && selectedAlert && (
+        <div 
+          className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+          onClick={() => setAlertModalOpen(false)}
+        >
+          <div 
+            className="bg-white dark:bg-[#1A1A1A] rounded-2xl w-full max-w-md p-6 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setAlertModalOpen(false)}
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#F0F0F0] dark:bg-white/10 flex items-center justify-center"
+              data-testid="button-close-alert-modal"
+            >
+              <X className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
+            </button>
+            
+            <div className="flex items-center gap-3 mb-4">
+              <div 
+                className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                  selectedAlert.type === "coupon" ? "bg-[#FF6B6B]" : 
+                  selectedAlert.type === "discount" ? "bg-[#FF9F43]" : 
+                  selectedAlert.type === "event" ? "bg-[#6C5CE7]" :
+                  "bg-[#00B894]"
+                }`}
+              >
+                {selectedAlert.type === "coupon" && <Gift className="w-5 h-5 text-white" />}
+                {selectedAlert.type === "discount" && <Tag className="w-5 h-5 text-white" />}
+                {selectedAlert.type === "event" && <Bell className="w-5 h-5 text-white" />}
+                {selectedAlert.type === "notice" && <Bell className="w-5 h-5 text-white" />}
+              </div>
+              <div>
+                <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
+                  selectedAlert.type === "coupon" ? "bg-[#FF6B6B]/20 text-[#FF6B6B]" : 
+                  selectedAlert.type === "discount" ? "bg-[#FF9F43]/20 text-[#FF9F43]" : 
+                  selectedAlert.type === "event" ? "bg-[#6C5CE7]/20 text-[#6C5CE7]" :
+                  "bg-[#00B894]/20 text-[#00B894]"
+                }`}>
+                  {selectedAlert.type === "coupon" ? "쿠폰" : 
+                   selectedAlert.type === "discount" ? "할인" : 
+                   selectedAlert.type === "event" ? "이벤트" : "공지"}
+                </span>
+              </div>
+            </div>
+            
+            <h3 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
+              {selectedAlert.title}
+            </h3>
+            
+            <p className="text-[#666666] dark:text-[#BBBBBB] leading-relaxed whitespace-pre-wrap">
+              {selectedAlert.message}
+            </p>
+            
+            {(selectedAlert.type === "coupon" || selectedAlert.type === "discount") && (
+              <button
+                onClick={() => {
+                  toast({
+                    title: selectedAlert.type === "coupon" ? "쿠폰이 저장되었습니다" : "할인 정보가 저장되었습니다",
+                    description: "업소 방문 시 직원에게 보여주세요",
+                  });
+                  setAlertModalOpen(false);
+                }}
+                className="w-full mt-6 py-3 rounded-xl font-semibold text-white transition-opacity hover:opacity-80"
+                style={{ backgroundColor: selectedAlert.type === "coupon" ? "#FF6B6B" : "#FF9F43" }}
+                data-testid="button-save-coupon"
+              >
+                {selectedAlert.type === "coupon" ? "쿠폰 저장하기" : "할인 정보 저장"}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
