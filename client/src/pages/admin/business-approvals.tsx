@@ -102,9 +102,7 @@ export default function BusinessApprovals() {
 
   const approveMutation = useMutation({
     mutationFn: async (id: string) => {
-      return apiRequest(`/api/admin/business-registrations/${id}/approve`, {
-        method: "POST",
-      });
+      return apiRequest("POST", `/api/admin/business-registrations/${id}/approve`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
@@ -120,10 +118,7 @@ export default function BusinessApprovals() {
 
   const rejectMutation = useMutation({
     mutationFn: async ({ id, reason }: { id: string; reason: string }) => {
-      return apiRequest(`/api/admin/business-registrations/${id}/reject`, {
-        method: "POST",
-        body: JSON.stringify({ reason }),
-      });
+      return apiRequest("POST", `/api/admin/business-registrations/${id}/reject`, { reason });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
@@ -141,10 +136,7 @@ export default function BusinessApprovals() {
 
   const toggleFeaturedMutation = useMutation({
     mutationFn: async ({ id, isFeatured }: { id: string; isFeatured: boolean }) => {
-      return apiRequest(`/api/admin/business-registrations/${id}/featured`, {
-        method: "PATCH",
-        body: JSON.stringify({ isFeatured }),
-      });
+      return apiRequest("PATCH", `/api/admin/business-registrations/${id}/featured`, { isFeatured });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
@@ -154,10 +146,7 @@ export default function BusinessApprovals() {
 
   const toggleActiveMutation = useMutation({
     mutationFn: async ({ id, isActive }: { id: string; isActive: boolean }) => {
-      return apiRequest(`/api/admin/business-registrations/${id}/active`, {
-        method: "PATCH",
-        body: JSON.stringify({ isActive }),
-      });
+      return apiRequest("PATCH", `/api/admin/business-registrations/${id}/active`, { isActive });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
