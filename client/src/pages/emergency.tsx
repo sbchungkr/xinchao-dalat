@@ -345,11 +345,15 @@ export default function Emergency() {
       
       <div className="emergency-content">
         {renderEmergencyNumbers()}
-        {renderPassportLoss()}
-        {renderTheft()}
-        {renderAccident()}
+        
+        <div className="emergency-card-grid">
+          {renderPassportLoss()}
+          {renderTheft()}
+          {renderAccident()}
+          {renderKoreanPharmacy()}
+        </div>
+        
         {renderHospitals()}
-        {renderKoreanPharmacy()}
         {renderCommunityTip()}
       </div>
     </div>

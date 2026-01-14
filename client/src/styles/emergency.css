@@ -19,6 +19,28 @@
   padding: 12px;
 }
 
+.emergency-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.emergency-card-grid .emergency-section {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.emergency-card-grid .steps-list {
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .emergency-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .emergency-section {
   background-color: #FFFFFF;
   border-radius: 20px;
