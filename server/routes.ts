@@ -2,7 +2,7 @@ import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
-import { premiumSections, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide } from "@shared/schema";
 import { eq, asc, desc } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -819,77 +819,85 @@ export async function registerRoutes(
     }
   });
 
-  // Get full premium data structure (reads from JSON file)
+  // Get full premium data structure (reads from database)
   app.get("/api/premium/data", async (req, res) => {
     try {
-      const fs = await import('fs');
-      const path = await import('path');
-      // In production, JSON is in dist folder; in development, it's in server folder
-      const isProd = process.env.NODE_ENV === 'production';
-      const jsonPath = isProd 
-        ? path.join(process.cwd(), 'dist', 'premium-data.json')
-        : path.join(process.cwd(), 'server', 'premium-data.json');
-      const jsonData = JSON.parse(fs.readFileSync(jsonPath, 'utf-8'));
+      // Fetch all data from database
+      const [filters, categories, items, barbershops, koreanRestaurants, cards] = await Promise.all([
+        db.select().from(premiumSectionFilters).orderBy(asc(premiumSectionFilters.order)),
+        db.select().from(premiumCategories).orderBy(asc(premiumCategories.order)),
+        db.select().from(premiumItems).orderBy(asc(premiumItems.order)),
+        db.select().from(premiumBarbershops).orderBy(asc(premiumBarbershops.order)),
+        db.select().from(premiumKoreanRestaurants).orderBy(asc(premiumKoreanRestaurants.order)),
+        db.select().from(communicationCards).orderBy(asc(communicationCards.order)),
+      ]);
       
-      // Transform JSON to match frontend expectations
-      const sectionFilters = jsonData.sectionFilters.map((s: any) => ({
+      // Transform section filters to match frontend expectations
+      const sectionFilters = filters.map(s => ({
         id: s.id,
-        name: s.title,
+        name: s.name,
         icon: s.icon
       }));
       
-      // Extract barbershops and restaurants from categories
-      let barbershopList: any[] = [];
-      let restaurantList: any[] = [];
-      let cardsByCategory: Record<string, any[]> = {};
+      // Transform barbershops
+      const barbershopList = barbershops.map(b => ({
+        name: b.name,
+        menu: b.menu || null,
+        category: b.category,
+        mapUrl: b.mapUrl || null,
+        badge: b.badge || null
+      }));
       
-      const categoriesWithItems = jsonData.categories.map((cat: any) => {
-        // Handle barbershops category (stored as 'restaurants' in JSON)
-        if (cat.id === 'barbershops' && cat.restaurants) {
-          barbershopList = cat.restaurants.map((b: any) => ({
-            name: b.name,
-            menu: b.menu || null,
-            category: b.category,
-            mapUrl: b.mapUrl || null,
-            badge: b.badge || null
-          }));
+      // Transform korean restaurants
+      const restaurantList = koreanRestaurants.map(r => ({
+        name: r.name,
+        category: r.category,
+        menu: r.menu || null,
+        mapUrl: r.mapUrl || null,
+        badge: r.badge || null
+      }));
+      
+      // Group communication cards by category
+      const cardsByCategory: Record<string, any[]> = {};
+      for (const card of cards) {
+        if (!cardsByCategory[card.category]) {
+          cardsByCategory[card.category] = [];
         }
-        
-        // Handle korean-restaurants category
-        if (cat.id === 'korean-restaurants' && cat.restaurants) {
-          restaurantList = cat.restaurants.map((r: any) => ({
-            name: r.name,
-            category: r.category,
-            menu: r.menu || null,
-            mapUrl: r.mapUrl || null,
-            badge: r.badge || null
-          }));
+        cardsByCategory[card.category].push({
+          korean: card.korean,
+          vietnamese: card.vietnamese,
+          image: card.image || null
+        });
+      }
+      
+      // Group items by category
+      const itemsByCategoryId: Record<string, any[]> = {};
+      for (const item of items) {
+        if (!itemsByCategoryId[item.categoryId]) {
+          itemsByCategoryId[item.categoryId] = [];
         }
-        
-        // Handle communication-cards category
-        if (cat.id === 'communication-cards' && cat.cards) {
-          cardsByCategory = cat.cards;
-        }
-        
-        return {
-          id: cat.id,
-          title: cat.title,
-          icon: cat.icon,
-          section: cat.section,
-          isSpecialLink: cat.isSpecialLink || false,
-          linkTo: cat.linkTo || null,
-          linkType: cat.linkType || null,
-          isRestaurantList: cat.isRestaurantList || false,
-          isCommunicationCard: cat.isCommunicationCard || false,
-          restaurantCategories: cat.restaurantCategories || null,
-          cardCategories: cat.cardCategories || null,
-          expanded: false,
-          items: (cat.items || []).map((item: any) => ({
-            title: item.title,
-            content: item.description || item.content || ''
-          }))
-        };
-      });
+        itemsByCategoryId[item.categoryId].push({
+          title: item.title,
+          content: item.description || ''
+        });
+      }
+      
+      // Transform categories with items
+      const categoriesWithItems = categories.map(cat => ({
+        id: cat.id,
+        title: cat.title,
+        icon: cat.icon,
+        section: cat.section,
+        isSpecialLink: cat.isSpecialLink || false,
+        linkTo: cat.linkTo || null,
+        linkType: cat.linkType || null,
+        isRestaurantList: cat.isRestaurantList || false,
+        isCommunicationCard: cat.isCommunicationCard || false,
+        restaurantCategories: cat.restaurantCategories || null,
+        cardCategories: cat.cardCategories || null,
+        expanded: false,
+        items: itemsByCategoryId[cat.id] || []
+      }));
       
       res.json({
         sectionFilters,
