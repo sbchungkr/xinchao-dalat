@@ -23,7 +23,7 @@ import hospitalImage from "@assets/generated_images/hospital_building_image.png"
 import pharmacyImage from "@assets/generated_images/korean_pharmacy_image.png";
 import policeBgImage from "@assets/generated_images/black_white_police_car.png";
 import ambulanceBgImage from "@assets/generated_images/ambulance_background_image.png";
-import firetruckBgImage from "@assets/generated_images/fire_truck_background_image.png";
+import firetruckBgImage from "@assets/generated_images/bright_red_fire_truck.png";
 
 interface EmergencySection {
   id: string;
