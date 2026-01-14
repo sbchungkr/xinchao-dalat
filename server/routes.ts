@@ -177,6 +177,96 @@ export async function registerRoutes(
     await handleKakaoCallback(code, state, req, res);
   });
 
+  // ============ ADMIN ROUTES ============
+  
+  // Admin: Get all users
+  app.get("/api/admin/users", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || !["admin", "subadmin"].includes(req.user.role)) {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const search = req.query.search as string | undefined;
+      const role = req.query.role as string | undefined;
+      const tier = req.query.tier as string | undefined;
+      const page = parseInt(req.query.page as string) || 1;
+      const limit = parseInt(req.query.limit as string) || 10;
+      
+      const result = await storage.listUsers({ search, role, tier, page, limit });
+      
+      res.json({
+        users: result.users.map(u => ({
+          id: u.id,
+          email: u.email,
+          displayName: u.displayName,
+          profileImage: u.profileImage,
+          providerType: u.providerType,
+          role: u.role,
+          tier: u.tier,
+          status: u.status,
+          lastLoginAt: u.lastLoginAt,
+          createdAt: u.createdAt,
+        })),
+        total: result.total,
+        page,
+        limit,
+      });
+    } catch (error) {
+      console.error("Admin get users error:", error);
+      res.status(500).json({ error: "Failed to fetch users" });
+    }
+  });
+  
+  // Admin: Update user
+  app.patch("/api/admin/users/:id", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || !["admin", "subadmin"].includes(req.user.role)) {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { id } = req.params;
+      const { role, tier, status } = req.body;
+      
+      const updateData: any = {};
+      if (role) updateData.role = role;
+      if (tier) updateData.tier = tier;
+      if (status) updateData.status = status;
+      
+      const updated = await storage.updateUser(id, updateData);
+      
+      if (!updated) {
+        return res.status(404).json({ error: "User not found" });
+      }
+      
+      res.json({
+        id: updated.id,
+        email: updated.email,
+        displayName: updated.displayName,
+        role: updated.role,
+        tier: updated.tier,
+        status: updated.status,
+      });
+    } catch (error) {
+      console.error("Admin update user error:", error);
+      res.status(500).json({ error: "Failed to update user" });
+    }
+  });
+  
+  // Admin: Get user stats
+  app.get("/api/admin/users/stats", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || !["admin", "subadmin"].includes(req.user.role)) {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const stats = await storage.countUsers();
+      res.json(stats);
+    } catch (error) {
+      console.error("Admin user stats error:", error);
+      res.status(500).json({ error: "Failed to get user stats" });
+    }
+  });
+
   // ============ ANALYTICS ROUTES ============
 
   // Track event

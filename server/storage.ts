@@ -25,6 +25,8 @@ export interface IStorage {
   getUserByProviderId(providerType: string, providerId: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
   updateUser(id: string, data: Partial<InsertUser>): Promise<User | undefined>;
+  listUsers(options: { search?: string; role?: string; tier?: string; page?: number; limit?: number }): Promise<{ users: User[]; total: number }>;
+  countUsers(): Promise<{ total: number; byRole: Record<string, number>; byTier: Record<string, number> }>;
   
   // Session methods
   createSession(session: InsertSession): Promise<Session>;
@@ -432,6 +434,48 @@ export class MemStorage implements IStorage {
     const updated: User = { ...user, ...data, updatedAt: new Date() };
     this.users.set(id, updated);
     return updated;
+  }
+
+  async listUsers(options: { search?: string; role?: string; tier?: string; page?: number; limit?: number }): Promise<{ users: User[]; total: number }> {
+    const { search, role, tier, page = 1, limit = 10 } = options;
+    let users = Array.from(this.users.values());
+    
+    if (search) {
+      const searchLower = search.toLowerCase();
+      users = users.filter(u => 
+        u.email?.toLowerCase().includes(searchLower) ||
+        u.displayName?.toLowerCase().includes(searchLower)
+      );
+    }
+    
+    if (role && role !== "all") {
+      users = users.filter(u => u.role === role);
+    }
+    
+    if (tier && tier !== "all") {
+      users = users.filter(u => u.tier === tier);
+    }
+    
+    users.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    
+    const total = users.length;
+    const start = (page - 1) * limit;
+    const paginatedUsers = users.slice(start, start + limit);
+    
+    return { users: paginatedUsers, total };
+  }
+
+  async countUsers(): Promise<{ total: number; byRole: Record<string, number>; byTier: Record<string, number> }> {
+    const users = Array.from(this.users.values());
+    const byRole: Record<string, number> = {};
+    const byTier: Record<string, number> = {};
+    
+    for (const user of users) {
+      byRole[user.role] = (byRole[user.role] || 0) + 1;
+      byTier[user.tier] = (byTier[user.tier] || 0) + 1;
+    }
+    
+    return { total: users.length, byRole, byTier };
   }
 
   // Session methods
