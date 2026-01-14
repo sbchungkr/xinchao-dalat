@@ -69,7 +69,7 @@ interface CategoryConfig {
 
 const CATEGORY_CONFIG: Record<ItemType, CategoryConfig> = {
   spot: { label: "관광지", icon: MapPin, color: "#4CAF50" },
-  restaurant: { label: "맛집/업소", icon: Utensils, color: "#FF9800" },
+  restaurant: { label: "추천업소", icon: Utensils, color: "#FF9800" },
   hotel: { label: "숙박", icon: Hotel, color: "#2196F3" },
   exchange: { label: "환전소", icon: Landmark, color: "#9C27B0" },
   card: { label: "트래블카드", icon: CreditCard, color: "#E91E63" },
@@ -95,6 +95,59 @@ const CUSTOM_CATEGORIES = [
   { value: "마트", label: "마트/편의점", icon: ShoppingCart },
   { value: "기타", label: "기타", icon: Building2 },
 ];
+
+const CATEGORY_TRANSLATIONS: Record<string, string> = {
+  "massage": "마사지",
+  "restaurant": "식당",
+  "barbershop": "이발관",
+  "cafe": "카페",
+  "sauna": "사우나",
+  "mart": "마트",
+  "realestate": "부동산",
+  "hotel": "호텔",
+  "golf": "골프",
+  "entertainment": "엔터테인먼트",
+  "motorbike": "바이크렌탈",
+  "korean": "한식",
+  "seafood": "씨푸드",
+  "japanese": "일식",
+  "chinese": "중식",
+  "western": "양식",
+  "snack": "분식",
+  "buffet": "뷔페",
+  "vietnam-tourist": "베트남 관광식당",
+  "vietnam-local": "베트남 로컬식당",
+  "men-package": "남성전문 패키지",
+  "unisex": "남녀공용",
+  "local": "로컬",
+  "haircut-only": "이발만",
+  "premium": "프리미엄",
+  "value": "가성비",
+  "nail": "네일",
+  "face": "페이스관리",
+  "men": "남성전문",
+  "bakery": "베이커리",
+  "dessert": "디저트",
+  "bingsu": "빙수",
+  "rooftop": "루프탑",
+  "brunch": "브런치",
+  "fruit": "과일디저트",
+  "korean-scrub": "한국식 때밀이",
+  "jjimjilbang": "찜질방",
+  "foreign": "외국 사우나",
+  "large": "대형마트",
+  "korean-conv": "한국편의점",
+  "local-conv": "로컬편의점",
+  "5star": "5성급",
+  "4star": "4성급",
+  "korean-run": "한국인운영",
+  "resort": "리조트",
+};
+
+const translateCategory = (category: string | undefined): string => {
+  if (!category) return "기타";
+  return CATEGORY_TRANSLATIONS[category] || category;
+};
 
 const getPremiumItemInfo = (id: string): { title: string; linkType?: string } | null => {
   const category = premiumData.categories.find((cat: any) => cat.id === id);
@@ -585,11 +638,11 @@ export default function MyList() {
                   const IconComponent = config.icon;
                   
                   const isRestaurantType = categoryType === 'restaurant' || categoryType === 'place';
-                  const subCategoryOrder = ['호텔', '카페', '쇼핑', '식당', '마사지', '약국', '바이크렌탈', '클럽', '주점', '마트'];
+                  const subCategoryOrder = ['호텔', '카페', '쇼핑', '식당', '마사지', '약국', '바이크렌탈', '클럽', '주점', '마트', '이발관', '부동산', '골프', '엔터테인먼트', '사우나'];
                   
                   const groupedBySubCategory = isRestaurantType 
                     ? items.reduce((acc, item) => {
-                        const subCat = item.category || '기타';
+                        const subCat = translateCategory(item.category);
                         if (!acc[subCat]) acc[subCat] = [];
                         acc[subCat].push(item);
                         return acc;
@@ -789,7 +842,7 @@ export default function MyList() {
                               )}
                               {item.category && !isRestaurantType && !isPremiumCommunity && (
                                 <Badge variant="secondary" className="text-[9px] mt-1">
-                                  {item.category}
+                                  {translateCategory(item.category)}
                                 </Badge>
                               )}
                             </div>

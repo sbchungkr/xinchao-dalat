@@ -5,8 +5,43 @@ import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import placesDetailData from "@/data/places-detail.json";
+import placesData from "@/data/places.json";
 import mikazukiImage from "@assets/미카즈키온천_1766918427816.jpg";
 import hotSpringParkImage from "@assets/핫스프링파크_1766918431636.jpg";
+
+interface MenuItem {
+  name: string;
+  price: string;
+}
+
+interface Alert {
+  id: string;
+  type: string;
+  title: string;
+  message: string;
+  isActive: boolean;
+}
+
+interface PlacesJsonPlace {
+  id: string;
+  name: string;
+  category: string;
+  subcategory?: string;
+  rating: number;
+  reviews: string;
+  description: string;
+  address: string;
+  phone: string;
+  hours: string;
+  mapUrl?: string;
+  services: string[];
+  menuTitle?: string;
+  menu?: MenuItem[];
+  alerts?: Alert[];
+  kakaoUrl?: string;
+  latitude?: number;
+  longitude?: number;
+}
 
 interface PriceItem {
   name: string;
@@ -30,6 +65,7 @@ interface PlaceDetail {
   priceListTitle?: string;
   latitude?: number;
   longitude?: number;
+  kakaoUrl?: string;
 }
 
 const PLACE_IMAGES_BY_ID: Record<string, string> = {
@@ -55,6 +91,47 @@ function getPlaceImage(placeId: string, category: string): string {
   return PLACE_IMAGES_BY_ID[placeId] || SAMPLE_IMAGES[category] || SAMPLE_IMAGES["마사지"];
 }
 
+const CATEGORY_TRANSLATIONS: Record<string, string> = {
+  "massage": "마사지",
+  "restaurant": "식당",
+  "barbershop": "이발관",
+  "cafe": "카페",
+  "sauna": "사우나",
+  "mart": "마트",
+  "realestate": "부동산",
+  "hotel": "호텔",
+  "golf": "골프",
+  "entertainment": "엔터테인먼트",
+  "motorbike": "바이크렌탈",
+};
+
+function findPlaceFromPlacesJson(id: string): PlaceDetail | undefined {
+  const allPlaces = (placesData as any).places as PlacesJsonPlace[];
+  const found = allPlaces?.find((p: PlacesJsonPlace) => p.id === id);
+  if (!found) return undefined;
+
+  const translatedCategory = CATEGORY_TRANSLATIONS[found.category] || found.category;
+  
+  return {
+    name: found.name,
+    category: translatedCategory,
+    rating: found.rating,
+    reviews: found.reviews,
+    description: found.description,
+    address: found.address,
+    hours: found.hours,
+    phone: found.phone,
+    mapUrl: found.mapUrl,
+    services: found.services,
+    image: "",
+    priceList: found.menu?.map(m => ({ name: m.name, price: m.price })),
+    priceListTitle: found.menuTitle,
+    latitude: found.latitude,
+    longitude: found.longitude,
+    kakaoUrl: found.kakaoUrl,
+  };
+}
+
 export default function PlaceDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [, setLocation] = useLocation();
@@ -63,7 +140,9 @@ export default function PlaceDetailPage() {
   
   const [isFavorite, setIsFavorite] = useState(false);
   
-  const place: PlaceDetail | undefined = id ? (placesDetailData as Record<string, PlaceDetail>)[id] : undefined;
+  const placeFromDetailJson: PlaceDetail | undefined = id ? (placesDetailData as Record<string, PlaceDetail>)[id] : undefined;
+  const placeFromPlacesJson = id ? findPlaceFromPlacesJson(id) : undefined;
+  const place = placeFromDetailJson || placeFromPlacesJson;
   const heroImage = place && id ? getPlaceImage(id, place.category) : "";
 
   useEffect(() => {
@@ -111,7 +190,11 @@ export default function PlaceDetailPage() {
   };
 
   const openKakaoTalk = () => {
-    window.open("https://open.kakao.com", '_blank', 'noopener,noreferrer');
+    if (place?.kakaoUrl) {
+      window.open(place.kakaoUrl, '_blank', 'noopener,noreferrer');
+    } else {
+      window.open("https://open.kakao.com", '_blank', 'noopener,noreferrer');
+    }
   };
 
   const openGrab = async () => {
