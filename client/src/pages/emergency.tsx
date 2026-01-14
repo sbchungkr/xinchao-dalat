@@ -21,6 +21,9 @@ import theftImage from "@assets/generated_images/theft_prevention_image.png";
 import accidentImage from "@assets/generated_images/ambulance_with_red_cross.png";
 import hospitalImage from "@assets/generated_images/hospital_building_image.png";
 import pharmacyImage from "@assets/generated_images/korean_pharmacy_image.png";
+import policeIcon from "@assets/generated_images/police_badge_icon.png";
+import ambulanceIcon from "@assets/generated_images/ambulance_icon.png";
+import firetruckIcon from "@assets/generated_images/fire_truck_icon.png";
 
 interface EmergencySection {
   id: string;
@@ -138,21 +141,17 @@ export default function Emergency() {
           <div className="p-4 space-y-4">
             <div className="grid grid-cols-3 gap-2">
               <button className="flex flex-col items-center justify-center p-3 rounded-xl" style={{ backgroundColor: '#2E7D32' }} onClick={() => handleCall(EMERGENCY_NUMBERS.police)} data-testid="button-call-police">
-                <Shield className="w-6 h-6 text-white" />
+                <img src={policeIcon} alt="경찰" className="w-10 h-10 object-contain" />
                 <span className="text-xs font-semibold text-white mt-1">경찰</span>
                 <span className="text-base font-bold text-white">113</span>
               </button>
               <button className="flex flex-col items-center justify-center p-3 rounded-xl" style={{ backgroundColor: '#FF9800' }} onClick={() => handleCall(EMERGENCY_NUMBERS.ambulance)} data-testid="button-call-ambulance">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-                  <path d="M18.92 9.01C18.72 8.42 18.16 8 17.5 8H16V6c0-.55-.45-1-1-1H6c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h.05c.5 1.14 1.64 2 3 2s2.5-.86 3-2h5.9c.5 1.14 1.64 2 3 2s2.5-.86 3-2c.55 0 1-.45 1-1v-3c0-.5-.37-.93-.86-.98l-4.17-.41zM9 18c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm2.5-5H10V9h2v4zm1.5 0V9h2.5l.5 4h-3zm7.5 5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/>
-                </svg>
+                <img src={ambulanceIcon} alt="구급차" className="w-10 h-10 object-contain" />
                 <span className="text-xs font-semibold text-white mt-1">구급차</span>
                 <span className="text-base font-bold text-white">115</span>
               </button>
               <button className="flex flex-col items-center justify-center p-3 rounded-xl" style={{ backgroundColor: '#D32F2F' }} onClick={() => handleCall(EMERGENCY_NUMBERS.fire)} data-testid="button-call-fire">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-                  <path d="M12 12.9l-2.13 2.09C9.31 15.55 9 16.28 9 17.06 9 18.68 10.35 20 12 20s3-1.32 3-2.94c0-.78-.31-1.52-.87-2.07L12 12.9z"/>
-                </svg>
+                <img src={firetruckIcon} alt="소방서" className="w-10 h-10 object-contain" />
                 <span className="text-xs font-semibold text-white mt-1">소방서</span>
                 <span className="text-base font-bold text-white">114</span>
               </button>
