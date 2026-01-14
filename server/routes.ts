@@ -806,5 +806,24 @@ export async function registerRoutes(
     }
   });
 
+  // Temporary route to promote logged-in user to admin (for testing)
+  app.post("/api/dev/promote-to-admin", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({ error: "Not authenticated" });
+      }
+      
+      const updatedUser = await storage.updateUser(req.user.id, { role: "admin" });
+      if (!updatedUser) {
+        return res.status(404).json({ error: "User not found" });
+      }
+      
+      res.json({ success: true, message: "User promoted to admin", user: updatedUser });
+    } catch (error) {
+      console.error("Failed to promote user:", error);
+      res.status(500).json({ error: "Failed to promote user" });
+    }
+  });
+
   return httpServer;
 }
