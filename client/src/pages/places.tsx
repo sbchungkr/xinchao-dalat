@@ -201,14 +201,14 @@ export default function Places() {
   const koreanRestaurantCategories = placesData.koreanRestaurantCategories as string[];
 
   // Fetch approved business registrations from API
-  const { data: approvedBusinesses } = useQuery<{ registrations: any[]; total: number }>({
+  const { data: approvedBusinesses } = useQuery<{ businesses: any[]; total: number }>({
     queryKey: ["/api/businesses"],
     staleTime: 1000 * 60 * 5, // 5 minutes
   });
 
   // Merge static places with approved businesses
   const places = useMemo(() => {
-    const registrations = approvedBusinesses?.registrations || [];
+    const registrations = approvedBusinesses?.businesses || [];
     
     const businessPlaces: Place[] = registrations.map((b: any) => {
       // Safely extract business hours string
