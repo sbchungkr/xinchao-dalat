@@ -19,6 +19,7 @@ export type AuthProvider = typeof authProviders[number];
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   email: text("email").unique(),
+  password: text("password"),
   displayName: text("display_name"),
   profileImage: text("profile_image"),
   
