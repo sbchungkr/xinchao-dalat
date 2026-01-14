@@ -1,9 +1,24 @@
-import type { Express } from "express";
+import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
 import { premiumSections, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory } from "@shared/schema";
 import { eq, asc, desc } from "drizzle-orm";
+import cookieParser from "cookie-parser";
+import {
+  authMiddleware,
+  requireAuth,
+  requireRole,
+  requireTier,
+  logout,
+  getCurrentUser,
+  googleAuthUrl,
+  handleGoogleCallback,
+  kakaoAuthUrl,
+  handleKakaoCallback,
+  getCountryFromIp,
+  type AuthenticatedRequest,
+} from "./auth";
 
 // Cache for exchange rate history
 let exchangeHistoryCache: { data: any; timestamp: number; range: string } | null = null;
@@ -14,6 +29,174 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   
+  // Middleware
+  app.use(cookieParser());
+  app.use(authMiddleware);
+
+  // ============ AUTH ROUTES ============
+  
+  // Get current user
+  app.get("/api/auth/me", getCurrentUser);
+
+  // Logout
+  app.post("/api/auth/logout", logout);
+
+  // Google OAuth
+  app.get("/api/auth/google", (req: Request, res: Response) => {
+    const url = googleAuthUrl();
+    if (!url || url === "#") {
+      return res.status(503).json({ error: "Google OAuth not configured" });
+    }
+    res.redirect(url);
+  });
+
+  app.get("/api/auth/google/callback", async (req: Request, res: Response) => {
+    const code = req.query.code as string;
+    if (!code) {
+      return res.redirect("/?error=no_code");
+    }
+    await handleGoogleCallback(code, req, res);
+  });
+
+  // Kakao OAuth (placeholder - to be configured later)
+  app.get("/api/auth/kakao", (req: Request, res: Response) => {
+    const url = kakaoAuthUrl();
+    if (!url || url === "#") {
+      return res.status(503).json({ 
+        error: "Kakao OAuth not configured",
+        message: "카카오 로그인은 준비 중입니다."
+      });
+    }
+    res.redirect(url);
+  });
+
+  app.get("/api/auth/kakao/callback", async (req: Request, res: Response) => {
+    const code = req.query.code as string;
+    if (!code) {
+      return res.redirect("/?error=no_code");
+    }
+    await handleKakaoCallback(code, req, res);
+  });
+
+  // ============ ANALYTICS ROUTES ============
+
+  // Track event
+  app.post("/api/analytics/event", async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { eventType, placeId, metadata } = req.body;
+      
+      if (!eventType) {
+        return res.status(400).json({ error: "eventType is required" });
+      }
+
+      const ip = req.ip || req.socket.remoteAddress || "";
+      const country = await getCountryFromIp(ip);
+
+      await storage.createAnalyticsEvent({
+        eventType,
+        userId: req.user?.id || null,
+        sessionId: req.session?.id || null,
+        placeId: placeId || null,
+        metadata: metadata || null,
+        ipAddress: ip,
+        country,
+        userAgent: req.headers["user-agent"] || null,
+      });
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Analytics event error:", error);
+      res.status(500).json({ error: "Failed to track event" });
+    }
+  });
+
+  // Track coupon usage
+  app.post("/api/analytics/coupon", async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const { placeId, alertId } = req.body;
+      
+      if (!placeId || !alertId) {
+        return res.status(400).json({ error: "placeId and alertId are required" });
+      }
+
+      await storage.createCouponUsage({
+        userId: req.user.id,
+        placeId,
+        alertId,
+      });
+
+      // Also track as analytics event
+      const ip = req.ip || req.socket.remoteAddress || "";
+      const country = await getCountryFromIp(ip);
+      
+      await storage.createAnalyticsEvent({
+        eventType: "coupon_use",
+        userId: req.user.id,
+        placeId,
+        metadata: { alertId },
+        ipAddress: ip,
+        country,
+        userAgent: req.headers["user-agent"] || null,
+      });
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Coupon usage error:", error);
+      res.status(500).json({ error: "Failed to track coupon usage" });
+    }
+  });
+
+  // Get traffic stats (admin only)
+  app.get("/api/admin/stats/traffic", requireAuth, requireRole("admin", "subadmin"), async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { startDate, endDate } = req.query;
+      const stats = await storage.getDailyTrafficStats(
+        startDate as string || new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        endDate as string || new Date().toISOString().split('T')[0]
+      );
+      res.json(stats);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch traffic stats" });
+    }
+  });
+
+  // Get place stats (admin or business owner)
+  app.get("/api/admin/stats/places", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { startDate, endDate, placeId } = req.query;
+      const start = startDate as string || new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+      const end = endDate as string || new Date().toISOString().split('T')[0];
+
+      // Admin can see all, business owners can only see their places
+      if (req.user?.role === "admin" || req.user?.role === "subadmin") {
+        if (placeId) {
+          const stats = await storage.getPlaceStats(placeId as string, start, end);
+          res.json(stats);
+        } else {
+          const stats = await storage.getAllPlaceStats(start, end);
+          res.json(stats);
+        }
+      } else if (req.user?.role === "business") {
+        const profile = await storage.getBusinessProfile(req.user.id);
+        if (!profile || !profile.placeIds?.includes(placeId as string)) {
+          return res.status(403).json({ error: "Access denied" });
+        }
+        const stats = await storage.getPlaceStats(placeId as string, start, end);
+        res.json(stats);
+      } else {
+        res.status(403).json({ error: "Access denied" });
+      }
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch place stats" });
+    }
+  });
+
+  // ============ EXISTING ROUTES ============
+
   app.get("/api/destinations", async (req, res) => {
     try {
       const destinations = await storage.getDestinations();

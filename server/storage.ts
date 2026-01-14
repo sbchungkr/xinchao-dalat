@@ -1,11 +1,71 @@
-import { type User, type InsertUser, type Destination, type InsertDestination, type Restaurant, type InsertRestaurant, type Accommodation, type InsertAccommodation, type ExchangeRate, type InsertExchangeRate, type BusinessInquiry, type InsertBusinessInquiry } from "@shared/schema";
+import { 
+  type User, type InsertUser, 
+  type Destination, type InsertDestination, 
+  type Restaurant, type InsertRestaurant, 
+  type Accommodation, type InsertAccommodation, 
+  type ExchangeRate, type InsertExchangeRate, 
+  type BusinessInquiry, type InsertBusinessInquiry,
+  type Session, type InsertSession,
+  type BusinessProfile, type InsertBusinessProfile,
+  type ExchangeProfile, type InsertExchangeProfile,
+  type AnalyticsEvent, type InsertAnalyticsEvent,
+  type DailyTrafficStats, type InsertDailyTrafficStats,
+  type PlaceStats, type InsertPlaceStats,
+  type Payment, type InsertPayment,
+  type Subscription, type InsertSubscription,
+  type CouponUsage, type InsertCouponUsage
+} from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
+  // User methods
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  getUserByProviderId(providerType: string, providerId: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateUser(id: string, data: Partial<InsertUser>): Promise<User | undefined>;
   
+  // Session methods
+  createSession(session: InsertSession): Promise<Session>;
+  getSessionByToken(token: string): Promise<Session | undefined>;
+  deleteSession(token: string): Promise<void>;
+  deleteUserSessions(userId: string): Promise<void>;
+  updateSessionActivity(token: string): Promise<void>;
+  
+  // Business Profile methods
+  getBusinessProfile(userId: string): Promise<BusinessProfile | undefined>;
+  createBusinessProfile(profile: InsertBusinessProfile): Promise<BusinessProfile>;
+  updateBusinessProfile(userId: string, data: Partial<InsertBusinessProfile>): Promise<BusinessProfile | undefined>;
+  
+  // Exchange Profile methods
+  getExchangeProfile(userId: string): Promise<ExchangeProfile | undefined>;
+  createExchangeProfile(profile: InsertExchangeProfile): Promise<ExchangeProfile>;
+  updateExchangeProfile(userId: string, data: Partial<InsertExchangeProfile>): Promise<ExchangeProfile | undefined>;
+  
+  // Analytics methods
+  createAnalyticsEvent(event: InsertAnalyticsEvent): Promise<AnalyticsEvent>;
+  getDailyTrafficStats(startDate: string, endDate: string): Promise<DailyTrafficStats[]>;
+  getPlaceStats(placeId: string, startDate: string, endDate: string): Promise<PlaceStats[]>;
+  getAllPlaceStats(startDate: string, endDate: string): Promise<PlaceStats[]>;
+  
+  // Payment methods
+  createPayment(payment: InsertPayment): Promise<Payment>;
+  getPayment(id: string): Promise<Payment | undefined>;
+  updatePaymentStatus(id: string, status: string, paidAt?: Date): Promise<Payment | undefined>;
+  getUserPayments(userId: string): Promise<Payment[]>;
+  
+  // Subscription methods
+  getSubscription(userId: string): Promise<Subscription | undefined>;
+  createSubscription(subscription: InsertSubscription): Promise<Subscription>;
+  updateSubscription(userId: string, data: Partial<InsertSubscription>): Promise<Subscription | undefined>;
+  
+  // Coupon usage methods
+  createCouponUsage(usage: InsertCouponUsage): Promise<CouponUsage>;
+  getCouponUsages(placeId: string): Promise<CouponUsage[]>;
+  getUserCouponUsages(userId: string): Promise<CouponUsage[]>;
+  
+  // Existing methods
   getDestinations(): Promise<Destination[]>;
   getDestination(id: string): Promise<Destination | undefined>;
   createDestination(destination: InsertDestination): Promise<Destination>;
@@ -29,6 +89,15 @@ export interface IStorage {
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
+  private sessions: Map<string, Session>;
+  private businessProfilesMap: Map<string, BusinessProfile>;
+  private exchangeProfilesMap: Map<string, ExchangeProfile>;
+  private analyticsEvents: Map<string, AnalyticsEvent>;
+  private dailyTrafficStatsMap: Map<string, DailyTrafficStats>;
+  private placeStatsMap: Map<string, PlaceStats>;
+  private paymentsMap: Map<string, Payment>;
+  private subscriptionsMap: Map<string, Subscription>;
+  private couponUsagesMap: Map<string, CouponUsage>;
   private destinations: Map<string, Destination>;
   private restaurants: Map<string, Restaurant>;
   private accommodations: Map<string, Accommodation>;
@@ -37,6 +106,15 @@ export class MemStorage implements IStorage {
 
   constructor() {
     this.users = new Map();
+    this.sessions = new Map();
+    this.businessProfilesMap = new Map();
+    this.exchangeProfilesMap = new Map();
+    this.analyticsEvents = new Map();
+    this.dailyTrafficStatsMap = new Map();
+    this.placeStatsMap = new Map();
+    this.paymentsMap = new Map();
+    this.subscriptionsMap = new Map();
+    this.couponUsagesMap = new Map();
     this.destinations = new Map();
     this.restaurants = new Map();
     this.accommodations = new Map();
@@ -313,9 +391,281 @@ export class MemStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
+    const now = new Date();
+    const user: User = { 
+      id,
+      email: insertUser.email || null,
+      displayName: insertUser.displayName || null,
+      profileImage: insertUser.profileImage || null,
+      providerType: insertUser.providerType || "email",
+      providerId: insertUser.providerId || null,
+      role: insertUser.role || "general",
+      tier: insertUser.tier || "free",
+      subscriptionStatus: insertUser.subscriptionStatus || "none",
+      subscriptionExpiresAt: insertUser.subscriptionExpiresAt || null,
+      username: insertUser.username || null,
+      password: insertUser.password || null,
+      lastLoginAt: insertUser.lastLoginAt || null,
+      lastLoginIp: insertUser.lastLoginIp || null,
+      lastLoginCountry: insertUser.lastLoginCountry || null,
+      createdAt: now,
+      updatedAt: now,
+      status: insertUser.status || "active",
+    };
     this.users.set(id, user);
     return user;
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(u => u.email === email);
+  }
+
+  async getUserByProviderId(providerType: string, providerId: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(
+      u => u.providerType === providerType && u.providerId === providerId
+    );
+  }
+
+  async updateUser(id: string, data: Partial<InsertUser>): Promise<User | undefined> {
+    const user = this.users.get(id);
+    if (!user) return undefined;
+    const updated: User = { ...user, ...data, updatedAt: new Date() };
+    this.users.set(id, updated);
+    return updated;
+  }
+
+  // Session methods
+  async createSession(insertSession: InsertSession): Promise<Session> {
+    const id = randomUUID();
+    const now = new Date();
+    const session: Session = {
+      id,
+      userId: insertSession.userId,
+      token: insertSession.token,
+      refreshToken: insertSession.refreshToken || null,
+      userAgent: insertSession.userAgent || null,
+      ipAddress: insertSession.ipAddress || null,
+      country: insertSession.country || null,
+      expiresAt: insertSession.expiresAt,
+      createdAt: now,
+      lastActiveAt: now,
+    };
+    this.sessions.set(session.token, session);
+    return session;
+  }
+
+  async getSessionByToken(token: string): Promise<Session | undefined> {
+    return this.sessions.get(token);
+  }
+
+  async deleteSession(token: string): Promise<void> {
+    this.sessions.delete(token);
+  }
+
+  async deleteUserSessions(userId: string): Promise<void> {
+    for (const [token, session] of this.sessions.entries()) {
+      if (session.userId === userId) {
+        this.sessions.delete(token);
+      }
+    }
+  }
+
+  async updateSessionActivity(token: string): Promise<void> {
+    const session = this.sessions.get(token);
+    if (session) {
+      session.lastActiveAt = new Date();
+      this.sessions.set(token, session);
+    }
+  }
+
+  // Business Profile methods
+  async getBusinessProfile(userId: string): Promise<BusinessProfile | undefined> {
+    return Array.from(this.businessProfilesMap.values()).find(p => p.userId === userId);
+  }
+
+  async createBusinessProfile(profile: InsertBusinessProfile): Promise<BusinessProfile> {
+    const id = randomUUID();
+    const now = new Date();
+    const businessProfile: BusinessProfile = {
+      id,
+      userId: profile.userId,
+      businessName: profile.businessName,
+      placeIds: profile.placeIds || null,
+      contactPhone: profile.contactPhone || null,
+      contactEmail: profile.contactEmail || null,
+      verified: profile.verified || false,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.businessProfilesMap.set(id, businessProfile);
+    return businessProfile;
+  }
+
+  async updateBusinessProfile(userId: string, data: Partial<InsertBusinessProfile>): Promise<BusinessProfile | undefined> {
+    const profile = await this.getBusinessProfile(userId);
+    if (!profile) return undefined;
+    const updated: BusinessProfile = { ...profile, ...data, updatedAt: new Date() };
+    this.businessProfilesMap.set(profile.id, updated);
+    return updated;
+  }
+
+  // Exchange Profile methods
+  async getExchangeProfile(userId: string): Promise<ExchangeProfile | undefined> {
+    return Array.from(this.exchangeProfilesMap.values()).find(p => p.userId === userId);
+  }
+
+  async createExchangeProfile(profile: InsertExchangeProfile): Promise<ExchangeProfile> {
+    const id = randomUUID();
+    const now = new Date();
+    const exchangeProfile: ExchangeProfile = {
+      id,
+      userId: profile.userId,
+      shopName: profile.shopName,
+      exchangeRateId: profile.exchangeRateId || null,
+      verified: profile.verified || false,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.exchangeProfilesMap.set(id, exchangeProfile);
+    return exchangeProfile;
+  }
+
+  async updateExchangeProfile(userId: string, data: Partial<InsertExchangeProfile>): Promise<ExchangeProfile | undefined> {
+    const profile = await this.getExchangeProfile(userId);
+    if (!profile) return undefined;
+    const updated: ExchangeProfile = { ...profile, ...data, updatedAt: new Date() };
+    this.exchangeProfilesMap.set(profile.id, updated);
+    return updated;
+  }
+
+  // Analytics methods
+  async createAnalyticsEvent(event: InsertAnalyticsEvent): Promise<AnalyticsEvent> {
+    const id = randomUUID();
+    const analyticsEvent: AnalyticsEvent = {
+      id,
+      eventType: event.eventType,
+      userId: event.userId || null,
+      sessionId: event.sessionId || null,
+      placeId: event.placeId || null,
+      metadata: event.metadata || null,
+      ipAddress: event.ipAddress || null,
+      country: event.country || null,
+      userAgent: event.userAgent || null,
+      createdAt: new Date(),
+    };
+    this.analyticsEvents.set(id, analyticsEvent);
+    return analyticsEvent;
+  }
+
+  async getDailyTrafficStats(startDate: string, endDate: string): Promise<DailyTrafficStats[]> {
+    return Array.from(this.dailyTrafficStatsMap.values()).filter(
+      s => s.date >= startDate && s.date <= endDate
+    );
+  }
+
+  async getPlaceStats(placeId: string, startDate: string, endDate: string): Promise<PlaceStats[]> {
+    return Array.from(this.placeStatsMap.values()).filter(
+      s => s.placeId === placeId && s.date >= startDate && s.date <= endDate
+    );
+  }
+
+  async getAllPlaceStats(startDate: string, endDate: string): Promise<PlaceStats[]> {
+    return Array.from(this.placeStatsMap.values()).filter(
+      s => s.date >= startDate && s.date <= endDate
+    );
+  }
+
+  // Payment methods
+  async createPayment(payment: InsertPayment): Promise<Payment> {
+    const id = randomUUID();
+    const paymentRecord: Payment = {
+      id,
+      userId: payment.userId,
+      paymentType: payment.paymentType,
+      amount: payment.amount,
+      currency: payment.currency || "KRW",
+      status: payment.status || "pending",
+      provider: payment.provider || "tosspayments",
+      providerPaymentId: payment.providerPaymentId || null,
+      providerOrderId: payment.providerOrderId || null,
+      metadata: payment.metadata || null,
+      paidAt: payment.paidAt || null,
+      createdAt: new Date(),
+    };
+    this.paymentsMap.set(id, paymentRecord);
+    return paymentRecord;
+  }
+
+  async getPayment(id: string): Promise<Payment | undefined> {
+    return this.paymentsMap.get(id);
+  }
+
+  async updatePaymentStatus(id: string, status: string, paidAt?: Date): Promise<Payment | undefined> {
+    const payment = this.paymentsMap.get(id);
+    if (!payment) return undefined;
+    const updated: Payment = { ...payment, status, paidAt: paidAt || payment.paidAt };
+    this.paymentsMap.set(id, updated);
+    return updated;
+  }
+
+  async getUserPayments(userId: string): Promise<Payment[]> {
+    return Array.from(this.paymentsMap.values()).filter(p => p.userId === userId);
+  }
+
+  // Subscription methods
+  async getSubscription(userId: string): Promise<Subscription | undefined> {
+    return Array.from(this.subscriptionsMap.values()).find(s => s.userId === userId);
+  }
+
+  async createSubscription(subscription: InsertSubscription): Promise<Subscription> {
+    const id = randomUUID();
+    const now = new Date();
+    const sub: Subscription = {
+      id,
+      userId: subscription.userId,
+      planType: subscription.planType || "monthly",
+      status: subscription.status || "active",
+      currentPeriodStart: subscription.currentPeriodStart || null,
+      currentPeriodEnd: subscription.currentPeriodEnd || null,
+      cancelledAt: subscription.cancelledAt || null,
+      provider: subscription.provider || "tosspayments",
+      providerSubscriptionId: subscription.providerSubscriptionId || null,
+      billingKey: subscription.billingKey || null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.subscriptionsMap.set(id, sub);
+    return sub;
+  }
+
+  async updateSubscription(userId: string, data: Partial<InsertSubscription>): Promise<Subscription | undefined> {
+    const subscription = await this.getSubscription(userId);
+    if (!subscription) return undefined;
+    const updated: Subscription = { ...subscription, ...data, updatedAt: new Date() };
+    this.subscriptionsMap.set(subscription.id, updated);
+    return updated;
+  }
+
+  // Coupon usage methods
+  async createCouponUsage(usage: InsertCouponUsage): Promise<CouponUsage> {
+    const id = randomUUID();
+    const couponUsage: CouponUsage = {
+      id,
+      userId: usage.userId,
+      placeId: usage.placeId,
+      alertId: usage.alertId,
+      usedAt: new Date(),
+    };
+    this.couponUsagesMap.set(id, couponUsage);
+    return couponUsage;
+  }
+
+  async getCouponUsages(placeId: string): Promise<CouponUsage[]> {
+    return Array.from(this.couponUsagesMap.values()).filter(c => c.placeId === placeId);
+  }
+
+  async getUserCouponUsages(userId: string): Promise<CouponUsage[]> {
+    return Array.from(this.couponUsagesMap.values()).filter(c => c.userId === userId);
   }
 
   async getDestinations(): Promise<Destination[]> {

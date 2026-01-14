@@ -1,6 +1,9 @@
-import { Moon, Sun, Monitor, Check, Settings as SettingsIcon } from "lucide-react";
+import { useState } from "react";
+import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, LogOut, Crown } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { useAuth } from "@/hooks/use-auth";
+import { LoginModal } from "@/components/auth/login-modal";
 
 const themeColors = [
   { id: "auto", name: "자동", color: "linear-gradient(135deg, #5DBDBD 25%, #F5A3B5 25%, #F5A3B5 50%, #FFA54F 50%, #FFA54F 75%, #5B7AA2 75%)" },
@@ -24,6 +27,22 @@ const displayModes = [
 
 export default function Settings() {
   const { theme, setTheme, appColor, setAppColor, primaryColor } = useTheme();
+  const { user, isLoading, logout } = useAuth();
+  const [showLoginModal, setShowLoginModal] = useState(false);
+
+  const tierLabels: Record<string, string> = {
+    guest: "게스트",
+    free: "무료 회원",
+    premium: "프리미엄"
+  };
+
+  const roleLabels: Record<string, string> = {
+    general: "일반 사용자",
+    business: "비즈니스",
+    exchange: "환전소",
+    subadmin: "부관리자",
+    admin: "관리자"
+  };
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
@@ -34,6 +53,79 @@ export default function Settings() {
       />
 
       <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
+        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] p-4 mb-4">
+          <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">
+            계정
+          </h3>
+          <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mb-4">
+            로그인하여 더 많은 기능을 이용하세요
+          </p>
+          
+          {isLoading ? (
+            <div className="flex items-center justify-center py-4">
+              <div className="w-6 h-6 border-2 border-t-transparent rounded-full animate-spin" style={{ borderColor: primaryColor, borderTopColor: 'transparent' }} />
+            </div>
+          ) : user ? (
+            <div className="space-y-3">
+              <div className="flex items-center gap-3 p-3 bg-[#F5F5F5] dark:bg-[#353739] rounded-xl">
+                <div className="w-12 h-12 rounded-full bg-[#E0E0E0] dark:bg-[#505254] flex items-center justify-center overflow-hidden">
+                  {user.profileImage ? (
+                    <img src={user.profileImage} alt={user.displayName || "프로필"} className="w-full h-full object-cover" />
+                  ) : (
+                    <User className="w-6 h-6 text-[#999999]" />
+                  )}
+                </div>
+                <div className="flex-1">
+                  <div className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
+                    {user.displayName || user.email}
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-[#666666] dark:text-[#BBBBBB]">
+                    <span className="px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: primaryColor }}>
+                      {tierLabels[user.tier] || user.tier}
+                    </span>
+                    {user.role !== "general" && (
+                      <span className="px-2 py-0.5 rounded-full bg-[#E0E0E0] dark:bg-[#505254]">
+                        {roleLabels[user.role] || user.role}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+              
+              {user.tier !== "premium" && (
+                <button
+                  onClick={() => window.location.href = "/premium"}
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-white font-medium"
+                  style={{ backgroundColor: primaryColor }}
+                  data-testid="button-upgrade-premium"
+                >
+                  <Crown className="w-5 h-5" />
+                  프리미엄 업그레이드
+                </button>
+              )}
+              
+              <button
+                onClick={() => logout()}
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-[#E0E0E0] dark:border-[#505254] text-[#666666] dark:text-[#BBBBBB] font-medium hover:bg-[#F5F5F5] dark:hover:bg-[#353739] transition-colors"
+                data-testid="button-logout"
+              >
+                <LogOut className="w-5 h-5" />
+                로그아웃
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => setShowLoginModal(true)}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-white font-medium"
+              style={{ backgroundColor: primaryColor }}
+              data-testid="button-login"
+            >
+              <User className="w-5 h-5" />
+              로그인 / 회원가입
+            </button>
+          )}
+        </div>
+
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] p-4 mb-4">
           <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">
             앱 테마 색상
@@ -135,6 +227,11 @@ export default function Settings() {
           </div>
         </div>
       </main>
+
+      <LoginModal 
+        isOpen={showLoginModal} 
+        onClose={() => setShowLoginModal(false)} 
+      />
     </div>
   );
 }

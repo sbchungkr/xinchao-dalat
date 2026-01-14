@@ -1,21 +1,254 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, real, boolean, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, real, boolean, timestamp, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
+// User Roles Enum
+export const userRoles = ["general", "business", "exchange", "subadmin", "admin"] as const;
+export type UserRole = typeof userRoles[number];
+
+// User Tiers Enum (subscription levels)
+export const userTiers = ["guest", "free", "premium"] as const;
+export type UserTier = typeof userTiers[number];
+
+// Auth Provider Enum
+export const authProviders = ["google", "kakao", "email"] as const;
+export type AuthProvider = typeof authProviders[number];
+
+// Extended Users Table with OAuth support
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+  email: text("email").unique(),
+  displayName: text("display_name"),
+  profileImage: text("profile_image"),
+  
+  // OAuth fields
+  providerType: text("provider_type").notNull().default("email"), // google, kakao, email
+  providerId: text("provider_id"), // OAuth provider's user ID
+  
+  // Role and Tier
+  role: text("role").notNull().default("general"), // general, business, exchange, subadmin, admin
+  tier: text("tier").notNull().default("free"), // guest, free, premium
+  
+  // Subscription
+  subscriptionStatus: text("subscription_status").default("none"), // none, active, cancelled, expired
+  subscriptionExpiresAt: timestamp("subscription_expires_at"),
+  
+  // Legacy fields for backward compatibility
+  username: text("username").unique(),
+  password: text("password"),
+  
+  // Tracking
+  lastLoginAt: timestamp("last_login_at"),
+  lastLoginIp: text("last_login_ip"),
+  lastLoginCountry: text("last_login_country"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+  status: text("status").notNull().default("active"), // active, suspended, deleted
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const insertUserSchema = createInsertSchema(users).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
 });
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+// Sessions Table for authentication
+export const sessions = pgTable("sessions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  token: text("token").notNull().unique(),
+  refreshToken: text("refresh_token"),
+  userAgent: text("user_agent"),
+  ipAddress: text("ip_address"),
+  country: text("country"),
+  expiresAt: timestamp("expires_at").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+  lastActiveAt: timestamp("last_active_at").defaultNow(),
+});
+
+export const insertSessionSchema = createInsertSchema(sessions).omit({
+  id: true,
+  createdAt: true,
+  lastActiveAt: true,
+});
+
+export type InsertSession = z.infer<typeof insertSessionSchema>;
+export type Session = typeof sessions.$inferSelect;
+
+// Business Profiles for business owners
+export const businessProfiles = pgTable("business_profiles", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().unique(),
+  businessName: text("business_name").notNull(),
+  placeIds: text("place_ids").array(), // Array of place IDs they manage
+  contactPhone: text("contact_phone"),
+  contactEmail: text("contact_email"),
+  verified: boolean("verified").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertBusinessProfileSchema = createInsertSchema(businessProfiles).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertBusinessProfile = z.infer<typeof insertBusinessProfileSchema>;
+export type BusinessProfile = typeof businessProfiles.$inferSelect;
+
+// Exchange Profiles for exchange shop owners
+export const exchangeProfiles = pgTable("exchange_profiles", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().unique(),
+  shopName: text("shop_name").notNull(),
+  exchangeRateId: varchar("exchange_rate_id"), // Link to exchange_rates table
+  verified: boolean("verified").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertExchangeProfileSchema = createInsertSchema(exchangeProfiles).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertExchangeProfile = z.infer<typeof insertExchangeProfileSchema>;
+export type ExchangeProfile = typeof exchangeProfiles.$inferSelect;
+
+// Analytics Events Table
+export const analyticsEvents = pgTable("analytics_events", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  eventType: text("event_type").notNull(), // page_view, card_click, detail_view, kakao_click, map_click, grab_click, coupon_use
+  userId: varchar("user_id"), // nullable for anonymous users
+  sessionId: varchar("session_id"),
+  placeId: varchar("place_id"), // for place-related events
+  metadata: jsonb("metadata"), // additional event data
+  ipAddress: text("ip_address"),
+  country: text("country"),
+  userAgent: text("user_agent"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertAnalyticsEventSchema = createInsertSchema(analyticsEvents).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertAnalyticsEvent = z.infer<typeof insertAnalyticsEventSchema>;
+export type AnalyticsEvent = typeof analyticsEvents.$inferSelect;
+
+// Daily Traffic Stats (aggregated)
+export const dailyTrafficStats = pgTable("daily_traffic_stats", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  date: text("date").notNull(), // YYYY-MM-DD format
+  pageViews: integer("page_views").notNull().default(0),
+  uniqueVisitors: integer("unique_visitors").notNull().default(0),
+  registeredUsers: integer("registered_users").notNull().default(0),
+  countryStats: jsonb("country_stats"), // { "KR": 50, "VN": 120, "OTHER": 10 }
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertDailyTrafficStatsSchema = createInsertSchema(dailyTrafficStats).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertDailyTrafficStats = z.infer<typeof insertDailyTrafficStatsSchema>;
+export type DailyTrafficStats = typeof dailyTrafficStats.$inferSelect;
+
+// Place Stats (aggregated per place)
+export const placeStats = pgTable("place_stats", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  placeId: varchar("place_id").notNull(),
+  date: text("date").notNull(), // YYYY-MM-DD format
+  cardClicks: integer("card_clicks").notNull().default(0),
+  detailViews: integer("detail_views").notNull().default(0),
+  kakaoClicks: integer("kakao_clicks").notNull().default(0),
+  mapClicks: integer("map_clicks").notNull().default(0),
+  grabClicks: integer("grab_clicks").notNull().default(0),
+  couponUses: integer("coupon_uses").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertPlaceStatsSchema = createInsertSchema(placeStats).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertPlaceStats = z.infer<typeof insertPlaceStatsSchema>;
+export type PlaceStats = typeof placeStats.$inferSelect;
+
+// Payments Table
+export const payments = pgTable("payments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  paymentType: text("payment_type").notNull(), // one_time, subscription
+  amount: integer("amount").notNull(), // in KRW
+  currency: text("currency").notNull().default("KRW"),
+  status: text("status").notNull().default("pending"), // pending, completed, failed, refunded
+  provider: text("provider").notNull().default("tosspayments"), // tosspayments
+  providerPaymentId: text("provider_payment_id"), // Toss payment key
+  providerOrderId: text("provider_order_id"),
+  metadata: jsonb("metadata"),
+  paidAt: timestamp("paid_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertPaymentSchema = createInsertSchema(payments).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertPayment = z.infer<typeof insertPaymentSchema>;
+export type Payment = typeof payments.$inferSelect;
+
+// Subscriptions Table
+export const subscriptions = pgTable("subscriptions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().unique(),
+  planType: text("plan_type").notNull().default("monthly"), // monthly, yearly
+  status: text("status").notNull().default("active"), // active, cancelled, expired, paused
+  currentPeriodStart: timestamp("current_period_start"),
+  currentPeriodEnd: timestamp("current_period_end"),
+  cancelledAt: timestamp("cancelled_at"),
+  provider: text("provider").notNull().default("tosspayments"),
+  providerSubscriptionId: text("provider_subscription_id"),
+  billingKey: text("billing_key"), // For recurring payments
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertSubscriptionSchema = createInsertSchema(subscriptions).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertSubscription = z.infer<typeof insertSubscriptionSchema>;
+export type Subscription = typeof subscriptions.$inferSelect;
+
+// Coupons Table (for tracking coupon usage)
+export const couponUsages = pgTable("coupon_usages", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  placeId: varchar("place_id").notNull(),
+  alertId: text("alert_id").notNull(), // Reference to the coupon alert
+  usedAt: timestamp("used_at").defaultNow(),
+});
+
+export const insertCouponUsageSchema = createInsertSchema(couponUsages).omit({
+  id: true,
+  usedAt: true,
+});
+
+export type InsertCouponUsage = z.infer<typeof insertCouponUsageSchema>;
+export type CouponUsage = typeof couponUsages.$inferSelect;
 
 export const destinations = pgTable("destinations", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),

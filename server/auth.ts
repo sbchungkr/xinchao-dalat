@@ -1,0 +1,410 @@
+import { Request, Response, NextFunction } from "express";
+import { randomBytes, createHash } from "crypto";
+import { storage } from "./storage";
+import type { User, Session, UserRole, UserTier } from "@shared/schema";
+
+// Types
+export interface AuthenticatedRequest extends Request {
+  user?: User;
+  session?: Session;
+}
+
+// Helper functions
+export function generateToken(): string {
+  return randomBytes(32).toString("hex");
+}
+
+export function hashToken(token: string): string {
+  return createHash("sha256").update(token).digest("hex");
+}
+
+// Get country from IP using free API
+export async function getCountryFromIp(ip: string): Promise<string> {
+  try {
+    // Skip for localhost
+    if (ip === "127.0.0.1" || ip === "::1" || ip === "localhost") {
+      return "LOCAL";
+    }
+    
+    const response = await fetch(`http://ip-api.com/json/${ip}?fields=countryCode`);
+    const data = await response.json();
+    return data.countryCode || "UNKNOWN";
+  } catch {
+    return "UNKNOWN";
+  }
+}
+
+// Session cookie name
+const SESSION_COOKIE = "xinchao_session";
+
+// Create session and set cookie
+export async function createSessionForUser(
+  user: User,
+  req: Request,
+  res: Response
+): Promise<Session> {
+  const token = generateToken();
+  const expiresAt = new Date();
+  expiresAt.setDate(expiresAt.getDate() + 30); // 30 days
+
+  const ip = req.ip || req.socket.remoteAddress || "";
+  const country = await getCountryFromIp(ip);
+  
+  const session = await storage.createSession({
+    userId: user.id,
+    token,
+    refreshToken: generateToken(),
+    userAgent: req.headers["user-agent"] || null,
+    ipAddress: ip,
+    country,
+    expiresAt,
+  });
+
+  // Update user's last login info
+  await storage.updateUser(user.id, {
+    lastLoginAt: new Date(),
+    lastLoginIp: ip,
+    lastLoginCountry: country,
+  });
+
+  // Set HTTP-only cookie
+  res.cookie(SESSION_COOKIE, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    expires: expiresAt,
+    path: "/",
+  });
+
+  return session;
+}
+
+// Authentication middleware
+export async function authMiddleware(
+  req: AuthenticatedRequest,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    const token = req.cookies?.[SESSION_COOKIE];
+    
+    if (!token) {
+      return next();
+    }
+
+    const session = await storage.getSessionByToken(token);
+    
+    if (!session) {
+      res.clearCookie(SESSION_COOKIE);
+      return next();
+    }
+
+    // Check if session expired
+    if (new Date() > new Date(session.expiresAt)) {
+      await storage.deleteSession(token);
+      res.clearCookie(SESSION_COOKIE);
+      return next();
+    }
+
+    // Get user
+    const user = await storage.getUser(session.userId);
+    if (!user || user.status !== "active") {
+      await storage.deleteSession(token);
+      res.clearCookie(SESSION_COOKIE);
+      return next();
+    }
+
+    // Update session activity
+    await storage.updateSessionActivity(token);
+
+    req.user = user;
+    req.session = session;
+    next();
+  } catch (error) {
+    console.error("Auth middleware error:", error);
+    next();
+  }
+}
+
+// Require authentication middleware
+export function requireAuth(
+  req: AuthenticatedRequest,
+  res: Response,
+  next: NextFunction
+): void {
+  if (!req.user) {
+    res.status(401).json({ error: "Authentication required" });
+    return;
+  }
+  next();
+}
+
+// Require specific role middleware
+export function requireRole(...roles: UserRole[]) {
+  return (req: AuthenticatedRequest, res: Response, next: NextFunction): void => {
+    if (!req.user) {
+      res.status(401).json({ error: "Authentication required" });
+      return;
+    }
+    
+    if (!roles.includes(req.user.role as UserRole)) {
+      res.status(403).json({ error: "Insufficient permissions" });
+      return;
+    }
+    
+    next();
+  };
+}
+
+// Require specific tier middleware
+export function requireTier(...tiers: UserTier[]) {
+  return (req: AuthenticatedRequest, res: Response, next: NextFunction): void => {
+    if (!req.user) {
+      res.status(401).json({ error: "Authentication required" });
+      return;
+    }
+    
+    if (!tiers.includes(req.user.tier as UserTier)) {
+      res.status(403).json({ error: "Subscription upgrade required" });
+      return;
+    }
+    
+    next();
+  };
+}
+
+// Logout handler
+export async function logout(req: AuthenticatedRequest, res: Response): Promise<void> {
+  const token = req.cookies?.[SESSION_COOKIE];
+  
+  if (token) {
+    await storage.deleteSession(token);
+  }
+  
+  res.clearCookie(SESSION_COOKIE);
+  res.json({ success: true });
+}
+
+// Get current user
+export async function getCurrentUser(req: AuthenticatedRequest, res: Response): Promise<void> {
+  if (!req.user) {
+    res.json({ user: null, isAuthenticated: false });
+    return;
+  }
+
+  // Don't send sensitive data
+  const { password, ...safeUser } = req.user;
+  
+  res.json({
+    user: safeUser,
+    isAuthenticated: true,
+  });
+}
+
+// Google OAuth configuration
+export const GOOGLE_CONFIG = {
+  clientId: process.env.GOOGLE_CLIENT_ID || "",
+  clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
+  redirectUri: process.env.REPLIT_DEV_DOMAIN 
+    ? `https://${process.env.REPLIT_DEV_DOMAIN}/api/auth/google/callback`
+    : "http://localhost:5000/api/auth/google/callback",
+};
+
+// Kakao OAuth configuration (placeholder for future)
+export const KAKAO_CONFIG = {
+  clientId: process.env.KAKAO_CLIENT_ID || "",
+  clientSecret: process.env.KAKAO_CLIENT_SECRET || "",
+  redirectUri: process.env.REPLIT_DEV_DOMAIN
+    ? `https://${process.env.REPLIT_DEV_DOMAIN}/api/auth/kakao/callback`
+    : "http://localhost:5000/api/auth/kakao/callback",
+};
+
+// Google OAuth handlers
+export function googleAuthUrl(): string {
+  const params = new URLSearchParams({
+    client_id: GOOGLE_CONFIG.clientId,
+    redirect_uri: GOOGLE_CONFIG.redirectUri,
+    response_type: "code",
+    scope: "openid email profile",
+    access_type: "offline",
+    prompt: "consent",
+  });
+  
+  return `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
+}
+
+export async function handleGoogleCallback(
+  code: string,
+  req: Request,
+  res: Response
+): Promise<void> {
+  try {
+    // Exchange code for tokens
+    const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: GOOGLE_CONFIG.clientId,
+        client_secret: GOOGLE_CONFIG.clientSecret,
+        redirect_uri: GOOGLE_CONFIG.redirectUri,
+        grant_type: "authorization_code",
+      }),
+    });
+
+    const tokens = await tokenResponse.json();
+    
+    if (!tokens.access_token) {
+      throw new Error("Failed to get access token");
+    }
+
+    // Get user info from Google
+    const userInfoResponse = await fetch(
+      "https://www.googleapis.com/oauth2/v2/userinfo",
+      {
+        headers: { Authorization: `Bearer ${tokens.access_token}` },
+      }
+    );
+
+    const googleUser = await userInfoResponse.json();
+
+    // Find or create user
+    let user = await storage.getUserByProviderId("google", googleUser.id);
+    
+    if (!user) {
+      // Check if email exists
+      if (googleUser.email) {
+        const existingUser = await storage.getUserByEmail(googleUser.email);
+        if (existingUser) {
+          // Link Google account to existing user
+          user = await storage.updateUser(existingUser.id, {
+            providerType: "google",
+            providerId: googleUser.id,
+            profileImage: googleUser.picture || existingUser.profileImage,
+          });
+        }
+      }
+      
+      if (!user) {
+        // Create new user
+        user = await storage.createUser({
+          email: googleUser.email,
+          displayName: googleUser.name,
+          profileImage: googleUser.picture,
+          providerType: "google",
+          providerId: googleUser.id,
+          role: "general",
+          tier: "free",
+        });
+      }
+    }
+
+    if (!user) {
+      throw new Error("Failed to create or find user");
+    }
+
+    // Create session
+    await createSessionForUser(user, req, res);
+
+    // Redirect to home or dashboard
+    res.redirect("/");
+  } catch (error) {
+    console.error("Google OAuth error:", error);
+    res.redirect("/?error=auth_failed");
+  }
+}
+
+// Kakao OAuth handlers (placeholder - functionality to be added later)
+export function kakaoAuthUrl(): string {
+  if (!KAKAO_CONFIG.clientId) {
+    return "#"; // Not configured
+  }
+  
+  const params = new URLSearchParams({
+    client_id: KAKAO_CONFIG.clientId,
+    redirect_uri: KAKAO_CONFIG.redirectUri,
+    response_type: "code",
+  });
+  
+  return `https://kauth.kakao.com/oauth/authorize?${params.toString()}`;
+}
+
+export async function handleKakaoCallback(
+  code: string,
+  req: Request,
+  res: Response
+): Promise<void> {
+  try {
+    if (!KAKAO_CONFIG.clientId || !KAKAO_CONFIG.clientSecret) {
+      throw new Error("Kakao OAuth not configured");
+    }
+
+    // Exchange code for tokens
+    const tokenResponse = await fetch("https://kauth.kakao.com/oauth/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        grant_type: "authorization_code",
+        client_id: KAKAO_CONFIG.clientId,
+        client_secret: KAKAO_CONFIG.clientSecret,
+        redirect_uri: KAKAO_CONFIG.redirectUri,
+        code,
+      }),
+    });
+
+    const tokens = await tokenResponse.json();
+    
+    if (!tokens.access_token) {
+      throw new Error("Failed to get access token from Kakao");
+    }
+
+    // Get user info from Kakao
+    const userInfoResponse = await fetch("https://kapi.kakao.com/v2/user/me", {
+      headers: { Authorization: `Bearer ${tokens.access_token}` },
+    });
+
+    const kakaoUser = await userInfoResponse.json();
+    const kakaoId = String(kakaoUser.id);
+    const email = kakaoUser.kakao_account?.email;
+    const nickname = kakaoUser.properties?.nickname || kakaoUser.kakao_account?.profile?.nickname;
+    const profileImage = kakaoUser.properties?.profile_image || kakaoUser.kakao_account?.profile?.profile_image_url;
+
+    // Find or create user
+    let user = await storage.getUserByProviderId("kakao", kakaoId);
+    
+    if (!user) {
+      if (email) {
+        const existingUser = await storage.getUserByEmail(email);
+        if (existingUser) {
+          user = await storage.updateUser(existingUser.id, {
+            providerType: "kakao",
+            providerId: kakaoId,
+            profileImage: profileImage || existingUser.profileImage,
+          });
+        }
+      }
+      
+      if (!user) {
+        user = await storage.createUser({
+          email: email || null,
+          displayName: nickname,
+          profileImage,
+          providerType: "kakao",
+          providerId: kakaoId,
+          role: "general",
+          tier: "free",
+        });
+      }
+    }
+
+    if (!user) {
+      throw new Error("Failed to create or find user");
+    }
+
+    await createSessionForUser(user, req, res);
+    res.redirect("/");
+  } catch (error) {
+    console.error("Kakao OAuth error:", error);
+    res.redirect("/?error=auth_failed");
+  }
+}
