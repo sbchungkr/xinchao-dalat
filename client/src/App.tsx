@@ -42,6 +42,7 @@ const Checklist = lazy(() => import("@/pages/checklist"));
 const Phrases = lazy(() => import("@/pages/phrases"));
 const TravelTips = lazy(() => import("@/pages/travel-tips"));
 const Premium = lazy(() => import("@/pages/premium"));
+const PremiumGuideDetail = lazy(() => import("@/pages/premium-guide-detail"));
 const Weather = lazy(() => import("@/pages/weather"));
 const Currency = lazy(() => import("@/pages/currency"));
 const Airport = lazy(() => import("@/pages/airport"));
@@ -78,6 +79,7 @@ function Routes() {
         <Route path="/phrases" component={Phrases} />
         <Route path="/travel-tips" component={TravelTips} />
         <Route path="/premium" component={Premium} />
+        <Route path="/premium-guide/:id" component={PremiumGuideDetail} />
         <Route path="/weather" component={Weather} />
         <Route path="/currency" component={Currency} />
         <Route path="/airport" component={Airport} />

@@ -1,14 +1,15 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
-import { useSearch, useLocation } from "wouter";
+import { useSearch, useLocation, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import * as LucideIcons from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 const communicationCardImages: Record<string, string> = {
   "batch_전신_마사지_해주세요_1768048947512.jpg": new URL("@assets/batch_전신_마사지_해주세요_1768048947512.jpg", import.meta.url).href,
@@ -64,6 +65,40 @@ interface SavedItem {
   category?: string;
 }
 
+interface PremiumGuide {
+  id: string;
+  guideType: string;
+  title: string;
+  subtitle?: string;
+  content?: string;
+  summary?: string;
+  coverImage?: string;
+  images?: string[];
+  videos?: string[];
+  duration?: string;
+  difficulty?: string;
+  highlights?: string[];
+  tags?: string[];
+  viewCount?: number;
+  order?: number;
+  isActive?: boolean;
+  isPremiumOnly?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+interface GuidesResponse {
+  guides: PremiumGuide[];
+  total: number;
+}
+
+const guideTypeInfo: Record<string, { label: string; icon: typeof BookOpen; color: string }> = {
+  monthly: { label: "월간 다낭", icon: Calendar, color: "#8B5CF6" },
+  travel_course: { label: "여행 코스", icon: BookOpen, color: "#3B82F6" },
+  drive_route: { label: "드라이브 루트", icon: Car, color: "#10B981" },
+  living_guide: { label: "생활 가이드", icon: Home, color: "#F59E0B" },
+};
+
 interface PremiumData {
   sectionFilters: Array<{ id: string; name: string; icon: string }>;
   categories: Array<{
@@ -101,6 +136,10 @@ export default function Premium() {
 
   const { data: premiumData, isLoading } = useQuery<PremiumData>({
     queryKey: ["/api/premium/data"],
+  });
+
+  const { data: guidesData } = useQuery<GuidesResponse>({
+    queryKey: ["/api/premium-guides"],
   });
 
   useEffect(() => {
@@ -247,6 +286,77 @@ export default function Premium() {
       </div>
 
       <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
+        {guidesData && guidesData.guides && guidesData.guides.length > 0 && (
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-guides-section-title">
+                추천 가이드
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {guidesData.guides.slice(0, 8).map((guide) => {
+                const typeInfo = guideTypeInfo[guide.guideType] || guideTypeInfo.travel_course;
+                const TypeIcon = typeInfo.icon;
+                return (
+                  <Link key={guide.id} href={`/premium-guide/${guide.id}`}>
+                    <Card 
+                      className="overflow-hidden hover-elevate cursor-pointer"
+                      data-testid={`card-guide-${guide.id}`}
+                    >
+                      <div className="relative h-32 bg-muted">
+                        {guide.coverImage ? (
+                          <img 
+                            src={guide.coverImage}
+                            alt={guide.title}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: `${typeInfo.color}15` }}>
+                            <TypeIcon className="w-12 h-12" style={{ color: typeInfo.color }} />
+                          </div>
+                        )}
+                        {guide.isPremiumOnly && (
+                          <Badge className="absolute top-2 right-2 bg-yellow-500 text-white">
+                            <Crown className="w-3 h-3 mr-1" />
+                            Premium
+                          </Badge>
+                        )}
+                      </div>
+                      <div className="p-3">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Badge variant="secondary" className="text-xs" style={{ backgroundColor: `${typeInfo.color}20`, color: typeInfo.color }}>
+                            {typeInfo.label}
+                          </Badge>
+                        </div>
+                        <h3 className="font-semibold text-sm line-clamp-2 mb-1 text-[#1A1A1A] dark:text-white">
+                          {guide.title}
+                        </h3>
+                        {guide.subtitle && (
+                          <p className="text-xs text-muted-foreground line-clamp-1 mb-2">
+                            {guide.subtitle}
+                          </p>
+                        )}
+                        <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                          {guide.duration && (
+                            <span className="flex items-center gap-1">
+                              <Clock className="w-3 h-3" />
+                              {guide.duration}
+                            </span>
+                          )}
+                          <span className="flex items-center gap-1">
+                            <Eye className="w-3 h-3" />
+                            {guide.viewCount || 0}
+                          </span>
+                        </div>
+                      </div>
+                    </Card>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         <div className="space-y-2">
           {filteredCategories.map((category) => {
             const Icon = getIcon(category.icon);
