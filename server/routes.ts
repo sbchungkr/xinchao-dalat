@@ -1135,5 +1135,186 @@ export async function registerRoutes(
     }
   });
 
+  // Admin: Get content (destinations, restaurants, accommodations)
+  app.get("/api/admin/content", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { destinations, restaurants, accommodations } = await import("@shared/schema");
+      const { sql, ilike } = await import("drizzle-orm");
+      
+      const page = parseInt(req.query.page as string) || 1;
+      const limit = parseInt(req.query.limit as string) || 10;
+      const search = (req.query.search as string) || "";
+      const type = (req.query.type as string) || "destinations";
+      
+      const offset = (page - 1) * limit;
+      
+      let table: typeof destinations | typeof restaurants | typeof accommodations;
+      switch (type) {
+        case "restaurants":
+          table = restaurants;
+          break;
+        case "accommodations":
+          table = accommodations;
+          break;
+        default:
+          table = destinations;
+      }
+      
+      let countQuery = db.select({ count: sql<number>`count(*)` }).from(table);
+      if (search) {
+        countQuery = countQuery.where(ilike(table.name, `%${search}%`)) as typeof countQuery;
+      }
+      const countResult = await countQuery;
+      const total = Number(countResult[0]?.count || 0);
+      
+      let itemQuery = db.select().from(table);
+      if (search) {
+        itemQuery = itemQuery.where(ilike(table.name, `%${search}%`)) as typeof itemQuery;
+      }
+      
+      const items = await itemQuery
+        .orderBy(sql`id desc`)
+        .limit(limit)
+        .offset(offset);
+      
+      res.json({ items, total, page, limit });
+    } catch (error) {
+      console.error("Failed to fetch content:", error);
+      res.status(500).json({ error: "Failed to fetch content" });
+    }
+  });
+
+  // Admin: Create content
+  app.post("/api/admin/content/:type", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { destinations, restaurants, accommodations } = await import("@shared/schema");
+      
+      const { type } = req.params;
+      const { name, nameKo, description, descriptionKo, imageUrl, address, rating, category, priceRange } = req.body;
+      
+      if (!name) {
+        return res.status(400).json({ error: "Name is required" });
+      }
+      
+      let table: typeof destinations | typeof restaurants | typeof accommodations;
+      switch (type) {
+        case "restaurants":
+          table = restaurants;
+          break;
+        case "accommodations":
+          table = accommodations;
+          break;
+        default:
+          table = destinations;
+      }
+      
+      const insertData: any = {
+        name,
+        nameKo: nameKo || null,
+        description: description || "",
+        descriptionKo: descriptionKo || null,
+        imageUrl: imageUrl || "",
+        address: address || null,
+        rating: rating ? parseFloat(rating) : null,
+        category: category || null,
+      };
+      
+      if (type === "restaurants" || type === "accommodations") {
+        insertData.priceRange = priceRange || null;
+      }
+      
+      const result = await db.insert(table).values(insertData).returning();
+      res.json({ success: true, item: result[0] });
+    } catch (error) {
+      console.error("Failed to create content:", error);
+      res.status(500).json({ error: "Failed to create content" });
+    }
+  });
+
+  // Admin: Update content
+  app.patch("/api/admin/content/:type/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { destinations, restaurants, accommodations } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+      
+      const { type, id } = req.params;
+      const { name, nameKo, description, descriptionKo, imageUrl, address, rating, category, priceRange } = req.body;
+      
+      let table: typeof destinations | typeof restaurants | typeof accommodations;
+      switch (type) {
+        case "restaurants":
+          table = restaurants;
+          break;
+        case "accommodations":
+          table = accommodations;
+          break;
+        default:
+          table = destinations;
+      }
+      
+      const updateData: any = {};
+      if (name !== undefined) updateData.name = name;
+      if (nameKo !== undefined) updateData.nameKo = nameKo || null;
+      if (description !== undefined) updateData.description = description;
+      if (descriptionKo !== undefined) updateData.descriptionKo = descriptionKo || null;
+      if (imageUrl !== undefined) updateData.imageUrl = imageUrl;
+      if (address !== undefined) updateData.address = address || null;
+      if (rating !== undefined) updateData.rating = rating ? parseFloat(rating) : null;
+      if (category !== undefined) updateData.category = category || null;
+      if ((type === "restaurants" || type === "accommodations") && priceRange !== undefined) {
+        updateData.priceRange = priceRange || null;
+      }
+      
+      const result = await db.update(table)
+        .set(updateData)
+        .where(eq(table.id, parseInt(id)))
+        .returning();
+      
+      if (result.length === 0) {
+        return res.status(404).json({ error: "Content not found" });
+      }
+      
+      res.json({ success: true, item: result[0] });
+    } catch (error) {
+      console.error("Failed to update content:", error);
+      res.status(500).json({ error: "Failed to update content" });
+    }
+  });
+
+  // Admin: Delete content
+  app.delete("/api/admin/content/:type/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { destinations, restaurants, accommodations } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+      
+      const { type, id } = req.params;
+      
+      let table: typeof destinations | typeof restaurants | typeof accommodations;
+      switch (type) {
+        case "restaurants":
+          table = restaurants;
+          break;
+        case "accommodations":
+          table = accommodations;
+          break;
+        default:
+          table = destinations;
+      }
+      
+      const result = await db.delete(table)
+        .where(eq(table.id, parseInt(id)))
+        .returning();
+      
+      if (result.length === 0) {
+        return res.status(404).json({ error: "Content not found" });
+      }
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete content:", error);
+      res.status(500).json({ error: "Failed to delete content" });
+    }
+  });
+
   return httpServer;
 }
