@@ -1,4 +1,4 @@
-import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, LogOut, ChevronRight } from "lucide-react";
+import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, LogOut, ChevronRight, Shield } from "lucide-react";
 import { Link } from "wouter";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -28,9 +28,7 @@ export default function Settings() {
   const { theme, setTheme, appColor, setAppColor, primaryColor } = useTheme();
   const { user, isLoading, isAuthenticated, logout } = useAuth();
 
-  const displayName = user ? 
-    (user.firstName && user.lastName ? `${user.firstName} ${user.lastName}` : user.firstName || user.email || "사용자") 
-    : null;
+  const displayName = user?.displayName || user?.email || "사용자";
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
@@ -57,8 +55,8 @@ export default function Settings() {
             <div className="space-y-3">
               <div className="flex items-center gap-3 p-3 bg-[#F5F5F5] dark:bg-[#353739] rounded-xl">
                 <div className="w-12 h-12 rounded-full bg-[#E0E0E0] dark:bg-[#505254] flex items-center justify-center overflow-hidden">
-                  {user.profileImageUrl ? (
-                    <img src={user.profileImageUrl} alt={displayName || "프로필"} className="w-full h-full object-cover" />
+                  {user.profileImage ? (
+                    <img src={user.profileImage} alt={displayName || "프로필"} className="w-full h-full object-cover" />
                   ) : (
                     <User className="w-6 h-6 text-[#999999]" />
                   )}
@@ -72,6 +70,21 @@ export default function Settings() {
                   </div>
                 </div>
               </div>
+              
+              {["admin", "subadmin"].includes(user.role) && (
+                <Link href="/admin">
+                  <button
+                    className="w-full flex items-center justify-between py-3 px-4 rounded-xl bg-[#3B82F6] text-white font-medium hover-elevate"
+                    data-testid="button-admin-dashboard"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Shield className="w-5 h-5" />
+                      관리자 대시보드
+                    </div>
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </Link>
+              )}
               
               <button
                 onClick={() => logout()}

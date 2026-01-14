@@ -38,6 +38,8 @@ import BusinessInquiry from "@/pages/business-inquiry";
 import Itinerary from "@/pages/itinerary";
 import Login from "@/pages/login";
 import NotFound from "@/pages/not-found";
+import AdminDashboard from "@/pages/admin/dashboard";
+import { AdminGuard } from "@/components/admin-guard";
 
 function Routes() {
   return (
@@ -63,8 +65,28 @@ function Routes() {
       <Route path="/business-inquiry" component={BusinessInquiry} />
       <Route path="/itinerary" component={Itinerary} />
       <Route path="/login" component={Login} />
+      <Route path="/admin">
+        {() => (
+          <AdminGuard>
+            <AdminDashboard />
+          </AdminGuard>
+        )}
+      </Route>
       <Route component={NotFound} />
     </Switch>
+  );
+}
+
+function AppContent() {
+  const [location] = useLocation();
+  const isAdminPage = location.startsWith('/admin');
+  
+  return (
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A]">
+      <ScrollToTop />
+      <Routes />
+      {!isAdminPage && <BottomTabNav />}
+    </div>
   );
 }
 
@@ -74,11 +96,7 @@ function App() {
       <ThemeProvider>
         <TooltipProvider>
           <Router>
-            <ScrollToTop />
-            <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A]">
-              <Routes />
-              <BottomTabNav />
-            </div>
+            <AppContent />
           </Router>
           <Toaster />
         </TooltipProvider>

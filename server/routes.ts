@@ -696,5 +696,115 @@ export async function registerRoutes(
     }
   });
 
+  // ============ ADMIN ROUTES ============
+
+  // Middleware to check admin role
+  const requireAdmin = (req: AuthenticatedRequest, res: Response, next: Function) => {
+    if (!req.user) {
+      return res.status(401).json({ error: "Authentication required" });
+    }
+    if (!["admin", "subadmin"].includes(req.user.role)) {
+      return res.status(403).json({ error: "Admin access required" });
+    }
+    next();
+  };
+
+  // Get admin dashboard stats
+  app.get("/api/admin/stats", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { users, analyticsEvents, subscriptions, payments } = await import("@shared/schema");
+      const { sql } = await import("drizzle-orm");
+      
+      // Get total users
+      const usersResult = await db.select({ count: sql<number>`count(*)` }).from(users);
+      const totalUsers = Number(usersResult[0]?.count || 0);
+      
+      // Get premium users
+      const premiumResult = await db.select({ count: sql<number>`count(*)` })
+        .from(users)
+        .where(sql`tier = 'premium'`);
+      const premiumUsers = Number(premiumResult[0]?.count || 0);
+      
+      // Get today's unique visitors from analytics
+      const today = new Date().toISOString().split('T')[0];
+      const visitorsResult = await db.select({ count: sql<number>`count(distinct session_id)` })
+        .from(analyticsEvents)
+        .where(sql`DATE(created_at) = ${today}`);
+      const todayVisitors = Number(visitorsResult[0]?.count || 0);
+      
+      // Get total revenue from payments
+      const revenueResult = await db.select({ total: sql<number>`COALESCE(SUM(amount), 0)` })
+        .from(payments)
+        .where(sql`status = 'completed'`);
+      const totalRevenue = Number(revenueResult[0]?.total || 0);
+      
+      // Calculate growth (mock for now - would need historical data)
+      const userGrowth = 12.5;
+      const visitorGrowth = 8.3;
+      const premiumGrowth = 15.2;
+      const revenueGrowth = 23.1;
+      
+      res.json({
+        totalUsers,
+        todayVisitors,
+        premiumUsers,
+        totalRevenue,
+        userGrowth,
+        visitorGrowth,
+        premiumGrowth,
+        revenueGrowth
+      });
+    } catch (error) {
+      console.error("Failed to fetch admin stats:", error);
+      res.status(500).json({ error: "Failed to fetch admin stats" });
+    }
+  });
+
+  // Get traffic data for charts
+  app.get("/api/admin/traffic", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { analyticsEvents } = await import("@shared/schema");
+      const { sql } = await import("drizzle-orm");
+      
+      // Get last 7 days of traffic
+      const trafficResult = await db.select({
+        date: sql<string>`DATE(created_at)::text`,
+        visitors: sql<number>`count(distinct session_id)`,
+        pageViews: sql<number>`count(*)`
+      })
+        .from(analyticsEvents)
+        .where(sql`created_at >= NOW() - INTERVAL '7 days'`)
+        .groupBy(sql`DATE(created_at)`)
+        .orderBy(sql`DATE(created_at)`);
+      
+      res.json(trafficResult);
+    } catch (error) {
+      console.error("Failed to fetch traffic data:", error);
+      res.status(500).json({ error: "Failed to fetch traffic data" });
+    }
+  });
+
+  // Get user distribution by country
+  app.get("/api/admin/distribution", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { analyticsEvents } = await import("@shared/schema");
+      const { sql } = await import("drizzle-orm");
+      
+      const distributionResult = await db.select({
+        country: sql<string>`COALESCE(country, 'unknown')`,
+        count: sql<number>`count(distinct session_id)`
+      })
+        .from(analyticsEvents)
+        .groupBy(sql`country`)
+        .orderBy(sql`count(distinct session_id) desc`)
+        .limit(10);
+      
+      res.json(distributionResult);
+    } catch (error) {
+      console.error("Failed to fetch distribution:", error);
+      res.status(500).json({ error: "Failed to fetch distribution" });
+    }
+  });
+
   return httpServer;
 }
