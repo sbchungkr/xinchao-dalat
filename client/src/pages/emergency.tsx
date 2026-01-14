@@ -427,7 +427,7 @@ export default function Emergency() {
                 style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
                 data-testid={`section-card-${section.id}`}
               >
-                <div className="relative aspect-[9/21]">
+                <div className="relative aspect-[21/9]">
                   <img 
                     src={section.image}
                     alt={section.title}
