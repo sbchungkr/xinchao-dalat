@@ -156,6 +156,7 @@ const CATEGORY_ICONS: Record<string, any> = {
   "Waves": Waves,
   "Bike": Bike,
   "Music": Music,
+  "Car": Car,
 };
 
 const SAMPLE_IMAGES: Record<string, string> = {
@@ -174,6 +175,7 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "talkingbar": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?w=400&h=300&fit=crop",
   "karaoke": karaokeImage,
   "poolvilla": "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=400&h=300&fit=crop",
+  "rentcar": "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&h=300&fit=crop",
   "motorbike": motorbikeImage,
   "club": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
 };

@@ -176,6 +176,15 @@
       ]
     },
     {
+      "id": "rentcar",
+      "name": "렌트카",
+      "icon": "Car",
+      "subcategories": [
+        { "id": "korean-driver", "name": "한국어가능기사" },
+        { "id": "vietnamese-driver", "name": "베트남어기사" }
+      ]
+    },
+    {
       "id": "motorbike",
       "name": "오토바이렌탈",
       "icon": "Bike",
@@ -3590,6 +3599,177 @@
       "kakaoUrl": "https://pf.kakao.com/partyvilla",
       "latitude": 16.0467,
       "longitude": 108.2356
+    },
+    {
+      "id": "rc1",
+      "name": "다낭 VIP 렌트카",
+      "category": "rentcar",
+      "subcategory": "korean-driver",
+      "rating": 4.9,
+      "reviews": "320개 리뷰",
+      "description": "한국어 가능 기사가 운전하는 프리미엄 렌트카 서비스입니다. 공항 픽업부터 호이안, 바나힐, 후에 등 주요 관광지 투어까지 안전하고 편안하게 이동할 수 있습니다. 차량은 최신 모델로 깨끗하게 관리되며, 기사님의 친절한 서비스가 인상적입니다.",
+      "galleryImages": [
+        "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&h=600&fit=crop"
+      ],
+      "address": "123 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "phone": "+84-905-111-2222",
+      "hours": "24시간 운영",
+      "mapUrl": "https://maps.app.goo.gl/rentcarvip",
+      "services": ["한국어 가능 기사", "공항 픽업", "호텔 픽업", "장거리 투어", "최신 차량", "24시간 운영"],
+      "menuTitle": "렌트카 요금표",
+      "menu": [
+        {"name": "공항 ↔ 시내 (편도)", "price": "350,000 VND"},
+        {"name": "반일 투어 (4시간)", "price": "800,000 VND"},
+        {"name": "1일 투어 (8시간)", "price": "1,400,000 VND"},
+        {"name": "호이안 왕복 (반일)", "price": "700,000 VND"},
+        {"name": "바나힐 왕복 (1일)", "price": "1,200,000 VND"},
+        {"name": "후에 투어 (1일)", "price": "2,500,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-rc1-1",
+          "type": "discount",
+          "title": "신짜오 다낭 회원 할인",
+          "message": "회원 쿠폰 제시 시 10% 할인",
+          "details": "신짜오 다낭 회원이 쿠폰을 제시하면 모든 렌트카 서비스 10% 할인을 받으실 수 있습니다.\n\n• 적용 대상: 신짜오 다낭 회원\n• 할인율: 전 서비스 10%\n• 예약 시 쿠폰 코드 제시 필수",
+          "discountRate": "10%",
+          "isActive": true
+        },
+        {
+          "id": "alert-rc1-2",
+          "type": "notice",
+          "title": "사전 예약 필수",
+          "message": "이용 1일 전까지 카카오톡 예약 권장",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/viprentcar",
+      "latitude": 16.0544,
+      "longitude": 108.2022
+    },
+    {
+      "id": "rc2",
+      "name": "썬라이즈 렌트카",
+      "category": "rentcar",
+      "subcategory": "korean-driver",
+      "rating": 4.8,
+      "reviews": "280개 리뷰",
+      "description": "한국어 능통 기사님이 안전하게 모셔드립니다. 7인승 미니밴부터 16인승 버스까지 다양한 차량을 보유하고 있어 가족 여행, 단체 여행에 적합합니다. 여행 일정 상담도 가능합니다.",
+      "galleryImages": [
+        "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&h=600&fit=crop"
+      ],
+      "address": "45 Trần Phú, Hải Châu, Đà Nẵng",
+      "phone": "+84-905-333-4444",
+      "hours": "06:00 - 22:00",
+      "mapUrl": "https://maps.app.goo.gl/sunriserent",
+      "services": ["한국어 가능", "7인승 미니밴", "16인승 버스", "단체 할인", "일정 상담", "보험 포함"],
+      "menuTitle": "차량별 요금 (8시간 기준)",
+      "menu": [
+        {"name": "4인승 세단", "price": "1,200,000 VND"},
+        {"name": "7인승 미니밴", "price": "1,500,000 VND"},
+        {"name": "16인승 버스", "price": "2,200,000 VND"},
+        {"name": "공항 픽업 (4인승)", "price": "300,000 VND"},
+        {"name": "공항 픽업 (7인승)", "price": "400,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-rc2-1",
+          "type": "event",
+          "title": "단체 투어 특가",
+          "message": "10인 이상 단체 15% 할인",
+          "details": "단체 여행 고객을 위한 특별 할인!\n\n• 10인 이상: 15% 할인\n• 20인 이상: 20% 할인\n• 무료 일정 상담 포함\n\n회사 워크샵, 동창회 여행에 추천!",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/sunriserent",
+      "latitude": 16.0611,
+      "longitude": 108.2189
+    },
+    {
+      "id": "rc3",
+      "name": "로컬 드라이버 렌트카",
+      "category": "rentcar",
+      "subcategory": "vietnamese-driver",
+      "rating": 4.6,
+      "reviews": "450개 리뷰",
+      "description": "경험 많은 베트남 기사가 운전하는 경제적인 렌트카 서비스입니다. 기본적인 영어 소통이 가능하며, 가격 대비 훌륭한 서비스를 제공합니다. 로컬 맛집과 숨은 명소까지 안내받을 수 있는 장점이 있습니다.",
+      "galleryImages": [
+        "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=600&h=600&fit=crop"
+      ],
+      "address": "78 Lê Duẩn, Hải Châu, Đà Nẵng",
+      "phone": "+84-236-789-0123",
+      "hours": "05:00 - 23:00",
+      "mapUrl": "https://maps.app.goo.gl/localdriver",
+      "services": ["영어 가능", "저렴한 가격", "로컬 추천", "유연한 일정", "안전 운전"],
+      "menuTitle": "렌트카 요금표",
+      "menu": [
+        {"name": "공항 픽업 (4인승)", "price": "200,000 VND"},
+        {"name": "반일 투어 (4시간)", "price": "500,000 VND"},
+        {"name": "1일 투어 (8시간)", "price": "900,000 VND"},
+        {"name": "호이안 왕복", "price": "500,000 VND"},
+        {"name": "바나힐 왕복", "price": "800,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-rc3-1",
+          "type": "notice",
+          "title": "영어 소통 가능",
+          "message": "기사님께서 기본 영어로 소통 가능합니다",
+          "isActive": true
+        }
+      ],
+      "kakaoUrl": "https://pf.kakao.com/localdriver",
+      "latitude": 16.0678,
+      "longitude": 108.2234
+    },
+    {
+      "id": "rc4",
+      "name": "빈트립 렌트카",
+      "category": "rentcar",
+      "subcategory": "vietnamese-driver",
+      "rating": 4.5,
+      "reviews": "380개 리뷰",
+      "description": "베트남 현지 대형 렌트카 업체로 다양한 차량과 합리적인 가격이 장점입니다. 번역 앱을 활용한 소통으로 언어 장벽을 최소화하며, 정시 운행과 안전 운전으로 신뢰를 받고 있습니다.",
+      "galleryImages": [
+        "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&h=600&fit=crop"
+      ],
+      "address": "156 Hoàng Diệu, Hải Châu, Đà Nẵng",
+      "phone": "+84-236-456-7890",
+      "hours": "06:00 - 22:00",
+      "mapUrl": "https://maps.app.goo.gl/vintrip",
+      "services": ["번역앱 소통", "다양한 차량", "정시 운행", "안전 운전", "저렴한 가격"],
+      "menuTitle": "차량 요금표 (1일 8시간)",
+      "menu": [
+        {"name": "4인승 세단", "price": "800,000 VND"},
+        {"name": "7인승 SUV", "price": "1,000,000 VND"},
+        {"name": "7인승 미니밴", "price": "1,100,000 VND"},
+        {"name": "16인승 버스", "price": "1,800,000 VND"},
+        {"name": "공항 픽업 (4인승)", "price": "180,000 VND"}
+      ],
+      "alerts": [
+        {
+          "id": "alert-rc4-1",
+          "type": "discount",
+          "title": "온라인 예약 할인",
+          "message": "웹사이트 예약 시 5% 할인",
+          "details": "빈트립 웹사이트에서 직접 예약하시면 5% 할인 혜택을 드립니다.\n\n• 적용 조건: 웹사이트 사전 예약\n• 할인율: 5%\n• 결제: 현장 결제 가능",
+          "discountRate": "5%",
+          "isActive": true
+        }
+      ],
+      "website": "https://vintrip.vn",
+      "latitude": 16.0534,
+      "longitude": 108.2156
     },
     {
       "id": "57",
