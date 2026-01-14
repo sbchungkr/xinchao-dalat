@@ -197,6 +197,18 @@ export default function Places() {
   const koreanRestaurantCategories = placesData.koreanRestaurantCategories as string[];
 
   useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const placeId = urlParams.get('id');
+    if (placeId) {
+      const foundPlace = places.find(p => p.id === placeId);
+      if (foundPlace) {
+        setSelectedPlace(foundPlace);
+        window.history.replaceState({}, '', '/places');
+      }
+    }
+  }, [places]);
+
+  useEffect(() => {
     const loadFavorites = () => {
       const saved = localStorage.getItem("savedItems");
       if (saved) {

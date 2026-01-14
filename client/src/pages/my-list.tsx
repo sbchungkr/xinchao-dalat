@@ -701,7 +701,7 @@ export default function MyList() {
                         setLocation(`/premium?category=${item.id}`);
                       } else if (isNavigable) {
                         if (item.type === 'restaurant' || item.type === 'place') {
-                          setLocation(`/places/${item.id}`);
+                          setLocation(`/places?id=${item.id}`);
                         } else if (item.type === 'hotel') {
                           setLocation('/accommodations');
                         }
