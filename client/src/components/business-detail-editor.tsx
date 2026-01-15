@@ -1,0 +1,846 @@
+import { useState, useRef } from "react";
+import { 
+  Pencil, X, Plus, Check, MapPin, Clock, Phone, Globe, 
+  MessageCircle, Upload, Loader2, Trash2, Image as ImageIcon,
+  ChevronDown, ChevronUp, Gift, Tag, Bell
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useTheme } from "@/components/theme-provider";
+import { useToast } from "@/hooks/use-toast";
+import placesData from "@/data/places.json";
+
+interface MenuItem {
+  name: string;
+  price: string;
+}
+
+interface Alert {
+  id: string;
+  type: "notice" | "event" | "discount" | "coupon";
+  title: string;
+  message?: string;
+  details?: string;
+  discountRate?: string;
+  isActive: boolean;
+}
+
+interface BusinessFormData {
+  name: string;
+  categoryId: string;
+  subcategoryId: string;
+  description: string;
+  mainImage: string;
+  galleryImages: string[];
+  services: string[];
+  menuTitle: string;
+  menuItems: MenuItem[];
+  phone: string;
+  kakaoUrl: string;
+  website: string;
+  address: string;
+  mapUrl: string;
+  businessHours: {
+    weekday: string;
+    weekend: string;
+    breakTime: string;
+    holiday: string;
+  };
+  alerts: Alert[];
+}
+
+interface BusinessDetailEditorProps {
+  formData: BusinessFormData;
+  setFormData: (data: BusinessFormData) => void;
+  onSave: () => void;
+  onCancel: () => void;
+  isEditing: boolean;
+  isSaving: boolean;
+}
+
+const categories = (placesData as any).categories;
+
+const CATEGORY_TRANSLATIONS: Record<string, string> = {
+  "massage": "마사지",
+  "restaurant": "식당",
+  "barbershop": "이발관",
+  "cafe": "카페",
+  "sauna": "사우나",
+  "mart": "마트",
+  "realestate": "부동산",
+  "hotel": "호텔",
+  "golf": "골프",
+  "entertainment": "엔터테인먼트",
+  "motorbike": "바이크렌탈",
+};
+
+const SAMPLE_IMAGES: Record<string, string> = {
+  "massage": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&h=400&fit=crop",
+  "restaurant": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&h=400&fit=crop",
+  "hotel": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=400&fit=crop",
+  "cafe": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&h=400&fit=crop",
+  "motorbike": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop",
+};
+
+function formatPrice(price: string): string {
+  const num = price.replace(/[^0-9]/g, '');
+  if (!num) return price;
+  return Number(num).toLocaleString('ko-KR') + ' VND';
+}
+
+export function BusinessDetailEditor({ 
+  formData, 
+  setFormData, 
+  onSave, 
+  onCancel,
+  isEditing: isEditMode,
+  isSaving 
+}: BusinessDetailEditorProps) {
+  const { primaryColor } = useTheme();
+  const { toast } = useToast();
+  
+  const [editingSection, setEditingSection] = useState<string | null>(null);
+  const [newService, setNewService] = useState("");
+  const [isUploadingMain, setIsUploadingMain] = useState(false);
+  const [isUploadingGallery, setIsUploadingGallery] = useState(false);
+  const [newAlertType, setNewAlertType] = useState<Alert["type"]>("notice");
+  
+  const mainImageInputRef = useRef<HTMLInputElement>(null);
+  const galleryImageInputRef = useRef<HTMLInputElement>(null);
+
+  const uploadImage = async (file: File): Promise<string> => {
+    const response = await fetch("/api/uploads/request-url", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: file.name,
+        size: file.size,
+        contentType: file.type,
+      }),
+    });
+    
+    if (!response.ok) throw new Error("업로드 URL 요청 실패");
+    
+    const { uploadURL, objectPath } = await response.json();
+    
+    const uploadResponse = await fetch(uploadURL, {
+      method: "PUT",
+      headers: { "Content-Type": file.type },
+      body: file,
+    });
+    
+    if (!uploadResponse.ok) throw new Error("이미지 업로드 실패");
+    
+    return objectPath;
+  };
+
+  const handleMainImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    if (!file.type.startsWith("image/")) {
+      toast({ title: "이미지 파일만 업로드 가능합니다", variant: "destructive" });
+      return;
+    }
+    
+    if (file.size > 5 * 1024 * 1024) {
+      toast({ title: "5MB 이하 파일만 업로드 가능합니다", variant: "destructive" });
+      return;
+    }
+    
+    setIsUploadingMain(true);
+    try {
+      const objectPath = await uploadImage(file);
+      setFormData({ ...formData, mainImage: objectPath });
+      toast({ title: "대표 이미지 업로드 완료" });
+    } catch (error) {
+      toast({ title: "업로드 실패", description: (error as Error).message, variant: "destructive" });
+    } finally {
+      setIsUploadingMain(false);
+      if (mainImageInputRef.current) mainImageInputRef.current.value = "";
+    }
+  };
+
+  const handleGalleryImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    if (!file.type.startsWith("image/")) {
+      toast({ title: "이미지 파일만 업로드 가능합니다", variant: "destructive" });
+      return;
+    }
+    
+    if (file.size > 5 * 1024 * 1024) {
+      toast({ title: "5MB 이하 파일만 업로드 가능합니다", variant: "destructive" });
+      return;
+    }
+    
+    if (formData.galleryImages.length >= 4) {
+      toast({ title: "갤러리 이미지는 최대 4장까지 가능합니다", variant: "destructive" });
+      return;
+    }
+    
+    setIsUploadingGallery(true);
+    try {
+      const objectPath = await uploadImage(file);
+      setFormData({ ...formData, galleryImages: [...formData.galleryImages, objectPath] });
+      toast({ title: "갤러리 이미지 업로드 완료" });
+    } catch (error) {
+      toast({ title: "업로드 실패", description: (error as Error).message, variant: "destructive" });
+    } finally {
+      setIsUploadingGallery(false);
+      if (galleryImageInputRef.current) galleryImageInputRef.current.value = "";
+    }
+  };
+
+  const addService = () => {
+    if (newService.trim() && formData.services.length < 8 && newService.length <= 10) {
+      setFormData({ ...formData, services: [...formData.services, newService.trim()] });
+      setNewService("");
+    }
+  };
+
+  const removeService = (index: number) => {
+    setFormData({ ...formData, services: formData.services.filter((_, i) => i !== index) });
+  };
+
+  const addMenuItem = () => {
+    setFormData({ ...formData, menuItems: [...formData.menuItems, { name: "", price: "" }] });
+  };
+
+  const removeMenuItem = (index: number) => {
+    const newItems = formData.menuItems.filter((_, i) => i !== index);
+    setFormData({ ...formData, menuItems: newItems.length > 0 ? newItems : [{ name: "", price: "" }] });
+  };
+
+  const updateMenuItem = (index: number, field: "name" | "price", value: string) => {
+    const newItems = [...formData.menuItems];
+    newItems[index][field] = value;
+    setFormData({ ...formData, menuItems: newItems });
+  };
+
+  const addAlert = () => {
+    const newAlert: Alert = {
+      id: Date.now().toString(),
+      type: newAlertType,
+      title: "",
+      message: "",
+      isActive: true,
+    };
+    setFormData({ ...formData, alerts: [...formData.alerts, newAlert] });
+  };
+
+  const updateAlert = (id: string, updates: Partial<Alert>) => {
+    setFormData({
+      ...formData,
+      alerts: formData.alerts.map(a => a.id === id ? { ...a, ...updates } : a),
+    });
+  };
+
+  const removeAlert = (id: string) => {
+    setFormData({ ...formData, alerts: formData.alerts.filter(a => a.id !== id) });
+  };
+
+  const heroImage = formData.mainImage || SAMPLE_IMAGES[formData.categoryId] || SAMPLE_IMAGES["massage"];
+  const categoryName = CATEGORY_TRANSLATIONS[formData.categoryId] || formData.categoryId || "카테고리 없음";
+  const selectedCategory = categories.find((c: any) => c.id === formData.categoryId);
+
+  const SectionEditButton = ({ section }: { section: string }) => (
+    <button
+      onClick={() => setEditingSection(editingSection === section ? null : section)}
+      className="w-7 h-7 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center hover:bg-black/20 dark:hover:bg-white/20 transition-colors"
+      data-testid={`button-edit-section-${section}`}
+    >
+      {editingSection === section ? (
+        <X className="w-3.5 h-3.5 text-[#666] dark:text-[#BBB]" />
+      ) : (
+        <Pencil className="w-3.5 h-3.5 text-[#666] dark:text-[#BBB]" />
+      )}
+    </button>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-32">
+      <div className="max-w-2xl mx-auto">
+        <input ref={mainImageInputRef} type="file" accept="image/*" onChange={handleMainImageUpload} className="hidden" />
+        <input ref={galleryImageInputRef} type="file" accept="image/*" onChange={handleGalleryImageUpload} className="hidden" />
+        
+        {/* Hero Image Section */}
+        <div className="relative h-[250px] md:h-[300px]">
+          <img
+            src={heroImage}
+            alt={formData.name || "업소 이미지"}
+            className="w-full h-full object-cover"
+            onError={(e) => { (e.target as HTMLImageElement).src = SAMPLE_IMAGES["massage"]; }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+          
+          <button
+            onClick={onCancel}
+            className="absolute top-4 left-4 w-11 h-11 rounded-full bg-black/30 flex items-center justify-center transition-opacity hover:opacity-80"
+            data-testid="button-cancel"
+          >
+            <X className="w-6 h-6 text-white" />
+          </button>
+          
+          <button
+            onClick={() => mainImageInputRef.current?.click()}
+            disabled={isUploadingMain}
+            className="absolute top-4 right-4 flex items-center gap-2 px-4 py-2 rounded-full bg-black/30 text-white text-sm font-medium transition-opacity hover:opacity-80"
+            data-testid="button-change-hero-image"
+          >
+            {isUploadingMain ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImageIcon className="w-4 h-4" />}
+            <span>이미지 변경</span>
+          </button>
+          
+          {formData.mainImage && (
+            <button
+              onClick={() => setFormData({ ...formData, mainImage: "" })}
+              className="absolute top-4 right-36 w-8 h-8 rounded-full bg-red-500/80 flex items-center justify-center text-white"
+              data-testid="button-remove-hero-image"
+            >
+              <Trash2 className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        {/* Gallery Images */}
+        {(formData.galleryImages.length > 0 || editingSection === "gallery") && (
+          <div className="px-4 py-3 bg-white dark:bg-[#1A1A1A]">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm font-medium text-[#666] dark:text-[#BBB]">갤러리 (최대 4장)</span>
+              <SectionEditButton section="gallery" />
+            </div>
+            <div className="flex gap-2 overflow-x-auto pb-2">
+              {formData.galleryImages.map((url, idx) => (
+                <div key={idx} className="relative shrink-0 w-24 h-24 rounded-lg overflow-hidden">
+                  <img src={url} alt={`갤러리 ${idx + 1}`} className="w-full h-full object-cover" />
+                  {editingSection === "gallery" && (
+                    <button
+                      onClick={() => setFormData({ ...formData, galleryImages: formData.galleryImages.filter((_, i) => i !== idx) })}
+                      className="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-500 flex items-center justify-center"
+                    >
+                      <X className="w-3 h-3 text-white" />
+                    </button>
+                  )}
+                </div>
+              ))}
+              {formData.galleryImages.length < 4 && (
+                <button
+                  onClick={() => galleryImageInputRef.current?.click()}
+                  disabled={isUploadingGallery}
+                  className="shrink-0 w-24 h-24 rounded-lg border-2 border-dashed border-[#DDD] dark:border-[#444] flex items-center justify-center"
+                >
+                  {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin text-[#999]" /> : <Plus className="w-6 h-6 text-[#999]" />}
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Main Content Card */}
+        <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] -mt-5 mx-4 p-5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] relative z-10">
+          
+          {/* Basic Info Section */}
+          <div className="mb-5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex-1">
+                {editingSection === "basic" ? (
+                  <div className="space-y-3">
+                    <div>
+                      <Label className="text-xs text-[#666] dark:text-[#BBB]">업소 이름 *</Label>
+                      <Input
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="업소 이름을 입력하세요"
+                        className="mt-1"
+                        data-testid="input-name"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-xs text-[#666] dark:text-[#BBB]">카테고리 *</Label>
+                      <Select 
+                        value={formData.categoryId} 
+                        onValueChange={(value) => setFormData({ ...formData, categoryId: value, subcategoryId: "" })}
+                      >
+                        <SelectTrigger className="mt-1" data-testid="select-category">
+                          <SelectValue placeholder="카테고리 선택" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {categories.map((cat: any) => (
+                            <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    {selectedCategory && selectedCategory.subcategories.length > 0 && (
+                      <div>
+                        <Label className="text-xs text-[#666] dark:text-[#BBB]">세부 카테고리</Label>
+                        <Select 
+                          value={formData.subcategoryId} 
+                          onValueChange={(value) => setFormData({ ...formData, subcategoryId: value })}
+                        >
+                          <SelectTrigger className="mt-1" data-testid="select-subcategory">
+                            <SelectValue placeholder="세부 카테고리 선택" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {selectedCategory.subcategories.map((sub: any) => (
+                              <SelectItem key={sub.id} value={sub.id}>{sub.name}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <>
+                    <h1 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                      {formData.name || "업소 이름을 입력하세요"}
+                    </h1>
+                    <span className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-0.5 block">
+                      {categoryName}
+                    </span>
+                  </>
+                )}
+              </div>
+              <SectionEditButton section="basic" />
+            </div>
+          </div>
+
+          {/* Description Section */}
+          <div className="mb-5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex-1">
+                {editingSection === "description" ? (
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">업소 설명 (최대 200자)</Label>
+                    <Textarea
+                      value={formData.description}
+                      onChange={(e) => setFormData({ ...formData, description: e.target.value.slice(0, 200) })}
+                      placeholder="업소를 소개해주세요"
+                      rows={4}
+                      className="mt-1"
+                      data-testid="input-description"
+                    />
+                    <p className="text-xs text-[#999] mt-1">{formData.description.length}/200자</p>
+                  </div>
+                ) : (
+                  <p className="text-[15px] text-[#666666] dark:text-[#BBBBBB] leading-[22px]">
+                    {formData.description || "업소 설명을 입력하세요..."}
+                  </p>
+                )}
+              </div>
+              <SectionEditButton section="description" />
+            </div>
+          </div>
+
+          {/* Services Section */}
+          <div className="mb-5">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">서비스</h2>
+              <SectionEditButton section="services" />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {formData.services.length > 0 ? (
+                formData.services.map((service, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center gap-1 px-3 py-1 rounded-full"
+                    style={{ backgroundColor: `${primaryColor}15` }}
+                  >
+                    <Check className="w-3.5 h-3.5" style={{ color: primaryColor }} />
+                    <span className="text-[13px] font-medium" style={{ color: primaryColor }}>
+                      {service}
+                    </span>
+                    {editingSection === "services" && (
+                      <button onClick={() => removeService(index)} className="ml-1">
+                        <X className="w-3 h-3" style={{ color: primaryColor }} />
+                      </button>
+                    )}
+                  </div>
+                ))
+              ) : (
+                <span className="text-sm text-[#999]">서비스 태그를 추가하세요</span>
+              )}
+            </div>
+            {editingSection === "services" && formData.services.length < 8 && (
+              <div className="flex gap-2 mt-3">
+                <Input
+                  value={newService}
+                  onChange={(e) => setNewService(e.target.value.slice(0, 10))}
+                  placeholder="서비스 태그 (10자 이내)"
+                  className="flex-1"
+                  onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addService())}
+                  data-testid="input-new-service"
+                />
+                <Button onClick={addService} size="sm" data-testid="button-add-service">
+                  <Plus className="w-4 h-4" />
+                </Button>
+              </div>
+            )}
+          </div>
+
+          {/* Menu/Price Section */}
+          <div className="mb-5">
+            <div className="flex items-center justify-between mb-3">
+              {editingSection === "menu" ? (
+                <Input
+                  value={formData.menuTitle}
+                  onChange={(e) => setFormData({ ...formData, menuTitle: e.target.value })}
+                  placeholder="메뉴 제목"
+                  className="w-40 text-lg font-bold"
+                  data-testid="input-menu-title"
+                />
+              ) : (
+                <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                  {formData.menuTitle || "메뉴"}
+                </h2>
+              )}
+              <SectionEditButton section="menu" />
+            </div>
+            
+            <div className="bg-[#F8F9FA] dark:bg-white/5 rounded-2xl overflow-hidden">
+              {formData.menuItems.filter(item => item.name || editingSection === "menu").map((item, index) => (
+                <div
+                  key={index}
+                  className={`flex items-center gap-2 px-4 py-3 ${
+                    index < formData.menuItems.length - 1 ? "border-b border-[#E9ECEF] dark:border-white/10" : ""
+                  }`}
+                >
+                  {editingSection === "menu" ? (
+                    <>
+                      <Input
+                        value={item.name}
+                        onChange={(e) => updateMenuItem(index, "name", e.target.value)}
+                        placeholder="메뉴명"
+                        className="flex-1"
+                        data-testid={`input-menu-name-${index}`}
+                      />
+                      <Input
+                        value={item.price}
+                        onChange={(e) => {
+                          const value = e.target.value.replace(/[^0-9]/g, '');
+                          updateMenuItem(index, "price", value ? Number(value).toLocaleString('ko-KR') : '');
+                        }}
+                        placeholder="가격"
+                        className="w-32"
+                        data-testid={`input-menu-price-${index}`}
+                      />
+                      <button onClick={() => removeMenuItem(index)} className="text-red-500">
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
+                      <span className="text-sm font-semibold" style={{ color: primaryColor }}>
+                        {formatPrice(item.price)}
+                      </span>
+                    </>
+                  )}
+                </div>
+              ))}
+              {formData.menuItems.every(item => !item.name) && editingSection !== "menu" && (
+                <div className="px-4 py-3 text-sm text-[#999]">메뉴를 추가하세요</div>
+              )}
+            </div>
+            
+            {editingSection === "menu" && (
+              <Button onClick={addMenuItem} variant="outline" size="sm" className="mt-2 w-full" data-testid="button-add-menu">
+                <Plus className="w-4 h-4 mr-1" /> 메뉴 추가
+              </Button>
+            )}
+          </div>
+
+          {/* Contact Info Section */}
+          <div className="mb-5">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">연락처 / 위치</h2>
+              <SectionEditButton section="contact" />
+            </div>
+            
+            {editingSection === "contact" ? (
+              <div className="space-y-3">
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">주소</Label>
+                  <Input
+                    value={formData.address}
+                    onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                    placeholder="업소 주소"
+                    className="mt-1"
+                    data-testid="input-address"
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">전화번호</Label>
+                  <Input
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    placeholder="전화번호"
+                    className="mt-1"
+                    data-testid="input-phone"
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">카카오톡 오픈채팅 URL</Label>
+                  <Input
+                    value={formData.kakaoUrl}
+                    onChange={(e) => setFormData({ ...formData, kakaoUrl: e.target.value })}
+                    placeholder="https://open.kakao.com/..."
+                    className="mt-1"
+                    data-testid="input-kakao-url"
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">웹사이트</Label>
+                  <Input
+                    value={formData.website}
+                    onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                    placeholder="https://..."
+                    className="mt-1"
+                    data-testid="input-website"
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">구글맵 URL</Label>
+                  <Input
+                    value={formData.mapUrl}
+                    onChange={(e) => setFormData({ ...formData, mapUrl: e.target.value })}
+                    placeholder="https://maps.google.com/..."
+                    className="mt-1"
+                    data-testid="input-map-url"
+                  />
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3">
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                  <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
+                    {formData.address || "주소를 입력하세요"}
+                  </span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Phone className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                  <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
+                    {formData.phone || "전화번호를 입력하세요"}
+                  </span>
+                </div>
+                {formData.kakaoUrl && (
+                  <div className="flex items-start gap-3">
+                    <MessageCircle className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                    <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5 truncate">
+                      {formData.kakaoUrl}
+                    </span>
+                  </div>
+                )}
+                {formData.website && (
+                  <div className="flex items-start gap-3">
+                    <Globe className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                    <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5 truncate">
+                      {formData.website}
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Business Hours Section */}
+          <div className="mb-5">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">영업시간</h2>
+              <SectionEditButton section="hours" />
+            </div>
+            
+            {editingSection === "hours" ? (
+              <div className="space-y-3">
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">평일</Label>
+                  <Input
+                    value={formData.businessHours.weekday}
+                    onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, weekday: e.target.value } })}
+                    placeholder="예: 09:00 - 22:00"
+                    className="mt-1"
+                    data-testid="input-hours-weekday"
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">주말</Label>
+                  <Input
+                    value={formData.businessHours.weekend}
+                    onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, weekend: e.target.value } })}
+                    placeholder="예: 10:00 - 20:00"
+                    className="mt-1"
+                    data-testid="input-hours-weekend"
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">브레이크타임</Label>
+                  <Input
+                    value={formData.businessHours.breakTime}
+                    onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, breakTime: e.target.value } })}
+                    placeholder="예: 14:00 - 15:00"
+                    className="mt-1"
+                    data-testid="input-hours-break"
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">휴무일</Label>
+                  <Input
+                    value={formData.businessHours.holiday}
+                    onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, holiday: e.target.value } })}
+                    placeholder="예: 매주 월요일"
+                    className="mt-1"
+                    data-testid="input-hours-holiday"
+                  />
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-start gap-3">
+                <Clock className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                <div className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
+                  {formData.businessHours.weekday || formData.businessHours.weekend ? (
+                    <>
+                      {formData.businessHours.weekday && <div>평일: {formData.businessHours.weekday}</div>}
+                      {formData.businessHours.weekend && <div>주말: {formData.businessHours.weekend}</div>}
+                      {formData.businessHours.breakTime && <div>브레이크: {formData.businessHours.breakTime}</div>}
+                      {formData.businessHours.holiday && <div>휴무: {formData.businessHours.holiday}</div>}
+                    </>
+                  ) : (
+                    "영업시간을 입력하세요"
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Alerts Section */}
+        <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] mx-4 mt-4 p-5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">업소알림</h2>
+            <SectionEditButton section="alerts" />
+          </div>
+          
+          {formData.alerts.length > 0 ? (
+            <div className="space-y-3">
+              {formData.alerts.map((alert) => {
+                const colors = {
+                  notice: { bg: "bg-[#00B894]/10", text: "text-[#00B894]", solid: "bg-[#00B894]" },
+                  event: { bg: "bg-[#6C5CE7]/10", text: "text-[#6C5CE7]", solid: "bg-[#6C5CE7]" },
+                  discount: { bg: "bg-[#FF9F43]/10", text: "text-[#FF9F43]", solid: "bg-[#FF9F43]" },
+                  coupon: { bg: "bg-[#FF6B6B]/10", text: "text-[#FF6B6B]", solid: "bg-[#FF6B6B]" },
+                }[alert.type];
+                
+                return (
+                  <div key={alert.id} className={`${colors.bg} rounded-xl p-4`}>
+                    {editingSection === "alerts" ? (
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <Badge className={`${colors.solid} text-white text-[10px]`}>
+                            {alert.type === "notice" ? "공지" : alert.type === "event" ? "이벤트" : alert.type === "discount" ? "할인" : "쿠폰"}
+                          </Badge>
+                          <div className="flex-1" />
+                          <Switch
+                            checked={alert.isActive}
+                            onCheckedChange={(checked) => updateAlert(alert.id, { isActive: checked })}
+                          />
+                          <button onClick={() => removeAlert(alert.id)} className="text-red-500">
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                        <Input
+                          value={alert.title}
+                          onChange={(e) => updateAlert(alert.id, { title: e.target.value })}
+                          placeholder="알림 제목"
+                          className="bg-white dark:bg-[#2A2A2A]"
+                          data-testid={`input-alert-title-${alert.id}`}
+                        />
+                        <Textarea
+                          value={alert.message || ""}
+                          onChange={(e) => updateAlert(alert.id, { message: e.target.value })}
+                          placeholder="알림 내용"
+                          rows={2}
+                          className="bg-white dark:bg-[#2A2A2A]"
+                          data-testid={`input-alert-message-${alert.id}`}
+                        />
+                        {(alert.type === "discount" || alert.type === "coupon") && (
+                          <Input
+                            value={alert.discountRate || ""}
+                            onChange={(e) => updateAlert(alert.id, { discountRate: e.target.value })}
+                            placeholder="할인율 (예: 10%)"
+                            className="bg-white dark:bg-[#2A2A2A]"
+                            data-testid={`input-alert-discount-${alert.id}`}
+                          />
+                        )}
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-3">
+                        <div className={`w-8 h-8 rounded-full ${colors.solid} flex items-center justify-center`}>
+                          {alert.type === "coupon" && <Gift className="w-4 h-4 text-white" />}
+                          {alert.type === "discount" && <Tag className="w-4 h-4 text-white" />}
+                          {(alert.type === "notice" || alert.type === "event") && <Bell className="w-4 h-4 text-white" />}
+                        </div>
+                        <div className="flex-1">
+                          <p className={`text-sm font-medium ${colors.text}`}>{alert.title || "제목 없음"}</p>
+                          {alert.message && <p className={`text-xs ${colors.text} opacity-70 line-clamp-1`}>{alert.message}</p>}
+                        </div>
+                        {!alert.isActive && <Badge variant="outline" className="text-[10px]">비활성</Badge>}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="text-sm text-[#999]">쿠폰, 할인, 이벤트 등 알림을 추가하세요</p>
+          )}
+          
+          {editingSection === "alerts" && (
+            <div className="flex gap-2 mt-3">
+              <Select value={newAlertType} onValueChange={(v) => setNewAlertType(v as Alert["type"])}>
+                <SelectTrigger className="w-28">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="notice">공지</SelectItem>
+                  <SelectItem value="event">이벤트</SelectItem>
+                  <SelectItem value="discount">할인</SelectItem>
+                  <SelectItem value="coupon">쿠폰</SelectItem>
+                </SelectContent>
+              </Select>
+              <Button onClick={addAlert} variant="outline" className="flex-1" data-testid="button-add-alert">
+                <Plus className="w-4 h-4 mr-1" /> 알림 추가
+              </Button>
+            </div>
+          )}
+        </div>
+
+        {/* Action Buttons */}
+        <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-[#1A1A1A] border-t border-[#E5E5E5] dark:border-[#333] p-4 z-50">
+          <div className="max-w-2xl mx-auto flex gap-3">
+            <Button variant="outline" onClick={onCancel} className="flex-1" disabled={isSaving} data-testid="button-cancel-form">
+              취소
+            </Button>
+            <Button onClick={onSave} className="flex-1" disabled={isSaving} data-testid="button-save-form">
+              {isSaving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+              {isEditMode ? "수정 완료" : "등록하기"}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
