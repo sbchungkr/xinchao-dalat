@@ -2577,7 +2577,7 @@ export async function registerRoutes(
       const jsonPlaces = placesData.places || [];
       
       // Get existing imported places to avoid duplicates
-      const existingRegistrations = await storage.getAllBusinessRegistrations({});
+      const existingRegistrations = await storage.getBusinessRegistrations({});
       const existingJsonIds = new Set(existingRegistrations.registrations
         .filter((r: any) => r.jsonSourceId)
         .map((r: any) => r.jsonSourceId));
