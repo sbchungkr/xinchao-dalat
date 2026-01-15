@@ -512,6 +512,7 @@ export const businessRegistrations = pgTable("business_registrations", {
   // 노출 설정
   isActive: boolean("is_active").default(true),
   isFeatured: boolean("is_featured").default(false), // 추천 업소 여부
+  isPremium: boolean("is_premium").default(false), // 프리미엄 업소 여부
   order: integer("order").default(0),
   
   // 추적

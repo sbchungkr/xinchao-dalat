@@ -2566,6 +2566,85 @@ export async function registerRoutes(
     }
   });
 
+  // Bulk import all JSON places to database
+  app.post("/api/admin/import-all-json-places", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const adminId = req.user!.id;
+      
+      // Read places.json
+      const placesJsonPath = path.join(process.cwd(), "client/src/data/places.json");
+      const placesData = JSON.parse(fs.readFileSync(placesJsonPath, "utf-8"));
+      const jsonPlaces = placesData.places || [];
+      
+      // Get existing imported places to avoid duplicates
+      const existingRegistrations = await storage.getAllBusinessRegistrations({});
+      const existingJsonIds = new Set(existingRegistrations.registrations
+        .filter((r: any) => r.jsonSourceId)
+        .map((r: any) => r.jsonSourceId));
+      
+      let imported = 0;
+      let skipped = 0;
+      const errors: string[] = [];
+      
+      for (const jsonPlace of jsonPlaces) {
+        // Skip if already imported
+        if (existingJsonIds.has(jsonPlace.id)) {
+          skipped++;
+          continue;
+        }
+        
+        try {
+          await storage.createBusinessRegistration({
+            userId: adminId,
+            name: jsonPlace.name,
+            categoryId: jsonPlace.category,
+            subcategoryId: jsonPlace.subcategory || null,
+            description: jsonPlace.description || "",
+            mainImage: jsonPlace.galleryImages?.[0] || null,
+            galleryImages: jsonPlace.galleryImages || [],
+            services: jsonPlace.services || [],
+            menuTitle: jsonPlace.menuTitle || "메뉴",
+            menuItems: jsonPlace.menu?.map((m: any) => ({ name: m.name, price: m.price })) || [],
+            phone: jsonPlace.phone || null,
+            kakaoUrl: jsonPlace.kakaoUrl || null,
+            website: jsonPlace.website || null,
+            address: jsonPlace.address || null,
+            mapUrl: jsonPlace.mapUrl || null,
+            latitude: jsonPlace.latitude || null,
+            longitude: jsonPlace.longitude || null,
+            businessHours: jsonPlace.hours ? { 
+              weekday: jsonPlace.hours, 
+              weekend: "", 
+              breakTime: "", 
+              holiday: "" 
+            } : null,
+            alerts: jsonPlace.alerts || [],
+            status: "approved",
+            isActive: true,
+            isFeatured: true,
+            isPremium: false,
+            order: parseInt(jsonPlace.id) || 0,
+            jsonSourceId: jsonPlace.id,
+          });
+          imported++;
+        } catch (err: any) {
+          errors.push(`Failed to import ${jsonPlace.name}: ${err.message}`);
+        }
+      }
+      
+      res.json({ 
+        success: true, 
+        imported, 
+        skipped, 
+        total: jsonPlaces.length,
+        errors: errors.length > 0 ? errors : undefined
+      });
+    } catch (error) {
+      console.error("Failed to import all JSON places:", error);
+      res.status(500).json({ error: "Failed to import JSON places" });
+    }
+  });
+
   // ============================================
   // Public API for approved businesses
   // ============================================
