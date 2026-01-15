@@ -357,8 +357,9 @@ export default function BusinessApprovals() {
   const allBusinesses = data?.registrations || [];
   
   // Filter by status for different tabs
+  // Include businesses with status "approved" or null/undefined (legacy data)
   const pendingBusinesses = allBusinesses.filter(b => b.status === "pending");
-  const approvedBusinesses = allBusinesses.filter(b => b.status === "approved");
+  const approvedBusinesses = allBusinesses.filter(b => b.status !== "pending" && b.status !== "rejected");
   const featuredBusinesses = approvedBusinesses.filter(b => b.isFeatured);
   const premiumBusinesses = approvedBusinesses.filter(b => b.isPremium);
   const freeBusinesses = approvedBusinesses.filter(b => !b.isPaid);
