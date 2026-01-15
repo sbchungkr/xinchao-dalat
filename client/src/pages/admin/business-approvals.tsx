@@ -4,7 +4,7 @@ import {
   CheckCircle, XCircle, Clock, Eye, Store, Search, ArrowUpDown,
   MapPin, Phone, Globe, MessageCircle, AlertCircle, Star, Plus, Pencil, 
   Power, PowerOff, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart,
-  Building, Hotel, Flag, Gift, Car, Briefcase, DollarSign
+  Building, Hotel, Flag, Gift, Car, Briefcase, DollarSign, Coins
 } from "lucide-react";
 import AdminLayout from "./admin-layout";
 import { Card } from "@/components/ui/card";
@@ -99,6 +99,7 @@ const categoryIcons: Record<string, any> = {
   souvenir: Gift,
   taxi: Car,
   business: Briefcase,
+  exchange: Coins,
 };
 
 interface BusinessFormData {

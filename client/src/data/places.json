@@ -192,6 +192,16 @@
         { "id": "korean-run", "name": "한국인운영 렌탈샵" },
         { "id": "local", "name": "로컬 렌탈샵" }
       ]
+    },
+    {
+      "id": "exchange",
+      "name": "환전소",
+      "icon": "Coins",
+      "subcategories": [
+        { "id": "hanmarket", "name": "한시장 인근" },
+        { "id": "dragon-bridge", "name": "용다리 인근" },
+        { "id": "myke-beach", "name": "미케비치 인근" }
+      ]
     }
   ],
   "places": [
