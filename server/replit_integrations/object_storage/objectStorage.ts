@@ -239,18 +239,21 @@ export class ObjectStorageService {
   }
 
   // Deletes an object entity from storage.
-  async deleteObjectEntity(objectPath: string): Promise<boolean> {
+  async deleteObjectEntity(objectPath: string): Promise<{ success: boolean; reason: string }> {
+    console.log(`[ObjectStorage] Attempting to delete: ${objectPath}`);
     try {
       const objectFile = await this.getObjectEntityFile(objectPath);
+      console.log(`[ObjectStorage] Found file, deleting: ${objectFile.name}`);
       await objectFile.delete();
-      return true;
+      console.log(`[ObjectStorage] Successfully deleted: ${objectPath}`);
+      return { success: true, reason: "deleted" };
     } catch (error) {
       if (error instanceof ObjectNotFoundError) {
-        // Object already deleted or doesn't exist, treat as success
-        return true;
+        console.log(`[ObjectStorage] Object not found (already deleted?): ${objectPath}`);
+        return { success: true, reason: "not_found" };
       }
-      console.error("Error deleting object:", error);
-      return false;
+      console.error(`[ObjectStorage] Error deleting object ${objectPath}:`, error);
+      return { success: false, reason: (error as Error).message };
     }
   }
 }

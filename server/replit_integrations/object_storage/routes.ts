@@ -105,12 +105,12 @@ export function registerObjectStorageRoutes(app: Express): void {
         return res.status(400).json({ error: "Invalid object path" });
       }
 
-      const success = await objectStorageService.deleteObjectEntity(objectPath);
+      const result = await objectStorageService.deleteObjectEntity(objectPath);
       
-      if (success) {
-        res.json({ success: true, message: "Object deleted successfully" });
+      if (result.success) {
+        res.json({ success: true, message: "Object deleted successfully", reason: result.reason });
       } else {
-        res.status(500).json({ error: "Failed to delete object" });
+        res.status(500).json({ error: "Failed to delete object", reason: result.reason });
       }
     } catch (error) {
       console.error("Error deleting object:", error);
