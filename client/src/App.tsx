@@ -52,6 +52,7 @@ const BusinessInquiry = lazy(() => import("@/pages/business-inquiry"));
 const Itinerary = lazy(() => import("@/pages/itinerary"));
 const Login = lazy(() => import("@/pages/login"));
 const MyBusiness = lazy(() => import("@/pages/my-business"));
+const BusinessDetail = lazy(() => import("@/pages/business-detail"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 const AdminDashboard = lazy(() => import("@/pages/admin/dashboard"));
@@ -90,6 +91,7 @@ function Routes() {
         <Route path="/itinerary" component={Itinerary} />
         <Route path="/login" component={Login} />
         <Route path="/my-business" component={MyBusiness} />
+        <Route path="/business/:id" component={BusinessDetail} />
         <Route path="/admin">
           {() => (
             <AdminGuard>
