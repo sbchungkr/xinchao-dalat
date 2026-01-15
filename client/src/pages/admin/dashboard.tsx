@@ -150,7 +150,7 @@ export default function AdminDashboard() {
               XinChao DaNang 통계를 한눈에 확인하세요
             </p>
           </div>
-          <div className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1E293B] rounded-xl border border-[#E2E8F0] dark:border-[#334155]">
+          <div className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1E293B] rounded-xl">
             <Calendar className="w-4 h-4 text-[#64748B]" />
             <span className="text-sm text-[#64748B]">
               {new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })}

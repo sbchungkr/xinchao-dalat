@@ -411,7 +411,7 @@ export default function BusinessApprovals() {
         data-testid={`card-business-${business.id}`}
       >
         <div 
-          className="aspect-[4/3] relative cursor-pointer hover:opacity-90 transition-opacity"
+          className="aspect-[16/10] relative cursor-pointer hover:opacity-90 transition-opacity"
           onClick={() => handleEdit(business)}
           data-testid={`image-edit-${business.id}`}
         >
@@ -451,11 +451,11 @@ export default function BusinessApprovals() {
           <h3 className="font-semibold text-sm text-[#0F172A] dark:text-white truncate">{business.name}</h3>
           <p className="text-xs text-[#64748B] truncate">{getCategoryName(business.categoryId)}</p>
           
-          <div className="flex items-center gap-1.5 mt-3">
+          <div className="flex items-center gap-1.5 mt-2">
             <Button
-              size="icon"
+              size="sm"
               variant={business.isPremium ? "default" : "ghost"}
-              className={`toggle-elevate ${business.isPremium ? "toggle-elevated bg-amber-500" : ""}`}
+              className={`h-8 w-8 p-0 toggle-elevate ${business.isPremium ? "toggle-elevated bg-amber-500" : ""}`}
               onClick={() => togglePremiumMutation.mutate({ id: business.id, isPremium: !business.isPremium })}
               title={business.isPremium ? "프리미엄 해제" : "프리미엄 설정"}
               data-testid={`button-premium-${business.id}`}
@@ -464,7 +464,7 @@ export default function BusinessApprovals() {
             </Button>
             <Button
               size="sm"
-              variant={business.isPaid ? "default" : "outline"}
+              variant={business.isPaid ? "default" : "ghost"}
               className={`px-2 h-8 text-xs ${business.isPaid ? "bg-red-500 hover:bg-red-600" : ""}`}
               onClick={() => togglePaidMutation.mutate({ id: business.id, isPaid: !business.isPaid })}
               data-testid={`button-paid-${business.id}`}
