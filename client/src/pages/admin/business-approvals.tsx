@@ -405,10 +405,14 @@ export default function BusinessApprovals() {
     
     return (
       <Card 
-        className="overflow-hidden bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155] hover-elevate"
+        className="overflow-hidden bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]"
         data-testid={`card-business-${business.id}`}
       >
-        <div className="aspect-[4/3] relative">
+        <div 
+          className="aspect-[4/3] relative cursor-pointer hover:opacity-90 transition-opacity"
+          onClick={() => handleEdit(business)}
+          data-testid={`image-edit-${business.id}`}
+        >
           {business.mainImage ? (
             <img 
               src={business.mainImage} 
@@ -421,11 +425,11 @@ export default function BusinessApprovals() {
             </div>
           )}
           {!business.isActive && (
-            <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+            <div className="absolute inset-0 bg-black/50 flex items-center justify-center pointer-events-none">
               <Badge className="bg-red-600">비활성화</Badge>
             </div>
           )}
-          <div className="absolute top-2 right-2 flex gap-1">
+          <div className="absolute top-2 right-2 flex gap-1 pointer-events-none">
             {business.isPaid && (
               <Badge className="bg-blue-600 text-white text-xs">유료</Badge>
             )}
@@ -436,27 +440,7 @@ export default function BusinessApprovals() {
           <h3 className="font-semibold text-sm text-[#0F172A] dark:text-white truncate">{business.name}</h3>
           <p className="text-xs text-[#64748B] truncate">{getCategoryName(business.categoryId)}</p>
           
-          <div className="flex items-center gap-1 mt-3 flex-wrap">
-            <Button 
-              size="sm" 
-              variant="outline"
-              className="flex-1 text-xs"
-              onClick={() => handleEdit(business)}
-              data-testid={`button-edit-${business.id}`}
-            >
-              <Pencil className="w-3 h-3 mr-1" />
-              수정
-            </Button>
-            <Button
-              size="icon"
-              variant={business.isFeatured ? "default" : "ghost"}
-              className={`toggle-elevate ${business.isFeatured ? "toggle-elevated bg-purple-600" : ""}`}
-              onClick={() => toggleFeaturedMutation.mutate({ id: business.id, isFeatured: !business.isFeatured })}
-              title={business.isFeatured ? "추천 해제" : "추천 설정"}
-              data-testid={`button-featured-${business.id}`}
-            >
-              <Star className="w-4 h-4" />
-            </Button>
+          <div className="flex items-center gap-2 mt-3">
             <Button
               size="icon"
               variant={business.isPremium ? "default" : "ghost"}
@@ -468,25 +452,21 @@ export default function BusinessApprovals() {
               <Sparkles className="w-4 h-4" />
             </Button>
             <Button
-              size="icon"
-              variant={business.isPaid ? "default" : "ghost"}
-              className={`toggle-elevate ${business.isPaid ? "toggle-elevated bg-blue-600" : ""}`}
+              size="sm"
+              variant={business.isPaid ? "default" : "outline"}
+              className={business.isPaid ? "bg-blue-600 hover:bg-blue-700" : ""}
               onClick={() => togglePaidMutation.mutate({ id: business.id, isPaid: !business.isPaid })}
-              title={business.isPaid ? "무료 전환" : "유료 전환"}
               data-testid={`button-paid-${business.id}`}
             >
-              <DollarSign className="w-4 h-4" />
+              {business.isPaid ? "유료" : "무료"}
             </Button>
-            <Button
-              size="icon"
-              variant={business.isActive ? "default" : "ghost"}
-              className={`toggle-elevate ${business.isActive ? "toggle-elevated bg-green-600" : ""}`}
-              onClick={() => toggleActiveMutation.mutate({ id: business.id, isActive: !business.isActive })}
-              title={business.isActive ? "비활성화" : "활성화"}
-              data-testid={`button-active-${business.id}`}
-            >
-              {business.isActive ? <Power className="w-4 h-4" /> : <PowerOff className="w-4 h-4" />}
-            </Button>
+            <div className="flex-1" />
+            <Switch
+              checked={business.isActive}
+              onCheckedChange={(checked) => toggleActiveMutation.mutate({ id: business.id, isActive: checked })}
+              className={`${business.isActive ? "data-[state=checked]:bg-green-500" : "data-[state=unchecked]:bg-red-500"}`}
+              data-testid={`switch-active-${business.id}`}
+            />
           </div>
         </div>
       </Card>
