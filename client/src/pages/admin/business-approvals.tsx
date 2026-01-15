@@ -596,33 +596,6 @@ export default function BusinessApprovals() {
     </div>
   );
 
-  // Search and Sort Bar
-  const SearchSortBar = () => (
-    <div className="flex flex-col sm:flex-row gap-3">
-      <div className="relative flex-1">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" />
-        <Input
-          placeholder="업소 이름 검색..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="pl-10"
-          data-testid="input-search"
-        />
-      </div>
-      <Select value={sortBy} onValueChange={setSortBy}>
-        <SelectTrigger className="w-full sm:w-40" data-testid="select-sort">
-          <ArrowUpDown className="w-4 h-4 mr-2" />
-          <SelectValue placeholder="정렬" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="name">이름순</SelectItem>
-          <SelectItem value="date">최신순</SelectItem>
-          <SelectItem value="views">조회수순</SelectItem>
-          <SelectItem value="order">순서</SelectItem>
-        </SelectContent>
-      </Select>
-    </div>
-  );
 
   // Business Grid
   const BusinessGrid = ({ businesses }: { businesses: BusinessRegistration[] }) => {
@@ -703,7 +676,30 @@ export default function BusinessApprovals() {
 
               <div className="space-y-4 mt-4">
                 <CategoryIconFilter />
-                <SearchSortBar />
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <div className="relative flex-1">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" />
+                    <Input
+                      placeholder="업소 이름 검색..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="pl-10"
+                      data-testid="input-search"
+                    />
+                  </div>
+                  <Select value={sortBy} onValueChange={setSortBy}>
+                    <SelectTrigger className="w-full sm:w-40" data-testid="select-sort">
+                      <ArrowUpDown className="w-4 h-4 mr-2" />
+                      <SelectValue placeholder="정렬" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="name">이름순</SelectItem>
+                      <SelectItem value="date">최신순</SelectItem>
+                      <SelectItem value="views">조회수순</SelectItem>
+                      <SelectItem value="order">순서</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
                 
                 <TabsContent value="all" className="mt-0">
                   {isLoading ? (
