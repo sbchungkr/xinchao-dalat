@@ -674,7 +674,6 @@ export default function AdminPremiumContent() {
                         data-testid={`row-category-${category.id}`}
                       >
                         <div className="flex items-center gap-3">
-                          <span className="text-xl">{category.icon}</span>
                           <div>
                             <p className="font-medium text-[#0F172A] dark:text-white">{category.title}</p>
                             <p className="text-sm text-[#64748B]">{category.section}</p>
