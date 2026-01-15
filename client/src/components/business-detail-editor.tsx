@@ -120,7 +120,7 @@ export function BusinessDetailEditor({
   const mainImageInputRef = useRef<HTMLInputElement>(null);
   const galleryImageInputRef = useRef<HTMLInputElement>(null);
 
-  const compressImage = async (file: File, maxSizeMB: number = 1): Promise<File> => {
+  const compressImage = async (file: File, maxSizeMB: number = 3): Promise<File> => {
     if (file.size <= maxSizeMB * 1024 * 1024) {
       return file;
     }
@@ -363,7 +363,7 @@ export function BusinessDetailEditor({
         <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] -mt-5 mx-4 p-5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] relative z-10">
           
           {/* Hero Image Change Button - inside card, right aligned */}
-          <div className="flex justify-end" style={{ marginBottom: '70px', marginTop: '-48px' }}>
+          <div className="flex justify-end mb-4" style={{ marginTop: '-78px' }}>
             <Button
               variant="outline"
               size="sm"
