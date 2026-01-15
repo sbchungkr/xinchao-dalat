@@ -176,9 +176,10 @@ export default function BusinessApprovals() {
   // Import all JSON places mutation
   const importAllMutation = useMutation({
     mutationFn: async () => {
-      return apiRequest("POST", "/api/admin/import-all-json-places");
+      const response = await apiRequest("POST", "/api/admin/import-all-json-places");
+      return response.json();
     },
-    onSuccess: (result: any) => {
+    onSuccess: (result: { imported: number; skipped: number; total: number }) => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
       toast({ 
         title: "가져오기 완료", 

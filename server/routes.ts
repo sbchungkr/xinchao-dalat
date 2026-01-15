@@ -2235,7 +2235,7 @@ export async function registerRoutes(
         status: status as string,
         categoryId: categoryId as string,
         page: page ? parseInt(page as string) : 1,
-        limit: limit ? parseInt(limit as string) : 20,
+        limit: limit ? parseInt(limit as string) : 1000, // Increased limit for admin view
       });
       res.json(result);
     } catch (error) {
