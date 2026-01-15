@@ -547,13 +547,15 @@ export default function Places() {
                       {activeAlerts.map((alert) => {
                         const style = getAlertTypeStyle(alert.type);
                         const isExpanded = expandedAlerts.includes(alert.id);
+                        const hasExpandableContent = alert.message && alert.message.length > 30;
                         const hasDetails = alert.details || alert.linkUrl;
+                        const canExpand = hasExpandableContent || hasDetails;
                         
                         return (
                           <div key={alert.id} className={`${style.bg} rounded-xl overflow-hidden`}>
                             <button
-                              onClick={() => hasDetails && toggleAlert(alert.id)}
-                              className={`w-full p-4 text-left ${hasDetails ? 'cursor-pointer' : 'cursor-default'}`}
+                              onClick={() => canExpand && toggleAlert(alert.id)}
+                              className={`w-full p-4 text-left ${canExpand ? 'cursor-pointer' : 'cursor-default'}`}
                               data-testid={`alert-toggle-${alert.id}`}
                             >
                               <div className="flex items-start gap-2">
@@ -563,26 +565,26 @@ export default function Places() {
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center justify-between gap-2">
                                     <p className={`text-sm font-medium ${style.text}`}>{alert.title}</p>
-                                    {hasDetails && (
+                                    {canExpand && (
                                       isExpanded 
                                         ? <ChevronUp className={`w-4 h-4 ${style.text} shrink-0`} />
                                         : <ChevronDown className={`w-4 h-4 ${style.text} shrink-0`} />
                                     )}
                                   </div>
                                   {alert.message && (
-                                    <p className={`text-xs ${style.text} opacity-80 mt-1`}>{alert.message}</p>
+                                    <p className={`text-xs ${style.text} opacity-80 mt-1 ${!isExpanded ? 'line-clamp-1' : 'whitespace-pre-line'}`}>{alert.message}</p>
                                   )}
                                 </div>
                               </div>
                             </button>
                             
-                            {isExpanded && (hasDetails || alert.type === 'discount') && (
+                            {isExpanded && (hasDetails || alert.type === 'discount' || alert.type === 'coupon') && (
                               <div className="px-4 pb-4 pt-0">
                                 <div className="border-t border-current/10 pt-3">
                                   {alert.details && (
                                     <p className={`text-xs ${style.text} opacity-70 leading-relaxed whitespace-pre-line`}>{alert.details}</p>
                                   )}
-                                  {alert.type === 'discount' && alert.discountRate && (
+                                  {(alert.type === 'discount' || alert.type === 'coupon') && alert.discountRate && (
                                     <DiscountCard placeName={place.name} discountRate={alert.discountRate} />
                                   )}
                                   {alert.linkUrl && alert.linkLabel && (
@@ -632,15 +634,19 @@ export default function Places() {
                       {place.menuTitle || "메뉴 가격표"}
                     </h3>
                     <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl overflow-hidden">
-                      {place.menu.map((item, idx) => (
-                        <div 
-                          key={idx} 
-                          className={`flex justify-between items-center px-4 py-3 ${idx !== place.menu!.length - 1 ? 'border-b border-[#E8E8E8] dark:border-[#333333]' : ''}`}
-                        >
-                          <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
-                          <span className="text-sm font-medium" style={{ color: primaryColor }}>{item.price}</span>
-                        </div>
-                      ))}
+                      {place.menu.map((item, idx) => {
+                        const priceNum = item.price.replace(/[^0-9]/g, '');
+                        const formattedPrice = priceNum ? Number(priceNum).toLocaleString('ko-KR') + ' VND' : item.price;
+                        return (
+                          <div 
+                            key={idx} 
+                            className={`flex justify-between items-center px-4 py-3 ${idx !== place.menu!.length - 1 ? 'border-b border-[#E8E8E8] dark:border-[#333333]' : ''}`}
+                          >
+                            <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
+                            <span className="text-sm font-medium" style={{ color: primaryColor }}>{formattedPrice}</span>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -830,13 +836,15 @@ export default function Places() {
                       {activeAlerts.map((alert) => {
                         const style = getAlertTypeStyle(alert.type);
                         const isExpanded = expandedAlerts.includes(alert.id);
+                        const hasExpandableContent = alert.message && alert.message.length > 30;
                         const hasDetails = alert.details || alert.linkUrl;
+                        const canExpand = hasExpandableContent || hasDetails;
                         
                         return (
                           <div key={alert.id} className={`${style.bg} rounded-xl overflow-hidden`}>
                             <button
-                              onClick={() => hasDetails && toggleAlert(alert.id)}
-                              className={`w-full p-4 text-left ${hasDetails ? 'cursor-pointer' : 'cursor-default'}`}
+                              onClick={() => canExpand && toggleAlert(alert.id)}
+                              className={`w-full p-4 text-left ${canExpand ? 'cursor-pointer' : 'cursor-default'}`}
                             >
                               <div className="flex items-start gap-2">
                                 <span className={`text-[10px] px-2 py-0.5 rounded-full ${style.text} font-medium border border-current shrink-0`}>
@@ -845,26 +853,26 @@ export default function Places() {
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center justify-between gap-2">
                                     <p className={`text-sm font-medium ${style.text}`}>{alert.title}</p>
-                                    {hasDetails && (
+                                    {canExpand && (
                                       isExpanded 
                                         ? <ChevronUp className={`w-4 h-4 ${style.text} shrink-0`} />
                                         : <ChevronDown className={`w-4 h-4 ${style.text} shrink-0`} />
                                     )}
                                   </div>
                                   {alert.message && (
-                                    <p className={`text-xs ${style.text} opacity-80 mt-1`}>{alert.message}</p>
+                                    <p className={`text-xs ${style.text} opacity-80 mt-1 ${!isExpanded ? 'line-clamp-1' : 'whitespace-pre-line'}`}>{alert.message}</p>
                                   )}
                                 </div>
                               </div>
                             </button>
                             
-                            {isExpanded && (hasDetails || alert.type === 'discount') && (
+                            {isExpanded && (hasDetails || alert.type === 'discount' || alert.type === 'coupon') && (
                               <div className="px-4 pb-4 pt-0">
                                 <div className="border-t border-current/10 pt-3">
                                   {alert.details && (
                                     <p className={`text-xs ${style.text} opacity-70 leading-relaxed whitespace-pre-line`}>{alert.details}</p>
                                   )}
-                                  {alert.type === 'discount' && alert.discountRate && (
+                                  {(alert.type === 'discount' || alert.type === 'coupon') && alert.discountRate && (
                                     <DiscountCard placeName={restaurant.name} discountRate={alert.discountRate} />
                                   )}
                                   {alert.linkUrl && alert.linkLabel && (
@@ -914,15 +922,19 @@ export default function Places() {
                       메뉴 가격표
                     </h3>
                     <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl overflow-hidden">
-                      {restaurant.menuItems.map((item, idx) => (
-                        <div 
-                          key={idx} 
-                          className={`flex justify-between items-center px-4 py-3 ${idx !== restaurant.menuItems!.length - 1 ? 'border-b border-[#E8E8E8] dark:border-[#333333]' : ''}`}
-                        >
-                          <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
-                          <span className="text-sm font-medium" style={{ color: primaryColor }}>{item.price}</span>
-                        </div>
-                      ))}
+                      {restaurant.menuItems.map((item, idx) => {
+                        const priceNum = item.price.replace(/[^0-9]/g, '');
+                        const formattedPrice = priceNum ? Number(priceNum).toLocaleString('ko-KR') + ' VND' : item.price;
+                        return (
+                          <div 
+                            key={idx} 
+                            className={`flex justify-between items-center px-4 py-3 ${idx !== restaurant.menuItems!.length - 1 ? 'border-b border-[#E8E8E8] dark:border-[#333333]' : ''}`}
+                          >
+                            <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
+                            <span className="text-sm font-medium" style={{ color: primaryColor }}>{formattedPrice}</span>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
