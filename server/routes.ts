@@ -2346,6 +2346,72 @@ export async function registerRoutes(
     }
   });
 
+  // Create new business registration (admin)
+  app.post("/api/admin/business-registrations", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const adminId = req.user!.id;
+      const data = req.body;
+      
+      // Create business with admin as owner, auto-approved
+      const registration = await storage.createBusinessRegistration({
+        ...data,
+        userId: adminId,
+        status: "approved",
+        isActive: true,
+        approvedAt: new Date(),
+        approvedBy: adminId,
+      });
+      
+      res.json({ success: true, registration });
+    } catch (error) {
+      console.error("Failed to create business:", error);
+      res.status(500).json({ error: "Failed to create business" });
+    }
+  });
+
+  // Full update business registration (admin)
+  app.patch("/api/admin/business-registrations/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const data = req.body;
+      const updated = await storage.updateBusinessRegistration(req.params.id, data);
+      if (!updated) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      res.json({ success: true, registration: updated });
+    } catch (error) {
+      console.error("Failed to update business:", error);
+      res.status(500).json({ error: "Failed to update business" });
+    }
+  });
+
+  // Delete business registration (admin)
+  app.delete("/api/admin/business-registrations/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const deleted = await storage.deleteBusinessRegistration(req.params.id);
+      if (!deleted) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete business:", error);
+      res.status(500).json({ error: "Failed to delete business" });
+    }
+  });
+
+  // Get single business registration (admin)
+  app.get("/api/admin/business-registrations/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const registration = await storage.getBusinessRegistration(req.params.id);
+      if (!registration) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      res.json(registration);
+    } catch (error) {
+      console.error("Failed to fetch business:", error);
+      res.status(500).json({ error: "Failed to fetch business" });
+    }
+  });
+
   // ============================================
   // Public API for approved businesses
   // ============================================
