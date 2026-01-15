@@ -298,27 +298,15 @@ export function BusinessDetailEditor({
           </Button>
           
           <Button
+            size="icon"
             variant="outline"
             onClick={() => mainImageInputRef.current?.click()}
             disabled={isUploadingMain}
             className="absolute top-4 right-4 backdrop-blur-sm bg-background/60"
             data-testid="button-change-hero-image"
           >
-            {isUploadingMain ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImageIcon className="w-4 h-4" />}
-            <span>이미지 변경</span>
+            {isUploadingMain ? <Loader2 className="w-4 h-4 animate-spin" /> : <Pencil className="w-4 h-4" />}
           </Button>
-          
-          {formData.mainImage && (
-            <Button
-              size="icon"
-              variant="destructive"
-              onClick={() => setFormData({ ...formData, mainImage: "" })}
-              className="absolute top-4 right-32 backdrop-blur-sm"
-              data-testid="button-remove-hero-image"
-            >
-              <Trash2 className="w-4 h-4" />
-            </Button>
-          )}
         </div>
 
         {/* Gallery Images */}
@@ -330,19 +318,17 @@ export function BusinessDetailEditor({
             </div>
             <div className="flex gap-2 overflow-x-auto pb-2">
               {formData.galleryImages.map((url, idx) => (
-                <div key={idx} className="relative shrink-0 w-24 h-24 rounded-lg overflow-hidden">
+                <div key={idx} className="relative shrink-0 w-24 h-24 rounded-lg overflow-hidden group">
                   <img src={url} alt={`갤러리 ${idx + 1}`} className="w-full h-full object-cover" />
-                  {editingSection === "gallery" && (
-                    <Button
-                      size="icon"
-                      variant="destructive"
-                      onClick={() => setFormData({ ...formData, galleryImages: formData.galleryImages.filter((_, i) => i !== idx) })}
-                      className="absolute top-1 right-1"
-                      data-testid={`button-remove-gallery-${idx}`}
-                    >
-                      <X className="w-4 h-4" />
-                    </Button>
-                  )}
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => setFormData({ ...formData, galleryImages: formData.galleryImages.filter((_, i) => i !== idx) })}
+                    className="absolute top-1 right-1 bg-black/50 text-white hover:bg-black/70"
+                    data-testid={`button-remove-gallery-${idx}`}
+                  >
+                    <X className="w-4 h-4" />
+                  </Button>
                 </div>
               ))}
               {formData.galleryImages.length < 4 && (
@@ -456,6 +442,113 @@ export function BusinessDetailEditor({
               </div>
               <SectionEditButton section="description" />
             </div>
+          </div>
+
+          {/* Alerts Section */}
+          <div className="mb-5">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">업소알림</h2>
+              <SectionEditButton section="alerts" />
+            </div>
+            
+            {formData.alerts.length > 0 ? (
+              <div className="space-y-3">
+                {formData.alerts.map((alert) => {
+                  const alertColors = {
+                    notice: { bg: "bg-[#0984E3]/10", text: "text-[#0984E3]", solid: "bg-[#0984E3]" },
+                    event: { bg: "bg-[#6C5CE7]/10", text: "text-[#6C5CE7]", solid: "bg-[#6C5CE7]" },
+                    discount: { bg: "bg-[#FF9F43]/10", text: "text-[#FF9F43]", solid: "bg-[#FF9F43]" },
+                    coupon: { bg: "bg-[#FF6B6B]/10", text: "text-[#FF6B6B]", solid: "bg-[#FF6B6B]" },
+                  }[alert.type];
+                  
+                  return (
+                    <div key={alert.id} className={`${alertColors.bg} rounded-xl p-4`}>
+                      {editingSection === "alerts" ? (
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <Badge className={`${alertColors.solid} text-white text-[10px]`}>
+                              {alert.type === "notice" ? "공지" : alert.type === "event" ? "이벤트" : alert.type === "discount" ? "할인" : "쿠폰"}
+                            </Badge>
+                            <div className="flex-1" />
+                            <Switch
+                              checked={alert.isActive}
+                              onCheckedChange={(checked) => updateAlert(alert.id, { isActive: checked })}
+                            />
+                            <Button 
+                              size="icon" 
+                              variant="ghost" 
+                              onClick={() => removeAlert(alert.id)} 
+                              className="text-red-500"
+                              data-testid={`button-remove-alert-${alert.id}`}
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          </div>
+                          <Input
+                            value={alert.title}
+                            onChange={(e) => updateAlert(alert.id, { title: e.target.value })}
+                            placeholder="알림 제목"
+                            className="bg-white dark:bg-[#2A2A2A]"
+                            data-testid={`input-alert-title-${alert.id}`}
+                          />
+                          <Textarea
+                            value={alert.message || ""}
+                            onChange={(e) => updateAlert(alert.id, { message: e.target.value })}
+                            placeholder="알림 내용"
+                            rows={2}
+                            className="bg-white dark:bg-[#2A2A2A]"
+                            data-testid={`input-alert-message-${alert.id}`}
+                          />
+                          {(alert.type === "discount" || alert.type === "coupon") && (
+                            <Input
+                              value={alert.discountRate || ""}
+                              onChange={(e) => updateAlert(alert.id, { discountRate: e.target.value })}
+                              placeholder="할인율 (예: 10%)"
+                              className="bg-white dark:bg-[#2A2A2A]"
+                              data-testid={`input-alert-discount-${alert.id}`}
+                            />
+                          )}
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-3">
+                          <div className={`w-8 h-8 rounded-full ${alertColors.solid} flex items-center justify-center`}>
+                            {alert.type === "coupon" && <Gift className="w-4 h-4 text-white" />}
+                            {alert.type === "discount" && <Tag className="w-4 h-4 text-white" />}
+                            {(alert.type === "notice" || alert.type === "event") && <Bell className="w-4 h-4 text-white" />}
+                          </div>
+                          <div className="flex-1">
+                            <p className={`text-sm font-medium ${alertColors.text}`}>{alert.title || "제목 없음"}</p>
+                            {alert.message && <p className={`text-xs ${alertColors.text} opacity-70 line-clamp-1`}>{alert.message}</p>}
+                          </div>
+                          {!alert.isActive && <Badge variant="outline" className="text-[10px]">비활성</Badge>}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="text-sm text-[#999]">쿠폰, 할인, 이벤트 등 알림을 추가하세요</p>
+            )}
+            
+            {editingSection === "alerts" && (
+              <div className="flex gap-2 mt-3">
+                <Select value={newAlertType} onValueChange={(v) => setNewAlertType(v as Alert["type"])}>
+                  <SelectTrigger className="w-28">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="notice" data-testid="option-alert-notice">공지</SelectItem>
+                    <SelectItem value="event" data-testid="option-alert-event">이벤트</SelectItem>
+                    <SelectItem value="discount" data-testid="option-alert-discount">할인</SelectItem>
+                    <SelectItem value="coupon" data-testid="option-alert-coupon">쿠폰</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Button onClick={addAlert} variant="outline" className="flex-1" data-testid="button-add-alert">
+                  <Plus className="w-4 h-4 mr-1" /> 알림 추가
+                </Button>
+              </div>
+            )}
           </div>
 
           {/* Services Section */}
@@ -750,113 +843,6 @@ export function BusinessDetailEditor({
               </div>
             )}
           </div>
-        </div>
-
-        {/* Alerts Section */}
-        <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] mx-4 mt-4 p-5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">업소알림</h2>
-            <SectionEditButton section="alerts" />
-          </div>
-          
-          {formData.alerts.length > 0 ? (
-            <div className="space-y-3">
-              {formData.alerts.map((alert) => {
-                const colors = {
-                  notice: { bg: "bg-[#00B894]/10", text: "text-[#00B894]", solid: "bg-[#00B894]" },
-                  event: { bg: "bg-[#6C5CE7]/10", text: "text-[#6C5CE7]", solid: "bg-[#6C5CE7]" },
-                  discount: { bg: "bg-[#FF9F43]/10", text: "text-[#FF9F43]", solid: "bg-[#FF9F43]" },
-                  coupon: { bg: "bg-[#FF6B6B]/10", text: "text-[#FF6B6B]", solid: "bg-[#FF6B6B]" },
-                }[alert.type];
-                
-                return (
-                  <div key={alert.id} className={`${colors.bg} rounded-xl p-4`}>
-                    {editingSection === "alerts" ? (
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2">
-                          <Badge className={`${colors.solid} text-white text-[10px]`}>
-                            {alert.type === "notice" ? "공지" : alert.type === "event" ? "이벤트" : alert.type === "discount" ? "할인" : "쿠폰"}
-                          </Badge>
-                          <div className="flex-1" />
-                          <Switch
-                            checked={alert.isActive}
-                            onCheckedChange={(checked) => updateAlert(alert.id, { isActive: checked })}
-                          />
-                          <Button 
-                            size="icon" 
-                            variant="ghost" 
-                            onClick={() => removeAlert(alert.id)} 
-                            className="text-red-500"
-                            data-testid={`button-remove-alert-${alert.id}`}
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
-                        </div>
-                        <Input
-                          value={alert.title}
-                          onChange={(e) => updateAlert(alert.id, { title: e.target.value })}
-                          placeholder="알림 제목"
-                          className="bg-white dark:bg-[#2A2A2A]"
-                          data-testid={`input-alert-title-${alert.id}`}
-                        />
-                        <Textarea
-                          value={alert.message || ""}
-                          onChange={(e) => updateAlert(alert.id, { message: e.target.value })}
-                          placeholder="알림 내용"
-                          rows={2}
-                          className="bg-white dark:bg-[#2A2A2A]"
-                          data-testid={`input-alert-message-${alert.id}`}
-                        />
-                        {(alert.type === "discount" || alert.type === "coupon") && (
-                          <Input
-                            value={alert.discountRate || ""}
-                            onChange={(e) => updateAlert(alert.id, { discountRate: e.target.value })}
-                            placeholder="할인율 (예: 10%)"
-                            className="bg-white dark:bg-[#2A2A2A]"
-                            data-testid={`input-alert-discount-${alert.id}`}
-                          />
-                        )}
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-3">
-                        <div className={`w-8 h-8 rounded-full ${colors.solid} flex items-center justify-center`}>
-                          {alert.type === "coupon" && <Gift className="w-4 h-4 text-white" />}
-                          {alert.type === "discount" && <Tag className="w-4 h-4 text-white" />}
-                          {(alert.type === "notice" || alert.type === "event") && <Bell className="w-4 h-4 text-white" />}
-                        </div>
-                        <div className="flex-1">
-                          <p className={`text-sm font-medium ${colors.text}`}>{alert.title || "제목 없음"}</p>
-                          {alert.message && <p className={`text-xs ${colors.text} opacity-70 line-clamp-1`}>{alert.message}</p>}
-                        </div>
-                        {!alert.isActive && <Badge variant="outline" className="text-[10px]">비활성</Badge>}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <p className="text-sm text-[#999]">쿠폰, 할인, 이벤트 등 알림을 추가하세요</p>
-          )}
-          
-          {editingSection === "alerts" && (
-            <div className="flex gap-2 mt-3">
-              <Select value={newAlertType} onValueChange={(v) => setNewAlertType(v as Alert["type"])}>
-                <SelectTrigger className="w-28">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="notice" data-testid="option-alert-notice">공지</SelectItem>
-                  <SelectItem value="event" data-testid="option-alert-event">이벤트</SelectItem>
-                  <SelectItem value="discount" data-testid="option-alert-discount">할인</SelectItem>
-                  <SelectItem value="coupon" data-testid="option-alert-coupon">쿠폰</SelectItem>
-                </SelectContent>
-              </Select>
-              <Button onClick={addAlert} variant="outline" className="flex-1" data-testid="button-add-alert">
-                <Plus className="w-4 h-4 mr-1" /> 알림 추가
-              </Button>
-            </div>
-          )}
         </div>
 
         {/* Action Buttons */}
