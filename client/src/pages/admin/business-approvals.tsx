@@ -454,18 +454,18 @@ export default function BusinessApprovals() {
           <div className="flex items-center gap-1.5 mt-2">
             <Button
               size="sm"
-              variant={business.isPremium ? "default" : "ghost"}
-              className={`h-8 w-8 p-0 toggle-elevate ${business.isPremium ? "toggle-elevated bg-amber-500" : ""}`}
+              variant="ghost"
+              className={`h-6 w-6 p-0 border-0 toggle-elevate ${business.isPremium ? "toggle-elevated bg-amber-500 text-white" : ""}`}
               onClick={() => togglePremiumMutation.mutate({ id: business.id, isPremium: !business.isPremium })}
               title={business.isPremium ? "프리미엄 해제" : "프리미엄 설정"}
               data-testid={`button-premium-${business.id}`}
             >
-              <Sparkles className="w-4 h-4" />
+              <Sparkles className="w-3.5 h-3.5" />
             </Button>
             <Button
               size="sm"
-              variant={business.isPaid ? "default" : "ghost"}
-              className={`px-2 h-8 text-xs ${business.isPaid ? "bg-red-500 hover:bg-red-600" : ""}`}
+              variant="ghost"
+              className={`px-2 h-6 text-xs border-0 ${business.isPaid ? "bg-red-500 hover:bg-red-600 text-white" : ""}`}
               onClick={() => togglePaidMutation.mutate({ id: business.id, isPaid: !business.isPaid })}
               data-testid={`button-paid-${business.id}`}
             >
