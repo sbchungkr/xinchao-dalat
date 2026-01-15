@@ -205,6 +205,20 @@ export function BusinessDetailEditor({
     return objectPath;
   };
 
+  const deleteImage = async (objectPath: string): Promise<void> => {
+    if (!objectPath || !objectPath.startsWith("/objects/")) return;
+    
+    try {
+      await fetch("/api/objects/delete", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ objectPath }),
+      });
+    } catch (error) {
+      console.error("Failed to delete image from storage:", error);
+    }
+  };
+
   const handleMainImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -216,8 +230,12 @@ export function BusinessDetailEditor({
     
     setIsUploadingMain(true);
     try {
+      const oldImage = formData.mainImage;
       const objectPath = await uploadImage(file);
       setFormData({ ...formData, mainImage: objectPath });
+      if (oldImage && oldImage.startsWith("/objects/")) {
+        await deleteImage(oldImage);
+      }
       toast({ title: "대표 이미지 업로드 완료", duration: 3000 });
     } catch (error) {
       toast({ title: "업로드 실패", description: (error as Error).message, variant: "destructive", duration: 3000 });
@@ -251,6 +269,14 @@ export function BusinessDetailEditor({
     } finally {
       setIsUploadingGallery(false);
       if (galleryImageInputRef.current) galleryImageInputRef.current.value = "";
+    }
+  };
+
+  const removeGalleryImage = async (index: number) => {
+    const imageToRemove = formData.galleryImages[index];
+    setFormData({ ...formData, galleryImages: formData.galleryImages.filter((_, i) => i !== index) });
+    if (imageToRemove && imageToRemove.startsWith("/objects/")) {
+      await deleteImage(imageToRemove);
     }
   };
 
@@ -482,7 +508,7 @@ export function BusinessDetailEditor({
                   <div key={idx} className="relative aspect-square rounded-lg overflow-hidden">
                     <img src={imageUrl} alt={`갤러리 ${idx + 1}`} className="w-full h-full object-cover" />
                     <button
-                      onClick={() => setFormData({ ...formData, galleryImages: formData.galleryImages.filter((_, i) => i !== idx) })}
+                      onClick={() => removeGalleryImage(idx)}
                       className="absolute top-1 right-1 w-6 h-6 bg-black/60 text-white hover:bg-black/80 rounded-full flex items-center justify-center"
                       data-testid={`button-remove-gallery-${idx}`}
                     >

@@ -82,5 +82,44 @@ export function registerObjectStorageRoutes(app: Express): void {
       return res.status(500).json({ error: "Failed to serve object" });
     }
   });
+
+  /**
+   * Delete an uploaded object.
+   *
+   * DELETE /api/objects/delete
+   * Body: { objectPath: "/objects/uploads/uuid" }
+   *
+   * Deletes a file from object storage. Should be called when replacing images
+   * or when removing images from a business listing.
+   */
+  app.delete("/api/objects/delete", async (req, res) => {
+    try {
+      const { objectPath } = req.body;
+
+      if (!objectPath) {
+        return res.status(400).json({ error: "Missing required field: objectPath" });
+      }
+
+      // Only allow deletion of object paths (security check)
+      if (!objectPath.startsWith("/objects/")) {
+        return res.status(400).json({ error: "Invalid object path" });
+      }
+
+      const success = await objectStorageService.deleteObjectEntity(objectPath);
+      
+      if (success) {
+        res.json({ success: true, message: "Object deleted successfully" });
+      } else {
+        res.status(500).json({ error: "Failed to delete object" });
+      }
+    } catch (error) {
+      console.error("Error deleting object:", error);
+      if (error instanceof ObjectNotFoundError) {
+        // Object doesn't exist, treat as success
+        return res.json({ success: true, message: "Object already deleted" });
+      }
+      return res.status(500).json({ error: "Failed to delete object" });
+    }
+  });
 }
 

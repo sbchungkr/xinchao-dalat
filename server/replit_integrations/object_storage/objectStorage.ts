@@ -237,6 +237,22 @@ export class ObjectStorageService {
       requestedPermission: requestedPermission ?? ObjectPermission.READ,
     });
   }
+
+  // Deletes an object entity from storage.
+  async deleteObjectEntity(objectPath: string): Promise<boolean> {
+    try {
+      const objectFile = await this.getObjectEntityFile(objectPath);
+      await objectFile.delete();
+      return true;
+    } catch (error) {
+      if (error instanceof ObjectNotFoundError) {
+        // Object already deleted or doesn't exist, treat as success
+        return true;
+      }
+      console.error("Error deleting object:", error);
+      return false;
+    }
+  }
 }
 
 function parseObjectPath(path: string): {
