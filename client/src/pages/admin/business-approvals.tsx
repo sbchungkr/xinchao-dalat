@@ -76,6 +76,7 @@ interface BusinessRegistration {
   isActive: boolean;
   isFeatured: boolean;
   isPremium?: boolean;
+  isPaid?: boolean;
   order: number;
   viewCount: number;
   createdAt: string;
