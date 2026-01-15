@@ -197,14 +197,9 @@ export default function AdminDashboard() {
           />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <Card className="lg:col-span-2 p-6 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">트래픽 추이</h3>
-                <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">최근 7일간 방문자 및 페이지뷰</p>
-              </div>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <Card className="col-span-1 lg:col-span-2 p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
+            <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white mb-4">트래픽 추이</h3>
             <div className="h-[280px]">
               {isLoading ? (
                 <div className="w-full h-full flex items-center justify-center">
@@ -280,12 +275,9 @@ export default function AdminDashboard() {
             </div>
           </Card>
 
-          <Card className="p-6 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
-            <div className="mb-6">
-              <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">주간 방문자</h3>
-              <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">요일별 방문자 현황</p>
-            </div>
-            <div className="h-[200px]">
+          <Card className="p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
+            <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white mb-4">주간 방문자</h3>
+            <div className="h-[180px]">
               {isLoading ? (
                 <div className="w-full h-full flex items-center justify-center">
                   <div className="animate-pulse text-[#64748B]">로딩중...</div>
