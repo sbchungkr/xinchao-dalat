@@ -80,7 +80,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                 <Link key={item.path} href={item.path}>
                   <div
                     className={`
-                      flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium
+                      flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium
                       transition-all duration-200 cursor-pointer
                       ${active 
                         ? 'bg-[#3B82F6] text-white shadow-md shadow-[#3B82F6]/25' 
