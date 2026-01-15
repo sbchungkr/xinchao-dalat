@@ -1,5 +1,5 @@
 import type { Express } from "express";
-import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
+import { ObjectStorageService, ObjectNotFoundError, objectStorageClient } from "./objectStorage";
 
 /**
  * Register object storage routes for file uploads.
@@ -92,6 +92,70 @@ export function registerObjectStorageRoutes(app: Express): void {
    * Deletes a file from object storage. Should be called when replacing images
    * or when removing images from a business listing.
    */
+  // Debug endpoint to list files in storage
+  app.get("/api/objects/debug-list", async (req, res) => {
+    try {
+      const privateDir = process.env.PRIVATE_OBJECT_DIR || "";
+      const publicPaths = process.env.PUBLIC_OBJECT_SEARCH_PATHS || "";
+      const { bucketName, objectName: privatePrefix } = parseObjectPathHelper(privateDir);
+      
+      console.log(`[Debug] PRIVATE_OBJECT_DIR: ${privateDir}`);
+      console.log(`[Debug] PUBLIC_OBJECT_SEARCH_PATHS: ${publicPaths}`);
+      console.log(`[Debug] Bucket: ${bucketName}, Private Prefix: ${privatePrefix}`);
+      
+      const bucket = objectStorageClient.bucket(bucketName);
+      
+      // List private files
+      const [privateFiles] = await bucket.getFiles({ prefix: privatePrefix, maxResults: 50 });
+      const privateFileList = privateFiles.map(f => ({
+        name: f.name,
+        size: f.metadata.size,
+        updated: f.metadata.updated
+      }));
+
+      // List public files
+      const publicPrefix = publicPaths.split(",")[0].split("/").slice(2).join("/") || "public";
+      const [publicFiles] = await bucket.getFiles({ prefix: publicPrefix, maxResults: 50 });
+      const publicFileList = publicFiles.map(f => ({
+        name: f.name,
+        size: f.metadata.size,
+        updated: f.metadata.updated
+      }));
+
+      // List ALL files in bucket (no prefix)
+      const [allFiles] = await bucket.getFiles({ maxResults: 100 });
+      const allFileList = allFiles.map(f => ({
+        name: f.name,
+        size: f.metadata.size,
+        updated: f.metadata.updated
+      }));
+      
+      res.json({
+        privateDir,
+        publicPaths,
+        bucketName,
+        privatePrefix,
+        publicPrefix,
+        privateFiles: privateFileList,
+        publicFiles: publicFileList,
+        allFiles: allFileList
+      });
+    } catch (error) {
+      console.error("Error listing files:", error);
+      res.status(500).json({ error: (error as Error).message });
+    }
+  });
+
+  function parseObjectPathHelper(path: string): { bucketName: string; objectName: string } {
+    if (!path.startsWith("/")) {
+      path = `/${path}`;
+    }
+    const pathParts = path.split("/");
+    const bucketName = pathParts[1];
+    const objectName = pathParts.slice(2).join("/");
+    return { bucketName, objectName };
+  }
+
   app.delete("/api/objects/delete", async (req, res) => {
     try {
       const { objectPath } = req.body;

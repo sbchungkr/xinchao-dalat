@@ -241,20 +241,59 @@ export class ObjectStorageService {
   // Deletes an object entity from storage.
   async deleteObjectEntity(objectPath: string): Promise<{ success: boolean; reason: string }> {
     console.log(`[ObjectStorage] Attempting to delete: ${objectPath}`);
+    
+    if (!objectPath.startsWith("/objects/")) {
+      console.log(`[ObjectStorage] Invalid path format: ${objectPath}`);
+      return { success: false, reason: "invalid_path" };
+    }
+
+    const parts = objectPath.slice(1).split("/");
+    const entityId = parts.slice(1).join("/");
+    let entityDir = this.getPrivateObjectDir();
+    if (!entityDir.endsWith("/")) {
+      entityDir = `${entityDir}/`;
+    }
+    const objectEntityPath = `${entityDir}${entityId}`;
+    const { bucketName, objectName } = this.parseObjectPathForDelete(objectEntityPath);
+    
+    console.log(`[ObjectStorage] Path details:`, {
+      objectPath,
+      entityId,
+      entityDir,
+      objectEntityPath,
+      bucketName,
+      objectName
+    });
+
     try {
-      const objectFile = await this.getObjectEntityFile(objectPath);
-      console.log(`[ObjectStorage] Found file, deleting: ${objectFile.name}`);
+      const bucket = objectStorageClient.bucket(bucketName);
+      const objectFile = bucket.file(objectName);
+      const [exists] = await objectFile.exists();
+      
+      console.log(`[ObjectStorage] File exists check: ${exists}`);
+      
+      if (!exists) {
+        console.log(`[ObjectStorage] File does not exist at path: ${objectName}`);
+        return { success: true, reason: "not_found" };
+      }
+
       await objectFile.delete();
       console.log(`[ObjectStorage] Successfully deleted: ${objectPath}`);
       return { success: true, reason: "deleted" };
     } catch (error) {
-      if (error instanceof ObjectNotFoundError) {
-        console.log(`[ObjectStorage] Object not found (already deleted?): ${objectPath}`);
-        return { success: true, reason: "not_found" };
-      }
       console.error(`[ObjectStorage] Error deleting object ${objectPath}:`, error);
       return { success: false, reason: (error as Error).message };
     }
+  }
+
+  private parseObjectPathForDelete(path: string): { bucketName: string; objectName: string } {
+    if (!path.startsWith("/")) {
+      path = `/${path}`;
+    }
+    const pathParts = path.split("/");
+    const bucketName = pathParts[1];
+    const objectName = pathParts.slice(2).join("/");
+    return { bucketName, objectName };
   }
 }
 
