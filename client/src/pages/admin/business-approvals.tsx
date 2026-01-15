@@ -432,6 +432,13 @@ export default function BusinessApprovals() {
             </div>
           )}
           <div className="absolute top-2 left-2 flex gap-1 pointer-events-none">
+            {business.isPremium && (
+              <div className="w-6 h-6 rounded-full bg-amber-500 flex items-center justify-center">
+                <Sparkles className="w-3.5 h-3.5 text-white" />
+              </div>
+            )}
+          </div>
+          <div className="absolute top-2 right-2 flex gap-1 pointer-events-none">
             {business.isPaid && (
               <div className="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center">
                 <span className="text-white text-xs font-bold">유</span>
@@ -448,7 +455,7 @@ export default function BusinessApprovals() {
             <Button
               size="icon"
               variant={business.isPremium ? "default" : "ghost"}
-              className={`toggle-elevate w-8 h-8 ${business.isPremium ? "toggle-elevated bg-amber-500" : ""}`}
+              className={`toggle-elevate ${business.isPremium ? "toggle-elevated bg-amber-500" : ""}`}
               onClick={() => togglePremiumMutation.mutate({ id: business.id, isPremium: !business.isPremium })}
               title={business.isPremium ? "프리미엄 해제" : "프리미엄 설정"}
               data-testid={`button-premium-${business.id}`}
@@ -458,7 +465,7 @@ export default function BusinessApprovals() {
             <Button
               size="sm"
               variant={business.isPaid ? "default" : "outline"}
-              className={`px-2 h-8 text-xs ${business.isPaid ? "bg-blue-600 hover:bg-blue-700" : ""}`}
+              className={`px-2 h-8 text-xs ${business.isPaid ? "bg-red-500 hover:bg-red-600" : ""}`}
               onClick={() => togglePaidMutation.mutate({ id: business.id, isPaid: !business.isPaid })}
               data-testid={`button-paid-${business.id}`}
             >
