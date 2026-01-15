@@ -764,10 +764,13 @@ export default function MyBusiness() {
                       />
                       <div className="flex items-center gap-1">
                         <Input 
-                          value={item.price}
-                          onChange={(e) => updateMenuItem(index, "price", e.target.value.replace(/[^0-9]/g, ''))}
+                          value={item.price ? Number(item.price.replace(/,/g, '')).toLocaleString('ko-KR') : ''}
+                          onChange={(e) => {
+                            const rawValue = e.target.value.replace(/[^0-9]/g, '');
+                            updateMenuItem(index, "price", rawValue);
+                          }}
                           placeholder="가격"
-                          className="w-28"
+                          className="w-32"
                           type="text"
                           inputMode="numeric"
                           data-testid={`input-menu-price-${index}`}

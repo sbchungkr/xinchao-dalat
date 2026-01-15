@@ -134,6 +134,13 @@ function findPlaceFromPlacesJson(id: string): PlaceDetail | undefined {
   };
 }
 
+// Format number with thousand separators
+function formatPrice(price: string): string {
+  const num = price.replace(/[^0-9]/g, '');
+  if (!num) return price;
+  return Number(num).toLocaleString('ko-KR') + ' VND';
+}
+
 export default function PlaceDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [, setLocation] = useLocation();
@@ -144,26 +151,88 @@ export default function PlaceDetailPage() {
   const [alertModalOpen, setAlertModalOpen] = useState(false);
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
   
+  // Extract business ID (strip "business-" prefix if present)
+  const businessId = id?.startsWith("business-") ? id.replace("business-", "") : null;
+  const isApiBusiness = !!businessId;
+  
   // Try to fetch from API first (for registered businesses)
   const { data: apiBusiness } = useQuery<any>({
-    queryKey: ["/api/businesses", id],
-    enabled: !!id,
+    queryKey: ["/api/businesses", businessId],
+    enabled: isApiBusiness,
   });
   
-  const placeFromDetailJson: PlaceDetail | undefined = id ? (placesDetailData as Record<string, PlaceDetail>)[id] : undefined;
-  const placeFromPlacesJson = id ? findPlaceFromPlacesJson(id) : undefined;
-  const place = placeFromDetailJson || placeFromPlacesJson;
-  const heroImage = place && id ? getPlaceImage(id, place.category) : apiBusiness?.images?.[0] || "";
+  // For static places, look up in JSON
+  const placeFromDetailJson: PlaceDetail | undefined = !isApiBusiness && id ? (placesDetailData as Record<string, PlaceDetail>)[id] : undefined;
+  const placeFromPlacesJson = !isApiBusiness && id ? findPlaceFromPlacesJson(id) : undefined;
+  
+  // Merge API business data into PlaceDetail format
+  const placeFromApi: PlaceDetail | undefined = apiBusiness ? {
+    name: apiBusiness.name || "",
+    category: CATEGORY_TRANSLATIONS[apiBusiness.categoryId] || apiBusiness.categoryId || "",
+    rating: 0,
+    reviews: "신규",
+    description: apiBusiness.description || "",
+    address: apiBusiness.address || "",
+    hours: (() => {
+      if (!apiBusiness.businessHours) return "";
+      try {
+        const bh = typeof apiBusiness.businessHours === "string" ? JSON.parse(apiBusiness.businessHours) : apiBusiness.businessHours;
+        const parts: string[] = [];
+        if (bh.weekday) parts.push(`평일: ${bh.weekday}`);
+        if (bh.weekend) parts.push(`주말: ${bh.weekend}`);
+        if (bh.breakTime) parts.push(`브레이크: ${bh.breakTime}`);
+        if (bh.holiday) parts.push(`휴무: ${bh.holiday}`);
+        return parts.join(" | ");
+      } catch { return ""; }
+    })(),
+    phone: apiBusiness.phone || "",
+    website: apiBusiness.website || undefined,
+    mapUrl: apiBusiness.mapUrl || undefined,
+    services: (() => {
+      if (!apiBusiness.services) return [];
+      try {
+        const svc = typeof apiBusiness.services === "string" ? JSON.parse(apiBusiness.services) : apiBusiness.services;
+        return Array.isArray(svc) ? svc.filter((s: any) => typeof s === "string" && s.trim()) : [];
+      } catch { return []; }
+    })(),
+    image: apiBusiness.mainImage || "",
+    priceList: (() => {
+      if (!apiBusiness.menuItems) return undefined;
+      try {
+        const mi = typeof apiBusiness.menuItems === "string" ? JSON.parse(apiBusiness.menuItems) : apiBusiness.menuItems;
+        if (!Array.isArray(mi) || mi.length === 0) return undefined;
+        return mi.map((item: any) => ({
+          name: String(item?.name || ""),
+          price: String(item?.price || ""),
+        })).filter((item: any) => item.name);
+      } catch { return undefined; }
+    })(),
+    priceListTitle: apiBusiness.menuTitle || undefined,
+    latitude: apiBusiness.latitude || undefined,
+    longitude: apiBusiness.longitude || undefined,
+    kakaoUrl: apiBusiness.kakaoUrl || undefined,
+  } : undefined;
+  
+  // Prefer API business data, then detail JSON, then places JSON
+  const place = placeFromApi || placeFromDetailJson || placeFromPlacesJson;
+  const heroImage = placeFromApi?.image || (place && id && !isApiBusiness ? getPlaceImage(id, place.category) : "") || apiBusiness?.mainImage || "";
   
   // Get alerts from API business if available
-  const alerts: Alert[] = apiBusiness?.alerts?.filter((a: Alert) => a.isActive) || [];
+  const alerts: Alert[] = (() => {
+    if (!apiBusiness?.alerts) return [];
+    try {
+      const al = typeof apiBusiness.alerts === "string" ? JSON.parse(apiBusiness.alerts) : apiBusiness.alerts;
+      if (!Array.isArray(al)) return [];
+      return al.filter((a: Alert) => a.isActive);
+    } catch { return []; }
+  })();
   const hasActiveAlerts = alerts.length > 0;
   
   // Track user interactions for analytics
   const trackInteraction = async (eventType: string) => {
-    if (!id) return;
+    if (!businessId) return;
     try {
-      await apiRequest("POST", `/api/businesses/${id}/track`, { eventType });
+      await apiRequest("POST", `/api/businesses/${businessId}/track`, { eventType });
     } catch {
       // Silent fail for tracking
     }
@@ -378,7 +447,7 @@ export default function PlaceDetailPage() {
                     className="text-sm font-semibold"
                     style={{ color: primaryColor }}
                   >
-                    {item.price}
+                    {formatPrice(item.price)}
                   </span>
                 </div>
               ))}
