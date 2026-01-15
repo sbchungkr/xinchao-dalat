@@ -120,8 +120,8 @@ export function BusinessDetailEditor({
   const mainImageInputRef = useRef<HTMLInputElement>(null);
   const galleryImageInputRef = useRef<HTMLInputElement>(null);
 
-  const compressImage = async (file: File, maxSizeMB: number = 3): Promise<File> => {
-    if (file.size <= maxSizeMB * 1024 * 1024) {
+  const compressImage = async (file: File, maxSizeMB: number = 1, triggerSizeMB: number = 5): Promise<File> => {
+    if (file.size <= triggerSizeMB * 1024 * 1024) {
       return file;
     }
     
@@ -157,7 +157,7 @@ export function BusinessDetailEditor({
                 return;
               }
               
-              if (blob.size > maxSizeMB * 1024 * 1024 && quality > 0.3) {
+              if (blob.size > maxSizeMB * 1024 * 1024 && quality > 0.1) {
                 quality -= 0.1;
                 tryCompress();
               } else {
@@ -371,11 +371,12 @@ export function BusinessDetailEditor({
             variant="outline"
             onClick={() => mainImageInputRef.current?.click()}
             disabled={isUploadingMain}
-            className="absolute bottom-10 right-4 backdrop-blur-sm bg-background/60"
+            className="absolute right-4 backdrop-blur-sm bg-background/60"
+            style={{ bottom: '100px' }}
             data-testid="button-change-hero-image"
           >
             {isUploadingMain ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}
-            <span>이미지 변경</span>
+            <span>대표이미지 변경</span>
           </Button>
         </div>
 
@@ -510,6 +511,8 @@ export function BusinessDetailEditor({
                       >
                         {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin" /> : <Plus className="w-6 h-6 text-[#999]" />}
                       </Button>
+                    ) : idx === 3 ? (
+                      <Plus className="w-6 h-6 text-[#CCC] dark:text-[#555]" />
                     ) : (
                       <span className="text-[#CCC] dark:text-[#555]">{idx + 1}</span>
                     )}
