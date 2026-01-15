@@ -257,17 +257,18 @@ export function BusinessDetailEditor({
   const selectedCategory = categories.find((c: any) => c.id === formData.categoryId);
 
   const SectionEditButton = ({ section }: { section: string }) => (
-    <button
+    <Button
+      size="icon"
+      variant="ghost"
       onClick={() => setEditingSection(editingSection === section ? null : section)}
-      className="w-7 h-7 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center hover:bg-black/20 dark:hover:bg-white/20 transition-colors"
       data-testid={`button-edit-section-${section}`}
     >
       {editingSection === section ? (
-        <X className="w-3.5 h-3.5 text-[#666] dark:text-[#BBB]" />
+        <X className="w-4 h-4" />
       ) : (
-        <Pencil className="w-3.5 h-3.5 text-[#666] dark:text-[#BBB]" />
+        <Pencil className="w-4 h-4" />
       )}
-    </button>
+    </Button>
   );
 
   return (
@@ -286,32 +287,37 @@ export function BusinessDetailEditor({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
           
-          <button
+          <Button
+            size="icon"
+            variant="outline"
             onClick={onCancel}
-            className="absolute top-4 left-4 w-11 h-11 rounded-full bg-black/30 flex items-center justify-center transition-opacity hover:opacity-80"
+            className="absolute top-4 left-4 backdrop-blur-sm bg-background/60"
             data-testid="button-cancel"
           >
-            <X className="w-6 h-6 text-white" />
-          </button>
+            <X className="w-5 h-5" />
+          </Button>
           
-          <button
+          <Button
+            variant="outline"
             onClick={() => mainImageInputRef.current?.click()}
             disabled={isUploadingMain}
-            className="absolute top-4 right-4 flex items-center gap-2 px-4 py-2 rounded-full bg-black/30 text-white text-sm font-medium transition-opacity hover:opacity-80"
+            className="absolute top-4 right-4 backdrop-blur-sm bg-background/60"
             data-testid="button-change-hero-image"
           >
             {isUploadingMain ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImageIcon className="w-4 h-4" />}
             <span>이미지 변경</span>
-          </button>
+          </Button>
           
           {formData.mainImage && (
-            <button
+            <Button
+              size="icon"
+              variant="destructive"
               onClick={() => setFormData({ ...formData, mainImage: "" })}
-              className="absolute top-4 right-36 w-8 h-8 rounded-full bg-red-500/80 flex items-center justify-center text-white"
+              className="absolute top-4 right-32 backdrop-blur-sm"
               data-testid="button-remove-hero-image"
             >
               <Trash2 className="w-4 h-4" />
-            </button>
+            </Button>
           )}
         </div>
 
@@ -327,23 +333,30 @@ export function BusinessDetailEditor({
                 <div key={idx} className="relative shrink-0 w-24 h-24 rounded-lg overflow-hidden">
                   <img src={url} alt={`갤러리 ${idx + 1}`} className="w-full h-full object-cover" />
                   {editingSection === "gallery" && (
-                    <button
+                    <Button
+                      size="icon"
+                      variant="destructive"
                       onClick={() => setFormData({ ...formData, galleryImages: formData.galleryImages.filter((_, i) => i !== idx) })}
-                      className="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-500 flex items-center justify-center"
+                      className="absolute top-1 right-1"
+                      data-testid={`button-remove-gallery-${idx}`}
                     >
-                      <X className="w-3 h-3 text-white" />
-                    </button>
+                      <X className="w-4 h-4" />
+                    </Button>
                   )}
                 </div>
               ))}
               {formData.galleryImages.length < 4 && (
-                <button
-                  onClick={() => galleryImageInputRef.current?.click()}
-                  disabled={isUploadingGallery}
-                  className="shrink-0 w-24 h-24 rounded-lg border-2 border-dashed border-[#DDD] dark:border-[#444] flex items-center justify-center"
-                >
-                  {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin text-[#999]" /> : <Plus className="w-6 h-6 text-[#999]" />}
-                </button>
+                <div className="shrink-0 w-24 h-24 rounded-lg border-2 border-dashed border-border flex items-center justify-center">
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => galleryImageInputRef.current?.click()}
+                    disabled={isUploadingGallery}
+                    data-testid="button-add-gallery-image"
+                  >
+                    {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin" /> : <Plus className="w-6 h-6" />}
+                  </Button>
+                </div>
               )}
             </div>
           </div>
@@ -379,7 +392,7 @@ export function BusinessDetailEditor({
                         </SelectTrigger>
                         <SelectContent>
                           {categories.map((cat: any) => (
-                            <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
+                            <SelectItem key={cat.id} value={cat.id} data-testid={`option-category-${cat.id}`}>{cat.name}</SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
@@ -396,7 +409,7 @@ export function BusinessDetailEditor({
                           </SelectTrigger>
                           <SelectContent>
                             {selectedCategory.subcategories.map((sub: any) => (
-                              <SelectItem key={sub.id} value={sub.id}>{sub.name}</SelectItem>
+                              <SelectItem key={sub.id} value={sub.id} data-testid={`option-subcategory-${sub.id}`}>{sub.name}</SelectItem>
                             ))}
                           </SelectContent>
                         </Select>
@@ -464,9 +477,15 @@ export function BusinessDetailEditor({
                       {service}
                     </span>
                     {editingSection === "services" && (
-                      <button onClick={() => removeService(index)} className="ml-1">
+                      <Button 
+                        size="icon" 
+                        variant="ghost" 
+                        onClick={() => removeService(index)} 
+                        className="ml-1"
+                        data-testid={`button-remove-service-${index}`}
+                      >
                         <X className="w-3 h-3" style={{ color: primaryColor }} />
-                      </button>
+                      </Button>
                     )}
                   </div>
                 ))
@@ -537,9 +556,15 @@ export function BusinessDetailEditor({
                         className="w-32"
                         data-testid={`input-menu-price-${index}`}
                       />
-                      <button onClick={() => removeMenuItem(index)} className="text-red-500">
+                      <Button 
+                        size="icon" 
+                        variant="ghost" 
+                        onClick={() => removeMenuItem(index)} 
+                        className="text-red-500"
+                        data-testid={`button-remove-menu-${index}`}
+                      >
                         <Trash2 className="w-4 h-4" />
-                      </button>
+                      </Button>
                     </>
                   ) : (
                     <>
@@ -757,9 +782,15 @@ export function BusinessDetailEditor({
                             checked={alert.isActive}
                             onCheckedChange={(checked) => updateAlert(alert.id, { isActive: checked })}
                           />
-                          <button onClick={() => removeAlert(alert.id)} className="text-red-500">
+                          <Button 
+                            size="icon" 
+                            variant="ghost" 
+                            onClick={() => removeAlert(alert.id)} 
+                            className="text-red-500"
+                            data-testid={`button-remove-alert-${alert.id}`}
+                          >
                             <Trash2 className="w-4 h-4" />
-                          </button>
+                          </Button>
                         </div>
                         <Input
                           value={alert.title}
@@ -815,10 +846,10 @@ export function BusinessDetailEditor({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="notice">공지</SelectItem>
-                  <SelectItem value="event">이벤트</SelectItem>
-                  <SelectItem value="discount">할인</SelectItem>
-                  <SelectItem value="coupon">쿠폰</SelectItem>
+                  <SelectItem value="notice" data-testid="option-alert-notice">공지</SelectItem>
+                  <SelectItem value="event" data-testid="option-alert-event">이벤트</SelectItem>
+                  <SelectItem value="discount" data-testid="option-alert-discount">할인</SelectItem>
+                  <SelectItem value="coupon" data-testid="option-alert-coupon">쿠폰</SelectItem>
                 </SelectContent>
               </Select>
               <Button onClick={addAlert} variant="outline" className="flex-1" data-testid="button-add-alert">
