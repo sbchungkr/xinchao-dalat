@@ -195,7 +195,7 @@ export default function Places() {
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const categories = placesData.categories as Category[];
+  const categories = (placesData.categories as Category[]).filter(c => c.id !== "exchange");
   const staticPlaces = placesData.places as Place[];
   const koreanRestaurants = placesData.koreanRestaurants as KoreanRestaurant[];
   const koreanRestaurantCategories = placesData.koreanRestaurantCategories as string[];
@@ -314,11 +314,19 @@ export default function Places() {
       };
     });
     
-    // Featured businesses first, then static places, then regular businesses
-    const featuredBusinesses = businessPlaces.filter((_, i) => registrations[i]?.isFeatured);
-    const regularBusinesses = businessPlaces.filter((_, i) => !registrations[i]?.isFeatured);
+    // Filter out exchange offices - they should only appear on the currency page
+    const nonExchangeStaticPlaces = staticPlaces.filter(p => p.category !== "exchange");
     
-    return [...featuredBusinesses, ...staticPlaces, ...regularBusinesses];
+    // Featured businesses first, then static places, then regular businesses
+    // Filter out exchange offices from business places
+    const featuredBusinesses = businessPlaces.filter((p, i) => 
+      p.category !== "exchange" && registrations[i]?.isFeatured
+    );
+    const regularBusinesses = businessPlaces.filter((p, i) => 
+      p.category !== "exchange" && !registrations[i]?.isFeatured
+    );
+    
+    return [...featuredBusinesses, ...nonExchangeStaticPlaces, ...regularBusinesses];
   }, [staticPlaces, approvedBusinesses]);
 
   useEffect(() => {
