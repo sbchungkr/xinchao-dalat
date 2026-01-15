@@ -371,7 +371,7 @@ export function BusinessDetailEditor({
             variant="outline"
             onClick={() => mainImageInputRef.current?.click()}
             disabled={isUploadingMain}
-            className="absolute top-4 right-4 backdrop-blur-sm bg-background/60"
+            className="absolute bottom-4 right-4 backdrop-blur-sm bg-background/60"
             data-testid="button-change-hero-image"
           >
             {isUploadingMain ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}
@@ -379,42 +379,40 @@ export function BusinessDetailEditor({
           </Button>
         </div>
 
-        {/* Gallery Images */}
-        <div className="px-4 py-3 bg-white dark:bg-[#1A1A1A]">
-          <div className="flex gap-2 pb-2">
-            {formData.galleryImages.map((url, idx) => (
-              <div key={idx} className="relative shrink-0 w-16 h-16 rounded-lg overflow-hidden">
-                <img src={url} alt={`갤러리 ${idx + 1}`} className="w-full h-full object-cover" />
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  onClick={() => setFormData({ ...formData, galleryImages: formData.galleryImages.filter((_, i) => i !== idx) })}
-                  className="absolute top-0.5 right-0.5 w-5 h-5 bg-black/60 text-white hover:bg-black/80"
-                  data-testid={`button-remove-gallery-${idx}`}
-                >
-                  <X className="w-3 h-3" />
-                </Button>
-              </div>
-            ))}
-            {formData.galleryImages.length < 4 && (
-              <div className="shrink-0 w-16 h-16 rounded-lg border-2 border-dashed border-border flex items-center justify-center">
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  onClick={() => galleryImageInputRef.current?.click()}
-                  disabled={isUploadingGallery}
-                  data-testid="button-add-gallery-image"
-                >
-                  {isUploadingGallery ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-5 h-5" />}
-                </Button>
-              </div>
-            )}
-          </div>
-          <p className="text-xs text-[#999] dark:text-[#777]">갤러리 이미지는 최대 4장까지 가능</p>
-        </div>
-
         {/* Main Content Card */}
         <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] -mt-5 mx-4 p-5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] relative z-10">
+          
+          {/* Gallery Images - inside card */}
+          <div className="mb-5 pb-4 border-b border-border">
+            <div className="flex gap-2 mb-2">
+              {formData.galleryImages.map((url, idx) => (
+                <div key={idx} className="relative shrink-0 w-16 h-16 rounded-lg overflow-hidden">
+                  <img src={url} alt={`갤러리 ${idx + 1}`} className="w-full h-full object-cover" />
+                  <button
+                    onClick={() => setFormData({ ...formData, galleryImages: formData.galleryImages.filter((_, i) => i !== idx) })}
+                    className="absolute top-0.5 right-0.5 w-5 h-5 bg-black/60 text-white hover:bg-black/80 rounded-full flex items-center justify-center"
+                    data-testid={`button-remove-gallery-${idx}`}
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              ))}
+              {formData.galleryImages.length < 4 && (
+                <div className="shrink-0 w-16 h-16 rounded-lg border-2 border-dashed border-border flex items-center justify-center">
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => galleryImageInputRef.current?.click()}
+                    disabled={isUploadingGallery}
+                    data-testid="button-add-gallery-image"
+                  >
+                    {isUploadingGallery ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-5 h-5" />}
+                  </Button>
+                </div>
+              )}
+            </div>
+            <p className="text-xs text-[#999] dark:text-[#777] text-right">갤러리 이미지는 최대 4장까지 가능</p>
+          </div>
           
           {/* Basic Info Section */}
           <div className="mb-5">
