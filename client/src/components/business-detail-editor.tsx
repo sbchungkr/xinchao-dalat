@@ -369,14 +369,15 @@ export function BusinessDetailEditor({
           
           <Button
             variant="outline"
+            size="sm"
             onClick={() => mainImageInputRef.current?.click()}
             disabled={isUploadingMain}
-            className="absolute right-4 backdrop-blur-sm bg-background/60"
-            style={{ bottom: '70px' }}
+            className="absolute backdrop-blur-sm bg-background/60"
+            style={{ bottom: '70px', right: '16px' }}
             data-testid="button-change-hero-image"
           >
-            {isUploadingMain ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}
-            <span>대표이미지 변경</span>
+            {isUploadingMain ? <Loader2 className="w-3 h-3 animate-spin" /> : <Camera className="w-3 h-3" />}
+            <span className="text-xs">대표이미지 변경</span>
           </Button>
         </div>
 
@@ -512,7 +513,7 @@ export function BusinessDetailEditor({
                         {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin" /> : <Plus className="w-6 h-6 text-[#999]" />}
                       </Button>
                     ) : (
-                      <span className="text-[#CCC] dark:text-[#555]">{idx + 1}</span>
+                      <Plus className="w-6 h-6 text-[#CCC] dark:text-[#555]" />
                     )}
                   </div>
                 );
