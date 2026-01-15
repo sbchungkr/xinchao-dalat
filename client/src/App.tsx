@@ -57,8 +57,6 @@ const NotFound = lazy(() => import("@/pages/not-found"));
 const AdminDashboard = lazy(() => import("@/pages/admin/dashboard"));
 const AdminUsers = lazy(() => import("@/pages/admin/users"));
 const AdminBusinesses = lazy(() => import("@/pages/admin/businesses"));
-const AdminExchanges = lazy(() => import("@/pages/admin/exchanges"));
-const AdminContent = lazy(() => import("@/pages/admin/content"));
 const AdminPremiumGuides = lazy(() => import("@/pages/admin/premium-guides"));
 const AdminPremiumContent = lazy(() => import("@/pages/admin/premium-content"));
 const AdminPayments = lazy(() => import("@/pages/admin/payments"));
@@ -110,20 +108,6 @@ function Routes() {
           {() => (
             <AdminGuard>
               <AdminBusinesses />
-            </AdminGuard>
-          )}
-        </Route>
-        <Route path="/admin/exchanges">
-          {() => (
-            <AdminGuard>
-              <AdminExchanges />
-            </AdminGuard>
-          )}
-        </Route>
-        <Route path="/admin/content">
-          {() => (
-            <AdminGuard>
-              <AdminContent />
             </AdminGuard>
           )}
         </Route>
