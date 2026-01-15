@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { 
   Pencil, X, Plus, Check, MapPin, Clock, Phone, Globe, 
   MessageCircle, Upload, Loader2, Trash2, Image as ImageIcon,
-  ChevronDown, ChevronUp, Gift, Tag, Bell
+  ChevronDown, ChevronUp, Gift, Tag, Bell, Camera
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -115,18 +115,78 @@ export function BusinessDetailEditor({
   const [isUploadingMain, setIsUploadingMain] = useState(false);
   const [isUploadingGallery, setIsUploadingGallery] = useState(false);
   const [newAlertType, setNewAlertType] = useState<Alert["type"]>("notice");
+  const [expandedAlerts, setExpandedAlerts] = useState<Set<string>>(new Set());
   
   const mainImageInputRef = useRef<HTMLInputElement>(null);
   const galleryImageInputRef = useRef<HTMLInputElement>(null);
 
+  const compressImage = async (file: File, maxSizeMB: number = 3): Promise<File> => {
+    if (file.size <= maxSizeMB * 1024 * 1024) {
+      return file;
+    }
+    
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      
+      img.onload = () => {
+        let { width, height } = img;
+        const maxDimension = 1920;
+        
+        if (width > maxDimension || height > maxDimension) {
+          if (width > height) {
+            height = (height / width) * maxDimension;
+            width = maxDimension;
+          } else {
+            width = (width / height) * maxDimension;
+            height = maxDimension;
+          }
+        }
+        
+        canvas.width = width;
+        canvas.height = height;
+        ctx?.drawImage(img, 0, 0, width, height);
+        
+        let quality = 0.8;
+        const tryCompress = () => {
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) {
+                reject(new Error("이미지 압축 실패"));
+                return;
+              }
+              
+              if (blob.size > maxSizeMB * 1024 * 1024 && quality > 0.3) {
+                quality -= 0.1;
+                tryCompress();
+              } else {
+                const compressedFile = new File([blob], file.name, { type: 'image/jpeg' });
+                resolve(compressedFile);
+              }
+            },
+            'image/jpeg',
+            quality
+          );
+        };
+        tryCompress();
+      };
+      
+      img.onerror = () => reject(new Error("이미지 로드 실패"));
+      img.src = URL.createObjectURL(file);
+    });
+  };
+
   const uploadImage = async (file: File): Promise<string> => {
+    const processedFile = await compressImage(file);
+    
     const response = await fetch("/api/uploads/request-url", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        name: file.name,
-        size: file.size,
-        contentType: file.type,
+        name: processedFile.name,
+        size: processedFile.size,
+        contentType: processedFile.type,
       }),
     });
     
@@ -136,8 +196,8 @@ export function BusinessDetailEditor({
     
     const uploadResponse = await fetch(uploadURL, {
       method: "PUT",
-      headers: { "Content-Type": file.type },
-      body: file,
+      headers: { "Content-Type": processedFile.type },
+      body: processedFile,
     });
     
     if (!uploadResponse.ok) throw new Error("이미지 업로드 실패");
@@ -252,6 +312,16 @@ export function BusinessDetailEditor({
     setFormData({ ...formData, alerts: formData.alerts.filter(a => a.id !== id) });
   };
 
+  const toggleAlertExpand = (id: string) => {
+    const newExpanded = new Set(expandedAlerts);
+    if (newExpanded.has(id)) {
+      newExpanded.delete(id);
+    } else {
+      newExpanded.add(id);
+    }
+    setExpandedAlerts(newExpanded);
+  };
+
   const heroImage = formData.mainImage || SAMPLE_IMAGES[formData.categoryId] || SAMPLE_IMAGES["massage"];
   const categoryName = CATEGORY_TRANSLATIONS[formData.categoryId] || formData.categoryId || "카테고리 없음";
   const selectedCategory = categories.find((c: any) => c.id === formData.categoryId);
@@ -298,55 +368,50 @@ export function BusinessDetailEditor({
           </Button>
           
           <Button
-            size="icon"
             variant="outline"
             onClick={() => mainImageInputRef.current?.click()}
             disabled={isUploadingMain}
             className="absolute top-4 right-4 backdrop-blur-sm bg-background/60"
             data-testid="button-change-hero-image"
           >
-            {isUploadingMain ? <Loader2 className="w-4 h-4 animate-spin" /> : <Pencil className="w-4 h-4" />}
+            {isUploadingMain ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}
+            <span>이미지 변경</span>
           </Button>
         </div>
 
         {/* Gallery Images */}
-        {(formData.galleryImages.length > 0 || editingSection === "gallery") && (
-          <div className="px-4 py-3 bg-white dark:bg-[#1A1A1A]">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium text-[#666] dark:text-[#BBB]">갤러리 (최대 4장)</span>
-              <SectionEditButton section="gallery" />
-            </div>
-            <div className="flex gap-2 overflow-x-auto pb-2">
-              {formData.galleryImages.map((url, idx) => (
-                <div key={idx} className="relative shrink-0 w-24 h-24 rounded-lg overflow-hidden group">
-                  <img src={url} alt={`갤러리 ${idx + 1}`} className="w-full h-full object-cover" />
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    onClick={() => setFormData({ ...formData, galleryImages: formData.galleryImages.filter((_, i) => i !== idx) })}
-                    className="absolute top-1 right-1 bg-black/50 text-white hover:bg-black/70"
-                    data-testid={`button-remove-gallery-${idx}`}
-                  >
-                    <X className="w-4 h-4" />
-                  </Button>
-                </div>
-              ))}
-              {formData.galleryImages.length < 4 && (
-                <div className="shrink-0 w-24 h-24 rounded-lg border-2 border-dashed border-border flex items-center justify-center">
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    onClick={() => galleryImageInputRef.current?.click()}
-                    disabled={isUploadingGallery}
-                    data-testid="button-add-gallery-image"
-                  >
-                    {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin" /> : <Plus className="w-6 h-6" />}
-                  </Button>
-                </div>
-              )}
-            </div>
+        <div className="px-4 py-3 bg-white dark:bg-[#1A1A1A]">
+          <div className="flex gap-2 pb-2">
+            {formData.galleryImages.map((url, idx) => (
+              <div key={idx} className="relative shrink-0 w-16 h-16 rounded-lg overflow-hidden">
+                <img src={url} alt={`갤러리 ${idx + 1}`} className="w-full h-full object-cover" />
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  onClick={() => setFormData({ ...formData, galleryImages: formData.galleryImages.filter((_, i) => i !== idx) })}
+                  className="absolute top-0.5 right-0.5 w-5 h-5 bg-black/60 text-white hover:bg-black/80"
+                  data-testid={`button-remove-gallery-${idx}`}
+                >
+                  <X className="w-3 h-3" />
+                </Button>
+              </div>
+            ))}
+            {formData.galleryImages.length < 4 && (
+              <div className="shrink-0 w-16 h-16 rounded-lg border-2 border-dashed border-border flex items-center justify-center">
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  onClick={() => galleryImageInputRef.current?.click()}
+                  disabled={isUploadingGallery}
+                  data-testid="button-add-gallery-image"
+                >
+                  {isUploadingGallery ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-5 h-5" />}
+                </Button>
+              </div>
+            )}
           </div>
-        )}
+          <p className="text-xs text-[#999] dark:text-[#777]">갤러리 이미지는 최대 4장까지 가능</p>
+        </div>
 
         {/* Main Content Card */}
         <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] -mt-5 mx-4 p-5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] relative z-10">
@@ -510,17 +575,34 @@ export function BusinessDetailEditor({
                           )}
                         </div>
                       ) : (
-                        <div className="flex items-center gap-3">
-                          <div className={`w-8 h-8 rounded-full ${alertColors.solid} flex items-center justify-center`}>
-                            {alert.type === "coupon" && <Gift className="w-4 h-4 text-white" />}
-                            {alert.type === "discount" && <Tag className="w-4 h-4 text-white" />}
-                            {(alert.type === "notice" || alert.type === "event") && <Bell className="w-4 h-4 text-white" />}
+                        <div>
+                          <div className="flex items-center gap-3">
+                            <div className={`w-8 h-8 rounded-full ${alertColors.solid} flex items-center justify-center shrink-0`}>
+                              {alert.type === "coupon" && <Gift className="w-4 h-4 text-white" />}
+                              {alert.type === "discount" && <Tag className="w-4 h-4 text-white" />}
+                              {(alert.type === "notice" || alert.type === "event") && <Bell className="w-4 h-4 text-white" />}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className={`text-sm font-medium ${alertColors.text}`}>{alert.title || "제목 없음"}</p>
+                              {alert.message && (
+                                <p className={`text-xs ${alertColors.text} opacity-70 ${expandedAlerts.has(alert.id) ? '' : 'line-clamp-1'}`}>
+                                  {alert.message}
+                                </p>
+                              )}
+                            </div>
+                            {!alert.isActive && <Badge variant="outline" className="text-[10px] shrink-0">비활성</Badge>}
+                            {alert.message && alert.message.length > 40 && (
+                              <Button
+                                size="icon"
+                                variant="ghost"
+                                onClick={() => toggleAlertExpand(alert.id)}
+                                className={`shrink-0 ${alertColors.text}`}
+                                data-testid={`button-expand-alert-${alert.id}`}
+                              >
+                                {expandedAlerts.has(alert.id) ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                              </Button>
+                            )}
                           </div>
-                          <div className="flex-1">
-                            <p className={`text-sm font-medium ${alertColors.text}`}>{alert.title || "제목 없음"}</p>
-                            {alert.message && <p className={`text-xs ${alertColors.text} opacity-70 line-clamp-1`}>{alert.message}</p>}
-                          </div>
-                          {!alert.isActive && <Badge variant="outline" className="text-[10px]">비활성</Badge>}
                         </div>
                       )}
                     </div>
