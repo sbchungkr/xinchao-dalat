@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar, TrendingUp, Settings, Lock, X, Calculator, Landmark } from "lucide-react";
+import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar, TrendingUp, Settings, Lock, X, Calculator, Landmark, ChevronRight } from "lucide-react";
 import { useCurrency } from "@/hooks/useCurrency";
 import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
 import { useTheme } from "@/components/theme-provider";
@@ -11,6 +11,7 @@ import type { ExchangeRate } from "@shared/schema";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useLocation } from "wouter";
 
 import kimGiaImage from "@assets/Kim_Gia_1766911161335.png";
 import kimYenImage from "@assets/Kim_Yen_1766911197811.png";
@@ -40,9 +41,16 @@ interface ExchangeHistoryData {
   range: string;
 }
 
+// Mapping from static location IDs to database business IDs
+const EXCHANGE_BUSINESS_IDS: Record<string, string> = {
+  "1": "kim-gia-exchange",
+  "2": "kim-yen-exchange",
+};
+
 export default function Currency() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
+  const [, navigate] = useLocation();
   const {
     rateDisplay,
     loading,
@@ -475,11 +483,11 @@ export default function Currency() {
                   </div>
                   <div className="space-y-1 pl-0">
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.usdAmount}달러</span>
+                      <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.usdAmount || 100}달러</span>
                       <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= {rate.usdToVnd}동</span>
                     </div>
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.krwAmount.toLocaleString()}원</span>
+                      <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{(rate.krwAmount || 50000).toLocaleString()}원</span>
                       <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= {rate.krwToVnd}동</span>
                     </div>
                   </div>
@@ -621,51 +629,69 @@ export default function Currency() {
             환전소 위치
           </h2>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {EXCHANGE_LOCATIONS.map((location) => (
-              <div
-                key={location.id}
-                className="bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all hover:scale-[0.98] hover:opacity-90"
-                onClick={() => openMap(location.mapUrl)}
-                data-testid={`exchange-card-${location.id}`}
-              >
-                <div className="relative h-[100px]">
-                  <img
-                    src={EXCHANGE_IMAGES[location.id] || location.image}
-                    alt={location.name}
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'https://via.placeholder.com/300x120?text=Exchange';
-                    }}
-                  />
-                  <div className="absolute bottom-2 left-2 bg-black/60 px-2 py-0.5 rounded">
-                    <span className="text-white text-[11px] font-medium">환전소</span>
-                  </div>
-                  <button
-                    className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/30 flex items-center justify-center border-none cursor-pointer"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleFavorite('exchange', location.id, location.name, EXCHANGE_IMAGES[location.id] || location.image, location.mapUrl);
-                    }}
-                    data-testid={`favorite-exchange-${location.id}`}
-                  >
-                    <Heart 
-                      className="w-5 h-5" 
-                      fill={isFavorite(location.id, 'exchange') ? "#FF6B6B" : "none"}
-                      stroke={isFavorite(location.id, 'exchange') ? "#FF6B6B" : "white"}
+            {EXCHANGE_LOCATIONS.map((location) => {
+              const hasBusinessPage = EXCHANGE_BUSINESS_IDS[location.id];
+              return (
+                <div
+                  key={location.id}
+                  className="bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all hover:scale-[0.98] hover:opacity-90"
+                  onClick={() => {
+                    if (hasBusinessPage) {
+                      navigate(`/business/${EXCHANGE_BUSINESS_IDS[location.id]}`);
+                    } else {
+                      openMap(location.mapUrl);
+                    }
+                  }}
+                  data-testid={`exchange-card-${location.id}`}
+                >
+                  <div className="relative h-[100px]">
+                    <img
+                      src={EXCHANGE_IMAGES[location.id] || location.image}
+                      alt={location.name}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = 'https://via.placeholder.com/300x120?text=Exchange';
+                      }}
                     />
-                  </button>
-                </div>
-                <div className="p-3">
-                  <div className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 whitespace-nowrap overflow-hidden text-ellipsis">
-                    {location.name}
+                    <div className="absolute bottom-2 left-2 bg-black/60 px-2 py-0.5 rounded">
+                      <span className="text-white text-[11px] font-medium">환전소</span>
+                    </div>
+                    <button
+                      className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/30 flex items-center justify-center border-none cursor-pointer"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleFavorite('exchange', location.id, location.name, EXCHANGE_IMAGES[location.id] || location.image, location.mapUrl);
+                      }}
+                      data-testid={`favorite-exchange-${location.id}`}
+                    >
+                      <Heart 
+                        className="w-5 h-5" 
+                        fill={isFavorite(location.id, 'exchange') ? "#FF6B6B" : "none"}
+                        stroke={isFavorite(location.id, 'exchange') ? "#FF6B6B" : "white"}
+                      />
+                    </button>
                   </div>
-                  <div className="flex items-center gap-1 cursor-pointer">
-                    <Map className="w-3 h-3" style={{ color: primaryColor }} />
-                    <span className="text-[13px] font-medium" style={{ color: primaryColor }}>지도 보기</span>
+                  <div className="p-3">
+                    <div className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 whitespace-nowrap overflow-hidden text-ellipsis">
+                      {location.name}
+                    </div>
+                    <div className="flex items-center gap-1 cursor-pointer">
+                      {hasBusinessPage ? (
+                        <>
+                          <ChevronRight className="w-3 h-3" style={{ color: primaryColor }} />
+                          <span className="text-[13px] font-medium" style={{ color: primaryColor }}>상세보기</span>
+                        </>
+                      ) : (
+                        <>
+                          <Map className="w-3 h-3" style={{ color: primaryColor }} />
+                          <span className="text-[13px] font-medium" style={{ color: primaryColor }}>지도 보기</span>
+                        </>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

@@ -286,10 +286,11 @@ export type Accommodation = typeof accommodations.$inferSelect;
 export const exchangeRates = pgTable("exchange_rates", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   shopName: text("shop_name").notNull(),
-  buyRate: real("buy_rate").notNull(),
-  sellRate: real("sell_rate").notNull(),
-  updatedAt: timestamp("updated_at").defaultNow(),
-  updatedBy: varchar("updated_by"),
+  usdAmount: integer("usd_amount").default(100),
+  usdToVnd: text("usd_to_vnd").notNull(),
+  krwAmount: integer("krw_amount").default(50000),
+  krwToVnd: text("krw_to_vnd").notNull(),
+  lastUpdated: text("last_updated"),
 });
 
 export type ExchangeRate = typeof exchangeRates.$inferSelect;
