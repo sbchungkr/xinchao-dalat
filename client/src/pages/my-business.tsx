@@ -158,11 +158,11 @@ export default function MyBusiness() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/my-businesses"] });
-      toast({ title: "업소 등록 요청 완료", description: "관리자 승인 후 노출됩니다." });
+      toast({ title: "업소 등록 요청 완료", description: "관리자 승인 후 노출됩니다.", duration: 3000 });
       resetForm();
     },
     onError: (error: Error) => {
-      toast({ title: "등록 실패", description: error.message, variant: "destructive" });
+      toast({ title: "등록 실패", description: error.message, variant: "destructive", duration: 3000 });
     },
   });
 
@@ -172,11 +172,11 @@ export default function MyBusiness() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/my-businesses"] });
-      toast({ title: "수정 완료", description: "업소 정보가 수정되었습니다." });
+      toast({ title: "수정 완료", description: "업소 정보가 수정되었습니다.", duration: 3000 });
       resetForm();
     },
     onError: (error: Error) => {
-      toast({ title: "수정 실패", description: error.message, variant: "destructive" });
+      toast({ title: "수정 실패", description: error.message, variant: "destructive", duration: 3000 });
     },
   });
 
@@ -186,12 +186,12 @@ export default function MyBusiness() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/my-businesses"] });
-      toast({ title: "삭제 완료" });
+      toast({ title: "삭제 완료", duration: 3000 });
       setDeleteDialogOpen(false);
       setDeleteTarget(null);
     },
     onError: (error: Error) => {
-      toast({ title: "삭제 실패", description: error.message, variant: "destructive" });
+      toast({ title: "삭제 실패", description: error.message, variant: "destructive", duration: 3000 });
     },
   });
 
@@ -243,7 +243,7 @@ export default function MyBusiness() {
 
   const handleSave = () => {
     if (!formData.name || !formData.categoryId) {
-      toast({ title: "필수 정보 누락", description: "업소 이름과 카테고리는 필수입니다.", variant: "destructive" });
+      toast({ title: "필수 정보 누락", description: "업소 이름과 카테고리는 필수입니다.", variant: "destructive", duration: 3000 });
       return;
     }
     

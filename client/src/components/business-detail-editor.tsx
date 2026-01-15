@@ -120,8 +120,8 @@ export function BusinessDetailEditor({
   const mainImageInputRef = useRef<HTMLInputElement>(null);
   const galleryImageInputRef = useRef<HTMLInputElement>(null);
 
-  const compressImage = async (file: File, maxSizeMB: number = 1, triggerSizeMB: number = 5): Promise<File> => {
-    if (file.size <= triggerSizeMB * 1024 * 1024) {
+  const compressImage = async (file: File, maxSizeMB: number = 1): Promise<File> => {
+    if (file.size <= maxSizeMB * 1024 * 1024) {
       return file;
     }
     
@@ -210,12 +210,7 @@ export function BusinessDetailEditor({
     if (!file) return;
     
     if (!file.type.startsWith("image/")) {
-      toast({ title: "이미지 파일만 업로드 가능합니다", variant: "destructive" });
-      return;
-    }
-    
-    if (file.size > 5 * 1024 * 1024) {
-      toast({ title: "5MB 이하 파일만 업로드 가능합니다", variant: "destructive" });
+      toast({ title: "이미지 파일만 업로드 가능합니다", variant: "destructive", duration: 3000 });
       return;
     }
     
@@ -223,9 +218,9 @@ export function BusinessDetailEditor({
     try {
       const objectPath = await uploadImage(file);
       setFormData({ ...formData, mainImage: objectPath });
-      toast({ title: "대표 이미지 업로드 완료" });
+      toast({ title: "대표 이미지 업로드 완료", duration: 3000 });
     } catch (error) {
-      toast({ title: "업로드 실패", description: (error as Error).message, variant: "destructive" });
+      toast({ title: "업로드 실패", description: (error as Error).message, variant: "destructive", duration: 3000 });
     } finally {
       setIsUploadingMain(false);
       if (mainImageInputRef.current) mainImageInputRef.current.value = "";
@@ -237,17 +232,12 @@ export function BusinessDetailEditor({
     if (!file) return;
     
     if (!file.type.startsWith("image/")) {
-      toast({ title: "이미지 파일만 업로드 가능합니다", variant: "destructive" });
-      return;
-    }
-    
-    if (file.size > 5 * 1024 * 1024) {
-      toast({ title: "5MB 이하 파일만 업로드 가능합니다", variant: "destructive" });
+      toast({ title: "이미지 파일만 업로드 가능합니다", variant: "destructive", duration: 3000 });
       return;
     }
     
     if (formData.galleryImages.length >= 4) {
-      toast({ title: "갤러리 이미지는 최대 4장까지 가능합니다", variant: "destructive" });
+      toast({ title: "갤러리 이미지는 최대 4장까지 가능합니다", variant: "destructive", duration: 3000 });
       return;
     }
     
@@ -255,9 +245,9 @@ export function BusinessDetailEditor({
     try {
       const objectPath = await uploadImage(file);
       setFormData({ ...formData, galleryImages: [...formData.galleryImages, objectPath] });
-      toast({ title: "갤러리 이미지 업로드 완료" });
+      toast({ title: "갤러리 이미지 업로드 완료", duration: 3000 });
     } catch (error) {
-      toast({ title: "업로드 실패", description: (error as Error).message, variant: "destructive" });
+      toast({ title: "업로드 실패", description: (error as Error).message, variant: "destructive", duration: 3000 });
     } finally {
       setIsUploadingGallery(false);
       if (galleryImageInputRef.current) galleryImageInputRef.current.value = "";
@@ -367,22 +357,25 @@ export function BusinessDetailEditor({
             <X className="w-5 h-5" />
           </Button>
           
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => mainImageInputRef.current?.click()}
-            disabled={isUploadingMain}
-            className="absolute backdrop-blur-sm bg-background/60"
-            style={{ bottom: '70px', right: '16px' }}
-            data-testid="button-change-hero-image"
-          >
-            {isUploadingMain ? <Loader2 className="w-3 h-3 animate-spin" /> : <Camera className="w-3 h-3" />}
-            <span className="text-xs">대표이미지 변경</span>
-          </Button>
         </div>
 
         {/* Main Content Card */}
         <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] -mt-5 mx-4 p-5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] relative z-10">
+          
+          {/* Hero Image Change Button - inside card, right aligned */}
+          <div className="flex justify-end mb-4 -mt-12">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => mainImageInputRef.current?.click()}
+              disabled={isUploadingMain}
+              className="backdrop-blur-sm bg-background/80 shadow-sm"
+              data-testid="button-change-hero-image"
+            >
+              {isUploadingMain ? <Loader2 className="w-3 h-3 animate-spin" /> : <Camera className="w-3 h-3" />}
+              <span className="text-xs">대표이미지 변경</span>
+            </Button>
+          </div>
           
           {/* Basic Info Section */}
           <div className="mb-5">
