@@ -2,6 +2,8 @@ import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
+import * as fs from "fs";
+import * as path from "path";
 import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide } from "@shared/schema";
 import { eq, asc, desc } from "drizzle-orm";
 import { 
@@ -2409,6 +2411,158 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Failed to fetch business:", error);
       res.status(500).json({ error: "Failed to fetch business" });
+    }
+  });
+
+  // ============================================
+  // Unified Places Management API (JSON + DB)
+  // ============================================
+
+  // Get all places (JSON places + DB businesses) for admin management
+  app.get("/api/admin/all-places", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { categoryId, source } = req.query;
+      
+      // Read places.json
+      const placesJsonPath = path.join(process.cwd(), "client/src/data/places.json");
+      let jsonPlaces: any[] = [];
+      
+      try {
+        const placesData = JSON.parse(fs.readFileSync(placesJsonPath, "utf-8"));
+        jsonPlaces = placesData.places || [];
+      } catch (e) {
+        console.error("Failed to read places.json:", e);
+      }
+      
+      // Get DB businesses (all statuses for admin)
+      const dbResult = await storage.getBusinessRegistrations({
+        categoryId: categoryId as string,
+        page: 1,
+        limit: 1000,
+      });
+      
+      // Transform JSON places to match BusinessRegistration format
+      const transformedJsonPlaces = jsonPlaces.map((place: any) => ({
+        id: `json-${place.id}`,
+        source: "json",
+        userId: null,
+        name: place.name,
+        categoryId: place.category,
+        subcategoryId: place.subcategory || null,
+        description: place.description || "",
+        mainImage: place.galleryImages?.[0] || null,
+        galleryImages: place.galleryImages || [],
+        services: place.services || [],
+        menuTitle: place.menuTitle || "메뉴",
+        menuItems: place.menu?.map((m: any) => ({ name: m.name, price: m.price })) || [],
+        phone: place.phone || null,
+        kakaoUrl: place.kakaoUrl || null,
+        website: place.website || null,
+        address: place.address || null,
+        mapUrl: place.mapUrl || null,
+        latitude: place.latitude || null,
+        longitude: place.longitude || null,
+        businessHours: place.hours ? { 
+          weekday: place.hours, 
+          weekend: "", 
+          breakTime: "", 
+          holiday: "" 
+        } : null,
+        alerts: place.alerts || [],
+        status: "approved",
+        isActive: true,
+        isFeatured: true,
+        order: parseInt(place.id) || 0,
+        viewCount: 0,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      }));
+      
+      // Transform DB businesses
+      const transformedDbPlaces = dbResult.registrations.map((reg: any) => ({
+        ...reg,
+        source: "database",
+      }));
+      
+      // Filter by source if specified
+      let allPlaces: any[] = [];
+      if (source === "json") {
+        allPlaces = transformedJsonPlaces;
+      } else if (source === "database") {
+        allPlaces = transformedDbPlaces;
+      } else {
+        allPlaces = [...transformedJsonPlaces, ...transformedDbPlaces];
+      }
+      
+      // Filter by category if specified
+      if (categoryId && categoryId !== "all") {
+        allPlaces = allPlaces.filter(p => p.categoryId === categoryId);
+      }
+      
+      res.json({
+        places: allPlaces,
+        total: allPlaces.length,
+        jsonCount: transformedJsonPlaces.length,
+        dbCount: transformedDbPlaces.length,
+      });
+    } catch (error) {
+      console.error("Failed to fetch all places:", error);
+      res.status(500).json({ error: "Failed to fetch all places" });
+    }
+  });
+
+  // Import JSON place to database (admin - for editing JSON places)
+  app.post("/api/admin/import-json-place/:jsonId", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const jsonId = req.params.jsonId;
+      const adminId = req.user!.id;
+      
+      // Read places.json
+      const placesJsonPath = path.join(process.cwd(), "client/src/data/places.json");
+      const placesData = JSON.parse(fs.readFileSync(placesJsonPath, "utf-8"));
+      const jsonPlace = placesData.places?.find((p: any) => p.id === jsonId);
+      
+      if (!jsonPlace) {
+        return res.status(404).json({ error: "JSON place not found" });
+      }
+      
+      // Create in database
+      const registration = await storage.createBusinessRegistration({
+        userId: adminId,
+        name: jsonPlace.name,
+        categoryId: jsonPlace.category,
+        subcategoryId: jsonPlace.subcategory || null,
+        description: jsonPlace.description || "",
+        mainImage: jsonPlace.galleryImages?.[0] || null,
+        galleryImages: jsonPlace.galleryImages || [],
+        services: jsonPlace.services || [],
+        menuTitle: jsonPlace.menuTitle || "메뉴",
+        menuItems: jsonPlace.menu?.map((m: any) => ({ name: m.name, price: m.price })) || [],
+        phone: jsonPlace.phone || null,
+        kakaoUrl: jsonPlace.kakaoUrl || null,
+        website: jsonPlace.website || null,
+        address: jsonPlace.address || null,
+        mapUrl: jsonPlace.mapUrl || null,
+        latitude: jsonPlace.latitude || null,
+        longitude: jsonPlace.longitude || null,
+        businessHours: jsonPlace.hours ? { 
+          weekday: jsonPlace.hours, 
+          weekend: "", 
+          breakTime: "", 
+          holiday: "" 
+        } : null,
+        alerts: jsonPlace.alerts || [],
+        status: "approved",
+        isActive: true,
+        isFeatured: true,
+        order: parseInt(jsonPlace.id) || 0,
+        jsonSourceId: jsonId,
+      });
+      
+      res.json({ success: true, registration });
+    } catch (error) {
+      console.error("Failed to import JSON place:", error);
+      res.status(500).json({ error: "Failed to import JSON place" });
     }
   });
 

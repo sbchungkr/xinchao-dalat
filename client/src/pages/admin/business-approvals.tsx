@@ -79,6 +79,7 @@ interface BusinessRegistration {
   updatedAt: string;
   approvedAt?: string;
   approvedBy?: string;
+  source?: "json" | "database";
 }
 
 const categories = placesData.categories;
@@ -132,7 +133,8 @@ export default function BusinessApprovals() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   
-  const [statusFilter, setStatusFilter] = useState("pending");
+  const [sourceFilter, setSourceFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [selectedBusiness, setSelectedBusiness] = useState<BusinessRegistration | null>(null);
   const [detailDialogOpen, setDetailDialogOpen] = useState(false);
@@ -146,13 +148,13 @@ export default function BusinessApprovals() {
   const [deleteTarget, setDeleteTarget] = useState<BusinessRegistration | null>(null);
   const [formData, setFormData] = useState<BusinessFormData>(initialFormData);
 
-  const { data, isLoading, refetch } = useQuery<{ registrations: BusinessRegistration[]; total: number }>({
-    queryKey: ["/api/admin/business-registrations", statusFilter, categoryFilter],
+  const { data, isLoading, refetch } = useQuery<{ places: BusinessRegistration[]; total: number; jsonCount: number; dbCount: number }>({
+    queryKey: ["/api/admin/all-places", sourceFilter, categoryFilter],
     queryFn: async () => {
       const params = new URLSearchParams();
-      if (statusFilter !== "all") params.append("status", statusFilter);
+      if (sourceFilter !== "all") params.append("source", sourceFilter);
       if (categoryFilter !== "all") params.append("categoryId", categoryFilter);
-      const response = await fetch(`/api/admin/business-registrations?${params}`);
+      const response = await fetch(`/api/admin/all-places?${params}`);
       if (!response.ok) throw new Error("Failed to fetch");
       return response.json();
     },
@@ -167,7 +169,7 @@ export default function BusinessApprovals() {
       return apiRequest("POST", `/api/admin/business-registrations/${id}/approve`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/all-places"] });
       queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations/pending-count"] });
       toast({ title: "승인 완료", description: "업소가 승인되었습니다." });
       setDetailDialogOpen(false);
@@ -183,7 +185,7 @@ export default function BusinessApprovals() {
       return apiRequest("POST", `/api/admin/business-registrations/${id}/reject`, { reason });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/all-places"] });
       queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations/pending-count"] });
       toast({ title: "거절 완료" });
       setRejectDialogOpen(false);
@@ -201,7 +203,7 @@ export default function BusinessApprovals() {
       return apiRequest("PATCH", `/api/admin/business-registrations/${id}/featured`, { isFeatured });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/all-places"] });
       toast({ title: "업데이트 완료" });
     },
   });
@@ -211,7 +213,7 @@ export default function BusinessApprovals() {
       return apiRequest("PATCH", `/api/admin/business-registrations/${id}/active`, { isActive });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/all-places"] });
       toast({ title: "업데이트 완료", duration: 3000 });
     },
   });
@@ -221,7 +223,7 @@ export default function BusinessApprovals() {
       return apiRequest("POST", "/api/admin/business-registrations", data);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/all-places"] });
       toast({ title: "업소 등록 완료", description: "새 업소가 등록되었습니다.", duration: 3000 });
       setEditMode(false);
       setIsCreatingNew(false);
@@ -232,12 +234,25 @@ export default function BusinessApprovals() {
     },
   });
 
+  const importJsonMutation = useMutation({
+    mutationFn: async (jsonId: string) => {
+      return apiRequest("POST", `/api/admin/import-json-place/${jsonId}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/all-places"] });
+      toast({ title: "가져오기 완료", description: "JSON 업소를 데이터베이스로 가져왔습니다.", duration: 3000 });
+    },
+    onError: (error: Error) => {
+      toast({ title: "가져오기 실패", description: error.message, variant: "destructive", duration: 3000 });
+    },
+  });
+
   const updateBusinessMutation = useMutation({
     mutationFn: async ({ id, data }: { id: string; data: any }) => {
       return apiRequest("PATCH", `/api/admin/business-registrations/${id}`, data);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/all-places"] });
       toast({ title: "수정 완료", description: "업소 정보가 수정되었습니다.", duration: 3000 });
       setEditMode(false);
       setEditingBusiness(null);
@@ -252,7 +267,7 @@ export default function BusinessApprovals() {
       return apiRequest("DELETE", `/api/admin/business-registrations/${id}`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/all-places"] });
       toast({ title: "삭제 완료", duration: 3000 });
       setDeleteDialogOpen(false);
       setDeleteTarget(null);
@@ -361,18 +376,27 @@ export default function BusinessApprovals() {
     setFormData(initialFormData);
   };
 
-  const registrations = data?.registrations || [];
+  // Filter places by status if needed (JSON places are always "approved")
+  let allPlaces = data?.places || [];
+  if (statusFilter !== "all") {
+    allPlaces = allPlaces.filter(p => p.status === statusFilter);
+  }
 
   return (
     <AdminLayout>
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">업소 등록 관리</h1>
+            <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">업소 관리</h1>
             <p className="text-[#64748B] dark:text-[#94A3B8] mt-1">
-              업소 등록 요청을 검토하고 승인/거절합니다
+              모든 업소를 관리합니다
+              {data && (
+                <span className="ml-2 text-xs">
+                  (JSON: {data.jsonCount}개 / DB: {data.dbCount}개)
+                </span>
+              )}
               {pendingCount && pendingCount.count > 0 && (
-                <Badge className="ml-2 bg-yellow-500">{pendingCount.count}개 대기중</Badge>
+                <Badge className="ml-2 bg-yellow-500">{pendingCount.count}개 승인 대기</Badge>
               )}
             </p>
           </div>
@@ -384,6 +408,19 @@ export default function BusinessApprovals() {
 
         <Card className="p-4 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
           <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex-1">
+              <Label>데이터 소스</Label>
+              <Select value={sourceFilter} onValueChange={setSourceFilter}>
+                <SelectTrigger data-testid="select-source-filter">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">전체</SelectItem>
+                  <SelectItem value="json">JSON (추천업소)</SelectItem>
+                  <SelectItem value="database">DB (입점업소)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
             <div className="flex-1">
               <Label>상태 필터</Label>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
@@ -425,9 +462,9 @@ export default function BusinessApprovals() {
               </Card>
             ))}
           </div>
-        ) : registrations.length > 0 ? (
+        ) : allPlaces.length > 0 ? (
           <div className="space-y-4">
-            {registrations.map(business => (
+            {allPlaces.map(business => (
               <Card 
                 key={business.id} 
                 className="p-4 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]"
@@ -449,6 +486,11 @@ export default function BusinessApprovals() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
                       <h3 className="font-semibold text-[#0F172A] dark:text-white">{business.name}</h3>
+                      {business.source === "json" ? (
+                        <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">JSON</Badge>
+                      ) : (
+                        <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">DB</Badge>
+                      )}
                       {getStatusBadge(business.status)}
                       {business.isFeatured && (
                         <Badge className="bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
@@ -461,7 +503,7 @@ export default function BusinessApprovals() {
                       <p className="text-sm text-[#64748B] line-clamp-2 mt-1">{business.description}</p>
                     )}
                     <div className="flex items-center gap-4 mt-2 text-xs text-[#64748B]">
-                      <span><Eye className="w-3 h-3 inline mr-1" />{business.viewCount}회</span>
+                      <span><Eye className="w-3 h-3 inline mr-1" />{business.viewCount || 0}회</span>
                       <span>{new Date(business.createdAt).toLocaleDateString()}</span>
                     </div>
                   </div>
@@ -476,58 +518,77 @@ export default function BusinessApprovals() {
                       <Eye className="w-4 h-4 mr-1" />
                       상세
                     </Button>
-                    <Button 
-                      size="sm" 
-                      variant="outline"
-                      onClick={() => handleEdit(business)}
-                      data-testid={`button-edit-${business.id}`}
-                    >
-                      <Pencil className="w-4 h-4 mr-1" />
-                      편집
-                    </Button>
-                    {business.status === "pending" && (
+                    {business.source === "json" ? (
+                      <Button 
+                        size="sm" 
+                        variant="outline"
+                        className="text-blue-600 border-blue-300"
+                        onClick={() => {
+                          const jsonId = business.id.replace("json-", "");
+                          importJsonMutation.mutate(jsonId);
+                        }}
+                        disabled={importJsonMutation.isPending}
+                        data-testid={`button-import-${business.id}`}
+                      >
+                        <Plus className="w-4 h-4 mr-1" />
+                        DB로 가져오기
+                      </Button>
+                    ) : (
                       <>
                         <Button 
-                          size="sm"
-                          className="bg-green-600 hover:bg-green-700"
-                          onClick={() => { setSelectedBusiness(business); approveMutation.mutate(business.id); }}
-                          disabled={approveMutation.isPending}
-                          data-testid={`button-approve-${business.id}`}
+                          size="sm" 
+                          variant="outline"
+                          onClick={() => handleEdit(business)}
+                          data-testid={`button-edit-${business.id}`}
                         >
-                          <CheckCircle className="w-4 h-4 mr-1" />
-                          승인
+                          <Pencil className="w-4 h-4 mr-1" />
+                          편집
                         </Button>
+                        {business.status === "pending" && (
+                          <>
+                            <Button 
+                              size="sm"
+                              className="bg-green-600 hover:bg-green-700"
+                              onClick={() => { setSelectedBusiness(business); approveMutation.mutate(business.id); }}
+                              disabled={approveMutation.isPending}
+                              data-testid={`button-approve-${business.id}`}
+                            >
+                              <CheckCircle className="w-4 h-4 mr-1" />
+                              승인
+                            </Button>
+                            <Button 
+                              size="sm"
+                              variant="destructive"
+                              onClick={() => { setSelectedBusiness(business); setRejectDialogOpen(true); }}
+                              data-testid={`button-reject-${business.id}`}
+                            >
+                              <XCircle className="w-4 h-4 mr-1" />
+                              거절
+                            </Button>
+                          </>
+                        )}
+                        {business.status === "approved" && (
+                          <div className="flex items-center gap-2">
+                            <Switch 
+                              checked={business.isFeatured}
+                              onCheckedChange={(checked) => toggleFeaturedMutation.mutate({ id: business.id, isFeatured: checked })}
+                              data-testid={`switch-featured-${business.id}`}
+                            />
+                            <span className="text-xs">추천</span>
+                          </div>
+                        )}
                         <Button 
-                          size="sm"
-                          variant="destructive"
-                          onClick={() => { setSelectedBusiness(business); setRejectDialogOpen(true); }}
-                          data-testid={`button-reject-${business.id}`}
+                          size="sm" 
+                          variant="ghost"
+                          className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                          onClick={() => handleDelete(business)}
+                          data-testid={`button-delete-${business.id}`}
                         >
-                          <XCircle className="w-4 h-4 mr-1" />
-                          거절
+                          <Trash2 className="w-4 h-4 mr-1" />
+                          삭제
                         </Button>
                       </>
                     )}
-                    {business.status === "approved" && (
-                      <div className="flex items-center gap-2">
-                        <Switch 
-                          checked={business.isFeatured}
-                          onCheckedChange={(checked) => toggleFeaturedMutation.mutate({ id: business.id, isFeatured: checked })}
-                          data-testid={`switch-featured-${business.id}`}
-                        />
-                        <span className="text-xs">추천</span>
-                      </div>
-                    )}
-                    <Button 
-                      size="sm" 
-                      variant="ghost"
-                      className="text-red-600 hover:text-red-700 hover:bg-red-50"
-                      onClick={() => handleDelete(business)}
-                      data-testid={`button-delete-${business.id}`}
-                    >
-                      <Trash2 className="w-4 h-4 mr-1" />
-                      삭제
-                    </Button>
                   </div>
                 </div>
 
