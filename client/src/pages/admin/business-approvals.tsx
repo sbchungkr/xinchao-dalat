@@ -4,7 +4,7 @@ import {
   CheckCircle, XCircle, Clock, Eye, Store, Search, ArrowUpDown,
   MapPin, Phone, Globe, MessageCircle, AlertCircle, Star, Plus, Pencil, 
   Power, PowerOff, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart,
-  Building, Hotel, Flag, Gift, Car, Briefcase, Download
+  Building, Hotel, Flag, Gift, Car, Briefcase
 } from "lucide-react";
 import AdminLayout from "./admin-layout";
 import { Card } from "@/components/ui/card";
@@ -171,25 +171,6 @@ export default function BusinessApprovals() {
 
   const { data: pendingCount } = useQuery<{ count: number }>({
     queryKey: ["/api/admin/business-registrations/pending-count"],
-  });
-
-  // Import all JSON places mutation
-  const importAllMutation = useMutation({
-    mutationFn: async () => {
-      const response = await apiRequest("POST", "/api/admin/import-all-json-places");
-      return response.json();
-    },
-    onSuccess: (result: { imported: number; skipped: number; total: number }) => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
-      toast({ 
-        title: "가져오기 완료", 
-        description: `${result.imported}개 업소를 가져왔습니다. (건너뜀: ${result.skipped}개)`,
-        duration: 5000 
-      });
-    },
-    onError: (error: Error) => {
-      toast({ title: "가져오기 실패", description: error.message, variant: "destructive" });
-    },
   });
 
   const approveMutation = useMutation({
@@ -656,21 +637,10 @@ export default function BusinessApprovals() {
               )}
             </p>
           </div>
-          <div className="flex gap-2">
-            <Button 
-              variant="outline"
-              onClick={() => importAllMutation.mutate()}
-              disabled={importAllMutation.isPending}
-              data-testid="button-import-all"
-            >
-              <Download className="w-4 h-4 mr-2" />
-              JSON 가져오기
-            </Button>
-            <Button onClick={handleCreateNew} data-testid="button-create-business">
-              <Plus className="w-4 h-4 mr-2" />
-              새 업소 등록
-            </Button>
-          </div>
+          <Button onClick={handleCreateNew} data-testid="button-create-business">
+            <Plus className="w-4 h-4 mr-2" />
+            새 업소 등록
+          </Button>
         </div>
 
         <Tabs value={mainTab} onValueChange={setMainTab}>
