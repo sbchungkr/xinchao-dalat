@@ -41,7 +41,7 @@ import {
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import placesData from "@/data/places.json";
-import BusinessDetailEditor from "@/components/business-detail-editor";
+import { BusinessDetailEditor } from "@/components/business-detail-editor";
 
 interface BusinessRegistration {
   id: string;
@@ -83,6 +83,51 @@ interface BusinessRegistration {
 
 const categories = placesData.categories;
 
+interface BusinessFormData {
+  name: string;
+  categoryId: string;
+  subcategoryId: string;
+  description: string;
+  mainImage: string;
+  galleryImages: string[];
+  services: string[];
+  menuTitle: string;
+  menuItems: { name: string; price: string }[];
+  phone: string;
+  kakaoUrl: string;
+  website: string;
+  address: string;
+  mapUrl: string;
+  latitude?: number;
+  longitude?: number;
+  businessHours: {
+    weekday: string;
+    weekend: string;
+    breakTime: string;
+    holiday: string;
+  };
+  alerts: any[];
+}
+
+const initialFormData: BusinessFormData = {
+  name: "",
+  categoryId: "",
+  subcategoryId: "",
+  description: "",
+  mainImage: "",
+  galleryImages: [],
+  services: [],
+  menuTitle: "메뉴",
+  menuItems: [{ name: "", price: "" }],
+  phone: "",
+  kakaoUrl: "",
+  website: "",
+  address: "",
+  mapUrl: "",
+  businessHours: { weekday: "", weekend: "", breakTime: "", holiday: "" },
+  alerts: [],
+};
+
 export default function BusinessApprovals() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -99,6 +144,7 @@ export default function BusinessApprovals() {
   const [isCreatingNew, setIsCreatingNew] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<BusinessRegistration | null>(null);
+  const [formData, setFormData] = useState<BusinessFormData>(initialFormData);
 
   const { data, isLoading, refetch } = useQuery<{ registrations: BusinessRegistration[]; total: number }>({
     queryKey: ["/api/admin/business-registrations", statusFilter, categoryFilter],
@@ -250,12 +296,38 @@ export default function BusinessApprovals() {
   };
 
   const handleCreateNew = () => {
+    setFormData(initialFormData);
     setIsCreatingNew(true);
     setEditingBusiness(null);
     setEditMode(true);
   };
 
   const handleEdit = (business: BusinessRegistration) => {
+    setFormData({
+      name: business.name,
+      categoryId: business.categoryId,
+      subcategoryId: business.subcategoryId || "",
+      description: business.description || "",
+      mainImage: business.mainImage || "",
+      galleryImages: business.galleryImages || [],
+      services: business.services || [],
+      menuTitle: business.menuTitle || "메뉴",
+      menuItems: business.menuItems?.length ? business.menuItems : [{ name: "", price: "" }],
+      phone: business.phone || "",
+      kakaoUrl: business.kakaoUrl || "",
+      website: business.website || "",
+      address: business.address || "",
+      mapUrl: business.mapUrl || "",
+      latitude: business.latitude,
+      longitude: business.longitude,
+      businessHours: {
+        weekday: business.businessHours?.weekday || "",
+        weekend: business.businessHours?.weekend || "",
+        breakTime: business.businessHours?.breakTime || "",
+        holiday: business.businessHours?.holiday || "",
+      },
+      alerts: business.alerts || [],
+    });
     setIsCreatingNew(false);
     setEditingBusiness(business);
     setEditMode(true);
@@ -266,11 +338,19 @@ export default function BusinessApprovals() {
     setDeleteDialogOpen(true);
   };
 
-  const handleEditorSave = (data: any) => {
+  const handleEditorSave = () => {
+    if (!formData.name || !formData.categoryId) {
+      toast({ title: "필수 정보 누락", description: "업소 이름과 카테고리는 필수입니다.", variant: "destructive", duration: 3000 });
+      return;
+    }
+    
+    const cleanedMenuItems = formData.menuItems.filter(item => item.name.trim() !== "");
+    const dataToSave = { ...formData, menuItems: cleanedMenuItems };
+    
     if (isCreatingNew) {
-      createBusinessMutation.mutate(data);
+      createBusinessMutation.mutate(dataToSave);
     } else if (editingBusiness) {
-      updateBusinessMutation.mutate({ id: editingBusiness.id, data });
+      updateBusinessMutation.mutate({ id: editingBusiness.id, data: dataToSave });
     }
   };
 
@@ -278,6 +358,7 @@ export default function BusinessApprovals() {
     setEditMode(false);
     setEditingBusiness(null);
     setIsCreatingNew(false);
+    setFormData(initialFormData);
   };
 
   const registrations = data?.registrations || [];
@@ -665,28 +746,11 @@ export default function BusinessApprovals() {
       {editMode && (
         <div className="fixed inset-0 z-50 bg-background overflow-y-auto">
           <BusinessDetailEditor
-            initialData={editingBusiness ? {
-              name: editingBusiness.name,
-              categoryId: editingBusiness.categoryId,
-              subcategoryId: editingBusiness.subcategoryId || "",
-              description: editingBusiness.description || "",
-              mainImage: editingBusiness.mainImage || "",
-              galleryImages: editingBusiness.galleryImages || [],
-              services: editingBusiness.services || [],
-              menuTitle: editingBusiness.menuTitle || "메뉴",
-              menuItems: editingBusiness.menuItems?.length ? editingBusiness.menuItems : [{ name: "", price: "" }],
-              phone: editingBusiness.phone || "",
-              kakaoUrl: editingBusiness.kakaoUrl || "",
-              website: editingBusiness.website || "",
-              address: editingBusiness.address || "",
-              mapUrl: editingBusiness.mapUrl || "",
-              latitude: editingBusiness.latitude,
-              longitude: editingBusiness.longitude,
-              businessHours: editingBusiness.businessHours || { weekday: "", weekend: "", breakTime: "", holiday: "" },
-              alerts: editingBusiness.alerts || [],
-            } : undefined}
+            formData={formData}
+            setFormData={setFormData}
             onSave={handleEditorSave}
             onCancel={handleEditorCancel}
+            isEditing={!isCreatingNew}
             isSaving={createBusinessMutation.isPending || updateBusinessMutation.isPending}
           />
         </div>
