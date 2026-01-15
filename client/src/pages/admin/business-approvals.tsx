@@ -363,6 +363,7 @@ export default function BusinessApprovals() {
   const premiumBusinesses = approvedBusinesses.filter(b => b.isPremium);
   const freeBusinesses = approvedBusinesses.filter(b => !b.isPaid);
   const paidBusinesses = approvedBusinesses.filter(b => b.isPaid);
+  const exchangeBusinesses = approvedBusinesses.filter(b => b.categoryId === "exchange");
 
   // Apply search and category filter
   const filterBusinesses = (businesses: BusinessRegistration[]) => {
@@ -694,6 +695,9 @@ export default function BusinessApprovals() {
                 <TabsTrigger value="paid" data-testid="tab-paid">
                   유료입점업소 ({paidBusinesses.length})
                 </TabsTrigger>
+                <TabsTrigger value="exchange" data-testid="tab-exchange">
+                  환전소 ({exchangeBusinesses.length})
+                </TabsTrigger>
               </TabsList>
 
               <div className="space-y-4 mt-4">
@@ -757,6 +761,18 @@ export default function BusinessApprovals() {
                     </div>
                   ) : (
                     <BusinessGrid businesses={paidBusinesses} />
+                  )}
+                </TabsContent>
+
+                <TabsContent value="exchange" className="mt-0">
+                  {isLoading ? (
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                      {[1, 2, 3, 4, 5, 6].map(i => (
+                        <Card key={i} className="aspect-[4/3] animate-pulse bg-gray-200 dark:bg-gray-700" />
+                      ))}
+                    </div>
+                  ) : (
+                    <BusinessGrid businesses={exchangeBusinesses} />
                   )}
                 </TabsContent>
               </div>

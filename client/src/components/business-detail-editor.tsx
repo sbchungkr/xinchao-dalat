@@ -717,83 +717,186 @@ export function BusinessDetailEditor({
             )}
           </div>
 
-          {/* Menu/Price Section */}
-          <div className="mb-5">
-            <div className="flex items-center justify-between mb-3">
-              {editingSection === "menu" ? (
-                <Input
-                  value={formData.menuTitle}
-                  onChange={(e) => setFormData({ ...formData, menuTitle: e.target.value })}
-                  placeholder="메뉴 제목"
-                  className="w-40 text-lg font-bold"
-                  data-testid="input-menu-title"
-                />
-              ) : (
+          {/* Menu/Price Section or Exchange Rate Section */}
+          {formData.categoryId === "exchange" ? (
+            <div className="mb-5">
+              <div className="flex items-center justify-between mb-3">
                 <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                  {formData.menuTitle || "메뉴"}
+                  오늘의 환율
                 </h2>
-              )}
-              <SectionEditButton section="menu" />
-            </div>
-            
-            <div className="bg-[#F8F9FA] dark:bg-white/5 rounded-2xl overflow-hidden">
-              {formData.menuItems.filter(item => item.name || editingSection === "menu").map((item, index) => (
-                <div
-                  key={index}
-                  className={`flex items-center gap-2 px-4 py-3 ${
-                    index < formData.menuItems.length - 1 ? "border-b border-[#E9ECEF] dark:border-white/10" : ""
-                  }`}
-                >
+                <SectionEditButton section="menu" />
+              </div>
+              
+              <div className="bg-[#F8F9FA] dark:bg-white/5 rounded-2xl overflow-hidden">
+                {/* USD to VND */}
+                <div className="flex items-center gap-2 px-4 py-3 border-b border-[#E9ECEF] dark:border-white/10">
                   {editingSection === "menu" ? (
                     <>
+                      <span className="w-24 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">100달러 =</span>
                       <Input
-                        value={item.name}
-                        onChange={(e) => updateMenuItem(index, "name", e.target.value)}
-                        placeholder="메뉴명"
-                        className="flex-1"
-                        data-testid={`input-menu-name-${index}`}
-                      />
-                      <Input
-                        value={item.price}
+                        value={formData.menuItems[0]?.price || ""}
                         onChange={(e) => {
                           const value = e.target.value.replace(/[^0-9]/g, '');
-                          updateMenuItem(index, "price", value ? Number(value).toLocaleString('ko-KR') : '');
+                          const newItems = [...formData.menuItems];
+                          if (!newItems[0]) newItems[0] = { name: "100달러", price: "" };
+                          newItems[0] = { name: "100달러", price: value ? Number(value).toLocaleString('ko-KR') : '' };
+                          setFormData({ ...formData, menuItems: newItems });
                         }}
-                        placeholder="가격"
-                        className="w-32"
-                        data-testid={`input-menu-price-${index}`}
+                        placeholder="동화 금액"
+                        className="flex-1"
+                        data-testid="input-exchange-usd"
                       />
-                      <Button 
-                        size="icon" 
-                        variant="ghost" 
-                        onClick={() => removeMenuItem(index)} 
-                        className="text-red-500"
-                        data-testid={`button-remove-menu-${index}`}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
+                      <span className="text-sm text-[#666]">동</span>
                     </>
                   ) : (
                     <>
-                      <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
+                      <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">100달러</span>
                       <span className="text-sm font-semibold" style={{ color: primaryColor }}>
-                        {formatPrice(item.price)}
+                        = {formData.menuItems[0]?.price ? `${formData.menuItems[0].price} 동` : "-"}
                       </span>
                     </>
                   )}
                 </div>
-              ))}
-              {formData.menuItems.every(item => !item.name) && editingSection !== "menu" && (
-                <div className="px-4 py-3 text-sm text-[#999]">메뉴를 추가하세요</div>
+                
+                {/* KRW to VND */}
+                <div className="flex items-center gap-2 px-4 py-3 border-b border-[#E9ECEF] dark:border-white/10">
+                  {editingSection === "menu" ? (
+                    <>
+                      <span className="w-24 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">5만원 =</span>
+                      <Input
+                        value={formData.menuItems[1]?.price || ""}
+                        onChange={(e) => {
+                          const value = e.target.value.replace(/[^0-9]/g, '');
+                          const newItems = [...formData.menuItems];
+                          if (!newItems[1]) newItems[1] = { name: "5만원", price: "" };
+                          newItems[1] = { name: "5만원", price: value ? Number(value).toLocaleString('ko-KR') : '' };
+                          setFormData({ ...formData, menuItems: newItems });
+                        }}
+                        placeholder="동화 금액"
+                        className="flex-1"
+                        data-testid="input-exchange-krw"
+                      />
+                      <span className="text-sm text-[#666]">동</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">5만원</span>
+                      <span className="text-sm font-semibold" style={{ color: primaryColor }}>
+                        = {formData.menuItems[1]?.price ? `${formData.menuItems[1].price} 동` : "-"}
+                      </span>
+                    </>
+                  )}
+                </div>
+                
+                {/* Bank Transfer */}
+                <div className="flex items-center gap-2 px-4 py-3">
+                  {editingSection === "menu" ? (
+                    <>
+                      <span className="w-24 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">계좌이체 =</span>
+                      <Input
+                        value={formData.menuItems[2]?.price || ""}
+                        onChange={(e) => {
+                          const value = e.target.value.replace(/[^0-9]/g, '');
+                          const newItems = [...formData.menuItems];
+                          if (!newItems[2]) newItems[2] = { name: "계좌이체", price: "" };
+                          newItems[2] = { name: "계좌이체", price: value ? Number(value).toLocaleString('ko-KR') : '' };
+                          setFormData({ ...formData, menuItems: newItems });
+                        }}
+                        placeholder="동화 금액"
+                        className="flex-1"
+                        data-testid="input-exchange-transfer"
+                      />
+                      <span className="text-sm text-[#666]">동</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">계좌이체</span>
+                      <span className="text-sm font-semibold" style={{ color: primaryColor }}>
+                        = {formData.menuItems[2]?.price ? `${formData.menuItems[2].price} 동` : "-"}
+                      </span>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="mb-5">
+              <div className="flex items-center justify-between mb-3">
+                {editingSection === "menu" ? (
+                  <Input
+                    value={formData.menuTitle}
+                    onChange={(e) => setFormData({ ...formData, menuTitle: e.target.value })}
+                    placeholder="메뉴 제목"
+                    className="w-40 text-lg font-bold"
+                    data-testid="input-menu-title"
+                  />
+                ) : (
+                  <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                    {formData.menuTitle || "메뉴"}
+                  </h2>
+                )}
+                <SectionEditButton section="menu" />
+              </div>
+              
+              <div className="bg-[#F8F9FA] dark:bg-white/5 rounded-2xl overflow-hidden">
+                {formData.menuItems.filter(item => item.name || editingSection === "menu").map((item, index) => (
+                  <div
+                    key={index}
+                    className={`flex items-center gap-2 px-4 py-3 ${
+                      index < formData.menuItems.length - 1 ? "border-b border-[#E9ECEF] dark:border-white/10" : ""
+                    }`}
+                  >
+                    {editingSection === "menu" ? (
+                      <>
+                        <Input
+                          value={item.name}
+                          onChange={(e) => updateMenuItem(index, "name", e.target.value)}
+                          placeholder="메뉴명"
+                          className="flex-1"
+                          data-testid={`input-menu-name-${index}`}
+                        />
+                        <Input
+                          value={item.price}
+                          onChange={(e) => {
+                            const value = e.target.value.replace(/[^0-9]/g, '');
+                            updateMenuItem(index, "price", value ? Number(value).toLocaleString('ko-KR') : '');
+                          }}
+                          placeholder="가격"
+                          className="w-32"
+                          data-testid={`input-menu-price-${index}`}
+                        />
+                        <Button 
+                          size="icon" 
+                          variant="ghost" 
+                          onClick={() => removeMenuItem(index)} 
+                          className="text-red-500"
+                          data-testid={`button-remove-menu-${index}`}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
+                        <span className="text-sm font-semibold" style={{ color: primaryColor }}>
+                          {formatPrice(item.price)}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                ))}
+                {formData.menuItems.every(item => !item.name) && editingSection !== "menu" && (
+                  <div className="px-4 py-3 text-sm text-[#999]">메뉴를 추가하세요</div>
+                )}
+              </div>
+              
+              {editingSection === "menu" && (
+                <Button onClick={addMenuItem} variant="outline" size="sm" className="mt-2 w-full" data-testid="button-add-menu">
+                  <Plus className="w-4 h-4 mr-1" /> 메뉴 추가
+                </Button>
               )}
             </div>
-            
-            {editingSection === "menu" && (
-              <Button onClick={addMenuItem} variant="outline" size="sm" className="mt-2 w-full" data-testid="button-add-menu">
-                <Plus className="w-4 h-4 mr-1" /> 메뉴 추가
-              </Button>
-            )}
-          </div>
+          )}
 
           {/* Contact Info Section */}
           <div className="mb-5">
