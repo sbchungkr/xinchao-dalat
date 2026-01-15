@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
   CheckCircle, XCircle, Clock, Eye, Store, ChevronDown, ChevronUp,
-  MapPin, Phone, Globe, MessageCircle, AlertCircle, Star
+  MapPin, Phone, Globe, MessageCircle, AlertCircle, Star, Plus, Pencil, Trash2
 } from "lucide-react";
 import AdminLayout from "./admin-layout";
 import { Card } from "@/components/ui/card";
@@ -22,6 +22,16 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -31,6 +41,7 @@ import {
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import placesData from "@/data/places.json";
+import BusinessDetailEditor from "@/components/business-detail-editor";
 
 interface BusinessRegistration {
   id: string;
@@ -83,6 +94,11 @@ export default function BusinessApprovals() {
   const [rejectDialogOpen, setRejectDialogOpen] = useState(false);
   const [rejectReason, setRejectReason] = useState("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [editMode, setEditMode] = useState(false);
+  const [editingBusiness, setEditingBusiness] = useState<BusinessRegistration | null>(null);
+  const [isCreatingNew, setIsCreatingNew] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<BusinessRegistration | null>(null);
 
   const { data, isLoading, refetch } = useQuery<{ registrations: BusinessRegistration[]; total: number }>({
     queryKey: ["/api/admin/business-registrations", statusFilter, categoryFilter],
@@ -150,7 +166,53 @@ export default function BusinessApprovals() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
-      toast({ title: "업데이트 완료" });
+      toast({ title: "업데이트 완료", duration: 3000 });
+    },
+  });
+
+  const createBusinessMutation = useMutation({
+    mutationFn: async (data: any) => {
+      return apiRequest("POST", "/api/admin/business-registrations", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
+      toast({ title: "업소 등록 완료", description: "새 업소가 등록되었습니다.", duration: 3000 });
+      setEditMode(false);
+      setIsCreatingNew(false);
+      setEditingBusiness(null);
+    },
+    onError: (error: Error) => {
+      toast({ title: "등록 실패", description: error.message, variant: "destructive", duration: 3000 });
+    },
+  });
+
+  const updateBusinessMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: string; data: any }) => {
+      return apiRequest("PATCH", `/api/admin/business-registrations/${id}`, data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
+      toast({ title: "수정 완료", description: "업소 정보가 수정되었습니다.", duration: 3000 });
+      setEditMode(false);
+      setEditingBusiness(null);
+    },
+    onError: (error: Error) => {
+      toast({ title: "수정 실패", description: error.message, variant: "destructive", duration: 3000 });
+    },
+  });
+
+  const deleteBusinessMutation = useMutation({
+    mutationFn: async (id: string) => {
+      return apiRequest("DELETE", `/api/admin/business-registrations/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
+      toast({ title: "삭제 완료", duration: 3000 });
+      setDeleteDialogOpen(false);
+      setDeleteTarget(null);
+    },
+    onError: (error: Error) => {
+      toast({ title: "삭제 실패", description: error.message, variant: "destructive", duration: 3000 });
     },
   });
 
@@ -181,10 +243,41 @@ export default function BusinessApprovals() {
 
   const handleReject = () => {
     if (!selectedBusiness || !rejectReason.trim()) {
-      toast({ title: "거절 사유를 입력해주세요", variant: "destructive" });
+      toast({ title: "거절 사유를 입력해주세요", variant: "destructive", duration: 3000 });
       return;
     }
     rejectMutation.mutate({ id: selectedBusiness.id, reason: rejectReason });
+  };
+
+  const handleCreateNew = () => {
+    setIsCreatingNew(true);
+    setEditingBusiness(null);
+    setEditMode(true);
+  };
+
+  const handleEdit = (business: BusinessRegistration) => {
+    setIsCreatingNew(false);
+    setEditingBusiness(business);
+    setEditMode(true);
+  };
+
+  const handleDelete = (business: BusinessRegistration) => {
+    setDeleteTarget(business);
+    setDeleteDialogOpen(true);
+  };
+
+  const handleEditorSave = (data: any) => {
+    if (isCreatingNew) {
+      createBusinessMutation.mutate(data);
+    } else if (editingBusiness) {
+      updateBusinessMutation.mutate({ id: editingBusiness.id, data });
+    }
+  };
+
+  const handleEditorCancel = () => {
+    setEditMode(false);
+    setEditingBusiness(null);
+    setIsCreatingNew(false);
   };
 
   const registrations = data?.registrations || [];
@@ -202,6 +295,10 @@ export default function BusinessApprovals() {
               )}
             </p>
           </div>
+          <Button onClick={handleCreateNew} data-testid="button-create-business">
+            <Plus className="w-4 h-4 mr-2" />
+            새 업소 등록
+          </Button>
         </div>
 
         <Card className="p-4 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
@@ -298,6 +395,15 @@ export default function BusinessApprovals() {
                       <Eye className="w-4 h-4 mr-1" />
                       상세
                     </Button>
+                    <Button 
+                      size="sm" 
+                      variant="outline"
+                      onClick={() => handleEdit(business)}
+                      data-testid={`button-edit-${business.id}`}
+                    >
+                      <Pencil className="w-4 h-4 mr-1" />
+                      편집
+                    </Button>
                     {business.status === "pending" && (
                       <>
                         <Button 
@@ -331,6 +437,16 @@ export default function BusinessApprovals() {
                         <span className="text-xs">추천</span>
                       </div>
                     )}
+                    <Button 
+                      size="sm" 
+                      variant="ghost"
+                      className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                      onClick={() => handleDelete(business)}
+                      data-testid={`button-delete-${business.id}`}
+                    >
+                      <Trash2 className="w-4 h-4 mr-1" />
+                      삭제
+                    </Button>
                   </div>
                 </div>
 
@@ -524,6 +640,57 @@ export default function BusinessApprovals() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>업소 삭제</AlertDialogTitle>
+            <AlertDialogDescription>
+              "{deleteTarget?.name}" 업소를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel data-testid="button-cancel-delete">취소</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => deleteTarget && deleteBusinessMutation.mutate(deleteTarget.id)}
+              className="bg-red-600 hover:bg-red-700"
+              data-testid="button-confirm-delete"
+            >
+              삭제
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      {editMode && (
+        <div className="fixed inset-0 z-50 bg-background overflow-y-auto">
+          <BusinessDetailEditor
+            initialData={editingBusiness ? {
+              name: editingBusiness.name,
+              categoryId: editingBusiness.categoryId,
+              subcategoryId: editingBusiness.subcategoryId || "",
+              description: editingBusiness.description || "",
+              mainImage: editingBusiness.mainImage || "",
+              galleryImages: editingBusiness.galleryImages || [],
+              services: editingBusiness.services || [],
+              menuTitle: editingBusiness.menuTitle || "메뉴",
+              menuItems: editingBusiness.menuItems?.length ? editingBusiness.menuItems : [{ name: "", price: "" }],
+              phone: editingBusiness.phone || "",
+              kakaoUrl: editingBusiness.kakaoUrl || "",
+              website: editingBusiness.website || "",
+              address: editingBusiness.address || "",
+              mapUrl: editingBusiness.mapUrl || "",
+              latitude: editingBusiness.latitude,
+              longitude: editingBusiness.longitude,
+              businessHours: editingBusiness.businessHours || { weekday: "", weekend: "", breakTime: "", holiday: "" },
+              alerts: editingBusiness.alerts || [],
+            } : undefined}
+            onSave={handleEditorSave}
+            onCancel={handleEditorCancel}
+            isSaving={createBusinessMutation.isPending || updateBusinessMutation.isPending}
+          />
+        </div>
+      )}
     </AdminLayout>
   );
 }
