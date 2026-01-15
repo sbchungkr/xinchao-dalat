@@ -637,7 +637,7 @@ export default function Currency() {
                   className="bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all hover:scale-[0.98] hover:opacity-90"
                   onClick={() => {
                     if (hasBusinessPage) {
-                      navigate(`/business/${EXCHANGE_BUSINESS_IDS[location.id]}`);
+                      navigate(`/places/business-${EXCHANGE_BUSINESS_IDS[location.id]}`);
                     } else {
                       openMap(location.mapUrl);
                     }
