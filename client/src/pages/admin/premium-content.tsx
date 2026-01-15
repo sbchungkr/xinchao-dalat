@@ -674,6 +674,35 @@ export default function AdminPremiumContent() {
                         data-testid={`row-category-${category.id}`}
                       >
                         <div className="flex items-center gap-3">
+                          <span className="text-xl">{category.icon}</span>
+                          <div>
+                            <p className="font-medium text-[#0F172A] dark:text-white">{category.title}</p>
+                            <p className="text-sm text-[#64748B]">{category.section}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Badge className={getCategoryTypeColor(category)}>
+                            {getCategoryTypeLabel(category)}
+                          </Badge>
+                          {category.isSpecialLink && category.linkTo && (
+                            <ExternalLink className="w-4 h-4 text-[#64748B]" />
+                          )}
+                          <Button 
+                            variant="ghost" 
+                            size="icon" 
+                            onClick={(e) => { e.stopPropagation(); handleEditCategory(category); }}
+                            data-testid={`button-edit-category-${category.id}`}
+                          >
+                            <Pencil className="w-4 h-4" />
+                          </Button>
+                          <Button 
+                            variant="ghost" 
+                            size="icon" 
+                            onClick={(e) => { e.stopPropagation(); handleCreateItem(category.id); }}
+                            data-testid={`button-add-item-category-${category.id}`}
+                          >
+                            <Plus className="w-4 h-4" />
+                          </Button>
                           <button className="text-[#64748B]">
                             {expandedCategory === category.id ? (
                               <ChevronUp className="w-4 h-4" />
@@ -681,36 +710,6 @@ export default function AdminPremiumContent() {
                               <ChevronDown className="w-4 h-4" />
                             )}
                           </button>
-                          <span className="text-xl">{category.icon}</span>
-                          <div>
-                            <p className="font-medium text-[#0F172A] dark:text-white">{category.title}</p>
-                            <p className="text-sm text-[#64748B]">{category.section}</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <Badge className={getCategoryTypeColor(category)}>
-                            {getCategoryTypeLabel(category)}
-                          </Badge>
-                          {category.isSpecialLink && category.linkTo && (
-                            <ExternalLink className="w-4 h-4 text-[#64748B]" />
-                          )}
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
-                              <Button variant="ghost" size="icon" data-testid={`button-category-menu-${category.id}`}>
-                                <MoreVertical className="w-4 h-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                              <DropdownMenuItem onClick={(e) => { e.stopPropagation(); handleEditCategory(category); }}>
-                                <Pencil className="w-4 h-4 mr-2" />
-                                수정
-                              </DropdownMenuItem>
-                              <DropdownMenuItem onClick={(e) => { e.stopPropagation(); handleCreateItem(category.id); }}>
-                                <Plus className="w-4 h-4 mr-2" />
-                                항목 추가
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
                         </div>
                       </div>
                       
@@ -966,7 +965,6 @@ export default function AdminPremiumContent() {
                       <tr>
                         <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">아이콘</th>
                         <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">이름</th>
-                        <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">ID</th>
                         <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">순서</th>
                         <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">상태</th>
                       </tr>
@@ -980,7 +978,6 @@ export default function AdminPremiumContent() {
                         >
                           <td className="px-6 py-4 text-2xl">{filter.icon}</td>
                           <td className="px-6 py-4 font-medium text-[#0F172A] dark:text-white">{filter.name}</td>
-                          <td className="px-6 py-4 text-sm text-[#64748B]">{filter.id}</td>
                           <td className="px-6 py-4 text-sm text-[#64748B]">{filter.order}</td>
                           <td className="px-6 py-4">
                             <Badge variant={filter.isActive ? "default" : "secondary"}>
