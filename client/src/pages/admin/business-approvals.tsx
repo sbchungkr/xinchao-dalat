@@ -361,7 +361,8 @@ export default function BusinessApprovals() {
   // Include businesses with status "approved" or null/undefined (legacy data)
   const pendingBusinesses = allBusinesses.filter(b => b.status === "pending");
   const approvedBusinesses = allBusinesses.filter(b => b.status !== "pending" && b.status !== "rejected");
-  const featuredBusinesses = approvedBusinesses.filter(b => b.isFeatured);
+  // 메인화면 노출업소: 환전소를 제외한 모든 업소
+  const featuredBusinesses = approvedBusinesses.filter(b => b.categoryId !== "exchange");
   const premiumBusinesses = approvedBusinesses.filter(b => b.isPremium);
   const freeBusinesses = approvedBusinesses.filter(b => !b.isPaid);
   const paidBusinesses = approvedBusinesses.filter(b => b.isPaid);
@@ -430,9 +431,11 @@ export default function BusinessApprovals() {
               <Badge className="bg-red-600">비활성화</Badge>
             </div>
           )}
-          <div className="absolute top-2 right-2 flex gap-1 pointer-events-none">
+          <div className="absolute top-2 left-2 flex gap-1 pointer-events-none">
             {business.isPaid && (
-              <Badge className="bg-blue-600 text-white text-xs">유료</Badge>
+              <div className="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center">
+                <span className="text-white text-xs font-bold">유</span>
+              </div>
             )}
           </div>
         </div>
@@ -441,11 +444,11 @@ export default function BusinessApprovals() {
           <h3 className="font-semibold text-sm text-[#0F172A] dark:text-white truncate">{business.name}</h3>
           <p className="text-xs text-[#64748B] truncate">{getCategoryName(business.categoryId)}</p>
           
-          <div className="flex items-center gap-2 mt-3">
+          <div className="flex items-center gap-1.5 mt-3">
             <Button
               size="icon"
               variant={business.isPremium ? "default" : "ghost"}
-              className={`toggle-elevate ${business.isPremium ? "toggle-elevated bg-amber-500" : ""}`}
+              className={`toggle-elevate w-8 h-8 ${business.isPremium ? "toggle-elevated bg-amber-500" : ""}`}
               onClick={() => togglePremiumMutation.mutate({ id: business.id, isPremium: !business.isPremium })}
               title={business.isPremium ? "프리미엄 해제" : "프리미엄 설정"}
               data-testid={`button-premium-${business.id}`}
@@ -455,7 +458,7 @@ export default function BusinessApprovals() {
             <Button
               size="sm"
               variant={business.isPaid ? "default" : "outline"}
-              className={business.isPaid ? "bg-blue-600 hover:bg-blue-700" : ""}
+              className={`px-2 h-8 text-xs ${business.isPaid ? "bg-blue-600 hover:bg-blue-700" : ""}`}
               onClick={() => togglePaidMutation.mutate({ id: business.id, isPaid: !business.isPaid })}
               data-testid={`button-paid-${business.id}`}
             >
