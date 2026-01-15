@@ -4,7 +4,7 @@ import {
   CheckCircle, XCircle, Clock, Eye, Store, Search, ArrowUpDown,
   MapPin, Phone, Globe, MessageCircle, AlertCircle, Star, Plus, Pencil, 
   Power, PowerOff, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart,
-  Building, Hotel, Flag, Gift, Car, Briefcase
+  Building, Hotel, Flag, Gift, Car, Briefcase, DollarSign
 } from "lucide-react";
 import AdminLayout from "./admin-layout";
 import { Card } from "@/components/ui/card";
@@ -151,7 +151,7 @@ export default function BusinessApprovals() {
   const queryClient = useQueryClient();
   
   const [mainTab, setMainTab] = useState("businesses");
-  const [businessTab, setBusinessTab] = useState("featured");
+  const [businessTab, setBusinessTab] = useState("all");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("name");
@@ -225,6 +225,16 @@ export default function BusinessApprovals() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
       toast({ title: "상태 변경 완료", duration: 2000 });
+    },
+  });
+
+  const togglePaidMutation = useMutation({
+    mutationFn: async ({ id, isPaid }: { id: string; isPaid: boolean }) => {
+      return apiRequest("PATCH", `/api/admin/business-registrations/${id}`, { isPaid });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
+      toast({ title: "입점 유형 변경 완료", duration: 2000 });
     },
   });
 
@@ -350,6 +360,8 @@ export default function BusinessApprovals() {
   const approvedBusinesses = allBusinesses.filter(b => b.status === "approved");
   const featuredBusinesses = approvedBusinesses.filter(b => b.isFeatured);
   const premiumBusinesses = approvedBusinesses.filter(b => b.isPremium);
+  const freeBusinesses = approvedBusinesses.filter(b => !b.isPaid);
+  const paidBusinesses = approvedBusinesses.filter(b => b.isPaid);
 
   // Apply search and category filter
   const filterBusinesses = (businesses: BusinessRegistration[]) => {
@@ -411,11 +423,8 @@ export default function BusinessApprovals() {
             </div>
           )}
           <div className="absolute top-2 right-2 flex gap-1">
-            {business.isFeatured && (
-              <Badge className="bg-purple-600 text-white text-xs">추천</Badge>
-            )}
-            {business.isPremium && (
-              <Badge className="bg-amber-500 text-white text-xs">프리미엄</Badge>
+            {business.isPaid && (
+              <Badge className="bg-blue-600 text-white text-xs">유료</Badge>
             )}
           </div>
         </div>
@@ -454,6 +463,16 @@ export default function BusinessApprovals() {
               data-testid={`button-premium-${business.id}`}
             >
               <Sparkles className="w-4 h-4" />
+            </Button>
+            <Button
+              size="icon"
+              variant={business.isPaid ? "default" : "ghost"}
+              className={`toggle-elevate ${business.isPaid ? "toggle-elevated bg-blue-600" : ""}`}
+              onClick={() => togglePaidMutation.mutate({ id: business.id, isPaid: !business.isPaid })}
+              title={business.isPaid ? "무료 전환" : "유료 전환"}
+              data-testid={`button-paid-${business.id}`}
+            >
+              <DollarSign className="w-4 h-4" />
             </Button>
             <Button
               size="icon"
@@ -658,15 +677,21 @@ export default function BusinessApprovals() {
 
           <TabsContent value="businesses" className="space-y-4">
             <Tabs value={businessTab} onValueChange={setBusinessTab}>
-              <TabsList>
-                <TabsTrigger value="featured" data-testid="tab-featured">
-                  추천업소 ({featuredBusinesses.length})
-                </TabsTrigger>
-                <TabsTrigger value="premium" data-testid="tab-premium">
-                  프리미엄업소 ({premiumBusinesses.length})
-                </TabsTrigger>
+              <TabsList className="flex-wrap">
                 <TabsTrigger value="all" data-testid="tab-all-businesses">
                   전체 ({approvedBusinesses.length})
+                </TabsTrigger>
+                <TabsTrigger value="featured" data-testid="tab-featured">
+                  메인화면 노출업소 ({featuredBusinesses.length})
+                </TabsTrigger>
+                <TabsTrigger value="premium" data-testid="tab-premium">
+                  프리미엄화면 노출업소 ({premiumBusinesses.length})
+                </TabsTrigger>
+                <TabsTrigger value="free" data-testid="tab-free">
+                  무료입점업소 ({freeBusinesses.length})
+                </TabsTrigger>
+                <TabsTrigger value="paid" data-testid="tab-paid">
+                  유료입점업소 ({paidBusinesses.length})
                 </TabsTrigger>
               </TabsList>
 
@@ -674,6 +699,18 @@ export default function BusinessApprovals() {
                 <CategoryIconFilter />
                 <SearchSortBar />
                 
+                <TabsContent value="all" className="mt-0">
+                  {isLoading ? (
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                      {[1, 2, 3, 4, 5, 6].map(i => (
+                        <Card key={i} className="aspect-[4/3] animate-pulse bg-gray-200 dark:bg-gray-700" />
+                      ))}
+                    </div>
+                  ) : (
+                    <BusinessGrid businesses={approvedBusinesses} />
+                  )}
+                </TabsContent>
+
                 <TabsContent value="featured" className="mt-0">
                   {isLoading ? (
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -698,7 +735,7 @@ export default function BusinessApprovals() {
                   )}
                 </TabsContent>
 
-                <TabsContent value="all" className="mt-0">
+                <TabsContent value="free" className="mt-0">
                   {isLoading ? (
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                       {[1, 2, 3, 4, 5, 6].map(i => (
@@ -706,7 +743,19 @@ export default function BusinessApprovals() {
                       ))}
                     </div>
                   ) : (
-                    <BusinessGrid businesses={approvedBusinesses} />
+                    <BusinessGrid businesses={freeBusinesses} />
+                  )}
+                </TabsContent>
+
+                <TabsContent value="paid" className="mt-0">
+                  {isLoading ? (
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                      {[1, 2, 3, 4, 5, 6].map(i => (
+                        <Card key={i} className="aspect-[4/3] animate-pulse bg-gray-200 dark:bg-gray-700" />
+                      ))}
+                    </div>
+                  ) : (
+                    <BusinessGrid businesses={paidBusinesses} />
                   )}
                 </TabsContent>
               </div>
