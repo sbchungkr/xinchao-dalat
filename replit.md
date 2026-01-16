@@ -44,12 +44,31 @@ shared/
 ```
 
 ## API 엔드포인트
+
+### 카테고리 API
+- `GET /api/categories` - 계층 구조 카테고리 목록 (exchange 제외)
+- `GET /api/categories/:id` - 특정 카테고리 상세 및 하위 카테고리
+- `GET /api/admin/categories` - 관리자용 전체 카테고리 목록 (인증 필요)
+- `POST /api/admin/categories` - 카테고리 생성 (인증 필요)
+- `PATCH /api/admin/categories/:id` - 카테고리 수정 (인증 필요)
+- `DELETE /api/admin/categories/:id` - 카테고리 삭제 (인증 필요)
+
+### 비즈니스 API
+- `GET /api/businesses` - 승인된 비즈니스 목록
+- `GET /api/businesses/:id` - 특정 비즈니스 상세
+
+### 콘텐츠 API
 - `GET /api/destinations` - 모든 관광지 목록
 - `GET /api/destinations/:id` - 특정 관광지 상세
 - `GET /api/restaurants` - 모든 맛집 목록
 - `GET /api/restaurants/:id` - 특정 맛집 상세
 - `GET /api/accommodations` - 모든 숙박 시설 목록
 - `GET /api/accommodations/:id` - 특정 숙박 시설 상세
+
+## 데이터베이스 구조
+- **categories**: 3단계 계층 구조 (상위 > 하위 > 세부)
+  - 총 96개 카테고리: 19개 상위, 66개 하위, 11개 한식당 세부 카테고리
+  - exchange 카테고리는 공개 API에서 제외됨
 
 ## 주요 기능
 1. **홈페이지**: 히어로 섹션, 카테고리 탐색, 추천 명소/맛집/숙박
