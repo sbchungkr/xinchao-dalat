@@ -176,6 +176,9 @@ export default function BusinessApprovals() {
   const [newCategoryName, setNewCategoryName] = useState("");
   const [newCategoryId, setNewCategoryId] = useState("");
   const [editingCategory, setEditingCategory] = useState<any>(null);
+  const [addingSubcategoryTo, setAddingSubcategoryTo] = useState<string | null>(null);
+  const [newSubcategoryId, setNewSubcategoryId] = useState("");
+  const [newSubcategoryName, setNewSubcategoryName] = useState("");
 
   // Fetch all businesses from database only
   const { data, isLoading, refetch } = useQuery<{ registrations: BusinessRegistration[]; total: number }>({
@@ -1106,6 +1109,19 @@ export default function BusinessApprovals() {
                       <Button
                         size="sm"
                         variant="ghost"
+                        onClick={() => {
+                          setAddingSubcategoryTo(parentCat.id);
+                          setNewSubcategoryId("");
+                          setNewSubcategoryName("");
+                        }}
+                        title="서브카테고리 추가"
+                        data-testid={`button-add-subcategory-${parentCat.id}`}
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
                         onClick={() => setEditingCategory({ id: parentCat.id, name: parentCat.name })}
                         data-testid={`button-edit-category-${parentCat.id}`}
                       >
@@ -1127,6 +1143,55 @@ export default function BusinessApprovals() {
                     </>
                   )}
                 </div>
+                {/* Add Subcategory Input */}
+                {addingSubcategoryTo === parentCat.id && (
+                  <div className="flex items-center gap-2 p-2 pl-6 border-t bg-blue-50 dark:bg-blue-900/20">
+                    <Input
+                      placeholder="서브카테고리 ID (영문)"
+                      value={newSubcategoryId}
+                      onChange={(e) => setNewSubcategoryId(e.target.value)}
+                      className="flex-1"
+                      data-testid="input-subcategory-id"
+                    />
+                    <Input
+                      placeholder="서브카테고리 이름 (한글)"
+                      value={newSubcategoryName}
+                      onChange={(e) => setNewSubcategoryName(e.target.value)}
+                      className="flex-1"
+                      data-testid="input-subcategory-name"
+                    />
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        if (newSubcategoryId && newSubcategoryName) {
+                          const idPrefix = categoryOriginTab === "vietnamese" ? "vn-" : "";
+                          createCategoryMutation.mutate({
+                            id: idPrefix + newSubcategoryId,
+                            name: newSubcategoryName,
+                            parentId: parentCat.id,
+                            level: 2,
+                            businessOrigin: categoryOriginTab
+                          });
+                          setAddingSubcategoryTo(null);
+                          setNewSubcategoryId("");
+                          setNewSubcategoryName("");
+                        }
+                      }}
+                      disabled={!newSubcategoryId || !newSubcategoryName || createCategoryMutation.isPending}
+                      data-testid="button-save-subcategory"
+                    >
+                      추가
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setAddingSubcategoryTo(null)}
+                      data-testid="button-cancel-subcategory"
+                    >
+                      취소
+                    </Button>
+                  </div>
+                )}
                 {/* Level 2 Subcategories */}
                 {categoriesData?.categories?.filter(c => c.level === 2 && c.parentId === parentCat.id).map((subCat) => (
                   <div key={subCat.id} className="flex items-center gap-2 p-2 pl-6 border-t bg-white dark:bg-gray-800">
