@@ -4,7 +4,7 @@ import {
   CheckCircle, XCircle, Clock, Eye, Store, Search, ArrowUpDown,
   MapPin, Phone, Globe, MessageCircle, AlertCircle, Star, Plus, Pencil, 
   Power, PowerOff, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart,
-  Building, Hotel, Flag, Gift, Car, Briefcase, DollarSign, Coins
+  Building, Hotel, Flag, Gift, Car, Briefcase, DollarSign, Coins, Trash2
 } from "lucide-react";
 import AdminLayout from "./admin-layout";
 import { Card } from "@/components/ui/card";
@@ -169,6 +169,8 @@ export default function BusinessApprovals() {
   const [editingBusiness, setEditingBusiness] = useState<BusinessRegistration | null>(null);
   const [isCreatingNew, setIsCreatingNew] = useState(false);
   const [formData, setFormData] = useState<BusinessFormData>(initialFormData);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [businessToDelete, setBusinessToDelete] = useState<BusinessRegistration | null>(null);
 
   // Fetch all businesses from database only
   const { data, isLoading, refetch } = useQuery<{ registrations: BusinessRegistration[]; total: number }>({
@@ -275,6 +277,21 @@ export default function BusinessApprovals() {
     },
   });
 
+  const deleteBusinessMutation = useMutation({
+    mutationFn: async (id: string) => {
+      return apiRequest("DELETE", `/api/admin/business-registrations/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
+      toast({ title: "삭제 완료", description: "업소가 삭제되었습니다.", duration: 3000 });
+      setDeleteDialogOpen(false);
+      setBusinessToDelete(null);
+    },
+    onError: (error: Error) => {
+      toast({ title: "삭제 실패", description: error.message, variant: "destructive", duration: 3000 });
+    },
+  });
+
   const getCategoryName = (categoryId: string) => {
     const cat = categories.find(c => c.id === categoryId);
     return cat?.name || categoryId;
@@ -300,6 +317,17 @@ export default function BusinessApprovals() {
     setEditingBusiness(null);
     setFormData(initialFormData);
     setEditMode(true);
+  };
+
+  const handleDeleteClick = (business: BusinessRegistration) => {
+    setBusinessToDelete(business);
+    setDeleteDialogOpen(true);
+  };
+
+  const confirmDelete = () => {
+    if (businessToDelete) {
+      deleteBusinessMutation.mutate(businessToDelete.id);
+    }
   };
 
   const handleEdit = (business: BusinessRegistration) => {
@@ -478,6 +506,16 @@ export default function BusinessApprovals() {
               data-testid={`button-paid-${business.id}`}
             >
               {business.isPaid ? "유료" : "무료"}
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              className="h-6 w-6 p-0 border-0 text-red-500 hover:text-red-700 hover:bg-red-100"
+              onClick={() => handleDeleteClick(business)}
+              title="업소 삭제"
+              data-testid={`button-delete-${business.id}`}
+            >
+              <Trash2 className="w-3.5 h-3.5" />
             </Button>
             <div className="flex-1" />
             <Switch
@@ -859,6 +897,30 @@ export default function BusinessApprovals() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Delete Confirmation Dialog */}
+      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>업소 삭제</AlertDialogTitle>
+            <AlertDialogDescription>
+              "{businessToDelete?.name}" 업소를 삭제하시겠습니까?
+              <br />
+              삭제된 업소는 복구할 수 없습니다.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel data-testid="button-cancel-delete">취소</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={confirmDelete}
+              className="bg-red-500 hover:bg-red-600"
+              data-testid="button-confirm-delete"
+            >
+              {deleteBusinessMutation.isPending ? "삭제 중..." : "삭제"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* Edit Mode */}
       {editMode && (
