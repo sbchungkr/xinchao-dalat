@@ -1056,8 +1056,8 @@ export default function Places() {
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader 
-        title="BEST 추천업소"
-        subtitle={expandedCategory && currentCategory ? `${getPlacesCount()}곳` : `${categories.length}개 카테고리`}
+        title="다낭 핫플레이스"
+        subtitle={expandedCategory && currentCategory ? `${currentCategory.name} ${getPlacesCount()}곳` : `${categories.length}개 카테고리`}
         icon={Building2}
         onBack={expandedCategory ? handleBackPress : undefined}
       />
