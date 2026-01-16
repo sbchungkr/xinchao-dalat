@@ -835,7 +835,7 @@ export default function Places() {
               setSelectedSubcategory("전체");
               setSelectedSubSubcategory("전체");
             }}
-            className="flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-1.5"
+            className="flex-1 py-3 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
             style={{
               backgroundColor: businessOriginTab === "korean" ? primaryColor : 'transparent',
               color: businessOriginTab === "korean" ? '#FFFFFF' : '#666666',
@@ -852,7 +852,7 @@ export default function Places() {
               setSelectedSubcategory("전체");
               setSelectedSubSubcategory("전체");
             }}
-            className="flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-1.5"
+            className="flex-1 py-3 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
             style={{
               backgroundColor: businessOriginTab === "vietnamese" ? primaryColor : 'transparent',
               color: businessOriginTab === "vietnamese" ? '#FFFFFF' : '#666666',
