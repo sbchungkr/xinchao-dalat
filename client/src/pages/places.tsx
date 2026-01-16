@@ -1044,7 +1044,10 @@ export default function Places() {
   };
 
   const getTotalPlacesCount = () => {
-    return places.length + koreanRestaurants.length;
+    // Count only database businesses (non-exchange) to match admin dashboard
+    const registrations = approvedBusinesses?.businesses || [];
+    const nonExchangeBusinessCount = registrations.filter((b: any) => b.categoryId !== "exchange").length;
+    return nonExchangeBusinessCount;
   };
 
   const handleBackPress = () => {
