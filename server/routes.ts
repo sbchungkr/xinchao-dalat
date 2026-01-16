@@ -1368,7 +1368,18 @@ export async function registerRoutes(
   // Admin: Get all categories (flat list for management)
   app.get("/api/admin/categories", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
     try {
-      const allCategories = await db.select().from(categories).orderBy(asc(categories.level), asc(categories.sortOrder));
+      const origin = req.query.origin as string;
+      
+      // Filter by origin if specified, otherwise return all
+      let allCategories;
+      if (origin) {
+        allCategories = await db.select().from(categories)
+          .where(eq(categories.businessOrigin, origin))
+          .orderBy(asc(categories.level), asc(categories.sortOrder));
+      } else {
+        allCategories = await db.select().from(categories)
+          .orderBy(asc(categories.level), asc(categories.sortOrder));
+      }
       res.json({ categories: allCategories, total: allCategories.length });
     } catch (error) {
       console.error("Failed to fetch categories:", error);
@@ -1379,7 +1390,7 @@ export async function registerRoutes(
   // Admin: Create category
   app.post("/api/admin/categories", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
     try {
-      const { id, name, icon, parentId, level, sortOrder, isActive } = req.body;
+      const { id, name, icon, parentId, level, sortOrder, isActive, businessOrigin } = req.body;
       
       if (!id || !name) {
         return res.status(400).json({ error: "ID and name are required" });
@@ -1399,6 +1410,7 @@ export async function registerRoutes(
         level: level || (parentId ? 2 : 1),
         sortOrder: sortOrder || 0,
         isActive: isActive !== false,
+        businessOrigin: businessOrigin || "korean",
       }).returning();
       
       res.json({ success: true, category: newCategory });
@@ -2620,11 +2632,15 @@ export async function registerRoutes(
   // Get all categories in hierarchical structure
   app.get("/api/categories", async (req, res) => {
     try {
-      // Exclude exchange category and any inactive categories
+      const origin = (req.query.origin as string) || "korean";
+      
+      // Filter by businessOrigin, exclude exchange category and inactive
       const allCategories = await db.select().from(categories)
         .where(and(
           eq(categories.isActive, true),
-          ne(categories.id, "exchange")
+          eq(categories.businessOrigin, origin),
+          ne(categories.id, "exchange"),
+          ne(categories.id, "vn-exchange")
         ))
         .orderBy(asc(categories.level), asc(categories.sortOrder));
       
