@@ -1,12 +1,22 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid } from "lucide-react";
+import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
-import placesData from "@/data/places.json";
 import karaokeImage from "@assets/karaoke_1768330394110.webp";
 import motorbikeImage from "@assets/bike_1768330406250.jpg";
 import rentcarImage from "@assets/generated_images/white_suv_driving_in_city.png";
+
+interface DBCategory {
+  id: string;
+  name: string;
+  icon: string | null;
+  parentId: string | null;
+  level: number;
+  sortOrder: number;
+  isActive: boolean;
+  children?: DBCategory[];
+}
 
 interface Category {
   id: string;
@@ -20,6 +30,7 @@ interface Subcategory {
   name: string;
   hasSubcategories?: boolean;
   subSubcategories?: string[];
+  children?: DBCategory[];
 }
 
 interface PlaceAlert {
@@ -139,6 +150,7 @@ const CATEGORY_ICONS: Record<string, any> = {
   "Bike": Bike,
   "Music": Music,
   "Car": Car,
+  "Coins": Coins,
 };
 
 const SAMPLE_IMAGES: Record<string, string> = {
@@ -167,18 +179,41 @@ export default function Places() {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>("전체");
+  const [selectedSubSubcategory, setSelectedSubSubcategory] = useState<string>("전체");
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const [lightboxImages, setLightboxImages] = useState<string[]>([]);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const categories = (placesData.categories as Category[]).filter(c => c.id !== "exchange");
+  // Fetch categories from API
+  const { data: categoriesData, isLoading: categoriesLoading } = useQuery<{ categories: DBCategory[]; flat: DBCategory[]; total: number }>({
+    queryKey: ["/api/categories"],
+    staleTime: 1000 * 60 * 30, // 30 minutes
+  });
+
+  // Transform DB categories to the expected format
+  // Note: exchange is already excluded server-side from /api/categories
+  const categories: Category[] = useMemo(() => {
+    if (!categoriesData?.categories) return [];
+    
+    return categoriesData.categories.map(cat => ({
+      id: cat.id,
+      name: cat.name,
+      icon: cat.icon || "Building2",
+      subcategories: (cat.children || []).map(sub => ({
+        id: sub.id, // Use full ID instead of stripping prefix for reliability
+        name: sub.name,
+        hasSubcategories: (sub.children?.length || 0) > 0,
+        subSubcategories: sub.children?.map(subsub => subsub.name) || [],
+        children: sub.children,
+      })),
+    }));
+  }, [categoriesData]);
 
   // Fetch approved business registrations from API
   const { data: approvedBusinesses } = useQuery<{ businesses: any[]; total: number }>({
-    queryKey: ["/api/businesses", { limit: 500 }],
-    queryFn: () => fetch("/api/businesses?limit=500").then(res => res.json()),
+    queryKey: ["/api/businesses?limit=500"],
     staleTime: 1000 * 60 * 5, // 5 minutes
   });
 

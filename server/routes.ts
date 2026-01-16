@@ -4,8 +4,8 @@ import { storage } from "./storage";
 import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide } from "@shared/schema";
-import { eq, asc, desc } from "drizzle-orm";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory } from "@shared/schema";
+import { eq, asc, desc, ne, and } from "drizzle-orm";
 import { 
   authMiddleware, 
   requireAuth, 
@@ -1361,6 +1361,108 @@ export async function registerRoutes(
     }
   });
 
+  // ============================================
+  // Admin: Category Management
+  // ============================================
+
+  // Admin: Get all categories (flat list for management)
+  app.get("/api/admin/categories", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const allCategories = await db.select().from(categories).orderBy(asc(categories.level), asc(categories.sortOrder));
+      res.json({ categories: allCategories, total: allCategories.length });
+    } catch (error) {
+      console.error("Failed to fetch categories:", error);
+      res.status(500).json({ error: "Failed to fetch categories" });
+    }
+  });
+
+  // Admin: Create category
+  app.post("/api/admin/categories", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { id, name, icon, parentId, level, sortOrder, isActive } = req.body;
+      
+      if (!id || !name) {
+        return res.status(400).json({ error: "ID and name are required" });
+      }
+      
+      // Check if category already exists
+      const [existing] = await db.select().from(categories).where(eq(categories.id, id));
+      if (existing) {
+        return res.status(400).json({ error: "Category with this ID already exists" });
+      }
+      
+      const [newCategory] = await db.insert(categories).values({
+        id,
+        name,
+        icon: icon || null,
+        parentId: parentId || null,
+        level: level || (parentId ? 2 : 1),
+        sortOrder: sortOrder || 0,
+        isActive: isActive !== false,
+      }).returning();
+      
+      res.json({ success: true, category: newCategory });
+    } catch (error) {
+      console.error("Failed to create category:", error);
+      res.status(500).json({ error: "Failed to create category" });
+    }
+  });
+
+  // Admin: Update category
+  app.patch("/api/admin/categories/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { id } = req.params;
+      const { name, icon, parentId, level, sortOrder, isActive } = req.body;
+      
+      const [existing] = await db.select().from(categories).where(eq(categories.id, id));
+      if (!existing) {
+        return res.status(404).json({ error: "Category not found" });
+      }
+      
+      const updateData: any = { updatedAt: new Date() };
+      if (name !== undefined) updateData.name = name;
+      if (icon !== undefined) updateData.icon = icon;
+      if (parentId !== undefined) updateData.parentId = parentId;
+      if (level !== undefined) updateData.level = level;
+      if (sortOrder !== undefined) updateData.sortOrder = sortOrder;
+      if (isActive !== undefined) updateData.isActive = isActive;
+      
+      const [updated] = await db.update(categories)
+        .set(updateData)
+        .where(eq(categories.id, id))
+        .returning();
+      
+      res.json({ success: true, category: updated });
+    } catch (error) {
+      console.error("Failed to update category:", error);
+      res.status(500).json({ error: "Failed to update category" });
+    }
+  });
+
+  // Admin: Delete category
+  app.delete("/api/admin/categories/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { id } = req.params;
+      
+      // Check if category has children
+      const children = await db.select().from(categories).where(eq(categories.parentId, id));
+      if (children.length > 0) {
+        return res.status(400).json({ error: "Cannot delete category with subcategories. Delete subcategories first." });
+      }
+      
+      const [deleted] = await db.delete(categories).where(eq(categories.id, id)).returning();
+      
+      if (!deleted) {
+        return res.status(404).json({ error: "Category not found" });
+      }
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete category:", error);
+      res.status(500).json({ error: "Failed to delete category" });
+    }
+  });
+
   // Admin: Get content (destinations, restaurants, accommodations)
   app.get("/api/admin/content", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
     try {
@@ -2508,6 +2610,71 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Failed to fetch all places:", error);
       res.status(500).json({ error: "Failed to fetch all places" });
+    }
+  });
+
+  // ============================================
+  // Categories API (Public)
+  // ============================================
+
+  // Get all categories in hierarchical structure
+  app.get("/api/categories", async (req, res) => {
+    try {
+      // Exclude exchange category and any inactive categories
+      const allCategories = await db.select().from(categories)
+        .where(and(
+          eq(categories.isActive, true),
+          ne(categories.id, "exchange")
+        ))
+        .orderBy(asc(categories.level), asc(categories.sortOrder));
+      
+      // Build hierarchical structure
+      const categoryMap = new Map<string, Category & { children?: Category[] }>();
+      const rootCategories: (Category & { children?: Category[] })[] = [];
+      
+      // First pass: create map of all categories
+      for (const cat of allCategories) {
+        categoryMap.set(cat.id, { ...cat, children: [] });
+      }
+      
+      // Second pass: build hierarchy
+      for (const cat of allCategories) {
+        const categoryWithChildren = categoryMap.get(cat.id)!;
+        if (cat.parentId && categoryMap.has(cat.parentId)) {
+          const parent = categoryMap.get(cat.parentId)!;
+          parent.children = parent.children || [];
+          parent.children.push(categoryWithChildren);
+        } else if (!cat.parentId) {
+          rootCategories.push(categoryWithChildren);
+        }
+      }
+      
+      res.json({
+        categories: rootCategories,
+        flat: allCategories,
+        total: allCategories.length,
+      });
+    } catch (error) {
+      console.error("Failed to fetch categories:", error);
+      res.status(500).json({ error: "Failed to fetch categories" });
+    }
+  });
+
+  // Get single category with its children
+  app.get("/api/categories/:id", async (req, res) => {
+    try {
+      const [category] = await db.select().from(categories).where(eq(categories.id, req.params.id));
+      if (!category) {
+        return res.status(404).json({ error: "Category not found" });
+      }
+      
+      // Get children
+      const children = await db.select().from(categories).where(eq(categories.parentId, req.params.id)).orderBy(asc(categories.sortOrder));
+      
+      res.json({ ...category, children });
+    } catch (error) {
+      console.error("Failed to fetch category:", error);
+      res.status(500).json({ error: "Failed to fetch category" });
     }
   });
 

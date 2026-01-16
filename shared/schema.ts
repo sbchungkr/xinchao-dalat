@@ -551,3 +551,24 @@ export const businessClaims = pgTable("business_claims", {
 });
 
 export type BusinessClaim = typeof businessClaims.$inferSelect;
+
+// Categories Table - 카테고리 관리 (places.json 대체)
+export const categories = pgTable("categories", {
+  id: varchar("id", { length: 50 }).primaryKey(), // massage, restaurant, korean, baekban 등
+  name: text("name").notNull(), // 마사지&네일샵, 식당, 한식당, 백반 등
+  icon: text("icon"), // Sparkles, Utensils 등 (Lucide 아이콘 이름)
+  parentId: varchar("parent_id", { length: 50 }), // 부모 카테고리 ID (최상위면 null)
+  level: integer("level").notNull().default(1), // 1: 최상위, 2: 서브, 3: 서브서브
+  sortOrder: integer("sort_order").default(0), // 정렬 순서
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertCategorySchema = createInsertSchema(categories).omit({
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertCategory = z.infer<typeof insertCategorySchema>;
+export type Category = typeof categories.$inferSelect;
