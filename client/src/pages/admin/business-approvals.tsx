@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
   CheckCircle, XCircle, Clock, Eye, Store, Search, ArrowUpDown,
@@ -86,7 +86,7 @@ interface BusinessRegistration {
   approvedBy?: string;
 }
 
-const categories = placesData.categories;
+// Categories will be fetched from API instead of hardcoded data
 
 const categoryIcons: Record<string, any> = {
   massage: Sparkles,
@@ -185,11 +185,25 @@ export default function BusinessApprovals() {
     queryKey: ["/api/admin/business-registrations/pending-count"],
   });
 
-  // Fetch categories for management
+  // Fetch categories for management and display (always enabled)
   const { data: categoriesData, refetch: refetchCategories } = useQuery<{ categories: any[] }>({
     queryKey: ["/api/admin/categories"],
-    enabled: categoryDialogOpen,
   });
+
+  // Transform DB categories to the format needed for CategoryIconFilter
+  const categories = useMemo(() => {
+    if (!categoriesData?.categories) return [];
+    return categoriesData.categories
+      .filter(cat => cat.level === 1)
+      .map(cat => ({
+        id: cat.id,
+        name: cat.name,
+        icon: cat.icon || "Store",
+        subcategories: categoriesData.categories
+          .filter(sub => sub.level === 2 && sub.parentId === cat.id)
+          .map(sub => ({ id: sub.id, name: sub.name }))
+      }));
+  }, [categoriesData]);
 
   const createCategoryMutation = useMutation({
     mutationFn: async (data: { id: string; name: string; parentId?: string; level: number }) => {
@@ -197,6 +211,7 @@ export default function BusinessApprovals() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/categories"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/categories"] });
       toast({ title: "카테고리 생성 완료", duration: 2000 });
       setNewCategoryName("");
       setNewCategoryId("");
@@ -212,6 +227,7 @@ export default function BusinessApprovals() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/categories"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/categories"] });
       toast({ title: "카테고리 수정 완료", duration: 2000 });
       setEditingCategory(null);
     },
@@ -226,6 +242,7 @@ export default function BusinessApprovals() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/categories"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/categories"] });
       toast({ title: "카테고리 삭제 완료", duration: 2000 });
     },
     onError: (error: Error) => {

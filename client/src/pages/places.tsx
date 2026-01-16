@@ -190,7 +190,7 @@ export default function Places() {
   // Fetch categories from API
   const { data: categoriesData, isLoading: categoriesLoading } = useQuery<{ categories: DBCategory[]; flat: DBCategory[]; total: number }>({
     queryKey: ["/api/categories"],
-    staleTime: 1000 * 60 * 30, // 30 minutes
+    staleTime: 1000 * 60 * 1, // 1 minute - refresh more frequently for admin changes
   });
 
   // Transform DB categories to the expected format
