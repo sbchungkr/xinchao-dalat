@@ -189,12 +189,13 @@ export default function BusinessApprovals() {
   // Fetch categories for management and display (filtered by origin for category management)
   const { data: categoriesData, refetch: refetchCategories } = useQuery<{ categories: any[] }>({
     queryKey: ["/api/admin/categories", categoryOriginTab],
-    queryFn: () => fetch(`/api/admin/categories?origin=${categoryOriginTab}`).then(res => res.json()),
+    queryFn: () => fetch(`/api/admin/categories?origin=${categoryOriginTab}`, { credentials: 'include' }).then(res => res.json()),
   });
   
   // Fetch all categories for business form (not filtered by origin)
   const { data: allCategoriesData } = useQuery<{ categories: any[] }>({
     queryKey: ["/api/admin/categories", "all"],
+    queryFn: () => fetch(`/api/admin/categories`, { credentials: 'include' }).then(res => res.json()),
   });
 
   // Transform DB categories to the format needed for CategoryIconFilter (use allCategoriesData for business form)
