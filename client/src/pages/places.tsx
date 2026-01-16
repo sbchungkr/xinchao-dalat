@@ -174,6 +174,27 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "club": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
 };
 
+const SAMPLE_IMAGES_VN: Record<string, string> = {
+  "vn-massage": "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=400&h=300&fit=crop",
+  "vn-restaurant": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=400&h=300&fit=crop",
+  "vn-barbershop": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&h=300&fit=crop",
+  "vn-cafe": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop",
+  "vn-sauna": "https://images.unsplash.com/photo-1554244933-d876deb6b2ff?w=400&h=300&fit=crop",
+  "vn-mart": "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=400&h=300&fit=crop",
+  "vn-realestate": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=300&fit=crop",
+  "vn-hotel": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&h=300&fit=crop",
+  "vn-golf": "https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?w=400&h=300&fit=crop",
+  "vn-souvenir": "https://images.unsplash.com/photo-1528127269322-539801943592?w=400&h=300&fit=crop",
+  "vn-imitation": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop",
+  "vn-bar": "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?w=400&h=300&fit=crop",
+  "vn-talkingbar": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=400&h=300&fit=crop",
+  "vn-karaoke": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
+  "vn-poolvilla": "https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=400&h=300&fit=crop",
+  "vn-rentcar": "https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=400&h=300&fit=crop",
+  "vn-motorbike": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop",
+  "vn-club": "https://images.unsplash.com/photo-1571204829887-3b8d69e4094d?w=400&h=300&fit=crop",
+};
+
 export default function Places() {
   const { primaryColor } = useTheme();
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -854,16 +875,21 @@ export default function Places() {
                 >
                   <div className="aspect-[3/2] relative overflow-hidden">
                     <img 
-                      src={SAMPLE_IMAGES[category.id] || SAMPLE_IMAGES["massage"]}
+                      src={businessOriginTab === "vietnamese" 
+                        ? (SAMPLE_IMAGES_VN[category.id] || SAMPLE_IMAGES["massage"])
+                        : (SAMPLE_IMAGES[category.id] || SAMPLE_IMAGES["massage"])}
                       alt={category.name}
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <div className="absolute bottom-2 left-2 right-2">
+                    <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between">
                       <h3 className="font-bold text-white text-base flex items-center gap-1.5">
                         <IconComponent className="w-4 h-4" />
                         {category.name}
                       </h3>
+                      <span className="text-lg">
+                        {businessOriginTab === "korean" ? "🇰🇷" : "🇻🇳"}
+                      </span>
                     </div>
                   </div>
                 </button>
