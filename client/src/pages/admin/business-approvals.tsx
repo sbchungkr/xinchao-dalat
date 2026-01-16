@@ -172,6 +172,7 @@ export default function BusinessApprovals() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [businessToDelete, setBusinessToDelete] = useState<BusinessRegistration | null>(null);
   const [categoryDialogOpen, setCategoryDialogOpen] = useState(false);
+  const [categoryOriginTab, setCategoryOriginTab] = useState<"korean" | "vietnamese">("korean");
   const [newCategoryName, setNewCategoryName] = useState("");
   const [newCategoryId, setNewCategoryId] = useState("");
   const [editingCategory, setEditingCategory] = useState<any>(null);
@@ -185,28 +186,35 @@ export default function BusinessApprovals() {
     queryKey: ["/api/admin/business-registrations/pending-count"],
   });
 
-  // Fetch categories for management and display (always enabled)
+  // Fetch categories for management and display (filtered by origin for category management)
   const { data: categoriesData, refetch: refetchCategories } = useQuery<{ categories: any[] }>({
-    queryKey: ["/api/admin/categories"],
+    queryKey: ["/api/admin/categories", categoryOriginTab],
+    queryFn: () => fetch(`/api/admin/categories?origin=${categoryOriginTab}`).then(res => res.json()),
+  });
+  
+  // Fetch all categories for business form (not filtered by origin)
+  const { data: allCategoriesData } = useQuery<{ categories: any[] }>({
+    queryKey: ["/api/admin/categories", "all"],
   });
 
-  // Transform DB categories to the format needed for CategoryIconFilter
+  // Transform DB categories to the format needed for CategoryIconFilter (use allCategoriesData for business form)
   const categories = useMemo(() => {
-    if (!categoriesData?.categories) return [];
-    return categoriesData.categories
+    const data = allCategoriesData?.categories || [];
+    return data
       .filter(cat => cat.level === 1)
       .map(cat => ({
         id: cat.id,
         name: cat.name,
         icon: cat.icon || "Store",
-        subcategories: categoriesData.categories
+        businessOrigin: cat.businessOrigin,
+        subcategories: data
           .filter(sub => sub.level === 2 && sub.parentId === cat.id)
           .map(sub => ({ id: sub.id, name: sub.name }))
       }));
-  }, [categoriesData]);
+  }, [allCategoriesData]);
 
   const createCategoryMutation = useMutation({
-    mutationFn: async (data: { id: string; name: string; parentId?: string; level: number }) => {
+    mutationFn: async (data: { id: string; name: string; parentId?: string; level: number; businessOrigin: string }) => {
       return apiRequest("POST", "/api/admin/categories", data);
     },
     onSuccess: () => {
@@ -670,7 +678,11 @@ export default function BusinessApprovals() {
     );
   };
 
-  // Category Icon Filter
+  // Category Icon Filter - filter by businessOriginFilter
+  const filteredCategories = useMemo(() => {
+    return categories.filter(cat => cat.businessOrigin === businessOriginFilter);
+  }, [categories, businessOriginFilter]);
+
   const CategoryIconFilter = () => (
     <div className="flex flex-wrap gap-2 p-3 bg-gray-50 dark:bg-[#0F172A] rounded-lg">
       <Button
@@ -682,8 +694,8 @@ export default function BusinessApprovals() {
       >
         전체
       </Button>
-      {categories.map(cat => {
-        const Icon = categoryIcons[cat.id] || Store;
+      {filteredCategories.map(cat => {
+        const Icon = categoryIcons[cat.id] || categoryIcons[cat.id.replace("vn-", "")] || Store;
         return (
           <Button
             key={cat.id}
@@ -1007,9 +1019,17 @@ export default function BusinessApprovals() {
             </DialogDescription>
           </DialogHeader>
           
+          {/* Origin Tabs */}
+          <Tabs value={categoryOriginTab} onValueChange={(v) => setCategoryOriginTab(v as "korean" | "vietnamese")} className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="korean" data-testid="tab-korean-categories">한인업소 카테고리</TabsTrigger>
+              <TabsTrigger value="vietnamese" data-testid="tab-vietnamese-categories">베트남업소 카테고리</TabsTrigger>
+            </TabsList>
+          </Tabs>
+          
           {/* Add New Category */}
           <div className="border rounded-lg p-4 bg-gray-50 dark:bg-gray-800">
-            <h3 className="font-semibold mb-3">새 카테고리 추가</h3>
+            <h3 className="font-semibold mb-3">새 카테고리 추가 ({categoryOriginTab === "korean" ? "한인업소" : "베트남업소"})</h3>
             <div className="flex gap-2">
               <Input
                 placeholder="카테고리 ID (영문)"
@@ -1028,7 +1048,13 @@ export default function BusinessApprovals() {
               <Button
                 onClick={() => {
                   if (newCategoryId && newCategoryName) {
-                    createCategoryMutation.mutate({ id: newCategoryId, name: newCategoryName, level: 1 });
+                    const idPrefix = categoryOriginTab === "vietnamese" ? "vn-" : "";
+                    createCategoryMutation.mutate({ 
+                      id: idPrefix + newCategoryId, 
+                      name: newCategoryName, 
+                      level: 1,
+                      businessOrigin: categoryOriginTab 
+                    });
                   }
                 }}
                 disabled={!newCategoryId || !newCategoryName || createCategoryMutation.isPending}
