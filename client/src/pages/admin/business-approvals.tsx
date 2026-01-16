@@ -1023,63 +1023,123 @@ export default function BusinessApprovals() {
             </div>
           </div>
 
-          {/* Category List */}
+          {/* Category List - Hierarchical */}
           <div className="space-y-2 mt-4">
             <h3 className="font-semibold">카테고리 목록</h3>
-            {categoriesData?.categories?.filter(c => c.level === 1).map((category) => (
-              <div key={category.id} className="flex items-center gap-2 p-2 border rounded-lg">
-                {editingCategory?.id === category.id ? (
-                  <>
-                    <Input
-                      value={editingCategory.name}
-                      onChange={(e) => setEditingCategory({ ...editingCategory, name: e.target.value })}
-                      className="flex-1"
-                      data-testid={`input-edit-category-${category.id}`}
-                    />
-                    <Button
-                      size="sm"
-                      onClick={() => updateCategoryMutation.mutate({ id: category.id, name: editingCategory.name })}
-                      disabled={updateCategoryMutation.isPending}
-                      data-testid={`button-save-category-${category.id}`}
-                    >
-                      저장
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => setEditingCategory(null)}
-                      data-testid={`button-cancel-edit-${category.id}`}
-                    >
-                      취소
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <span className="text-xs text-gray-500 w-24">{category.id}</span>
-                    <span className="flex-1 font-medium">{category.name}</span>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      onClick={() => setEditingCategory({ id: category.id, name: category.name })}
-                      data-testid={`button-edit-category-${category.id}`}
-                    >
-                      <Pencil className="w-3.5 h-3.5" />
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="text-red-500 hover:text-red-700"
-                      onClick={() => {
-                        if (confirm(`"${category.name}" 카테고리를 삭제하시겠습니까?`)) {
-                          deleteCategoryMutation.mutate(category.id);
-                        }
-                      }}
-                      data-testid={`button-delete-category-${category.id}`}
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </Button>
-                  </>
-                )}
+            {categoriesData?.categories?.filter(c => c.level === 1).map((parentCat) => (
+              <div key={parentCat.id} className="border rounded-lg overflow-hidden">
+                {/* Level 1 Category */}
+                <div className="flex items-center gap-2 p-2 bg-gray-100 dark:bg-gray-700">
+                  {editingCategory?.id === parentCat.id ? (
+                    <>
+                      <Input
+                        value={editingCategory.name}
+                        onChange={(e) => setEditingCategory({ ...editingCategory, name: e.target.value })}
+                        className="flex-1"
+                        data-testid={`input-edit-category-${parentCat.id}`}
+                      />
+                      <Button
+                        size="sm"
+                        onClick={() => updateCategoryMutation.mutate({ id: parentCat.id, name: editingCategory.name })}
+                        disabled={updateCategoryMutation.isPending}
+                        data-testid={`button-save-category-${parentCat.id}`}
+                      >
+                        저장
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setEditingCategory(null)}
+                        data-testid={`button-cancel-edit-${parentCat.id}`}
+                      >
+                        취소
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <span className="text-xs text-gray-500 w-28 truncate">{parentCat.id}</span>
+                      <span className="flex-1 font-semibold">{parentCat.name}</span>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setEditingCategory({ id: parentCat.id, name: parentCat.name })}
+                        data-testid={`button-edit-category-${parentCat.id}`}
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="text-red-500 hover:text-red-700"
+                        onClick={() => {
+                          if (confirm(`"${parentCat.name}" 카테고리를 삭제하시겠습니까?`)) {
+                            deleteCategoryMutation.mutate(parentCat.id);
+                          }
+                        }}
+                        data-testid={`button-delete-category-${parentCat.id}`}
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </Button>
+                    </>
+                  )}
+                </div>
+                {/* Level 2 Subcategories */}
+                {categoriesData?.categories?.filter(c => c.level === 2 && c.parentId === parentCat.id).map((subCat) => (
+                  <div key={subCat.id} className="flex items-center gap-2 p-2 pl-6 border-t bg-white dark:bg-gray-800">
+                    {editingCategory?.id === subCat.id ? (
+                      <>
+                        <Input
+                          value={editingCategory.name}
+                          onChange={(e) => setEditingCategory({ ...editingCategory, name: e.target.value })}
+                          className="flex-1"
+                          data-testid={`input-edit-category-${subCat.id}`}
+                        />
+                        <Button
+                          size="sm"
+                          onClick={() => updateCategoryMutation.mutate({ id: subCat.id, name: editingCategory.name })}
+                          disabled={updateCategoryMutation.isPending}
+                          data-testid={`button-save-category-${subCat.id}`}
+                        >
+                          저장
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setEditingCategory(null)}
+                          data-testid={`button-cancel-edit-${subCat.id}`}
+                        >
+                          취소
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        <span className="text-xs text-gray-400 w-28 truncate">{subCat.id}</span>
+                        <span className="flex-1 text-gray-700 dark:text-gray-300">{subCat.name}</span>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => setEditingCategory({ id: subCat.id, name: subCat.name })}
+                          data-testid={`button-edit-category-${subCat.id}`}
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="text-red-500 hover:text-red-700"
+                          onClick={() => {
+                            if (confirm(`"${subCat.name}" 카테고리를 삭제하시겠습니까?`)) {
+                              deleteCategoryMutation.mutate(subCat.id);
+                            }
+                          }}
+                          data-testid={`button-delete-category-${subCat.id}`}
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                ))}
               </div>
             ))}
           </div>
