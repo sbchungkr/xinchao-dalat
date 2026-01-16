@@ -1462,6 +1462,19 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Cannot delete category with subcategories. Delete subcategories first." });
       }
       
+      // Check if any businesses are using this category
+      const linkedBusinesses = await db.select().from(businessRegistrations).where(
+        or(
+          eq(businessRegistrations.categoryId, id),
+          eq(businessRegistrations.subcategoryId, id)
+        )
+      );
+      if (linkedBusinesses.length > 0) {
+        return res.status(400).json({ 
+          error: `이 카테고리에 ${linkedBusinesses.length}개의 업소가 등록되어 있습니다. 먼저 해당 업소들의 카테고리를 변경해주세요.` 
+        });
+      }
+      
       const [deleted] = await db.delete(categories).where(eq(categories.id, id)).returning();
       
       if (!deleted) {

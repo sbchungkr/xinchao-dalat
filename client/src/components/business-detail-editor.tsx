@@ -61,6 +61,13 @@ interface BusinessFormData {
   alerts: Alert[];
 }
 
+interface Category {
+  id: string;
+  name: string;
+  businessOrigin: string;
+  subcategories: { id: string; name: string }[];
+}
+
 interface BusinessDetailEditorProps {
   formData: BusinessFormData;
   setFormData: (data: BusinessFormData) => void;
@@ -68,9 +75,10 @@ interface BusinessDetailEditorProps {
   onCancel: () => void;
   isEditing: boolean;
   isSaving: boolean;
+  categories?: Category[];
 }
 
-const categories = (placesData as any).categories;
+const defaultCategories = (placesData as any).categories;
 
 const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "massage": "마사지",
@@ -106,10 +114,16 @@ export function BusinessDetailEditor({
   onSave, 
   onCancel,
   isEditing: isEditMode,
-  isSaving 
+  isSaving,
+  categories: propCategories
 }: BusinessDetailEditorProps) {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
+  
+  // Use API categories filtered by businessOrigin, or fallback to default
+  const categories = propCategories 
+    ? propCategories.filter(cat => cat.businessOrigin === formData.businessOrigin)
+    : defaultCategories;
   
   const [editingSection, setEditingSection] = useState<string | null>(null);
   const [newService, setNewService] = useState("");

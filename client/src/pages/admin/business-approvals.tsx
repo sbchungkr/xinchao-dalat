@@ -1271,6 +1271,7 @@ export default function BusinessApprovals() {
             onCancel={handleEditorCancel}
             isEditing={!isCreatingNew}
             isSaving={createBusinessMutation.isPending || updateBusinessMutation.isPending}
+            categories={categories}
           />
         </div>
       )}
