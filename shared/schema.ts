@@ -568,6 +568,7 @@ export const categories = pgTable("categories", {
   level: integer("level").notNull().default(1), // 1: 최상위, 2: 서브, 3: 서브서브
   sortOrder: integer("sort_order").default(0), // 정렬 순서
   isActive: boolean("is_active").default(true),
+  businessOrigin: text("business_origin").notNull().default("korean"), // korean, vietnamese - 한인업소/베트남업소 분리
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
