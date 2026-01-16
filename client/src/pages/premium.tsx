@@ -143,6 +143,49 @@ export default function Premium() {
   });
 
   useEffect(() => {
+    const handleContextMenu = (e: MouseEvent) => {
+      e.preventDefault();
+      return false;
+    };
+    const handleCopy = (e: ClipboardEvent) => {
+      e.preventDefault();
+      return false;
+    };
+    const handleSelectStart = (e: Event) => {
+      e.preventDefault();
+      return false;
+    };
+    const handleDragStart = (e: DragEvent) => {
+      e.preventDefault();
+      return false;
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === "c" || e.key === "a" || e.key === "p" || e.key === "s")) {
+        e.preventDefault();
+        return false;
+      }
+      if (e.key === "PrintScreen") {
+        e.preventDefault();
+        return false;
+      }
+    };
+
+    document.addEventListener("contextmenu", handleContextMenu);
+    document.addEventListener("copy", handleCopy);
+    document.addEventListener("selectstart", handleSelectStart);
+    document.addEventListener("dragstart", handleDragStart);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("contextmenu", handleContextMenu);
+      document.removeEventListener("copy", handleCopy);
+      document.removeEventListener("selectstart", handleSelectStart);
+      document.removeEventListener("dragstart", handleDragStart);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
     const params = new URLSearchParams(searchString);
     const categoryId = params.get("category");
     if (categoryId) {
@@ -253,7 +296,7 @@ export default function Premium() {
     : categoriesWithData.filter(cat => cat.section === selectedFilter);
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20 protected-content">
       <PageHeader 
         title="프리미엄 가이드"
         subtitle="다낭 여행 상세 정보"

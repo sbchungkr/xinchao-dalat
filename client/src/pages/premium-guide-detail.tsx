@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRoute, useLocation } from "wouter";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
@@ -88,6 +88,49 @@ export default function PremiumGuideDetail() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   const isAdmin = user?.role === "admin" || user?.role === "subadmin";
+
+  useEffect(() => {
+    const handleContextMenu = (e: MouseEvent) => {
+      e.preventDefault();
+      return false;
+    };
+    const handleCopy = (e: ClipboardEvent) => {
+      e.preventDefault();
+      return false;
+    };
+    const handleSelectStart = (e: Event) => {
+      e.preventDefault();
+      return false;
+    };
+    const handleDragStart = (e: DragEvent) => {
+      e.preventDefault();
+      return false;
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === "c" || e.key === "a" || e.key === "p" || e.key === "s")) {
+        e.preventDefault();
+        return false;
+      }
+      if (e.key === "PrintScreen") {
+        e.preventDefault();
+        return false;
+      }
+    };
+
+    document.addEventListener("contextmenu", handleContextMenu);
+    document.addEventListener("copy", handleCopy);
+    document.addEventListener("selectstart", handleSelectStart);
+    document.addEventListener("dragstart", handleDragStart);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("contextmenu", handleContextMenu);
+      document.removeEventListener("copy", handleCopy);
+      document.removeEventListener("selectstart", handleSelectStart);
+      document.removeEventListener("dragstart", handleDragStart);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   const { uploadFile, isUploading } = useUpload({
     onSuccess: () => {
@@ -192,14 +235,14 @@ export default function PremiumGuideDetail() {
     const saveData = {
       guideType: formData.guideType,
       title: formData.title,
-      subtitle: formData.subtitle || null,
-      content: formData.content || null,
-      summary: formData.summary || null,
-      coverImage: formData.coverImage || null,
+      subtitle: formData.subtitle || undefined,
+      content: formData.content || undefined,
+      summary: formData.summary || undefined,
+      coverImage: formData.coverImage || undefined,
       images: uploadedImages,
       videos: uploadedVideos,
-      duration: formData.duration || null,
-      difficulty: formData.difficulty || null,
+      duration: formData.duration || undefined,
+      difficulty: formData.difficulty || undefined,
       highlights: formData.highlights ? formData.highlights.split(",").map(s => s.trim()).filter(Boolean) : [],
       tags: formData.tags ? formData.tags.split(",").map(s => s.trim()).filter(Boolean) : [],
       order: formData.order,
@@ -238,7 +281,7 @@ export default function PremiumGuideDetail() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
+      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20 protected-content">
         <div className="flex items-center justify-center py-20">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
         </div>
@@ -248,7 +291,7 @@ export default function PremiumGuideDetail() {
 
   if (!guide) {
     return (
-      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
+      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20 protected-content">
         <div className="p-4">
           <Button variant="ghost" onClick={() => navigate("/premium")} data-testid="button-back">
             <ChevronLeft className="w-5 h-5 mr-1" />
@@ -267,7 +310,7 @@ export default function PremiumGuideDetail() {
 
   if (isEditing) {
     return (
-      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
+      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20 protected-content">
         <div className="sticky top-0 z-10 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] p-4">
           <div className="flex items-center justify-between max-w-4xl mx-auto">
             <Button variant="ghost" onClick={cancelEditing} data-testid="button-cancel-edit">
