@@ -220,9 +220,14 @@ export default function Places() {
     }));
   }, [categoriesData]);
 
-  // Fetch approved business registrations from API
+  // Fetch approved business registrations from API filtered by origin tab
   const { data: approvedBusinesses } = useQuery<{ businesses: any[]; total: number }>({
-    queryKey: ["/api/businesses?limit=500"],
+    queryKey: ["/api/businesses", { limit: 500, origin: businessOriginTab }],
+    queryFn: async () => {
+      const res = await fetch(`/api/businesses?limit=500&origin=${businessOriginTab}`);
+      if (!res.ok) throw new Error("Failed to fetch businesses");
+      return res.json();
+    },
     staleTime: 1000 * 60 * 5, // 5 minutes
   });
 

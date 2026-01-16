@@ -361,10 +361,13 @@ export default function BusinessApprovals() {
   // Filter and sort businesses
   const allBusinesses = data?.registrations || [];
   
+  // First filter by business origin (한인업소/베트남업소)
+  const originFilteredBusinesses = allBusinesses.filter(b => b.businessOrigin === businessOriginFilter);
+  
   // Filter by status for different tabs
   // Include businesses with status "approved" or null/undefined (legacy data)
-  const pendingBusinesses = allBusinesses.filter(b => b.status === "pending");
-  const approvedBusinesses = allBusinesses.filter(b => b.status !== "pending" && b.status !== "rejected");
+  const pendingBusinesses = originFilteredBusinesses.filter(b => b.status === "pending");
+  const approvedBusinesses = originFilteredBusinesses.filter(b => b.status !== "pending" && b.status !== "rejected");
   // 메인화면 노출업소: 환전소를 제외한 모든 업소
   const featuredBusinesses = approvedBusinesses.filter(b => b.categoryId !== "exchange");
   const premiumBusinesses = approvedBusinesses.filter(b => b.isPremium);
