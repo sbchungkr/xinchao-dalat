@@ -685,7 +685,7 @@ export default function BusinessApprovals() {
   }, [categories, businessOriginFilter]);
 
   const CategoryIconFilter = () => (
-    <div className="flex flex-wrap gap-2 p-3 bg-gray-50 dark:bg-[#0F172A] rounded-lg">
+    <div className="w-full flex flex-wrap gap-2 p-2 bg-gray-50 dark:bg-[#0F172A] rounded-lg">
       <Button
         size="sm"
         variant={selectedCategory === null ? "default" : "outline"}
