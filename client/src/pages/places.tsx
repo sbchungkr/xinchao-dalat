@@ -202,7 +202,8 @@ export default function Places() {
 
   // Fetch approved business registrations from API
   const { data: approvedBusinesses } = useQuery<{ businesses: any[]; total: number }>({
-    queryKey: ["/api/businesses"],
+    queryKey: ["/api/businesses", { limit: 500 }],
+    queryFn: () => fetch("/api/businesses?limit=500").then(res => res.json()),
     staleTime: 1000 * 60 * 5, // 5 minutes
   });
 
