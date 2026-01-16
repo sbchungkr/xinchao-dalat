@@ -187,9 +187,14 @@ export default function Places() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [businessOriginTab, setBusinessOriginTab] = useState<"korean" | "vietnamese">("korean");
 
-  // Fetch categories from API
+  // Fetch categories from API filtered by business origin tab
   const { data: categoriesData, isLoading: categoriesLoading } = useQuery<{ categories: DBCategory[]; flat: DBCategory[]; total: number }>({
-    queryKey: ["/api/categories"],
+    queryKey: ["/api/categories", businessOriginTab],
+    queryFn: async () => {
+      const response = await fetch(`/api/categories?origin=${businessOriginTab}`);
+      if (!response.ok) throw new Error("Failed to fetch categories");
+      return response.json();
+    },
     staleTime: 1000 * 60 * 1, // 1 minute - refresh more frequently for admin changes
   });
 
@@ -800,7 +805,12 @@ export default function Places() {
       <div className="px-4 pt-4 pb-2 max-w-lg lg:max-w-7xl mx-auto">
         <div className="flex bg-[#E8E8E8] dark:bg-[#2A2C2E] rounded-xl p-1">
           <button
-            onClick={() => setBusinessOriginTab("korean")}
+            onClick={() => {
+              setBusinessOriginTab("korean");
+              setExpandedCategory(null);
+              setSelectedSubcategory("전체");
+              setSelectedSubSubcategory("전체");
+            }}
             className="flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all"
             style={{
               backgroundColor: businessOriginTab === "korean" ? primaryColor : 'transparent',
@@ -811,7 +821,12 @@ export default function Places() {
             한인업소
           </button>
           <button
-            onClick={() => setBusinessOriginTab("vietnamese")}
+            onClick={() => {
+              setBusinessOriginTab("vietnamese");
+              setExpandedCategory(null);
+              setSelectedSubcategory("전체");
+              setSelectedSubSubcategory("전체");
+            }}
             className="flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all"
             style={{
               backgroundColor: businessOriginTab === "vietnamese" ? primaryColor : 'transparent',
