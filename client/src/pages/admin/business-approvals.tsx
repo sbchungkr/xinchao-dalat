@@ -77,6 +77,7 @@ interface BusinessRegistration {
   isFeatured: boolean;
   isPremium?: boolean;
   isPaid?: boolean;
+  businessOrigin?: "korean" | "vietnamese" | "other";
   order: number;
   viewCount: number;
   createdAt: string;

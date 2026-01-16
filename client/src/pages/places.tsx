@@ -222,12 +222,7 @@ export default function Places() {
 
   // Fetch approved business registrations from API filtered by origin tab
   const { data: approvedBusinesses } = useQuery<{ businesses: any[]; total: number }>({
-    queryKey: ["/api/businesses", { limit: 500, origin: businessOriginTab }],
-    queryFn: async () => {
-      const res = await fetch(`/api/businesses?limit=500&origin=${businessOriginTab}`);
-      if (!res.ok) throw new Error("Failed to fetch businesses");
-      return res.json();
-    },
+    queryKey: [`/api/businesses?limit=500&origin=${businessOriginTab}`],
     staleTime: 1000 * 60 * 5, // 5 minutes
   });
 
