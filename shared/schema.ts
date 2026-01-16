@@ -467,6 +467,10 @@ export type PremiumGuide = typeof premiumGuides.$inferSelect;
 export const businessRegistrationStatuses = ["pending", "approved", "rejected", "suspended"] as const;
 export type BusinessRegistrationStatus = typeof businessRegistrationStatuses[number];
 
+// Business Origin Type - 업소 운영 유형 (한인업소/베트남업소/기타)
+export const businessOrigins = ["korean", "vietnamese", "other"] as const;
+export type BusinessOrigin = typeof businessOrigins[number];
+
 // Business Registrations - 업소 등록 요청 및 승인된 업소 정보
 export const businessRegistrations = pgTable("business_registrations", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -477,6 +481,9 @@ export const businessRegistrations = pgTable("business_registrations", {
   categoryId: text("category_id").notNull(), // 카테고리 ID (massage, restaurant 등)
   subcategoryId: text("subcategory_id"), // 서브카테고리 ID
   description: text("description"), // 업소 설명 (최대 200자)
+  
+  // 업소 운영 유형 (한인업소/베트남업소/기타)
+  businessOrigin: text("business_origin").notNull().default("korean"), // korean, vietnamese, other
   
   // 이미지
   mainImage: text("main_image"), // 대표 사진 (카드 및 상단 이미지)

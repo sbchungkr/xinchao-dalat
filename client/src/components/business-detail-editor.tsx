@@ -41,6 +41,7 @@ interface BusinessFormData {
   categoryId: string;
   subcategoryId: string;
   description: string;
+  businessOrigin: "korean" | "vietnamese" | "other";
   mainImage: string;
   galleryImages: string[];
   services: string[];
@@ -453,6 +454,22 @@ export function BusinessDetailEditor({
                         </Select>
                       </div>
                     )}
+                    <div>
+                      <Label className="text-xs text-[#666] dark:text-[#BBB]">업소 유형 *</Label>
+                      <Select 
+                        value={formData.businessOrigin || "korean"} 
+                        onValueChange={(value: "korean" | "vietnamese" | "other") => setFormData({ ...formData, businessOrigin: value })}
+                      >
+                        <SelectTrigger className="mt-1" data-testid="select-business-origin">
+                          <SelectValue placeholder="업소 유형 선택" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="korean" data-testid="option-origin-korean">한인업소</SelectItem>
+                          <SelectItem value="vietnamese" data-testid="option-origin-vietnamese">베트남업소</SelectItem>
+                          <SelectItem value="other" data-testid="option-origin-other">기타</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
                 ) : (
                   <>

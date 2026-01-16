@@ -2685,11 +2685,12 @@ export async function registerRoutes(
   // Get approved businesses (public - for places page)
   app.get("/api/businesses", async (req, res) => {
     try {
-      const { categoryId, subcategoryId, featured, page, limit } = req.query;
+      const { categoryId, subcategoryId, featured, origin, page, limit } = req.query;
       const result = await storage.getApprovedBusinesses({
         categoryId: categoryId as string,
         subcategoryId: subcategoryId as string,
         isFeatured: featured === "true" ? true : undefined,
+        businessOrigin: origin as string,
         page: page ? parseInt(page as string) : 1,
         limit: limit ? parseInt(limit as string) : 50,
       });

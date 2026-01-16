@@ -713,10 +713,11 @@ export class DatabaseStorage implements IStorage {
     categoryId?: string;
     subcategoryId?: string;
     isFeatured?: boolean;
+    businessOrigin?: string;
     page?: number;
     limit?: number;
   }): Promise<{ businesses: BusinessRegistration[]; total: number }> {
-    const { categoryId, subcategoryId, isFeatured, page = 1, limit = 20 } = options;
+    const { categoryId, subcategoryId, isFeatured, businessOrigin, page = 1, limit = 20 } = options;
     
     const conditions = [
       eq(businessRegistrations.status, "approved"),
@@ -731,6 +732,9 @@ export class DatabaseStorage implements IStorage {
     }
     if (isFeatured !== undefined) {
       conditions.push(eq(businessRegistrations.isFeatured, isFeatured));
+    }
+    if (businessOrigin) {
+      conditions.push(eq(businessRegistrations.businessOrigin, businessOrigin));
     }
     
     const offset = (page - 1) * limit;

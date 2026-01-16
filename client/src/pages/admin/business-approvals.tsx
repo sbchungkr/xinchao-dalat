@@ -108,6 +108,7 @@ interface BusinessFormData {
   categoryId: string;
   subcategoryId: string;
   description: string;
+  businessOrigin: "korean" | "vietnamese" | "other";
   mainImage: string;
   galleryImages: string[];
   services: string[];
@@ -134,6 +135,7 @@ const initialFormData: BusinessFormData = {
   categoryId: "",
   subcategoryId: "",
   description: "",
+  businessOrigin: "korean",
   mainImage: "",
   galleryImages: [],
   services: [],
@@ -154,6 +156,7 @@ export default function BusinessApprovals() {
   
   const [mainTab, setMainTab] = useState("businesses");
   const [businessTab, setBusinessTab] = useState("all");
+  const [businessOriginFilter, setBusinessOriginFilter] = useState<"korean" | "vietnamese">("korean");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("name");
@@ -306,6 +309,7 @@ export default function BusinessApprovals() {
       categoryId: business.categoryId || "",
       subcategoryId: business.subcategoryId || "",
       description: business.description || "",
+      businessOrigin: (business as any).businessOrigin || "korean",
       mainImage: business.mainImage || "",
       galleryImages: business.galleryImages || [],
       services: business.services || [],
@@ -643,6 +647,31 @@ export default function BusinessApprovals() {
           </TabsList>
 
           <TabsContent value="businesses" className="space-y-4">
+            <div className="flex bg-[#E8E8E8] dark:bg-[#1E293B] rounded-xl p-1 mb-4">
+              <button
+                onClick={() => setBusinessOriginFilter("korean")}
+                className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all ${
+                  businessOriginFilter === "korean" 
+                    ? "bg-[#3B82F6] text-white" 
+                    : "text-[#64748B]"
+                }`}
+                data-testid="tab-korean-admin"
+              >
+                한인업소
+              </button>
+              <button
+                onClick={() => setBusinessOriginFilter("vietnamese")}
+                className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all ${
+                  businessOriginFilter === "vietnamese" 
+                    ? "bg-[#3B82F6] text-white" 
+                    : "text-[#64748B]"
+                }`}
+                data-testid="tab-vietnamese-admin"
+              >
+                베트남업소
+              </button>
+            </div>
+
             <Tabs value={businessTab} onValueChange={setBusinessTab}>
               <TabsList className="flex-wrap">
                 <TabsTrigger value="all" data-testid="tab-all-businesses">
