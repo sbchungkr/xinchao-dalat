@@ -1043,6 +1043,10 @@ export default function Places() {
     return filteredPlaces.length;
   };
 
+  const getTotalPlacesCount = () => {
+    return places.length + koreanRestaurants.length;
+  };
+
   const handleBackPress = () => {
     if (expandedCategory) {
       setExpandedCategory(null);
@@ -1057,7 +1061,7 @@ export default function Places() {
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader 
         title="다낭 핫플레이스"
-        subtitle={expandedCategory && currentCategory ? `${currentCategory.name} | ${getPlacesCount()}곳` : `${categories.length}개 카테고리`}
+        subtitle={expandedCategory && currentCategory ? `${currentCategory.name} ${getPlacesCount()}곳` : `${categories.length}개 카테고리 ${getTotalPlacesCount()}곳`}
         icon={Building2}
         onBack={expandedCategory ? handleBackPress : undefined}
       />
