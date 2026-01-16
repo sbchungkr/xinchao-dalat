@@ -315,16 +315,8 @@ export default function Places() {
       };
     });
     
-    // Categories that should use ONLY database businesses (no static places)
-    const dbOnlyCategories = ["realestate"];
-    
-    // Filter out exchange offices and db-only categories from static places
-    const filteredStaticPlaces = staticPlaces.filter(p => 
-      p.category !== "exchange" && !dbOnlyCategories.includes(p.category)
-    );
-    
-    // Featured businesses first, then static places, then regular businesses
-    // Filter out exchange offices from business places
+    // 다낭 핫플레이스: 100% 데이터베이스에서만 업소 데이터 가져오기
+    // exchange(환전소)는 환전/ATM 페이지에서만 표시하므로 여기서 제외
     const featuredBusinesses = businessPlaces.filter((p, i) => 
       p.category !== "exchange" && registrations[i]?.isFeatured
     );
@@ -332,8 +324,9 @@ export default function Places() {
       p.category !== "exchange" && !registrations[i]?.isFeatured
     );
     
-    return [...featuredBusinesses, ...filteredStaticPlaces, ...regularBusinesses];
-  }, [staticPlaces, approvedBusinesses]);
+    // Featured 업소를 먼저 표시, 그 다음 일반 업소
+    return [...featuredBusinesses, ...regularBusinesses];
+  }, [approvedBusinesses]);
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
