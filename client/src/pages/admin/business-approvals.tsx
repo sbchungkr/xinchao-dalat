@@ -171,6 +171,10 @@ export default function BusinessApprovals() {
   const [formData, setFormData] = useState<BusinessFormData>(initialFormData);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [businessToDelete, setBusinessToDelete] = useState<BusinessRegistration | null>(null);
+  const [categoryDialogOpen, setCategoryDialogOpen] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState("");
+  const [newCategoryId, setNewCategoryId] = useState("");
+  const [editingCategory, setEditingCategory] = useState<any>(null);
 
   // Fetch all businesses from database only
   const { data, isLoading, refetch } = useQuery<{ registrations: BusinessRegistration[]; total: number }>({
@@ -179,6 +183,54 @@ export default function BusinessApprovals() {
 
   const { data: pendingCount } = useQuery<{ count: number }>({
     queryKey: ["/api/admin/business-registrations/pending-count"],
+  });
+
+  // Fetch categories for management
+  const { data: categoriesData, refetch: refetchCategories } = useQuery<{ categories: any[] }>({
+    queryKey: ["/api/admin/categories"],
+    enabled: categoryDialogOpen,
+  });
+
+  const createCategoryMutation = useMutation({
+    mutationFn: async (data: { id: string; name: string; parentId?: string; level: number }) => {
+      return apiRequest("POST", "/api/admin/categories", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/categories"] });
+      toast({ title: "카테고리 생성 완료", duration: 2000 });
+      setNewCategoryName("");
+      setNewCategoryId("");
+    },
+    onError: (error: Error) => {
+      toast({ title: "카테고리 생성 실패", description: error.message, variant: "destructive" });
+    },
+  });
+
+  const updateCategoryMutation = useMutation({
+    mutationFn: async ({ id, name }: { id: string; name: string }) => {
+      return apiRequest("PATCH", `/api/admin/categories/${id}`, { name });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/categories"] });
+      toast({ title: "카테고리 수정 완료", duration: 2000 });
+      setEditingCategory(null);
+    },
+    onError: (error: Error) => {
+      toast({ title: "카테고리 수정 실패", description: error.message, variant: "destructive" });
+    },
+  });
+
+  const deleteCategoryMutation = useMutation({
+    mutationFn: async (id: string) => {
+      return apiRequest("DELETE", `/api/admin/categories/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/categories"] });
+      toast({ title: "카테고리 삭제 완료", duration: 2000 });
+    },
+    onError: (error: Error) => {
+      toast({ title: "카테고리 삭제 실패", description: error.message, variant: "destructive" });
+    },
   });
 
   const approveMutation = useMutation({
@@ -669,10 +721,16 @@ export default function BusinessApprovals() {
               )}
             </p>
           </div>
-          <Button onClick={handleCreateNew} data-testid="button-create-business">
-            <Plus className="w-4 h-4 mr-2" />
-            새 업소 등록
-          </Button>
+          <div className="flex gap-2">
+            <Button onClick={handleCreateNew} data-testid="button-create-business">
+              <Plus className="w-4 h-4 mr-2" />
+              새 업소 등록
+            </Button>
+            <Button variant="outline" onClick={() => setCategoryDialogOpen(true)} data-testid="button-manage-categories">
+              <Pencil className="w-4 h-4 mr-2" />
+              카테고리 관리
+            </Button>
+          </div>
         </div>
 
         <Tabs value={mainTab} onValueChange={setMainTab}>
@@ -921,6 +979,118 @@ export default function BusinessApprovals() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      {/* Category Management Dialog */}
+      <Dialog open={categoryDialogOpen} onOpenChange={setCategoryDialogOpen}>
+        <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>카테고리 관리</DialogTitle>
+            <DialogDescription>
+              업소 카테고리를 등록하고 편집할 수 있습니다.
+            </DialogDescription>
+          </DialogHeader>
+          
+          {/* Add New Category */}
+          <div className="border rounded-lg p-4 bg-gray-50 dark:bg-gray-800">
+            <h3 className="font-semibold mb-3">새 카테고리 추가</h3>
+            <div className="flex gap-2">
+              <Input
+                placeholder="카테고리 ID (영문)"
+                value={newCategoryId}
+                onChange={(e) => setNewCategoryId(e.target.value)}
+                className="flex-1"
+                data-testid="input-category-id"
+              />
+              <Input
+                placeholder="카테고리 이름 (한글)"
+                value={newCategoryName}
+                onChange={(e) => setNewCategoryName(e.target.value)}
+                className="flex-1"
+                data-testid="input-category-name"
+              />
+              <Button
+                onClick={() => {
+                  if (newCategoryId && newCategoryName) {
+                    createCategoryMutation.mutate({ id: newCategoryId, name: newCategoryName, level: 1 });
+                  }
+                }}
+                disabled={!newCategoryId || !newCategoryName || createCategoryMutation.isPending}
+                data-testid="button-add-category"
+              >
+                <Plus className="w-4 h-4 mr-1" />
+                추가
+              </Button>
+            </div>
+          </div>
+
+          {/* Category List */}
+          <div className="space-y-2 mt-4">
+            <h3 className="font-semibold">카테고리 목록</h3>
+            {categoriesData?.categories?.filter(c => c.level === 1).map((category) => (
+              <div key={category.id} className="flex items-center gap-2 p-2 border rounded-lg">
+                {editingCategory?.id === category.id ? (
+                  <>
+                    <Input
+                      value={editingCategory.name}
+                      onChange={(e) => setEditingCategory({ ...editingCategory, name: e.target.value })}
+                      className="flex-1"
+                      data-testid={`input-edit-category-${category.id}`}
+                    />
+                    <Button
+                      size="sm"
+                      onClick={() => updateCategoryMutation.mutate({ id: category.id, name: editingCategory.name })}
+                      disabled={updateCategoryMutation.isPending}
+                      data-testid={`button-save-category-${category.id}`}
+                    >
+                      저장
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setEditingCategory(null)}
+                      data-testid={`button-cancel-edit-${category.id}`}
+                    >
+                      취소
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-xs text-gray-500 w-24">{category.id}</span>
+                    <span className="flex-1 font-medium">{category.name}</span>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => setEditingCategory({ id: category.id, name: category.name })}
+                      data-testid={`button-edit-category-${category.id}`}
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="text-red-500 hover:text-red-700"
+                      onClick={() => {
+                        if (confirm(`"${category.name}" 카테고리를 삭제하시겠습니까?`)) {
+                          deleteCategoryMutation.mutate(category.id);
+                        }
+                      }}
+                      data-testid={`button-delete-category-${category.id}`}
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </Button>
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setCategoryDialogOpen(false)}>
+              닫기
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* Edit Mode */}
       {editMode && (
