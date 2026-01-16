@@ -201,13 +201,21 @@ export default function Places() {
       id: cat.id,
       name: cat.name,
       icon: cat.icon || "Building2",
-      subcategories: (cat.children || []).map(sub => ({
-        id: sub.id, // Use full ID instead of stripping prefix for reliability
-        name: sub.name,
-        hasSubcategories: (sub.children?.length || 0) > 0,
-        subSubcategories: sub.children?.map(subsub => subsub.name) || [],
-        children: sub.children,
-      })),
+      subcategories: (cat.children || []).map(sub => {
+        // Extract the simple ID from full ID (e.g., "restaurant-korean" -> "korean")
+        // This matches how business registrations store subcategoryId
+        const simpleId = sub.id.startsWith(`${cat.id}-`) 
+          ? sub.id.slice(cat.id.length + 1) 
+          : sub.id;
+        return {
+          id: simpleId,
+          fullId: sub.id, // Keep full ID for reference
+          name: sub.name,
+          hasSubcategories: (sub.children?.length || 0) > 0,
+          subSubcategories: sub.children?.map(subsub => subsub.name) || [],
+          children: sub.children,
+        };
+      }),
     }));
   }, [categoriesData]);
 
