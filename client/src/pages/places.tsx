@@ -174,6 +174,9 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "club": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
 };
 
+const FLAG_KOREAN = "https://flagcdn.com/w40/kr.png";
+const FLAG_VIETNAM = "https://flagcdn.com/w40/vn.png";
+
 const SAMPLE_IMAGES_VN: Record<string, string> = {
   "vn-massage": "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=400&h=300&fit=crop",
   "vn-restaurant": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=400&h=300&fit=crop",
@@ -832,13 +835,14 @@ export default function Places() {
               setSelectedSubcategory("전체");
               setSelectedSubSubcategory("전체");
             }}
-            className="flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all"
+            className="flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-1.5"
             style={{
               backgroundColor: businessOriginTab === "korean" ? primaryColor : 'transparent',
               color: businessOriginTab === "korean" ? '#FFFFFF' : '#666666',
             }}
             data-testid="tab-korean-business"
           >
+            <img src={FLAG_KOREAN} alt="한국" className="w-5 h-3.5 object-cover rounded-sm" />
             한인업소
           </button>
           <button
@@ -848,13 +852,14 @@ export default function Places() {
               setSelectedSubcategory("전체");
               setSelectedSubSubcategory("전체");
             }}
-            className="flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all"
+            className="flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-1.5"
             style={{
               backgroundColor: businessOriginTab === "vietnamese" ? primaryColor : 'transparent',
               color: businessOriginTab === "vietnamese" ? '#FFFFFF' : '#666666',
             }}
             data-testid="tab-vietnamese-business"
           >
+            <img src={FLAG_VIETNAM} alt="베트남" className="w-5 h-3.5 object-cover rounded-sm" />
             베트남업소
           </button>
         </div>
@@ -887,9 +892,11 @@ export default function Places() {
                         <IconComponent className="w-4 h-4" />
                         {category.name}
                       </h3>
-                      <span className="text-lg">
-                        {businessOriginTab === "korean" ? "🇰🇷" : "🇻🇳"}
-                      </span>
+                      <img 
+                        src={businessOriginTab === "korean" ? FLAG_KOREAN : FLAG_VIETNAM}
+                        alt={businessOriginTab === "korean" ? "한국" : "베트남"}
+                        className="w-6 h-4 object-cover rounded-sm shadow-sm"
+                      />
                     </div>
                   </div>
                 </button>
