@@ -306,8 +306,17 @@ export default function Places() {
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const placeId = urlParams.get('id');
+    const businessId = urlParams.get('business');
+    
     if (placeId) {
       const foundPlace = places.find(p => p.id === placeId);
+      if (foundPlace) {
+        setSelectedPlace(foundPlace);
+        window.history.replaceState({}, '', '/places');
+      }
+    } else if (businessId) {
+      // Handle navigation from search results (business-{id} format)
+      const foundPlace = places.find(p => p.id === `business-${businessId}`);
       if (foundPlace) {
         setSelectedPlace(foundPlace);
         window.history.replaceState({}, '', '/places');

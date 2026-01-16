@@ -4,8 +4,8 @@ import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { Link, useLocation, useSearch } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import spotsData from "@/data/spots.json";
-import placesData from "@/data/places.json";
 import travelTipsData from "@/data/travel-tips.json";
 import premiumData from "@/data/premium-data.json";
 import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
@@ -25,6 +25,11 @@ export default function Search() {
   const { primaryColor } = useTheme();
   const searchString = useSearch();
   const [, setLocation] = useLocation();
+  
+  // Fetch approved businesses from database API
+  const { data: approvedBusinesses } = useQuery<{ businesses: any[]; total: number }>({
+    queryKey: ["/api/businesses?limit=500"],
+  });
   
   const initialQuery = useMemo(() => {
     const params = new URLSearchParams(searchString);
@@ -72,21 +77,29 @@ export default function Search() {
       }
     });
 
-    placesData.places.forEach((place) => {
-      if (
-        place.name.toLowerCase().includes(searchTerm) ||
-        place.description.toLowerCase().includes(searchTerm) ||
-        place.category.toLowerCase().includes(searchTerm)
-      ) {
-        allResults.push({
-          id: place.id,
-          name: place.name,
-          description: place.description,
-          type: "place",
-          category: place.category
-        });
-      }
-    });
+    // Search database businesses (다낭 핫플레이스) - exclude exchange offices
+    const businesses = approvedBusinesses?.businesses || [];
+    businesses
+      .filter((business: any) => business.categoryId !== "exchange")
+      .forEach((business: any) => {
+        const name = business.name || "";
+        const description = business.description || "";
+        const category = business.categoryId || "";
+        
+        if (
+          name.toLowerCase().includes(searchTerm) ||
+          description.toLowerCase().includes(searchTerm) ||
+          category.toLowerCase().includes(searchTerm)
+        ) {
+          allResults.push({
+            id: `business-${business.id}`,
+            name: name,
+            description: description.substring(0, 100) + (description.length > 100 ? "..." : ""),
+            type: "place",
+            category: category
+          });
+        }
+      });
 
     travelTipsData.sections.forEach((section) => {
       if (section.items && Array.isArray(section.items)) {
@@ -206,7 +219,7 @@ export default function Search() {
     });
 
     return allResults.slice(0, 30);
-  }, [query]);
+  }, [query, approvedBusinesses]);
 
   const popularSearches = ["해변", "커피", "마사지", "쌀국수", "미슐랭", "환전", "그랩"];
 
@@ -214,7 +227,13 @@ export default function Search() {
     if (result.type === "spot") {
       setLocation(`/spots/${result.id}`);
     } else if (result.type === "place") {
-      setLocation(`/places/${result.id}`);
+      // Handle database business IDs (business-{id} format)
+      if (result.id.startsWith("business-")) {
+        const businessId = result.id.replace("business-", "");
+        setLocation(`/places?business=${businessId}`);
+      } else {
+        setLocation(`/places/${result.id}`);
+      }
     } else if (result.type === "tip" && result.sectionId) {
       setLocation(`/travel-tips?section=${result.sectionId}&item=${result.itemIndex}`);
     } else if (result.type === "premium" && result.sectionId) {
@@ -250,7 +269,7 @@ export default function Search() {
       case "spot":
         return "관광지";
       case "place":
-        return "맛집";
+        return "핫플레이스";
       case "tip":
         return "여행팁";
       case "premium":
