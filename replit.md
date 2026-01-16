@@ -67,7 +67,9 @@ shared/
 
 ## 데이터베이스 구조
 - **categories**: 3단계 계층 구조 (상위 > 하위 > 세부)
-  - 총 96개 카테고리: 19개 상위, 66개 하위, 11개 한식당 세부 카테고리
+  - 총 158개 카테고리: 한인업소용 79개 + 베트남업소용 79개
+  - business_origin 필드로 한인업소(korean)/베트남업소(vietnamese) 분리
+  - 베트남업소 카테고리 ID는 "vn-" prefix 사용 (예: vn-massage, vn-restaurant)
   - exchange 카테고리는 공개 API에서 제외됨
 
 ## 주요 기능
