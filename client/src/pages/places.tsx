@@ -314,8 +314,13 @@ export default function Places() {
       };
     });
     
-    // Filter out exchange offices - they should only appear on the currency page
-    const nonExchangeStaticPlaces = staticPlaces.filter(p => p.category !== "exchange");
+    // Categories that should use ONLY database businesses (no static places)
+    const dbOnlyCategories = ["realestate"];
+    
+    // Filter out exchange offices and db-only categories from static places
+    const filteredStaticPlaces = staticPlaces.filter(p => 
+      p.category !== "exchange" && !dbOnlyCategories.includes(p.category)
+    );
     
     // Featured businesses first, then static places, then regular businesses
     // Filter out exchange offices from business places
@@ -326,7 +331,7 @@ export default function Places() {
       p.category !== "exchange" && !registrations[i]?.isFeatured
     );
     
-    return [...featuredBusinesses, ...nonExchangeStaticPlaces, ...regularBusinesses];
+    return [...featuredBusinesses, ...filteredStaticPlaces, ...regularBusinesses];
   }, [staticPlaces, approvedBusinesses]);
 
   useEffect(() => {
