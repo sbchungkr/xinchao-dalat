@@ -24,11 +24,11 @@ import { useTheme } from "@/components/theme-provider";
 
 import checklistImage from "@assets/thumb_01_1768683552434.jpg";
 import weatherImage from "@assets/다운로드_1768686176845.jpeg";
-import currencyImage from "@assets/stock_images/currency_exchange_mo_f45fa61f.jpg";
+import currencyImage from "@assets/Vietnamese-Currency-1_1768687843245.png";
 import airportImage from "@assets/stock_images/airport_terminal_arr_0b7ece18.jpg";
 import landmarksImage from "@assets/b4a12d1d608341cf8f3cfca61fd751a4_1768683413920.webp";
 import tipsImage from "@assets/stock_images/travel_planning_map__f5f388b7.jpg";
-import hotplacesImage from "@assets/DaNang_1768683413921.jpg";
+import hotplacesImage from "@assets/da-nang-vietnam-nightlife-09_1686936400_1768687807822.webp";
 import premiumImage from "@assets/premium_1768685864477.jpg";
 import emergencyImage from "@assets/image_1768686255091.png";
 import businessImage from "@assets/image_1768686537346.png";
