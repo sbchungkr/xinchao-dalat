@@ -114,93 +114,67 @@ export default function AdminInquiries() {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">문의 관리</h1>
-            <p className="text-sm text-[#64748B] mt-1">
-              사용자 문의를 확인하고 답변을 등록하세요
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <Badge 
-              variant={statusFilter === "all" ? "default" : "secondary"}
-              className="cursor-pointer"
-              onClick={() => setStatusFilter("all")}
-            >
-              전체 {inquiries.length}
-            </Badge>
-            <Badge 
-              variant={statusFilter === "pending" ? "default" : "secondary"}
-              className="cursor-pointer"
-              onClick={() => setStatusFilter("pending")}
-            >
-              <Clock className="w-3 h-3 mr-1" />
-              대기중 {pendingCount}
-            </Badge>
-            <Badge 
-              variant={statusFilter === "answered" ? "default" : "secondary"}
-              className="cursor-pointer bg-green-500 hover:bg-green-600"
-              onClick={() => setStatusFilter("answered")}
-            >
-              <CheckCircle className="w-3 h-3 mr-1" />
-              답변완료 {answeredCount}
-            </Badge>
-          </div>
+        <div>
+          <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">문의 관리</h1>
+          <p className="text-sm text-[#64748B] mt-1">
+            사용자 문의를 확인하고 답변을 등록하세요
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3">
+          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-4 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-[#1E3A5F]/10 flex items-center justify-center">
-                <MessageSquare className="w-6 h-6 text-[#1E3A5F]" strokeWidth={2.5} />
+              <div className="w-10 h-10 rounded-xl bg-[#1E3A5F]/10 flex items-center justify-center">
+                <MessageSquare className="w-5 h-5 text-[#1E3A5F]" strokeWidth={2.5} />
               </div>
               <div>
-                <p className="text-sm text-[#64748B]">총 문의</p>
-                <p className="text-2xl font-bold text-[#0F172A] dark:text-white">{inquiries.length}</p>
-              </div>
-            </div>
-            <div className="mt-4 pt-4 border-t border-[#E2E8F0] dark:border-[#334155]">
-              <div className="grid grid-cols-2 gap-2">
-                {Object.entries(CATEGORY_INFO).map(([key, info]) => {
-                  const Icon = info.icon;
-                  const count = inquiries.filter(i => i.category === key).length;
-                  return (
-                    <div key={key} className="flex items-center gap-2">
-                      <div 
-                        className="w-6 h-6 rounded flex items-center justify-center flex-shrink-0"
-                        style={{ backgroundColor: `${info.color}15` }}
-                      >
-                        <Icon className="w-3.5 h-3.5" style={{ color: info.color }} />
-                      </div>
-                      <span className="text-xs text-[#64748B]">{info.label}</span>
-                      <span className="text-sm font-semibold text-[#0F172A] dark:text-white ml-auto">{count}</span>
-                    </div>
-                  );
-                })}
+                <p className="text-xs text-[#64748B]">총 문의</p>
+                <p className="text-xl font-bold text-[#0F172A] dark:text-white">{inquiries.length}</p>
               </div>
             </div>
           </div>
           
-          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
+          {Object.entries(CATEGORY_INFO).map(([key, info]) => {
+            const Icon = info.icon;
+            const count = inquiries.filter(i => i.category === key).length;
+            return (
+              <div key={key} className="bg-white dark:bg-[#1E293B] rounded-xl p-4 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
+                <div className="flex items-center gap-3">
+                  <div 
+                    className="w-10 h-10 rounded-xl flex items-center justify-center"
+                    style={{ backgroundColor: `${info.color}15` }}
+                  >
+                    <Icon className="w-5 h-5" style={{ color: info.color }} strokeWidth={2.5} />
+                  </div>
+                  <div>
+                    <p className="text-xs text-[#64748B]">{info.label}</p>
+                    <p className="text-xl font-bold text-[#0F172A] dark:text-white">{count}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+          
+          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-4 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center">
-                <Clock className="w-6 h-6 text-amber-500" strokeWidth={2.5} />
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center">
+                <Clock className="w-5 h-5 text-amber-500" strokeWidth={2.5} />
               </div>
               <div>
-                <p className="text-sm text-[#64748B]">답변 대기중</p>
-                <p className="text-2xl font-bold text-[#0F172A] dark:text-white">{pendingCount}</p>
+                <p className="text-xs text-[#64748B]">대기중</p>
+                <p className="text-xl font-bold text-[#0F172A] dark:text-white">{pendingCount}</p>
               </div>
             </div>
           </div>
           
-          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
+          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-4 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center">
-                <CheckCircle className="w-6 h-6 text-green-500" strokeWidth={2.5} />
+              <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
+                <CheckCircle className="w-5 h-5 text-green-500" strokeWidth={2.5} />
               </div>
               <div>
-                <p className="text-sm text-[#64748B]">답변 완료</p>
-                <p className="text-2xl font-bold text-[#0F172A] dark:text-white">{answeredCount}</p>
+                <p className="text-xs text-[#64748B]">답변완료</p>
+                <p className="text-xl font-bold text-[#0F172A] dark:text-white">{answeredCount}</p>
               </div>
             </div>
           </div>
@@ -211,7 +185,7 @@ export default function AdminInquiries() {
             variant={categoryFilter === "all" ? "default" : "ghost"}
             size="sm"
             onClick={() => setCategoryFilter("all")}
-            className={categoryFilter === "all" ? "bg-[#1E3A5F] hover:bg-[#1E3A5F]/90" : ""}
+            className={`border-0 shadow-none ${categoryFilter === "all" ? "bg-[#1E3A5F] hover:bg-[#1E3A5F]/90" : ""}`}
             data-testid="filter-category-all"
           >
             <LayoutGrid className="w-4 h-4 mr-1" />
@@ -225,7 +199,7 @@ export default function AdminInquiries() {
                 variant={categoryFilter === key ? "default" : "ghost"}
                 size="sm"
                 onClick={() => setCategoryFilter(key)}
-                className={categoryFilter === key ? "bg-[#1E3A5F] hover:bg-[#1E3A5F]/90" : ""}
+                className={`border-0 shadow-none ${categoryFilter === key ? "bg-[#1E3A5F] hover:bg-[#1E3A5F]/90" : ""}`}
                 data-testid={`filter-category-${key}`}
               >
                 <Icon className="w-4 h-4 mr-1" />
