@@ -42,14 +42,14 @@ export function DashboardCard({
         data-testid={`card-${title}`}
       >
         {image ? (
-          <div className="relative w-full h-24 overflow-hidden">
+          <div className="relative w-full h-28 overflow-hidden">
             <img 
               src={image} 
               alt={title} 
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-            <div className="absolute bottom-2 left-2 right-2 flex items-center gap-1.5">
+            <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
+            <div className="absolute top-2 left-2 right-2 flex items-center gap-1.5">
               <div 
                 className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 bg-white/20 backdrop-blur-sm"
               >
@@ -57,7 +57,7 @@ export function DashboardCard({
                   className="w-4 h-4 text-white" 
                 />
               </div>
-              <h3 className="text-sm font-bold text-white leading-tight line-clamp-2 drop-shadow-md">
+              <h3 className="text-base font-bold text-white leading-tight line-clamp-2 drop-shadow-md">
                 {title.includes('\n') ? (
                   title.split('\n').map((line, i) => (
                     <span key={i}>
