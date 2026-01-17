@@ -573,7 +573,7 @@ export class DatabaseStorage implements IStorage {
 
   async updateBusinessInquiryFeedback(id: string, feedback: string): Promise<BusinessInquiry | undefined> {
     const [updated] = await db.update(businessInquiries)
-      .set({ adminFeedback: feedback, status: "reviewed", updatedAt: new Date() })
+      .set({ adminFeedback: feedback, status: "answered", updatedAt: new Date() })
       .where(eq(businessInquiries.id, id))
       .returning();
     return updated;

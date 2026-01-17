@@ -18,8 +18,7 @@ import {
   AlertCircle,
   HelpCircle,
   Phone,
-  Mail,
-  Building2
+  Mail
 } from "lucide-react";
 import type { BusinessInquiry } from "@shared/schema";
 
@@ -191,13 +190,13 @@ export default function AdminInquiries() {
                       className="w-full flex items-center gap-4 p-4 hover:bg-[#F8FAFC] dark:hover:bg-[#334155] transition-colors text-left"
                       data-testid={`inquiry-row-${inquiry.id}`}
                     >
-                      {getCategoryDisplay(inquiry.businessType)}
+                      {getCategoryDisplay(inquiry.category)}
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-[#0F172A] dark:text-white truncate">
-                          {inquiry.businessName}
+                          {inquiry.title}
                         </p>
                         <p className="text-xs text-[#64748B] truncate">
-                          {inquiry.contactName} · {inquiry.createdAt ? new Date(inquiry.createdAt).toLocaleDateString('ko-KR') : ''}
+                          {inquiry.createdAt ? new Date(inquiry.createdAt).toLocaleDateString('ko-KR') : ''}
                         </p>
                       </div>
                       <Badge 
@@ -217,16 +216,13 @@ export default function AdminInquiries() {
                       <div className="px-4 pb-4 space-y-4">
                         <div className="bg-[#F8FAFC] dark:bg-[#0F172A] rounded-lg p-4 space-y-3">
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div className="flex items-center gap-2 text-sm">
-                              <Building2 className="w-4 h-4 text-[#64748B]" />
-                              <span className="text-[#64748B]">업체명:</span>
-                              <span className="text-[#0F172A] dark:text-white font-medium">{inquiry.businessName}</span>
-                            </div>
-                            <div className="flex items-center gap-2 text-sm">
-                              <Phone className="w-4 h-4 text-[#64748B]" />
-                              <span className="text-[#64748B]">연락처:</span>
-                              <span className="text-[#0F172A] dark:text-white font-medium">{inquiry.contactPhone}</span>
-                            </div>
+                            {inquiry.contactPhone && (
+                              <div className="flex items-center gap-2 text-sm">
+                                <Phone className="w-4 h-4 text-[#64748B]" />
+                                <span className="text-[#64748B]">연락처:</span>
+                                <span className="text-[#0F172A] dark:text-white font-medium">{inquiry.contactPhone}</span>
+                              </div>
+                            )}
                             {inquiry.contactEmail && (
                               <div className="flex items-center gap-2 text-sm">
                                 <Mail className="w-4 h-4 text-[#64748B]" />
@@ -235,14 +231,12 @@ export default function AdminInquiries() {
                               </div>
                             )}
                           </div>
-                          {inquiry.message && (
-                            <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#334155]">
-                              <p className="text-xs text-[#64748B] mb-1">문의 내용</p>
-                              <p className="text-sm text-[#0F172A] dark:text-white whitespace-pre-wrap">
-                                {inquiry.message}
-                              </p>
-                            </div>
-                          )}
+                          <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#334155]">
+                            <p className="text-xs text-[#64748B] mb-1">문의 내용</p>
+                            <p className="text-sm text-[#0F172A] dark:text-white whitespace-pre-wrap">
+                              {inquiry.content}
+                            </p>
+                          </div>
                         </div>
 
                         {inquiry.status !== "answered" && (

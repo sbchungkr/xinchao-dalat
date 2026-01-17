@@ -309,16 +309,25 @@ export type ExchangeRateHistoryEntry = typeof exchangeRateHistory.$inferSelect;
 // Business Inquiries
 export const businessInquiries = pgTable("business_inquiries", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  businessName: text("business_name").notNull(),
-  businessType: text("business_type").notNull(),
-  contactName: text("contact_name").notNull(),
-  contactPhone: text("contact_phone").notNull(),
+  category: text("category").notNull(),
+  title: text("title").notNull(),
+  content: text("content").notNull(),
   contactEmail: text("contact_email"),
-  message: text("message"),
+  contactPhone: text("contact_phone"),
   status: text("status").notNull().default("pending"),
+  adminFeedback: text("admin_feedback"),
   createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at"),
 });
 
+export const insertBusinessInquirySchema = createInsertSchema(businessInquiries).omit({
+  id: true,
+  status: true,
+  adminFeedback: true,
+  createdAt: true,
+  updatedAt: true,
+});
+export type InsertBusinessInquiry = z.infer<typeof insertBusinessInquirySchema>;
 export type BusinessInquiry = typeof businessInquiries.$inferSelect;
 
 // Premium Section Filters (sectionFilters from JSON)

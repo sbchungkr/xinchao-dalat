@@ -173,25 +173,6 @@ export default function BusinessInquiryPage() {
                       ))}
                     </SelectContent>
                   </Select>
-                ) : selectedCategory === "infoRequest" ? (
-                  <Select
-                    value={formData.title}
-                    onValueChange={(value) => setFormData({ ...formData, title: value })}
-                  >
-                    <SelectTrigger 
-                      className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
-                      data-testid="select-title-info"
-                    >
-                      <SelectValue placeholder="정보 요청 유형을 선택하세요" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-white dark:bg-[#2A2C2E]">
-                      {INFO_REQUEST_TITLE_OPTIONS.map((option) => (
-                        <SelectItem key={option.value} value={option.value}>
-                          {option.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
                 ) : (
                   <Input
                     value={formData.title}
