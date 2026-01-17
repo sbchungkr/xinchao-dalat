@@ -18,7 +18,12 @@ import {
   AlertCircle,
   HelpCircle,
   Phone,
-  Mail
+  Mail,
+  LayoutGrid,
+  User,
+  Calendar,
+  MessageCircle,
+  Plus
 } from "lucide-react";
 import type { BusinessInquiry } from "@shared/schema";
 
@@ -33,6 +38,8 @@ export default function AdminInquiries() {
   const { toast } = useToast();
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [feedbackText, setFeedbackText] = useState<Record<string, string>>({});
+  const [additionalFeedback, setAdditionalFeedback] = useState<Record<string, string>>({});
+  const [showAddFeedback, setShowAddFeedback] = useState<Record<string, boolean>>({});
   const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "answered">("all");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
 
@@ -51,7 +58,8 @@ export default function AdminInquiries() {
         description: "사용자에게 답변이 전달됩니다.",
       });
       setFeedbackText({});
-      setExpandedId(null);
+      setAdditionalFeedback({});
+      setShowAddFeedback({});
     },
     onError: () => {
       toast({
@@ -71,8 +79,8 @@ export default function AdminInquiries() {
   const pendingCount = inquiries.filter((i) => i.status === "pending").length;
   const answeredCount = inquiries.filter((i) => i.status === "answered").length;
 
-  const handleSubmitFeedback = (id: string) => {
-    const feedback = feedbackText[id];
+  const handleSubmitFeedback = (id: string, isAdditional: boolean = false) => {
+    const feedback = isAdditional ? additionalFeedback[id] : feedbackText[id];
     if (!feedback?.trim()) {
       toast({
         title: "답변을 입력해주세요",
@@ -80,25 +88,26 @@ export default function AdminInquiries() {
       });
       return;
     }
-    feedbackMutation.mutate({ id, feedback });
+    
+    const inquiry = inquiries.find(i => i.id === id);
+    const existingFeedback = inquiry?.adminFeedback || "";
+    const newFeedback = isAdditional && existingFeedback 
+      ? `${existingFeedback}\n\n---\n\n[추가 답변 - ${new Date().toLocaleString('ko-KR')}]\n${feedback}`
+      : feedback;
+    
+    feedbackMutation.mutate({ id, feedback: newFeedback });
   };
 
-  const getCategoryDisplay = (businessType: string) => {
-    const info = CATEGORY_INFO[businessType] || CATEGORY_INFO.other;
-    const Icon = info.icon;
-    return (
-      <div className="flex items-center gap-2 w-[140px] flex-shrink-0">
-        <div 
-          className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-          style={{ backgroundColor: `${info.color}15` }}
-        >
-          <Icon className="w-4 h-4" style={{ color: info.color }} />
-        </div>
-        <span className="text-sm font-medium truncate" style={{ color: info.color }}>
-          {info.label}
-        </span>
-      </div>
-    );
+  const formatDateTime = (dateString: string | Date | null) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return date.toLocaleString('ko-KR', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
   };
 
   return (
@@ -138,70 +147,68 @@ export default function AdminInquiries() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            variant={categoryFilter === "all" ? "default" : "outline"}
-            size="sm"
-            onClick={() => setCategoryFilter("all")}
-            className={categoryFilter === "all" ? "bg-[#1E3A5F] hover:bg-[#1E3A5F]/90" : ""}
-            data-testid="filter-category-all"
-          >
-            전체
-          </Button>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-4 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#1E3A5F]/10 flex items-center justify-center">
+                <MessageSquare className="w-5 h-5 text-[#1E3A5F]" strokeWidth={2.5} />
+              </div>
+              <div>
+                <p className="text-xs text-[#64748B]">총 문의</p>
+                <p className="text-xl font-bold text-[#0F172A] dark:text-white">{inquiries.length}</p>
+              </div>
+            </div>
+          </div>
           {Object.entries(CATEGORY_INFO).map(([key, info]) => {
             const Icon = info.icon;
             const count = inquiries.filter(i => i.category === key).length;
             return (
-              <Button
-                key={key}
-                variant={categoryFilter === key ? "default" : "outline"}
-                size="sm"
-                onClick={() => setCategoryFilter(key)}
-                className={categoryFilter === key ? "" : ""}
-                style={categoryFilter === key ? { backgroundColor: info.color } : {}}
-                data-testid={`filter-category-${key}`}
-              >
-                <Icon className="w-4 h-4 mr-1" />
-                {info.label} ({count})
-              </Button>
+              <div key={key} className="bg-white dark:bg-[#1E293B] rounded-xl p-4 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
+                <div className="flex items-center gap-3">
+                  <div 
+                    className="w-10 h-10 rounded-xl flex items-center justify-center"
+                    style={{ backgroundColor: `${info.color}15` }}
+                  >
+                    <Icon className="w-5 h-5" style={{ color: info.color }} strokeWidth={2.5} />
+                  </div>
+                  <div>
+                    <p className="text-xs text-[#64748B]">{info.label}</p>
+                    <p className="text-xl font-bold text-[#0F172A] dark:text-white">{count}</p>
+                  </div>
+                </div>
+              </div>
             );
           })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-[#1E3A5F]/10 flex items-center justify-center">
-                <MessageSquare className="w-6 h-6 text-[#1E3A5F]" strokeWidth={2.5} />
-              </div>
-              <div>
-                <p className="text-sm text-[#64748B]">총 문의</p>
-                <p className="text-2xl font-bold text-[#0F172A] dark:text-white">{inquiries.length}</p>
-              </div>
-            </div>
-          </div>
-          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center">
-                <Clock className="w-6 h-6 text-amber-500" strokeWidth={2.5} />
-              </div>
-              <div>
-                <p className="text-sm text-[#64748B]">대기중</p>
-                <p className="text-2xl font-bold text-[#0F172A] dark:text-white">{pendingCount}</p>
-              </div>
-            </div>
-          </div>
-          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center">
-                <CheckCircle className="w-6 h-6 text-green-500" strokeWidth={2.5} />
-              </div>
-              <div>
-                <p className="text-sm text-[#64748B]">답변완료</p>
-                <p className="text-2xl font-bold text-[#0F172A] dark:text-white">{answeredCount}</p>
-              </div>
-            </div>
-          </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant={categoryFilter === "all" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => setCategoryFilter("all")}
+            className={categoryFilter === "all" ? "bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 border-0" : "border-0"}
+            data-testid="filter-category-all"
+          >
+            <LayoutGrid className="w-4 h-4 mr-1" />
+            전체
+          </Button>
+          {Object.entries(CATEGORY_INFO).map(([key, info]) => {
+            const Icon = info.icon;
+            return (
+              <Button
+                key={key}
+                variant={categoryFilter === key ? "default" : "ghost"}
+                size="sm"
+                onClick={() => setCategoryFilter(key)}
+                className="border-0"
+                style={categoryFilter === key ? { backgroundColor: info.color } : {}}
+                data-testid={`filter-category-${key}`}
+              >
+                <Icon className="w-4 h-4 mr-1" />
+                {info.label}
+              </Button>
+            );
+          })}
         </div>
 
         <div className="bg-white dark:bg-[#1E293B] rounded-xl shadow-sm border border-[#E2E8F0] dark:border-[#334155] overflow-hidden">
@@ -215,6 +222,9 @@ export default function AdminInquiries() {
             <div className="divide-y divide-[#E2E8F0] dark:divide-[#334155]">
               {filteredInquiries.map((inquiry) => {
                 const isExpanded = expandedId === inquiry.id;
+                const categoryInfo = CATEGORY_INFO[inquiry.category] || CATEGORY_INFO.other;
+                const CategoryIcon = categoryInfo.icon;
+                
                 return (
                   <div key={inquiry.id} className="bg-white dark:bg-[#1E293B]">
                     <button
@@ -222,14 +232,20 @@ export default function AdminInquiries() {
                       className="w-full flex items-center gap-4 p-4 hover:bg-[#F8FAFC] dark:hover:bg-[#334155] transition-colors text-left"
                       data-testid={`inquiry-row-${inquiry.id}`}
                     >
-                      {getCategoryDisplay(inquiry.category)}
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-[#0F172A] dark:text-white truncate">
                           {inquiry.title}
                         </p>
-                        <p className="text-xs text-[#64748B] truncate">
-                          {inquiry.createdAt ? new Date(inquiry.createdAt).toLocaleDateString('ko-KR') : ''}
-                        </p>
+                        <div className="flex items-center gap-3 mt-1 text-xs text-[#64748B]">
+                          <span className="flex items-center gap-1">
+                            <User className="w-3 h-3" />
+                            {inquiry.contactEmail || "비회원"}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Calendar className="w-3 h-3" />
+                            {formatDateTime(inquiry.createdAt)}
+                          </span>
+                        </div>
                       </div>
                       <Badge 
                         variant={inquiry.status === "answered" ? "default" : "secondary"}
@@ -246,8 +262,28 @@ export default function AdminInquiries() {
 
                     {isExpanded && (
                       <div className="px-4 pb-4 space-y-4">
+                        <div 
+                          className="flex items-center gap-2 px-3 py-2 rounded-lg w-fit"
+                          style={{ backgroundColor: `${categoryInfo.color}15` }}
+                        >
+                          <CategoryIcon className="w-4 h-4" style={{ color: categoryInfo.color }} />
+                          <span className="text-sm font-medium" style={{ color: categoryInfo.color }}>
+                            {categoryInfo.label}
+                          </span>
+                        </div>
+
                         <div className="bg-[#F8FAFC] dark:bg-[#0F172A] rounded-lg p-4 space-y-3">
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="flex items-center gap-2 text-sm">
+                              <User className="w-4 h-4 text-[#64748B]" />
+                              <span className="text-[#64748B]">작성자:</span>
+                              <span className="text-[#0F172A] dark:text-white font-medium">{inquiry.contactEmail || "비회원"}</span>
+                            </div>
+                            <div className="flex items-center gap-2 text-sm">
+                              <Calendar className="w-4 h-4 text-[#64748B]" />
+                              <span className="text-[#64748B]">작성일:</span>
+                              <span className="text-[#0F172A] dark:text-white font-medium">{formatDateTime(inquiry.createdAt)}</span>
+                            </div>
                             {inquiry.contactPhone && (
                               <div className="flex items-center gap-2 text-sm">
                                 <Phone className="w-4 h-4 text-[#64748B]" />
@@ -271,27 +307,71 @@ export default function AdminInquiries() {
                           </div>
                         </div>
 
-                        {inquiry.status !== "answered" && (
+                        {inquiry.adminFeedback && (
+                          <div className="bg-[#1E3A5F]/5 dark:bg-[#1E3A5F]/20 rounded-lg p-4 border-l-4 border-[#1E3A5F]">
+                            <div className="flex items-center gap-2 mb-2">
+                              <MessageCircle className="w-4 h-4 text-[#1E3A5F]" />
+                              <span className="text-sm font-medium text-[#1E3A5F]">관리자 답변</span>
+                            </div>
+                            <p className="text-sm text-[#0F172A] dark:text-white whitespace-pre-wrap">
+                              {inquiry.adminFeedback}
+                            </p>
+                          </div>
+                        )}
+
+                        {inquiry.status === "answered" && !showAddFeedback[inquiry.id] && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setShowAddFeedback({ ...showAddFeedback, [inquiry.id]: true })}
+                            className="border-[#1E3A5F] text-[#1E3A5F]"
+                            data-testid={`button-add-feedback-${inquiry.id}`}
+                          >
+                            <Plus className="w-4 h-4 mr-1" />
+                            추가 답변
+                          </Button>
+                        )}
+
+                        {(inquiry.status !== "answered" || showAddFeedback[inquiry.id]) && (
                           <div className="space-y-2">
                             <label className="text-sm font-medium text-[#0F172A] dark:text-white">
-                              답변 작성
+                              {inquiry.status === "answered" ? "추가 답변 작성" : "답변 작성"}
                             </label>
                             <Textarea
-                              value={feedbackText[inquiry.id] || ""}
-                              onChange={(e) => setFeedbackText({ ...feedbackText, [inquiry.id]: e.target.value })}
+                              value={inquiry.status === "answered" ? (additionalFeedback[inquiry.id] || "") : (feedbackText[inquiry.id] || "")}
+                              onChange={(e) => {
+                                if (inquiry.status === "answered") {
+                                  setAdditionalFeedback({ ...additionalFeedback, [inquiry.id]: e.target.value });
+                                } else {
+                                  setFeedbackText({ ...feedbackText, [inquiry.id]: e.target.value });
+                                }
+                              }}
                               placeholder="답변 내용을 입력하세요..."
                               className="min-h-[100px]"
                               data-testid={`textarea-feedback-${inquiry.id}`}
                             />
-                            <Button
-                              onClick={() => handleSubmitFeedback(inquiry.id)}
-                              disabled={feedbackMutation.isPending}
-                              className="bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white"
-                              data-testid={`button-submit-feedback-${inquiry.id}`}
-                            >
-                              <Send className="w-4 h-4 mr-2" />
-                              {feedbackMutation.isPending ? "등록 중..." : "답변 등록"}
-                            </Button>
+                            <div className="flex gap-2">
+                              <Button
+                                onClick={() => handleSubmitFeedback(inquiry.id, inquiry.status === "answered")}
+                                disabled={feedbackMutation.isPending}
+                                className="bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white"
+                                data-testid={`button-submit-feedback-${inquiry.id}`}
+                              >
+                                <Send className="w-4 h-4 mr-2" />
+                                {feedbackMutation.isPending ? "등록 중..." : "답변 등록"}
+                              </Button>
+                              {showAddFeedback[inquiry.id] && (
+                                <Button
+                                  variant="ghost"
+                                  onClick={() => {
+                                    setShowAddFeedback({ ...showAddFeedback, [inquiry.id]: false });
+                                    setAdditionalFeedback({ ...additionalFeedback, [inquiry.id]: "" });
+                                  }}
+                                >
+                                  취소
+                                </Button>
+                              )}
+                            </div>
                           </div>
                         )}
                       </div>
