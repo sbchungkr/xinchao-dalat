@@ -590,7 +590,7 @@ export default function BusinessApprovals() {
         size="sm"
         variant="ghost"
         onClick={() => setSelectedCategory(null)}
-        className="h-7 text-xs border-0 px-3"
+        className="h-7 text-xs border-0 px-2"
         style={{ 
           backgroundColor: selectedCategory === null ? "#1E3A5F" : "transparent",
           color: selectedCategory === null ? "white" : undefined
@@ -608,7 +608,7 @@ export default function BusinessApprovals() {
             size="sm"
             variant="ghost"
             onClick={() => setSelectedCategory(cat.id)}
-            className="h-7 text-xs px-3 border-0 whitespace-nowrap"
+            className="h-7 text-xs px-2 border-0 whitespace-nowrap"
             style={{ 
               backgroundColor: selectedCategory === cat.id ? "#1E3A5F" : "transparent",
               color: selectedCategory === cat.id ? "white" : undefined
