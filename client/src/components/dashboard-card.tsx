@@ -47,6 +47,8 @@ export function DashboardCard({
               src={image} 
               alt={title} 
               className="w-full h-full object-cover"
+              loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
             <div className="absolute top-2 left-2 right-2 flex items-center gap-1.5">
