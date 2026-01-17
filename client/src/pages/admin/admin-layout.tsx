@@ -11,7 +11,8 @@ import {
   LogOut,
   Menu,
   X,
-  Store
+  Store,
+  ClipboardList
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -24,6 +25,7 @@ const menuItems = [
   { path: "/admin", icon: LayoutDashboard, label: "대시보드", exact: true },
   { path: "/admin/users", icon: Users, label: "사용자 관리" },
   { path: "/admin/business-approvals", icon: Store, label: "업소 관리" },
+  { path: "/admin/business-registrations", icon: ClipboardList, label: "입점 관리" },
   { path: "/admin/premium-guides", icon: BookOpen, label: "프리미엄 가이드" },
   { path: "/admin/premium-content", icon: FolderOpen, label: "프리미엄 기본정보" },
   { path: "/admin/payments", icon: CreditCard, label: "결제/구독" },

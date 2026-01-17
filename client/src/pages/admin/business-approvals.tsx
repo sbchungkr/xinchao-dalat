@@ -1,17 +1,15 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
-  CheckCircle, XCircle, Clock, Eye, Store, Search, ArrowUpDown,
-  MapPin, Phone, Globe, MessageCircle, AlertCircle, Star, Plus, Pencil, 
-  Power, PowerOff, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart,
-  Building, Hotel, Flag, Gift, Car, Briefcase, DollarSign, Coins, Trash2
+  Store, Search, ArrowUpDown, Plus, Pencil, CheckCircle, XCircle, Clock, AlertCircle,
+  Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart,
+  Building, Hotel, Flag, Gift, Car, Briefcase, Coins, Trash2
 } from "lucide-react";
 import AdminLayout from "./admin-layout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -155,16 +153,11 @@ export default function BusinessApprovals() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   
-  const [mainTab, setMainTab] = useState("businesses");
   const [businessTab, setBusinessTab] = useState("all");
   const [businessOriginFilter, setBusinessOriginFilter] = useState<"korean" | "vietnamese">("korean");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("name");
-  const [selectedBusiness, setSelectedBusiness] = useState<BusinessRegistration | null>(null);
-  const [detailDialogOpen, setDetailDialogOpen] = useState(false);
-  const [rejectDialogOpen, setRejectDialogOpen] = useState(false);
-  const [rejectReason, setRejectReason] = useState("");
   const [editMode, setEditMode] = useState(false);
   const [editingBusiness, setEditingBusiness] = useState<BusinessRegistration | null>(null);
   const [isCreatingNew, setIsCreatingNew] = useState(false);
@@ -185,9 +178,6 @@ export default function BusinessApprovals() {
     queryKey: ["/api/admin/business-registrations"],
   });
 
-  const { data: pendingCount } = useQuery<{ count: number }>({
-    queryKey: ["/api/admin/business-registrations/pending-count"],
-  });
 
   // Fetch categories for management and display (filtered by origin for category management)
   const { data: categoriesData, refetch: refetchCategories } = useQuery<{ categories: any[] }>({
@@ -259,31 +249,6 @@ export default function BusinessApprovals() {
     },
     onError: (error: Error) => {
       toast({ title: "카테고리 삭제 실패", description: error.message, variant: "destructive" });
-    },
-  });
-
-  const approveMutation = useMutation({
-    mutationFn: async (id: string) => {
-      return apiRequest("POST", `/api/admin/business-registrations/${id}/approve`);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations/pending-count"] });
-      toast({ title: "승인 완료", description: "업소가 승인되었습니다." });
-      setDetailDialogOpen(false);
-    },
-  });
-
-  const rejectMutation = useMutation({
-    mutationFn: async ({ id, reason }: { id: string; reason: string }) => {
-      return apiRequest("POST", `/api/admin/business-registrations/${id}/reject`, { reason });
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations/pending-count"] });
-      toast({ title: "거절 완료", description: "업소 등록이 거절되었습니다." });
-      setRejectDialogOpen(false);
-      setRejectReason("");
     },
   });
 
@@ -476,7 +441,6 @@ export default function BusinessApprovals() {
   
   // Filter by status for different tabs
   // Include businesses with status "approved" or null/undefined (legacy data)
-  const pendingBusinesses = originFilteredBusinesses.filter(b => b.status === "pending");
   const approvedBusinesses = originFilteredBusinesses.filter(b => b.status !== "pending" && b.status !== "rejected");
   // 메인화면 노출업소: 환전소를 제외한 모든 업소
   const featuredBusinesses = approvedBusinesses.filter(b => b.categoryId !== "exchange");
@@ -611,77 +575,6 @@ export default function BusinessApprovals() {
     );
   };
 
-  // Pending Business Card (for 입점관리)
-  const PendingBusinessCard = ({ business }: { business: BusinessRegistration }) => {
-    const CategoryIcon = categoryIcons[business.categoryId] || Store;
-    
-    return (
-      <Card 
-        className="p-4 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]"
-        data-testid={`card-pending-${business.id}`}
-      >
-        <div className="flex items-start gap-4">
-          {business.mainImage ? (
-            <img 
-              src={business.mainImage} 
-              alt={business.name}
-              className="w-20 h-20 rounded-lg object-cover bg-gray-100 dark:bg-gray-700"
-            />
-          ) : (
-            <div className="w-20 h-20 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
-              <CategoryIcon className="w-8 h-8 text-[#64748B]" />
-            </div>
-          )}
-          
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1 flex-wrap">
-              <h3 className="font-semibold text-[#0F172A] dark:text-white">{business.name}</h3>
-              {getStatusBadge(business.status)}
-            </div>
-            <p className="text-sm text-[#64748B]">{getCategoryName(business.categoryId)}</p>
-            {business.description && (
-              <p className="text-sm text-[#64748B] line-clamp-2 mt-1">{business.description}</p>
-            )}
-            <div className="flex items-center gap-4 mt-2 text-xs text-[#64748B]">
-              <span>{new Date(business.createdAt).toLocaleDateString()}</span>
-            </div>
-          </div>
-          
-          <div className="flex flex-col gap-2">
-            <Button 
-              size="sm"
-              className="bg-green-600 hover:bg-green-700"
-              onClick={() => approveMutation.mutate(business.id)}
-              disabled={approveMutation.isPending}
-              data-testid={`button-approve-${business.id}`}
-            >
-              <CheckCircle className="w-4 h-4 mr-1" />
-              승인
-            </Button>
-            <Button 
-              size="sm"
-              variant="destructive"
-              onClick={() => { setSelectedBusiness(business); setRejectDialogOpen(true); }}
-              data-testid={`button-reject-${business.id}`}
-            >
-              <XCircle className="w-4 h-4 mr-1" />
-              거절
-            </Button>
-            <Button 
-              size="sm" 
-              variant="outline"
-              onClick={() => handleEdit(business)}
-              data-testid={`button-edit-pending-${business.id}`}
-            >
-              <Pencil className="w-4 h-4 mr-1" />
-              수정
-            </Button>
-          </div>
-        </div>
-      </Card>
-    );
-  };
-
   // Category Icon Filter - filter by businessOriginFilter
   const filteredCategories = useMemo(() => {
     return categories.filter(cat => cat.businessOrigin === businessOriginFilter);
@@ -749,9 +642,6 @@ export default function BusinessApprovals() {
             <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">업소 관리</h1>
             <p className="text-[#64748B] dark:text-[#94A3B8] mt-1">
               총 {allBusinesses.length}개 업소
-              {pendingCount && pendingCount.count > 0 && (
-                <Badge className="ml-2 bg-yellow-500">{pendingCount.count}개 승인 대기</Badge>
-              )}
             </p>
           </div>
           <div className="flex gap-2">
@@ -766,20 +656,7 @@ export default function BusinessApprovals() {
           </div>
         </div>
 
-        <Tabs value={mainTab} onValueChange={setMainTab}>
-          <TabsList className="grid w-full grid-cols-2 lg:w-auto lg:inline-flex">
-            <TabsTrigger value="businesses" data-testid="tab-businesses">
-              업소정보관리
-            </TabsTrigger>
-            <TabsTrigger value="registrations" data-testid="tab-registrations">
-              입점관리
-              {pendingCount && pendingCount.count > 0 && (
-                <Badge className="ml-2 bg-yellow-500 text-xs">{pendingCount.count}</Badge>
-              )}
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="businesses" className="space-y-4">
+        <div className="space-y-4">
             <div className="flex bg-[#E8E8E8] dark:bg-[#1E293B] rounded-xl p-1 mb-4">
               <button
                 onClick={() => setBusinessOriginFilter("korean")}
@@ -927,67 +804,8 @@ export default function BusinessApprovals() {
                 </TabsContent>
               </div>
             </Tabs>
-          </TabsContent>
-
-          <TabsContent value="registrations" className="space-y-4">
-            <Card className="p-4 bg-white dark:bg-[#1E293B]">
-              <h2 className="font-semibold mb-4">입점 신청 대기 ({pendingBusinesses.length}건)</h2>
-              {isLoading ? (
-                <div className="space-y-4">
-                  {[1, 2, 3].map(i => (
-                    <Card key={i} className="p-4 animate-pulse">
-                      <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/3 mb-2" />
-                      <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/2" />
-                    </Card>
-                  ))}
-                </div>
-              ) : pendingBusinesses.length > 0 ? (
-                <div className="space-y-4">
-                  {pendingBusinesses.map(business => (
-                    <PendingBusinessCard key={business.id} business={business} />
-                  ))}
-                </div>
-              ) : (
-                <div className="text-center py-8 text-[#64748B]">
-                  <CheckCircle className="w-12 h-12 mx-auto mb-4 text-green-500" />
-                  <p>대기 중인 입점 신청이 없습니다</p>
-                </div>
-              )}
-            </Card>
-          </TabsContent>
-        </Tabs>
+          </div>
       </div>
-
-      {/* Reject Dialog */}
-      <Dialog open={rejectDialogOpen} onOpenChange={setRejectDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>입점 거절</DialogTitle>
-            <DialogDescription>
-              거절 사유를 입력해주세요. 신청자에게 전달됩니다.
-            </DialogDescription>
-          </DialogHeader>
-          <Textarea
-            placeholder="거절 사유를 입력하세요..."
-            value={rejectReason}
-            onChange={(e) => setRejectReason(e.target.value)}
-            data-testid="textarea-reject-reason"
-          />
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setRejectDialogOpen(false)}>
-              취소
-            </Button>
-            <Button
-              variant="destructive"
-              onClick={() => selectedBusiness && rejectMutation.mutate({ id: selectedBusiness.id, reason: rejectReason })}
-              disabled={!rejectReason.trim() || rejectMutation.isPending}
-              data-testid="button-confirm-reject"
-            >
-              거절
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
 
       {/* Delete Confirmation Dialog */}
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
