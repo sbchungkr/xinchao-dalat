@@ -63,6 +63,30 @@ const mockAnalytics: AnalyticsData = {
 };
 
 const mockTrafficData = [
+  { date: "12/15", visitors: 980, pageViews: 3650 },
+  { date: "12/16", visitors: 1050, pageViews: 3920 },
+  { date: "12/17", visitors: 1120, pageViews: 4180 },
+  { date: "12/18", visitors: 1200, pageViews: 4520 },
+  { date: "12/19", visitors: 1150, pageViews: 4380 },
+  { date: "12/20", visitors: 1280, pageViews: 4850 },
+  { date: "12/21", visitors: 1350, pageViews: 5120 },
+  { date: "12/22", visitors: 1420, pageViews: 5480 },
+  { date: "12/23", visitors: 1580, pageViews: 6020 },
+  { date: "12/24", visitors: 1720, pageViews: 6580 },
+  { date: "12/25", visitors: 1850, pageViews: 7120 },
+  { date: "12/26", visitors: 1680, pageViews: 6450 },
+  { date: "12/27", visitors: 1520, pageViews: 5820 },
+  { date: "12/28", visitors: 1450, pageViews: 5520 },
+  { date: "12/29", visitors: 1380, pageViews: 5280 },
+  { date: "12/30", visitors: 1420, pageViews: 5450 },
+  { date: "12/31", visitors: 1580, pageViews: 6120 },
+  { date: "1/1", visitors: 1750, pageViews: 6780 },
+  { date: "1/2", visitors: 1620, pageViews: 6250 },
+  { date: "1/3", visitors: 1480, pageViews: 5680 },
+  { date: "1/4", visitors: 1350, pageViews: 5120 },
+  { date: "1/5", visitors: 1280, pageViews: 4850 },
+  { date: "1/6", visitors: 1180, pageViews: 4480 },
+  { date: "1/7", visitors: 1050, pageViews: 3980 },
   { date: "1/8", visitors: 1120, pageViews: 4250 },
   { date: "1/9", visitors: 1380, pageViews: 5620 },
   { date: "1/10", visitors: 1250, pageViews: 4920 },
@@ -251,8 +275,8 @@ export default function AnalyticsPage() {
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                  <XAxis dataKey="date" stroke="#94A3B8" fontSize={12} />
-                  <YAxis stroke="#94A3B8" fontSize={12} />
+                  <XAxis dataKey="date" stroke="#94A3B8" fontSize={10} />
+                  <YAxis stroke="#94A3B8" fontSize={12} width={35} />
                   <Tooltip 
                     contentStyle={{ 
                       backgroundColor: 'rgba(255,255,255,0.95)', 

@@ -97,6 +97,13 @@ const mockStats: PaymentStats = {
 };
 
 const mockRevenueData = [
+  { month: "2월", revenue: 980000 },
+  { month: "3월", revenue: 1120000 },
+  { month: "4월", revenue: 1350000 },
+  { month: "5월", revenue: 1480000 },
+  { month: "6월", revenue: 1620000 },
+  { month: "7월", revenue: 1750000 },
+  { month: "8월", revenue: 1680000 },
   { month: "9월", revenue: 1850000 },
   { month: "10월", revenue: 2100000 },
   { month: "11월", revenue: 2350000 },
@@ -365,6 +372,7 @@ export default function PaymentsPage() {
                   <YAxis 
                     stroke="#94A3B8" 
                     fontSize={12}
+                    width={35}
                     tickFormatter={(value) => `${(value / 10000).toFixed(0)}만`}
                   />
                   <Tooltip 
