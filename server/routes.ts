@@ -716,7 +716,9 @@ export async function registerRoutes(
       if (!category || !title || !content) {
         return res.status(400).json({ error: "Missing required fields" });
       }
+      const userId = req.user?.id || null;
       const inquiry = await storage.createBusinessInquiry({
+        userId,
         category,
         title,
         content,

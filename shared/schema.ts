@@ -309,6 +309,7 @@ export type ExchangeRateHistoryEntry = typeof exchangeRateHistory.$inferSelect;
 // Business Inquiries
 export const businessInquiries = pgTable("business_inquiries", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id"),
   category: text("category").notNull(),
   title: text("title").notNull(),
   content: text("content").notNull(),

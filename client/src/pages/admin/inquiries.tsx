@@ -23,15 +23,16 @@ import {
   User,
   Calendar,
   MessageCircle,
-  Plus
+  Plus,
+  ListFilter
 } from "lucide-react";
 import type { BusinessInquiry } from "@shared/schema";
 
 const CATEGORY_INFO: Record<string, { icon: typeof Briefcase; label: string; color: string }> = {
-  business: { icon: Briefcase, label: "비즈니스 문의", color: "#3B82F6" },
+  business: { icon: Briefcase, label: "비즈니스", color: "#3B82F6" },
   suggestion: { icon: Lightbulb, label: "제안", color: "#F59E0B" },
   report: { icon: AlertCircle, label: "제보", color: "#EF4444" },
-  other: { icon: HelpCircle, label: "기타 문의", color: "#8B5CF6" },
+  other: { icon: HelpCircle, label: "기타", color: "#8B5CF6" },
 };
 
 export default function AdminInquiries() {
@@ -147,38 +148,62 @@ export default function AdminInquiries() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-4 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1E3A5F]/10 flex items-center justify-center">
-                <MessageSquare className="w-5 h-5 text-[#1E3A5F]" strokeWidth={2.5} />
+              <div className="w-12 h-12 rounded-xl bg-[#1E3A5F]/10 flex items-center justify-center">
+                <MessageSquare className="w-6 h-6 text-[#1E3A5F]" strokeWidth={2.5} />
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">총 문의</p>
-                <p className="text-xl font-bold text-[#0F172A] dark:text-white">{inquiries.length}</p>
+                <p className="text-sm text-[#64748B]">총 문의</p>
+                <p className="text-2xl font-bold text-[#0F172A] dark:text-white">{inquiries.length}</p>
+              </div>
+            </div>
+            <div className="mt-4 pt-4 border-t border-[#E2E8F0] dark:border-[#334155]">
+              <div className="grid grid-cols-2 gap-2">
+                {Object.entries(CATEGORY_INFO).map(([key, info]) => {
+                  const Icon = info.icon;
+                  const count = inquiries.filter(i => i.category === key).length;
+                  return (
+                    <div key={key} className="flex items-center gap-2">
+                      <div 
+                        className="w-6 h-6 rounded flex items-center justify-center flex-shrink-0"
+                        style={{ backgroundColor: `${info.color}15` }}
+                      >
+                        <Icon className="w-3.5 h-3.5" style={{ color: info.color }} />
+                      </div>
+                      <span className="text-xs text-[#64748B]">{info.label}</span>
+                      <span className="text-sm font-semibold text-[#0F172A] dark:text-white ml-auto">{count}</span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
-          {Object.entries(CATEGORY_INFO).map(([key, info]) => {
-            const Icon = info.icon;
-            const count = inquiries.filter(i => i.category === key).length;
-            return (
-              <div key={key} className="bg-white dark:bg-[#1E293B] rounded-xl p-4 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
-                <div className="flex items-center gap-3">
-                  <div 
-                    className="w-10 h-10 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: `${info.color}15` }}
-                  >
-                    <Icon className="w-5 h-5" style={{ color: info.color }} strokeWidth={2.5} />
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#64748B]">{info.label}</p>
-                    <p className="text-xl font-bold text-[#0F172A] dark:text-white">{count}</p>
-                  </div>
-                </div>
+          
+          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center">
+                <Clock className="w-6 h-6 text-amber-500" strokeWidth={2.5} />
               </div>
-            );
-          })}
+              <div>
+                <p className="text-sm text-[#64748B]">답변 대기중</p>
+                <p className="text-2xl font-bold text-[#0F172A] dark:text-white">{pendingCount}</p>
+              </div>
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center">
+                <CheckCircle className="w-6 h-6 text-green-500" strokeWidth={2.5} />
+              </div>
+              <div>
+                <p className="text-sm text-[#64748B]">답변 완료</p>
+                <p className="text-2xl font-bold text-[#0F172A] dark:text-white">{answeredCount}</p>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -186,7 +211,7 @@ export default function AdminInquiries() {
             variant={categoryFilter === "all" ? "default" : "ghost"}
             size="sm"
             onClick={() => setCategoryFilter("all")}
-            className={categoryFilter === "all" ? "bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 border-0" : "border-0"}
+            className={categoryFilter === "all" ? "bg-[#1E3A5F] hover:bg-[#1E3A5F]/90" : ""}
             data-testid="filter-category-all"
           >
             <LayoutGrid className="w-4 h-4 mr-1" />
@@ -200,8 +225,7 @@ export default function AdminInquiries() {
                 variant={categoryFilter === key ? "default" : "ghost"}
                 size="sm"
                 onClick={() => setCategoryFilter(key)}
-                className="border-0"
-                style={categoryFilter === key ? { backgroundColor: info.color } : {}}
+                className={categoryFilter === key ? "bg-[#1E3A5F] hover:bg-[#1E3A5F]/90" : ""}
                 data-testid={`filter-category-${key}`}
               >
                 <Icon className="w-4 h-4 mr-1" />
@@ -236,12 +260,12 @@ export default function AdminInquiries() {
                         <p className="font-medium text-[#0F172A] dark:text-white truncate">
                           {inquiry.title}
                         </p>
-                        <div className="flex items-center gap-3 mt-1 text-xs text-[#64748B]">
-                          <span className="flex items-center gap-1">
+                        <div className="flex items-center gap-4 mt-1 text-xs text-[#64748B]">
+                          <span className="flex items-center gap-1 w-32 flex-shrink-0">
                             <User className="w-3 h-3" />
-                            {inquiry.contactEmail || "비회원"}
+                            <span className="truncate">{inquiry.userId || "비회원"}</span>
                           </span>
-                          <span className="flex items-center gap-1">
+                          <span className="flex items-center gap-1 w-40 flex-shrink-0">
                             <Calendar className="w-3 h-3" />
                             {formatDateTime(inquiry.createdAt)}
                           </span>
@@ -277,7 +301,7 @@ export default function AdminInquiries() {
                             <div className="flex items-center gap-2 text-sm">
                               <User className="w-4 h-4 text-[#64748B]" />
                               <span className="text-[#64748B]">작성자:</span>
-                              <span className="text-[#0F172A] dark:text-white font-medium">{inquiry.contactEmail || "비회원"}</span>
+                              <span className="text-[#0F172A] dark:text-white font-medium">{inquiry.userId || "비회원"}</span>
                             </div>
                             <div className="flex items-center gap-2 text-sm">
                               <Calendar className="w-4 h-4 text-[#64748B]" />
