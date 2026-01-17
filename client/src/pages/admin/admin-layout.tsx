@@ -71,17 +71,17 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             </h1>
           </div>
 
-          <nav className="flex-1 p-2 space-y-1 overflow-y-auto">
+          <nav className="flex-1 p-2 space-y-2 overflow-y-auto">
             {menuItems.map((item) => {
               const active = isActive(item.path, item.exact);
               return (
                 <Link key={item.path} href={item.path}>
                   <div
                     className={`
-                      flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium
+                      flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium
                       transition-all duration-200 cursor-pointer
                       ${active 
-                        ? 'bg-[#3B82F6] text-white shadow-md shadow-[#3B82F6]/25' 
+                        ? 'bg-[#1E3A5F] text-white shadow-md shadow-[#1E3A5F]/25' 
                         : 'text-[#64748B] hover:bg-[#F1F5F9] dark:hover:bg-[#334155] hover:text-[#0F172A] dark:hover:text-white'
                       }
                     `}
