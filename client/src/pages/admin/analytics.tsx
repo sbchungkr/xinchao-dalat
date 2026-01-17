@@ -84,9 +84,9 @@ const mockPopularPages = [
 ];
 
 const mockDeviceData = [
-  { name: "모바일", value: 68, color: "#3B82F6" },
-  { name: "데스크톱", value: 28, color: "#10B981" },
-  { name: "태블릿", value: 4, color: "#F59E0B" },
+  { name: "모바일", value: 68, color: "#1E3A5F" },
+  { name: "데스크톱", value: 28, color: "#3B6D8F" },
+  { name: "태블릿", value: 4, color: "#5A8CB0" },
 ];
 
 const mockCountryData = [
@@ -113,8 +113,8 @@ const mockHourlyData = [
 ];
 
 const mockUserTypeData = [
-  { name: "신규 사용자", value: mockAnalytics.newUsers, color: "#8B5CF6" },
-  { name: "재방문 사용자", value: mockAnalytics.returningUsers, color: "#3B82F6" },
+  { name: "신규 사용자", value: mockAnalytics.newUsers, color: "#1E3A5F" },
+  { name: "재방문 사용자", value: mockAnalytics.returningUsers, color: "#3B6D8F" },
 ];
 
 function StatCard({ 
@@ -145,11 +145,11 @@ function StatCard({
               {trend && (
                 <>
                   {trend === "up" ? (
-                    <TrendingUp className="w-4 h-4 text-green-500" />
+                    <TrendingUp className="w-4 h-4 text-[#1E3A5F]" />
                   ) : (
                     <TrendingDown className="w-4 h-4 text-red-500" />
                   )}
-                  <span className={`text-sm ${trend === "up" ? "text-green-500" : "text-red-500"}`}>
+                  <span className={`text-sm ${trend === "up" ? "text-[#1E3A5F]" : "text-red-500"}`}>
                     {trendValue}
                   </span>
                 </>
@@ -206,7 +206,7 @@ export default function AnalyticsPage() {
             title="총 방문자"
             value={mockAnalytics.totalVisitors.toLocaleString()}
             icon={Users}
-            iconBg="bg-[#3B82F6]"
+            iconBg="bg-[#1E3A5F]"
             trend="up"
             trendValue="+12.5%"
           />
@@ -214,7 +214,7 @@ export default function AnalyticsPage() {
             title="페이지뷰"
             value={mockAnalytics.pageViews.toLocaleString()}
             icon={Eye}
-            iconBg="bg-[#10B981]"
+            iconBg="bg-[#1E3A5F]"
             trend="up"
             trendValue="+18.3%"
           />
@@ -222,7 +222,7 @@ export default function AnalyticsPage() {
             title="평균 체류시간"
             value={mockAnalytics.avgSessionDuration}
             icon={Clock}
-            iconBg="bg-[#8B5CF6]"
+            iconBg="bg-[#1E3A5F]"
             trend="up"
             trendValue="+8.2%"
           />
@@ -230,7 +230,7 @@ export default function AnalyticsPage() {
             title="이탈률"
             value={`${mockAnalytics.bounceRate}%`}
             icon={TrendingDown}
-            iconBg="bg-[#F59E0B]"
+            iconBg="bg-[#1E3A5F]"
             trend="down"
             trendValue="-2.1%"
           />
@@ -244,12 +244,12 @@ export default function AnalyticsPage() {
                 <AreaChart data={mockTrafficData}>
                   <defs>
                     <linearGradient id="colorVisitors" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.3}/>
-                      <stop offset="95%" stopColor="#3B82F6" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="#1E3A5F" stopOpacity={0.3}/>
+                      <stop offset="95%" stopColor="#1E3A5F" stopOpacity={0}/>
                     </linearGradient>
                     <linearGradient id="colorPageViews" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#10B981" stopOpacity={0.3}/>
-                      <stop offset="95%" stopColor="#10B981" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="#1E3A5F" stopOpacity={0.2}/>
+                      <stop offset="95%" stopColor="#1E3A5F" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
@@ -266,7 +266,7 @@ export default function AnalyticsPage() {
                     type="monotone" 
                     dataKey="visitors" 
                     name="방문자"
-                    stroke="#3B82F6" 
+                    stroke="#1E3A5F" 
                     strokeWidth={2}
                     fillOpacity={1} 
                     fill="url(#colorVisitors)" 
@@ -275,7 +275,7 @@ export default function AnalyticsPage() {
                     type="monotone" 
                     dataKey="pageViews" 
                     name="페이지뷰"
-                    stroke="#10B981" 
+                    stroke="#1E3A5F" 
                     strokeWidth={2}
                     fillOpacity={1} 
                     fill="url(#colorPageViews)" 
@@ -344,7 +344,7 @@ export default function AnalyticsPage() {
                       <div className="flex items-center gap-2">
                         <span className="text-sm text-[#64748B]">{page.views.toLocaleString()}</span>
                         {page.trend === "up" ? (
-                          <TrendingUp className="w-3 h-3 text-green-500" />
+                          <TrendingUp className="w-3 h-3 text-[#1E3A5F]" />
                         ) : (
                           <TrendingDown className="w-3 h-3 text-red-500" />
                         )}
@@ -352,7 +352,7 @@ export default function AnalyticsPage() {
                     </div>
                     <div className="mt-1 h-1.5 bg-[#E2E8F0] dark:bg-[#334155] rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-[#3B82F6] rounded-full"
+                        className="h-full bg-[#1E3A5F] rounded-full"
                         style={{ width: `${page.percentage}%` }}
                       />
                     </div>
@@ -381,7 +381,7 @@ export default function AnalyticsPage() {
                   />
                   <Bar 
                     dataKey="visitors" 
-                    fill="#3B82F6" 
+                    fill="#1E3A5F" 
                     radius={[4, 4, 0, 0]}
                   />
                 </BarChart>
@@ -459,7 +459,7 @@ export default function AnalyticsPage() {
                     </div>
                     <div className="mt-1 h-1.5 bg-[#E2E8F0] dark:bg-[#334155] rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-[#3B82F6] rounded-full"
+                        className="h-full bg-[#1E3A5F] rounded-full"
                         style={{ width: `${country.percentage}%` }}
                       />
                     </div>

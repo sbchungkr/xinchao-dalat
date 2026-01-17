@@ -103,11 +103,11 @@ function StatCard({
           )}
           <div className="flex items-center gap-1 mt-2">
             {isPositive ? (
-              <TrendingUp className="w-4 h-4 text-[#10B981]" />
+              <TrendingUp className="w-4 h-4 text-[#1E3A5F]" />
             ) : (
               <TrendingDown className="w-4 h-4 text-[#EF4444]" />
             )}
-            <span className={`text-sm font-medium ${isPositive ? 'text-[#10B981]' : 'text-[#EF4444]'}`}>
+            <span className={`text-sm font-medium ${isPositive ? 'text-[#1E3A5F]' : 'text-[#EF4444]'}`}>
               {isPositive ? '+' : ''}{growth}%
             </span>
             <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">지난주 대비</span>
@@ -164,7 +164,7 @@ export default function AdminDashboard() {
             value={stats?.totalUsers || 0}
             growth={stats?.userGrowth || 0}
             icon={Users}
-            iconBg="bg-[#3B82F6]"
+            iconBg="bg-[#1E3A5F]"
             suffix="명"
             isLoading={isLoading}
           />
@@ -173,7 +173,7 @@ export default function AdminDashboard() {
             value={stats?.todayVisitors || 0}
             growth={stats?.visitorGrowth || 0}
             icon={Eye}
-            iconBg="bg-[#10B981]"
+            iconBg="bg-[#1E3A5F]"
             suffix="명"
             isLoading={isLoading}
           />
@@ -182,7 +182,7 @@ export default function AdminDashboard() {
             value={stats?.premiumUsers || 0}
             growth={stats?.premiumGrowth || 0}
             icon={Crown}
-            iconBg="bg-[#F59E0B]"
+            iconBg="bg-[#1E3A5F]"
             suffix="명"
             isLoading={isLoading}
           />
@@ -191,7 +191,7 @@ export default function AdminDashboard() {
             value={stats?.totalRevenue || 0}
             growth={stats?.revenueGrowth || 0}
             icon={DollarSign}
-            iconBg="bg-[#8B5CF6]"
+            iconBg="bg-[#1E3A5F]"
             suffix="원"
             isLoading={isLoading}
           />

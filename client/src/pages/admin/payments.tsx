@@ -324,28 +324,28 @@ export default function PaymentsPage() {
             title="총 매출"
             value={`₩${(mockStats.totalRevenue / 10000).toLocaleString()}만`}
             icon={TrendingUp}
-            iconBg="bg-[#3B82F6]"
+            iconBg="bg-[#1E3A5F]"
             subtitle="누적 매출"
           />
           <StatCard
             title="이번 달 매출"
             value={`₩${(mockStats.monthlyRevenue / 10000).toLocaleString()}만`}
             icon={CreditCard}
-            iconBg="bg-[#10B981]"
+            iconBg="bg-[#1E3A5F]"
             subtitle="1월 기준"
           />
           <StatCard
             title="프리미엄 구독자"
             value={mockStats.premiumUsers.toString()}
             icon={Crown}
-            iconBg="bg-[#8B5CF6]"
+            iconBg="bg-[#1E3A5F]"
             subtitle={`전체의 ${((mockStats.premiumUsers / (mockStats.freeUsers + mockStats.premiumUsers)) * 100).toFixed(1)}%`}
           />
           <StatCard
             title="무료 사용자"
             value={mockStats.freeUsers.toLocaleString()}
             icon={Users}
-            iconBg="bg-[#64748B]"
+            iconBg="bg-[#1E3A5F]"
             subtitle={`이탈률 ${mockStats.churnRate}%`}
           />
         </div>
@@ -434,18 +434,18 @@ export default function PaymentsPage() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
             <div className="flex gap-2">
               <Button
-                variant={activeTab === "payments" ? "default" : "outline"}
                 onClick={() => setActiveTab("payments")}
-                className="gap-2"
+                className="gap-2 border-0 text-white"
+                style={{ backgroundColor: activeTab === "payments" ? "#1E3A5F" : "#94A3B8" }}
                 data-testid="tab-payments"
               >
                 <CreditCard className="w-4 h-4" />
                 결제 내역
               </Button>
               <Button
-                variant={activeTab === "subscriptions" ? "default" : "outline"}
                 onClick={() => setActiveTab("subscriptions")}
-                className="gap-2"
+                className="gap-2 border-0 text-white"
+                style={{ backgroundColor: activeTab === "subscriptions" ? "#1E3A5F" : "#94A3B8" }}
                 data-testid="tab-subscriptions"
               >
                 <Crown className="w-4 h-4" />
