@@ -22,7 +22,7 @@ import { HeroBanner } from "@/components/hero-banner";
 import { WeatherSubtitle } from "@/components/weather-subtitle";
 import { useTheme } from "@/components/theme-provider";
 
-import checklistImage from "@assets/stock_images/clipboard_checklist__b486feee.jpg";
+import checklistImage from "@assets/thumb_01_1768683552434.jpg";
 import weatherImage from "@assets/stock_images/tropical_beach_palm__937afa7c.jpg";
 import currencyImage from "@assets/stock_images/currency_exchange_mo_f45fa61f.jpg";
 import airportImage from "@assets/stock_images/airport_terminal_arr_0b7ece18.jpg";
