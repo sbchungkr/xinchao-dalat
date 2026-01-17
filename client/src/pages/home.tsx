@@ -112,7 +112,7 @@ const dashboardCards = [
   },
   {
     title: "비즈니스 문의/제안/제보",
-    subtitle: "비즈니스 문의/제안/제보",
+    subtitle: "입점문의, 광고, 협업, 샵관리 프로그램제작문의",
     icon: Briefcase,
     href: "/business-inquiry",
     image: businessImage

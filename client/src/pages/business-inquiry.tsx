@@ -40,7 +40,7 @@ const BUSINESS_TITLE_OPTIONS = [
 
 
 const INQUIRY_CATEGORIES = [
-  { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "입점문의, 광고 협업, 관리프로그램 제작관련 문의" },
+  { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "입점문의, 광고, 협업, 샵관리 프로그램제작문의" },
   { id: "suggestion", title: "제안", icon: Lightbulb, description: "서비스 개선 아이디어 및 제안" },
   { id: "report", title: "제보", icon: AlertCircle, description: "정보 오류 신고 및 새로운 정보 제보" },
   { id: "other", title: "기타 문의", icon: HelpCircle, description: "기타 문의사항" },
@@ -287,7 +287,7 @@ export default function BusinessInquiryPage() {
                   setSelectedCategory(category.id);
                   setShowForm(true);
                 }}
-                className="w-full flex items-center gap-3 px-4 py-3 hover:bg-[#F8F9FA] dark:hover:bg-[#353739] transition-colors border-b border-[#E0E0E0] dark:border-[#404244] last:border-b-0"
+                className="w-full flex items-center gap-2 px-3 py-3 hover:bg-[#F8F9FA] dark:hover:bg-[#353739] transition-colors border-b border-[#E0E0E0] dark:border-[#404244] last:border-b-0"
                 data-testid={`category-${category.id}`}
               >
                 <div 
@@ -297,7 +297,7 @@ export default function BusinessInquiryPage() {
                   <Icon className="w-5 h-5" style={{ color: primaryColor }} />
                 </div>
                 <div className="flex-1 text-left">
-                  <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                  <p className="font-medium text-base text-[#1A1A1A] dark:text-[#ECEDEE]">
                     {category.title}
                   </p>
                   <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">
