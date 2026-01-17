@@ -38,20 +38,39 @@ export function DashboardCard({
   return (
     <Link href={href}>
       <div 
-        className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] flex flex-col h-full min-h-[160px]"
+        className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] flex flex-col h-full min-h-[140px]"
         data-testid={`card-${title}`}
       >
-        {image && (
-          <div className="w-full h-20 overflow-hidden">
+        {image ? (
+          <div className="relative w-full h-24 overflow-hidden">
             <img 
               src={image} 
               alt={title} 
               className="w-full h-full object-cover"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+            <div className="absolute bottom-2 left-2 right-2 flex items-center gap-1.5">
+              <div 
+                className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 bg-white/20 backdrop-blur-sm"
+              >
+                <Icon 
+                  className="w-4 h-4 text-white" 
+                />
+              </div>
+              <h3 className="text-sm font-bold text-white leading-tight line-clamp-2 drop-shadow-md">
+                {title.includes('\n') ? (
+                  title.split('\n').map((line, i) => (
+                    <span key={i}>
+                      {line}
+                      {i < title.split('\n').length - 1 && <br />}
+                    </span>
+                  ))
+                ) : title}
+              </h3>
+            </div>
           </div>
-        )}
-        <div className="px-3 py-2.5 flex flex-col flex-1">
-          <div className="flex items-center gap-1.5">
+        ) : (
+          <div className="px-3 py-2.5 flex items-center gap-1.5">
             <div 
               className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0"
               style={{ 
@@ -85,22 +104,22 @@ export function DashboardCard({
               )}
             </div>
           </div>
-          
-          <div className="mt-auto pt-2">
-            {badge ? (
-              <span className="inline-block text-xs px-2 py-0.5 rounded-md font-medium text-white"
-                style={{ backgroundColor: primaryColor }}
-              >
-                {badge}
-              </span>
-            ) : subtitleComponent ? (
-              subtitleComponent
-            ) : subtitle ? (
-              <p className="text-xs text-[#666666] dark:text-[#AAAAAA] leading-tight line-clamp-1">
-                {subtitle}
-              </p>
-            ) : null}
-          </div>
+        )}
+        
+        <div className="px-3 py-2 mt-auto">
+          {badge ? (
+            <span className="inline-block text-xs px-2 py-0.5 rounded-md font-medium text-white"
+              style={{ backgroundColor: primaryColor }}
+            >
+              {badge}
+            </span>
+          ) : subtitleComponent ? (
+            subtitleComponent
+          ) : subtitle ? (
+            <p className="text-xs text-[#666666] dark:text-[#AAAAAA] leading-tight line-clamp-1">
+              {subtitle}
+            </p>
+          ) : null}
         </div>
       </div>
     </Link>

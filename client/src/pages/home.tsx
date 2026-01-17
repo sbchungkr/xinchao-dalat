@@ -22,16 +22,16 @@ import { HeroBanner } from "@/components/hero-banner";
 import { WeatherSubtitle } from "@/components/weather-subtitle";
 import { useTheme } from "@/components/theme-provider";
 
-import checklistImage from "@assets/generated_images/travel_checklist_illustration.png";
-import weatherImage from "@assets/generated_images/sunny_weather_illustration.png";
-import currencyImage from "@assets/generated_images/currency_exchange_illustration.png";
-import airportImage from "@assets/generated_images/airport_arrival_illustration.png";
-import landmarksImage from "@assets/generated_images/da_nang_landmarks_illustration.png";
-import tipsImage from "@assets/generated_images/travel_tips_illustration.png";
-import hotplacesImage from "@assets/generated_images/hot_places_illustration.png";
-import premiumImage from "@assets/generated_images/premium_service_illustration.png";
-import emergencyImage from "@assets/generated_images/emergency_services_illustration.png";
-import businessImage from "@assets/generated_images/business_inquiry_illustration.png";
+import checklistImage from "@assets/stock_images/travel_checklist_pac_e03eb6cc.jpg";
+import weatherImage from "@assets/stock_images/sunny_tropical_beach_7c71f021.jpg";
+import currencyImage from "@assets/stock_images/currency_exchange_mo_f45fa61f.jpg";
+import airportImage from "@assets/stock_images/airport_terminal_arr_0b7ece18.jpg";
+import landmarksImage from "@assets/stock_images/da_nang_vietnam_drag_1d2c7cd5.jpg";
+import tipsImage from "@assets/stock_images/travel_tips_lightbul_f08a5112.jpg";
+import hotplacesImage from "@assets/stock_images/trendy_cafe_restaura_6e45e3ca.jpg";
+import premiumImage from "@assets/stock_images/vip_premium_luxury_g_fb239062.jpg";
+import emergencyImage from "@assets/stock_images/emergency_hospital_a_a6880321.jpg";
+import businessImage from "@assets/stock_images/business_meeting_han_09df235c.jpg";
 
 const slogans = [
   "다낭여행, 이거 하나면 끝!",
