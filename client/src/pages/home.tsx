@@ -29,8 +29,8 @@ import airportImage from "@assets/stock_images/airport_terminal_arr_0b7ece18.jpg
 import landmarksImage from "@assets/b4a12d1d608341cf8f3cfca61fd751a4_1768683413920.webp";
 import tipsImage from "@assets/stock_images/travel_planning_map__f5f388b7.jpg";
 import hotplacesImage from "@assets/DaNang_1768683413921.jpg";
-import premiumImage from "@assets/stock_images/luxury_service_conci_34ae791e.jpg";
-import emergencyImage from "@assets/stock_images/emergency_hospital_a_a6880321.jpg";
+import premiumImage from "@assets/premium_1768685864477.jpg";
+import emergencyImage from "@assets/image_1768685850480.png";
 import businessImage from "@assets/stock_images/business_meeting_han_09df235c.jpg";
 
 const slogans = [
