@@ -313,12 +313,17 @@ export default function BusinessInquiryPage() {
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
           <button
             onClick={() => setShowMyInquiries(!showMyInquiries)}
-            className="w-full flex items-center justify-between px-4 py-3"
+            className="w-full flex items-center justify-between px-2 py-3"
             data-testid="button-my-inquiries"
           >
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4" style={{ color: primaryColor }} />
-              <span className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+              <div 
+                className="w-10 h-10 rounded-xl flex items-center justify-center"
+                style={{ backgroundColor: `${primaryColor}15` }}
+              >
+                <Clock className="w-5 h-5" style={{ color: primaryColor }} />
+              </div>
+              <span className="font-medium text-base text-[#1A1A1A] dark:text-[#ECEDEE]">
                 내 문의 내역
               </span>
               <Badge variant="secondary" className="text-[10px]">{inquiries.length}</Badge>
