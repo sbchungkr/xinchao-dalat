@@ -584,9 +584,9 @@ export default function BusinessApprovals() {
     <div className="w-full flex flex-wrap gap-2 p-2 bg-gray-50 dark:bg-[#0F172A] rounded-lg">
       <Button
         size="sm"
-        variant={selectedCategory === null ? "default" : "outline"}
+        variant={selectedCategory === null ? "default" : "ghost"}
         onClick={() => setSelectedCategory(null)}
-        className="h-9"
+        className="h-8 text-xs border-0"
         data-testid="button-category-all"
       >
         전체
@@ -597,14 +597,14 @@ export default function BusinessApprovals() {
           <Button
             key={cat.id}
             size="sm"
-            variant={selectedCategory === cat.id ? "default" : "outline"}
+            variant={selectedCategory === cat.id ? "default" : "ghost"}
             onClick={() => setSelectedCategory(cat.id)}
-            className="h-9"
+            className="h-8 text-xs px-2 border-0"
             title={cat.name}
             data-testid={`button-category-${cat.id}`}
           >
-            <Icon className="w-4 h-4 mr-1" />
-            <span className="hidden sm:inline">{cat.name}</span>
+            <Icon className="w-4 h-4 mr-1 shrink-0" />
+            <span className="truncate max-w-[60px]">{cat.name}</span>
           </Button>
         );
       })}
@@ -634,102 +634,114 @@ export default function BusinessApprovals() {
     );
   };
 
+  const FLAG_KOREAN = "https://flagcdn.com/w40/kr.png";
+  const FLAG_VIETNAM = "https://flagcdn.com/w40/vn.png";
+
   return (
     <AdminLayout>
-      <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">업소 관리</h1>
-            <p className="text-[#64748B] dark:text-[#94A3B8] mt-1">
-              총 {allBusinesses.length}개 업소
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <Button onClick={handleCreateNew} data-testid="button-create-business">
+      <div className="space-y-4">
+        {/* Title section - moved down for mobile menu button */}
+        <div className="pt-10 sm:pt-0">
+          <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">업소 관리</h1>
+          <p className="text-[#64748B] dark:text-[#94A3B8] mt-1">
+            총 {allBusinesses.length}개 업소
+          </p>
+        </div>
+
+        {/* Origin tabs with flags */}
+        <div className="flex bg-[#E8E8E8] dark:bg-[#1E293B] rounded-xl p-1">
+          <button
+            onClick={() => setBusinessOriginFilter("korean")}
+            className={`flex-1 py-2.5 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2 ${
+              businessOriginFilter === "korean" 
+                ? "bg-[#3B82F6] text-white" 
+                : "text-[#64748B]"
+            }`}
+            data-testid="tab-korean-admin"
+          >
+            <img src={FLAG_KOREAN} alt="한국" className="w-5 h-4 object-cover rounded-sm" />
+            한인업소
+          </button>
+          <button
+            onClick={() => setBusinessOriginFilter("vietnamese")}
+            className={`flex-1 py-2.5 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2 ${
+              businessOriginFilter === "vietnamese" 
+                ? "bg-[#3B82F6] text-white" 
+                : "text-[#64748B]"
+            }`}
+            data-testid="tab-vietnamese-admin"
+          >
+            <img src={FLAG_VIETNAM} alt="베트남" className="w-5 h-4 object-cover rounded-sm" />
+            베트남업소
+          </button>
+        </div>
+
+        {/* Category tabs - left aligned */}
+        <Tabs value={businessTab} onValueChange={setBusinessTab}>
+          <TabsList className="flex flex-wrap justify-start h-auto gap-1 bg-transparent p-0">
+            <TabsTrigger value="all" className="text-sm" data-testid="tab-all-businesses">
+              전체 ({approvedBusinesses.length})
+            </TabsTrigger>
+            <TabsTrigger value="featured" className="text-sm" data-testid="tab-featured">
+              메인화면 노출업소 ({featuredBusinesses.length})
+            </TabsTrigger>
+            <TabsTrigger value="premium" className="text-sm" data-testid="tab-premium">
+              프리미엄화면 노출업소 ({premiumBusinesses.length})
+            </TabsTrigger>
+            <TabsTrigger value="free" className="text-sm" data-testid="tab-free">
+              무료입점업소 ({freeBusinesses.length})
+            </TabsTrigger>
+            <TabsTrigger value="paid" className="text-sm" data-testid="tab-paid">
+              유료입점업소 ({paidBusinesses.length})
+            </TabsTrigger>
+            <TabsTrigger value="exchange" className="text-sm" data-testid="tab-exchange">
+              환전소 ({exchangeBusinesses.length})
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Action buttons - moved here, below category tabs */}
+          <div className="flex gap-2 mt-4">
+            <Button onClick={handleCreateNew} variant="ghost" className="border-0" data-testid="button-create-business">
               <Plus className="w-4 h-4 mr-2" />
               새 업소 등록
             </Button>
-            <Button variant="outline" onClick={() => setCategoryDialogOpen(true)} data-testid="button-manage-categories">
+            <Button variant="ghost" className="border-0" onClick={() => setCategoryDialogOpen(true)} data-testid="button-manage-categories">
               <Pencil className="w-4 h-4 mr-2" />
               카테고리 관리
             </Button>
           </div>
-        </div>
 
-        <div className="space-y-4">
-            <div className="flex bg-[#E8E8E8] dark:bg-[#1E293B] rounded-xl p-1 mb-4">
-              <button
-                onClick={() => setBusinessOriginFilter("korean")}
-                className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all ${
-                  businessOriginFilter === "korean" 
-                    ? "bg-[#3B82F6] text-white" 
-                    : "text-[#64748B]"
-                }`}
-                data-testid="tab-korean-admin"
-              >
-                한인업소
-              </button>
-              <button
-                onClick={() => setBusinessOriginFilter("vietnamese")}
-                className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all ${
-                  businessOriginFilter === "vietnamese" 
-                    ? "bg-[#3B82F6] text-white" 
-                    : "text-[#64748B]"
-                }`}
-                data-testid="tab-vietnamese-admin"
-              >
-                베트남업소
-              </button>
+          <div className="space-y-4 mt-4">
+            {/* Category icon filter with more spacing */}
+            <div className="mt-2">
+              <CategoryIconFilter />
             </div>
-
-            <Tabs value={businessTab} onValueChange={setBusinessTab}>
-              <TabsList className="flex-wrap">
-                <TabsTrigger value="all" data-testid="tab-all-businesses">
-                  전체 ({approvedBusinesses.length})
-                </TabsTrigger>
-                <TabsTrigger value="featured" data-testid="tab-featured">
-                  메인화면 노출업소 ({featuredBusinesses.length})
-                </TabsTrigger>
-                <TabsTrigger value="premium" data-testid="tab-premium">
-                  프리미엄화면 노출업소 ({premiumBusinesses.length})
-                </TabsTrigger>
-                <TabsTrigger value="free" data-testid="tab-free">
-                  무료입점업소 ({freeBusinesses.length})
-                </TabsTrigger>
-                <TabsTrigger value="paid" data-testid="tab-paid">
-                  유료입점업소 ({paidBusinesses.length})
-                </TabsTrigger>
-                <TabsTrigger value="exchange" data-testid="tab-exchange">
-                  환전소 ({exchangeBusinesses.length})
-                </TabsTrigger>
-              </TabsList>
-
-              <div className="space-y-4 mt-4">
-                <CategoryIconFilter />
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <div className="relative flex-1">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" />
-                    <Input
-                      placeholder="업소 이름 검색..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="pl-10"
-                      data-testid="input-search"
-                    />
-                  </div>
-                  <Select value={sortBy} onValueChange={setSortBy}>
-                    <SelectTrigger className="w-full sm:w-40" data-testid="select-sort">
-                      <ArrowUpDown className="w-4 h-4 mr-2" />
-                      <SelectValue placeholder="정렬" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="name">이름순</SelectItem>
-                      <SelectItem value="date">최신순</SelectItem>
-                      <SelectItem value="views">조회수순</SelectItem>
-                      <SelectItem value="order">순서</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+            
+            {/* Search and filter in one row */}
+            <div className="flex gap-2 items-center">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" />
+                <Input
+                  placeholder="업소 이름 검색..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10"
+                  data-testid="input-search"
+                />
+              </div>
+              <Select value={sortBy} onValueChange={setSortBy}>
+                <SelectTrigger className="w-28 shrink-0" data-testid="select-sort">
+                  <ArrowUpDown className="w-4 h-4 mr-1" />
+                  <SelectValue placeholder="정렬" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="name">이름순</SelectItem>
+                  <SelectItem value="date">최신순</SelectItem>
+                  <SelectItem value="views">조회수순</SelectItem>
+                  <SelectItem value="order">순서</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
                 
                 <TabsContent value="all" className="mt-0">
                   {isLoading ? (
@@ -804,7 +816,6 @@ export default function BusinessApprovals() {
                 </TabsContent>
               </div>
             </Tabs>
-          </div>
       </div>
 
       {/* Delete Confirmation Dialog */}
