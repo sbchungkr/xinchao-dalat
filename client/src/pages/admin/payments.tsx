@@ -241,9 +241,7 @@ function StatCard({
             <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">{subtitle}</p>
           )}
         </div>
-        <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${iconBg}`}>
-          <Icon className="w-6 h-6 text-white" />
-        </div>
+        <Icon className="w-6 h-6 text-[#1E3A5F]" />
       </div>
     </Card>
   );

@@ -90,7 +90,7 @@ function StatCard({
   const isPositive = growth >= 0;
   
   return (
-    <Card className="p-6 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
+    <Card className="p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm text-[#64748B] dark:text-[#94A3B8] mb-1">{title}</p>
@@ -101,7 +101,7 @@ function StatCard({
               {prefix}{value.toLocaleString()}{suffix}
             </p>
           )}
-          <div className="flex items-center gap-1 mt-2">
+          <div className="flex items-center gap-1 mt-1">
             {isPositive ? (
               <TrendingUp className="w-4 h-4 text-[#1E3A5F]" />
             ) : (
@@ -113,9 +113,7 @@ function StatCard({
             <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">지난주 대비</span>
           </div>
         </div>
-        <div className={`p-3 rounded-xl ${iconBg}`}>
-          <Icon className="w-6 h-6 text-white" />
-        </div>
+        <Icon className="w-6 h-6 text-[#1E3A5F]" />
       </div>
     </Card>
   );

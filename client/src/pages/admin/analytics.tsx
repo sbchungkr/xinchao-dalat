@@ -160,9 +160,7 @@ function StatCard({
             </div>
           )}
         </div>
-        <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${iconBg}`}>
-          <Icon className="w-6 h-6 text-white" />
-        </div>
+        <Icon className="w-6 h-6 text-[#1E3A5F]" />
       </div>
     </Card>
   );
