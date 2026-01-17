@@ -34,6 +34,7 @@ export default function AdminInquiries() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [feedbackText, setFeedbackText] = useState<Record<string, string>>({});
   const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "answered">("all");
+  const [categoryFilter, setCategoryFilter] = useState<string>("all");
 
   const { data: inquiries = [], isLoading } = useQuery<BusinessInquiry[]>({
     queryKey: ["/api/business-inquiries"],
@@ -62,8 +63,9 @@ export default function AdminInquiries() {
   });
 
   const filteredInquiries = inquiries.filter((inquiry) => {
-    if (statusFilter === "all") return true;
-    return inquiry.status === statusFilter;
+    const statusMatch = statusFilter === "all" || inquiry.status === statusFilter;
+    const categoryMatch = categoryFilter === "all" || inquiry.category === categoryFilter;
+    return statusMatch && categoryMatch;
   });
 
   const pendingCount = inquiries.filter((i) => i.status === "pending").length;
@@ -85,14 +87,14 @@ export default function AdminInquiries() {
     const info = CATEGORY_INFO[businessType] || CATEGORY_INFO.other;
     const Icon = info.icon;
     return (
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 w-[140px] flex-shrink-0">
         <div 
-          className="w-8 h-8 rounded-lg flex items-center justify-center"
+          className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
           style={{ backgroundColor: `${info.color}15` }}
         >
           <Icon className="w-4 h-4" style={{ color: info.color }} />
         </div>
-        <span className="text-sm font-medium" style={{ color: info.color }}>
+        <span className="text-sm font-medium truncate" style={{ color: info.color }}>
           {info.label}
         </span>
       </div>
@@ -134,6 +136,36 @@ export default function AdminInquiries() {
               답변완료 {answeredCount}
             </Badge>
           </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant={categoryFilter === "all" ? "default" : "outline"}
+            size="sm"
+            onClick={() => setCategoryFilter("all")}
+            className={categoryFilter === "all" ? "bg-[#1E3A5F] hover:bg-[#1E3A5F]/90" : ""}
+            data-testid="filter-category-all"
+          >
+            전체
+          </Button>
+          {Object.entries(CATEGORY_INFO).map(([key, info]) => {
+            const Icon = info.icon;
+            const count = inquiries.filter(i => i.category === key).length;
+            return (
+              <Button
+                key={key}
+                variant={categoryFilter === key ? "default" : "outline"}
+                size="sm"
+                onClick={() => setCategoryFilter(key)}
+                className={categoryFilter === key ? "" : ""}
+                style={categoryFilter === key ? { backgroundColor: info.color } : {}}
+                data-testid={`filter-category-${key}`}
+              >
+                <Icon className="w-4 h-4 mr-1" />
+                {info.label} ({count})
+              </Button>
+            );
+          })}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
