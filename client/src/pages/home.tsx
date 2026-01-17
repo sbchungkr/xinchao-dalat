@@ -22,14 +22,14 @@ import { HeroBanner } from "@/components/hero-banner";
 import { WeatherSubtitle } from "@/components/weather-subtitle";
 import { useTheme } from "@/components/theme-provider";
 
-import checklistImage from "@assets/stock_images/travel_checklist_pac_e03eb6cc.jpg";
-import weatherImage from "@assets/stock_images/sunny_tropical_beach_7c71f021.jpg";
+import checklistImage from "@assets/stock_images/clipboard_checklist__b486feee.jpg";
+import weatherImage from "@assets/stock_images/tropical_beach_palm__937afa7c.jpg";
 import currencyImage from "@assets/stock_images/currency_exchange_mo_f45fa61f.jpg";
 import airportImage from "@assets/stock_images/airport_terminal_arr_0b7ece18.jpg";
-import landmarksImage from "@assets/stock_images/da_nang_vietnam_drag_1d2c7cd5.jpg";
-import tipsImage from "@assets/stock_images/travel_tips_lightbul_f08a5112.jpg";
-import hotplacesImage from "@assets/stock_images/trendy_cafe_restaura_6e45e3ca.jpg";
-import premiumImage from "@assets/stock_images/vip_premium_luxury_g_fb239062.jpg";
+import landmarksImage from "@assets/stock_images/golden_bridge_ba_na__0d4013ed.jpg";
+import tipsImage from "@assets/stock_images/travel_planning_map__f5f388b7.jpg";
+import hotplacesImage from "@assets/stock_images/shopping_street_stor_9560dfa6.jpg";
+import premiumImage from "@assets/stock_images/luxury_service_conci_34ae791e.jpg";
 import emergencyImage from "@assets/stock_images/emergency_hospital_a_a6880321.jpg";
 import businessImage from "@assets/stock_images/business_meeting_han_09df235c.jpg";
 
