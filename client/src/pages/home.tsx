@@ -22,16 +22,16 @@ import { HeroBanner } from "@/components/hero-banner";
 import { WeatherSubtitle } from "@/components/weather-subtitle";
 import { useTheme } from "@/components/theme-provider";
 
-import checklistImage from "@assets/thumb_01_1768683552434.jpg";
-import weatherImage from "@assets/다운로드_1768686176845.jpeg";
-import currencyImage from "@assets/Vietnamese-Currency-1_1768687843245.png";
-import airportImage from "@assets/stock_images/airport_terminal_arr_0b7ece18.jpg";
-import landmarksImage from "@assets/b4a12d1d608341cf8f3cfca61fd751a4_1768683413920.webp";
-import tipsImage from "@assets/stock_images/travel_planning_map__f5f388b7.jpg";
-import hotplacesImage from "@assets/da-nang-vietnam-nightlife-09_1686936400_1768687807822.webp";
-import premiumImage from "@assets/premium_1768685864477.jpg";
-import emergencyImage from "@assets/image_1768686255091.png";
-import businessImage from "@assets/image_1768686537346.png";
+import checklistImage from "@assets/thumbnails/thumb_01_1768683552434_thumb.webp";
+import weatherImage from "@assets/thumbnails/다운로드_1768686176845_thumb.webp";
+import currencyImage from "@assets/thumbnails/Vietnamese-Currency-1_1768687843245_thumb.webp";
+import airportImage from "@assets/thumbnails/airport_terminal_arr_0b7ece18_thumb.webp";
+import landmarksImage from "@assets/thumbnails/b4a12d1d608341cf8f3cfca61fd751a4_1768683413920_thumb.webp";
+import tipsImage from "@assets/thumbnails/travel_planning_map__f5f388b7_thumb.webp";
+import hotplacesImage from "@assets/thumbnails/da-nang-vietnam-nightlife-09_1686936400_1768687807822_thumb.webp";
+import premiumImage from "@assets/thumbnails/premium_1768685864477_thumb.webp";
+import emergencyImage from "@assets/thumbnails/image_1768686255091_thumb.webp";
+import businessImage from "@assets/thumbnails/image_1768686537346_thumb.webp";
 
 const slogans = [
   "다낭여행, 이거 하나면 끝!",
