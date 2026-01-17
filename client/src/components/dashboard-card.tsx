@@ -14,6 +14,7 @@ interface DashboardCardProps {
   badgeVariant?: "default" | "premium";
   isEmergency?: boolean;
   titleStyle?: "default" | "themed";
+  image?: string;
 }
 
 export function DashboardCard({ 
@@ -26,7 +27,8 @@ export function DashboardCard({
   badge,
   badgeVariant = "default",
   isEmergency = false,
-  titleStyle = "default"
+  titleStyle = "default",
+  image
 }: DashboardCardProps) {
   const { primaryColor } = useTheme();
   
@@ -36,58 +38,69 @@ export function DashboardCard({
   return (
     <Link href={href}>
       <div 
-        className="bg-white dark:bg-[#2A2C2E] rounded-xl pl-2 pr-3.5 py-3.5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] flex flex-col h-full min-h-[110px]"
+        className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] flex flex-col h-full min-h-[160px]"
         data-testid={`card-${title}`}
       >
-        <div className="flex items-center gap-0">
-          <div 
-            className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-            style={{ 
-              backgroundColor: isPremium ? finalIconColor : `${finalIconColor}15`
-            }}
-          >
-            <Icon 
-              className="w-5 h-5" 
-              style={{ color: isPremium ? "#FFFFFF" : finalIconColor }} 
+        {image && (
+          <div className="w-full h-20 overflow-hidden">
+            <img 
+              src={image} 
+              alt={title} 
+              className="w-full h-full object-cover"
             />
           </div>
-          <div className="flex-1 min-w-0">
-            {titleStyle === "themed" ? (
-              <span 
-                className="inline-block text-base font-bold px-2 py-1 rounded-md text-white leading-tight whitespace-nowrap"
+        )}
+        <div className="px-3 py-2.5 flex flex-col flex-1">
+          <div className="flex items-center gap-1.5">
+            <div 
+              className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0"
+              style={{ 
+                backgroundColor: isPremium ? finalIconColor : `${finalIconColor}15`
+              }}
+            >
+              <Icon 
+                className="w-4 h-4" 
+                style={{ color: isPremium ? "#FFFFFF" : finalIconColor }} 
+              />
+            </div>
+            <div className="flex-1 min-w-0">
+              {titleStyle === "themed" ? (
+                <span 
+                  className="inline-block text-sm font-bold px-1.5 py-0.5 rounded-md text-white leading-tight whitespace-nowrap"
+                  style={{ backgroundColor: primaryColor }}
+                >
+                  {title}
+                </span>
+              ) : (
+                <h3 className="text-sm font-bold text-black dark:text-white leading-tight line-clamp-2">
+                  {title.includes('\n') ? (
+                    title.split('\n').map((line, i) => (
+                      <span key={i}>
+                        {line}
+                        {i < title.split('\n').length - 1 && <br />}
+                      </span>
+                    ))
+                  ) : title}
+                </h3>
+              )}
+            </div>
+          </div>
+          
+          <div className="mt-auto pt-2">
+            {badge ? (
+              <span className="inline-block text-xs px-2 py-0.5 rounded-md font-medium text-white"
                 style={{ backgroundColor: primaryColor }}
               >
-                {title}
+                {badge}
               </span>
-            ) : (
-              <h3 className="text-base font-bold text-black dark:text-white leading-tight line-clamp-2">
-                {title.includes('\n') ? (
-                  title.split('\n').map((line, i) => (
-                    <span key={i}>
-                      {line}
-                      {i < title.split('\n').length - 1 && <br />}
-                    </span>
-                  ))
-                ) : title}
-              </h3>
-            )}
+            ) : subtitleComponent ? (
+              subtitleComponent
+            ) : subtitle ? (
+              <p className="text-xs text-[#666666] dark:text-[#AAAAAA] leading-tight line-clamp-1">
+                {subtitle}
+              </p>
+            ) : null}
           </div>
-        </div>
-        
-        <div className="mt-auto pt-3">
-          {badge ? (
-            <span className="inline-block text-xs px-2 py-1 rounded-md font-medium text-white"
-              style={{ backgroundColor: primaryColor }}
-            >
-              {badge}
-            </span>
-          ) : subtitleComponent ? (
-            subtitleComponent
-          ) : subtitle ? (
-            <p className="text-xs text-[#666666] dark:text-[#AAAAAA] leading-tight line-clamp-1">
-              {subtitle}
-            </p>
-          ) : null}
         </div>
       </div>
     </Link>

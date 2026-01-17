@@ -22,6 +22,17 @@ import { HeroBanner } from "@/components/hero-banner";
 import { WeatherSubtitle } from "@/components/weather-subtitle";
 import { useTheme } from "@/components/theme-provider";
 
+import checklistImage from "@assets/generated_images/travel_checklist_illustration.png";
+import weatherImage from "@assets/generated_images/sunny_weather_illustration.png";
+import currencyImage from "@assets/generated_images/currency_exchange_illustration.png";
+import airportImage from "@assets/generated_images/airport_arrival_illustration.png";
+import landmarksImage from "@assets/generated_images/da_nang_landmarks_illustration.png";
+import tipsImage from "@assets/generated_images/travel_tips_illustration.png";
+import hotplacesImage from "@assets/generated_images/hot_places_illustration.png";
+import premiumImage from "@assets/generated_images/premium_service_illustration.png";
+import emergencyImage from "@assets/generated_images/emergency_services_illustration.png";
+import businessImage from "@assets/generated_images/business_inquiry_illustration.png";
+
 const slogans = [
   "다낭여행, 이거 하나면 끝!",
   "당신의 똑똑한 다낭여행 파트너",
@@ -35,45 +46,52 @@ const dashboardCards = [
     title: "사전여행 체크리스트",
     subtitle: "사전여행체크",
     icon: CheckSquare,
-    href: "/checklist"
+    href: "/checklist",
+    image: checklistImage
   },
   {
     title: "실시간 날씨",
     subtitle: "",
     icon: Cloud,
     href: "/weather",
-    useWeatherSubtitle: true
+    useWeatherSubtitle: true,
+    image: weatherImage
   },
   {
     title: "환율/환전/ATM",
     subtitle: "실시간 환율/환전소",
     icon: CreditCard,
-    href: "/currency"
+    href: "/currency",
+    image: currencyImage
   },
   {
     title: "다낭공항 입국가이드",
     subtitle: "공항입국 /시내이동 가이드",
     icon: Plane,
-    href: "/airport"
+    href: "/airport",
+    image: airportImage
   },
   {
     title: "다낭 필수 관광코스",
     subtitle: "다낭/호이안 필수 관광코스",
     icon: MapPin,
-    href: "/spots"
+    href: "/spots",
+    image: landmarksImage
   },
   {
     title: "다낭여행 꿀팁",
     subtitle: "교통/음식/쇼핑/문화 가이드",
     icon: Lightbulb,
-    href: "/travel-tips"
+    href: "/travel-tips",
+    image: tipsImage
   },
   {
     title: "다낭 핫플레이스",
     subtitle: "호텔/식당/카페/마사지/기타",
     icon: Building2,
     href: "/places",
-    titleStyle: "themed" as const
+    titleStyle: "themed" as const,
+    image: hotplacesImage
   },
   {
     title: "프리미엄 정보/장기거주자용 정보",
@@ -81,20 +99,23 @@ const dashboardCards = [
     icon: Crown,
     href: "/premium",
     badge: "프리미엄 서비스",
-    badgeVariant: "premium" as const
+    badgeVariant: "premium" as const,
+    image: premiumImage
   },
   {
     title: "긴급상황 발생시",
     subtitle: "영사관/공안/병원",
     icon: AlertTriangle,
     href: "/emergency",
-    isEmergency: true
+    isEmergency: true,
+    image: emergencyImage
   },
   {
     title: "비즈니스 문의/제안/제보",
     subtitle: "비즈니스 문의/제안/제보",
     icon: Briefcase,
-    href: "/business-inquiry"
+    href: "/business-inquiry",
+    image: businessImage
   }
 ];
 
@@ -186,6 +207,7 @@ export default function Home() {
               badgeVariant={card.badgeVariant}
               isEmergency={card.isEmergency}
               titleStyle={card.titleStyle}
+              image={card.image}
             />
           ))}
         </div>
