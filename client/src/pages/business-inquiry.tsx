@@ -287,7 +287,7 @@ export default function BusinessInquiryPage() {
                   setSelectedCategory(category.id);
                   setShowForm(true);
                 }}
-                className="w-full flex items-center gap-2 px-3 py-3 hover:bg-[#F8F9FA] dark:hover:bg-[#353739] transition-colors border-b border-[#E0E0E0] dark:border-[#404244] last:border-b-0"
+                className="w-full flex items-center gap-2 px-2 py-3 hover:bg-[#F8F9FA] dark:hover:bg-[#353739] transition-colors border-b border-[#E0E0E0] dark:border-[#404244] last:border-b-0"
                 data-testid={`category-${category.id}`}
               >
                 <div 
