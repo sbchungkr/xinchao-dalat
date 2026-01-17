@@ -8,8 +8,8 @@ import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import placesDetailData from "@/data/places-detail.json";
 import placesData from "@/data/places.json";
-import mikazukiImage from "@assets/thumbnails/미카즈키온천_1766918427816_thumb.webp";
-import hotSpringParkImage from "@assets/thumbnails/핫스프링파크_1766918431636_thumb.webp";
+import mikazukiImage from "@assets/미카즈키온천_1766918427816.jpg";
+import hotSpringParkImage from "@assets/핫스프링파크_1766918431636.jpg";
 
 interface MenuItem {
   name: string;
