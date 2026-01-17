@@ -101,11 +101,11 @@ function StatCard({
               {prefix}{value.toLocaleString()}{suffix}
             </p>
           )}
-          <div className="flex items-center gap-1 mt-1">
+          <div className="flex items-center gap-1 mt-1 whitespace-nowrap">
             {isPositive ? (
-              <TrendingUp className="w-4 h-4 text-[#1E3A5F]" strokeWidth={2.5} />
+              <TrendingUp className="w-4 h-4 text-[#1E3A5F] flex-shrink-0" strokeWidth={2.5} />
             ) : (
-              <TrendingDown className="w-4 h-4 text-[#EF4444]" strokeWidth={2.5} />
+              <TrendingDown className="w-4 h-4 text-[#EF4444] flex-shrink-0" strokeWidth={2.5} />
             )}
             <span className={`text-sm font-medium ${isPositive ? 'text-[#1E3A5F]' : 'text-[#EF4444]'}`}>
               {isPositive ? '+' : ''}{growth}%
