@@ -239,16 +239,16 @@ function StatCard({
   subtitle?: string;
 }) {
   return (
-    <Card className="p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
+    <Card className="p-3 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-[#64748B] dark:text-[#94A3B8] mb-1">{title}</p>
-          <p className="text-2xl font-bold text-[#0F172A] dark:text-white">{value}</p>
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mb-0.5">{title}</p>
+          <p className="text-xl font-bold text-[#0F172A] dark:text-white">{value}</p>
           {subtitle && (
-            <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">{subtitle}</p>
+            <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">{subtitle}</p>
           )}
         </div>
-        <Icon className="w-6 h-6 text-[#1E3A5F]" />
+        <Icon className="w-5 h-5 text-[#1E3A5F]" />
       </div>
     </Card>
   );
@@ -324,7 +324,7 @@ export default function PaymentsPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
           <StatCard
             title="총 매출"
             value={`₩${(mockStats.totalRevenue / 10000).toLocaleString()}만`}

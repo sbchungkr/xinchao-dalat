@@ -90,30 +90,30 @@ function StatCard({
   const isPositive = growth >= 0;
   
   return (
-    <Card className="p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
+    <Card className="p-3 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-[#64748B] dark:text-[#94A3B8] mb-1">{title}</p>
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mb-0.5">{title}</p>
           {isLoading ? (
-            <div className="h-8 w-20 bg-[#E2E8F0] dark:bg-[#334155] rounded animate-pulse" />
+            <div className="h-6 w-16 bg-[#E2E8F0] dark:bg-[#334155] rounded animate-pulse" />
           ) : (
-            <p className="text-2xl font-bold text-[#0F172A] dark:text-white">
+            <p className="text-xl font-bold text-[#0F172A] dark:text-white">
               {prefix}{value.toLocaleString()}{suffix}
             </p>
           )}
-          <div className="flex items-center gap-1 mt-1">
+          <div className="flex items-center gap-1 mt-0.5">
             {isPositive ? (
-              <TrendingUp className="w-4 h-4 text-[#1E3A5F]" />
+              <TrendingUp className="w-3 h-3 text-[#1E3A5F]" />
             ) : (
-              <TrendingDown className="w-4 h-4 text-[#EF4444]" />
+              <TrendingDown className="w-3 h-3 text-[#EF4444]" />
             )}
-            <span className={`text-sm font-medium ${isPositive ? 'text-[#1E3A5F]' : 'text-[#EF4444]'}`}>
+            <span className={`text-xs font-medium ${isPositive ? 'text-[#1E3A5F]' : 'text-[#EF4444]'}`}>
               {isPositive ? '+' : ''}{growth}%
             </span>
-            <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">지난주 대비</span>
+            <span className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">지난주 대비</span>
           </div>
         </div>
-        <Icon className="w-6 h-6 text-[#1E3A5F]" />
+        <Icon className="w-5 h-5 text-[#1E3A5F]" />
       </div>
     </Card>
   );
@@ -156,7 +156,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
           <StatCard
             title="전체 회원"
             value={stats?.totalUsers || 0}
