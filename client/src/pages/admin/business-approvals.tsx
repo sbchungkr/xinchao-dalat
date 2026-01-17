@@ -585,14 +585,14 @@ export default function BusinessApprovals() {
   }, [categories, businessOriginFilter]);
 
   const CategoryIconFilter = () => (
-    <div className="w-full flex flex-wrap gap-2 p-2 bg-gray-50 dark:bg-[#0F172A] rounded-lg">
+    <div className="w-full flex flex-wrap gap-2 p-3 bg-gray-50 dark:bg-[#0F172A] rounded-lg">
       <Button
         size="sm"
         variant="ghost"
         onClick={() => setSelectedCategory(null)}
-        className="h-8 text-xs border-0 px-2"
+        className="h-8 text-xs border-0 px-3"
         style={{ 
-          backgroundColor: selectedCategory === null ? primaryColor : "transparent",
+          backgroundColor: selectedCategory === null ? "#1E3A5F" : "transparent",
           color: selectedCategory === null ? "white" : undefined
         }}
         data-testid="button-category-all"
@@ -608,9 +608,9 @@ export default function BusinessApprovals() {
             size="sm"
             variant="ghost"
             onClick={() => setSelectedCategory(cat.id)}
-            className="h-8 text-xs px-2 border-0 whitespace-nowrap"
+            className="h-8 text-xs px-3 border-0 whitespace-nowrap"
             style={{ 
-              backgroundColor: selectedCategory === cat.id ? primaryColor : "transparent",
+              backgroundColor: selectedCategory === cat.id ? "#1E3A5F" : "transparent",
               color: selectedCategory === cat.id ? "white" : undefined
             }}
             title={cat.name}
@@ -667,7 +667,7 @@ export default function BusinessApprovals() {
             onClick={() => setBusinessOriginFilter("korean")}
             className="flex-1 py-2.5 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
             style={{ 
-              backgroundColor: businessOriginFilter === "korean" ? primaryColor : "transparent",
+              backgroundColor: businessOriginFilter === "korean" ? "#1E3A5F" : "transparent",
               color: businessOriginFilter === "korean" ? "white" : "#64748B"
             }}
             data-testid="tab-korean-admin"
@@ -679,7 +679,7 @@ export default function BusinessApprovals() {
             onClick={() => setBusinessOriginFilter("vietnamese")}
             className="flex-1 py-2.5 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
             style={{ 
-              backgroundColor: businessOriginFilter === "vietnamese" ? primaryColor : "transparent",
+              backgroundColor: businessOriginFilter === "vietnamese" ? "#1E3A5F" : "transparent",
               color: businessOriginFilter === "vietnamese" ? "white" : "#64748B"
             }}
             data-testid="tab-vietnamese-admin"
@@ -718,25 +718,23 @@ export default function BusinessApprovals() {
               <CategoryIconFilter />
             </div>
 
-            {/* Action buttons - moved below category icons */}
-            <div className="flex gap-2">
+            {/* Action buttons - moved below category icons, right aligned */}
+            <div className="flex gap-2 justify-end">
               <Button 
                 onClick={handleCreateNew} 
-                variant="ghost" 
-                className="border-0"
-                style={{ color: primaryColor }}
+                className="border-0 text-white text-base px-4"
+                style={{ backgroundColor: primaryColor }}
                 data-testid="button-create-business"
               >
-                <Plus className="w-4 h-4 mr-2" style={{ color: primaryColor }} />
+                <Plus className="w-5 h-5 mr-2" />
                 새 업소 등록
               </Button>
               <Button 
-                variant="ghost" 
-                className="border-0 text-orange-500" 
+                className="border-0 text-white text-base px-4 bg-orange-500 hover:bg-orange-600" 
                 onClick={() => setCategoryDialogOpen(true)} 
                 data-testid="button-manage-categories"
               >
-                <Pencil className="w-4 h-4 mr-2 text-orange-500" />
+                <Pencil className="w-5 h-5 mr-2" />
                 카테고리 관리
               </Button>
             </div>
