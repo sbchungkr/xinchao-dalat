@@ -121,60 +121,59 @@ export default function AdminInquiries() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3">
-          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-4 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1E3A5F]/10 flex items-center justify-center">
-                <MessageSquare className="w-5 h-5 text-[#1E3A5F]" strokeWidth={2.5} />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-12 h-12 rounded-xl bg-[#1E3A5F]/10 flex items-center justify-center">
+                <MessageSquare className="w-6 h-6 text-[#1E3A5F]" strokeWidth={2.5} />
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">총 문의</p>
-                <p className="text-xl font-bold text-[#0F172A] dark:text-white">{inquiries.length}</p>
+                <p className="text-sm text-[#64748B]">총 문의</p>
+                <p className="text-2xl font-bold text-[#0F172A] dark:text-white">{inquiries.length}</p>
+              </div>
+            </div>
+            <div className="pt-4 border-t border-[#E2E8F0] dark:border-[#334155]">
+              <div className="grid grid-cols-2 gap-3">
+                {Object.entries(CATEGORY_INFO).map(([key, info]) => {
+                  const Icon = info.icon;
+                  const count = inquiries.filter(i => i.category === key).length;
+                  return (
+                    <div key={key} className="flex items-center gap-2">
+                      <div 
+                        className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
+                        style={{ backgroundColor: `${info.color}15` }}
+                      >
+                        <Icon className="w-4 h-4" style={{ color: info.color }} />
+                      </div>
+                      <span className="text-xs text-[#64748B]">{info.label}</span>
+                      <span className="text-sm font-bold text-[#0F172A] dark:text-white ml-auto">{count}</span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
           
-          {Object.entries(CATEGORY_INFO).map(([key, info]) => {
-            const Icon = info.icon;
-            const count = inquiries.filter(i => i.category === key).length;
-            return (
-              <div key={key} className="bg-white dark:bg-[#1E293B] rounded-xl p-4 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
-                <div className="flex items-center gap-3">
-                  <div 
-                    className="w-10 h-10 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: `${info.color}15` }}
-                  >
-                    <Icon className="w-5 h-5" style={{ color: info.color }} strokeWidth={2.5} />
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#64748B]">{info.label}</p>
-                    <p className="text-xl font-bold text-[#0F172A] dark:text-white">{count}</p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-          
-          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-4 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
+          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center">
-                <Clock className="w-5 h-5 text-amber-500" strokeWidth={2.5} />
+              <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center">
+                <Clock className="w-6 h-6 text-amber-500" strokeWidth={2.5} />
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">대기중</p>
-                <p className="text-xl font-bold text-[#0F172A] dark:text-white">{pendingCount}</p>
+                <p className="text-sm text-[#64748B]">답변 대기중</p>
+                <p className="text-2xl font-bold text-[#0F172A] dark:text-white">{pendingCount}</p>
               </div>
             </div>
           </div>
           
-          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-4 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
+          <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
-                <CheckCircle className="w-5 h-5 text-green-500" strokeWidth={2.5} />
+              <div className="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center">
+                <CheckCircle className="w-6 h-6 text-green-500" strokeWidth={2.5} />
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">답변완료</p>
-                <p className="text-xl font-bold text-[#0F172A] dark:text-white">{answeredCount}</p>
+                <p className="text-sm text-[#64748B]">답변 완료</p>
+                <p className="text-2xl font-bold text-[#0F172A] dark:text-white">{answeredCount}</p>
               </div>
             </div>
           </div>
