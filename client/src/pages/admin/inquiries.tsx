@@ -228,25 +228,26 @@ export default function AdminInquiries() {
                   <div key={inquiry.id} className="bg-white dark:bg-[#1E293B]">
                     <button
                       onClick={() => setExpandedId(isExpanded ? null : inquiry.id)}
-                      className="w-full flex items-center gap-3 p-3 hover:bg-[#F8FAFC] dark:hover:bg-[#334155] transition-colors text-left"
+                      className="w-full flex items-center gap-3 py-2 px-4 hover:bg-[#F8FAFC] dark:hover:bg-[#334155] transition-colors text-left"
                       data-testid={`inquiry-row-${inquiry.id}`}
                     >
                       <div 
-                        className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                        className="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0"
                         style={{ backgroundColor: `${categoryInfo.color}15` }}
                       >
-                        <CategoryIcon className="w-4 h-4" style={{ color: categoryInfo.color }} />
+                        <CategoryIcon className="w-3.5 h-3.5" style={{ color: categoryInfo.color }} />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-[#0F172A] dark:text-white truncate">
                           {inquiry.title}
                         </p>
-                        <div className="flex items-center gap-4 mt-0.5 text-xs text-[#64748B]">
-                          <span className="flex items-center gap-1 w-28 flex-shrink-0">
+                        <div className="flex items-center gap-2 mt-0.5 text-xs text-[#64748B]">
+                          <span className="flex items-center gap-1">
                             <User className="w-3 h-3" />
                             <span className="truncate">{inquiry.userId || "비회원"}</span>
                           </span>
-                          <span className="flex items-center gap-1 w-36 flex-shrink-0">
+                          <span className="text-[#CBD5E1]">|</span>
+                          <span className="flex items-center gap-1">
                             <Calendar className="w-3 h-3" />
                             {formatDateTime(inquiry.createdAt)}
                           </span>
@@ -266,35 +267,35 @@ export default function AdminInquiries() {
                     </button>
 
                     {isExpanded && (
-                      <div className="px-3 pb-3 space-y-3">
-                        <div className="bg-[#F8FAFC] dark:bg-[#0F172A] rounded-lg p-3 space-y-2">
-                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                            <div className="flex items-center gap-1.5">
-                              <User className="w-3.5 h-3.5 text-[#64748B]" />
+                      <div className="px-4 pb-4 space-y-4">
+                        <div className="bg-[#F8FAFC] dark:bg-[#0F172A] rounded-lg p-4 space-y-3">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="flex items-center gap-2 text-sm">
+                              <User className="w-4 h-4 text-[#64748B]" />
                               <span className="text-[#64748B]">작성자:</span>
                               <span className="text-[#0F172A] dark:text-white font-medium">{inquiry.userId || "비회원"}</span>
                             </div>
-                            <div className="flex items-center gap-1.5">
-                              <Calendar className="w-3.5 h-3.5 text-[#64748B]" />
+                            <div className="flex items-center gap-2 text-sm">
+                              <Calendar className="w-4 h-4 text-[#64748B]" />
                               <span className="text-[#64748B]">작성일:</span>
                               <span className="text-[#0F172A] dark:text-white font-medium">{formatDateTime(inquiry.createdAt)}</span>
                             </div>
                             {inquiry.contactPhone && (
-                              <div className="flex items-center gap-1.5">
-                                <Phone className="w-3.5 h-3.5 text-[#64748B]" />
+                              <div className="flex items-center gap-2 text-sm">
+                                <Phone className="w-4 h-4 text-[#64748B]" />
                                 <span className="text-[#64748B]">연락처:</span>
                                 <span className="text-[#0F172A] dark:text-white font-medium">{inquiry.contactPhone}</span>
                               </div>
                             )}
                             {inquiry.contactEmail && (
-                              <div className="flex items-center gap-1.5">
-                                <Mail className="w-3.5 h-3.5 text-[#64748B]" />
+                              <div className="flex items-center gap-2 text-sm">
+                                <Mail className="w-4 h-4 text-[#64748B]" />
                                 <span className="text-[#64748B]">이메일:</span>
                                 <span className="text-[#0F172A] dark:text-white font-medium">{inquiry.contactEmail}</span>
                               </div>
                             )}
                           </div>
-                          <div className="pt-2 border-t border-[#E2E8F0] dark:border-[#334155]">
+                          <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#334155]">
                             <p className="text-xs text-[#64748B] mb-1">문의 내용</p>
                             <p className="text-sm text-[#0F172A] dark:text-white whitespace-pre-wrap">
                               {inquiry.content}
