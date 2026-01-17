@@ -246,8 +246,8 @@ export default function AnalyticsPage() {
                       <stop offset="95%" stopColor="#1E3A5F" stopOpacity={0}/>
                     </linearGradient>
                     <linearGradient id="colorPageViews" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#1E3A5F" stopOpacity={0.2}/>
-                      <stop offset="95%" stopColor="#1E3A5F" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.3}/>
+                      <stop offset="95%" stopColor="#3B82F6" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
@@ -273,7 +273,7 @@ export default function AnalyticsPage() {
                     type="monotone" 
                     dataKey="pageViews" 
                     name="페이지뷰"
-                    stroke="#1E3A5F" 
+                    stroke="#3B82F6" 
                     strokeWidth={2}
                     fillOpacity={1} 
                     fill="url(#colorPageViews)" 

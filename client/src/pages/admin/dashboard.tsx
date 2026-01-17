@@ -4,7 +4,7 @@ import {
   Users, 
   Eye, 
   Crown, 
-  DollarSign,
+  Banknote,
   TrendingUp,
   TrendingDown,
   Calendar
@@ -188,7 +188,7 @@ export default function AdminDashboard() {
             title="총 매출"
             value={stats?.totalRevenue || 0}
             growth={stats?.revenueGrowth || 0}
-            icon={DollarSign}
+            icon={Banknote}
             iconBg="bg-[#1E3A5F]"
             suffix="원"
             isLoading={isLoading}
