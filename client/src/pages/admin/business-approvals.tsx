@@ -3,8 +3,9 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
   Store, Search, ArrowUpDown, Plus, Pencil, CheckCircle, XCircle, Clock, AlertCircle,
   Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart,
-  Building, Hotel, Flag, Gift, Car, Briefcase, Coins, Trash2
+  Building, Hotel, Flag, Gift, Car, Briefcase, Coins, Trash2, LayoutGrid
 } from "lucide-react";
+import { useTheme } from "@/components/theme-provider";
 import AdminLayout from "./admin-layout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -152,6 +153,7 @@ const initialFormData: BusinessFormData = {
 export default function BusinessApprovals() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { primaryColor } = useTheme();
   
   const [businessTab, setBusinessTab] = useState("all");
   const [businessOriginFilter, setBusinessOriginFilter] = useState<"korean" | "vietnamese">("korean");
@@ -529,7 +531,19 @@ export default function BusinessApprovals() {
         </div>
         
         <div className="p-3">
-          <h3 className="font-semibold text-sm text-[#0F172A] dark:text-white truncate">{business.name}</h3>
+          <div className="flex items-center justify-between gap-1">
+            <h3 className="font-semibold text-sm text-[#0F172A] dark:text-white truncate flex-1">{business.name}</h3>
+            <Button
+              size="sm"
+              variant="ghost"
+              className="h-6 w-6 p-0 border-0 text-red-500 hover:text-red-700 hover:bg-red-100 shrink-0"
+              onClick={() => handleDeleteClick(business)}
+              title="업소 삭제"
+              data-testid={`button-delete-${business.id}`}
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+            </Button>
+          </div>
           <p className="text-xs text-[#64748B] truncate">{getCategoryName(business.categoryId)}</p>
           
           <div className="flex items-center gap-1.5 mt-2">
@@ -551,16 +565,6 @@ export default function BusinessApprovals() {
               data-testid={`button-paid-${business.id}`}
             >
               {business.isPaid ? "유료" : "무료"}
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              className="h-6 w-6 p-0 border-0 text-red-500 hover:text-red-700 hover:bg-red-100"
-              onClick={() => handleDeleteClick(business)}
-              title="업소 삭제"
-              data-testid={`button-delete-${business.id}`}
-            >
-              <Trash2 className="w-3.5 h-3.5" />
             </Button>
             <div className="flex-1" />
             <Switch
@@ -584,11 +588,16 @@ export default function BusinessApprovals() {
     <div className="w-full flex flex-wrap gap-2 p-2 bg-gray-50 dark:bg-[#0F172A] rounded-lg">
       <Button
         size="sm"
-        variant={selectedCategory === null ? "default" : "ghost"}
+        variant="ghost"
         onClick={() => setSelectedCategory(null)}
-        className="h-8 text-xs border-0"
+        className="h-8 text-xs border-0 px-2"
+        style={{ 
+          backgroundColor: selectedCategory === null ? primaryColor : "transparent",
+          color: selectedCategory === null ? "white" : undefined
+        }}
         data-testid="button-category-all"
       >
+        <LayoutGrid className="w-4 h-4 mr-1 shrink-0" />
         전체
       </Button>
       {filteredCategories.map(cat => {
@@ -597,14 +606,18 @@ export default function BusinessApprovals() {
           <Button
             key={cat.id}
             size="sm"
-            variant={selectedCategory === cat.id ? "default" : "ghost"}
+            variant="ghost"
             onClick={() => setSelectedCategory(cat.id)}
-            className="h-8 text-xs px-2 border-0"
+            className="h-8 text-xs px-2 border-0 whitespace-nowrap"
+            style={{ 
+              backgroundColor: selectedCategory === cat.id ? primaryColor : "transparent",
+              color: selectedCategory === cat.id ? "white" : undefined
+            }}
             title={cat.name}
             data-testid={`button-category-${cat.id}`}
           >
             <Icon className="w-4 h-4 mr-1 shrink-0" />
-            <span className="truncate max-w-[60px]">{cat.name}</span>
+            <span>{cat.name}</span>
           </Button>
         );
       })}
@@ -652,11 +665,11 @@ export default function BusinessApprovals() {
         <div className="flex bg-[#E8E8E8] dark:bg-[#1E293B] rounded-xl p-1">
           <button
             onClick={() => setBusinessOriginFilter("korean")}
-            className={`flex-1 py-2.5 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2 ${
-              businessOriginFilter === "korean" 
-                ? "bg-[#3B82F6] text-white" 
-                : "text-[#64748B]"
-            }`}
+            className="flex-1 py-2.5 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
+            style={{ 
+              backgroundColor: businessOriginFilter === "korean" ? primaryColor : "transparent",
+              color: businessOriginFilter === "korean" ? "white" : "#64748B"
+            }}
             data-testid="tab-korean-admin"
           >
             <img src={FLAG_KOREAN} alt="한국" className="w-5 h-4 object-cover rounded-sm" />
@@ -664,11 +677,11 @@ export default function BusinessApprovals() {
           </button>
           <button
             onClick={() => setBusinessOriginFilter("vietnamese")}
-            className={`flex-1 py-2.5 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2 ${
-              businessOriginFilter === "vietnamese" 
-                ? "bg-[#3B82F6] text-white" 
-                : "text-[#64748B]"
-            }`}
+            className="flex-1 py-2.5 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
+            style={{ 
+              backgroundColor: businessOriginFilter === "vietnamese" ? primaryColor : "transparent",
+              color: businessOriginFilter === "vietnamese" ? "white" : "#64748B"
+            }}
             data-testid="tab-vietnamese-admin"
           >
             <img src={FLAG_VIETNAM} alt="베트남" className="w-5 h-4 object-cover rounded-sm" />
@@ -699,22 +712,33 @@ export default function BusinessApprovals() {
             </TabsTrigger>
           </TabsList>
 
-          {/* Action buttons - moved here, below category tabs */}
-          <div className="flex gap-2 mt-4">
-            <Button onClick={handleCreateNew} variant="ghost" className="border-0" data-testid="button-create-business">
-              <Plus className="w-4 h-4 mr-2" />
-              새 업소 등록
-            </Button>
-            <Button variant="ghost" className="border-0" onClick={() => setCategoryDialogOpen(true)} data-testid="button-manage-categories">
-              <Pencil className="w-4 h-4 mr-2" />
-              카테고리 관리
-            </Button>
-          </div>
-
           <div className="space-y-4 mt-4">
             {/* Category icon filter with more spacing */}
             <div className="mt-2">
               <CategoryIconFilter />
+            </div>
+
+            {/* Action buttons - moved below category icons */}
+            <div className="flex gap-2">
+              <Button 
+                onClick={handleCreateNew} 
+                variant="ghost" 
+                className="border-0"
+                style={{ color: primaryColor }}
+                data-testid="button-create-business"
+              >
+                <Plus className="w-4 h-4 mr-2" style={{ color: primaryColor }} />
+                새 업소 등록
+              </Button>
+              <Button 
+                variant="ghost" 
+                className="border-0 text-orange-500" 
+                onClick={() => setCategoryDialogOpen(true)} 
+                data-testid="button-manage-categories"
+              >
+                <Pencil className="w-4 h-4 mr-2 text-orange-500" />
+                카테고리 관리
+              </Button>
             </div>
             
             {/* Search and filter in one row */}
