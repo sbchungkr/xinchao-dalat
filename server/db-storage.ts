@@ -572,8 +572,20 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateBusinessInquiryFeedback(id: string, feedback: string): Promise<BusinessInquiry | undefined> {
+    const existing = await db.select().from(businessInquiries).where(eq(businessInquiries.id, id)).limit(1);
+    if (!existing.length) return undefined;
+    
+    const existingFeedback = existing[0].adminFeedback;
+    const timestamp = new Date().toLocaleString('ko-KR', { 
+      year: 'numeric', month: '2-digit', day: '2-digit', 
+      hour: '2-digit', minute: '2-digit' 
+    });
+    const newFeedback = existingFeedback 
+      ? `${existingFeedback}\n\n---\n[추가 답변 - ${timestamp}]\n${feedback}`
+      : feedback;
+    
     const [updated] = await db.update(businessInquiries)
-      .set({ adminFeedback: feedback, status: "answered", updatedAt: new Date() })
+      .set({ adminFeedback: newFeedback, status: "answered", updatedAt: new Date() })
       .where(eq(businessInquiries.id, id))
       .returning();
     return updated;
