@@ -1091,7 +1091,7 @@ export default function Places() {
                                 <img 
                                   src={business.businessOrigin === "korean" ? FLAG_KOREAN : FLAG_VIETNAM}
                                   alt={business.businessOrigin === "korean" ? "한국" : "베트남"}
-                                  className="absolute -top-1 -right-1 w-6 h-4 object-cover rounded-sm shadow-md border border-white dark:border-gray-700"
+                                  className="absolute -bottom-1 -right-1 w-6 h-4 object-cover rounded-sm shadow-md border border-white dark:border-gray-700"
                                 />
                               </div>
                               <div className="flex-1 min-w-0">
