@@ -265,24 +265,26 @@ export default function AdminInquiries() {
           </div>
           
           <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
-            <p className="text-sm text-[#64748B] mb-3">카테고리별 문의</p>
-            <div className="grid grid-cols-2 gap-2">
-              {Object.entries(CATEGORY_INFO).map(([key, info]) => {
-                const Icon = info.icon;
-                const count = inquiries.filter(i => i.category === key).length;
-                return (
-                  <div key={key} className="flex items-center gap-1.5">
-                    <div 
-                      className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0"
-                      style={{ backgroundColor: `${info.color}15` }}
-                    >
-                      <Icon className="w-3 h-3" style={{ color: info.color }} />
-                    </div>
-                    <span className="text-xs text-[#64748B]">{info.label}</span>
-                    <span className="text-sm font-bold text-[#0F172A] dark:text-white ml-auto">{count}</span>
-                  </div>
-                );
-              })}
+            <div className="flex items-start gap-3">
+              <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center flex-shrink-0">
+                <LayoutGrid className="w-6 h-6 text-purple-500" strokeWidth={2.5} />
+              </div>
+              <div className="flex-1">
+                <p className="text-sm text-[#64748B] mb-2">카테고리별 문의</p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {Object.entries(CATEGORY_INFO).map(([key, info]) => {
+                    const Icon = info.icon;
+                    const count = inquiries.filter(i => i.category === key).length;
+                    return (
+                      <div key={key} className="flex items-center gap-1.5">
+                        <Icon className="w-3 h-3 flex-shrink-0" style={{ color: info.color }} />
+                        <span className="text-xs text-[#64748B]">{info.label}</span>
+                        <span className="text-sm font-bold text-[#0F172A] dark:text-white ml-auto">{count}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
           
