@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,9 @@ import {
   Send,
   Clock,
   CheckCircle,
-  ArrowLeft
+  MessageCircle,
+  Plus,
+  MessagesSquare
 } from "lucide-react";
 import type { BusinessInquiry } from "@shared/schema";
 
@@ -46,13 +48,23 @@ const INQUIRY_CATEGORIES = [
   { id: "other", title: "기타 문의", icon: HelpCircle, description: "기타 문의사항" },
 ];
 
+interface InquiryThread {
+  threadKey: string;
+  category: string;
+  inquiries: BusinessInquiry[];
+  latestInquiry: BusinessInquiry;
+  pendingCount: number;
+  totalCount: number;
+}
+
 export default function BusinessInquiryPage() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [showMyInquiries, setShowMyInquiries] = useState(false);
-  const [expandedInquiry, setExpandedInquiry] = useState<string | null>(null);
+  const [expandedThread, setExpandedThread] = useState<string | null>(null);
+  const [replyToThread, setReplyToThread] = useState<string | null>(null);
   
   const [formData, setFormData] = useState({
     title: "",
@@ -61,9 +73,54 @@ export default function BusinessInquiryPage() {
     contactPhone: "",
   });
 
+  const [replyContent, setReplyContent] = useState("");
+
   const { data: inquiries = [], isLoading } = useQuery<BusinessInquiry[]>({
     queryKey: ["/api/business-inquiries"],
   });
+
+  const threads = useMemo(() => {
+    const threadMap = new Map<string, InquiryThread>();
+    
+    inquiries.forEach((inquiry) => {
+      const threadKey = inquiry.category;
+      
+      if (!threadMap.has(threadKey)) {
+        threadMap.set(threadKey, {
+          threadKey,
+          category: inquiry.category,
+          inquiries: [],
+          latestInquiry: inquiry,
+          pendingCount: 0,
+          totalCount: 0,
+        });
+      }
+      
+      const thread = threadMap.get(threadKey)!;
+      thread.inquiries.push(inquiry);
+      thread.totalCount++;
+      if (inquiry.status === "pending") {
+        thread.pendingCount++;
+      }
+      
+      const currentLatest = new Date(thread.latestInquiry.createdAt || 0);
+      const newDate = new Date(inquiry.createdAt || 0);
+      if (newDate > currentLatest) {
+        thread.latestInquiry = inquiry;
+      }
+    });
+
+    threadMap.forEach((thread) => {
+      thread.inquiries.sort((a, b) => 
+        new Date(a.createdAt || 0).getTime() - new Date(b.createdAt || 0).getTime()
+      );
+    });
+
+    return Array.from(threadMap.values()).sort((a, b) => 
+      new Date(b.latestInquiry.createdAt || 0).getTime() - 
+      new Date(a.latestInquiry.createdAt || 0).getTime()
+    );
+  }, [inquiries]);
 
   const createMutation = useMutation({
     mutationFn: async (data: { category: string; title: string; content: string; contactEmail?: string; contactPhone?: string }) => {
@@ -76,8 +133,10 @@ export default function BusinessInquiryPage() {
         description: "관리자 확인 후 피드백을 드리겠습니다.",
       });
       setFormData({ title: "", content: "", contactEmail: "", contactPhone: "" });
+      setReplyContent("");
       setShowForm(false);
       setSelectedCategory(null);
+      setReplyToThread(null);
     },
     onError: () => {
       toast({
@@ -107,15 +166,36 @@ export default function BusinessInquiryPage() {
     });
   };
 
+  const handleReplySubmit = (thread: InquiryThread) => {
+    if (!replyContent.trim()) {
+      toast({
+        title: "내용을 입력해주세요",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    createMutation.mutate({
+      category: thread.category,
+      title: `[재문의] ${thread.latestInquiry.title}`,
+      content: replyContent,
+    });
+  };
+
   const getCategoryInfo = (categoryId: string) => {
     return INQUIRY_CATEGORIES.find(cat => cat.id === categoryId);
   };
 
-  const getStatusBadge = (status: string) => {
-    if (status === "answered") {
-      return <Badge className="bg-green-500 text-white text-[10px]">답변완료</Badge>;
-    }
-    return <Badge variant="secondary" className="text-[10px]">대기중</Badge>;
+  const formatDateTime = (dateString: string | Date | null) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return date.toLocaleString('ko-KR', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
   };
 
   if (showForm && selectedCategory) {
@@ -302,12 +382,12 @@ export default function BusinessInquiryPage() {
                 className="w-10 h-10 rounded-xl flex items-center justify-center"
                 style={{ backgroundColor: `${primaryColor}15` }}
               >
-                <Clock className="w-5 h-5" style={{ color: primaryColor }} />
+                <MessagesSquare className="w-5 h-5" style={{ color: primaryColor }} />
               </div>
               <span className="font-medium text-base text-[#1A1A1A] dark:text-[#ECEDEE]">
                 내 문의 내역
               </span>
-              <Badge variant="secondary" className="text-[10px]">{inquiries.length}</Badge>
+              <Badge variant="secondary" className="text-[10px]">{threads.length}개 대화</Badge>
             </div>
             {showMyInquiries ? (
               <ChevronUp className="w-4 h-4 text-[#999999]" />
@@ -322,36 +402,59 @@ export default function BusinessInquiryPage() {
                 <div className="p-4 text-center text-sm text-[#666666] dark:text-[#BBBBBB]">
                   로딩 중...
                 </div>
-              ) : inquiries.length === 0 ? (
+              ) : threads.length === 0 ? (
                 <div className="p-4 text-center text-sm text-[#666666] dark:text-[#BBBBBB]">
                   등록된 문의가 없습니다
                 </div>
               ) : (
-                inquiries.map((inquiry) => {
-                  const category = getCategoryInfo(inquiry.category);
+                threads.map((thread) => {
+                  const category = getCategoryInfo(thread.category);
                   const CategoryIcon = category?.icon || HelpCircle;
-                  const isExpanded = expandedInquiry === inquiry.id;
+                  const isExpanded = expandedThread === thread.threadKey;
+                  const canReply = thread.pendingCount === 0;
                   
                   return (
                     <div 
-                      key={inquiry.id}
+                      key={thread.threadKey}
                       className="border-b border-[#E0E0E0] dark:border-[#404244] last:border-b-0"
                     >
                       <button
-                        onClick={() => setExpandedInquiry(isExpanded ? null : inquiry.id)}
+                        onClick={() => setExpandedThread(isExpanded ? null : thread.threadKey)}
                         className="w-full flex items-center gap-3 px-4 py-3 hover:bg-[#F8F9FA] dark:hover:bg-[#353739]"
-                        data-testid={`inquiry-${inquiry.id}`}
+                        data-testid={`thread-${thread.threadKey}`}
                       >
-                        <CategoryIcon className="w-4 h-4" style={{ color: primaryColor }} />
+                        <div 
+                          className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                          style={{ backgroundColor: `${primaryColor}15` }}
+                        >
+                          <CategoryIcon className="w-4 h-4" style={{ color: primaryColor }} />
+                        </div>
                         <div className="flex-1 text-left min-w-0">
-                          <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
-                            {inquiry.title}
-                          </p>
+                          <div className="flex items-center gap-2">
+                            <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                              {category?.title}
+                            </p>
+                            {thread.totalCount > 1 && (
+                              <Badge variant="outline" className="text-[10px]">
+                                {thread.totalCount}건
+                              </Badge>
+                            )}
+                          </div>
                           <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">
-                            {inquiry.createdAt ? new Date(inquiry.createdAt).toLocaleDateString('ko-KR') : ''}
+                            최근: {formatDateTime(thread.latestInquiry.createdAt)}
                           </p>
                         </div>
-                        {getStatusBadge(inquiry.status)}
+                        {thread.pendingCount > 0 ? (
+                          <Badge variant="secondary" className="text-[10px]">
+                            <Clock className="w-3 h-3 mr-1" />
+                            답변대기
+                          </Badge>
+                        ) : (
+                          <Badge className="bg-green-500 text-white text-[10px]">
+                            <CheckCircle className="w-3 h-3 mr-1" />
+                            답변완료
+                          </Badge>
+                        )}
                         {isExpanded ? (
                           <ChevronUp className="w-4 h-4 text-[#999999] flex-shrink-0" />
                         ) : (
@@ -360,28 +463,131 @@ export default function BusinessInquiryPage() {
                       </button>
                       
                       {isExpanded && (
-                        <div className="px-4 pb-4 space-y-3">
-                          <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-lg p-3">
-                            <p className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB] mb-1">내 문의</p>
-                            <p className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-pre-wrap">
-                              {inquiry.content}
-                            </p>
-                          </div>
-                          
-                          {inquiry.adminFeedback && (
-                            <div 
-                              className="rounded-lg p-3"
-                              style={{ backgroundColor: `${primaryColor}10` }}
-                            >
-                              <div className="flex items-center gap-1 mb-1">
-                                <CheckCircle className="w-3 h-3" style={{ color: primaryColor }} />
-                                <p className="text-xs font-medium" style={{ color: primaryColor }}>관리자 답변</p>
-                              </div>
-                              <p className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-pre-wrap">
-                                {inquiry.adminFeedback}
-                              </p>
+                        <div className="px-4 pb-4">
+                          <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3 space-y-4">
+                            <div className="flex items-center gap-2 pb-2 border-b border-[#E0E0E0] dark:border-[#404244]">
+                              <MessagesSquare className="w-4 h-4 text-[#666666]" />
+                              <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
+                                대화 이력 ({thread.totalCount}건)
+                              </span>
                             </div>
-                          )}
+                            
+                            {thread.inquiries.map((inquiry, index) => (
+                              <div key={inquiry.id} className="space-y-2">
+                                <div className="flex items-start gap-2">
+                                  <div className="w-6 h-6 rounded-full bg-[#1E3A5F]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <MessageCircle className="w-3 h-3 text-[#1E3A5F]" />
+                                  </div>
+                                  <div className="flex-1">
+                                    <div className="flex items-center gap-2 mb-1">
+                                      <span className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
+                                        {inquiry.title}
+                                      </span>
+                                      <Badge 
+                                        variant={inquiry.status === "answered" ? "default" : "secondary"}
+                                        className={`text-[10px] ${inquiry.status === "answered" ? "bg-green-500" : ""}`}
+                                      >
+                                        {inquiry.status === "answered" ? "답변완료" : "대기중"}
+                                      </Badge>
+                                    </div>
+                                    <p className="text-[10px] text-[#666666] dark:text-[#BBBBBB] mb-1">
+                                      {formatDateTime(inquiry.createdAt)}
+                                    </p>
+                                    <div className="bg-white dark:bg-[#2A2C2E] rounded-lg p-2">
+                                      <p className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-pre-wrap">
+                                        {inquiry.content}
+                                      </p>
+                                    </div>
+                                  </div>
+                                </div>
+                                
+                                {inquiry.adminFeedback && (
+                                  <div className="flex items-start gap-2 ml-8">
+                                    <div 
+                                      className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
+                                      style={{ backgroundColor: `${primaryColor}15` }}
+                                    >
+                                      <CheckCircle className="w-3 h-3" style={{ color: primaryColor }} />
+                                    </div>
+                                    <div className="flex-1">
+                                      <p className="text-xs font-medium mb-1" style={{ color: primaryColor }}>
+                                        관리자 답변
+                                      </p>
+                                      <div 
+                                        className="rounded-lg p-2"
+                                        style={{ backgroundColor: `${primaryColor}10` }}
+                                      >
+                                        <p className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-pre-wrap">
+                                          {inquiry.adminFeedback}
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                )}
+
+                                {index < thread.inquiries.length - 1 && (
+                                  <div className="border-b border-dashed border-[#E0E0E0] dark:border-[#404244] my-2" />
+                                )}
+                              </div>
+                            ))}
+
+                            {canReply && (
+                              <div className="pt-3 border-t border-[#E0E0E0] dark:border-[#404244]">
+                                {replyToThread === thread.threadKey ? (
+                                  <div className="space-y-2">
+                                    <div className="flex items-center gap-2 mb-2">
+                                      <Plus className="w-4 h-4" style={{ color: primaryColor }} />
+                                      <span className="text-xs font-medium" style={{ color: primaryColor }}>
+                                        재문의 작성
+                                      </span>
+                                    </div>
+                                    <Textarea
+                                      value={replyContent}
+                                      onChange={(e) => setReplyContent(e.target.value)}
+                                      placeholder="추가로 문의하실 내용을 입력하세요..."
+                                      className="bg-white dark:bg-[#2A2C2E] border-none min-h-[80px] text-sm"
+                                      data-testid={`textarea-reply-${thread.threadKey}`}
+                                    />
+                                    <div className="flex gap-2">
+                                      <Button
+                                        onClick={() => handleReplySubmit(thread)}
+                                        disabled={createMutation.isPending}
+                                        size="sm"
+                                        className="text-white"
+                                        style={{ backgroundColor: "#1E3A5F" }}
+                                        data-testid={`button-reply-submit-${thread.threadKey}`}
+                                      >
+                                        <Send className="w-3 h-3 mr-1" />
+                                        {createMutation.isPending ? "등록 중..." : "재문의 등록"}
+                                      </Button>
+                                      <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        onClick={() => {
+                                          setReplyToThread(null);
+                                          setReplyContent("");
+                                        }}
+                                      >
+                                        취소
+                                      </Button>
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => setReplyToThread(thread.threadKey)}
+                                    className="w-full"
+                                    style={{ borderColor: primaryColor, color: primaryColor }}
+                                    data-testid={`button-reply-${thread.threadKey}`}
+                                  >
+                                    <Plus className="w-4 h-4 mr-1" />
+                                    추가 문의하기
+                                  </Button>
+                                )}
+                              </div>
+                            )}
+                          </div>
                         </div>
                       )}
                     </div>
