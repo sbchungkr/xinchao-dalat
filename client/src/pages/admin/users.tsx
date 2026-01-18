@@ -80,11 +80,13 @@ function getTierBadge(tier: string) {
 
 function formatDate(dateString: string | null) {
   if (!dateString) return "-";
-  return new Date(dateString).toLocaleDateString("ko-KR", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+  const date = new Date(dateString);
+  return (
+    <div className="text-xs">
+      <div>{date.toLocaleDateString("ko-KR", { year: "numeric", month: "short", day: "numeric" })}</div>
+      <div className="text-[#94A3B8]">{date.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })}</div>
+    </div>
+  );
 }
 
 export default function AdminUsers() {
@@ -150,13 +152,32 @@ export default function AdminUsers() {
       if (!response.ok) throw new Error("Failed to update user status");
       return response.json();
     },
+    onMutate: async ({ userId, status }) => {
+      await queryClient.cancelQueries({ queryKey: ["/api/admin/users"] });
+      const previousData = queryClient.getQueryData<UsersResponse>(["/api/admin/users", { search, role: roleFilter, tier: tierFilter, page }]);
+      
+      if (previousData) {
+        queryClient.setQueryData<UsersResponse>(
+          ["/api/admin/users", { search, role: roleFilter, tier: tierFilter, page }],
+          {
+            ...previousData,
+            users: previousData.users.map(u => 
+              u.id === userId ? { ...u, status } : u
+            )
+          }
+        );
+      }
+      return { previousData };
+    },
     onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
       toast({ 
         title: variables.status === "active" ? "사용자가 활성화되었습니다" : "사용자가 비활성화되었습니다" 
       });
     },
-    onError: () => {
+    onError: (_, __, context) => {
+      if (context?.previousData) {
+        queryClient.setQueryData(["/api/admin/users", { search, role: roleFilter, tier: tierFilter, page }], context.previousData);
+      }
       toast({ title: "상태 변경 실패", description: "다시 시도해주세요.", variant: "destructive" });
     },
   });
