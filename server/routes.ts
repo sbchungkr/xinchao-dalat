@@ -2808,6 +2808,56 @@ export async function registerRoutes(
     }
   });
 
+  // Get nearby businesses within specified radius (default 300m)
+  // NOTE: This route must be before /api/businesses/:id to avoid "nearby" being treated as an ID
+  app.get("/api/businesses/nearby", async (req: Request, res: Response) => {
+    try {
+      const { lat, lng, radius = "300" } = req.query;
+      
+      if (!lat || !lng) {
+        return res.status(400).json({ error: "Latitude and longitude are required" });
+      }
+      
+      const userLat = parseFloat(lat as string);
+      const userLng = parseFloat(lng as string);
+      const radiusMeters = parseInt(radius as string, 10);
+      
+      if (isNaN(userLat) || isNaN(userLng) || isNaN(radiusMeters)) {
+        return res.status(400).json({ error: "Invalid coordinates or radius" });
+      }
+      
+      // Get all approved, active businesses with coordinates
+      const result = await storage.getBusinessRegistrations({ 
+        page: 1, 
+        limit: 1000,
+        status: "approved",
+      });
+      
+      // Filter businesses by distance using Haversine formula
+      const nearbyBusinesses = result.registrations
+        .filter(b => b.isActive && b.latitude && b.longitude)
+        .map(business => {
+          const distance = calculateDistance(
+            userLat, userLng,
+            business.latitude!, business.longitude!
+          );
+          return { ...business, distance: Math.round(distance) };
+        })
+        .filter(b => b.distance <= radiusMeters)
+        .sort((a, b) => a.distance - b.distance);
+      
+      res.json({
+        businesses: nearbyBusinesses,
+        total: nearbyBusinesses.length,
+        userLocation: { lat: userLat, lng: userLng },
+        radius: radiusMeters,
+      });
+    } catch (error) {
+      console.error("Failed to fetch nearby businesses:", error);
+      res.status(500).json({ error: "Failed to fetch nearby businesses" });
+    }
+  });
+
   // Get single approved business (public)
   app.get("/api/businesses/:id", async (req, res) => {
     try {
@@ -2927,55 +2977,6 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Failed to batch update coordinates:", error);
       res.status(500).json({ error: "Failed to batch update coordinates" });
-    }
-  });
-
-  // Get nearby businesses within specified radius (default 300m)
-  app.get("/api/businesses/nearby", async (req: Request, res: Response) => {
-    try {
-      const { lat, lng, radius = "300" } = req.query;
-      
-      if (!lat || !lng) {
-        return res.status(400).json({ error: "Latitude and longitude are required" });
-      }
-      
-      const userLat = parseFloat(lat as string);
-      const userLng = parseFloat(lng as string);
-      const radiusMeters = parseInt(radius as string, 10);
-      
-      if (isNaN(userLat) || isNaN(userLng) || isNaN(radiusMeters)) {
-        return res.status(400).json({ error: "Invalid coordinates or radius" });
-      }
-      
-      // Get all approved, active businesses with coordinates
-      const result = await storage.getBusinessRegistrations({ 
-        page: 1, 
-        limit: 1000,
-        status: "approved",
-      });
-      
-      // Filter businesses by distance using Haversine formula
-      const nearbyBusinesses = result.registrations
-        .filter(b => b.isActive && b.latitude && b.longitude)
-        .map(business => {
-          const distance = calculateDistance(
-            userLat, userLng,
-            business.latitude!, business.longitude!
-          );
-          return { ...business, distance: Math.round(distance) };
-        })
-        .filter(b => b.distance <= radiusMeters)
-        .sort((a, b) => a.distance - b.distance);
-      
-      res.json({
-        businesses: nearbyBusinesses,
-        total: nearbyBusinesses.length,
-        userLocation: { lat: userLat, lng: userLng },
-        radius: radiusMeters,
-      });
-    } catch (error) {
-      console.error("Failed to fetch nearby businesses:", error);
-      res.status(500).json({ error: "Failed to fetch nearby businesses" });
     }
   });
 
