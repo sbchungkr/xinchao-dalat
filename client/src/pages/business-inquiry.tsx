@@ -45,7 +45,6 @@ const INQUIRY_CATEGORIES = [
   { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "입점문의, 광고, 협업, 샵관리 프로그램제작문의" },
   { id: "suggestion", title: "제안", icon: Lightbulb, description: "서비스 개선 아이디어 및 제안" },
   { id: "report", title: "제보", icon: AlertCircle, description: "정보 오류 신고 및 새로운 정보 제보" },
-  { id: "other", title: "기타 문의", icon: HelpCircle, description: "기타 문의사항" },
 ];
 
 interface InquiryThread {

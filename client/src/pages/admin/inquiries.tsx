@@ -29,7 +29,6 @@ const CATEGORY_INFO: Record<string, { icon: typeof Briefcase; label: string; col
   business: { icon: Briefcase, label: "비즈니스", color: "#3B82F6" },
   suggestion: { icon: Lightbulb, label: "제안", color: "#F59E0B" },
   report: { icon: AlertCircle, label: "제보", color: "#EF4444" },
-  other: { icon: HelpCircle, label: "기타", color: "#8B5CF6" },
 };
 
 interface InquiryThread {
@@ -139,7 +138,7 @@ export default function AdminInquiries() {
   };
 
   const renderInquiryItem = (inquiry: BusinessInquiry, isInThread: boolean = false) => {
-    const categoryInfo = CATEGORY_INFO[inquiry.category] || CATEGORY_INFO.other;
+    const categoryInfo = CATEGORY_INFO[inquiry.category] || CATEGORY_INFO.business;
     const CategoryIcon = categoryInfo.icon;
 
     return (
@@ -351,7 +350,7 @@ export default function AdminInquiries() {
             <div className="divide-y divide-[#E2E8F0] dark:divide-[#334155]">
               {filteredThreads.map((thread) => {
                 const isExpanded = expandedThreadKey === thread.threadKey;
-                const categoryInfo = CATEGORY_INFO[thread.category] || CATEGORY_INFO.other;
+                const categoryInfo = CATEGORY_INFO[thread.category] || CATEGORY_INFO.business;
                 const CategoryIcon = categoryInfo.icon;
                 
                 return (
