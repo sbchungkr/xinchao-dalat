@@ -4,18 +4,18 @@ import AdminLayout from "./admin-layout";
 import { 
   Search, 
   Filter, 
-  MoreVertical,
   Shield,
   Crown,
   User as UserIcon,
-  Mail,
   Calendar,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Pencil
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
 import {
   Select,
   SelectContent,
@@ -23,14 +23,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import {
   Dialog,
   DialogContent,
@@ -63,7 +55,7 @@ interface UsersResponse {
 
 const roleOptions = [
   { value: "general", label: "일반", color: "bg-gray-100 text-gray-700" },
-  { value: "business", label: "비즈니스", color: "bg-blue-100 text-blue-700" },
+  { value: "business_owner", label: "업소사장님", color: "bg-blue-100 text-blue-700" },
   { value: "exchange", label: "환전소", color: "bg-green-100 text-green-700" },
   { value: "subadmin", label: "부관리자", color: "bg-purple-100 text-purple-700" },
   { value: "admin", label: "관리자", color: "bg-red-100 text-red-700" },
@@ -72,6 +64,7 @@ const roleOptions = [
 const tierOptions = [
   { value: "guest", label: "게스트", color: "bg-gray-100 text-gray-700" },
   { value: "free", label: "무료", color: "bg-blue-100 text-blue-700" },
+  { value: "business", label: "Business", color: "bg-indigo-100 text-indigo-700" },
   { value: "premium", label: "프리미엄", color: "bg-yellow-100 text-yellow-700" },
 ];
 
@@ -235,12 +228,12 @@ export default function AdminUsers() {
                 <table className="w-full">
                   <thead className="bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#334155]">
                     <tr>
-                      <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">사용자</th>
-                      <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">역할</th>
-                      <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">등급</th>
-                      <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">가입일</th>
-                      <th className="text-left px-6 py-4 text-sm font-medium text-[#64748B]">마지막 로그인</th>
-                      <th className="text-right px-6 py-4 text-sm font-medium text-[#64748B]">작업</th>
+                      <th className="text-left px-6 py-3 text-xs font-medium text-[#64748B]">사용자</th>
+                      <th className="text-left px-6 py-3 text-xs font-medium text-[#64748B]">역할</th>
+                      <th className="text-left px-6 py-3 text-xs font-medium text-[#64748B]">등급</th>
+                      <th className="text-left px-6 py-3 text-xs font-medium text-[#64748B]">가입일</th>
+                      <th className="text-left px-6 py-3 text-xs font-medium text-[#64748B]">마지막 로그인</th>
+                      <th className="text-right px-6 py-3 text-xs font-medium text-[#64748B]">작업</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -253,62 +246,65 @@ export default function AdminUsers() {
                           className="border-b border-[#E2E8F0] dark:border-[#334155] last:border-0 hover:bg-[#F8FAFC] dark:hover:bg-[#0F172A]/50 transition-colors"
                           data-testid={`row-user-${user.id}`}
                         >
-                          <td className="px-6 py-4">
+                          <td className="px-6 py-3">
                             <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-full bg-[#E2E8F0] dark:bg-[#334155] flex items-center justify-center overflow-hidden">
+                              <div className="w-9 h-9 rounded-full bg-[#E2E8F0] dark:bg-[#334155] flex items-center justify-center overflow-hidden">
                                 {user.profileImage ? (
                                   <img src={user.profileImage} alt="" className="w-full h-full object-cover" />
                                 ) : (
-                                  <UserIcon className="w-5 h-5 text-[#64748B]" />
+                                  <UserIcon className="w-4 h-4 text-[#64748B]" />
                                 )}
                               </div>
                               <div>
-                                <p className="font-medium text-[#0F172A] dark:text-white">
+                                <p className="font-medium text-sm text-[#0F172A] dark:text-white">
                                   {user.displayName || "이름 없음"}
                                 </p>
-                                <p className="text-sm text-[#64748B]">{user.email || "-"}</p>
+                                <p className="text-xs text-[#64748B]">{user.email || "-"}</p>
                               </div>
                             </div>
                           </td>
-                          <td className="px-6 py-4">
-                            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${roleBadge.color}`}>
+                          <td className="px-6 py-3">
+                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${roleBadge.color}`}>
                               <Shield className="w-3 h-3" />
                               {roleBadge.label}
                             </span>
                           </td>
-                          <td className="px-6 py-4">
-                            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${tierBadge.color}`}>
+                          <td className="px-6 py-3">
+                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${tierBadge.color}`}>
                               <Crown className="w-3 h-3" />
                               {tierBadge.label}
                             </span>
                           </td>
-                          <td className="px-6 py-4 text-sm text-[#64748B]">
+                          <td className="px-6 py-3 text-sm text-[#64748B]">
                             <div className="flex items-center gap-1">
-                              <Calendar className="w-4 h-4" />
+                              <Calendar className="w-3 h-3" />
                               {formatDate(user.createdAt)}
                             </div>
                           </td>
-                          <td className="px-6 py-4 text-sm text-[#64748B]">
+                          <td className="px-6 py-3 text-sm text-[#64748B]">
                             {formatDate(user.lastLoginAt)}
                           </td>
-                          <td className="px-6 py-4 text-right">
-                            <DropdownMenu>
-                              <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="icon" data-testid={`button-user-menu-${user.id}`}>
-                                  <MoreVertical className="w-4 h-4" />
-                                </Button>
-                              </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end">
-                                <DropdownMenuLabel>작업</DropdownMenuLabel>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuItem onClick={() => handleEditUser(user)}>
-                                  역할/등급 수정
-                                </DropdownMenuItem>
-                                <DropdownMenuItem className="text-red-600">
-                                  비활성화
-                                </DropdownMenuItem>
-                              </DropdownMenuContent>
-                            </DropdownMenu>
+                          <td className="px-6 py-3">
+                            <div className="flex items-center justify-end gap-2">
+                              <Button 
+                                variant="outline" 
+                                size="sm"
+                                onClick={() => handleEditUser(user)}
+                                data-testid={`button-edit-user-${user.id}`}
+                              >
+                                <Pencil className="w-3 h-3 mr-1" />
+                                수정
+                              </Button>
+                              <Switch 
+                                checked={user.status !== "inactive"}
+                                onCheckedChange={(checked) => {
+                                  toast({
+                                    title: checked ? "사용자가 활성화되었습니다" : "사용자가 비활성화되었습니다",
+                                  });
+                                }}
+                                data-testid={`switch-user-status-${user.id}`}
+                              />
+                            </div>
                           </td>
                         </tr>
                       );
