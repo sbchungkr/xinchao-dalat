@@ -107,7 +107,7 @@ export default function AdminInquiries() {
 
     threadMap.forEach((thread) => {
       thread.inquiries.sort((a, b) => 
-        new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+        new Date(a.createdAt || 0).getTime() - new Date(b.createdAt || 0).getTime()
       );
     });
 
