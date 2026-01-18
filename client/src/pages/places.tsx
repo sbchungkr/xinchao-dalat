@@ -1019,60 +1019,102 @@ export default function Places() {
                 <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
               </div>
             ) : nearbyData?.businesses && nearbyData.businesses.length > 0 ? (
-              <div className="space-y-3">
-                {nearbyData.businesses.map((business: any) => (
-                  <div
-                    key={business.id}
-                    className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
-                    onClick={() => {
-                      const place: Place = {
-                        id: business.id,
-                        name: business.name,
-                        category: business.categoryId,
-                        subcategory: business.subcategoryId || "",
-                        rating: 0,
-                        reviews: "",
-                        description: business.description || "",
-                        address: business.address || "",
-                        mapUrl: business.mapUrl || "",
-                        phone: business.phone,
-                        website: business.website,
-                        hours: "",
-                        kakaoUrl: business.kakaoUrl,
-                        images: business.galleryImages || [],
-                        mainImage: business.mainImage,
-                        latitude: business.latitude,
-                        longitude: business.longitude,
-                      };
-                      setSelectedPlace(place);
-                    }}
-                    data-testid={`nearby-business-${business.id}`}
-                  >
-                    <div className="flex gap-3">
-                      {business.mainImage && (
-                        <img
-                          src={business.mainImage}
-                          alt={business.name}
-                          className="w-20 h-20 rounded-lg object-cover flex-shrink-0"
-                        />
-                      )}
-                      <div className="flex-1 min-w-0">
-                        <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
-                          {business.name}
-                        </h3>
-                        <p className="text-sm text-[#666666] dark:text-[#94A3B8] flex items-center gap-1 mt-1">
-                          <MapPin className="w-3.5 h-3.5" />
-                          {business.distance}m
-                        </p>
-                        {business.address && (
-                          <p className="text-xs text-[#94A3B8] dark:text-[#666666] truncate mt-1">
-                            {business.address}
-                          </p>
-                        )}
+              <div className="space-y-6">
+                {/* Group businesses by category */}
+                {(() => {
+                  // Group by categoryId
+                  const grouped = nearbyData.businesses.reduce((acc: Record<string, any[]>, business: any) => {
+                    const catId = business.categoryId?.replace("vn-", "") || "other";
+                    if (!acc[catId]) acc[catId] = [];
+                    acc[catId].push(business);
+                    return acc;
+                  }, {} as Record<string, any[]>);
+                  
+                  // Get category name from categories
+                  const getCategoryName = (catId: string) => {
+                    const cat = categoriesData?.flat?.find(c => c.id === catId || c.id === `vn-${catId}`);
+                    return cat?.name || catId;
+                  };
+                  
+                  return Object.entries(grouped).map(([catId, businesses]) => (
+                    <div key={catId}>
+                      <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
+                        {(() => {
+                          const IconComponent = CATEGORY_ICONS[categories.find(c => c.id === catId)?.icon || "Building"] || Building2;
+                          return <IconComponent className="w-4 h-4" style={{ color: primaryColor }} />;
+                        })()}
+                        {getCategoryName(catId)}
+                        <span className="text-sm font-normal text-[#94A3B8]">({(businesses as any[]).length})</span>
+                      </h3>
+                      <div className="space-y-3">
+                        {(businesses as any[]).map((business: any) => (
+                          <div
+                            key={business.id}
+                            className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
+                            onClick={() => {
+                              const place: Place = {
+                                id: business.id,
+                                name: business.name,
+                                category: business.categoryId,
+                                subcategory: business.subcategoryId || "",
+                                rating: 0,
+                                reviews: "",
+                                description: business.description || "",
+                                address: business.address || "",
+                                mapUrl: business.mapUrl || "",
+                                phone: business.phone,
+                                website: business.website,
+                                hours: "",
+                                kakaoUrl: business.kakaoUrl,
+                                images: business.galleryImages || [],
+                                mainImage: business.mainImage,
+                                latitude: business.latitude,
+                                longitude: business.longitude,
+                              };
+                              setSelectedPlace(place);
+                            }}
+                            data-testid={`nearby-business-${business.id}`}
+                          >
+                            <div className="flex gap-3">
+                              <div className="relative flex-shrink-0">
+                                {business.mainImage ? (
+                                  <img
+                                    src={business.mainImage}
+                                    alt={business.name}
+                                    className="w-20 h-20 rounded-lg object-cover"
+                                  />
+                                ) : (
+                                  <div className="w-20 h-20 rounded-lg bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                                    <Building2 className="w-8 h-8 text-gray-400" />
+                                  </div>
+                                )}
+                                <img 
+                                  src={business.businessOrigin === "korean" ? FLAG_KOREAN : FLAG_VIETNAM}
+                                  alt={business.businessOrigin === "korean" ? "한국" : "베트남"}
+                                  className="absolute -top-1 -right-1 w-6 h-4 object-cover rounded-sm shadow-md border border-white dark:border-gray-700"
+                                />
+                              </div>
+                              <div className="flex-1 min-w-0">
+                                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                                  {business.name}
+                                </h3>
+                                <p className="text-sm text-[#666666] dark:text-[#94A3B8] flex items-center gap-1 mt-1">
+                                  <MapPin className="w-3.5 h-3.5" />
+                                  {business.distance}m
+                                </p>
+                                {business.address && (
+                                  <p className="text-xs text-[#94A3B8] dark:text-[#666666] truncate mt-1">
+                                    {business.address}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ));
+                })()}
               </div>
             ) : (
               <div className="text-center py-12">
