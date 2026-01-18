@@ -144,7 +144,7 @@ export default function AdminInquiries() {
 
     return (
       <div key={inquiry.id} className={`${isInThread ? "border-l-2 border-[#E2E8F0] dark:border-[#334155] ml-4 pl-4" : ""}`}>
-        <div className="py-3">
+        <div className="py-2">
           <div className="flex items-start gap-3">
             {!isInThread && (
               <div 
@@ -196,25 +196,25 @@ export default function AdminInquiries() {
 
   const renderThreadReplyForm = (thread: InquiryThread) => {
     const latestPendingInquiry = thread.inquiries.find(i => i.status === "pending");
-    
-    if (!latestPendingInquiry) {
-      return null;
-    }
+    const latestInquiry = thread.inquiries[thread.inquiries.length - 1];
+    const targetInquiry = latestPendingInquiry || latestInquiry;
 
     return (
-      <div className="mt-4 pt-4 border-t border-[#E2E8F0] dark:border-[#334155]">
+      <div className="mt-3 pt-3 border-t border-[#E2E8F0] dark:border-[#334155]">
         <div className="flex items-center gap-2 mb-2">
           <Send className="w-4 h-4 text-[#1E3A5F]" />
-          <span className="text-sm font-medium text-[#1E3A5F]">답변 작성</span>
+          <span className="text-sm font-medium text-[#1E3A5F]">
+            {latestPendingInquiry ? "답변 작성" : "추가 답변"}
+          </span>
           <span className="text-xs text-[#64748B]">
-            (대상: "{latestPendingInquiry.title}")
+            (대상: "{targetInquiry.title}")
           </span>
         </div>
         <Textarea
           value={feedbackText[thread.threadKey] || ""}
           onChange={(e) => setFeedbackText({ ...feedbackText, [thread.threadKey]: e.target.value })}
           placeholder="답변 내용을 입력하세요..."
-          className="min-h-[100px] text-sm"
+          className="min-h-[80px] text-sm"
           data-testid={`textarea-thread-feedback-${thread.threadKey}`}
         />
         <Button
@@ -227,7 +227,7 @@ export default function AdminInquiries() {
               });
               return;
             }
-            feedbackMutation.mutate({ id: latestPendingInquiry.id, feedback });
+            feedbackMutation.mutate({ id: targetInquiry.id, feedback });
             setFeedbackText({ ...feedbackText, [thread.threadKey]: "" });
           }}
           disabled={feedbackMutation.isPending}
@@ -235,7 +235,7 @@ export default function AdminInquiries() {
           data-testid={`button-thread-submit-${thread.threadKey}`}
         >
           <Send className="w-4 h-4 mr-2" />
-          {feedbackMutation.isPending ? "등록 중..." : "답변 등록"}
+          {feedbackMutation.isPending ? "등록 중..." : latestPendingInquiry ? "답변 등록" : "추가 답변"}
         </Button>
       </div>
     );
