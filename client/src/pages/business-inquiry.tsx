@@ -387,7 +387,7 @@ export default function BusinessInquiryPage() {
               <span className="font-medium text-base text-[#1A1A1A] dark:text-[#ECEDEE]">
                 내 문의 내역
               </span>
-              <Badge variant="secondary" className="text-[10px]">{threads.length}개 대화</Badge>
+              <Badge variant="secondary" className="text-[10px]">{inquiries.length}개 문의</Badge>
             </div>
             {showMyInquiries ? (
               <ChevronUp className="w-4 h-4 text-[#999999]" />
@@ -468,7 +468,7 @@ export default function BusinessInquiryPage() {
                             <div className="flex items-center gap-2 pb-2 border-b border-[#E0E0E0] dark:border-[#404244]">
                               <MessagesSquare className="w-4 h-4 text-[#666666]" />
                               <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
-                                대화 이력 ({thread.totalCount}건)
+                                문의 이력 ({thread.totalCount}건)
                               </span>
                             </div>
                             
@@ -548,18 +548,7 @@ export default function BusinessInquiryPage() {
                                       className="bg-white dark:bg-[#2A2C2E] border-none min-h-[80px] text-sm"
                                       data-testid={`textarea-reply-${thread.threadKey}`}
                                     />
-                                    <div className="flex gap-2">
-                                      <Button
-                                        onClick={() => handleReplySubmit(thread)}
-                                        disabled={createMutation.isPending}
-                                        size="sm"
-                                        className="text-white"
-                                        style={{ backgroundColor: "#1E3A5F" }}
-                                        data-testid={`button-reply-submit-${thread.threadKey}`}
-                                      >
-                                        <Send className="w-3 h-3 mr-1" />
-                                        {createMutation.isPending ? "등록 중..." : "재문의 등록"}
-                                      </Button>
+                                    <div className="flex gap-2 justify-end">
                                       <Button
                                         variant="ghost"
                                         size="sm"
@@ -569,6 +558,17 @@ export default function BusinessInquiryPage() {
                                         }}
                                       >
                                         취소
+                                      </Button>
+                                      <Button
+                                        onClick={() => handleReplySubmit(thread)}
+                                        disabled={createMutation.isPending}
+                                        size="sm"
+                                        className="text-white border-0"
+                                        style={{ backgroundColor: "#1E3A5F" }}
+                                        data-testid={`button-reply-submit-${thread.threadKey}`}
+                                      >
+                                        <Send className="w-3 h-3 mr-1" />
+                                        {createMutation.isPending ? "등록 중..." : "재문의 등록"}
                                       </Button>
                                     </div>
                                   </div>
