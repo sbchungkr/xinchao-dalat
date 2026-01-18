@@ -139,6 +139,28 @@ export default function AdminUsers() {
     },
   });
 
+  const updateStatusMutation = useMutation({
+    mutationFn: async ({ userId, status }: { userId: string; status: string }) => {
+      const response = await fetch(`/api/admin/users/${userId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ status }),
+      });
+      if (!response.ok) throw new Error("Failed to update user status");
+      return response.json();
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
+      toast({ 
+        title: variables.status === "active" ? "사용자가 활성화되었습니다" : "사용자가 비활성화되었습니다" 
+      });
+    },
+    onError: () => {
+      toast({ title: "상태 변경 실패", description: "다시 시도해주세요.", variant: "destructive" });
+    },
+  });
+
   const handleEditUser = (user: User) => {
     setSelectedUser(user);
     setEditRole(user.role);
@@ -298,10 +320,12 @@ export default function AdminUsers() {
                               <Switch 
                                 checked={user.status !== "inactive"}
                                 onCheckedChange={(checked) => {
-                                  toast({
-                                    title: checked ? "사용자가 활성화되었습니다" : "사용자가 비활성화되었습니다",
+                                  updateStatusMutation.mutate({
+                                    userId: user.id,
+                                    status: checked ? "active" : "inactive"
                                   });
                                 }}
+                                disabled={updateStatusMutation.isPending}
                                 className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-red-500"
                                 data-testid={`switch-user-status-${user.id}`}
                               />

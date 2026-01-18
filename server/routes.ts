@@ -1130,18 +1130,19 @@ export async function registerRoutes(
     }
   });
 
-  // Admin: Update user role/tier
+  // Admin: Update user role/tier/status
   app.patch("/api/admin/users/:userId", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
     try {
       const { users } = await import("@shared/schema");
       const { eq } = await import("drizzle-orm");
       
       const { userId } = req.params;
-      const { role, tier } = req.body;
+      const { role, tier, status } = req.body;
       
       const updateData: Record<string, unknown> = { updatedAt: new Date() };
       if (role) updateData.role = role;
       if (tier) updateData.tier = tier;
+      if (status) updateData.status = status;
       
       if (Object.keys(updateData).length === 1) {
         return res.status(400).json({ error: "No update data provided" });
