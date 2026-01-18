@@ -32,6 +32,62 @@ async function getCountryFromIp(ip: string): Promise<string> {
   return "unknown";
 }
 
+// Extract coordinates from Google Maps URL (short or full URL)
+async function extractCoordinatesFromMapUrl(mapUrl: string): Promise<{ latitude: number; longitude: number } | null> {
+  if (!mapUrl) return null;
+  
+  try {
+    let fullUrl = mapUrl;
+    
+    // If it's a short URL, expand it by following redirects
+    if (mapUrl.includes("maps.app.goo.gl") || mapUrl.includes("goo.gl")) {
+      const response = await fetch(mapUrl, {
+        method: "GET",
+        redirect: "follow",
+      });
+      fullUrl = response.url;
+    }
+    
+    // Pattern to match coordinates (supports both integer and decimal)
+    const coordPattern = /(-?\d+(?:\.\d+)?)/g;
+    
+    // Extract coordinates using regex pattern @lat,lng (with optional decimals)
+    const match = fullUrl.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+    if (match) {
+      const lat = parseFloat(match[1]);
+      const lng = parseFloat(match[2]);
+      if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+        return { latitude: lat, longitude: lng };
+      }
+    }
+    
+    // Try alternative pattern for place URLs: !3d{lat}!4d{lng}
+    const altMatch = fullUrl.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
+    if (altMatch) {
+      const lat = parseFloat(altMatch[1]);
+      const lng = parseFloat(altMatch[2]);
+      if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+        return { latitude: lat, longitude: lng };
+      }
+    }
+    
+    // Try query parameter pattern: ?q=lat,lng (with optional spaces)
+    const qMatch = fullUrl.match(/[?&]q=\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
+    if (qMatch) {
+      const lat = parseFloat(qMatch[1]);
+      const lng = parseFloat(qMatch[2]);
+      if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+        return { latitude: lat, longitude: lng };
+      }
+    }
+    
+    return null;
+  } catch (error) {
+    console.error("Failed to extract coordinates from URL:", mapUrl, error);
+    return null;
+  }
+}
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -2484,6 +2540,15 @@ export async function registerRoutes(
       const adminId = req.user!.id;
       const data = req.body;
       
+      // Auto-extract coordinates from mapUrl if provided
+      if (data.mapUrl) {
+        const coords = await extractCoordinatesFromMapUrl(data.mapUrl);
+        if (coords) {
+          data.latitude = coords.latitude;
+          data.longitude = coords.longitude;
+        }
+      }
+      
       // Create business with admin as owner, auto-approved
       const registration = await storage.createBusinessRegistration({
         ...data,
@@ -2505,6 +2570,16 @@ export async function registerRoutes(
   app.patch("/api/admin/business-registrations/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
     try {
       const data = req.body;
+      
+      // Auto-extract coordinates from mapUrl if provided and changed
+      if (data.mapUrl) {
+        const coords = await extractCoordinatesFromMapUrl(data.mapUrl);
+        if (coords) {
+          data.latitude = coords.latitude;
+          data.longitude = coords.longitude;
+        }
+      }
+      
       const updated = await storage.updateBusinessRegistration(req.params.id, data);
       if (!updated) {
         return res.status(404).json({ error: "Business not found" });
@@ -2805,5 +2880,121 @@ export async function registerRoutes(
     }
   });
 
+  // ============================================
+  // Location-based Nearby Businesses API
+  // ============================================
+
+  // Batch update coordinates from map URLs (admin only)
+  app.post("/api/admin/business-registrations/update-coordinates", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      // Get all businesses with mapUrl but potentially outdated coordinates
+      const result = await storage.getBusinessRegistrations({ page: 1, limit: 1000 });
+      const businesses = result.registrations;
+      
+      let updated = 0;
+      let failed = 0;
+      const results: { id: string; name: string; success: boolean; coords?: { lat: number; lng: number } }[] = [];
+      
+      for (const business of businesses) {
+        if (business.mapUrl) {
+          const coords = await extractCoordinatesFromMapUrl(business.mapUrl);
+          if (coords) {
+            await storage.updateBusinessRegistration(business.id, {
+              latitude: coords.latitude,
+              longitude: coords.longitude,
+            });
+            updated++;
+            results.push({ 
+              id: business.id, 
+              name: business.name, 
+              success: true, 
+              coords: { lat: coords.latitude, lng: coords.longitude }
+            });
+          } else {
+            failed++;
+            results.push({ id: business.id, name: business.name, success: false });
+          }
+        }
+      }
+      
+      res.json({ 
+        success: true, 
+        updated, 
+        failed, 
+        total: businesses.length,
+        results 
+      });
+    } catch (error) {
+      console.error("Failed to batch update coordinates:", error);
+      res.status(500).json({ error: "Failed to batch update coordinates" });
+    }
+  });
+
+  // Get nearby businesses within specified radius (default 300m)
+  app.get("/api/businesses/nearby", async (req: Request, res: Response) => {
+    try {
+      const { lat, lng, radius = "300" } = req.query;
+      
+      if (!lat || !lng) {
+        return res.status(400).json({ error: "Latitude and longitude are required" });
+      }
+      
+      const userLat = parseFloat(lat as string);
+      const userLng = parseFloat(lng as string);
+      const radiusMeters = parseInt(radius as string, 10);
+      
+      if (isNaN(userLat) || isNaN(userLng) || isNaN(radiusMeters)) {
+        return res.status(400).json({ error: "Invalid coordinates or radius" });
+      }
+      
+      // Get all approved, active businesses with coordinates
+      const result = await storage.getBusinessRegistrations({ 
+        page: 1, 
+        limit: 1000,
+        status: "approved",
+      });
+      
+      // Filter businesses by distance using Haversine formula
+      const nearbyBusinesses = result.registrations
+        .filter(b => b.isActive && b.latitude && b.longitude)
+        .map(business => {
+          const distance = calculateDistance(
+            userLat, userLng,
+            business.latitude!, business.longitude!
+          );
+          return { ...business, distance: Math.round(distance) };
+        })
+        .filter(b => b.distance <= radiusMeters)
+        .sort((a, b) => a.distance - b.distance);
+      
+      res.json({
+        businesses: nearbyBusinesses,
+        total: nearbyBusinesses.length,
+        userLocation: { lat: userLat, lng: userLng },
+        radius: radiusMeters,
+      });
+    } catch (error) {
+      console.error("Failed to fetch nearby businesses:", error);
+      res.status(500).json({ error: "Failed to fetch nearby businesses" });
+    }
+  });
+
   return httpServer;
+}
+
+// Haversine formula to calculate distance between two coordinates in meters
+function calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371000; // Earth's radius in meters
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = 
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * 
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+function toRad(deg: number): number {
+  return deg * (Math.PI / 180);
 }

@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins } from "lucide-react";
+import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import karaokeImage from "@assets/karaoke_1768330394110.webp";
@@ -124,6 +126,7 @@ interface Place {
   grabUrl?: string;
   images?: string[];
   galleryImages?: string[];
+  mainImage?: string;
   services?: string[];
   alerts?: PlaceAlert[];
   menuTitle?: string;
@@ -200,6 +203,7 @@ const SAMPLE_IMAGES_VN: Record<string, string> = {
 
 export default function Places() {
   const { primaryColor } = useTheme();
+  const { toast } = useToast();
   const [favorites, setFavorites] = useState<string[]>([]);
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>("전체");
@@ -210,6 +214,75 @@ export default function Places() {
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [businessOriginTab, setBusinessOriginTab] = useState<"korean" | "vietnamese">("korean");
+  
+  // Nearby places state
+  const [nearbyMode, setNearbyMode] = useState(false);
+  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const [locationLoading, setLocationLoading] = useState(false);
+  const [locationError, setLocationError] = useState<string | null>(null);
+
+  // Fetch nearby businesses when in nearby mode
+  const { data: nearbyData, isLoading: nearbyLoading, refetch: refetchNearby } = useQuery<{
+    businesses: (Place & { distance: number })[];
+    total: number;
+  }>({
+    queryKey: ["/api/businesses/nearby", userLocation?.lat, userLocation?.lng],
+    queryFn: async () => {
+      if (!userLocation) return { businesses: [], total: 0 };
+      const response = await fetch(`/api/businesses/nearby?lat=${userLocation.lat}&lng=${userLocation.lng}&radius=300`);
+      if (!response.ok) throw new Error("Failed to fetch nearby businesses");
+      return response.json();
+    },
+    enabled: nearbyMode && !!userLocation,
+  });
+
+  // Request user location
+  const requestLocation = () => {
+    setLocationLoading(true);
+    setLocationError(null);
+    
+    if (!navigator.geolocation) {
+      setLocationError("이 브라우저에서는 위치 서비스를 지원하지 않습니다.");
+      setLocationLoading(false);
+      return;
+    }
+    
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setUserLocation({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        });
+        setNearbyMode(true);
+        setLocationLoading(false);
+        toast({ title: "현재 위치를 확인했습니다" });
+      },
+      (error) => {
+        let message = "위치를 가져올 수 없습니다.";
+        if (error.code === error.PERMISSION_DENIED) {
+          message = "위치 권한이 거부되었습니다. 설정에서 권한을 허용해주세요.";
+        } else if (error.code === error.POSITION_UNAVAILABLE) {
+          message = "위치 정보를 사용할 수 없습니다.";
+        } else if (error.code === error.TIMEOUT) {
+          message = "위치 요청 시간이 초과되었습니다.";
+        }
+        setLocationError(message);
+        setLocationLoading(false);
+        toast({ title: message, variant: "destructive" });
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
+  };
+
+  // Toggle nearby mode
+  const toggleNearbyMode = () => {
+    if (nearbyMode) {
+      setNearbyMode(false);
+      setUserLocation(null);
+    } else {
+      requestLocation();
+    }
+  };
 
   // Fetch categories from API filtered by business origin tab
   const { data: categoriesData, isLoading: categoriesLoading } = useQuery<{ categories: DBCategory[]; flat: DBCategory[]; total: number }>({
@@ -834,11 +907,12 @@ export default function Places() {
               setExpandedCategory(null);
               setSelectedSubcategory("전체");
               setSelectedSubSubcategory("전체");
+              setNearbyMode(false);
             }}
             className="flex-1 py-3 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
             style={{
-              backgroundColor: businessOriginTab === "korean" ? primaryColor : 'transparent',
-              color: businessOriginTab === "korean" ? '#FFFFFF' : '#666666',
+              backgroundColor: businessOriginTab === "korean" && !nearbyMode ? primaryColor : 'transparent',
+              color: businessOriginTab === "korean" && !nearbyMode ? '#FFFFFF' : '#666666',
             }}
             data-testid="tab-korean-business"
           >
@@ -851,11 +925,12 @@ export default function Places() {
               setExpandedCategory(null);
               setSelectedSubcategory("전체");
               setSelectedSubSubcategory("전체");
+              setNearbyMode(false);
             }}
             className="flex-1 py-3 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
             style={{
-              backgroundColor: businessOriginTab === "vietnamese" ? primaryColor : 'transparent',
-              color: businessOriginTab === "vietnamese" ? '#FFFFFF' : '#666666',
+              backgroundColor: businessOriginTab === "vietnamese" && !nearbyMode ? primaryColor : 'transparent',
+              color: businessOriginTab === "vietnamese" && !nearbyMode ? '#FFFFFF' : '#666666',
             }}
             data-testid="tab-vietnamese-business"
           >
@@ -863,10 +938,143 @@ export default function Places() {
             베트남업소
           </button>
         </div>
+        
+        <Button
+          onClick={toggleNearbyMode}
+          variant={nearbyMode ? "default" : "outline"}
+          className="w-full mt-3 py-3 h-auto text-base font-semibold"
+          style={nearbyMode ? { backgroundColor: primaryColor } : {}}
+          disabled={locationLoading}
+          data-testid="button-nearby-mode"
+        >
+          {locationLoading ? (
+            <>
+              <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+              위치 확인 중...
+            </>
+          ) : nearbyMode ? (
+            <>
+              <Navigation className="w-5 h-5 mr-2" />
+              내 주변 300m ({nearbyData?.total || 0}곳)
+            </>
+          ) : (
+            <>
+              <Navigation className="w-5 h-5 mr-2" />
+              내 주변 300m 업소 보기
+            </>
+          )}
+        </Button>
+        
+        {locationError && (
+          <div className="mt-2 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
+            <p className="text-sm text-red-600 dark:text-red-400">{locationError}</p>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={requestLocation}
+              className="mt-2 text-red-600 dark:text-red-400"
+              data-testid="button-retry-location"
+            >
+              다시 시도
+            </Button>
+          </div>
+        )}
       </div>
 
       <main className="px-4 py-2 max-w-lg lg:max-w-7xl mx-auto">
-        {!expandedCategory && (
+        {nearbyMode && (
+          <div className="mb-4">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
+                <Navigation className="w-5 h-5" style={{ color: primaryColor }} />
+                내 주변 300m 업소
+              </h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setNearbyMode(false)}
+                data-testid="button-close-nearby"
+              >
+                <X className="w-4 h-4 mr-1" />
+                닫기
+              </Button>
+            </div>
+            
+            {nearbyLoading ? (
+              <div className="flex items-center justify-center py-12">
+                <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
+              </div>
+            ) : nearbyData?.businesses && nearbyData.businesses.length > 0 ? (
+              <div className="space-y-3">
+                {nearbyData.businesses.map((business: any) => (
+                  <div
+                    key={business.id}
+                    className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
+                    onClick={() => {
+                      const place: Place = {
+                        id: business.id,
+                        name: business.name,
+                        category: business.categoryId,
+                        subcategory: business.subcategoryId || "",
+                        rating: 0,
+                        reviews: "",
+                        description: business.description || "",
+                        address: business.address || "",
+                        mapUrl: business.mapUrl || "",
+                        phone: business.phone,
+                        website: business.website,
+                        hours: "",
+                        kakaoUrl: business.kakaoUrl,
+                        images: business.galleryImages || [],
+                        mainImage: business.mainImage,
+                        latitude: business.latitude,
+                        longitude: business.longitude,
+                      };
+                      setSelectedPlace(place);
+                    }}
+                    data-testid={`nearby-business-${business.id}`}
+                  >
+                    <div className="flex gap-3">
+                      {business.mainImage && (
+                        <img
+                          src={business.mainImage}
+                          alt={business.name}
+                          className="w-20 h-20 rounded-lg object-cover flex-shrink-0"
+                        />
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                          {business.name}
+                        </h3>
+                        <p className="text-sm text-[#666666] dark:text-[#94A3B8] flex items-center gap-1 mt-1">
+                          <MapPin className="w-3.5 h-3.5" />
+                          {business.distance}m
+                        </p>
+                        {business.address && (
+                          <p className="text-xs text-[#94A3B8] dark:text-[#666666] truncate mt-1">
+                            {business.address}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <Navigation className="w-12 h-12 mx-auto text-gray-300 dark:text-gray-600 mb-3" />
+                <p className="text-[#666666] dark:text-[#94A3B8]">
+                  주변 300m 내에 등록된 업소가 없습니다.
+                </p>
+                <p className="text-sm text-[#94A3B8] dark:text-[#666666] mt-1">
+                  다른 위치에서 다시 시도해보세요.
+                </p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {!expandedCategory && !nearbyMode && (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
             {categories.map((category) => {
               const IconComponent = CATEGORY_ICONS[category.icon] || Building2;
@@ -905,7 +1113,7 @@ export default function Places() {
           </div>
         )}
 
-        {expandedCategory && currentCategory && (
+        {expandedCategory && currentCategory && !nearbyMode && (
           <div>
             <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
               <CategoryIcon className="w-5 h-5" style={{ color: primaryColor }} />
