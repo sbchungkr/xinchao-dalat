@@ -270,7 +270,7 @@ export default function AdminInquiries() {
               </div>
               <div className="flex-1">
                 <p className="text-sm text-[#64748B] mb-2">카테고리별 문의</p>
-                <div className="grid grid-cols-2 gap-1.5">
+                <div className="grid grid-cols-1 gap-1.5">
                   {Object.entries(CATEGORY_INFO).map(([key, info]) => {
                     const Icon = info.icon;
                     const count = inquiries.filter(i => i.category === key).length;
