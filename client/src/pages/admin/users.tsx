@@ -320,6 +320,13 @@ export default function AdminUsers() {
                               <Switch 
                                 checked={user.status !== "inactive"}
                                 onCheckedChange={(checked) => {
+                                  if (!checked && user.role === "admin") {
+                                    toast({
+                                      title: "관리자 계정은 비활성화할 수 없습니다",
+                                      variant: "destructive"
+                                    });
+                                    return;
+                                  }
                                   updateStatusMutation.mutate({
                                     userId: user.id,
                                     status: checked ? "active" : "inactive"
