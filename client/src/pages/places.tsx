@@ -1,13 +1,50 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2 } from "lucide-react";
+import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import L from "leaflet";
 import karaokeImage from "@assets/karaoke_1768330394110.webp";
 import motorbikeImage from "@assets/bike_1768330406250.jpg";
 import rentcarImage from "@assets/generated_images/white_suv_driving_in_city.png";
+
+const koreanIcon = new L.Icon({
+  iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png",
+  shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png",
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
+const vietnameseIcon = new L.Icon({
+  iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png",
+  shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png",
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
+const userLocationIcon = new L.Icon({
+  iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png",
+  shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png",
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
+function MapCenterUpdater({ center }: { center: [number, number] }) {
+  const map = useMap();
+  useEffect(() => {
+    map.setView(center, 16);
+  }, [center, map]);
+  return null;
+}
 
 interface DBCategory {
   id: string;
@@ -220,6 +257,7 @@ export default function Places() {
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [locationLoading, setLocationLoading] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<"list" | "map">("list");
 
   // Fetch nearby businesses when in nearby mode
   const { data: nearbyData, isLoading: nearbyLoading, refetch: refetchNearby } = useQuery<{
@@ -1003,15 +1041,36 @@ export default function Places() {
                 <Navigation className="w-5 h-5" style={{ color: primaryColor }} />
                 내 주변 300m 업소
               </h2>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setNearbyMode(false)}
-                data-testid="button-close-nearby"
-              >
-                <X className="w-4 h-4 mr-1" />
-                닫기
-              </Button>
+              <div className="flex items-center gap-2">
+                <div className="flex bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
+                  <Button
+                    variant={viewMode === "list" ? "default" : "ghost"}
+                    size="sm"
+                    onClick={() => setViewMode("list")}
+                    className="px-3"
+                    data-testid="button-list-view"
+                  >
+                    <List className="w-4 h-4" />
+                  </Button>
+                  <Button
+                    variant={viewMode === "map" ? "default" : "ghost"}
+                    size="sm"
+                    onClick={() => setViewMode("map")}
+                    className="px-3"
+                    data-testid="button-map-view"
+                  >
+                    <Map className="w-4 h-4" />
+                  </Button>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => { setNearbyMode(false); setViewMode("list"); }}
+                  data-testid="button-close-nearby"
+                >
+                  <X className="w-4 h-4" />
+                </Button>
+              </div>
             </div>
             
             {nearbyLoading ? (
@@ -1019,6 +1078,130 @@ export default function Places() {
                 <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
               </div>
             ) : nearbyData?.businesses && nearbyData.businesses.length > 0 ? (
+              <>
+                {viewMode === "map" && userLocation && (
+                  <div className="rounded-xl overflow-hidden shadow-lg mb-4" style={{ height: "400px" }}>
+                    <MapContainer
+                      center={[userLocation.lat, userLocation.lng]}
+                      zoom={16}
+                      style={{ height: "100%", width: "100%" }}
+                      scrollWheelZoom={true}
+                    >
+                      <TileLayer
+                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                      />
+                      <MapCenterUpdater center={[userLocation.lat, userLocation.lng]} />
+                      
+                      <Marker position={[userLocation.lat, userLocation.lng]} icon={userLocationIcon}>
+                        <Popup>
+                          <div className="text-center">
+                            <strong>내 위치</strong>
+                          </div>
+                        </Popup>
+                      </Marker>
+                      
+                      {nearbyData.businesses.map((business: any) => (
+                        business.latitude && business.longitude && (
+                          <Marker
+                            key={business.id}
+                            position={[business.latitude, business.longitude]}
+                            icon={business.businessOrigin === "korean" ? koreanIcon : vietnameseIcon}
+                            eventHandlers={{
+                              click: () => {
+                                const place: Place = {
+                                  id: business.id,
+                                  name: business.name,
+                                  category: business.categoryId,
+                                  subcategory: business.subcategoryId || "",
+                                  rating: 0,
+                                  reviews: "",
+                                  description: business.description || "",
+                                  address: business.address || "",
+                                  mapUrl: business.mapUrl || "",
+                                  phone: business.phone,
+                                  website: business.website,
+                                  hours: "",
+                                  kakaoUrl: business.kakaoUrl,
+                                  images: business.galleryImages || [],
+                                  mainImage: business.mainImage,
+                                  latitude: business.latitude,
+                                  longitude: business.longitude,
+                                };
+                                setSelectedPlace(place);
+                              },
+                            }}
+                          >
+                            <Popup>
+                              <div className="min-w-[150px]">
+                                <div className="flex items-center gap-2 mb-1">
+                                  <img 
+                                    src={business.businessOrigin === "korean" ? FLAG_KOREAN : FLAG_VIETNAM}
+                                    alt={business.businessOrigin === "korean" ? "한국" : "베트남"}
+                                    className="w-5 h-3 object-cover rounded-sm"
+                                  />
+                                  <strong className="text-sm">{business.name}</strong>
+                                </div>
+                                <p className="text-xs text-gray-600 flex items-center gap-1">
+                                  <MapPin className="w-3 h-3" />
+                                  {business.distance}m
+                                </p>
+                                {business.address && (
+                                  <p className="text-xs text-gray-500 mt-1 truncate">{business.address}</p>
+                                )}
+                                <Button
+                                  size="sm"
+                                  className="mt-2 w-full text-xs"
+                                  onClick={() => {
+                                    const place: Place = {
+                                      id: business.id,
+                                      name: business.name,
+                                      category: business.categoryId,
+                                      subcategory: business.subcategoryId || "",
+                                      rating: 0,
+                                      reviews: "",
+                                      description: business.description || "",
+                                      address: business.address || "",
+                                      mapUrl: business.mapUrl || "",
+                                      phone: business.phone,
+                                      website: business.website,
+                                      hours: "",
+                                      kakaoUrl: business.kakaoUrl,
+                                      images: business.galleryImages || [],
+                                      mainImage: business.mainImage,
+                                      latitude: business.latitude,
+                                      longitude: business.longitude,
+                                    };
+                                    setSelectedPlace(place);
+                                  }}
+                                >
+                                  상세보기
+                                </Button>
+                              </div>
+                            </Popup>
+                          </Marker>
+                        )
+                      ))}
+                    </MapContainer>
+                    
+                    <div className="flex items-center justify-center gap-4 mt-3 text-xs text-[#666666] dark:text-[#94A3B8]">
+                      <div className="flex items-center gap-1">
+                        <div className="w-3 h-3 rounded-full bg-blue-500"></div>
+                        <span>한인업소</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                        <span>베트남업소</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                        <span>내 위치</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                
+                {viewMode === "list" && (
               <div className="space-y-6">
                 {/* Group businesses by category */}
                 {(() => {
@@ -1116,6 +1299,8 @@ export default function Places() {
                   ));
                 })()}
               </div>
+                )}
+              </>
             ) : (
               <div className="text-center py-12">
                 <Navigation className="w-12 h-12 mx-auto text-gray-300 dark:text-gray-600 mb-3" />
