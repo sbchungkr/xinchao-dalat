@@ -241,6 +241,20 @@ export default function Places() {
     setLocationLoading(true);
     setLocationError(null);
     
+    // TEST MODE: Use fixed coordinates for testing
+    const TEST_MODE = true;
+    const TEST_COORDS = { lat: 16.06793948164601, lng: 108.22476801768077 };
+    
+    if (TEST_MODE) {
+      setTimeout(() => {
+        setUserLocation(TEST_COORDS);
+        setNearbyMode(true);
+        setLocationLoading(false);
+        toast({ title: "테스트 위치를 사용합니다 (한시장 근처)" });
+      }, 500);
+      return;
+    }
+    
     if (!navigator.geolocation) {
       setLocationError("이 브라우저에서는 위치 서비스를 지원하지 않습니다.");
       setLocationLoading(false);
