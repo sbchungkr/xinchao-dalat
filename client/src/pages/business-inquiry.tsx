@@ -550,16 +550,6 @@ export default function BusinessInquiryPage() {
                                     />
                                     <div className="flex gap-2 justify-end">
                                       <Button
-                                        variant="ghost"
-                                        size="sm"
-                                        onClick={() => {
-                                          setReplyToThread(null);
-                                          setReplyContent("");
-                                        }}
-                                      >
-                                        취소
-                                      </Button>
-                                      <Button
                                         onClick={() => handleReplySubmit(thread)}
                                         disabled={createMutation.isPending}
                                         size="sm"
@@ -569,6 +559,16 @@ export default function BusinessInquiryPage() {
                                       >
                                         <Send className="w-3 h-3 mr-1" />
                                         {createMutation.isPending ? "등록 중..." : "재문의 등록"}
+                                      </Button>
+                                      <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        onClick={() => {
+                                          setReplyToThread(null);
+                                          setReplyContent("");
+                                        }}
+                                      >
+                                        취소
                                       </Button>
                                     </div>
                                   </div>
