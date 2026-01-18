@@ -233,7 +233,7 @@ export default function AdminUsers() {
                       <th className="text-left px-6 py-3 text-xs font-medium text-[#64748B]">등급</th>
                       <th className="text-left px-6 py-3 text-xs font-medium text-[#64748B]">가입일</th>
                       <th className="text-left px-6 py-3 text-xs font-medium text-[#64748B]">마지막 로그인</th>
-                      <th className="text-right px-6 py-3 text-xs font-medium text-[#64748B]">작업</th>
+                      <th className="text-center px-6 py-3 text-xs font-medium text-[#64748B]">작업</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -285,7 +285,7 @@ export default function AdminUsers() {
                             {formatDate(user.lastLoginAt)}
                           </td>
                           <td className="px-6 py-3">
-                            <div className="flex items-center justify-end gap-2">
+                            <div className="flex items-center justify-center gap-2">
                               <Button 
                                 variant="outline" 
                                 size="sm"
@@ -302,6 +302,7 @@ export default function AdminUsers() {
                                     title: checked ? "사용자가 활성화되었습니다" : "사용자가 비활성화되었습니다",
                                   });
                                 }}
+                                className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-red-500"
                                 data-testid={`switch-user-status-${user.id}`}
                               />
                             </div>
