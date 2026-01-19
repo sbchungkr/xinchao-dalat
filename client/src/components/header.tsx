@@ -183,8 +183,8 @@ export function Header() {
         data-testid="slide-menu"
       >
         <div className="flex flex-col h-full">
-          {/* Close Button */}
-          <div className="flex justify-end p-4 border-b border-border">
+          {/* Close Button - 메인 헤더와 동일한 높이 h-16 */}
+          <div className="flex items-center justify-end h-16 px-4 border-b border-border bg-amber-50 dark:bg-amber-900/20">
             <button
               onClick={() => setIsSlideMenuOpen(false)}
               className="p-2 text-foreground/80 hover:text-foreground transition-colors"
@@ -294,8 +294,8 @@ export function Header() {
             </div>
           )}
 
-          {/* Footer with Logo */}
-          <div className="p-4 border-t border-border bg-muted/30">
+          {/* Footer with Logo - 연한 노란색 배경 */}
+          <div className="p-4 border-t border-border bg-amber-50 dark:bg-amber-900/20">
             <div className="flex items-center gap-3">
               <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary text-primary-foreground">
                 <MapPin className="w-5 h-5" />
