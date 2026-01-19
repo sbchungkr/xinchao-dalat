@@ -221,9 +221,13 @@ function SearchModal({
                         className="w-full h-full object-cover"
                       />
                     )}
-                    <div className="absolute bottom-0.5 right-0.5 text-base">
-                      {place.businessOrigin === 'korean' ? '🇰🇷' : '🇻🇳'}
-                    </div>
+                    <img
+                      src={place.businessOrigin === 'korean' 
+                        ? 'https://flagcdn.com/w20/kr.png'
+                        : 'https://flagcdn.com/w20/vn.png'}
+                      alt={place.businessOrigin === 'korean' ? '한인업소' : '베트남업소'}
+                      className="absolute bottom-0.5 right-0.5 w-5 h-auto rounded-sm shadow-sm"
+                    />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
