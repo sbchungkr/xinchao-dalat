@@ -28,7 +28,7 @@ export interface IStorage {
   getUserByProviderId(providerType: string, providerId: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
   updateUser(id: string, data: Partial<InsertUser>): Promise<User | undefined>;
-  listUsers(options: { search?: string; role?: string; tier?: string; page?: number; limit?: number }): Promise<{ users: User[]; total: number }>;
+  listUsers(options: { search?: string; role?: string; tier?: string; plan?: string; page?: number; limit?: number }): Promise<{ users: User[]; total: number }>;
   countUsers(): Promise<{ total: number; byRole: Record<string, number>; byTier: Record<string, number> }>;
   
   // Session methods
@@ -491,8 +491,8 @@ export class MemStorage implements IStorage {
     return updated;
   }
 
-  async listUsers(options: { search?: string; role?: string; tier?: string; page?: number; limit?: number }): Promise<{ users: User[]; total: number }> {
-    const { search, role, tier, page = 1, limit = 10 } = options;
+  async listUsers(options: { search?: string; role?: string; tier?: string; plan?: string; page?: number; limit?: number }): Promise<{ users: User[]; total: number }> {
+    const { search, role, tier, plan, page = 1, limit = 10 } = options;
     let users = Array.from(this.users.values());
     
     if (search) {
@@ -509,6 +509,10 @@ export class MemStorage implements IStorage {
     
     if (tier && tier !== "all") {
       users = users.filter(u => u.tier === tier);
+    }
+    
+    if (plan && plan !== "all") {
+      users = users.filter(u => u.subscriptionPlan === plan);
     }
     
     users.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());

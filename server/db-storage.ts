@@ -69,8 +69,8 @@ export class DatabaseStorage implements IStorage {
     return updated;
   }
 
-  async listUsers(options: { search?: string; role?: string; tier?: string; page?: number; limit?: number }): Promise<{ users: User[]; total: number }> {
-    const { search, role, tier, page = 1, limit = 10 } = options;
+  async listUsers(options: { search?: string; role?: string; tier?: string; plan?: string; page?: number; limit?: number }): Promise<{ users: User[]; total: number }> {
+    const { search, role, tier, plan, page = 1, limit = 10 } = options;
     
     const conditions = [];
     
@@ -87,6 +87,10 @@ export class DatabaseStorage implements IStorage {
     
     if (tier && tier !== "all") {
       conditions.push(eq(users.tier, tier));
+    }
+    
+    if (plan && plan !== "all") {
+      conditions.push(eq(users.subscriptionPlan, plan));
     }
     
     const offset = (page - 1) * limit;

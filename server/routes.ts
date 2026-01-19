@@ -406,10 +406,11 @@ export async function registerRoutes(
       const search = req.query.search as string | undefined;
       const role = req.query.role as string | undefined;
       const tier = req.query.tier as string | undefined;
+      const plan = req.query.plan as string | undefined;
       const page = parseInt(req.query.page as string) || 1;
       const limit = parseInt(req.query.limit as string) || 10;
       
-      const result = await storage.listUsers({ search, role, tier, page, limit });
+      const result = await storage.listUsers({ search, role, tier, plan, page, limit });
       
       res.json({
         users: result.users.map(u => ({
