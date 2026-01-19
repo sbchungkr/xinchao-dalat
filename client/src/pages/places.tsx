@@ -1112,14 +1112,14 @@ export default function Places() {
               
               <button
                 onClick={onClose}
-                className="absolute top-12 left-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
+                className="absolute top-7 left-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
                 data-testid="button-close-detail"
               >
                 <ChevronLeft className="w-6 h-6 text-white" />
               </button>
               <button
                 onClick={(e) => toggleFavorite(e, place.id, place.name, place.category)}
-                className="absolute top-12 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
+                className="absolute top-7 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
                 data-testid="button-favorite-detail"
               >
                 <Heart 
