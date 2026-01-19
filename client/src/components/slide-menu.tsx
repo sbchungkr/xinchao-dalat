@@ -105,8 +105,8 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
         data-testid="slide-menu"
       >
         <div className="flex flex-col h-full">
-          {/* Header with Title and Close Button */}
-          <div className="flex items-center justify-between p-4 border-b border-border">
+          {/* Header with Title and Close Button - 메인 헤더와 동일한 h-16, 연한 노란색 배경 */}
+          <div className="flex items-center justify-between h-16 px-4 border-b border-border bg-amber-50 dark:bg-amber-900/20">
             <div className="w-10" />
             <div className="flex-1 text-center">
               <h2 className="text-xl font-bold text-foreground">씬짜오 다낭</h2>
@@ -261,8 +261,8 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
             </nav>
           </div>
 
-          {/* Footer with Logo */}
-          <div className="p-4 border-t border-border bg-muted/30">
+          {/* Footer with Logo - 연한 노란색 배경 */}
+          <div className="p-4 border-t border-border bg-amber-50 dark:bg-amber-900/20">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
                 <img src={logoIcon} alt="XinChao DaNang" className="w-full h-full object-cover" />
