@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { 
   Pencil, X, Plus, Check, MapPin, Clock, Phone, Globe, 
   MessageCircle, Upload, Loader2, Trash2, Image as ImageIcon,
-  ChevronDown, ChevronUp, Gift, Tag, Bell, Camera, UtensilsCrossed
+  ChevronDown, ChevronUp, Gift, Tag, Bell, Camera, UtensilsCrossed, Tags, List
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -811,7 +811,7 @@ export function BusinessDetailEditor({
                 ))
               ) : (
                 <div className="flex items-start gap-3">
-                  <Check className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                  <Tags className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
                   <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
                     서비스 태그는 10자이내 8개까지 가능 합니다
                   </span>
@@ -983,12 +983,12 @@ export function BusinessDetailEditor({
                           className="w-28"
                           data-testid={`input-menu-price-${index}`}
                         />
-                        <span className="text-xs text-[#666] shrink-0">VND</span>
+                        <span className="text-sm text-[#666] shrink-0 mr-0">VND</span>
                         <Button 
                           size="icon" 
                           variant="ghost" 
                           onClick={() => removeMenuItem(index)} 
-                          className="text-red-500"
+                          className="text-red-500 ml-0 -mr-2"
                           data-testid={`button-remove-menu-${index}`}
                         >
                           <Trash2 className="w-4 h-4" />
@@ -1006,8 +1006,8 @@ export function BusinessDetailEditor({
                   </div>
                 ))}
                 {formData.menuItems.every(item => !item.name) && editingSection !== "menu" && (
-                  <div className="px-4 py-3 flex items-start gap-3">
-                    <UtensilsCrossed className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                  <div className="flex items-start gap-3">
+                    <List className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
                     <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
                       대표메뉴 항목은 최대 5개까지 가능합니다
                     </span>
