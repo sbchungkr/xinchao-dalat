@@ -1091,7 +1091,7 @@ export default function Places() {
       <div className="fixed inset-0 z-50 bg-[#E8E8E8] dark:bg-[#1A1A1A] animate-in fade-in duration-300">
         <div className="h-full w-full overflow-y-auto">
           <div className="relative min-h-full">
-            <div className="relative w-full aspect-[3/2]">
+            <div className="relative w-full" style={{ aspectRatio: '3 / 1.95' }}>
               <img 
                 src={place.images?.[0] || SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
                 alt={place.name}
@@ -1101,9 +1101,9 @@ export default function Places() {
               
               {businessStatus.status !== 'open' && (
                 <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-[5]" data-testid="status-overlay">
-                  <div className="bg-black/70 px-4 py-3 rounded-xl text-center max-w-[80%]">
-                    <Clock className="w-6 h-6 text-white mx-auto mb-2" />
-                    <p className="text-white text-sm font-medium leading-relaxed whitespace-pre-line" data-testid="status-message">
+                  <div className="bg-black/70 px-5 py-4 rounded-xl text-center max-w-[85%]">
+                    <Clock className="w-7 h-7 text-white mx-auto mb-2" />
+                    <p className="text-white text-base font-medium leading-relaxed whitespace-pre-line" data-testid="status-message">
                       {businessStatus.message}
                     </p>
                   </div>

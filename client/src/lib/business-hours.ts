@@ -205,6 +205,35 @@ function getNextTransition(
   return nextTime;
 }
 
+// Check if today matches holiday text (e.g., "매주 월요일", "첫째 주 월요일", "1, 15일")
+function isTodayHoliday(holidayText: string, now: Date): boolean {
+  if (!holidayText) return false;
+  
+  const dayOfWeek = getDayOfWeek(now);
+  const dayOfMonth = now.getDate();
+  const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+  
+  // Check for specific day patterns like "매주 월요일", "월요일"
+  for (const dayName of dayNames) {
+    if (holidayText.includes(dayName) && dayOfWeek === dayName) {
+      return true;
+    }
+  }
+  
+  // Check for specific dates like "1일", "15일", "1, 15일"
+  const dateMatches = holidayText.match(/(\d{1,2})일/g);
+  if (dateMatches) {
+    for (const match of dateMatches) {
+      const date = parseInt(match.replace('일', ''), 10);
+      if (date === dayOfMonth) {
+        return true;
+      }
+    }
+  }
+  
+  return false;
+}
+
 // Main function: Get current business status
 export function getBusinessStatus(
   hours: BusinessHoursData,
@@ -221,12 +250,15 @@ export function getBusinessStatus(
     nextTransitionAt: null
   };
   
-  // 1. Check emergency closure first (highest priority)
-  if (parsed.emergencyClosure && isWithinRange(currentMinutes, parsed.emergencyClosure)) {
-    result.status = 'emergency';
-    result.message = `긴급휴무: ${parsed.emergencyText}`;
-    result.nextTransitionAt = getNextTransition(now, currentMinutes, parsed, dayOfWeek);
-    return result;
+  // 1. Check emergency closure first (highest priority) - show immediately if text exists
+  if (parsed.emergencyText) {
+    // If time range exists, check if within range; otherwise always show
+    if (!parsed.emergencyClosure || isWithinRange(currentMinutes, parsed.emergencyClosure)) {
+      result.status = 'emergency';
+      result.message = `긴급휴무\n${parsed.emergencyText}`;
+      result.nextTransitionAt = getNextTransition(now, currentMinutes, parsed, dayOfWeek);
+      return result;
+    }
   }
   
   // 2. Get operating hours for today
@@ -249,24 +281,21 @@ export function getBusinessStatus(
   // 3. Check if within operating hours
   if (!todayHours || !isWithinRange(currentMinutes, todayHours)) {
     result.status = 'closed';
-    result.message = hoursText ? `영업 종료 (${hoursText})` : '영업시간 정보 없음';
+    // Format: "영업 종료\n(영업시간 : 평일 hh:mm-hh:mm)"
+    result.message = hoursText ? `영업 종료\n(영업시간 : ${hoursText})` : '영업시간 정보 없음';
     
-    // Add holiday info as additional context (not changing status)
-    // Holiday info is for display purposes - actual closed status remains
-    if (parsed.holidayText) {
+    // Add holiday info only if today matches the holiday
+    if (parsed.holidayText && isTodayHoliday(parsed.holidayText, now)) {
       const holidayText = parsed.holidayText.trim();
-      // Format holiday text properly
       let formattedHoliday = '';
       if (holidayText.includes('휴무')) {
         formattedHoliday = holidayText;
       } else {
-        // Add appropriate particle (은/는) based on last character
         const lastChar = holidayText.slice(-1);
         const hasJongseong = lastChar >= '가' && lastChar <= '힣' && ((lastChar.charCodeAt(0) - 0xAC00) % 28) !== 0;
         const particle = hasJongseong ? '은' : '는';
         formattedHoliday = `${holidayText}${particle} 휴무입니다`;
       }
-      // Append holiday info to closed message
       result.message = `${result.message}\n${formattedHoliday}`;
     }
     
