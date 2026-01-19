@@ -2,7 +2,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
-import { Crown, Check, Star, Sparkles, Gift, Shield } from "lucide-react";
+import { Crown, Check, Star, Sparkles, Gift, Shield, Calendar, MessageSquare, MapPin, Users } from "lucide-react";
 
 export default function PremiumRequired() {
   const [, setLocation] = useLocation();
@@ -12,6 +12,10 @@ export default function PremiumRequired() {
     { icon: Star, text: "광고 없는 깔끔한 화면" },
     { icon: Sparkles, text: "프리미엄 전용 콘텐츠 접근" },
     { icon: Gift, text: "특별 할인 쿠폰 제공" },
+    { icon: Calendar, text: "나만의 일정표 작성" },
+    { icon: MessageSquare, text: "한국어-베트남어 소통카드 제공" },
+    { icon: MapPin, text: "로컬사람들만 아는 시크릿 장소정보 제공" },
+    { icon: Users, text: "각종 커뮤니티 참여" },
     { icon: Shield, text: "우선 고객 지원" },
   ];
 
@@ -19,18 +23,38 @@ export default function PremiumRequired() {
     {
       id: "monthly",
       name: "월간 구독",
-      price: "9,900",
+      originalPrice: "9,900",
+      price: "3,300",
       period: "월",
-      description: "매월 자동 갱신",
+      discount: "67%",
+      popular: false,
+    },
+    {
+      id: "biannual",
+      name: "6개월 구독",
+      originalPrice: "59,400",
+      price: "9,900",
+      period: "6개월",
+      discount: "83%",
       popular: false,
     },
     {
       id: "yearly",
       name: "연간 구독",
-      price: "79,000",
+      originalPrice: "118,800",
+      price: "14,900",
       period: "년",
-      description: "월 6,583원 (33% 할인)",
+      discount: "87%",
       popular: true,
+    },
+    {
+      id: "lifetime",
+      name: "평생회원",
+      originalPrice: null,
+      price: "30,000",
+      period: "평생",
+      discount: null,
+      popular: false,
     },
   ];
 
@@ -56,22 +80,22 @@ export default function PremiumRequired() {
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-5 mb-6 shadow-sm">
-          <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-4 flex items-center gap-2">
-            <Crown className="w-5 h-5" style={{ color: primaryColor }} />
+        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 mb-6 shadow-sm">
+          <h3 className="font-bold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+            <Crown className="w-4 h-4" style={{ color: primaryColor }} />
             프리미엄 혜택
           </h3>
           
-          <div className="space-y-3">
+          <div className="space-y-1.5">
             {premiumBenefits.map((benefit, index) => (
-              <div key={index} className="flex items-center gap-3">
+              <div key={index} className="flex items-center gap-2">
                 <div 
-                  className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
+                  className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0"
                   style={{ backgroundColor: `${primaryColor}15` }}
                 >
-                  <benefit.icon className="w-4 h-4" style={{ color: primaryColor }} />
+                  <benefit.icon className="w-3 h-3" style={{ color: primaryColor }} />
                 </div>
-                <span className="text-[#333333] dark:text-[#CCCCCC]">{benefit.text}</span>
+                <span className="text-sm text-[#333333] dark:text-[#CCCCCC]">{benefit.text}</span>
               </div>
             ))}
           </div>
@@ -107,12 +131,22 @@ export default function PremiumRequired() {
                   <h4 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
                     {plan.name}
                   </h4>
-                  <p className="text-sm text-[#666666] dark:text-[#999999]">
-                    {plan.description}
-                  </p>
+                  {plan.discount && (
+                    <span 
+                      className="text-xs font-bold px-2 py-0.5 rounded-full text-white"
+                      style={{ backgroundColor: '#E53935' }}
+                    >
+                      {plan.discount} 할인
+                    </span>
+                  )}
                 </div>
                 <div className="text-right">
-                  <span className="text-2xl font-bold" style={{ color: primaryColor }}>
+                  {plan.originalPrice && (
+                    <span className="text-sm text-[#999999] line-through mr-2">
+                      ₩{plan.originalPrice}
+                    </span>
+                  )}
+                  <span className="text-xl font-bold" style={{ color: primaryColor }}>
                     ₩{plan.price}
                   </span>
                   <span className="text-sm text-[#666666] dark:text-[#999999]">
@@ -125,12 +159,12 @@ export default function PremiumRequired() {
         </div>
 
         <Button
-          className="w-full h-14 text-white font-bold text-lg rounded-xl mb-4"
+          className="w-full h-14 text-white font-bold text-lg rounded-xl mb-4 border-0"
           style={{ backgroundColor: primaryColor }}
           data-testid="button-subscribe-premium"
         >
           <Crown className="w-5 h-5 mr-2" />
-          프리미엄 가입하기
+          프리미엄 회원 가입하기
         </Button>
 
         <p className="text-xs text-center text-[#999999] dark:text-[#666666]">
