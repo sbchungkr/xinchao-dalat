@@ -1279,6 +1279,7 @@ export async function registerRoutes(
         providerType: users.providerType,
         role: users.role,
         tier: users.tier,
+        subscriptionPlan: users.subscriptionPlan,
         status: users.status,
         lastLoginAt: users.lastLoginAt,
         createdAt: users.createdAt,

@@ -41,10 +41,18 @@ interface User {
   providerType: string;
   role: string;
   tier: string;
+  subscriptionPlan: string | null;
   status: string;
   lastLoginAt: string | null;
   createdAt: string;
 }
+
+const subscriptionPlanLabels: Record<string, string> = {
+  "30day": "30일",
+  "6month": "6개월",
+  "1year": "1년",
+  "lifetime": "평생회원",
+};
 
 interface UsersResponse {
   users: User[];
@@ -260,12 +268,13 @@ export default function AdminUsers() {
                 <table className="w-full">
                   <thead className="bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#334155]">
                     <tr>
-                      <th className="text-left px-6 py-3 text-xs font-medium text-[#64748B]">사용자</th>
-                      <th className="text-left px-6 py-3 text-xs font-medium text-[#64748B]">역할</th>
-                      <th className="text-left px-6 py-3 text-xs font-medium text-[#64748B]">등급</th>
-                      <th className="text-left px-6 py-3 text-xs font-medium text-[#64748B]">가입일</th>
-                      <th className="text-left px-6 py-3 text-xs font-medium text-[#64748B]">마지막 로그인</th>
-                      <th className="text-center px-6 py-3 text-xs font-medium text-[#64748B]">작업</th>
+                      <th className="text-left px-3 py-3 text-xs font-medium text-[#64748B]">사용자</th>
+                      <th className="text-left px-2 py-3 text-xs font-medium text-[#64748B]">역할</th>
+                      <th className="text-left px-2 py-3 text-xs font-medium text-[#64748B]">등급</th>
+                      <th className="text-left px-2 py-3 text-xs font-medium text-[#64748B]">구독플랜</th>
+                      <th className="text-left px-2 py-3 text-xs font-medium text-[#64748B]">가입일</th>
+                      <th className="text-left px-2 py-3 text-xs font-medium text-[#64748B]">마지막 로그인</th>
+                      <th className="text-center px-2 py-3 text-xs font-medium text-[#64748B]">작업</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -278,49 +287,59 @@ export default function AdminUsers() {
                           className="border-b border-[#E2E8F0] dark:border-[#334155] last:border-0 hover:bg-[#F8FAFC] dark:hover:bg-[#0F172A]/50 transition-colors"
                           data-testid={`row-user-${user.id}`}
                         >
-                          <td className="px-6 py-1.5">
-                            <div className="flex items-center gap-3">
-                              <div className="w-9 h-9 rounded-full bg-[#E2E8F0] dark:bg-[#334155] flex items-center justify-center overflow-hidden">
+                          <td className="px-3 py-1.5">
+                            <div className="flex items-center gap-2">
+                              <div className="w-8 h-8 rounded-full bg-[#E2E8F0] dark:bg-[#334155] flex items-center justify-center overflow-hidden flex-shrink-0">
                                 {user.profileImage ? (
                                   <img src={user.profileImage} alt="" className="w-full h-full object-cover" />
                                 ) : (
                                   <UserIcon className="w-4 h-4 text-[#64748B]" />
                                 )}
                               </div>
-                              <div>
-                                <p className="font-medium text-sm text-[#0F172A] dark:text-white">
+                              <div className="min-w-0">
+                                <p className="font-medium text-sm text-[#0F172A] dark:text-white truncate">
                                   {user.displayName || "이름 없음"}
                                 </p>
-                                <p className="text-xs text-[#64748B]">{user.email || "-"}</p>
+                                <p className="text-xs text-[#64748B] truncate">{user.email || "-"}</p>
                               </div>
                             </div>
                           </td>
-                          <td className="px-6 py-3">
-                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${roleBadge.color}`}>
+                          <td className="px-2 py-2">
+                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium whitespace-nowrap ${roleBadge.color}`}>
                               <Shield className="w-3 h-3" />
                               {roleBadge.label}
                             </span>
                           </td>
-                          <td className="px-6 py-3">
-                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${tierBadge.color}`}>
+                          <td className="px-2 py-2">
+                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium whitespace-nowrap ${tierBadge.color}`}>
                               <Crown className="w-3 h-3" />
                               {tierBadge.label}
                             </span>
                           </td>
-                          <td className="px-6 py-3 text-sm text-[#64748B]">
+                          <td className="px-2 py-2 text-xs text-[#64748B] whitespace-nowrap">
+                            {user.subscriptionPlan ? (
+                              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-medium">
+                                {subscriptionPlanLabels[user.subscriptionPlan] || user.subscriptionPlan}
+                              </span>
+                            ) : (
+                              <span className="text-[#94A3B8]">-</span>
+                            )}
+                          </td>
+                          <td className="px-2 py-2 text-xs text-[#64748B] whitespace-nowrap">
                             <div className="flex items-center gap-1">
                               <Calendar className="w-3 h-3" />
                               {formatDate(user.createdAt)}
                             </div>
                           </td>
-                          <td className="px-6 py-3 text-sm text-[#64748B]">
+                          <td className="px-2 py-2 text-xs text-[#64748B] whitespace-nowrap">
                             {formatDate(user.lastLoginAt)}
                           </td>
-                          <td className="px-6 py-3">
-                            <div className="flex items-center justify-center gap-2">
+                          <td className="px-2 py-2">
+                            <div className="flex items-center justify-center gap-1">
                               <Button 
                                 variant="outline" 
                                 size="sm"
+                                className="h-7 px-2 text-xs"
                                 onClick={() => handleEditUser(user)}
                                 data-testid={`button-edit-user-${user.id}`}
                               >
@@ -343,7 +362,7 @@ export default function AdminUsers() {
                                   });
                                 }}
                                 disabled={updateStatusMutation.isPending}
-                                className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-red-500"
+                                className="data-[state=checked]:bg-[#1E3A5F] data-[state=unchecked]:bg-red-400 scale-90"
                                 data-testid={`switch-user-status-${user.id}`}
                               />
                             </div>

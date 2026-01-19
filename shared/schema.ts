@@ -34,6 +34,7 @@ export const users = pgTable("users", {
   
   // Subscription
   subscriptionStatus: text("subscription_status").default("none"),
+  subscriptionPlan: text("subscription_plan"), // 30day, 6month, 1year, lifetime
   subscriptionExpiresAt: timestamp("subscription_expires_at"),
   
   // Tracking
