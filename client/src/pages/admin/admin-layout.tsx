@@ -89,7 +89,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       <aside 
         className={`
           fixed lg:static inset-y-0 left-0 z-50
-          w-3/5 lg:w-48 bg-white dark:bg-[#1E293B] border-r border-[#E2E8F0] dark:border-[#334155]
+          w-3/5 lg:w-56 bg-white dark:bg-[#1E293B] border-r border-[#E2E8F0] dark:border-[#334155]
           transform transition-transform duration-200 ease-in-out
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
@@ -107,7 +107,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             <p className="text-sm text-[#64748B]">관리자</p>
           </div>
 
-          <nav className="flex-1 p-2 space-y-2 lg:space-y-1 overflow-y-auto">
+          <nav className="flex-1 p-2 space-y-2 lg:space-y-0.5 overflow-y-auto">
             <Link href="/">
               <div
                 onClick={closeSidebar}

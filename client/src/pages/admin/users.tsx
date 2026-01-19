@@ -54,18 +54,16 @@ interface UsersResponse {
 }
 
 const roleOptions = [
-  { value: "general", label: "일반", color: "bg-gray-100 text-gray-700" },
-  { value: "business_owner", label: "업소사장님", color: "bg-blue-100 text-blue-700" },
-  { value: "exchange", label: "환전소", color: "bg-green-100 text-green-700" },
-  { value: "subadmin", label: "부관리자", color: "bg-purple-100 text-purple-700" },
+  { value: "general", label: "일반회원", color: "bg-gray-100 text-gray-700" },
+  { value: "business", label: "비즈니스", color: "bg-[#1E3A5F]/10 text-[#1E3A5F]" },
   { value: "admin", label: "관리자", color: "bg-red-100 text-red-700" },
 ];
 
 const tierOptions = [
-  { value: "guest", label: "게스트", color: "bg-gray-100 text-gray-700" },
   { value: "free", label: "일반회원", color: "bg-gray-100 text-gray-700" },
   { value: "business", label: "비즈니스", color: "bg-[#1E3A5F]/10 text-[#1E3A5F]" },
   { value: "premium", label: "프리미엄", color: "bg-amber-100 text-amber-700" },
+  { value: "admin", label: "관리자", color: "bg-red-100 text-red-700" },
 ];
 
 function getRoleBadge(role: string) {
