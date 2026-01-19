@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Search, Sun, Moon, MapPin, Settings } from "lucide-react";
+import { Menu, X, Search, Sun, Moon, MapPin, Settings, User, List, MessageSquare, LogOut, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
+import { useAuth } from "@/hooks/use-auth";
 
 const rotatingTitles = [
   { main: "XinChao DaNang", sub: "신짜오 다낭" },
@@ -19,9 +20,11 @@ const navItems = [
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [location] = useLocation();
+  const [isSlideMenuOpen, setIsSlideMenuOpen] = useState(false);
+  const [location, setLocation] = useLocation();
   const { theme, toggleTheme } = useTheme();
   const [titleIndex, setTitleIndex] = useState(0);
+  const { user, logout, isLoading } = useAuth();
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -30,114 +33,281 @@ export function Header() {
     return () => clearInterval(interval);
   }, []);
 
-  return (
-    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
-      <div className="max-w-7xl mx-auto px-2 md:px-4 lg:px-6">
-        <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="flex items-center justify-center w-8 h-8 rounded-md bg-primary text-primary-foreground">
-              <MapPin className="w-4 h-4" />
-            </div>
-            <div className="flex flex-col min-w-[100px]">
-              <span className="text-sm font-bold leading-tight transition-all duration-500" data-testid="text-app-name">
-                {rotatingTitles[titleIndex].main}
-              </span>
-              <span 
-                className="text-[10px] text-muted-foreground leading-tight transition-all duration-500"
-                data-testid="text-app-subtitle"
-              >
-                {rotatingTitles[titleIndex].sub}
-              </span>
-            </div>
-          </Link>
+  // Prevent body scroll when slide menu is open
+  useEffect(() => {
+    if (isSlideMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isSlideMenuOpen]);
 
-          <nav className="hidden md:flex items-center gap-1" data-testid="nav-desktop">
-            {navItems.map((item) => (
-              <Link key={item.href} href={item.href}>
-                <Button
-                  variant={location === item.href ? "secondary" : "ghost"}
-                  size="sm"
-                  className="font-medium"
-                  data-testid={`nav-link-${item.label}`}
+  const handleMenuItemClick = (href: string) => {
+    setIsSlideMenuOpen(false);
+    setLocation(href);
+  };
+
+  const handleLogout = () => {
+    setIsSlideMenuOpen(false);
+    logout();
+  };
+
+  return (
+    <>
+      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+        <div className="max-w-7xl mx-auto px-2 md:px-4 lg:px-6">
+          <div className="flex items-center justify-between h-16">
+            <Link href="/" className="flex items-center gap-2">
+              <div className="flex items-center justify-center w-8 h-8 rounded-md bg-primary text-primary-foreground">
+                <MapPin className="w-4 h-4" />
+              </div>
+              <div className="flex flex-col min-w-[100px]">
+                <span className="text-sm font-bold leading-tight transition-all duration-500" data-testid="text-app-name">
+                  {rotatingTitles[titleIndex].main}
+                </span>
+                <span 
+                  className="text-[10px] text-muted-foreground leading-tight transition-all duration-500"
+                  data-testid="text-app-subtitle"
                 >
-                  {item.label}
+                  {rotatingTitles[titleIndex].sub}
+                </span>
+              </div>
+            </Link>
+
+            <nav className="hidden md:flex items-center gap-1" data-testid="nav-desktop">
+              {navItems.map((item) => (
+                <Link key={item.href} href={item.href}>
+                  <Button
+                    variant={location === item.href ? "secondary" : "ghost"}
+                    size="sm"
+                    className="font-medium"
+                    data-testid={`nav-link-${item.label}`}
+                  >
+                    {item.label}
+                  </Button>
+                </Link>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-1">
+              <Link href="/admin">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-foreground/80 hover:text-foreground"
+                  aria-label="관리자"
+                  data-testid="button-admin"
+                >
+                  <Settings className="w-5 h-5" />
                 </Button>
               </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-1">
-            <Link href="/admin">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="text-foreground/80 hover:text-foreground"
-                aria-label="관리자"
-                data-testid="button-admin"
+              <button
+                className="p-2 text-foreground/80 hover:text-foreground transition-colors"
+                aria-label="검색"
+                data-testid="button-search"
               >
-                <Settings className="w-5 h-5" />
-              </Button>
-            </Link>
+                <Search className="w-5 h-5" />
+              </button>
+              <button
+                className="p-2 text-foreground/80 hover:text-foreground transition-colors"
+                onClick={toggleTheme}
+                aria-label={theme === "light" ? "다크 모드" : "라이트 모드"}
+                data-testid="button-theme-toggle"
+              >
+                {theme === "light" ? (
+                  <Moon className="w-5 h-5" />
+                ) : (
+                  <Sun className="w-5 h-5" />
+                )}
+              </button>
+              <button
+                className="p-2 text-foreground/80 hover:text-foreground transition-colors"
+                onClick={() => setIsSlideMenuOpen(true)}
+                aria-label="메뉴"
+                data-testid="button-menu-toggle"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {isMenuOpen && (
+          <div className="md:hidden border-t border-border bg-background" data-testid="nav-mobile">
+            <nav className="flex flex-col p-4 gap-1">
+              {navItems.map((item) => (
+                <Link key={item.href} href={item.href}>
+                  <Button
+                    variant={location === item.href ? "secondary" : "ghost"}
+                    className="w-full justify-start font-medium"
+                    onClick={() => setIsMenuOpen(false)}
+                    data-testid={`nav-mobile-link-${item.label}`}
+                  >
+                    {item.label}
+                  </Button>
+                </Link>
+              ))}
+              <Link href="/admin">
+                <Button
+                  variant={location.startsWith("/admin") ? "secondary" : "ghost"}
+                  className="w-full justify-start font-medium gap-2"
+                  onClick={() => setIsMenuOpen(false)}
+                  data-testid="nav-mobile-link-admin"
+                >
+                  <Settings className="w-4 h-4" />
+                  관리자
+                </Button>
+              </Link>
+            </nav>
+          </div>
+        )}
+      </header>
+
+      {/* Slide Menu Overlay */}
+      <div 
+        className={`fixed inset-0 z-[100] bg-black/50 transition-opacity duration-300 ${
+          isSlideMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+        onClick={() => setIsSlideMenuOpen(false)}
+        data-testid="slide-menu-overlay"
+      />
+
+      {/* Slide Menu */}
+      <div 
+        className={`fixed top-0 right-0 z-[101] h-full w-2/3 max-w-[320px] bg-background shadow-xl transform transition-transform duration-300 ease-in-out ${
+          isSlideMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+        data-testid="slide-menu"
+      >
+        <div className="flex flex-col h-full">
+          {/* Close Button */}
+          <div className="flex justify-end p-4 border-b border-border">
             <button
+              onClick={() => setIsSlideMenuOpen(false)}
               className="p-2 text-foreground/80 hover:text-foreground transition-colors"
-              aria-label="검색"
-              data-testid="button-search"
+              aria-label="닫기"
+              data-testid="button-slide-menu-close"
             >
-              <Search className="w-5 h-5" />
+              <X className="w-6 h-6" />
             </button>
-            <button
-              className="p-2 text-foreground/80 hover:text-foreground transition-colors"
-              onClick={toggleTheme}
-              aria-label={theme === "light" ? "다크 모드" : "라이트 모드"}
-              data-testid="button-theme-toggle"
-            >
-              {theme === "light" ? (
-                <Moon className="w-5 h-5" />
-              ) : (
-                <Sun className="w-5 h-5" />
+          </div>
+
+          {/* User Info Section */}
+          <div className="p-4 border-b border-border">
+            {user ? (
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden">
+                  {user.profileImage ? (
+                    <img src={user.profileImage} alt="프로필" className="w-full h-full object-cover" />
+                  ) : (
+                    <User className="w-6 h-6 text-primary" />
+                  )}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-semibold text-foreground truncate" data-testid="text-user-name">
+                    {user.displayName || user.email?.split('@')[0] || '사용자'}
+                  </p>
+                  <p className="text-sm text-muted-foreground truncate" data-testid="text-user-email">
+                    {user.email}
+                  </p>
+                  {user.tier === 'premium' && (
+                    <span className="inline-block mt-1 px-2 py-0.5 text-xs bg-amber-500/10 text-amber-600 rounded-full">
+                      프리미엄 회원
+                    </span>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-2">
+                <p className="text-muted-foreground mb-3">로그인이 필요합니다</p>
+                <Button 
+                  onClick={() => handleMenuItemClick('/login')}
+                  className="w-full"
+                  data-testid="button-slide-login"
+                >
+                  로그인 / 회원가입
+                </Button>
+              </div>
+            )}
+          </div>
+
+          {/* Menu Items */}
+          <div className="flex-1 overflow-y-auto">
+            <nav className="p-2">
+              {user && (
+                <>
+                  <button
+                    onClick={() => handleMenuItemClick('/settings')}
+                    className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors"
+                    data-testid="button-menu-settings"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Settings className="w-5 h-5 text-muted-foreground" />
+                      <span className="font-medium">유저설정</span>
+                    </div>
+                    <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                  </button>
+
+                  <button
+                    onClick={() => handleMenuItemClick('/my-list')}
+                    className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors"
+                    data-testid="button-menu-my-list"
+                  >
+                    <div className="flex items-center gap-3">
+                      <List className="w-5 h-5 text-muted-foreground" />
+                      <span className="font-medium">나만의 리스트</span>
+                    </div>
+                    <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                  </button>
+
+                  <button
+                    onClick={() => handleMenuItemClick('/business-inquiry')}
+                    className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors"
+                    data-testid="button-menu-inquiry"
+                  >
+                    <div className="flex items-center gap-3">
+                      <MessageSquare className="w-5 h-5 text-muted-foreground" />
+                      <span className="font-medium">내 문의내역</span>
+                    </div>
+                    <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                  </button>
+                </>
               )}
-            </button>
-            <button
-              className="p-2 text-foreground/80 hover:text-foreground transition-colors md:hidden"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="메뉴"
-              data-testid="button-menu-toggle"
-            >
-              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+            </nav>
+          </div>
+
+          {/* Logout Button */}
+          {user && (
+            <div className="p-4 border-t border-border">
+              <Button
+                variant="outline"
+                className="w-full gap-2"
+                onClick={handleLogout}
+                data-testid="button-slide-logout"
+              >
+                <LogOut className="w-4 h-4" />
+                로그아웃
+              </Button>
+            </div>
+          )}
+
+          {/* Footer with Logo */}
+          <div className="p-4 border-t border-border bg-muted/30">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary text-primary-foreground">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="font-bold text-foreground">XinChao DaNang</p>
+                <p className="text-xs text-muted-foreground">다낭여행의 모든것</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-
-      {isMenuOpen && (
-        <div className="md:hidden border-t border-border bg-background" data-testid="nav-mobile">
-          <nav className="flex flex-col p-4 gap-1">
-            {navItems.map((item) => (
-              <Link key={item.href} href={item.href}>
-                <Button
-                  variant={location === item.href ? "secondary" : "ghost"}
-                  className="w-full justify-start font-medium"
-                  onClick={() => setIsMenuOpen(false)}
-                  data-testid={`nav-mobile-link-${item.label}`}
-                >
-                  {item.label}
-                </Button>
-              </Link>
-            ))}
-            <Link href="/admin">
-              <Button
-                variant={location.startsWith("/admin") ? "secondary" : "ghost"}
-                className="w-full justify-start font-medium gap-2"
-                onClick={() => setIsMenuOpen(false)}
-                data-testid="nav-mobile-link-admin"
-              >
-                <Settings className="w-4 h-4" />
-                관리자
-              </Button>
-            </Link>
-          </nav>
-        </div>
-      )}
-    </header>
+    </>
   );
 }
