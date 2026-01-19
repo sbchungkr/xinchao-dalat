@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { useBusinessStatus } from "@/hooks/use-business-status";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
@@ -169,6 +170,13 @@ interface Place {
   menuTitle?: string;
   latitude?: number;
   longitude?: number;
+  businessHours?: {
+    weekday?: string;
+    weekend?: string;
+    breakTime?: string;
+    holiday?: string;
+    emergencyClosure?: string;
+  };
 }
 
 const CATEGORY_ICONS: Record<string, any> = {
@@ -485,6 +493,7 @@ export default function Places() {
         menuTitle: b.menuTitle || undefined,
         latitude: b.latitude || undefined,
         longitude: b.longitude || undefined,
+        businessHours: b.businessHours ? (typeof b.businessHours === "string" ? JSON.parse(b.businessHours) : b.businessHours) : undefined,
       };
     });
     
@@ -653,6 +662,7 @@ export default function Places() {
     const subcategoryName = categoryInfo?.subcategories.find(s => s.id === place.subcategory)?.name || place.subcategory;
     const activeAlerts = place.alerts?.filter(a => a.isActive) || [];
     const [expandedAlerts, setExpandedAlerts] = useState<string[]>([]);
+    const businessStatus = useBusinessStatus(place.businessHours);
 
     const toggleAlert = (alertId: string) => {
       setExpandedAlerts(prev => 
@@ -673,6 +683,17 @@ export default function Places() {
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
+              
+              {businessStatus.status !== 'open' && (
+                <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-[5]" data-testid="status-overlay">
+                  <div className="bg-black/70 px-4 py-3 rounded-xl text-center max-w-[80%]">
+                    <Clock className="w-6 h-6 text-white mx-auto mb-2" />
+                    <p className="text-white text-sm font-medium leading-relaxed whitespace-pre-line" data-testid="status-message">
+                      {businessStatus.message}
+                    </p>
+                  </div>
+                </div>
+              )}
               
               <button
                 onClick={onClose}
