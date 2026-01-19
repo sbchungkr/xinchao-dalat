@@ -80,6 +80,31 @@ export default function BusinessInquiryPage() {
     enabled: isAuthenticated,
   });
 
+  const createMutation = useMutation({
+    mutationFn: async (data: { category: string; title: string; content: string; contactEmail?: string; contactPhone?: string }) => {
+      return apiRequest("POST", "/api/business-inquiries", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/business-inquiries"] });
+      toast({
+        title: "문의가 등록되었습니다",
+        description: "관리자 확인 후 피드백을 드리겠습니다.",
+      });
+      setFormData({ title: "", content: "", contactEmail: "", contactPhone: "" });
+      setReplyContent("");
+      setShowForm(false);
+      setSelectedCategory(null);
+      setReplyToThread(null);
+    },
+    onError: () => {
+      toast({
+        title: "오류가 발생했습니다",
+        description: "잠시 후 다시 시도해주세요.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const threads = useMemo(() => {
     const threadMap = new Map<string, InquiryThread>();
     
@@ -131,36 +156,11 @@ export default function BusinessInquiryPage() {
     );
   }
 
-  const createMutation = useMutation({
-    mutationFn: async (data: { category: string; title: string; content: string; contactEmail?: string; contactPhone?: string }) => {
-      return apiRequest("POST", "/api/business-inquiries", data);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/business-inquiries"] });
-      toast({
-        title: "문의가 등록되었습니다",
-        description: "관리자 확인 후 피드백을 드리겠습니다.",
-      });
-      setFormData({ title: "", content: "", contactEmail: "", contactPhone: "" });
-      setReplyContent("");
-      setShowForm(false);
-      setSelectedCategory(null);
-      setReplyToThread(null);
-    },
-    onError: () => {
-      toast({
-        title: "오류가 발생했습니다",
-        description: "잠시 후 다시 시도해주세요.",
-        variant: "destructive",
-      });
-    },
-  });
-
   if (!isAuthenticated) {
     return (
       <LoginRequired 
         title="로그인이 필요합니다"
-        message="비즈니스 문의 기능을 이용하려면 로그인이 필요합니다."
+        message="비즈니스 문의 기능을 이용하려면\n로그인이 필요합니다."
       />
     );
   }
