@@ -5,6 +5,7 @@ import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { useQuery } from "@tanstack/react-query";
+import { useBusinessStatus } from "@/hooks/use-business-status";
 
 interface MenuItem {
   name: string;
@@ -24,6 +25,7 @@ interface BusinessHours {
   weekend: string;
   holiday: string;
   breakTime: string;
+  emergencyClosure?: string;
 }
 
 interface BusinessData {
@@ -191,6 +193,8 @@ export default function BusinessDetail() {
 
   const translatedCategory = CATEGORY_TRANSLATIONS[business.categoryId] || business.categoryId;
   const activeAlerts = business.alerts?.filter(a => a.isActive) || [];
+  
+  const businessStatus = useBusinessStatus(business.businessHours);
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#121212]">
@@ -234,6 +238,18 @@ export default function BusinessDetail() {
               <span className="text-[#999999]">이미지 없음</span>
             </div>
           )}
+          
+          {businessStatus.status !== 'open' && (
+            <div className="absolute inset-0 bg-black/50 flex items-center justify-center" data-testid="status-overlay">
+              <div className="bg-black/70 px-4 py-3 rounded-xl text-center max-w-[80%]">
+                <Clock className="w-6 h-6 text-white mx-auto mb-2" />
+                <p className="text-white text-sm font-medium leading-relaxed whitespace-pre-line" data-testid="status-message">
+                  {businessStatus.message}
+                </p>
+              </div>
+            </div>
+          )}
+          
           <div className="absolute bottom-3 left-3 bg-black/60 px-3 py-1 rounded-full">
             <span className="text-white text-sm font-medium">{translatedCategory}</span>
           </div>

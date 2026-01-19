@@ -1,0 +1,293 @@
+// Business Hours Utility - Parse, cache, and evaluate business status
+
+export type BusinessStatus = 'open' | 'break' | 'closed' | 'emergency' | 'holiday';
+
+export interface BusinessHoursData {
+  weekday?: string;
+  weekend?: string;
+  breakTime?: string;
+  holiday?: string;
+  emergencyClosure?: string;
+}
+
+export interface ParsedTimeRange {
+  start: number; // minutes from midnight (e.g., 9:00 = 540)
+  end: number;
+}
+
+export interface ParsedBusinessHours {
+  weekday: ParsedTimeRange | null;
+  weekend: { [key: string]: ParsedTimeRange }; // 토, 일 separately
+  breakTime: ParsedTimeRange | null;
+  emergencyClosure: ParsedTimeRange | null;
+  emergencyText: string;
+  holidayText: string;
+}
+
+export interface BusinessStatusResult {
+  status: BusinessStatus;
+  message: string;
+  nextTransitionAt: Date | null;
+}
+
+// Cache for parsed business hours
+const parseCache = new Map<string, ParsedBusinessHours>();
+
+// Parse time string like "09:00" to minutes from midnight
+function parseTime(timeStr: string): number | null {
+  const match = timeStr.match(/(\d{1,2}):(\d{2})/);
+  if (!match) return null;
+  const hours = parseInt(match[1], 10);
+  const minutes = parseInt(match[2], 10);
+  if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) return null;
+  return hours * 60 + minutes;
+}
+
+// Parse time range like "09:00-18:00" or "09:00~18:00"
+function parseTimeRange(str: string): ParsedTimeRange | null {
+  if (!str) return null;
+  const match = str.match(/(\d{1,2}:\d{2})\s*[-~]\s*(\d{1,2}:\d{2})/);
+  if (!match) return null;
+  const start = parseTime(match[1]);
+  const end = parseTime(match[2]);
+  if (start === null || end === null) return null;
+  return { start, end };
+}
+
+// Parse weekend string like "토: 10:00-20:00, 일: 13:00-20:00"
+function parseWeekend(str: string): { [key: string]: ParsedTimeRange } {
+  const result: { [key: string]: ParsedTimeRange } = {};
+  if (!str) return result;
+  
+  const dayPatterns = [
+    { day: '토', pattern: /토[요일]*\s*:?\s*(\d{1,2}:\d{2}\s*[-~]\s*\d{1,2}:\d{2})/ },
+    { day: '일', pattern: /일[요일]*\s*:?\s*(\d{1,2}:\d{2}\s*[-~]\s*\d{1,2}:\d{2})/ }
+  ];
+  
+  for (const { day, pattern } of dayPatterns) {
+    const match = str.match(pattern);
+    if (match) {
+      const range = parseTimeRange(match[1]);
+      if (range) result[day] = range;
+    }
+  }
+  
+  // If no day-specific pattern, try to parse as single range for both days
+  if (Object.keys(result).length === 0) {
+    const range = parseTimeRange(str);
+    if (range) {
+      result['토'] = range;
+      result['일'] = range;
+    }
+  }
+  
+  return result;
+}
+
+// Parse emergency closure text to extract time range
+function parseEmergencyClosure(str: string): { range: ParsedTimeRange | null; text: string } {
+  if (!str) return { range: null, text: '' };
+  
+  // Try to extract time range like "13:00~16:00"
+  const range = parseTimeRange(str);
+  return { range, text: str };
+}
+
+// Get cache key from business hours data
+function getCacheKey(hours: BusinessHoursData): string {
+  return JSON.stringify(hours);
+}
+
+// Parse and cache business hours
+export function parseBusinessHours(hours: BusinessHoursData): ParsedBusinessHours {
+  const cacheKey = getCacheKey(hours);
+  const cached = parseCache.get(cacheKey);
+  if (cached) return cached;
+  
+  const emergency = parseEmergencyClosure(hours.emergencyClosure || '');
+  
+  const parsed: ParsedBusinessHours = {
+    weekday: parseTimeRange(hours.weekday || ''),
+    weekend: parseWeekend(hours.weekend || ''),
+    breakTime: parseTimeRange(hours.breakTime || ''),
+    emergencyClosure: emergency.range,
+    emergencyText: emergency.text,
+    holidayText: hours.holiday || ''
+  };
+  
+  parseCache.set(cacheKey, parsed);
+  return parsed;
+}
+
+// Clear cache for specific business hours (call on owner edit)
+export function clearBusinessHoursCache(hours?: BusinessHoursData): void {
+  if (hours) {
+    parseCache.delete(getCacheKey(hours));
+  } else {
+    parseCache.clear();
+  }
+}
+
+// Get current day of week in Korean
+function getDayOfWeek(date: Date): string {
+  const days = ['일', '월', '화', '수', '목', '금', '토'];
+  return days[date.getDay()];
+}
+
+// Check if current time is within a time range
+function isWithinRange(currentMinutes: number, range: ParsedTimeRange): boolean {
+  if (range.end > range.start) {
+    // Normal range (e.g., 09:00-18:00)
+    return currentMinutes >= range.start && currentMinutes < range.end;
+  } else {
+    // Overnight range (e.g., 22:00-06:00)
+    return currentMinutes >= range.start || currentMinutes < range.end;
+  }
+}
+
+// Calculate minutes until a specific time
+function minutesUntil(currentMinutes: number, targetMinutes: number): number {
+  if (targetMinutes > currentMinutes) {
+    return targetMinutes - currentMinutes;
+  }
+  // Next day
+  return (24 * 60 - currentMinutes) + targetMinutes;
+}
+
+// Get the next transition time
+function getNextTransition(
+  now: Date,
+  currentMinutes: number,
+  parsed: ParsedBusinessHours,
+  dayOfWeek: string
+): Date | null {
+  const transitions: number[] = [];
+  
+  // Get operating hours for today
+  let todayHours: ParsedTimeRange | null = null;
+  if (dayOfWeek === '토' || dayOfWeek === '일') {
+    todayHours = parsed.weekend[dayOfWeek] || null;
+  } else {
+    todayHours = parsed.weekday;
+  }
+  
+  if (todayHours) {
+    transitions.push(todayHours.start, todayHours.end);
+  }
+  
+  if (parsed.breakTime) {
+    transitions.push(parsed.breakTime.start, parsed.breakTime.end);
+  }
+  
+  if (parsed.emergencyClosure) {
+    transitions.push(parsed.emergencyClosure.start, parsed.emergencyClosure.end);
+  }
+  
+  // Find the next transition
+  let minMinutes = Infinity;
+  for (const t of transitions) {
+    const diff = minutesUntil(currentMinutes, t);
+    if (diff > 0 && diff < minMinutes) {
+      minMinutes = diff;
+    }
+  }
+  
+  if (minMinutes === Infinity || minMinutes > 24 * 60) {
+    return null;
+  }
+  
+  const nextTime = new Date(now.getTime() + minMinutes * 60 * 1000);
+  return nextTime;
+}
+
+// Main function: Get current business status
+export function getBusinessStatus(
+  hours: BusinessHoursData,
+  now: Date = new Date()
+): BusinessStatusResult {
+  const parsed = parseBusinessHours(hours);
+  const dayOfWeek = getDayOfWeek(now);
+  const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  
+  // Default result
+  let result: BusinessStatusResult = {
+    status: 'closed',
+    message: '',
+    nextTransitionAt: null
+  };
+  
+  // 1. Check emergency closure first (highest priority)
+  if (parsed.emergencyClosure && isWithinRange(currentMinutes, parsed.emergencyClosure)) {
+    result.status = 'emergency';
+    result.message = `긴급휴무: ${parsed.emergencyText}`;
+    result.nextTransitionAt = getNextTransition(now, currentMinutes, parsed, dayOfWeek);
+    return result;
+  }
+  
+  // 2. Get operating hours for today
+  let todayHours: ParsedTimeRange | null = null;
+  let hoursText = '';
+  
+  if (dayOfWeek === '토' || dayOfWeek === '일') {
+    todayHours = parsed.weekend[dayOfWeek] || null;
+    if (parsed.weekend[dayOfWeek]) {
+      const h = parsed.weekend[dayOfWeek];
+      hoursText = `${dayOfWeek}요일 ${formatMinutes(h.start)}-${formatMinutes(h.end)}`;
+    }
+  } else {
+    todayHours = parsed.weekday;
+    if (parsed.weekday) {
+      hoursText = `평일 ${formatMinutes(parsed.weekday.start)}-${formatMinutes(parsed.weekday.end)}`;
+    }
+  }
+  
+  // 3. Check if within operating hours
+  if (!todayHours || !isWithinRange(currentMinutes, todayHours)) {
+    result.status = 'closed';
+    result.message = hoursText ? `영업 종료 (${hoursText})` : '영업시간 정보 없음';
+    
+    // Add holiday info as additional context (not changing status)
+    // Holiday info is for display purposes - actual closed status remains
+    if (parsed.holidayText) {
+      const holidayText = parsed.holidayText.trim();
+      // Format holiday text properly
+      let formattedHoliday = '';
+      if (holidayText.includes('휴무')) {
+        formattedHoliday = holidayText;
+      } else {
+        // Add appropriate particle (은/는) based on last character
+        const lastChar = holidayText.slice(-1);
+        const hasJongseong = lastChar >= '가' && lastChar <= '힣' && ((lastChar.charCodeAt(0) - 0xAC00) % 28) !== 0;
+        const particle = hasJongseong ? '은' : '는';
+        formattedHoliday = `${holidayText}${particle} 휴무입니다`;
+      }
+      // Append holiday info to closed message
+      result.message = `${result.message}\n${formattedHoliday}`;
+    }
+    
+    result.nextTransitionAt = getNextTransition(now, currentMinutes, parsed, dayOfWeek);
+    return result;
+  }
+  
+  // 4. Check break time
+  if (parsed.breakTime && isWithinRange(currentMinutes, parsed.breakTime)) {
+    result.status = 'break';
+    result.message = `브레이크타임 ${formatMinutes(parsed.breakTime.start)}-${formatMinutes(parsed.breakTime.end)}`;
+    result.nextTransitionAt = getNextTransition(now, currentMinutes, parsed, dayOfWeek);
+    return result;
+  }
+  
+  // 5. Business is open
+  result.status = 'open';
+  result.message = '';
+  result.nextTransitionAt = getNextTransition(now, currentMinutes, parsed, dayOfWeek);
+  return result;
+}
+
+// Format minutes to HH:MM
+function formatMinutes(minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`;
+}
+

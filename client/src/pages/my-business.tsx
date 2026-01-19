@@ -20,6 +20,7 @@ import { PageHeader } from "@/components/page-header";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { BusinessDetailEditor } from "@/components/business-detail-editor";
+import { clearBusinessHoursCache } from "@/lib/business-hours";
 import placesData from "@/data/places.json";
 
 interface BusinessRegistration {
@@ -40,6 +41,7 @@ interface BusinessRegistration {
   website?: string;
   address?: string;
   mapUrl?: string;
+  gpsLocation?: string;
   latitude?: number;
   longitude?: number;
   businessHours?: {
@@ -47,6 +49,7 @@ interface BusinessRegistration {
     weekend?: string;
     breakTime?: string;
     holiday?: string;
+    emergencyClosure?: string;
   };
   alerts?: {
     id: string;
@@ -165,6 +168,7 @@ export default function MyBusiness() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/my-businesses"] });
+      clearBusinessHoursCache();
       toast({ title: "업소 등록 요청 완료", description: "관리자 승인 후 노출됩니다.", duration: 3000 });
       resetForm();
     },
@@ -179,6 +183,7 @@ export default function MyBusiness() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/my-businesses"] });
+      clearBusinessHoursCache();
       toast({ title: "수정 완료", description: "업소 정보가 수정되었습니다.", duration: 3000 });
       resetForm();
     },
