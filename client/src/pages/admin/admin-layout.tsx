@@ -7,16 +7,14 @@ import {
   BarChart3,
   BookOpen,
   FolderOpen,
-  ChevronLeft,
   LogOut,
   Menu,
-  X,
   Store,
   ClipboardList,
-  MessageSquare
+  MessageSquare,
+  Shield
 } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -44,6 +42,8 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     return location.startsWith(path);
   };
 
+  const closeSidebar = () => setSidebarOpen(false);
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A] flex">
       <button
@@ -51,26 +51,23 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-white dark:bg-[#1E293B] rounded-lg shadow-md"
         data-testid="button-mobile-menu"
       >
-        {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        <Menu className="w-5 h-5" />
       </button>
 
       <aside 
         className={`
           fixed lg:static inset-y-0 left-0 z-40
-          w-48 bg-white dark:bg-[#1E293B] border-r border-[#E2E8F0] dark:border-[#334155]
+          w-1/2 lg:w-48 bg-white dark:bg-[#1E293B] border-r border-[#E2E8F0] dark:border-[#334155]
           transform transition-transform duration-200 ease-in-out
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
       >
         <div className="h-full flex flex-col">
           <div className="p-3 border-b border-[#E2E8F0] dark:border-[#334155]">
-            <Link href="/" className="flex items-center gap-2 text-[#64748B] hover:text-[#3B82F6] transition-colors">
-              <ChevronLeft className="w-4 h-4" />
-              <span className="text-xs">앱으로 돌아가기</span>
-            </Link>
-            <h1 className="mt-2 text-lg font-bold text-[#0F172A] dark:text-white">
-              XinChao Admin
+            <h1 className="text-lg font-bold text-[#0F172A] dark:text-white">
+              XinChao DaNang
             </h1>
+            <p className="text-sm text-[#64748B]">관리자</p>
           </div>
 
           <nav className="flex-1 p-2 space-y-2 overflow-y-auto">
@@ -79,6 +76,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
               return (
                 <Link key={item.path} href={item.path}>
                   <div
+                    onClick={closeSidebar}
                     className={`
                       flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium
                       transition-all duration-200 cursor-pointer
@@ -95,29 +93,33 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                 </Link>
               );
             })}
+            
+            <div className="my-2 border-t border-[#E2E8F0] dark:border-[#334155]" />
+            
+            <div
+              onClick={() => { closeSidebar(); logout(); }}
+              className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium text-[#64748B] hover:bg-[#F1F5F9] dark:hover:bg-[#334155] hover:text-[#0F172A] dark:hover:text-white transition-all duration-200 cursor-pointer"
+              data-testid="button-admin-logout"
+            >
+              <LogOut className="w-5 h-5" />
+              <span>로그아웃</span>
+            </div>
           </nav>
 
-          <div className="p-2 border-t border-[#E2E8F0] dark:border-[#334155]">
-            <div className="flex items-center gap-2 px-2 py-2 mb-1">
-              <div className="w-8 h-8 rounded-full bg-[#3B82F6] flex items-center justify-center text-white font-medium text-sm">
-                {user?.displayName?.charAt(0) || user?.email?.charAt(0) || 'A'}
+          <div className="p-3 border-t border-[#E2E8F0] dark:border-[#334155]">
+            <div className="flex items-center gap-2">
+              <div className="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center text-white">
+                <Shield className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-medium text-[#0F172A] dark:text-white truncate">
+                <p className="text-sm font-medium text-[#0F172A] dark:text-white truncate">
                   {user?.displayName || '관리자'}
+                </p>
+                <p className="text-xs text-[#64748B] truncate">
+                  {user?.role === 'admin' ? '씬짜오 다낭 관리자' : '씬짜오 다낭 부관리자'}
                 </p>
               </div>
             </div>
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => logout()}
-              className="w-full justify-start gap-2 text-xs text-[#64748B]"
-              data-testid="button-admin-logout"
-            >
-              <LogOut className="w-4 h-4" />
-              로그아웃
-            </Button>
           </div>
         </div>
       </aside>
@@ -125,7 +127,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       {sidebarOpen && (
         <div 
           className="fixed inset-0 bg-black/50 z-30 lg:hidden"
-          onClick={() => setSidebarOpen(false)}
+          onClick={closeSidebar}
         />
       )}
 

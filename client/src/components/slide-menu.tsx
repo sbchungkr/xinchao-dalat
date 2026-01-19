@@ -14,7 +14,7 @@ interface SlideMenuProps {
 function getUserRoleBadge(user: { role: string; tier: string }) {
   if (user.role === 'admin') {
     return { 
-      text: '관리자', 
+      text: '씬짜오 다낭 관리자', 
       className: 'bg-red-500/10 text-red-600 dark:text-red-400',
       bgColor: 'bg-red-500/20',
       iconColor: 'text-red-600 dark:text-red-400',
@@ -23,7 +23,7 @@ function getUserRoleBadge(user: { role: string; tier: string }) {
   }
   if (user.role === 'sub_admin') {
     return { 
-      text: '부관리자', 
+      text: '씬짜오 다낭 부관리자', 
       className: 'bg-red-500/10 text-red-600 dark:text-red-400',
       bgColor: 'bg-red-500/20',
       iconColor: 'text-red-600 dark:text-red-400',
@@ -32,10 +32,11 @@ function getUserRoleBadge(user: { role: string; tier: string }) {
   }
   if (user.role === 'business') {
     return { 
-      text: '비즈니스 유저', 
-      className: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
-      bgColor: 'bg-blue-500/20',
-      iconColor: 'text-blue-600 dark:text-blue-400',
+      text: '비즈니스 회원', 
+      className: 'bg-[#1E3A5F]/10',
+      textColor: '#1E3A5F',
+      bgColor: 'bg-[#1E3A5F]/20',
+      iconColor: 'text-[#1E3A5F]',
       icon: Briefcase
     };
   }
@@ -49,7 +50,7 @@ function getUserRoleBadge(user: { role: string; tier: string }) {
     };
   }
   return { 
-    text: '일반', 
+    text: '일반회원', 
     className: 'bg-gray-500/10 text-gray-600 dark:text-gray-400',
     bgColor: 'bg-gray-500/20',
     iconColor: 'text-gray-600 dark:text-gray-400',
@@ -140,7 +141,10 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                     {user.email}
                   </p>
                   {roleBadge && (
-                    <span className={`inline-flex items-center gap-1.5 mt-2 px-3 py-1 text-xs font-medium rounded-full ${roleBadge.className}`}>
+                    <span 
+                      className={`inline-flex items-center gap-1.5 mt-2 px-3 py-1 text-xs font-medium rounded-full ${roleBadge.className}`}
+                      style={roleBadge.textColor ? { color: roleBadge.textColor } : undefined}
+                    >
                       <roleBadge.icon className="w-3.5 h-3.5" />
                       {roleBadge.text}
                     </span>

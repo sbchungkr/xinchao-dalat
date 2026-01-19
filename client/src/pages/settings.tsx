@@ -15,7 +15,8 @@ const themeColors = [
   { id: "orange", name: "오렌지", color: "#FFA54F" },
   { id: "navy", name: "네이비", color: "#5B7AA2" },
   { id: "mint", name: "민트색", color: "#98D7C2" },
-  { id: "charcoal", name: "진회색", color: "#4A4A4A" }
+  { id: "charcoal", name: "진회색", color: "#4A4A4A" },
+  { id: "yellow", name: "노란색", color: "#F5B800" }
 ] as const;
 
 const displayModes = [
@@ -28,7 +29,7 @@ function getUserTierInfo(user: { role: string; tier: string }) {
   if (user.role === 'admin') {
     return { 
       text: '씬짜오 다낭 관리자', 
-      badgeText: '관리자',
+      badgeText: '씬짜오 다낭 관리자',
       className: 'bg-red-500/10 text-red-600 dark:text-red-400', 
       iconColor: 'text-red-500',
       icon: Shield 
@@ -37,7 +38,7 @@ function getUserTierInfo(user: { role: string; tier: string }) {
   if (user.role === 'sub_admin') {
     return { 
       text: '씬짜오 다낭 부관리자', 
-      badgeText: '부관리자',
+      badgeText: '씬짜오 다낭 부관리자',
       className: 'bg-red-500/10 text-red-600 dark:text-red-400', 
       iconColor: 'text-red-500',
       icon: ShieldCheck 
@@ -46,7 +47,7 @@ function getUserTierInfo(user: { role: string; tier: string }) {
   if (user.role === 'business') {
     return { 
       text: '비즈니스 회원', 
-      badgeText: '비즈니스',
+      badgeText: '비즈니스 회원',
       className: 'bg-blue-500/10 text-blue-600 dark:text-blue-400', 
       iconColor: 'text-blue-500',
       icon: Store 
@@ -55,15 +56,15 @@ function getUserTierInfo(user: { role: string; tier: string }) {
   if (user.tier === 'premium') {
     return { 
       text: '프리미엄 회원', 
-      badgeText: '프리미엄',
+      badgeText: '프리미엄 회원',
       className: 'bg-amber-500/10 text-amber-600 dark:text-amber-400', 
       iconColor: 'text-amber-500',
       icon: Crown 
     };
   }
   return { 
-    text: '일반', 
-    badgeText: '일반',
+    text: '일반회원', 
+    badgeText: '일반회원',
     className: 'bg-gray-500/10 text-gray-600 dark:text-gray-400', 
     iconColor: 'text-gray-500',
     icon: UserCircle 
