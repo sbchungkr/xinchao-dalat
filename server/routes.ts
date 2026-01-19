@@ -3037,7 +3037,8 @@ export async function registerRoutes(
         openAt,
         closeAt,
         open24,
-        openNow
+        openNow,
+        breakfastAvailable
       } = req.query;
       
       // Get all approved businesses
@@ -3092,7 +3093,7 @@ export async function registerRoutes(
       }
       
       // Filter by business hours
-      if (open24 === 'true' || openAt || closeAt || openNow === 'true') {
+      if (open24 === 'true' || openAt || closeAt || openNow === 'true' || breakfastAvailable === 'true') {
         filtered = filtered.filter(b => {
           if (!b.businessHours) return false;
           const hours = typeof b.businessHours === 'string' 
@@ -3106,6 +3107,31 @@ export async function registerRoutes(
             const is24 = weekday.includes('24시간') || weekend.includes('24시간') ||
               weekday.includes('00:00-24:00') || weekday.includes('00:00~24:00');
             if (!is24) return false;
+          }
+          
+          // Breakfast available check - 24시간 영업 or opens between 05:00~09:00
+          if (breakfastAvailable === 'true') {
+            const weekday = hours.weekday || '';
+            const weekend = hours.weekend || '';
+            const hoursStr = weekday || weekend;
+            
+            // Check for 24-hour operation first
+            const is24 = hoursStr.includes('24시간') || 
+              hoursStr.includes('00:00-24:00') || hoursStr.includes('00:00~24:00');
+            if (is24) return true;
+            
+            // Parse opening time from business hours
+            const timeMatch = hoursStr.match(/(\d{1,2}):(\d{2})/);
+            if (!timeMatch) return false;
+            
+            const openHour = parseInt(timeMatch[1], 10);
+            const openMinutes = openHour * 60 + parseInt(timeMatch[2], 10);
+            
+            // Breakfast available: opens between 05:00 (300min) and 09:00 (540min)
+            const minTime = 5 * 60;  // 05:00
+            const maxTime = 9 * 60;  // 09:00
+            
+            if (openMinutes < minTime || openMinutes > maxTime) return false;
           }
           
           // Opening time check - find businesses open at or before the specified time

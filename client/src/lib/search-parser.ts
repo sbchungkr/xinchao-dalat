@@ -9,6 +9,7 @@ export interface ParsedSearchQuery {
   closeAt?: string; // HH:MM format
   open24?: boolean;
   openNow?: boolean;
+  breakfastAvailable?: boolean; // 아침식사 가능 (24시간 or 05:00~09:00 오픈)
   originalQuery: string;
   parsedDescription: string;
 }
@@ -55,6 +56,9 @@ const TIME_PATTERNS = {
   
   // 현재 영업중 - 다양한 패턴 지원
   openNow: /지금\s*영업중인|지금\s*영업하는|지금\s*영업하고\s*있는|지금\s*영업|지금\s*문\s*여는|지금\s*문여는|지금\s*문\s*열고\s*있는|지금\s*문열고\s*있는|지금\s*문연|현재\s*영업중인|현재\s*영업하는|현재\s*영업하고\s*있는|현재\s*영업|현재\s*오픈|영업\s*중인|영업중인|오픈\s*중인|열려\s*있는/,
+  
+  // 아침식사 가능 - 24시간 또는 아침 일찍 여는 곳 (05:00~09:00)
+  breakfast: /아침\s*식사|아침식사|조식|아침\s*밥|아침밥|모닝\s*식사|모닝식사|아침\s*메뉴|브런치/,
 };
 
 // Time period mappings
@@ -177,6 +181,9 @@ function buildDescription(result: ParsedSearchQuery): string {
   if (result.open24) {
     parts.push('24시간 영업');
   }
+  if (result.breakfastAvailable) {
+    parts.push('아침식사 가능 (24시간 또는 오전 5~9시 오픈)');
+  }
   if (result.openAt) {
     parts.push(`${result.openAt}부터 영업`);
   }
@@ -206,6 +213,11 @@ export function parseSearchQuery(query: string): ParsedSearchQuery {
   // 1. Check for 24-hour operation
   if (TIME_PATTERNS.open24.test(query)) {
     result.open24 = true;
+  }
+  
+  // 1.5 Check for breakfast availability (아침식사 가능)
+  if (TIME_PATTERNS.breakfast.test(query)) {
+    result.breakfastAvailable = true;
   }
   
   // 2. Check for opening time

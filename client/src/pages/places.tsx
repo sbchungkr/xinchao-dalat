@@ -89,6 +89,7 @@ function SearchModal({
       if (parsed.openAt) params.append('openAt', parsed.openAt);
       if (parsed.closeAt) params.append('closeAt', parsed.closeAt);
       if (parsed.openNow) params.append('openNow', 'true');
+      if (parsed.breakfastAvailable) params.append('breakfastAvailable', 'true');
       
       const response = await fetch(`/api/businesses/search?${params.toString()}`);
       if (!response.ok) throw new Error('Search failed');
