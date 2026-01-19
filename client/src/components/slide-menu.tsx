@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
-import { X, Settings, User, List, MessageSquare, LogOut, ChevronRight, LayoutDashboard } from "lucide-react";
+import { X, Settings, User, List, MessageSquare, LogOut, ChevronRight, LayoutDashboard, Crown, Shield, ShieldCheck, Briefcase, UserCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import logoImage from "@assets/씬짜오다낭_-_복사본_1768820307425.jpg";
@@ -12,18 +12,38 @@ interface SlideMenuProps {
 
 function getUserRoleBadge(user: { role: string; tier: string }) {
   if (user.role === 'admin') {
-    return { text: '관리자', className: 'bg-red-500/10 text-red-600 dark:text-red-400' };
+    return { 
+      text: '관리자', 
+      className: 'bg-red-500/10 text-red-600 dark:text-red-400',
+      icon: Shield
+    };
   }
   if (user.role === 'sub_admin') {
-    return { text: '부관리자', className: 'bg-orange-500/10 text-orange-600 dark:text-orange-400' };
+    return { 
+      text: '부관리자', 
+      className: 'bg-orange-500/10 text-orange-600 dark:text-orange-400',
+      icon: ShieldCheck
+    };
   }
   if (user.role === 'business') {
-    return { text: '비즈니스 유저', className: 'bg-blue-500/10 text-blue-600 dark:text-blue-400' };
+    return { 
+      text: '비즈니스 유저', 
+      className: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
+      icon: Briefcase
+    };
   }
   if (user.tier === 'premium') {
-    return { text: '프리미엄 회원', className: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' };
+    return { 
+      text: '프리미엄 회원', 
+      className: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+      icon: Crown
+    };
   }
-  return { text: '무료 회원', className: 'bg-gray-500/10 text-gray-600 dark:text-gray-400' };
+  return { 
+    text: '무료 회원', 
+    className: 'bg-gray-500/10 text-gray-600 dark:text-gray-400',
+    icon: UserCircle
+  };
 }
 
 export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
@@ -73,11 +93,12 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
         data-testid="slide-menu"
       >
         <div className="flex flex-col h-full">
-          {/* Close Button */}
-          <div className="flex justify-end p-4 border-b border-border">
+          {/* Header with Title and Close Button */}
+          <div className="flex items-center justify-between p-4 border-b border-border bg-primary">
+            <h2 className="text-lg font-bold text-white">씬짜오 다낭</h2>
             <button
               onClick={onClose}
-              className="p-2 text-foreground/80 hover:text-foreground transition-colors"
+              className="p-2 text-white/80 hover:text-white transition-colors"
               aria-label="닫기"
               data-testid="button-slide-menu-close"
             >
@@ -104,7 +125,8 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                     {user.email}
                   </p>
                   {roleBadge && (
-                    <span className={`inline-block mt-2 px-3 py-1 text-xs font-medium rounded-full ${roleBadge.className}`}>
+                    <span className={`inline-flex items-center gap-1.5 mt-2 px-3 py-1 text-xs font-medium rounded-full ${roleBadge.className}`}>
+                      <roleBadge.icon className="w-3.5 h-3.5" />
                       {roleBadge.text}
                     </span>
                   )}
@@ -140,10 +162,10 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                       data-testid="button-menu-admin"
                     >
                       <div className="flex items-center gap-3">
-                        <LayoutDashboard className="w-5 h-5 text-red-500" />
-                        <span className="font-medium">어드민 대시보드</span>
+                        <LayoutDashboard className="w-5 h-5 text-orange-500" />
+                        <span className="font-medium text-orange-500">어드민 대시보드</span>
                       </div>
-                      <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                      <ChevronRight className="w-5 h-5 text-orange-500" />
                     </button>
                   )}
 
@@ -183,18 +205,18 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                     <ChevronRight className="w-5 h-5 text-muted-foreground" />
                   </button>
 
-                  {/* Logout Button - Below menu items */}
-                  <div className="mt-4 px-1">
-                    <Button
-                      variant="outline"
-                      className="w-full gap-2"
-                      onClick={handleLogout}
-                      data-testid="button-slide-logout"
-                    >
-                      <LogOut className="w-4 h-4" />
-                      로그아웃
-                    </Button>
-                  </div>
+                  {/* Separator */}
+                  <div className="my-3 border-t border-border" />
+
+                  {/* Logout Menu Item */}
+                  <button
+                    onClick={handleLogout}
+                    className="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-muted transition-colors text-left"
+                    data-testid="button-slide-logout"
+                  >
+                    <LogOut className="w-5 h-5 text-muted-foreground" />
+                    <span className="font-medium">로그아웃</span>
+                  </button>
                 </>
               )}
             </nav>
@@ -207,7 +229,7 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                 <img src={logoImage} alt="XinChao DaNang" className="w-full h-full object-cover" />
               </div>
               <div>
-                <p className="font-bold text-foreground">XinChao DaNang</p>
+                <p className="font-bold text-lg text-foreground">XinChao DaNang</p>
                 <p className="text-xs text-muted-foreground">다낭여행의 모든것</p>
               </div>
             </div>
