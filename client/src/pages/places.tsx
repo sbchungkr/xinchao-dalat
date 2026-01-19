@@ -116,6 +116,7 @@ function SearchModal({
         mainImage: b.mainImage,
         latitude: b.latitude,
         longitude: b.longitude,
+        businessOrigin: b.businessOrigin,
         businessHours: b.businessHours ? (typeof b.businessHours === 'string' ? JSON.parse(b.businessHours) : b.businessHours) : undefined,
       }));
       
