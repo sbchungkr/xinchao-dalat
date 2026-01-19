@@ -270,8 +270,8 @@ export function BusinessDetailEditor({
       return;
     }
     
-    if (formData.galleryImages.length >= 4) {
-      toast({ title: "갤러리 이미지는 최대 4장까지 가능합니다", variant: "destructive", duration: 3000 });
+    if (formData.galleryImages.length >= 8) {
+      toast({ title: "갤러리 이미지는 최대 8장까지 가능합니다", variant: "destructive", duration: 3000 });
       return;
     }
     
@@ -363,7 +363,7 @@ export function BusinessDetailEditor({
       size="sm"
       variant={editingSection === section ? "default" : "ghost"}
       onClick={() => setEditingSection(editingSection === section ? null : section)}
-      className={editingSection === section ? "bg-[#1E3A5F] hover:bg-[#2C4A6E] text-white" : ""}
+      className={editingSection === section ? "bg-[#1E3A5F] hover:bg-[#2C4A6E] text-white border-0" : ""}
       data-testid={`button-edit-section-${section}`}
     >
       {editingSection === section ? (
@@ -381,7 +381,7 @@ export function BusinessDetailEditor({
   );
 
   return (
-    <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-8">
+    <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-[70px]">
       <div className="max-w-2xl mx-auto">
         <input ref={mainImageInputRef} type="file" accept="image/*" onChange={handleMainImageUpload} className="hidden" />
         <input ref={galleryImageInputRef} type="file" accept="image/*" onChange={handleGalleryImageUpload} className="hidden" />
@@ -541,7 +541,7 @@ export function BusinessDetailEditor({
               <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">갤러리</h2>
             </div>
             <div className="grid grid-cols-4 gap-2 mb-2">
-              {[0, 1, 2, 3].map((idx) => {
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) => {
                 const imageUrl = formData.galleryImages[idx];
                 return imageUrl ? (
                   <div key={idx} className="relative aspect-square rounded-lg overflow-hidden">
@@ -577,7 +577,7 @@ export function BusinessDetailEditor({
                 );
               })}
             </div>
-            <p className="text-xs text-[#999] dark:text-[#777] text-right">갤러리 이미지는 최대 4장까지 가능</p>
+            <p className="text-xs text-[#999] dark:text-[#777] text-right">갤러리 이미지는 최대 8장까지 가능</p>
           </div>
 
           {/* Alerts Section */}
@@ -1075,7 +1075,7 @@ export function BusinessDetailEditor({
                   <Input
                     value={formData.businessHours.holiday}
                     onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, holiday: e.target.value } })}
-                    placeholder="예: 매주 월요일"
+                    placeholder="예: 매월 첫째, 셋째 일요일 / 1/1 ~ 1/3 휴무"
                     className="mt-1"
                     data-testid="input-hours-holiday"
                   />
@@ -1101,11 +1101,11 @@ export function BusinessDetailEditor({
           </div>
 
           {/* Action Buttons - Inside card, below business hours */}
-          <div className="flex justify-center gap-4 mt-6 pt-4 mb-24 border-t border-[#E5E5E5] dark:border-[#333]">
+          <div className="flex justify-center gap-4 mt-6 pt-4 pb-[10px] border-t border-[#E5E5E5] dark:border-[#333]">
             <Button 
               variant="default" 
               onClick={() => setShowCancelConfirm(true)} 
-              className="w-32 h-12 bg-red-500 hover:bg-red-600 text-white text-base font-medium border-0" 
+              className="w-32 bg-red-500 hover:bg-red-600 text-white text-base font-medium border-0" 
               disabled={isSaving} 
               data-testid="button-cancel-form"
             >
@@ -1113,7 +1113,7 @@ export function BusinessDetailEditor({
             </Button>
             <Button 
               onClick={onSave} 
-              className="w-32 h-12 bg-[#1E3A5F] hover:bg-[#2C4A6E] text-white text-base font-medium border-0" 
+              className="w-32 bg-[#1E3A5F] hover:bg-[#2C4A6E] text-white text-base font-medium border-0" 
               disabled={isSaving} 
               data-testid="button-save-form"
             >
