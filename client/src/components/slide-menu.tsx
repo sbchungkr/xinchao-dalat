@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
-import { X, Settings, User, List, MessageSquare, LogOut, LogIn, ChevronRight, LayoutDashboard, Crown, Shield, ShieldCheck, Briefcase, UserCircle } from "lucide-react";
+import { X, Settings, User, List, MessageSquare, LogOut, LogIn, ChevronRight, LayoutDashboard, Crown, Shield, ShieldCheck, Briefcase, UserCircle, Store } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import logoImage from "@assets/씬짜오다낭_-_복사본_1768820307425.jpg";
@@ -190,6 +190,21 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                         <span className="font-medium text-red-500">관리자 대시보드</span>
                       </div>
                       <ChevronRight className="w-5 h-5 text-red-500" />
+                    </button>
+                  )}
+
+                  {/* My Business - Only for business users */}
+                  {user?.role === 'business' && (
+                    <button
+                      onClick={() => handleMenuItemClick('/my-business')}
+                      className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors"
+                      data-testid="button-menu-my-business"
+                    >
+                      <div className="flex items-center gap-3">
+                        <Store className="w-5 h-5 text-[#1E3A5F]" />
+                        <span className="font-medium text-[#1E3A5F]">내 업소관리</span>
+                      </div>
+                      <ChevronRight className="w-5 h-5 text-[#1E3A5F]" />
                     </button>
                   )}
 

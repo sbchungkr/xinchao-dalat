@@ -314,15 +314,9 @@ export default function MyBusiness() {
       <PageHeader title="내 업소 관리" />
       
       <div className="p-4 pb-24 max-w-4xl mx-auto">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-xl font-bold text-[#0F172A] dark:text-white">내 업소</h1>
-            <p className="text-sm text-[#64748B]">업소 정보를 등록하고 관리하세요</p>
-          </div>
-          <Button onClick={handleCreate} data-testid="button-create-business">
-            <Plus className="w-4 h-4 mr-2" />
-            업소 등록
-          </Button>
+        <div className="mb-6">
+          <h1 className="text-xl font-bold text-[#0F172A] dark:text-white">내 업소</h1>
+          <p className="text-sm text-[#64748B]">업소 정보를 등록하고 관리하세요</p>
         </div>
 
         {isLoading ? (
@@ -399,9 +393,13 @@ export default function MyBusiness() {
             <Store className="w-16 h-16 mx-auto mb-4 text-[#64748B]" />
             <h3 className="font-semibold text-[#0F172A] dark:text-white mb-2">등록된 업소가 없습니다</h3>
             <p className="text-sm text-[#64748B] mb-4">업소를 등록하여 다낭 여행자들에게 소개해보세요</p>
-            <Button onClick={handleCreate} data-testid="button-create-first-business">
+            <Button 
+              onClick={handleCreate} 
+              className="bg-[#1E3A5F] hover:bg-[#2C4A6E] text-white border-0"
+              data-testid="button-create-first-business"
+            >
               <Plus className="w-4 h-4 mr-2" />
-              첫 업소 등록하기
+              업소 등록하기
             </Button>
           </Card>
         )}
