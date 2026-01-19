@@ -9,6 +9,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import beachBackground from "@assets/pngtree-summer-sea-beach-waves-sunset-coconut-tree-background-_1768810514373.jpg";
 
 interface AuthUrls {
@@ -40,11 +41,17 @@ export default function Login() {
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [mode, setMode] = useState<"login" | "register" | "forgot" | "findId">("login");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(() => {
+    const saved = localStorage.getItem("savedEmail");
+    return saved || "";
+  });
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showPasswordRules, setShowPasswordRules] = useState(false);
+  const [rememberEmail, setRememberEmail] = useState(() => {
+    return localStorage.getItem("savedEmail") !== null;
+  });
 
   const passwordValidation = validatePassword(password);
 
@@ -58,6 +65,11 @@ export default function Login() {
       return response.json();
     },
     onSuccess: () => {
+      if (rememberEmail) {
+        localStorage.setItem("savedEmail", email);
+      } else {
+        localStorage.removeItem("savedEmail");
+      }
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
       setLocation("/");
     },
@@ -194,30 +206,23 @@ export default function Login() {
     );
   }
 
-  const getHeaderTitle = () => {
-    switch (mode) {
-      case "forgot": return "비밀번호 찾기";
-      case "findId": return "아이디 찾기";
-      case "register": return "회원가입";
-      default: return "로그인";
-    }
-  };
-
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A]">
       {/* Hero Section with Overlapping Card */}
       <div className="relative">
         {/* Background Image */}
-        <div className="relative h-72 overflow-hidden">
+        <div className="relative h-80 overflow-hidden">
           <img 
             src={beachBackground} 
             alt="다낭 해변" 
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60" />
+          {/* Natural gradient fade to white/dark background */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#F8F9FA] dark:from-[#1A1A1A] via-[#F8F9FA]/80 dark:via-[#1A1A1A]/80 to-transparent" />
           
-          {/* Header */}
-          <div className="absolute top-0 left-0 right-0 z-10 flex items-center justify-between px-4 py-4">
+          {/* Back Button */}
+          <div className="absolute top-0 left-0 right-0 z-10 px-4 pt-8">
             <button
               onClick={() => setLocation("/settings")}
               className="w-10 h-10 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors"
@@ -225,14 +230,10 @@ export default function Login() {
             >
               <ArrowLeft className="w-5 h-5 text-white" />
             </button>
-            <h1 className="text-lg font-bold text-white">
-              {getHeaderTitle()}
-            </h1>
-            <div className="w-10" />
           </div>
           
-          {/* Welcome Text */}
-          <div className="absolute bottom-16 left-0 right-0 text-center text-white px-4">
+          {/* Title Text at Top */}
+          <div className="absolute top-16 left-0 right-0 text-center text-white px-4">
             <h2 className="text-3xl font-bold mb-2">XinChao DaNang</h2>
             <p className="text-sm text-white/90">다낭 여행의 모든 것을 한 곳에서</p>
           </div>
@@ -255,64 +256,7 @@ export default function Login() {
 
             {/* Combined Login Card */}
             <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-lg p-5">
-              {mode === "login" && (
-                <>
-                  {/* Social Login Buttons */}
-                  <div className="space-y-2.5 mb-4">
-                    <a
-                      href="/api/auth/google"
-                      className={`w-full flex items-center justify-center gap-3 py-3 rounded-xl font-medium transition-all ${
-                        authUrls?.googleConfigured 
-                          ? "bg-white dark:bg-[#3C3F41] border-2 border-[#E0E0E0] dark:border-[#505254] text-[#1A1A1A] dark:text-[#ECEDEE] hover:bg-[#F5F5F5] dark:hover:bg-[#4A4D4F]"
-                          : "bg-gray-100 dark:bg-[#3C3F41] text-gray-400 dark:text-gray-500 cursor-not-allowed"
-                      }`}
-                      onClick={(e) => {
-                        if (!authUrls?.googleConfigured) {
-                          e.preventDefault();
-                          setError("Google 로그인이 아직 설정되지 않았습니다.");
-                        }
-                      }}
-                      data-testid="button-google-login"
-                    >
-                      <FcGoogle className="w-5 h-5" />
-                      Google로 로그인
-                    </a>
-
-                    <a
-                      href="/api/auth/kakao"
-                      className={`w-full flex items-center justify-center gap-3 py-3 rounded-xl font-medium transition-all ${
-                        authUrls?.kakaoConfigured 
-                          ? "bg-[#FEE500] text-[#000000] hover:bg-[#F6DD00]"
-                          : "bg-[#FEE500]/50 text-[#000000]/50 cursor-not-allowed"
-                      }`}
-                      onClick={(e) => {
-                        if (!authUrls?.kakaoConfigured) {
-                          e.preventDefault();
-                          setError("카카오 로그인이 아직 설정되지 않았습니다.");
-                        }
-                      }}
-                      data-testid="button-kakao-login"
-                    >
-                      <RiKakaoTalkFill className="w-5 h-5" />
-                      카카오로 로그인
-                    </a>
-                  </div>
-
-                  {/* Divider */}
-                  <div className="relative my-4">
-                    <div className="absolute inset-0 flex items-center">
-                      <div className="w-full border-t border-[#E0E0E0] dark:border-[#404244]" />
-                    </div>
-                    <div className="relative flex justify-center text-sm">
-                      <span className="px-4 bg-white dark:bg-[#2A2C2E] text-[#999999] dark:text-[#777777]">
-                        또는
-                      </span>
-                    </div>
-                  </div>
-                </>
-              )}
-
-              {/* Email Form */}
+              {/* Email Form - Now First */}
               <form onSubmit={handleEmailSubmit} className="space-y-2.5">
                 {mode === "findId" && (
                   <div className="relative">
@@ -434,12 +378,12 @@ export default function Login() {
                 <Button
                   type="submit"
                   disabled={isSubmitting || (mode === "register" && !passwordValidation.isValid && password.length > 0)}
-                  className="w-full h-11 rounded-xl font-medium"
+                  className="w-full h-12 rounded-xl font-bold text-lg border-0 shadow-none"
                   style={{ backgroundColor: primaryColor }}
                   data-testid="button-email-submit"
                 >
                   {isSubmitting ? (
-                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <Loader2 className="w-6 h-6 animate-spin" />
                   ) : mode === "register" ? (
                     "회원가입"
                   ) : mode === "forgot" ? (
@@ -450,8 +394,26 @@ export default function Login() {
                     "로그인"
                   )}
                 </Button>
+
+                {/* Remember Email Checkbox - Only in login mode */}
+                {mode === "login" && (
+                  <div className="flex items-center gap-2 pt-1">
+                    <Checkbox
+                      id="remember-email"
+                      checked={rememberEmail}
+                      onCheckedChange={(checked) => setRememberEmail(checked === true)}
+                      data-testid="checkbox-remember-email"
+                    />
+                    <label
+                      htmlFor="remember-email"
+                      className="text-sm text-[#666666] dark:text-[#BBBBBB] cursor-pointer"
+                    >
+                      아이디 저장
+                    </label>
+                  </div>
+                )}
               </form>
-              
+
               {/* Mode Switch Links */}
               <div className="mt-4 flex items-center justify-center text-sm text-[#666666] dark:text-[#BBBBBB]">
                 {mode === "login" && (
@@ -491,6 +453,63 @@ export default function Login() {
                   </button>
                 )}
               </div>
+
+              {/* Social Login Buttons - Now After Email Form */}
+              {mode === "login" && (
+                <>
+                  {/* Divider */}
+                  <div className="relative my-4">
+                    <div className="absolute inset-0 flex items-center">
+                      <div className="w-full border-t border-[#E0E0E0] dark:border-[#404244]" />
+                    </div>
+                    <div className="relative flex justify-center text-sm">
+                      <span className="px-4 bg-white dark:bg-[#2A2C2E] text-[#999999] dark:text-[#777777]">
+                        또는
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    <a
+                      href="/api/auth/google"
+                      className={`w-full flex items-center justify-center gap-3 py-3 rounded-xl font-medium transition-all ${
+                        authUrls?.googleConfigured 
+                          ? "bg-white dark:bg-[#3C3F41] border-2 border-[#E0E0E0] dark:border-[#505254] text-[#1A1A1A] dark:text-[#ECEDEE] hover:bg-[#F5F5F5] dark:hover:bg-[#4A4D4F]"
+                          : "bg-gray-100 dark:bg-[#3C3F41] text-gray-400 dark:text-gray-500 cursor-not-allowed"
+                      }`}
+                      onClick={(e) => {
+                        if (!authUrls?.googleConfigured) {
+                          e.preventDefault();
+                          setError("Google 로그인이 아직 설정되지 않았습니다.");
+                        }
+                      }}
+                      data-testid="button-google-login"
+                    >
+                      <FcGoogle className="w-5 h-5" />
+                      Google로 로그인
+                    </a>
+
+                    <a
+                      href="/api/auth/kakao"
+                      className={`w-full flex items-center justify-center gap-3 py-3 rounded-xl font-medium transition-all ${
+                        authUrls?.kakaoConfigured 
+                          ? "bg-[#FEE500] text-[#000000] hover:bg-[#F6DD00]"
+                          : "bg-[#FEE500]/50 text-[#000000]/50 cursor-not-allowed"
+                      }`}
+                      onClick={(e) => {
+                        if (!authUrls?.kakaoConfigured) {
+                          e.preventDefault();
+                          setError("카카오 로그인이 아직 설정되지 않았습니다.");
+                        }
+                      }}
+                      data-testid="button-kakao-login"
+                    >
+                      <RiKakaoTalkFill className="w-5 h-5" />
+                      카카오로 로그인
+                    </a>
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Benefits Card - Only show in login mode */}
@@ -503,30 +522,29 @@ export default function Login() {
                   >
                     <Crown className="w-5 h-5" style={{ color: primaryColor }} />
                   </div>
-                  <div>
-                    <h4 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">
+                  <div className="flex-1">
+                    <h4 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">
                       회원 혜택
                     </h4>
-                    <ul className="text-sm text-[#666666] dark:text-[#BBBBBB] space-y-0.5">
-                      <li>• 무제한 쿠폰 발급</li>
-                      <li>• 나만의 여행 리스트 저장</li>
-                      <li>• 프리미엄 정보 제공</li>
-                      <li>• 일정표 및 각종 소통카드 제공</li>
-                      <li>• 로컬사람들만 아는 시크릿 명소정보 제공</li>
-                      <li>• 커뮤니티 참여</li>
-                    </ul>
+                    <div className="text-sm text-[#666666] dark:text-[#BBBBBB] space-y-1 text-left">
+                      <p>나만의 여행 리스트 저장</p>
+                      <p>프리미엄 정보 제공</p>
+                      <p>일정표 및 각종 소통카드 제공</p>
+                      <p>로컬사람들만 아는 시크릿 명소정보 제공</p>
+                      <p>커뮤니티 참여</p>
+                    </div>
                   </div>
                 </div>
               </div>
             )}
 
             {/* Terms and Privacy */}
-            <div className="mt-4 text-center">
-              <p className="text-xs text-[#999999] dark:text-[#777777]">
+            <div className="mt-4 pb-6 text-center">
+              <p className="text-xs text-[#666666] dark:text-[#999999]">
                 로그인 시{" "}
                 <button
                   onClick={() => setLocation("/terms")}
-                  className="underline hover:text-[#666666] dark:hover:text-[#AAAAAA]"
+                  className="underline hover:text-[#333333] dark:hover:text-[#CCCCCC]"
                   data-testid="link-terms"
                 >
                   이용약관
@@ -534,7 +552,7 @@ export default function Login() {
                 {" "}및{" "}
                 <button
                   onClick={() => setLocation("/privacy")}
-                  className="underline hover:text-[#666666] dark:hover:text-[#AAAAAA]"
+                  className="underline hover:text-[#333333] dark:hover:text-[#CCCCCC]"
                   data-testid="link-privacy"
                 >
                   개인정보처리방침
