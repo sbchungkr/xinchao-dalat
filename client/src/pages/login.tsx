@@ -221,21 +221,21 @@ export default function Login() {
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#F8F9FA] dark:from-[#1A1A1A] via-[#F8F9FA]/80 dark:via-[#1A1A1A]/80 to-transparent" />
           
-          {/* Header with Back Button and Title */}
-          <div className="absolute top-0 left-0 right-0 z-10 px-4 pt-8">
-            <div className="flex items-center gap-4">
-              <button
-                onClick={() => setLocation("/settings")}
-                className="w-10 h-10 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors flex-shrink-0"
-                data-testid="button-back"
-              >
-                <ArrowLeft className="w-5 h-5 text-white" />
-              </button>
-              <div className="text-white">
-                <h2 className="text-2xl font-bold">XinChao DaNang</h2>
-                <p className="text-xs text-white/90">다낭 여행의 모든 것을 한 곳에서</p>
-              </div>
-            </div>
+          {/* Back Button */}
+          <div className="absolute top-0 left-0 z-10 px-4 pt-8">
+            <button
+              onClick={() => setLocation("/settings")}
+              className="w-10 h-10 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors"
+              data-testid="button-back"
+            >
+              <ArrowLeft className="w-5 h-5 text-white" />
+            </button>
+          </div>
+          
+          {/* Title - Centered */}
+          <div className="absolute top-0 left-0 right-0 z-10 pt-8 text-center">
+            <h2 className="text-3xl font-bold text-white">XinChao DaNang</h2>
+            <p className="text-sm text-white/90 mt-1">다낭 여행의 모든 것을 한 곳에서</p>
           </div>
         </div>
 
@@ -539,13 +539,13 @@ export default function Login() {
         </div>
       </div>
 
-      {/* Terms and Privacy - Fixed at bottom */}
-      <div className="px-4 pb-8 text-center bg-[#F8F9FA] dark:bg-[#1A1A1A]">
-        <p className="text-xs text-[#666666] dark:text-[#999999]">
+      {/* Terms and Privacy - Above navigation bar */}
+      <div className="px-4 py-4 mb-16 text-center bg-[#F8F9FA] dark:bg-[#1A1A1A]">
+        <p className="text-xs text-[#333333] dark:text-[#CCCCCC]">
           로그인 시{" "}
           <button
             onClick={() => setLocation("/terms")}
-            className="underline hover:text-[#333333] dark:hover:text-[#CCCCCC]"
+            className="underline font-medium hover:text-[#000000] dark:hover:text-[#FFFFFF]"
             data-testid="link-terms"
           >
             이용약관
@@ -553,7 +553,7 @@ export default function Login() {
           {" "}및{" "}
           <button
             onClick={() => setLocation("/privacy")}
-            className="underline hover:text-[#333333] dark:hover:text-[#CCCCCC]"
+            className="underline font-medium hover:text-[#000000] dark:hover:text-[#FFFFFF]"
             data-testid="link-privacy"
           >
             개인정보처리방침
