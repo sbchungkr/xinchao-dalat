@@ -1520,9 +1520,9 @@ export default function Places() {
               <div className="space-y-6">
                 {/* Group businesses by category */}
                 {(() => {
-                  // Group by categoryId
+                  // Group by category (already transformed from categoryId)
                   const grouped = filteredNearbyBusinesses.reduce((acc: Record<string, any[]>, business: any) => {
-                    const catId = business.categoryId?.replace("vn-", "") || "other";
+                    const catId = business.category || "other";
                     if (!acc[catId]) acc[catId] = [];
                     acc[catId].push(business);
                     return acc;
@@ -1550,26 +1550,8 @@ export default function Places() {
                             key={business.id}
                             className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
                             onClick={() => {
-                              const place: Place = {
-                                id: business.id,
-                                name: business.name,
-                                category: business.categoryId,
-                                subcategory: business.subcategoryId || "",
-                                rating: 0,
-                                reviews: "",
-                                description: business.description || "",
-                                address: business.address || "",
-                                mapUrl: business.mapUrl || "",
-                                phone: business.phone,
-                                website: business.website,
-                                hours: "",
-                                kakaoUrl: business.kakaoUrl,
-                                images: business.galleryImages || [],
-                                mainImage: business.mainImage,
-                                latitude: business.latitude,
-                                longitude: business.longitude,
-                              };
-                              setSelectedPlace(place);
+                              // Use the already transformed Place data directly
+                              setSelectedPlace(business as Place);
                             }}
                             data-testid={`nearby-business-${business.id}`}
                           >
