@@ -2411,9 +2411,9 @@ export async function registerRoutes(
         return res.status(400).json({ error: "메뉴 항목은 최대 5개까지 등록 가능합니다" });
       }
 
-      // Validate gallery images (최대 4장)
-      if (galleryImages && galleryImages.length > 4) {
-        return res.status(400).json({ error: "업소 사진은 최대 4장까지 업로드 가능합니다" });
+      // Validate gallery images (최대 8장)
+      if (galleryImages && galleryImages.length > 8) {
+        return res.status(400).json({ error: "업소 사진은 최대 8장까지 업로드 가능합니다" });
       }
 
       const registration = await storage.createBusinessRegistration({
@@ -2484,9 +2484,9 @@ export async function registerRoutes(
         return res.status(400).json({ error: "메뉴 항목은 최대 5개까지 등록 가능합니다" });
       }
 
-      // Validate gallery images
-      if (galleryImages && galleryImages.length > 4) {
-        return res.status(400).json({ error: "업소 사진은 최대 4장까지 업로드 가능합니다" });
+      // Validate gallery images (최대 8장)
+      if (galleryImages && galleryImages.length > 8) {
+        return res.status(400).json({ error: "업소 사진은 최대 8장까지 업로드 가능합니다" });
       }
 
       const updateData: Record<string, any> = {};

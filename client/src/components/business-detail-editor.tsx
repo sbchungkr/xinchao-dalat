@@ -617,29 +617,27 @@ export function BusinessDetailEditor({
 
           {/* Description Section */}
           <div className="mb-5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex-1">
-                {editingSection === "description" ? (
-                  <div>
-                    <Label className="text-xs text-[#666] dark:text-[#BBB]">업소 설명 (최대 200자)</Label>
-                    <Textarea
-                      value={formData.description}
-                      onChange={(e) => setFormData({ ...formData, description: e.target.value.slice(0, 200) })}
-                      placeholder="업소를 소개해주세요"
-                      rows={4}
-                      className="mt-1"
-                      data-testid="input-description"
-                    />
-                    <p className="text-xs text-[#999] mt-1">{formData.description.length}/200자</p>
-                  </div>
-                ) : (
-                  <p className="text-[15px] text-[#666666] dark:text-[#BBBBBB] leading-[22px]">
-                    {formData.description || "업소 설명을 입력하세요..."}
-                  </p>
-                )}
-              </div>
+            <div className="flex items-start justify-between gap-2 mb-2">
+              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">업소 설명</h2>
               <SectionEditButton section="description" />
             </div>
+            {editingSection === "description" ? (
+              <div>
+                <Textarea
+                  value={formData.description}
+                  onChange={(e) => setFormData({ ...formData, description: e.target.value.slice(0, 200) })}
+                  placeholder="업소를 소개해주세요"
+                  rows={5}
+                  className="w-full resize-none"
+                  data-testid="input-description"
+                />
+                <p className="text-xs text-[#999] mt-1 text-right">{formData.description.length}/200자</p>
+              </div>
+            ) : (
+              <p className="text-[15px] text-[#666666] dark:text-[#BBBBBB] leading-[22px]">
+                {formData.description || "업소 설명을 입력하세요..."}
+              </p>
+            )}
           </div>
 
           {/* Gallery Images Section */}
@@ -1007,7 +1005,6 @@ export function BusinessDetailEditor({
                         <span className="text-sm font-semibold" style={{ color: primaryColor }}>
                           {formatPrice(item.price)}
                         </span>
-                        <span className="text-xs text-[#999] ml-1">VND</span>
                       </>
                     )}
                   </div>
