@@ -4,6 +4,7 @@ import { X, Settings, User, List, MessageSquare, LogOut, ChevronRight, LayoutDas
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import logoImage from "@assets/씬짜오다낭_-_복사본_1768820307425.jpg";
+import logoIcon from "@assets/XinChaoDaNang_1768821167428.png";
 
 interface SlideMenuProps {
   isOpen: boolean;
@@ -14,7 +15,9 @@ function getUserRoleBadge(user: { role: string; tier: string }) {
   if (user.role === 'admin') {
     return { 
       text: '관리자', 
-      className: 'bg-red-500/10 text-red-600 dark:text-red-400',
+      className: 'bg-orange-500/10 text-orange-600 dark:text-orange-400',
+      bgColor: 'bg-orange-500/20',
+      iconColor: 'text-orange-600 dark:text-orange-400',
       icon: Shield
     };
   }
@@ -22,6 +25,8 @@ function getUserRoleBadge(user: { role: string; tier: string }) {
     return { 
       text: '부관리자', 
       className: 'bg-orange-500/10 text-orange-600 dark:text-orange-400',
+      bgColor: 'bg-orange-500/20',
+      iconColor: 'text-orange-600 dark:text-orange-400',
       icon: ShieldCheck
     };
   }
@@ -29,6 +34,8 @@ function getUserRoleBadge(user: { role: string; tier: string }) {
     return { 
       text: '비즈니스 유저', 
       className: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
+      bgColor: 'bg-blue-500/20',
+      iconColor: 'text-blue-600 dark:text-blue-400',
       icon: Briefcase
     };
   }
@@ -36,12 +43,16 @@ function getUserRoleBadge(user: { role: string; tier: string }) {
     return { 
       text: '프리미엄 회원', 
       className: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+      bgColor: 'bg-amber-500/20',
+      iconColor: 'text-amber-600 dark:text-amber-400',
       icon: Crown
     };
   }
   return { 
     text: '무료 회원', 
     className: 'bg-gray-500/10 text-gray-600 dark:text-gray-400',
+    bgColor: 'bg-gray-500/20',
+    iconColor: 'text-gray-600 dark:text-gray-400',
     icon: UserCircle
   };
 }
@@ -93,12 +104,15 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
         data-testid="slide-menu"
       >
         <div className="flex flex-col h-full">
-          {/* Header with Title and Close Button */}
-          <div className="flex items-center justify-between p-4 border-b border-border bg-primary">
-            <h2 className="text-lg font-bold text-white">씬짜오 다낭</h2>
+          {/* Header with Logo, Title and Close Button */}
+          <div className="flex items-center justify-between p-4 border-b border-border">
+            <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+              <img src={logoImage} alt="Logo" className="w-full h-full object-cover" />
+            </div>
+            <h2 className="text-lg font-bold text-foreground flex-1 text-center">씬짜오 다낭</h2>
             <button
               onClick={onClose}
-              className="p-2 text-white/80 hover:text-white transition-colors"
+              className="p-2 text-foreground/80 hover:text-foreground transition-colors"
               aria-label="닫기"
               data-testid="button-slide-menu-close"
             >
@@ -110,11 +124,11 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
           <div className="p-5 border-b border-border bg-muted/20">
             {user ? (
               <div className="flex flex-col items-center text-center gap-3">
-                <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden border-2 border-primary/20">
+                <div className={`w-20 h-20 rounded-full flex items-center justify-center overflow-hidden border-2 border-current/20 ${roleBadge?.bgColor || 'bg-gray-500/20'}`}>
                   {user.profileImage ? (
                     <img src={user.profileImage} alt="프로필" className="w-full h-full object-cover" />
                   ) : (
-                    <User className="w-10 h-10 text-primary" />
+                    <User className={`w-10 h-10 ${roleBadge?.iconColor || 'text-gray-600'}`} />
                   )}
                 </div>
                 <div className="w-full">
@@ -226,7 +240,7 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
           <div className="p-4 border-t border-border bg-muted/30">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
-                <img src={logoImage} alt="XinChao DaNang" className="w-full h-full object-cover" />
+                <img src={logoIcon} alt="XinChao DaNang" className="w-full h-full object-cover" />
               </div>
               <div>
                 <p className="font-bold text-lg text-foreground">XinChao DaNang</p>
