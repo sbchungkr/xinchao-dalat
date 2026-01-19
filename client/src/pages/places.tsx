@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
 import { useBusinessStatus } from "@/hooks/use-business-status";
 import { getBusinessStatus } from "@/lib/business-hours";
 import { parseSearchQuery, EXAMPLE_QUERIES, type ParsedSearchQuery } from "@/lib/search-parser";
@@ -541,6 +542,7 @@ const SAMPLE_IMAGES_VN: Record<string, string> = {
 export default function Places() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
+  const { user } = useAuth();
   const [favorites, setFavorites] = useState<string[]>([]);
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>("전체");
@@ -949,25 +951,36 @@ export default function Places() {
 
   useEffect(() => {
     const loadFavorites = () => {
-      const saved = localStorage.getItem("savedItems");
+      if (!user?.id) {
+        setFavorites([]);
+        return;
+      }
+      const saved = localStorage.getItem(`savedItems_${user.id}`);
       if (saved) {
         const items = JSON.parse(saved);
         const placeIds = items
           .filter((item: any) => item.type === "restaurant" || item.type === "place")
           .map((item: any) => item.id);
         setFavorites(placeIds);
+      } else {
+        setFavorites([]);
       }
     };
     loadFavorites();
     window.addEventListener("storage", loadFavorites);
     return () => window.removeEventListener("storage", loadFavorites);
-  }, []);
+  }, [user?.id]);
 
   const toggleFavorite = (e: React.MouseEvent, id: string, name: string, category: string) => {
     e.preventDefault();
     e.stopPropagation();
     
-    const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
+    if (!user?.id) {
+      toast({ title: "로그인이 필요합니다", variant: "destructive" });
+      return;
+    }
+    
+    const savedItems = JSON.parse(localStorage.getItem(`savedItems_${user.id}`) || "[]");
     const exists = savedItems.some((item: any) => item.id === id && (item.type === "restaurant" || item.type === "place"));
     
     if (exists) {
@@ -984,7 +997,7 @@ export default function Places() {
       });
       setFavorites(prev => [...prev, id]);
     }
-    localStorage.setItem("savedItems", JSON.stringify(savedItems));
+    localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
   };
 
   const toggleCategory = (categoryId: string) => {
