@@ -1266,6 +1266,40 @@ export default function Places() {
           </div>
         )}
         
+        {!nearbyMode && (
+          <div className="flex gap-2 mt-3">
+            <Button
+              onClick={toggleNearbyMode}
+              variant="outline"
+              className="flex-1 py-3 h-auto text-base font-semibold"
+              disabled={locationLoading}
+              data-testid="button-nearby-mode"
+            >
+              {locationLoading ? (
+                <>
+                  <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                  위치 확인 중...
+                </>
+              ) : (
+                <>
+                  <Navigation className="w-5 h-5 mr-2" />
+                  내 주변 업소보기
+                </>
+              )}
+            </Button>
+            <Button
+              onClick={() => setShowSearchModal(true)}
+              variant="outline"
+              className="flex-1 py-3 h-auto text-base font-semibold border-2"
+              style={{ borderColor: primaryColor, color: primaryColor }}
+              data-testid="button-search-modal"
+            >
+              <Search className="w-5 h-5 mr-2" />
+              업소 상세검색
+            </Button>
+          </div>
+        )}
+        
         {locationError && (
           <div className="mt-2 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
             <p className="text-sm text-red-600 dark:text-red-400">{locationError}</p>
