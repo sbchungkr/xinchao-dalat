@@ -105,9 +105,8 @@ const SAMPLE_IMAGES: Record<string, string> = {
 };
 
 function formatPrice(price: string): string {
-  const num = price.replace(/[^0-9]/g, '');
-  if (!num) return price;
-  return Number(num).toLocaleString('ko-KR') + ' VND';
+  // 입력 그대로 표시 (자유 형식 지원: 12만동~15만동, 150만동/월 등)
+  return price || '';
 }
 
 // Lazy loading gallery grid - owners see actual images, users see icons until clicked
@@ -980,15 +979,11 @@ export function BusinessDetailEditor({
                         />
                         <Input
                           value={item.price}
-                          onChange={(e) => {
-                            const value = e.target.value.replace(/[^0-9]/g, '');
-                            updateMenuItem(index, "price", value ? Number(value).toLocaleString('ko-KR') : '');
-                          }}
-                          placeholder="가격"
-                          className="w-32"
+                          onChange={(e) => updateMenuItem(index, "price", e.target.value)}
+                          placeholder="가격 (예: 12만동~15만동)"
+                          className="w-40"
                           data-testid={`input-menu-price-${index}`}
                         />
-                        <span className="text-sm text-[#666] shrink-0">VND</span>
                         <Button 
                           size="icon" 
                           variant="ghost" 
