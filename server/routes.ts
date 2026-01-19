@@ -2489,16 +2489,31 @@ export async function registerRoutes(
         return res.status(400).json({ error: "업소 사진은 최대 8장까지 업로드 가능합니다" });
       }
 
+      // Helper to check if value is meaningfully set (not empty)
+      const isSet = (val: any) => {
+        if (val === undefined || val === null) return false;
+        if (typeof val === 'string') return val.trim() !== '';
+        if (Array.isArray(val)) return val.length > 0;
+        if (typeof val === 'object') {
+          // For businessHours, check if any field has value
+          const values = Object.values(val);
+          return values.some(v => v !== undefined && v !== null && v !== '');
+        }
+        return true;
+      };
+      
       const updateData: Record<string, any> = {};
       if (name !== undefined) updateData.name = name;
       if (categoryId !== undefined) updateData.categoryId = categoryId;
       if (subcategoryId !== undefined) updateData.subcategoryId = subcategoryId;
       if (description !== undefined) updateData.description = description;
       if (mainImage !== undefined) updateData.mainImage = mainImage;
-      if (galleryImages !== undefined) updateData.galleryImages = galleryImages;
-      if (services !== undefined) updateData.services = services;
+      // For arrays and complex objects, only update if they have actual content
+      // This prevents empty arrays/objects from overwriting existing data
+      if (galleryImages !== undefined && isSet(galleryImages)) updateData.galleryImages = galleryImages;
+      if (services !== undefined && isSet(services)) updateData.services = services;
       if (menuTitle !== undefined) updateData.menuTitle = menuTitle;
-      if (menuItems !== undefined) updateData.menuItems = menuItems;
+      if (menuItems !== undefined && isSet(menuItems)) updateData.menuItems = menuItems;
       if (phone !== undefined) updateData.phone = phone;
       if (kakaoUrl !== undefined) updateData.kakaoUrl = kakaoUrl;
       if (website !== undefined) updateData.website = website;
@@ -2506,8 +2521,8 @@ export async function registerRoutes(
       if (mapUrl !== undefined) updateData.mapUrl = mapUrl;
       if (latitude !== undefined) updateData.latitude = latitude;
       if (longitude !== undefined) updateData.longitude = longitude;
-      if (businessHours !== undefined) updateData.businessHours = businessHours;
-      if (alerts !== undefined) updateData.alerts = alerts;
+      if (businessHours !== undefined && isSet(businessHours)) updateData.businessHours = businessHours;
+      if (alerts !== undefined && isSet(alerts)) updateData.alerts = alerts;
 
       const updated = await storage.updateBusinessRegistration(req.params.id, updateData);
       res.json(updated);
@@ -2707,7 +2722,34 @@ export async function registerRoutes(
         }
       }
       
-      const updated = await storage.updateBusinessRegistration(req.params.id, data);
+      // Helper to check if value is meaningfully set (not empty)
+      const isSet = (val: any) => {
+        if (val === undefined || val === null) return false;
+        if (typeof val === 'string') return val.trim() !== '';
+        if (Array.isArray(val)) return val.length > 0;
+        if (typeof val === 'object') {
+          const values = Object.values(val);
+          return values.some(v => v !== undefined && v !== null && v !== '');
+        }
+        return true;
+      };
+      
+      // Filter out empty arrays/objects to prevent overwriting existing data
+      const filteredData: Record<string, any> = {};
+      const protectedFields = ['galleryImages', 'services', 'menuItems', 'businessHours', 'alerts'];
+      
+      for (const [key, value] of Object.entries(data)) {
+        if (protectedFields.includes(key)) {
+          // Only include if it has actual content
+          if (isSet(value)) {
+            filteredData[key] = value;
+          }
+        } else if (value !== undefined) {
+          filteredData[key] = value;
+        }
+      }
+      
+      const updated = await storage.updateBusinessRegistration(req.params.id, filteredData);
       if (!updated) {
         return res.status(404).json({ error: "Business not found" });
       }
