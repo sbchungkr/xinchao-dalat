@@ -750,10 +750,12 @@ export function BusinessDetailEditor({
                 })}
               </div>
             ) : (
-              <p className="text-sm text-[#999] flex items-center gap-2">
-                <Bell className="w-4 h-4" />
-                쿠폰, 할인, 이벤트 등 알림을 추가하세요
-              </p>
+              <div className="flex items-start gap-3">
+                <Bell className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
+                  쿠폰, 할인, 이벤트 등 알림을 추가하세요
+                </span>
+              </div>
             )}
             
             {editingSection === "alerts" && (
@@ -808,10 +810,12 @@ export function BusinessDetailEditor({
                   </div>
                 ))
               ) : (
-                <span className="text-sm text-[#999] flex items-center gap-2">
-                  <Check className="w-4 h-4" />
-                  서비스 태그는 10자이내 8개까지 가능 합니다
-                </span>
+                <div className="flex items-start gap-3">
+                  <Check className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                  <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
+                    서비스 태그는 10자이내 8개까지 가능 합니다
+                  </span>
+                </div>
               )}
             </div>
             {editingSection === "services" && formData.services.length < 8 && (
@@ -976,9 +980,10 @@ export function BusinessDetailEditor({
                             updateMenuItem(index, "price", value ? Number(value).toLocaleString('ko-KR') : '');
                           }}
                           placeholder="가격"
-                          className="w-32"
+                          className="w-28"
                           data-testid={`input-menu-price-${index}`}
                         />
+                        <span className="text-xs text-[#666] shrink-0">VND</span>
                         <Button 
                           size="icon" 
                           variant="ghost" 
@@ -1001,9 +1006,11 @@ export function BusinessDetailEditor({
                   </div>
                 ))}
                 {formData.menuItems.every(item => !item.name) && editingSection !== "menu" && (
-                  <div className="px-4 py-3 text-sm text-[#999] flex items-center gap-2">
-                    <UtensilsCrossed className="w-4 h-4" />
-                    대표메뉴 항목은 최대 5개까지 가능합니다
+                  <div className="px-4 py-3 flex items-start gap-3">
+                    <UtensilsCrossed className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                    <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
+                      대표메뉴 항목은 최대 5개까지 가능합니다
+                    </span>
                   </div>
                 )}
               </div>
@@ -1090,10 +1097,12 @@ export function BusinessDetailEditor({
             ) : (
               <div className="flex flex-col gap-3">
                 {!formData.address && !formData.phone && !formData.mapUrl && !formData.gpsLocation && (
-                  <p className="text-sm text-[#999] flex items-center gap-2">
-                    <MapPin className="w-4 h-4" />
-                    주소와 연락처, 위치를 입력하세요
-                  </p>
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                    <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
+                      주소와 연락처, 위치를 입력하세요
+                    </span>
+                  </div>
                 )}
                 {(formData.address || formData.phone || formData.mapUrl || formData.gpsLocation) && (
                   <>
