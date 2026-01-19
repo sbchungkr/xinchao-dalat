@@ -3042,6 +3042,8 @@ export async function registerRoutes(
         breakfastAvailable
       } = req.query;
       
+      console.log("Search params:", { categories, services, menuKeywords, freeTextSearch, openAt, closeAt, open24, openNow, breakfastAvailable });
+      
       // Get all approved businesses
       const result = await storage.getBusinessRegistrations({ 
         page: 1, 
