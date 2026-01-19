@@ -34,7 +34,7 @@ function getUserTierBadge(user: { role: string; tier: string }) {
   if (user.tier === 'premium') {
     return { text: '프리미엄 회원', className: 'bg-amber-500/10 text-amber-600 dark:text-amber-400', icon: Crown };
   }
-  return { text: '무료 회원', className: 'bg-gray-500/10 text-gray-600 dark:text-gray-400', icon: UserCircle };
+  return { text: '일반', className: 'bg-gray-500/10 text-gray-600 dark:text-gray-400', icon: UserCircle };
 }
 
 export default function Settings() {

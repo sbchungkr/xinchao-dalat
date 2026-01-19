@@ -49,7 +49,7 @@ function getUserRoleBadge(user: { role: string; tier: string }) {
     };
   }
   return { 
-    text: '무료 회원', 
+    text: '일반', 
     className: 'bg-gray-500/10 text-gray-600 dark:text-gray-400',
     bgColor: 'bg-gray-500/20',
     iconColor: 'text-gray-600 dark:text-gray-400',
@@ -108,7 +108,7 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
           <div className="flex items-center justify-between p-4 border-b border-border">
             <div className="w-10" />
             <div className="flex-1 text-center">
-              <h2 className="text-lg font-bold text-foreground">씬짜오 다낭</h2>
+              <h2 className="text-xl font-bold text-foreground">씬짜오 다낭</h2>
               <p className="text-xs text-muted-foreground">다낭여행의 모든것</p>
             </div>
             <button
