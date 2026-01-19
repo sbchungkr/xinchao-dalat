@@ -188,30 +188,32 @@ export default function AdminDashboard() {
             <PopoverTrigger asChild>
               <Button 
                 variant="outline" 
-                className="px-5 py-3 h-auto bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155] hover:bg-[#F8FAFC] dark:hover:bg-[#334155]"
+                className="px-2.5 py-1.5 h-auto bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155] hover:bg-[#F8FAFC] dark:hover:bg-[#334155]"
                 data-testid="button-date-picker"
               >
-                <Calendar className="w-5 h-5 text-[#64748B] mr-2" />
+                <Calendar className="w-4 h-4 text-[#64748B] mr-1.5" />
                 <span className="text-base text-[#0F172A] dark:text-white font-medium">
                   {selectedDate.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })}
                 </span>
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-80 p-4" align="end">
+            <PopoverContent className="w-80 p-4 bg-white dark:bg-white" align="end">
               <div className="flex items-center justify-between mb-4">
                 <Button 
                   variant="ghost" 
                   size="icon" 
+                  className="text-[#0F172A] hover:bg-[#F1F5F9]"
                   onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1))}
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </Button>
-                <span className="font-semibold text-[#0F172A] dark:text-white">
+                <span className="font-semibold text-[#0F172A]">
                   {calendarMonth.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long' })}
                 </span>
                 <Button 
                   variant="ghost" 
                   size="icon" 
+                  className="text-[#0F172A] hover:bg-[#F1F5F9]"
                   onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1))}
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -234,21 +236,21 @@ export default function AdminDashboard() {
                       }
                     }}
                     className={`
-                      h-8 w-8 rounded-md text-sm flex items-center justify-center transition-colors
+                      h-8 w-8 rounded-md text-sm flex items-center justify-center transition-colors text-[#0F172A]
                       ${!date ? 'invisible' : ''}
                       ${isToday(date) ? 'ring-2 ring-red-500' : ''}
-                      ${isSelected(date) ? 'bg-[#1E3A5F] text-white' : 'hover:bg-[#F1F5F9] dark:hover:bg-[#334155]'}
+                      ${isSelected(date) ? 'bg-[#1E3A5F] text-white' : 'hover:bg-[#F1F5F9]'}
                     `}
                   >
                     {date?.getDate()}
                   </button>
                 ))}
               </div>
-              <div className="mt-3 pt-3 border-t border-[#E2E8F0] dark:border-[#334155]">
+              <div className="mt-3 pt-3 border-t border-[#E2E8F0]">
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="w-full"
+                  className="w-full text-[#0F172A] border-[#E2E8F0] hover:bg-[#F1F5F9]"
                   onClick={() => {
                     setSelectedDate(new Date());
                     setCalendarMonth(new Date());

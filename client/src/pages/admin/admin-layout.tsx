@@ -17,6 +17,7 @@ import {
   ArrowLeft
 } from "lucide-react";
 import { useState, useEffect } from "react";
+import logoIcon from "@assets/XinChaoDaNang_1768821167428.png";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -76,10 +77,10 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           <Menu className="w-5 h-5 text-white" />
         </button>
         <div className="flex-1 text-center pr-10">
-          <h1 className="text-lg font-bold text-white">
+          <h1 className="text-xl font-bold text-white">
             {pageInfo.label}
           </h1>
-          <p className="text-xs text-white/80">
+          <p className="text-[10px] text-white/80">
             {pageInfo.subtitle}
           </p>
         </div>
@@ -96,7 +97,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         <div className="h-full flex flex-col">
           <div className="p-3 border-b border-[#E2E8F0] dark:border-[#334155] text-center">
             <img 
-              src="/attached_assets/XinChaoDaNang_1768821167428.png" 
+              src={logoIcon} 
               alt="XinChao DaNang Logo" 
               className="w-16 h-16 mx-auto mb-2 rounded-lg object-contain"
             />

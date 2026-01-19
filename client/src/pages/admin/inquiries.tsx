@@ -360,8 +360,8 @@ export default function AdminInquiries() {
                         <CategoryIcon className="w-4 h-4" style={{ color: categoryInfo.color }} />
                       </div>
                       <div className="flex-1 min-w-0 mr-2">
-                        <div className="flex items-center gap-2">
-                          <p className="font-medium text-[#0F172A] dark:text-white">
+                        <div className="flex items-center gap-2 w-full">
+                          <p className="font-medium text-[#0F172A] dark:text-white truncate flex-1">
                             {thread.latestInquiry.title}
                           </p>
                           {thread.totalCount > 1 && (
@@ -370,12 +370,13 @@ export default function AdminInquiries() {
                             </Badge>
                           )}
                         </div>
-                        <div className="flex flex-col mt-0.5 text-xs text-[#64748B]">
+                        <div className="flex flex-col lg:flex-row lg:items-center lg:gap-2 mt-0.5 text-xs text-[#64748B]">
                           <span className="flex items-center gap-1">
                             <User className="w-3 h-3" />
                             <span className="truncate">{thread.userId || "비회원"}</span>
                           </span>
-                          <span className="flex items-center gap-1 mt-0.5">
+                          <span className="hidden lg:inline text-[#CBD5E1]">|</span>
+                          <span className="flex items-center gap-1 mt-0.5 lg:mt-0">
                             <Calendar className="w-3 h-3" />
                             {formatDateTime(thread.latestInquiry.createdAt)}
                           </span>
