@@ -805,7 +805,7 @@ export function BusinessDetailEditor({
                   </div>
                 ))
               ) : (
-                <span className="text-sm text-[#999]">서비스 태그를 추가하세요</span>
+                <span className="text-sm text-[#999]">서비스 태그는 10자이내 8개까지 가능, 배달가능, 애완동물 동반가능, 24시간 오픈, 야외테라스..</span>
               )}
             </div>
             {editingSection === "services" && formData.services.length < 8 && (
@@ -823,7 +823,6 @@ export function BusinessDetailEditor({
                 </Button>
               </div>
             )}
-            <p className="text-xs text-[#999] dark:text-[#777] text-right mt-2">서비스 태그는 10자이내 8개까지 가능, 배달가능, 애완동물 동반가능, 24시간 오픈, 야외테라스..</p>
           </div>
 
           {/* Menu/Price Section or Exchange Rate Section */}
@@ -995,7 +994,7 @@ export function BusinessDetailEditor({
                   </div>
                 ))}
                 {formData.menuItems.every(item => !item.name) && editingSection !== "menu" && (
-                  <div className="px-4 py-3 text-sm text-[#999]">메뉴를 추가하세요</div>
+                  <div className="px-4 py-3 text-sm text-[#999]">대표메뉴 항목은 최대 5개까지 가능</div>
                 )}
               </div>
               
@@ -1004,7 +1003,6 @@ export function BusinessDetailEditor({
                   <Plus className="w-4 h-4 mr-1" /> 메뉴 추가
                 </Button>
               )}
-              <p className="text-xs text-[#999] dark:text-[#777] text-right mt-2">대표메뉴 항목은 최대 5개까지 가능</p>
             </div>
           )}
 
@@ -1072,7 +1070,7 @@ export function BusinessDetailEditor({
                   <Input
                     value={formData.gpsLocation || ""}
                     onChange={(e) => setFormData({ ...formData, gpsLocation: e.target.value })}
-                    placeholder="예: 16.0544, 108.2022"
+                    placeholder="예: 16.054415, 108.202241"
                     className="mt-1"
                     data-testid="input-gps-location"
                   />
@@ -1137,7 +1135,7 @@ export function BusinessDetailEditor({
                   <Input
                     value={formData.businessHours.weekend}
                     onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, weekend: e.target.value } })}
-                    placeholder="예: 10:00 - 20:00"
+                    placeholder="예: 토: 10:00-20:00, 일: 13:00-20:00"
                     className="mt-1"
                     data-testid="input-hours-weekend"
                   />
@@ -1167,7 +1165,7 @@ export function BusinessDetailEditor({
                   <Input
                     value={formData.businessHours.emergencyClosure || ""}
                     onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, emergencyClosure: e.target.value } })}
-                    placeholder="예: 개인사정으로 14:00 ~ 16:00까지 자리 비웁니다. 죄송합니다."
+                    placeholder="예: 개인사정으로 13:00~16:00까지 자리비웁니다. 죄송합니다"
                     className="mt-1"
                     data-testid="input-hours-emergency"
                   />
