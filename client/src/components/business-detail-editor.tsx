@@ -131,6 +131,7 @@ export function BusinessDetailEditor({
   const [isUploadingGallery, setIsUploadingGallery] = useState(false);
   const [newAlertType, setNewAlertType] = useState<Alert["type"]>("notice");
   const [expandedAlerts, setExpandedAlerts] = useState<Set<string>>(new Set());
+  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
   
   const mainImageInputRef = useRef<HTMLInputElement>(null);
   const galleryImageInputRef = useRef<HTMLInputElement>(null);
@@ -359,15 +360,22 @@ export function BusinessDetailEditor({
 
   const SectionEditButton = ({ section }: { section: string }) => (
     <Button
-      size="icon"
-      variant="ghost"
+      size="sm"
+      variant={editingSection === section ? "default" : "ghost"}
       onClick={() => setEditingSection(editingSection === section ? null : section)}
+      className={editingSection === section ? "bg-[#1E3A5F] hover:bg-[#2C4A6E] text-white" : ""}
       data-testid={`button-edit-section-${section}`}
     >
       {editingSection === section ? (
-        <X className="w-4 h-4" />
+        <>
+          <Check className="w-4 h-4 mr-1" />
+          저장
+        </>
       ) : (
-        <Pencil className="w-4 h-4" />
+        <>
+          <Pencil className="w-4 h-4 mr-1" />
+          수정
+        </>
       )}
     </Button>
   );
@@ -1096,15 +1104,58 @@ export function BusinessDetailEditor({
         {/* Action Buttons */}
         <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-[#1A1A1A] border-t border-[#E5E5E5] dark:border-[#333] p-4 z-50">
           <div className="max-w-2xl mx-auto flex gap-3">
-            <Button variant="outline" onClick={onCancel} className="flex-1" disabled={isSaving} data-testid="button-cancel-form">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowCancelConfirm(true)} 
+              className="flex-1" 
+              disabled={isSaving} 
+              data-testid="button-cancel-form"
+            >
               취소
             </Button>
-            <Button onClick={onSave} className="flex-1" disabled={isSaving} data-testid="button-save-form">
+            <Button 
+              onClick={onSave} 
+              className="flex-1 bg-[#1E3A5F] hover:bg-[#2C4A6E] text-white" 
+              disabled={isSaving} 
+              data-testid="button-save-form"
+            >
               {isSaving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
-              {isEditMode ? "수정 완료" : "등록하기"}
+              확인
             </Button>
           </div>
         </div>
+
+        {/* Cancel Confirmation Dialog */}
+        {showCancelConfirm && (
+          <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
+            <div className="bg-white dark:bg-[#1A1A1A] rounded-xl p-6 max-w-sm w-full shadow-xl">
+              <h3 className="text-lg font-bold text-[#0F172A] dark:text-white mb-2">작성 취소</h3>
+              <p className="text-sm text-[#64748B] mb-6">
+                지금까지 수정한 내용을 모두 취소하시겠습니까?
+              </p>
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  onClick={() => setShowCancelConfirm(false)} 
+                  className="flex-1"
+                  data-testid="button-cancel-confirm-no"
+                >
+                  아니오
+                </Button>
+                <Button 
+                  onClick={() => {
+                    setShowCancelConfirm(false);
+                    onCancel();
+                  }} 
+                  className="flex-1 bg-red-500 hover:bg-red-600 text-white"
+                  data-testid="button-cancel-confirm-yes"
+                >
+                  예, 취소합니다
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
