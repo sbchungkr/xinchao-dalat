@@ -104,7 +104,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             <h1 className="text-lg font-extrabold tracking-tight text-[#0F172A] dark:text-white">
               XinChao DaNang
             </h1>
-            <p className="text-xs text-[#64748B]">관리자</p>
+            <p className="text-sm text-[#64748B]">관리자</p>
           </div>
 
           <nav className="flex-1 p-2 lg:p-1.5 space-y-2 lg:space-y-0.5 overflow-y-auto">
