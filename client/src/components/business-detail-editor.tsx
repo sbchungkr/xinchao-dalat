@@ -865,13 +865,13 @@ export function BusinessDetailEditor({
                   <Input
                     value={formData.menuTitle}
                     onChange={(e) => setFormData({ ...formData, menuTitle: e.target.value })}
-                    placeholder="메뉴 제목"
+                    placeholder="대표메뉴"
                     className="w-40 text-lg font-bold"
                     data-testid="input-menu-title"
                   />
                 ) : (
                   <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                    {formData.menuTitle || "메뉴"}
+                    {formData.menuTitle || "대표메뉴"}
                   </h2>
                 )}
                 <SectionEditButton section="menu" />
@@ -1101,11 +1101,11 @@ export function BusinessDetailEditor({
           </div>
 
           {/* Action Buttons - Inside card, below business hours */}
-          <div className="flex gap-3 mt-6 pt-4 border-t border-[#E5E5E5] dark:border-[#333]">
+          <div className="flex justify-center gap-4 mt-6 pt-4 mb-24 border-t border-[#E5E5E5] dark:border-[#333]">
             <Button 
               variant="default" 
               onClick={() => setShowCancelConfirm(true)} 
-              className="flex-1 bg-red-500 hover:bg-red-600 text-white" 
+              className="w-32 h-12 bg-red-500 hover:bg-red-600 text-white text-base font-medium border-0" 
               disabled={isSaving} 
               data-testid="button-cancel-form"
             >
@@ -1113,7 +1113,7 @@ export function BusinessDetailEditor({
             </Button>
             <Button 
               onClick={onSave} 
-              className="flex-1 bg-[#1E3A5F] hover:bg-[#2C4A6E] text-white" 
+              className="w-32 h-12 bg-[#1E3A5F] hover:bg-[#2C4A6E] text-white text-base font-medium border-0" 
               disabled={isSaving} 
               data-testid="button-save-form"
             >

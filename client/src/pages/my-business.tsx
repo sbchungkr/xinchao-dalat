@@ -119,7 +119,7 @@ const initialFormData: BusinessFormData = {
   mainImage: "",
   galleryImages: [],
   services: [],
-  menuTitle: "메뉴",
+  menuTitle: "대표메뉴",
   menuItems: [{ name: "", price: "" }],
   phone: "",
   kakaoUrl: "",
