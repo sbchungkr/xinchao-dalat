@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List } from "lucide-react";
+import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useBusinessStatus } from "@/hooks/use-business-status";
+import { getBusinessStatus } from "@/lib/business-hours";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
@@ -266,6 +267,12 @@ export default function Places() {
   const [locationLoading, setLocationLoading] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
+  const [showOpenOnly, setShowOpenOnly] = useState(true);
+  const [showSearchModal, setShowSearchModal] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<Place[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [parsedSearchInfo, setParsedSearchInfo] = useState<string>("");
 
   // Fetch nearby businesses when in nearby mode
   const { data: nearbyData, isLoading: nearbyLoading, refetch: refetchNearby } = useQuery<{
@@ -281,6 +288,21 @@ export default function Places() {
     },
     enabled: nearbyMode && !!userLocation,
   });
+
+  // Filter nearby businesses by open status
+  const filteredNearbyBusinesses = useMemo(() => {
+    if (!nearbyData?.businesses) return [];
+    if (!showOpenOnly) return nearbyData.businesses;
+    
+    return nearbyData.businesses.filter((business: any) => {
+      if (!business.businessHours) return false;
+      const hours = typeof business.businessHours === 'string' 
+        ? JSON.parse(business.businessHours) 
+        : business.businessHours;
+      const status = getBusinessStatus(hours);
+      return status.status === 'open';
+    });
+  }, [nearbyData?.businesses, showOpenOnly]);
 
   // Request user location
   const requestLocation = () => {
@@ -1037,12 +1059,12 @@ export default function Places() {
           ) : nearbyMode ? (
             <>
               <Navigation className="w-5 h-5 mr-2" />
-              내 주변 300m ({nearbyData?.total || 0}곳)
+              내 주변 업소 ({filteredNearbyBusinesses.length}곳)
             </>
           ) : (
             <>
               <Navigation className="w-5 h-5 mr-2" />
-              내 주변 300m 업소 보기
+              내 주변 업소보기
             </>
           )}
         </Button>
@@ -1067,10 +1089,24 @@ export default function Places() {
         {nearbyMode && (
           <div className="mb-4">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
-                <Navigation className="w-5 h-5" style={{ color: primaryColor }} />
-                내 주변 300m 업소
-              </h2>
+              <div className="flex items-center gap-3">
+                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
+                  <Navigation className="w-5 h-5" style={{ color: primaryColor }} />
+                  내 주변 업소
+                </h2>
+                <button
+                  onClick={() => setShowOpenOnly(!showOpenOnly)}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
+                    showOpenOnly
+                      ? "bg-green-500 text-white"
+                      : "bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400"
+                  }`}
+                  data-testid="toggle-open-only"
+                >
+                  <Clock className="w-3.5 h-3.5" />
+                  영업중만
+                </button>
+              </div>
               <div className="flex items-center gap-2">
                 <div className="flex bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
                   <Button
@@ -1107,7 +1143,7 @@ export default function Places() {
               <div className="flex items-center justify-center py-12">
                 <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
               </div>
-            ) : nearbyData?.businesses && nearbyData.businesses.length > 0 ? (
+            ) : filteredNearbyBusinesses.length > 0 ? (
               <>
                 {viewMode === "map" && userLocation && (
                   <div className="rounded-xl overflow-hidden shadow-lg mb-4" style={{ height: "400px" }}>
@@ -1131,7 +1167,7 @@ export default function Places() {
                         </Popup>
                       </Marker>
                       
-                      {nearbyData.businesses.map((business: any) => (
+                      {filteredNearbyBusinesses.map((business: any) => (
                         business.latitude && business.longitude && (
                           <Marker
                             key={business.id}
@@ -1236,7 +1272,7 @@ export default function Places() {
                 {/* Group businesses by category */}
                 {(() => {
                   // Group by categoryId
-                  const grouped = nearbyData.businesses.reduce((acc: Record<string, any[]>, business: any) => {
+                  const grouped = filteredNearbyBusinesses.reduce((acc: Record<string, any[]>, business: any) => {
                     const catId = business.categoryId?.replace("vn-", "") || "other";
                     if (!acc[catId]) acc[catId] = [];
                     acc[catId].push(business);
@@ -1335,7 +1371,7 @@ export default function Places() {
               <div className="text-center py-12">
                 <Navigation className="w-12 h-12 mx-auto text-gray-300 dark:text-gray-600 mb-3" />
                 <p className="text-[#666666] dark:text-[#94A3B8]">
-                  주변 300m 내에 등록된 업소가 없습니다.
+                  주변에 등록된 업소가 없습니다.
                 </p>
                 <p className="text-sm text-[#94A3B8] dark:text-[#666666] mt-1">
                   다른 위치에서 다시 시도해보세요.
