@@ -215,22 +215,30 @@ export async function getCurrentUser(req: AuthenticatedRequest, res: Response): 
   });
 }
 
+// Helper function to get base URL for OAuth redirects
+function getBaseUrl(): string {
+  // Priority: APP_URL > REPLIT_DEV_DOMAIN > localhost
+  if (process.env.APP_URL) {
+    return process.env.APP_URL.replace(/\/$/, ''); // Remove trailing slash
+  }
+  if (process.env.REPLIT_DEV_DOMAIN) {
+    return `https://${process.env.REPLIT_DEV_DOMAIN}`;
+  }
+  return "http://localhost:5000";
+}
+
 // Google OAuth configuration
 export const GOOGLE_CONFIG = {
   clientId: process.env.GOOGLE_CLIENT_ID || "",
   clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
-  redirectUri: process.env.REPLIT_DEV_DOMAIN 
-    ? `https://${process.env.REPLIT_DEV_DOMAIN}/api/auth/google/callback`
-    : "http://localhost:5000/api/auth/google/callback",
+  redirectUri: `${getBaseUrl()}/api/auth/google/callback`,
 };
 
 // Kakao OAuth configuration (placeholder for future)
 export const KAKAO_CONFIG = {
   clientId: process.env.KAKAO_CLIENT_ID || "",
   clientSecret: process.env.KAKAO_CLIENT_SECRET || "",
-  redirectUri: process.env.REPLIT_DEV_DOMAIN
-    ? `https://${process.env.REPLIT_DEV_DOMAIN}/api/auth/kakao/callback`
-    : "http://localhost:5000/api/auth/kakao/callback",
+  redirectUri: `${getBaseUrl()}/api/auth/kakao/callback`,
 };
 
 // OAuth state management for CSRF protection
