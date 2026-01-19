@@ -3155,6 +3155,19 @@ export async function registerRoutes(
           
           // Open now check
           if (openNow === 'true') {
+            // Check emergency closure first
+            if (hours.emergencyClosure) return false;
+            
+            // Check weekday/weekend hours
+            const dayOfWeek = new Date().getDay();
+            const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+            const hoursStr = isWeekend ? (hours.weekend || hours.weekday || '') : (hours.weekday || '');
+            
+            // Check for 24-hour operation first - these are always open
+            const is24 = hoursStr.includes('24시간') || 
+              hoursStr.includes('00:00-24:00') || hoursStr.includes('00:00~24:00');
+            if (is24) return true; // 24-hour businesses are always available
+            
             // Get current Vietnam time
             const now = new Date();
             const vnTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
@@ -3162,24 +3175,18 @@ export async function registerRoutes(
             const currentMinutes = vnTime.getMinutes();
             const currentTotalMinutes = currentHour * 60 + currentMinutes;
             
-            // Check emergency closure
-            if (hours.emergencyClosure) return false;
-            
-            // Check weekday/weekend hours
-            const dayOfWeek = vnTime.getDay();
-            const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-            const hoursStr = isWeekend ? (hours.weekend || hours.weekday || '') : (hours.weekday || '');
-            
             const timeMatch = hoursStr.match(/(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})/);
             if (timeMatch) {
               const openMinutes = parseInt(timeMatch[1], 10) * 60 + parseInt(timeMatch[2], 10);
               const closeMinutes = parseInt(timeMatch[3], 10) * 60 + parseInt(timeMatch[4], 10);
               
-              // Handle overnight hours
-              if (closeMinutes > openMinutes) {
-                if (currentTotalMinutes < openMinutes || currentTotalMinutes >= closeMinutes) return false;
-              } else {
+              // Handle overnight hours (e.g., 18:00-02:00)
+              if (closeMinutes <= openMinutes) {
+                // Overnight: open from openMinutes until midnight, OR from midnight until closeMinutes
                 if (currentTotalMinutes < openMinutes && currentTotalMinutes >= closeMinutes) return false;
+              } else {
+                // Normal hours: must be within open-close range
+                if (currentTotalMinutes < openMinutes || currentTotalMinutes >= closeMinutes) return false;
               }
               
               // Check break time

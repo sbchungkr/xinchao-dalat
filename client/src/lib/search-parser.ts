@@ -54,7 +54,7 @@ const TIME_PATTERNS = {
   closeAt: /(?:새벽|밤|저녁|오후)?\s*(\d{1,2})시(?:\s*반)?(?:까지|까지\s*영업)/,
   
   // 현재 영업중
-  openNow: /지금\s*영업|현재\s*영업|영업\s*중인/,
+  openNow: /지금\s*영업|현재\s*영업|영업\s*중인|영업중인|지금\s*오픈|현재\s*오픈|오픈\s*중인|열려\s*있는/,
 };
 
 // Time period mappings
