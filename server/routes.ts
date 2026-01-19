@@ -3135,21 +3135,44 @@ export async function registerRoutes(
             if (openMinutes > targetMinutes) return false;
           }
           
-          // Closing time check
+          // Closing time check - find businesses open until at least the specified time
+          // "새벽 2시까지" = businesses that stay open until 2AM or later (overnight businesses)
           if (closeAt) {
-            const targetHour = parseInt((closeAt as string).split(':')[0], 10);
+            const [targetHourStr, targetMinStr] = (closeAt as string).split(':');
+            const targetHour = parseInt(targetHourStr, 10);
+            const targetMinutes = targetHour * 60 + parseInt(targetMinStr || '0', 10);
+            
             const weekday = hours.weekday || '';
-            const timeMatch = weekday.match(/(\d{1,2}:\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})/);
-            if (timeMatch) {
-              const closeHour = parseInt(timeMatch[2], 10);
-              // Handle overnight hours
-              if (closeHour < 12 && targetHour < 12) {
-                if (closeHour < targetHour) return false;
-              } else if (closeHour >= targetHour) {
-                // Normal hours
-              } else {
-                return false;
+            const weekend = hours.weekend || '';
+            const hoursStr = weekday || weekend;
+            
+            // Check for 24-hour operation first - these always match
+            const is24 = hoursStr.includes('24시간') || 
+              hoursStr.includes('00:00-24:00') || hoursStr.includes('00:00~24:00');
+            if (is24) return true;
+            
+            // Parse business hours (e.g., "18:00-02:00" or "10:00~21:00")
+            const timeMatch = hoursStr.match(/(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})/);
+            if (!timeMatch) return false;
+            
+            const openHour = parseInt(timeMatch[1], 10);
+            const closeHour = parseInt(timeMatch[3], 10);
+            const closeMinutesVal = closeHour * 60 + parseInt(timeMatch[4], 10);
+            
+            // If target is early morning (0-6), we're looking for overnight businesses
+            if (targetHour < 7) {
+              // Overnight business: closes after midnight (closeHour < openHour)
+              // e.g., 18:00-02:00 means closeHour=2, openHour=18
+              if (closeHour < openHour) {
+                // This is an overnight business, check if it closes at or after target time
+                if (closeMinutesVal >= targetMinutes) return true;
               }
+              // Also include 24-hour or businesses that close very late
+              return false;
+            } else {
+              // Normal hours: business must close at or after target time
+              if (closeMinutesVal >= targetMinutes) return true;
+              return false;
             }
           }
           
