@@ -158,7 +158,7 @@ export default function MyBusiness() {
     queryKey: ["/api/my-businesses"],
   });
 
-  const { data: user } = useQuery<{ id: string; role: string }>({
+  const { data: user, isLoading: isUserLoading } = useQuery<{ id: string; role: string }>({
     queryKey: ["/api/auth/me"],
   });
 
@@ -308,6 +308,15 @@ export default function MyBusiness() {
         isEditing={isEditing}
         isSaving={createMutation.isPending || updateMutation.isPending}
       />
+    );
+  }
+
+  // 유저 로딩 중에는 아무것도 표시하지 않음 (깜박임 방지)
+  if (isUserLoading) {
+    return (
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A]">
+        <PageHeader title="내 업소 관리" />
+      </div>
     );
   }
 
