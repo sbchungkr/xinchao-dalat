@@ -420,6 +420,7 @@ export async function registerRoutes(
           providerType: u.providerType,
           role: u.role,
           tier: u.tier,
+          subscriptionPlan: u.subscriptionPlan,
           status: u.status,
           lastLoginAt: u.lastLoginAt,
           createdAt: u.createdAt,
