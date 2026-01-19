@@ -273,20 +273,6 @@ export default function Login() {
                   </div>
                 )}
 
-                {mode === "register" && (
-                  <div className="relative">
-                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
-                    <Input
-                      type="text"
-                      placeholder="닉네임 (선택)"
-                      value={displayName}
-                      onChange={(e) => setDisplayName(e.target.value)}
-                      className="pl-10 h-11 rounded-xl"
-                      data-testid="input-displayname"
-                    />
-                  </div>
-                )}
-                
                 {mode !== "findId" && (
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
