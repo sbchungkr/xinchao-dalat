@@ -81,20 +81,14 @@ export default function PremiumRequired() {
         </div>
 
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 mb-6 shadow-sm">
-          <h3 className="font-bold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+          <h3 className="font-bold text-base text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
             <Crown className="w-4 h-4" style={{ color: primaryColor }} />
             프리미엄 혜택
           </h3>
           
-          <div className="space-y-1.5">
+          <div className="space-y-0.5">
             {premiumBenefits.map((benefit, index) => (
-              <div key={index} className="flex items-center gap-2">
-                <div 
-                  className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0"
-                  style={{ backgroundColor: `${primaryColor}15` }}
-                >
-                  <benefit.icon className="w-3 h-3" style={{ color: primaryColor }} />
-                </div>
+              <div key={index} className="flex items-center">
                 <span className="text-sm text-[#333333] dark:text-[#CCCCCC]">{benefit.text}</span>
               </div>
             ))}
