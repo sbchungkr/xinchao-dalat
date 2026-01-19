@@ -395,28 +395,30 @@ export default function BusinessDetail() {
 
       <div className="fixed bottom-16 left-0 right-0 p-4 bg-white dark:bg-[#1A1A1A] border-t border-[#E0E0E0] dark:border-[#333] z-40">
         <div className="flex gap-2 max-w-lg mx-auto">
-          {business.mapUrl && (
-            <button
-              onClick={openMap}
-              className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-white font-semibold"
-              style={{ backgroundColor: primaryColor }}
-              data-testid="button-map"
-            >
-              <MapPin className="w-5 h-5" />
-              지도 보기
-            </button>
-          )}
-          {business.kakaoUrl && (
-            <button
-              onClick={openKakao}
-              className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-white font-semibold"
-              style={{ backgroundColor: "#FEE500", color: "#1A1A1A" }}
-              data-testid="button-kakao"
-            >
-              <MessageSquare className="w-5 h-5" />
-              카카오톡
-            </button>
-          )}
+          <button
+            onClick={business.mapUrl ? openMap : undefined}
+            className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-semibold ${
+              business.mapUrl ? 'text-white' : 'text-[#999999] bg-[#E5E5E5] dark:bg-[#333] cursor-not-allowed'
+            }`}
+            style={business.mapUrl ? { backgroundColor: primaryColor } : undefined}
+            disabled={!business.mapUrl}
+            data-testid="button-map"
+          >
+            <MapPin className="w-5 h-5" />
+            지도 보기
+          </button>
+          <button
+            onClick={business.kakaoUrl ? openKakao : undefined}
+            className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-semibold ${
+              business.kakaoUrl ? '' : 'text-[#999999] bg-[#E5E5E5] dark:bg-[#333] cursor-not-allowed'
+            }`}
+            style={business.kakaoUrl ? { backgroundColor: "#FEE500", color: "#1A1A1A" } : undefined}
+            disabled={!business.kakaoUrl}
+            data-testid="button-kakao"
+          >
+            <MessageSquare className="w-5 h-5" />
+            카카오톡
+          </button>
         </div>
       </div>
 
