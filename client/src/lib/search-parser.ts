@@ -5,6 +5,7 @@ export interface ParsedSearchQuery {
   categories: string[];
   services: string[];
   menuKeywords: string[];
+  freeTextSearch?: string; // 자유 텍스트 검색 (메뉴, 서비스, 업소명에서 검색)
   openAt?: string; // HH:MM format
   closeAt?: string; // HH:MM format
   open24?: boolean;
@@ -193,6 +194,9 @@ function buildDescription(result: ParsedSearchQuery): string {
   if (result.openNow) {
     parts.push('현재 영업중');
   }
+  if (result.freeTextSearch) {
+    parts.push(`검색어: "${result.freeTextSearch}"`);
+  }
   
   if (parts.length === 0) {
     return '검색 조건을 인식하지 못했습니다. 다른 표현으로 시도해주세요.';
@@ -250,6 +254,31 @@ export function parseSearchQuery(query: string): ParsedSearchQuery {
   
   // 7. Extract menu keywords
   result.menuKeywords = extractMenuKeywords(query);
+  
+  // 8. Extract free text search terms (for searching menu/service/name directly)
+  // Remove time expressions and category keywords to get pure search terms
+  let freeText = query;
+  // Remove time-related patterns
+  freeText = freeText.replace(TIME_PATTERNS.open24, '');
+  freeText = freeText.replace(TIME_PATTERNS.openAt, '');
+  freeText = freeText.replace(TIME_PATTERNS.closeAt, '');
+  freeText = freeText.replace(TIME_PATTERNS.openNow, '');
+  freeText = freeText.replace(TIME_PATTERNS.breakfast, '');
+  freeText = freeText.replace(/새벽|아침|오전|낮|오후|저녁|밤/g, '');
+  freeText = freeText.replace(/\d+시(?:\s*반)?/g, '');
+  // Remove category keywords
+  for (const keywords of Object.values(CATEGORY_MAPPINGS)) {
+    for (const kw of keywords) {
+      freeText = freeText.replace(new RegExp(kw, 'gi'), '');
+    }
+  }
+  // Remove common filler words
+  freeText = freeText.replace(/가능한|영업하는|문여는|문연|파는|있는|알려줘|찾아줘|추천해줘|해주세요/g, '');
+  freeText = freeText.trim();
+  
+  if (freeText.length >= 2) {
+    result.freeTextSearch = freeText;
+  }
   
   // Build human-readable description
   result.parsedDescription = buildDescription(result);

@@ -85,6 +85,7 @@ function SearchModal({
       if (parsed.categories.length > 0) params.append('categories', parsed.categories.join(','));
       if (parsed.services.length > 0) params.append('services', parsed.services.join(','));
       if (parsed.menuKeywords.length > 0) params.append('menuKeywords', parsed.menuKeywords.join(','));
+      if (parsed.freeTextSearch) params.append('freeTextSearch', parsed.freeTextSearch);
       if (parsed.open24) params.append('open24', 'true');
       if (parsed.openAt) params.append('openAt', parsed.openAt);
       if (parsed.closeAt) params.append('closeAt', parsed.closeAt);

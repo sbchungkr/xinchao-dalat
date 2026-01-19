@@ -3034,6 +3034,7 @@ export async function registerRoutes(
         categories,
         services,
         menuKeywords,
+        freeTextSearch,
         openAt,
         closeAt,
         open24,
@@ -3089,6 +3090,42 @@ export async function registerRoutes(
               menu.name?.toLowerCase().includes(kw.toLowerCase())
             )
           );
+        });
+      }
+      
+      // Free text search - search in business name, menu names, and service tags
+      if (freeTextSearch) {
+        const searchTerm = (freeTextSearch as string).toLowerCase();
+        filtered = filtered.filter(b => {
+          // Search in business name
+          if (b.name?.toLowerCase().includes(searchTerm)) return true;
+          
+          // Search in menu items
+          if (b.menus) {
+            const menus = typeof b.menus === 'string' ? JSON.parse(b.menus) : b.menus;
+            if (Array.isArray(menus)) {
+              const found = menus.some((menu: any) => 
+                menu.name?.toLowerCase().includes(searchTerm)
+              );
+              if (found) return true;
+            }
+          }
+          
+          // Search in services/tags
+          if (b.services) {
+            const services = typeof b.services === 'string' ? JSON.parse(b.services) : b.services;
+            if (Array.isArray(services)) {
+              const found = services.some((service: string) => 
+                service.toLowerCase().includes(searchTerm)
+              );
+              if (found) return true;
+            }
+          }
+          
+          // Search in description
+          if (b.description?.toLowerCase().includes(searchTerm)) return true;
+          
+          return false;
         });
       }
       
