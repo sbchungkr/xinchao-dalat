@@ -611,15 +611,6 @@ export default function AdminPremiumContent() {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">프리미엄 콘텐츠 관리</h1>
-            <p className="text-[#64748B] dark:text-[#94A3B8] mt-1">
-              다낭 가이드 기본 정보를 편집합니다 (한달살기 가이드, 여행코스, 한식당, 의사소통 카드 등)
-            </p>
-          </div>
-        </div>
-
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as ContentTab)}>
           <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="categories" data-testid="tab-categories">

@@ -653,14 +653,6 @@ export default function BusinessApprovals() {
   return (
     <AdminLayout>
       <div className="space-y-4">
-        {/* Title section - moved down for mobile menu button */}
-        <div className="pt-10 sm:pt-0">
-          <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">업소 관리</h1>
-          <p className="text-[#64748B] dark:text-[#94A3B8] mt-1">
-            총 {allBusinesses.length}개 업소
-          </p>
-        </div>
-
         {/* Origin tabs with flags */}
         <div className="flex bg-[#E8E8E8] dark:bg-[#1E293B] rounded-xl p-1">
           <button

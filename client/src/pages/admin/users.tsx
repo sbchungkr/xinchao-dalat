@@ -205,15 +205,6 @@ export default function AdminUsers() {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">사용자 관리</h1>
-            <p className="text-[#64748B] dark:text-[#94A3B8] mt-1">
-              총 {total}명의 사용자
-            </p>
-          </div>
-        </div>
-
         <Card className="p-4 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="relative flex-1">

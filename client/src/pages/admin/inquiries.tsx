@@ -243,13 +243,6 @@ export default function AdminInquiries() {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">문의 관리</h1>
-          <p className="text-sm text-[#64748B] mt-1">
-            사용자 문의를 확인하고 답변을 등록하세요
-          </p>
-        </div>
-
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
             <div className="flex items-center gap-3">

@@ -141,13 +141,7 @@ export default function AdminDashboard() {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">대시보드</h1>
-            <p className="text-[#64748B] dark:text-[#94A3B8] mt-1">
-              XinChao DaNang 통계를 한눈에 확인하세요
-            </p>
-          </div>
+        <div className="flex items-center justify-end">
           <div className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1E293B] rounded-xl">
             <Calendar className="w-4 h-4 text-[#64748B]" />
             <span className="text-sm text-[#64748B]">

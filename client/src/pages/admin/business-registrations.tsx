@@ -375,15 +375,6 @@ export default function BusinessRegistrations() {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">입점 관리</h1>
-            <p className="text-[#64748B] dark:text-[#94A3B8] mt-1">
-              입점 신청을 승인하거나 거절할 수 있습니다.
-            </p>
-          </div>
-        </div>
-
         <div className="relative max-w-md">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" />
           <Input

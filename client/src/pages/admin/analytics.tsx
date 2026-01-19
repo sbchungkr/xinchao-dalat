@@ -196,31 +196,23 @@ export default function AnalyticsPage() {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">분석 리포트</h1>
-            <p className="text-[#64748B] dark:text-[#94A3B8] mt-1">
-              방문자 통계와 사용자 행동을 분석합니다
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <Select value={dateRange} onValueChange={setDateRange}>
-              <SelectTrigger className="w-[140px]" data-testid="select-date-range">
-                <Calendar className="w-4 h-4 mr-2" />
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="1d">오늘</SelectItem>
-                <SelectItem value="7d">최근 7일</SelectItem>
-                <SelectItem value="30d">최근 30일</SelectItem>
-                <SelectItem value="90d">최근 90일</SelectItem>
-              </SelectContent>
-            </Select>
-            <Button variant="outline" className="gap-2" data-testid="button-export">
-              <Download className="w-4 h-4" />
-              내보내기
-            </Button>
-          </div>
+        <div className="flex items-center justify-end gap-3">
+          <Select value={dateRange} onValueChange={setDateRange}>
+            <SelectTrigger className="w-[140px]" data-testid="select-date-range">
+              <Calendar className="w-4 h-4 mr-2" />
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="1d">오늘</SelectItem>
+              <SelectItem value="7d">최근 7일</SelectItem>
+              <SelectItem value="30d">최근 30일</SelectItem>
+              <SelectItem value="90d">최근 90일</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button variant="outline" className="gap-2" data-testid="button-export">
+            <Download className="w-4 h-4" />
+            내보내기
+          </Button>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">

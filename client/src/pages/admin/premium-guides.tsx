@@ -292,13 +292,7 @@ export default function AdminPremiumGuides() {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold" data-testid="text-page-title">프리미엄 가이드</h1>
-            <p className="text-muted-foreground" data-testid="text-page-description">
-              월간 다낭, 여행 코스, 드라이브 루트 등 프리미엄 콘텐츠를 관리합니다.
-            </p>
-          </div>
+        <div className="flex items-center justify-end">
           <Button onClick={handleCreate} data-testid="button-create-guide">
             <Plus className="mr-2 h-4 w-4" />
             새 가이드 추가

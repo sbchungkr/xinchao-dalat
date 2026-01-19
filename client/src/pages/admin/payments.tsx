@@ -317,13 +317,6 @@ export default function PaymentsPage() {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">결제 및 구독 관리</h1>
-          <p className="text-[#64748B] dark:text-[#94A3B8] mt-1">
-            멤버십 결제 내역과 구독 상태를 관리합니다
-          </p>
-        </div>
-
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
           <StatCard
             title="총 매출"
