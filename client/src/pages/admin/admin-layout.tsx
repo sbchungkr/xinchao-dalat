@@ -95,6 +95,11 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       >
         <div className="h-full flex flex-col">
           <div className="p-3 border-b border-[#E2E8F0] dark:border-[#334155] text-center">
+            <img 
+              src="/attached_assets/XinChaoDaNang_1768821167428.png" 
+              alt="XinChao DaNang Logo" 
+              className="w-16 h-16 mx-auto mb-2 rounded-lg object-contain"
+            />
             <h1 className="text-lg font-bold text-[#0F172A] dark:text-white">
               XinChao DaNang
             </h1>

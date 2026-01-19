@@ -63,9 +63,9 @@ const roleOptions = [
 
 const tierOptions = [
   { value: "guest", label: "게스트", color: "bg-gray-100 text-gray-700" },
-  { value: "free", label: "무료", color: "bg-blue-100 text-blue-700" },
-  { value: "business", label: "Business", color: "bg-indigo-100 text-indigo-700" },
-  { value: "premium", label: "프리미엄", color: "bg-yellow-100 text-yellow-700" },
+  { value: "free", label: "일반회원", color: "bg-gray-100 text-gray-700" },
+  { value: "business", label: "비즈니스", color: "bg-[#1E3A5F]/10 text-[#1E3A5F]" },
+  { value: "premium", label: "프리미엄", color: "bg-amber-100 text-amber-700" },
 ];
 
 function getRoleBadge(role: string) {
@@ -280,7 +280,7 @@ export default function AdminUsers() {
                           className="border-b border-[#E2E8F0] dark:border-[#334155] last:border-0 hover:bg-[#F8FAFC] dark:hover:bg-[#0F172A]/50 transition-colors"
                           data-testid={`row-user-${user.id}`}
                         >
-                          <td className="px-6 py-3">
+                          <td className="px-6 py-1.5">
                             <div className="flex items-center gap-3">
                               <div className="w-9 h-9 rounded-full bg-[#E2E8F0] dark:bg-[#334155] flex items-center justify-center overflow-hidden">
                                 {user.profileImage ? (

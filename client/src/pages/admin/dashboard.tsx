@@ -7,9 +7,14 @@ import {
   Banknote,
   TrendingUp,
   TrendingDown,
-  Calendar
+  Calendar,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useState } from "react";
 import {
   AreaChart,
   Area,
@@ -137,17 +142,124 @@ export default function AdminDashboard() {
   const weeklyData = data?.weeklyVisitors || [];
   const distribution = data?.countryDistribution || [];
   const activities = data?.recentActivity || [];
+  
+  const [selectedDate, setSelectedDate] = useState(new Date());
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [calendarMonth, setCalendarMonth] = useState(new Date());
+  
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  
+  const getDaysInMonth = (date: Date) => {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const firstDay = new Date(year, month, 1);
+    const lastDay = new Date(year, month + 1, 0);
+    const days = [];
+    
+    for (let i = 0; i < firstDay.getDay(); i++) {
+      days.push(null);
+    }
+    
+    for (let i = 1; i <= lastDay.getDate(); i++) {
+      days.push(new Date(year, month, i));
+    }
+    
+    return days;
+  };
+  
+  const isToday = (date: Date | null) => {
+    if (!date) return false;
+    return date.getTime() === today.getTime();
+  };
+  
+  const isSelected = (date: Date | null) => {
+    if (!date) return false;
+    const selected = new Date(selectedDate);
+    selected.setHours(0, 0, 0, 0);
+    return date.getTime() === selected.getTime();
+  };
 
   return (
     <AdminLayout>
-      <div className="space-y-6">
-        <div className="flex items-center justify-end">
-          <div className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1E293B] rounded-xl">
-            <Calendar className="w-4 h-4 text-[#64748B]" />
-            <span className="text-sm text-[#64748B]">
-              {new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })}
-            </span>
-          </div>
+      <div className="space-y-4">
+        <div className="flex items-center justify-end mb-2">
+          <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
+            <PopoverTrigger asChild>
+              <Button 
+                variant="outline" 
+                className="px-5 py-3 h-auto bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155] hover:bg-[#F8FAFC] dark:hover:bg-[#334155]"
+                data-testid="button-date-picker"
+              >
+                <Calendar className="w-5 h-5 text-[#64748B] mr-2" />
+                <span className="text-base text-[#0F172A] dark:text-white font-medium">
+                  {selectedDate.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })}
+                </span>
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-80 p-4" align="end">
+              <div className="flex items-center justify-between mb-4">
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1))}
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </Button>
+                <span className="font-semibold text-[#0F172A] dark:text-white">
+                  {calendarMonth.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long' })}
+                </span>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1))}
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </Button>
+              </div>
+              <div className="grid grid-cols-7 gap-1 text-center text-xs text-[#64748B] mb-2">
+                {['일', '월', '화', '수', '목', '금', '토'].map(day => (
+                  <div key={day} className="py-1">{day}</div>
+                ))}
+              </div>
+              <div className="grid grid-cols-7 gap-1">
+                {getDaysInMonth(calendarMonth).map((date, idx) => (
+                  <button
+                    key={idx}
+                    disabled={!date}
+                    onClick={() => {
+                      if (date) {
+                        setSelectedDate(date);
+                        setCalendarOpen(false);
+                      }
+                    }}
+                    className={`
+                      h-8 w-8 rounded-md text-sm flex items-center justify-center transition-colors
+                      ${!date ? 'invisible' : ''}
+                      ${isToday(date) ? 'ring-2 ring-red-500' : ''}
+                      ${isSelected(date) ? 'bg-[#1E3A5F] text-white' : 'hover:bg-[#F1F5F9] dark:hover:bg-[#334155]'}
+                    `}
+                  >
+                    {date?.getDate()}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-3 pt-3 border-t border-[#E2E8F0] dark:border-[#334155]">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="w-full"
+                  onClick={() => {
+                    setSelectedDate(new Date());
+                    setCalendarMonth(new Date());
+                    setCalendarOpen(false);
+                  }}
+                >
+                  오늘로 이동
+                </Button>
+              </div>
+            </PopoverContent>
+          </Popover>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
@@ -189,7 +301,7 @@ export default function AdminDashboard() {
           />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
           <Card className="col-span-1 lg:col-span-2 p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
             <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white mb-4">트래픽 추이</h3>
             <div className="h-[280px]">
@@ -316,7 +428,7 @@ export default function AdminDashboard() {
           </Card>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           <Card className="p-6 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
             <div className="mb-6">
               <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">국가별 사용자 분포</h3>
