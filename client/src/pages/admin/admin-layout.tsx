@@ -156,10 +156,10 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             </div>
           </nav>
 
-          <div className="p-4 border-t border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B]/50">
+          <div className="p-4 lg:p-3 border-t border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B]/50">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 lg:w-11 lg:h-11 rounded-full bg-red-500 flex items-center justify-center text-white">
-                <Shield className="w-6 h-6" />
+              <div className="w-12 h-12 lg:w-10 lg:h-10 rounded-full bg-red-500 flex items-center justify-center text-white">
+                <Shield className="w-6 h-6 lg:w-5 lg:h-5" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-base font-bold text-[#0F172A] dark:text-white truncate">
