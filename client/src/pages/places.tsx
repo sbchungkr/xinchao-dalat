@@ -971,7 +971,7 @@ export default function Places() {
     return () => window.removeEventListener("storage", loadFavorites);
   }, [user?.id]);
 
-  const toggleFavorite = (e: React.MouseEvent, id: string, name: string, category: string) => {
+  const toggleFavorite = (e: React.MouseEvent, id: string, name: string, category: string, image?: string) => {
     e.preventDefault();
     e.stopPropagation();
     
@@ -993,7 +993,7 @@ export default function Places() {
         name, 
         type: "restaurant", 
         category,
-        image: SAMPLE_IMAGES[category] || SAMPLE_IMAGES["massage"]
+        image: image || SAMPLE_IMAGES[category] || SAMPLE_IMAGES["massage"]
       });
       setFavorites(prev => [...prev, id]);
     }
@@ -1132,7 +1132,7 @@ export default function Places() {
                 <ChevronLeft className="w-6 h-6 text-white" />
               </button>
               <button
-                onClick={(e) => toggleFavorite(e, place.id, place.name, place.category)}
+                onClick={(e) => toggleFavorite(e, place.id, place.name, place.category, place.mainImage || place.galleryImages?.[0] || place.images?.[0])}
                 className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
                 data-testid="button-favorite-detail"
               >
@@ -1723,7 +1723,7 @@ export default function Places() {
                         className="w-full h-full object-cover"
                       />
                       <button
-                        onClick={(e) => toggleFavorite(e, place.id, place.name, place.category)}
+                        onClick={(e) => toggleFavorite(e, place.id, place.name, place.category, place.mainImage || place.galleryImages?.[0] || place.images?.[0])}
                         className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center bg-black/50"
                         data-testid={`button-favorite-${place.id}`}
                       >
