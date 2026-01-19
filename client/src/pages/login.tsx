@@ -514,52 +514,54 @@ export default function Login() {
 
             {/* Benefits Card - Only show in login mode */}
             {mode === "login" && (
-              <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-lg p-5 mt-4">
-                <div className="flex items-center gap-3 mb-3">
-                  <div 
-                    className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
-                    style={{ backgroundColor: `${primaryColor}20` }}
-                  >
-                    <Crown className="w-5 h-5" style={{ color: primaryColor }} />
+              <>
+                <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-lg p-5 mt-4">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div 
+                      className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
+                      style={{ backgroundColor: `${primaryColor}20` }}
+                    >
+                      <Crown className="w-5 h-5" style={{ color: primaryColor }} />
+                    </div>
+                    <h4 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                      회원 혜택
+                    </h4>
                   </div>
-                  <h4 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                    회원 혜택
-                  </h4>
+                  <div className="text-sm text-[#666666] dark:text-[#BBBBBB] space-y-1 pl-0">
+                    <p>나만의 여행 리스트 저장</p>
+                    <p>프리미엄 정보 제공</p>
+                    <p>일정표 및 각종 소통카드 제공</p>
+                    <p>로컬사람들만 아는 시크릿 명소정보 제공</p>
+                    <p>커뮤니티 참여</p>
+                  </div>
                 </div>
-                <div className="text-sm text-[#666666] dark:text-[#BBBBBB] space-y-1 pl-0">
-                  <p>나만의 여행 리스트 저장</p>
-                  <p>프리미엄 정보 제공</p>
-                  <p>일정표 및 각종 소통카드 제공</p>
-                  <p>로컬사람들만 아는 시크릿 명소정보 제공</p>
-                  <p>커뮤니티 참여</p>
+
+                {/* Terms and Privacy - Below benefits card */}
+                <div className="text-center" style={{ marginTop: '5px' }}>
+                  <p className="text-xs text-[#333333] dark:text-[#CCCCCC]">
+                    로그인 시{" "}
+                    <button
+                      onClick={() => setLocation("/terms")}
+                      className="underline font-medium hover:text-[#000000] dark:hover:text-[#FFFFFF]"
+                      data-testid="link-terms"
+                    >
+                      이용약관
+                    </button>
+                    {" "}및{" "}
+                    <button
+                      onClick={() => setLocation("/privacy")}
+                      className="underline font-medium hover:text-[#000000] dark:hover:text-[#FFFFFF]"
+                      data-testid="link-privacy"
+                    >
+                      개인정보처리방침
+                    </button>
+                    에 동의하게 됩니다.
+                  </p>
                 </div>
-              </div>
+              </>
             )}
           </div>
         </div>
-      </div>
-
-      {/* Terms and Privacy - Above navigation bar */}
-      <div className="px-4 py-4 mb-16 text-center bg-[#F8F9FA] dark:bg-[#1A1A1A]">
-        <p className="text-xs text-[#333333] dark:text-[#CCCCCC]">
-          로그인 시{" "}
-          <button
-            onClick={() => setLocation("/terms")}
-            className="underline font-medium hover:text-[#000000] dark:hover:text-[#FFFFFF]"
-            data-testid="link-terms"
-          >
-            이용약관
-          </button>
-          {" "}및{" "}
-          <button
-            onClick={() => setLocation("/privacy")}
-            className="underline font-medium hover:text-[#000000] dark:hover:text-[#FFFFFF]"
-            data-testid="link-privacy"
-          >
-            개인정보처리방침
-          </button>
-          에 동의하게 됩니다.
-        </p>
       </div>
     </div>
   );
