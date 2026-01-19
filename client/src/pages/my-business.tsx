@@ -411,6 +411,16 @@ export default function MyBusiness() {
                 </div>
               </Card>
             ))}
+            
+            {/* 업소 추가 버튼 */}
+            <Button 
+              onClick={handleCreate} 
+              className="w-full bg-[#1E3A5F] hover:bg-[#2C4A6E] text-white border-0"
+              data-testid="button-add-business"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              업소 추가
+            </Button>
           </div>
         ) : (
           <Card className="p-8 text-center bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
