@@ -68,9 +68,9 @@ const roleOptions = [
 ];
 
 const tierOptions = [
-  { value: "free", label: "일반회원", color: "bg-gray-100 text-gray-700" },
-  { value: "business", label: "사업자회원", color: "bg-[#1E3A5F]/10 text-[#1E3A5F]" },
+  { value: "free", label: "일반", color: "bg-gray-100 text-gray-700" },
   { value: "premium", label: "프리미엄", color: "bg-amber-100 text-amber-700" },
+  { value: "business", label: "비즈니스", color: "bg-[#1E3A5F]/10 text-[#1E3A5F]" },
   { value: "admin", label: "관리자", color: "bg-red-100 text-red-700" },
 ];
 

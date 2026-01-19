@@ -95,31 +95,31 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         `}
       >
         <div className="h-full flex flex-col">
-          <div className="p-3 border-b border-[#E2E8F0] dark:border-[#334155] text-center bg-[#F8FAFC] dark:bg-[#1E293B]/50">
+          <div className="p-2 lg:py-1.5 border-b border-[#E2E8F0] dark:border-[#334155] text-center bg-[#F8FAFC] dark:bg-[#1E293B]/50">
             <img 
               src={logoIcon} 
               alt="XinChao DaNang Logo" 
-              className="w-16 h-16 mx-auto mb-1 rounded-xl object-cover"
+              className="w-14 h-14 lg:w-10 lg:h-10 mx-auto mb-0.5 rounded-xl object-cover"
             />
-            <h1 className="text-lg font-bold text-[#0F172A] dark:text-white">
+            <h1 className="text-base lg:text-sm font-bold text-[#0F172A] dark:text-white">
               XinChao DaNang
             </h1>
-            <p className="text-sm text-[#64748B]">관리자</p>
+            <p className="text-xs text-[#64748B]">관리자</p>
           </div>
 
-          <nav className="flex-1 p-2 space-y-2 lg:space-y-0.5 overflow-y-auto">
+          <nav className="flex-1 p-2 lg:p-1.5 space-y-2 lg:space-y-0 overflow-y-auto">
             <Link href="/">
               <div
                 onClick={closeSidebar}
-                className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium text-[#64748B] hover:bg-[#F1F5F9] dark:hover:bg-[#334155] hover:text-[#0F172A] dark:hover:text-white transition-all duration-200 cursor-pointer"
+                className="flex items-center gap-2 px-3 py-2.5 lg:py-1 rounded-lg text-base lg:text-xs font-medium text-[#64748B] hover:bg-[#F1F5F9] dark:hover:bg-[#334155] hover:text-[#0F172A] dark:hover:text-white transition-all duration-200 cursor-pointer"
                 data-testid="nav-back-to-app"
               >
-                <ArrowLeft className="w-5 h-5" />
+                <ArrowLeft className="w-5 h-5 lg:w-4 lg:h-4" />
                 <span>앱으로 돌아가기</span>
               </div>
             </Link>
             
-            <div className="my-2 border-t border-[#E2E8F0] dark:border-[#334155]" />
+            <div className="my-2 lg:my-1 border-t border-[#E2E8F0] dark:border-[#334155]" />
             
             {menuItems.map((item) => {
               const active = isActive(item.path, item.exact);
@@ -128,7 +128,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                   <div
                     onClick={closeSidebar}
                     className={`
-                      flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium
+                      flex items-center gap-2 px-3 py-2.5 lg:py-1 rounded-lg text-base lg:text-xs font-medium
                       transition-all duration-200 cursor-pointer
                       ${active 
                         ? 'bg-[#5B7AA2] text-white shadow-md shadow-[#5B7AA2]/25' 
@@ -137,35 +137,35 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                     `}
                     data-testid={`nav-${item.path.replace('/admin/', '').replace('/admin', 'dashboard')}`}
                   >
-                    <item.icon className="w-5 h-5" />
+                    <item.icon className="w-5 h-5 lg:w-3.5 lg:h-3.5" />
                     <span>{item.label}</span>
                   </div>
                 </Link>
               );
             })}
             
-            <div className="my-2 border-t border-[#E2E8F0] dark:border-[#334155]" />
+            <div className="my-2 lg:my-0.5 border-t border-[#E2E8F0] dark:border-[#334155]" />
             
             <div
               onClick={() => { closeSidebar(); logout(); }}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium text-[#64748B] hover:bg-[#F1F5F9] dark:hover:bg-[#334155] hover:text-[#0F172A] dark:hover:text-white transition-all duration-200 cursor-pointer"
+              className="flex items-center gap-2 px-3 py-2.5 lg:py-1 rounded-lg text-base lg:text-xs font-medium text-[#64748B] hover:bg-[#F1F5F9] dark:hover:bg-[#334155] hover:text-[#0F172A] dark:hover:text-white transition-all duration-200 cursor-pointer"
               data-testid="button-admin-logout"
             >
-              <LogOut className="w-5 h-5" />
+              <LogOut className="w-5 h-5 lg:w-3.5 lg:h-3.5" />
               <span>로그아웃</span>
             </div>
           </nav>
 
-          <div className="p-4 border-t border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B]/50">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-red-500 flex items-center justify-center text-white">
-                <Shield className="w-6 h-6" />
+          <div className="p-4 lg:p-2 border-t border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B]/50">
+            <div className="flex items-center gap-3 lg:gap-2">
+              <div className="w-12 h-12 lg:w-8 lg:h-8 rounded-full bg-red-500 flex items-center justify-center text-white">
+                <Shield className="w-6 h-6 lg:w-4 lg:h-4" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-base font-bold text-[#0F172A] dark:text-white truncate">
+                <p className="text-base lg:text-xs font-bold text-[#0F172A] dark:text-white truncate">
                   {user?.displayName || '관리자'}
                 </p>
-                <p className="text-sm text-[#64748B] truncate">
+                <p className="text-sm lg:text-xs text-[#64748B] truncate">
                   {user?.role === 'admin' ? '씬짜오 다낭 관리자' : '씬짜오 다낭 부관리자'}
                 </p>
               </div>
