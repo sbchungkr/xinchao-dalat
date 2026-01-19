@@ -2,8 +2,10 @@ import { useState, useEffect } from "react";
 import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { useAuth } from "@/hooks/use-auth";
 import { useSearch, useLocation, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
+import PremiumRequired from "./premium-required";
 import * as LucideIcons from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
@@ -123,6 +125,7 @@ interface PremiumData {
 
 export default function Premium() {
   const { primaryColor } = useTheme();
+  const { isAuthenticated, isPremium, isLoading: authLoading } = useAuth();
   const searchString = useSearch();
   const [, navigate] = useLocation();
   const [selectedFilter, setSelectedFilter] = useState("all");
@@ -136,10 +139,12 @@ export default function Premium() {
 
   const { data: premiumData, isLoading } = useQuery<PremiumData>({
     queryKey: ["/api/premium/data"],
+    enabled: isAuthenticated && isPremium,
   });
 
   const { data: guidesData } = useQuery<GuidesResponse>({
     queryKey: ["/api/premium-guides"],
+    enabled: isAuthenticated && isPremium,
   });
 
   useEffect(() => {
@@ -212,6 +217,18 @@ export default function Premium() {
       setFavorites(premiumIds);
     }
   }, []);
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2" style={{ borderColor: primaryColor }} />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated || !isPremium) {
+    return <PremiumRequired />;
+  }
 
   const toggleFavorite = (categoryId: string, categoryTitle: string, linkType?: string) => {
     const saved = localStorage.getItem("savedItems");

@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useTheme } from "@/components/theme-provider";
+import { useAuth } from "@/hooks/use-auth";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { 
   Briefcase, 
@@ -31,6 +32,7 @@ import {
   MessagesSquare
 } from "lucide-react";
 import type { BusinessInquiry } from "@shared/schema";
+import LoginRequired from "./login-required";
 
 const BUSINESS_TITLE_OPTIONS = [
   { value: "업체등록 신청", label: "업체등록 신청" },
@@ -59,23 +61,23 @@ interface InquiryThread {
 export default function BusinessInquiryPage() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
+  const { isAuthenticated, isLoading: authLoading } = useAuth();
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [showMyInquiries, setShowMyInquiries] = useState(false);
   const [expandedThread, setExpandedThread] = useState<string | null>(null);
   const [replyToThread, setReplyToThread] = useState<string | null>(null);
-  
   const [formData, setFormData] = useState({
     title: "",
     content: "",
     contactEmail: "",
     contactPhone: "",
   });
-
   const [replyContent, setReplyContent] = useState("");
 
   const { data: inquiries = [], isLoading } = useQuery<BusinessInquiry[]>({
     queryKey: ["/api/business-inquiries"],
+    enabled: isAuthenticated,
   });
 
   const threads = useMemo(() => {
@@ -121,6 +123,14 @@ export default function BusinessInquiryPage() {
     );
   }, [inquiries]);
 
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2" style={{ borderColor: primaryColor }} />
+      </div>
+    );
+  }
+
   const createMutation = useMutation({
     mutationFn: async (data: { category: string; title: string; content: string; contactEmail?: string; contactPhone?: string }) => {
       return apiRequest("POST", "/api/business-inquiries", data);
@@ -145,6 +155,15 @@ export default function BusinessInquiryPage() {
       });
     },
   });
+
+  if (!isAuthenticated) {
+    return (
+      <LoginRequired 
+        title="로그인이 필요합니다"
+        message="비즈니스 문의 기능을 이용하려면 로그인이 필요합니다."
+      />
+    );
+  }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

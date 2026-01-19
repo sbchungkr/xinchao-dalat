@@ -8,7 +8,9 @@ import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
 import { useLocation } from "wouter";
+import LoginRequired from "./login-required";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
@@ -194,10 +196,10 @@ const getTipItemInfo = (id: string): { title: string } | null => {
 export default function MyList() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
+  const { isAuthenticated, isLoading: authLoading } = useAuth();
   const [, setLocation] = useLocation();
   const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
   const [memos, setMemos] = useState<Record<string, string>>({});
-  // Map tab removed per user request
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isAddInfoDialogOpen, setIsAddInfoDialogOpen] = useState(false);
   const [newPlace, setNewPlace] = useState({
@@ -230,12 +232,6 @@ export default function MyList() {
     }
   }, []);
 
-  const updateMemo = (category: string, value: string) => {
-    const updated = { ...memos, [category]: value };
-    setMemos(updated);
-    localStorage.setItem("categoryMemos", JSON.stringify(updated));
-  };
-
   useEffect(() => {
     const saved = localStorage.getItem("savedItems");
     if (saved) {
@@ -264,6 +260,29 @@ export default function MyList() {
       setSavedItems(filtered);
     }
   }, []);
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2" style={{ borderColor: primaryColor }} />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <LoginRequired 
+        title="로그인이 필요합니다"
+        message="내 리스트 기능을 이용하려면 로그인이 필요합니다."
+      />
+    );
+  }
+
+  const updateMemo = (category: string, value: string) => {
+    const updated = { ...memos, [category]: value };
+    setMemos(updated);
+    localStorage.setItem("categoryMemos", JSON.stringify(updated));
+  };
 
   const removeItem = (id: string, type: ItemType) => {
     const updated = savedItems.filter(item => !(item.id === id && item.type === type));
