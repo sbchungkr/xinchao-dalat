@@ -155,11 +155,11 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                 <p className="text-muted-foreground mb-4">로그인이 필요합니다</p>
                 <Button 
                   onClick={() => handleMenuItemClick('/login')}
-                  className="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 border-0"
+                  className="w-full bg-gray-400 hover:bg-gray-500 text-white border-0"
                   variant="ghost"
                   data-testid="button-slide-login"
                 >
-                  <LogIn className="w-4 h-4 mr-2" />
+                  <LogIn className="w-4 h-4 mr-1" />
                   로그인 / 회원가입
                 </Button>
               </div>
