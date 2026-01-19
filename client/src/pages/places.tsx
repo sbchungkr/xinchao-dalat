@@ -702,7 +702,7 @@ export default function Places() {
 
                 {place.galleryImages && place.galleryImages.length > 0 && (
                   <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-hide">
-                    {place.galleryImages.slice(0, 4).map((img, idx) => (
+                    {place.galleryImages.map((img, idx) => (
                       <button
                         key={idx}
                         onClick={() => {
@@ -839,18 +839,18 @@ export default function Places() {
                     위치 및 연락처
                   </h3>
                   <div className="space-y-1">
-                    <div className="flex items-start gap-3 py-2">
-                      <MapPin className="w-4 h-4 text-[#999999] mt-0.5 shrink-0" />
+                    <div className="flex items-center gap-3 py-2">
+                      <MapPin className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                       <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">{place.address || "주소 정보 없음"}</span>
                     </div>
                     
                     <div className="flex items-center gap-3 py-2">
-                      <Clock className="w-4 h-4 text-[#999999] shrink-0" />
+                      <Clock className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                       <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.hours || "영업시간 정보 없음"}</span>
                     </div>
                     
                     <div className="flex items-center gap-3 py-2">
-                      <Phone className="w-4 h-4 text-[#999999] shrink-0" />
+                      <Phone className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                       {place.phone ? (
                         <a href={`tel:${place.phone}`} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.phone}</a>
                       ) : (
