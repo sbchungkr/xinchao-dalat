@@ -29,6 +29,7 @@ interface BusinessRegistration {
   categoryId: string;
   subcategoryId?: string;
   description?: string;
+  businessOrigin: string;
   mainImage?: string;
   galleryImages?: string[];
   services?: string[];
@@ -87,6 +88,7 @@ interface BusinessFormData {
   categoryId: string;
   subcategoryId: string;
   description: string;
+  businessOrigin: "korean" | "vietnamese" | "other";
   mainImage: string;
   galleryImages: string[];
   services: string[];
@@ -113,6 +115,7 @@ const initialFormData: BusinessFormData = {
   categoryId: "",
   subcategoryId: "",
   description: "",
+  businessOrigin: "korean",
   mainImage: "",
   galleryImages: [],
   services: [],
@@ -217,6 +220,7 @@ export default function MyBusiness() {
       categoryId: business.categoryId,
       subcategoryId: business.subcategoryId || "",
       description: business.description || "",
+      businessOrigin: (business.businessOrigin as "korean" | "vietnamese" | "other") || "korean",
       mainImage: business.mainImage || "",
       galleryImages: business.galleryImages || [],
       services: business.services || [],

@@ -381,7 +381,7 @@ export function BusinessDetailEditor({
   );
 
   return (
-    <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-32">
+    <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-8">
       <div className="max-w-2xl mx-auto">
         <input ref={mainImageInputRef} type="file" accept="image/*" onChange={handleMainImageUpload} className="hidden" />
         <input ref={galleryImageInputRef} type="file" accept="image/*" onChange={handleGalleryImageUpload} className="hidden" />
@@ -1099,15 +1099,13 @@ export function BusinessDetailEditor({
               </div>
             )}
           </div>
-        </div>
 
-        {/* Action Buttons */}
-        <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-[#1A1A1A] border-t border-[#E5E5E5] dark:border-[#333] p-4 z-50">
-          <div className="max-w-2xl mx-auto flex gap-3">
+          {/* Action Buttons - Inside card, below business hours */}
+          <div className="flex gap-3 mt-6 pt-4 border-t border-[#E5E5E5] dark:border-[#333]">
             <Button 
-              variant="outline" 
+              variant="default" 
               onClick={() => setShowCancelConfirm(true)} 
-              className="flex-1" 
+              className="flex-1 bg-red-500 hover:bg-red-600 text-white" 
               disabled={isSaving} 
               data-testid="button-cancel-form"
             >
