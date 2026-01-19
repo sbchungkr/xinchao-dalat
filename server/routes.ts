@@ -3108,16 +3108,31 @@ export async function registerRoutes(
             if (!is24) return false;
           }
           
-          // Opening time check - find businesses that open at exactly the specified time (±1 hour tolerance)
+          // Opening time check - find businesses open at or before the specified time
+          // "6시에 문여는" = businesses that are open by 6AM (opens at 6AM or earlier, including 24hr)
           if (openAt) {
-            const targetHour = parseInt((openAt as string).split(':')[0], 10);
+            const [targetHourStr, targetMinStr] = (openAt as string).split(':');
+            const targetMinutes = parseInt(targetHourStr, 10) * 60 + parseInt(targetMinStr || '0', 10);
+            
             const weekday = hours.weekday || '';
-            const timeMatch = weekday.match(/(\d{1,2}):(\d{2})/);
+            const weekend = hours.weekend || '';
+            const hoursStr = weekday || weekend;
+            
+            // Check for 24-hour operation first - these always match
+            const is24 = hoursStr.includes('24시간') || 
+              hoursStr.includes('00:00-24:00') || hoursStr.includes('00:00~24:00');
+            if (is24) return true; // 24-hour businesses are always available
+            
+            // Parse opening time from business hours (e.g., "10:00-21:00" or "06:30~21:00")
+            const timeMatch = hoursStr.match(/(\d{1,2}):(\d{2})/);
             if (!timeMatch) return false; // No opening time found, exclude
-            const openHour = parseInt(timeMatch[1], 10);
-            // Allow ±1 hour tolerance for "opens at X time"
-            const hourDiff = Math.abs(openHour - targetHour);
-            if (hourDiff > 1) return false;
+            
+            const openMinutes = parseInt(timeMatch[1], 10) * 60 + parseInt(timeMatch[2], 10);
+            
+            // Business must open at or before the target time
+            // e.g., if user searches for 6시, businesses opening at 05:00, 05:30, 06:00 are included
+            // but businesses opening at 07:00, 10:00, 11:00 are excluded
+            if (openMinutes > targetMinutes) return false;
           }
           
           // Closing time check

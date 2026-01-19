@@ -168,14 +168,6 @@ function SearchModal({
             </Button>
           </div>
           
-          {parsedSearchInfo && (
-            <div className="mt-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
-              <p className="text-sm text-blue-700 dark:text-blue-300 flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <span>{parsedSearchInfo}</span>
-              </p>
-            </div>
-          )}
         </div>
         
         <div className="flex-1 overflow-y-auto p-4">
