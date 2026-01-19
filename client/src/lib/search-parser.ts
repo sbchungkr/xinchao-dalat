@@ -104,13 +104,27 @@ function findMatchingCategories(query: string): string[] {
   const categories: string[] = [];
   const lowerQuery = query.toLowerCase();
   
+  // Collect all keywords with their category IDs
+  const allKeywords: { keyword: string; categoryId: string }[] = [];
   for (const [categoryId, keywords] of Object.entries(CATEGORY_MAPPINGS)) {
     for (const keyword of keywords) {
-      if (lowerQuery.includes(keyword.toLowerCase())) {
-        if (!categories.includes(categoryId)) {
-          categories.push(categoryId);
-        }
+      allKeywords.push({ keyword: keyword.toLowerCase(), categoryId });
+    }
+  }
+  
+  // Sort by keyword length (longest first) to match longer keywords first
+  allKeywords.sort((a, b) => b.keyword.length - a.keyword.length);
+  
+  // Track which parts of the query have been matched
+  let remainingQuery = lowerQuery;
+  
+  for (const { keyword, categoryId } of allKeywords) {
+    if (remainingQuery.includes(keyword)) {
+      if (!categories.includes(categoryId)) {
+        categories.push(categoryId);
       }
+      // Remove matched keyword from remaining query to prevent substring matches
+      remainingQuery = remainingQuery.replace(keyword, '');
     }
   }
   
@@ -267,11 +281,14 @@ export function parseSearchQuery(query: string): ParsedSearchQuery {
   freeText = freeText.replace(TIME_PATTERNS.breakfast, '');
   freeText = freeText.replace(/새벽|아침|오전|낮|오후|저녁|밤/g, '');
   freeText = freeText.replace(/\d+시(?:\s*반)?/g, '');
-  // Remove category keywords
+  // Remove category keywords (sorted by length, longest first)
+  const allCategoryKeywords: string[] = [];
   for (const keywords of Object.values(CATEGORY_MAPPINGS)) {
-    for (const kw of keywords) {
-      freeText = freeText.replace(new RegExp(kw, 'gi'), '');
-    }
+    allCategoryKeywords.push(...keywords);
+  }
+  allCategoryKeywords.sort((a, b) => b.length - a.length);
+  for (const kw of allCategoryKeywords) {
+    freeText = freeText.replace(new RegExp(kw, 'gi'), '');
   }
   // Remove common filler words
   freeText = freeText.replace(/가능한|영업하는|문여는|문연|파는|있는|알려줘|찾아줘|추천해줘|해주세요/g, '');
