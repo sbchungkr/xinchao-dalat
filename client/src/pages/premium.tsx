@@ -125,7 +125,8 @@ interface PremiumData {
 
 export default function Premium() {
   const { primaryColor } = useTheme();
-  const { isAuthenticated, isPremium, isLoading: authLoading } = useAuth();
+  const { user, isAuthenticated, isLoading: authLoading } = useAuth();
+  const isPremium = user?.tier === "premium";
   const searchString = useSearch();
   const [, navigate] = useLocation();
   const [selectedFilter, setSelectedFilter] = useState("all");
