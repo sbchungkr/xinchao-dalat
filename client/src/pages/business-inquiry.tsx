@@ -160,7 +160,8 @@ export default function BusinessInquiryPage() {
     return (
       <LoginRequired 
         title="로그인이 필요합니다"
-        message="비즈니스 문의 기능을 이용하려면\n로그인이 필요합니다."
+        message={`비즈니스 문의 기능을 이용하려면
+로그인이 필요합니다.`}
       />
     );
   }
