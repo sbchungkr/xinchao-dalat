@@ -574,7 +574,110 @@ export default function Places() {
       if (!userLocation) return { businesses: [], total: 0 };
       const response = await fetch(`/api/businesses/nearby?lat=${userLocation.lat}&lng=${userLocation.lng}&radius=300`);
       if (!response.ok) throw new Error("Failed to fetch nearby businesses");
-      return response.json();
+      const data = await response.json();
+      
+      // Transform nearby business data to Place format (same as search results)
+      const transformedBusinesses = data.businesses.map((b: any) => {
+        // Parse services
+        let servicesArr: string[] = [];
+        if (b.services) {
+          try {
+            const svc = typeof b.services === 'string' ? JSON.parse(b.services) : b.services;
+            if (Array.isArray(svc)) servicesArr = svc.filter((s: any) => typeof s === 'string' && s.trim());
+          } catch { servicesArr = []; }
+        }
+        
+        // Parse menu items
+        let menuItems: { name: string; price: string }[] = [];
+        if (b.menuItems) {
+          try {
+            const mi = typeof b.menuItems === 'string' ? JSON.parse(b.menuItems) : b.menuItems;
+            if (Array.isArray(mi)) {
+              menuItems = mi.map((item: any) => ({
+                name: String(item?.name || ''),
+                price: String(item?.price || ''),
+              })).filter(item => item.name);
+            }
+          } catch { menuItems = []; }
+        }
+        
+        // Parse gallery images
+        let galleryArr: string[] = [];
+        if (b.galleryImages) {
+          try {
+            const gi = typeof b.galleryImages === 'string' ? JSON.parse(b.galleryImages) : b.galleryImages;
+            if (Array.isArray(gi)) galleryArr = gi.filter((g: any) => typeof g === 'string' && g.trim());
+          } catch { galleryArr = []; }
+        }
+        
+        // Parse alerts
+        let alertsArr: PlaceAlert[] = [];
+        if (b.alerts) {
+          try {
+            const al = typeof b.alerts === 'string' ? JSON.parse(b.alerts) : b.alerts;
+            if (Array.isArray(al)) {
+              alertsArr = al.map((alert: any) => ({
+                id: String(alert?.id || `alert-${Date.now()}`),
+                type: ['notice', 'event', 'discount', 'coupon'].includes(alert?.type) ? alert.type : 'notice',
+                title: String(alert?.title || ''),
+                message: alert?.message ? String(alert.message) : undefined,
+                details: alert?.details ? String(alert.details) : undefined,
+                isActive: Boolean(alert?.isActive ?? true),
+                discountRate: alert?.discountRate ? String(alert.discountRate) : undefined,
+              })).filter((a: PlaceAlert) => a.title);
+            }
+          } catch { alertsArr = []; }
+        }
+        
+        // Parse business hours for display
+        let hoursStr = '';
+        if (b.businessHours) {
+          try {
+            const bh = typeof b.businessHours === 'string' ? JSON.parse(b.businessHours) : b.businessHours;
+            if (typeof bh === 'object' && bh !== null) {
+              const parts: string[] = [];
+              if (bh.weekday) parts.push(`평일: ${bh.weekday}`);
+              if (bh.weekend) parts.push(`주말: ${bh.weekend}`);
+              if (bh.breakTime) parts.push(`브레이크: ${bh.breakTime}`);
+              if (bh.holiday) parts.push(`휴무: ${bh.holiday}`);
+              hoursStr = parts.join(' | ');
+            }
+          } catch { hoursStr = ''; }
+        }
+        
+        return {
+          id: `business-${b.id}`,
+          name: b.name,
+          category: b.categoryId?.replace('vn-', '') || '',
+          subcategory: b.subcategoryId || '',
+          rating: 0,
+          reviews: '',
+          description: b.description || '',
+          address: b.address || '',
+          mapUrl: b.mapUrl || '',
+          phone: b.phone,
+          website: b.website,
+          hours: hoursStr,
+          kakaoUrl: b.kakaoUrl,
+          images: b.mainImage ? [b.mainImage] : [],
+          mainImage: b.mainImage,
+          galleryImages: galleryArr.length > 0 ? galleryArr : undefined,
+          services: servicesArr.length > 0 ? servicesArr : undefined,
+          menu: menuItems.length > 0 ? menuItems : undefined,
+          menuTitle: b.menuTitle || undefined,
+          alerts: alertsArr.length > 0 ? alertsArr : undefined,
+          latitude: b.latitude,
+          longitude: b.longitude,
+          businessOrigin: b.businessOrigin,
+          businessHours: b.businessHours ? (typeof b.businessHours === 'string' ? JSON.parse(b.businessHours) : b.businessHours) : undefined,
+          distance: b.distance,
+        };
+      });
+      
+      return {
+        businesses: transformedBusinesses,
+        total: data.total,
+      };
     },
     enabled: nearbyMode && !!userLocation,
   });
