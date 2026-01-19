@@ -104,11 +104,8 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
         data-testid="slide-menu"
       >
         <div className="flex flex-col h-full">
-          {/* Header with Logo, Title and Close Button */}
+          {/* Header with Title and Close Button */}
           <div className="flex items-center justify-between p-4 border-b border-border">
-            <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
-              <img src={logoImage} alt="Logo" className="w-full h-full object-cover" />
-            </div>
             <div className="flex-1 text-center">
               <h2 className="text-lg font-bold text-foreground">씬짜오 다낭</h2>
               <p className="text-xs text-muted-foreground">다낭여행의 모든것</p>
@@ -123,15 +120,15 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
             </button>
           </div>
 
-          {/* User Info Section - Larger */}
-          <div className="p-5 border-b border-border bg-muted/20">
+          {/* User Info Section */}
+          <div className="p-4 border-b border-border bg-muted/20">
             {user ? (
-              <div className="flex flex-col items-center text-center gap-3">
-                <div className={`w-20 h-20 rounded-full flex items-center justify-center overflow-hidden border-2 border-current/20 ${roleBadge?.bgColor || 'bg-gray-500/20'}`}>
+              <div className="flex flex-col items-center text-center gap-2">
+                <div className={`w-16 h-16 rounded-full flex items-center justify-center overflow-hidden border-2 border-current/20 ${roleBadge?.bgColor || 'bg-gray-500/20'}`}>
                   {user.profileImage ? (
                     <img src={user.profileImage} alt="프로필" className="w-full h-full object-cover" />
                   ) : (
-                    <User className={`w-10 h-10 ${roleBadge?.iconColor || 'text-gray-600'}`} />
+                    <img src={logoImage} alt="프로필" className="w-full h-full object-cover" />
                   )}
                 </div>
                 <div className="w-full">
@@ -150,9 +147,9 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                 </div>
               </div>
             ) : (
-              <div className="text-center py-4">
-                <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-muted flex items-center justify-center">
-                  <User className="w-8 h-8 text-muted-foreground" />
+              <div className="text-center py-2">
+                <div className="w-14 h-14 mx-auto mb-3 rounded-full bg-muted flex items-center justify-center overflow-hidden">
+                  <img src={logoImage} alt="프로필" className="w-full h-full object-cover" />
                 </div>
                 <p className="text-muted-foreground mb-4">로그인이 필요합니다</p>
                 <Button 
@@ -179,10 +176,10 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                       data-testid="button-menu-admin"
                     >
                       <div className="flex items-center gap-3">
-                        <LayoutDashboard className="w-5 h-5 text-orange-500" />
-                        <span className="font-medium text-orange-500">어드민 대시보드</span>
+                        <LayoutDashboard className="w-5 h-5 text-red-500" />
+                        <span className="font-medium text-red-500">관리자 대시보드</span>
                       </div>
-                      <ChevronRight className="w-5 h-5 text-orange-500" />
+                      <ChevronRight className="w-5 h-5 text-red-500" />
                     </button>
                   )}
 
