@@ -359,40 +359,44 @@ export default function AdminInquiries() {
                       >
                         <CategoryIcon className="w-4 h-4" style={{ color: categoryInfo.color }} />
                       </div>
-                      <div className="flex-1 min-w-0 mr-2">
-                        <div className="flex items-center gap-2 w-full">
-                          <p className="font-medium text-[#0F172A] dark:text-white truncate flex-1">
-                            {thread.latestInquiry.title}
-                          </p>
-                          {thread.totalCount > 1 && (
-                            <Badge variant="outline" className="text-xs flex-shrink-0">
-                              {thread.totalCount}건
+                      <div className="flex-1 min-w-0 flex flex-col lg:flex-row lg:items-center">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 w-full">
+                            <p className="font-medium text-[#0F172A] dark:text-white truncate">
+                              {thread.latestInquiry.title}
+                            </p>
+                            {thread.totalCount > 1 && (
+                              <Badge variant="outline" className="text-xs flex-shrink-0">
+                                {thread.totalCount}건
+                              </Badge>
+                            )}
+                          </div>
+                          <div className="flex flex-col lg:flex-row lg:items-center lg:gap-2 mt-0.5 text-xs text-[#64748B]">
+                            <span className="flex items-center gap-1">
+                              <User className="w-3 h-3" />
+                              <span className="truncate">{thread.userId || "비회원"}</span>
+                            </span>
+                            <span className="hidden lg:inline text-[#CBD5E1]">|</span>
+                            <span className="flex items-center gap-1 mt-0.5 lg:mt-0">
+                              <Calendar className="w-3 h-3" />
+                              {formatDateTime(thread.latestInquiry.createdAt)}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="flex items-center mt-1 lg:mt-0 lg:ml-2">
+                          {thread.pendingCount > 0 ? (
+                            <Badge variant="secondary" className="bg-amber-100 text-amber-700 px-1.5 flex-shrink-0">
+                              <Clock className="w-3 h-3 mr-0.5" />
+                              {thread.pendingCount}건 대기
+                            </Badge>
+                          ) : (
+                            <Badge className="bg-green-500 px-1.5 flex-shrink-0">
+                              <CheckCircle className="w-3 h-3 mr-0.5" />
+                              답변완료
                             </Badge>
                           )}
                         </div>
-                        <div className="flex flex-col lg:flex-row lg:items-center lg:gap-2 mt-0.5 text-xs text-[#64748B]">
-                          <span className="flex items-center gap-1">
-                            <User className="w-3 h-3" />
-                            <span className="truncate">{thread.userId || "비회원"}</span>
-                          </span>
-                          <span className="hidden lg:inline text-[#CBD5E1]">|</span>
-                          <span className="flex items-center gap-1 mt-0.5 lg:mt-0">
-                            <Calendar className="w-3 h-3" />
-                            {formatDateTime(thread.latestInquiry.createdAt)}
-                          </span>
-                        </div>
                       </div>
-                      {thread.pendingCount > 0 ? (
-                        <Badge variant="secondary" className="bg-amber-100 text-amber-700 px-1.5 flex-shrink-0">
-                          <Clock className="w-3 h-3 mr-0.5" />
-                          {thread.pendingCount}건 대기
-                        </Badge>
-                      ) : (
-                        <Badge className="bg-green-500 px-1.5 flex-shrink-0">
-                          <CheckCircle className="w-3 h-3 mr-0.5" />
-                          답변완료
-                        </Badge>
-                      )}
                       {isExpanded ? (
                         <ChevronUp className="w-5 h-5 text-[#64748B]" />
                       ) : (

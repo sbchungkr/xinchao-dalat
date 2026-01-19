@@ -17,7 +17,7 @@ import {
   ArrowLeft
 } from "lucide-react";
 import { useState, useEffect } from "react";
-import logoIcon from "@assets/XinChaoDaNang_1768821167428.png";
+import logoIcon from "@assets/씬짜오다낭_-_복사본_1768832642456.jpg";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -99,7 +99,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             <img 
               src={logoIcon} 
               alt="XinChao DaNang Logo" 
-              className="w-16 h-16 mx-auto mb-2 rounded-lg object-contain"
+              className="w-16 h-16 mx-auto mb-1 rounded-xl object-cover"
             />
             <h1 className="text-lg font-bold text-[#0F172A] dark:text-white">
               XinChao DaNang
