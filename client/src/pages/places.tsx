@@ -563,6 +563,7 @@ export default function Places() {
   const [searchResults, setSearchResults] = useState<Place[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [parsedSearchInfo, setParsedSearchInfo] = useState<string>("");
+  const [cameFromSearchModal, setCameFromSearchModal] = useState(false);
 
   // Fetch nearby businesses when in nearby mode
   const { data: nearbyData, isLoading: nearbyLoading, refetch: refetchNearby } = useQuery<{
@@ -1742,7 +1743,13 @@ export default function Places() {
       </main>
       
       {selectedPlace && (
-        <PlaceDetailView place={selectedPlace} onClose={() => setSelectedPlace(null)} />
+        <PlaceDetailView place={selectedPlace} onClose={() => {
+          setSelectedPlace(null);
+          if (cameFromSearchModal) {
+            setShowSearchModal(true);
+            setCameFromSearchModal(false);
+          }
+        }} />
       )}
 
 
@@ -1836,6 +1843,7 @@ export default function Places() {
           onSelectPlace={(place) => {
             setSelectedPlace(place);
             setShowSearchModal(false);
+            setCameFromSearchModal(true);
           }}
         />
       )}
