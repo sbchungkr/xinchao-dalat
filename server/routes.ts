@@ -1262,6 +1262,11 @@ export async function registerRoutes(
         conditions.push(eq(users.tier, tierFilter));
       }
       
+      const planFilter = req.query.plan as string;
+      if (planFilter && planFilter !== "all") {
+        conditions.push(eq(users.subscriptionPlan, planFilter));
+      }
+      
       // Get total count - only apply where if conditions exist
       let countQuery = db.select({ count: sql<number>`count(*)` }).from(users);
       if (conditions.length > 0) {

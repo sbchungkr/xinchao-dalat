@@ -63,15 +63,22 @@ interface UsersResponse {
 
 const roleOptions = [
   { value: "general", label: "일반회원", color: "bg-gray-100 text-gray-700" },
-  { value: "business", label: "비즈니스", color: "bg-[#1E3A5F]/10 text-[#1E3A5F]" },
+  { value: "business", label: "사업자회원", color: "bg-[#1E3A5F]/10 text-[#1E3A5F]" },
   { value: "admin", label: "관리자", color: "bg-red-100 text-red-700" },
 ];
 
 const tierOptions = [
   { value: "free", label: "일반회원", color: "bg-gray-100 text-gray-700" },
-  { value: "business", label: "비즈니스", color: "bg-[#1E3A5F]/10 text-[#1E3A5F]" },
+  { value: "business", label: "사업자회원", color: "bg-[#1E3A5F]/10 text-[#1E3A5F]" },
   { value: "premium", label: "프리미엄", color: "bg-amber-100 text-amber-700" },
   { value: "admin", label: "관리자", color: "bg-red-100 text-red-700" },
+];
+
+const subscriptionPlanOptions = [
+  { value: "30day", label: "30일" },
+  { value: "6month", label: "6개월" },
+  { value: "1year", label: "1년" },
+  { value: "lifetime", label: "평생회원" },
 ];
 
 function getRoleBadge(role: string) {
@@ -101,6 +108,7 @@ export default function AdminUsers() {
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<string>("all");
   const [tierFilter, setTierFilter] = useState<string>("all");
+  const [planFilter, setPlanFilter] = useState<string>("all");
   const [page, setPage] = useState(1);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [editDialogOpen, setEditDialogOpen] = useState(false);
@@ -108,12 +116,13 @@ export default function AdminUsers() {
   const [editTier, setEditTier] = useState("");
 
   const { data, isLoading } = useQuery<UsersResponse>({
-    queryKey: ["/api/admin/users", { search, role: roleFilter, tier: tierFilter, page }],
+    queryKey: ["/api/admin/users", { search, role: roleFilter, tier: tierFilter, plan: planFilter, page }],
     queryFn: async () => {
       const params = new URLSearchParams();
       if (search) params.set("search", search);
       if (roleFilter !== "all") params.set("role", roleFilter);
       if (tierFilter !== "all") params.set("tier", tierFilter);
+      if (planFilter !== "all") params.set("plan", planFilter);
       params.set("page", String(page));
       params.set("limit", "10");
       
@@ -223,10 +232,10 @@ export default function AdminUsers() {
                 data-testid="input-user-search"
               />
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Select value={roleFilter} onValueChange={setRoleFilter}>
-                <SelectTrigger className="w-[130px] bg-[#F8FAFC] dark:bg-[#0F172A]" data-testid="select-role-filter">
-                  <Filter className="w-4 h-4 mr-2" />
+                <SelectTrigger className="w-[120px] bg-[#F8FAFC] dark:bg-[#0F172A]" data-testid="select-role-filter">
+                  <Filter className="w-4 h-4 mr-1" />
                   <SelectValue placeholder="역할" />
                 </SelectTrigger>
                 <SelectContent>
@@ -237,14 +246,26 @@ export default function AdminUsers() {
                 </SelectContent>
               </Select>
               <Select value={tierFilter} onValueChange={setTierFilter}>
-                <SelectTrigger className="w-[130px] bg-[#F8FAFC] dark:bg-[#0F172A]" data-testid="select-tier-filter">
-                  <Crown className="w-4 h-4 mr-2" />
+                <SelectTrigger className="w-[120px] bg-[#F8FAFC] dark:bg-[#0F172A]" data-testid="select-tier-filter">
+                  <Crown className="w-4 h-4 mr-1" />
                   <SelectValue placeholder="등급" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">모든 등급</SelectItem>
                   {tierOptions.map((tier) => (
                     <SelectItem key={tier.value} value={tier.value}>{tier.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select value={planFilter} onValueChange={setPlanFilter}>
+                <SelectTrigger className="w-[120px] bg-[#F8FAFC] dark:bg-[#0F172A]" data-testid="select-plan-filter">
+                  <Calendar className="w-4 h-4 mr-1" />
+                  <SelectValue placeholder="구독플랜" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">모든 플랜</SelectItem>
+                  {subscriptionPlanOptions.map((plan) => (
+                    <SelectItem key={plan.value} value={plan.value}>{plan.label}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -334,16 +355,16 @@ export default function AdminUsers() {
                           <td className="px-2 py-2 text-xs text-[#64748B] whitespace-nowrap">
                             {formatDate(user.lastLoginAt)}
                           </td>
-                          <td className="px-2 py-2">
+                          <td className="px-1 py-2">
                             <div className="flex items-center justify-center gap-1">
                               <Button 
                                 variant="outline" 
                                 size="sm"
-                                className="h-7 px-2 text-xs"
+                                className="h-6 px-1.5 text-xs"
                                 onClick={() => handleEditUser(user)}
                                 data-testid={`button-edit-user-${user.id}`}
                               >
-                                <Pencil className="w-3 h-3 mr-1" />
+                                <Pencil className="w-3 h-3 mr-0.5" />
                                 수정
                               </Button>
                               <Switch 
@@ -362,7 +383,7 @@ export default function AdminUsers() {
                                   });
                                 }}
                                 disabled={updateStatusMutation.isPending}
-                                className="data-[state=checked]:bg-[#1E3A5F] data-[state=unchecked]:bg-red-400 scale-90"
+                                className="data-[state=checked]:bg-[#5B7A9D] data-[state=unchecked]:bg-red-400 scale-90"
                                 data-testid={`switch-user-status-${user.id}`}
                               />
                             </div>
