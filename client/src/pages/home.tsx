@@ -21,6 +21,7 @@ import { DashboardCard } from "@/components/dashboard-card";
 import { HeroBanner } from "@/components/hero-banner";
 import { WeatherSubtitle } from "@/components/weather-subtitle";
 import { useTheme } from "@/components/theme-provider";
+import { SlideMenu } from "@/components/slide-menu";
 
 import checklistImage from "@assets/thumbnails/thumb_01_1768683552434_thumb.webp";
 import weatherImage from "@assets/thumbnails/다운로드_1768686176845_thumb.webp";
@@ -129,6 +130,7 @@ export default function Home() {
   const [sloganIndex, setSloganIndex] = useState(0);
   const [titleIndex, setTitleIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
+  const [isSlideMenuOpen, setIsSlideMenuOpen] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -149,9 +151,18 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
+      {/* Slide Menu */}
+      <SlideMenu isOpen={isSlideMenuOpen} onClose={() => setIsSlideMenuOpen(false)} />
+
       {/* Header with hamburger menu and search */}
       <header className="px-4 py-3 flex items-center justify-between border-b border-[#E0E0E0] dark:border-[#404244]" style={{ backgroundColor: primaryColor }}>
-        <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20 border border-white/30 bg-white/10 rounded-full" data-testid="button-menu">
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          className="h-10 w-10 text-white hover:bg-white/20 border border-white/30 bg-white/10 rounded-full" 
+          data-testid="button-menu"
+          onClick={() => setIsSlideMenuOpen(true)}
+        >
           <Menu className="w-6 h-6" strokeWidth={3} />
         </Button>
         <div className="text-center">
