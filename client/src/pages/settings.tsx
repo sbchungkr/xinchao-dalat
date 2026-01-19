@@ -1,4 +1,4 @@
-import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, LogOut, ChevronRight, Shield, Store } from "lucide-react";
+import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, ChevronRight, Shield, Store, Crown, UserCircle, Calendar } from "lucide-react";
 import { Link } from "wouter";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -24,11 +24,30 @@ const displayModes = [
   { id: "system", name: "시스템", icon: Monitor }
 ] as const;
 
+function getUserTierBadge(user: { role: string; tier: string }) {
+  if (user.role === 'admin' || user.role === 'sub_admin') {
+    return { text: '관리자', className: 'bg-red-500/10 text-red-600 dark:text-red-400', icon: Shield };
+  }
+  if (user.role === 'business') {
+    return { text: '비즈니스 회원', className: 'bg-blue-500/10 text-blue-600 dark:text-blue-400', icon: Store };
+  }
+  if (user.tier === 'premium') {
+    return { text: '프리미엄 회원', className: 'bg-amber-500/10 text-amber-600 dark:text-amber-400', icon: Crown };
+  }
+  return { text: '무료 회원', className: 'bg-gray-500/10 text-gray-600 dark:text-gray-400', icon: UserCircle };
+}
+
 export default function Settings() {
   const { theme, setTheme, appColor, setAppColor, primaryColor } = useTheme();
-  const { user, isLoading, isAuthenticated, logout } = useAuth();
+  const { user, isLoading, isAuthenticated } = useAuth();
 
   const displayName = user?.displayName || user?.email || "사용자";
+  const isAdmin = user?.role === 'admin' || user?.role === 'sub_admin';
+  const isBusiness = user?.role === 'business';
+  const isPremium = user?.tier === 'premium';
+  const isFree = !isAdmin && !isBusiness && !isPremium;
+
+  const tierBadge = user ? getUserTierBadge(user) : null;
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
@@ -40,12 +59,9 @@ export default function Settings() {
 
       <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] p-4 mb-4">
-          <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">
-            계정
+          <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-4">
+            내 계정
           </h3>
-          <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mb-4">
-            로그인하여 더 많은 기능을 이용하세요
-          </p>
           
           {isLoading ? (
             <div className="flex items-center justify-center py-4">
@@ -53,6 +69,7 @@ export default function Settings() {
             </div>
           ) : isAuthenticated && user ? (
             <div className="space-y-3">
+              {/* 계정정보 - 모든 회원 공통 */}
               <div className="flex items-center gap-3 p-3 bg-[#F5F5F5] dark:bg-[#353739] rounded-xl">
                 <div className="w-12 h-12 rounded-full bg-[#E0E0E0] dark:bg-[#505254] flex items-center justify-center overflow-hidden">
                   {user.profileImage ? (
@@ -70,11 +87,25 @@ export default function Settings() {
                   </div>
                 </div>
               </div>
-              
-              {["admin", "subadmin"].includes(user.role) && (
+
+              {/* 무료회원: 회원등급 표시 */}
+              {isFree && tierBadge && (
+                <div className="flex items-center justify-between p-3 bg-[#F5F5F5] dark:bg-[#353739] rounded-xl">
+                  <div className="flex items-center gap-2">
+                    <tierBadge.icon className="w-5 h-5 text-gray-500" />
+                    <span className="text-[#1A1A1A] dark:text-[#ECEDEE]">회원등급</span>
+                  </div>
+                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full ${tierBadge.className}`}>
+                    {tierBadge.text}
+                  </span>
+                </div>
+              )}
+
+              {/* 관리자: 관리자 대시보드 */}
+              {isAdmin && (
                 <Link href="/admin">
                   <button
-                    className="w-full flex items-center justify-between py-3 px-4 rounded-xl bg-[#3B82F6] text-white font-medium hover-elevate"
+                    className="w-full flex items-center justify-between py-3 px-4 rounded-xl bg-red-500 text-white font-medium hover-elevate"
                     data-testid="button-admin-dashboard"
                   >
                     <div className="flex items-center gap-2">
@@ -86,27 +117,45 @@ export default function Settings() {
                 </Link>
               )}
 
-              <Link href="/my-business">
-                <button
-                  className="w-full flex items-center justify-between py-3 px-4 rounded-xl bg-[#F5F5F5] dark:bg-[#353739] text-[#1A1A1A] dark:text-[#ECEDEE] font-medium hover-elevate"
-                  data-testid="button-my-business"
-                >
-                  <div className="flex items-center gap-2">
-                    <Store className="w-5 h-5" />
-                    내 업소 관리
+              {/* 비즈니스 회원: 내 업소 관리 */}
+              {isBusiness && (
+                <Link href="/my-business">
+                  <button
+                    className="w-full flex items-center justify-between py-3 px-4 rounded-xl bg-blue-500 text-white font-medium hover-elevate"
+                    data-testid="button-my-business"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Store className="w-5 h-5" />
+                      내 업소 관리
+                    </div>
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </Link>
+              )}
+
+              {/* 프리미엄 회원: 구독플랜 및 구독기간 */}
+              {isPremium && (
+                <>
+                  <div className="flex items-center justify-between p-3 bg-[#F5F5F5] dark:bg-[#353739] rounded-xl">
+                    <div className="flex items-center gap-2">
+                      <Crown className="w-5 h-5 text-amber-500" />
+                      <span className="text-[#1A1A1A] dark:text-[#ECEDEE]">구독플랜</span>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                      프리미엄
+                    </span>
                   </div>
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </Link>
-              
-              <button
-                onClick={() => logout()}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-[#E0E0E0] dark:border-[#505254] text-[#666666] dark:text-[#BBBBBB] font-medium hover:bg-[#F5F5F5] dark:hover:bg-[#353739] transition-colors"
-                data-testid="button-logout"
-              >
-                <LogOut className="w-5 h-5" />
-                로그아웃
-              </button>
+                  <div className="flex items-center justify-between p-3 bg-[#F5F5F5] dark:bg-[#353739] rounded-xl">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-5 h-5 text-amber-500" />
+                      <span className="text-[#1A1A1A] dark:text-[#ECEDEE]">구독기간</span>
+                    </div>
+                    <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
+                      2026.12.31까지
+                    </span>
+                  </div>
+                </>
+              )}
             </div>
           ) : (
             <Link href="/login">
