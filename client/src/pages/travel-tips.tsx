@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { ChevronDown, ChevronUp, Lightbulb, Heart, X } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { useAuth } from "@/hooks/use-auth";
 import { useSearch } from "wouter";
 import travelTipsData from "@/data/travel-tips.json";
 import * as LucideIcons from "lucide-react";
@@ -57,6 +58,7 @@ interface SavedItem {
 
 export default function TravelTips() {
   const { primaryColor } = useTheme();
+  const { user } = useAuth();
   const searchString = useSearch();
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
@@ -71,7 +73,7 @@ export default function TravelTips() {
   }, [searchString]);
 
   useEffect(() => {
-    const saved = localStorage.getItem("savedItems");
+    const saved = localStorage.getItem(`savedItems_${user?.id}`);
     if (saved) {
       const items: SavedItem[] = JSON.parse(saved);
       const tipIds = items
@@ -79,11 +81,11 @@ export default function TravelTips() {
         .map(item => item.id);
       setFavorites(tipIds);
     }
-  }, []);
+  }, [user?.id]);
 
   const toggleFavorite = (e: React.MouseEvent, sectionId: string, sectionTitle: string) => {
     e.stopPropagation();
-    const saved = localStorage.getItem("savedItems");
+    const saved = localStorage.getItem(`savedItems_${user?.id}`);
     let items: SavedItem[] = saved ? JSON.parse(saved) : [];
     
     const exists = items.some(item => item.id === sectionId && item.type === "tip");
@@ -100,7 +102,7 @@ export default function TravelTips() {
       setFavorites(prev => [...prev, sectionId]);
     }
     
-    localStorage.setItem("savedItems", JSON.stringify(items));
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(items));
   };
 
   const toggleSection = (id: string) => {

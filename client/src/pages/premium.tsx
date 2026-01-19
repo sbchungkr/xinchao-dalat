@@ -209,7 +209,7 @@ export default function Premium() {
   }, [searchString]);
 
   useEffect(() => {
-    const saved = localStorage.getItem("savedItems");
+    const saved = localStorage.getItem(`savedItems_${user?.id}`);
     if (saved) {
       const items: SavedItem[] = JSON.parse(saved);
       const premiumIds = items
@@ -217,7 +217,7 @@ export default function Premium() {
         .map(item => item.id);
       setFavorites(premiumIds);
     }
-  }, []);
+  }, [user?.id]);
 
   if (authLoading) {
     return (
@@ -232,7 +232,7 @@ export default function Premium() {
   }
 
   const toggleFavorite = (categoryId: string, categoryTitle: string, linkType?: string) => {
-    const saved = localStorage.getItem("savedItems");
+    const saved = localStorage.getItem(`savedItems_${user?.id}`);
     let items: SavedItem[] = saved ? JSON.parse(saved) : [];
     
     const exists = items.some(item => item.id === categoryId && item.type === "premium");
@@ -253,7 +253,7 @@ export default function Premium() {
       setFavorites(prev => [...prev, categoryId]);
     }
     
-    localStorage.setItem("savedItems", JSON.stringify(items));
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(items));
   };
 
   const toggleCategory = (id: string, category?: any) => {

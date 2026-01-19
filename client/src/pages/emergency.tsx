@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { AlertTriangle, Phone, Shield, Flag, MapPin, Clock, Info, Map, MessageCircle, Lightbulb, ExternalLink, Heart, X } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { useAuth } from "@/hooks/use-auth";
 import { useSearch } from "wouter";
 import {
   EMERGENCY_NUMBERS,
@@ -44,6 +45,7 @@ const EMERGENCY_SECTIONS: EmergencySection[] = [
 
 export default function Emergency() {
   const { primaryColor } = useTheme();
+  const { user } = useAuth();
   const searchString = useSearch();
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -57,7 +59,7 @@ export default function Emergency() {
   }, [searchString]);
 
   useEffect(() => {
-    const saved = localStorage.getItem("savedItems");
+    const saved = localStorage.getItem(`savedItems_${user?.id}`);
     if (saved) {
       const items = JSON.parse(saved);
       const emergencyIds = items
@@ -65,11 +67,11 @@ export default function Emergency() {
         .map((item: any) => item.id);
       setFavorites(emergencyIds);
     }
-  }, []);
+  }, [user?.id]);
 
   const toggleFavorite = (e: React.MouseEvent, sectionId: string, sectionTitle: string) => {
     e.stopPropagation();
-    const saved = localStorage.getItem("savedItems");
+    const saved = localStorage.getItem(`savedItems_${user?.id}`);
     let items = saved ? JSON.parse(saved) : [];
     
     const exists = items.some((item: any) => item.id === sectionId && item.type === "emergency");
@@ -86,7 +88,7 @@ export default function Emergency() {
       setFavorites(prev => [...prev, sectionId]);
     }
     
-    localStorage.setItem("savedItems", JSON.stringify(items));
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(items));
   };
 
   const handleCall = (phoneNumber: string) => {

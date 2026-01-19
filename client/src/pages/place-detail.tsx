@@ -3,6 +3,7 @@ import { useParams, useLocation } from "wouter";
 import { ArrowLeft, Heart, Check, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Gift, X, Bell } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -146,6 +147,7 @@ export default function PlaceDetailPage() {
   const [, setLocation] = useLocation();
   const { primaryColor } = useTheme();
   const { toast } = useToast();
+  const { user } = useAuth();
   
   const [isFavorite, setIsFavorite] = useState(false);
   const [alertModalOpen, setAlertModalOpen] = useState(false);
@@ -240,16 +242,16 @@ export default function PlaceDetailPage() {
 
   useEffect(() => {
     if (id) {
-      const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
+      const savedItems = JSON.parse(localStorage.getItem(`savedItems_${user?.id}`) || "[]");
       const exists = savedItems.some((item: any) => item.id === id && (item.type === "place" || item.type === "restaurant"));
       setIsFavorite(exists);
     }
-  }, [id]);
+  }, [id, user?.id]);
 
   const toggleFavorite = () => {
     if (!id || !place) return;
     
-    const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
+    const savedItems = JSON.parse(localStorage.getItem(`savedItems_${user?.id}`) || "[]");
     
     if (isFavorite) {
       const idx = savedItems.findIndex((item: any) => item.id === id && (item.type === "place" || item.type === "restaurant"));
@@ -269,7 +271,7 @@ export default function PlaceDetailPage() {
       });
     }
     
-    localStorage.setItem("savedItems", JSON.stringify(savedItems));
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
     setIsFavorite(!isFavorite);
   };
 

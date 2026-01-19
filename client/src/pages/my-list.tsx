@@ -440,7 +440,7 @@ export default function MyList() {
   }, {} as Record<ItemType, SavedItem[]>);
 
   const categoryOrder: ItemType[] = ["custom", "info", "spot", "restaurant", "place", "hotel", "exchange", "card", "atm", "tip", "premium", "emergency", "airport"];
-  const sortedCategories = categoryOrder.filter(cat => groupedItems[cat]?.length > 0);
+  const sortedCategories = categoryOrder.filter(cat => cat === 'info' || groupedItems[cat]?.length > 0);
 
   const locationItems = savedItems.filter(item => 
     (item.mapUrl || item.address) && 
@@ -685,7 +685,7 @@ export default function MyList() {
               <div className="space-y-6">
                 {sortedCategories.map((categoryType) => {
                   const config = CATEGORY_CONFIG[categoryType];
-                  const items = groupedItems[categoryType];
+                  const items = groupedItems[categoryType] || [];
                   const IconComponent = config.icon;
                   
                   const isRestaurantType = categoryType === 'restaurant' || categoryType === 'place';

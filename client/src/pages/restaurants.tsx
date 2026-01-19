@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { RestaurantCard } from "@/components/restaurant-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
 import type { Restaurant } from "@shared/schema";
 
 type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm";
@@ -18,19 +19,20 @@ interface SavedItem {
 
 export default function Restaurants() {
   const { toast } = useToast();
+  const { user } = useAuth();
 
   const { data: restaurants, isLoading } = useQuery<Restaurant[]>({
     queryKey: ["/api/restaurants"],
   });
 
   const [savedItems, setSavedItems] = useState<SavedItem[]>(() => {
-    const saved = localStorage.getItem("savedItems");
+    const saved = localStorage.getItem(`savedItems_${user?.id}`);
     return saved ? JSON.parse(saved) : [];
   });
 
   useEffect(() => {
-    localStorage.setItem("savedItems", JSON.stringify(savedItems));
-  }, [savedItems]);
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
+  }, [savedItems, user?.id]);
 
   const handleBookmark = (id: string) => {
     const restaurant = restaurants?.find(r => r.id === id);

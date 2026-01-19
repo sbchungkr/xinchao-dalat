@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Plane, Car, ClipboardCheck, Smartphone, Banknote, Lightbulb, AlertTriangle, Wallet, X, Heart } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { useAuth } from "@/hooks/use-auth";
 import { useSearch } from "wouter";
 import grabImage from "@assets/Grab_1768319780437.webp";
 import usimImage from "@assets/stock_images/sim_card_usim_mobile_3cdf4356.jpg";
@@ -9,6 +10,7 @@ import immigrationImage from "@assets/stock_images/passport_boarding_pa_4dc3b1ef
 
 export default function Airport() {
   const { primaryColor } = useTheme();
+  const { user } = useAuth();
   const searchString = useSearch();
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -22,7 +24,7 @@ export default function Airport() {
   }, [searchString]);
 
   useEffect(() => {
-    const saved = localStorage.getItem("savedItems");
+    const saved = localStorage.getItem(`savedItems_${user?.id}`);
     if (saved) {
       const items = JSON.parse(saved);
       const airportIds = items
@@ -30,11 +32,11 @@ export default function Airport() {
         .map((item: any) => item.id);
       setFavorites(airportIds);
     }
-  }, []);
+  }, [user?.id]);
 
   const toggleFavorite = (e: React.MouseEvent, sectionId: string, sectionName: string) => {
     e.stopPropagation();
-    const saved = localStorage.getItem("savedItems");
+    const saved = localStorage.getItem(`savedItems_${user?.id}`);
     let items = saved ? JSON.parse(saved) : [];
     
     const exists = items.some((item: any) => item.id === sectionId && item.type === "airport");
@@ -51,7 +53,7 @@ export default function Airport() {
       setFavorites(prev => [...prev, sectionId]);
     }
     
-    localStorage.setItem("savedItems", JSON.stringify(items));
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(items));
   };
 
   const toggleSection = (sectionId: string) => {

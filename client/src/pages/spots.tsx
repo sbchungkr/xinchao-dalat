@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { MapPin, Heart, LayoutGrid, Landmark, Store, type LucideIcon } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { useAuth } from "@/hooks/use-auth";
 import spotsData from "@/data/spots.json";
 import { getSpotImage } from "@/lib/spot-images";
 
@@ -14,11 +15,12 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
 
 export default function Spots() {
   const { primaryColor } = useTheme();
+  const { user } = useAuth();
   const [favorites, setFavorites] = useState<string[]>([]);
 
   useEffect(() => {
     const loadFavorites = () => {
-      const saved = localStorage.getItem("savedItems");
+      const saved = localStorage.getItem(`savedItems_${user?.id}`);
       if (saved) {
         const items = JSON.parse(saved);
         const spotIds = items
@@ -31,10 +33,10 @@ export default function Spots() {
     
     window.addEventListener("storage", loadFavorites);
     return () => window.removeEventListener("storage", loadFavorites);
-  }, []);
+  }, [user?.id]);
 
   const toggleFavorite = (id: string, name: string) => {
-    const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
+    const savedItems = JSON.parse(localStorage.getItem(`savedItems_${user?.id}`) || "[]");
     const exists = savedItems.some((item: any) => item.id === id && item.type === "spot");
     
     if (exists) {
@@ -53,7 +55,7 @@ export default function Spots() {
       });
       setFavorites(prev => [...prev, id]);
     }
-    localStorage.setItem("savedItems", JSON.stringify(savedItems));
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
   };
 
   const categories = ["전체", ...Array.from(new Set(spotsData.spots.map(s => s.category)))];

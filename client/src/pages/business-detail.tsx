@@ -3,6 +3,7 @@ import { useParams } from "wouter";
 import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { useQuery } from "@tanstack/react-query";
 import { useBusinessStatus } from "@/hooks/use-business-status";
@@ -85,6 +86,7 @@ export default function BusinessDetail() {
   const { id } = useParams<{ id: string }>();
   const { primaryColor } = useTheme();
   const { toast } = useToast();
+  const { user } = useAuth();
 
   const { data: business, isLoading, error } = useQuery<BusinessData>({
     queryKey: ['/api/businesses', id],
@@ -92,13 +94,13 @@ export default function BusinessDetail() {
   });
 
   const [savedItems, setSavedItems] = useState<SavedItem[]>(() => {
-    const saved = localStorage.getItem("savedItems");
+    const saved = localStorage.getItem(`savedItems_${user?.id}`);
     return saved ? JSON.parse(saved) : [];
   });
 
   useEffect(() => {
-    localStorage.setItem("savedItems", JSON.stringify(savedItems));
-  }, [savedItems]);
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
+  }, [savedItems, user?.id]);
 
   const isFavorite = savedItems.some(item => item.id === id && item.type === "business");
 

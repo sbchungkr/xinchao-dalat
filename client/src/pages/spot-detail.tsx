@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { ArrowLeft, Heart, CheckCircle, MapPin, Clock, Tag, Map, Lightbulb } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
 import spotsData from "@/data/spots.json";
 import spotsDetailData from "@/data/spots-detail.json";
 import { getSpotImage } from "@/lib/spot-images";
@@ -27,6 +28,7 @@ export default function SpotDetail() {
   const [, setLocation] = useLocation();
   const { primaryColor } = useTheme();
   const { toast } = useToast();
+  const { user } = useAuth();
   const spotId = params.id || "1";
   
   const spot = spotsDetail[spotId];
@@ -35,13 +37,13 @@ export default function SpotDetail() {
   const [isFavorite, setIsFavorite] = useState(false);
 
   useEffect(() => {
-    const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
+    const savedItems = JSON.parse(localStorage.getItem(`savedItems_${user?.id}`) || "[]");
     const exists = savedItems.some((item: any) => item.id === spotId && item.type === "spot");
     setIsFavorite(exists);
-  }, [spotId]);
+  }, [spotId, user?.id]);
 
   const toggleFavorite = () => {
-    const savedItems = JSON.parse(localStorage.getItem("savedItems") || "[]");
+    const savedItems = JSON.parse(localStorage.getItem(`savedItems_${user?.id}`) || "[]");
     
     if (isFavorite) {
       const idx = savedItems.findIndex((item: any) => item.id === spotId && item.type === "spot");
@@ -61,7 +63,7 @@ export default function SpotDetail() {
       });
     }
     
-    localStorage.setItem("savedItems", JSON.stringify(savedItems));
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
     setIsFavorite(!isFavorite);
   };
 

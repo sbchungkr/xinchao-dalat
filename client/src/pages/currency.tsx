@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/page-header";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
 import type { ExchangeRate } from "@shared/schema";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { Button } from "@/components/ui/button";
@@ -50,6 +51,7 @@ const EXCHANGE_BUSINESS_IDS: Record<string, string> = {
 export default function Currency() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
+  const { user } = useAuth();
   const [, navigate] = useLocation();
   const {
     rateDisplay,
@@ -67,7 +69,7 @@ export default function Currency() {
   });
 
   const [savedItems, setSavedItems] = useState<SavedItem[]>(() => {
-    const saved = localStorage.getItem("savedItems");
+    const saved = localStorage.getItem(`savedItems_${user?.id}`);
     return saved ? JSON.parse(saved) : [];
   });
 
@@ -121,8 +123,8 @@ export default function Currency() {
   }, [liveRates]);
 
   useEffect(() => {
-    localStorage.setItem("savedItems", JSON.stringify(savedItems));
-  }, [savedItems]);
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
+  }, [savedItems, user?.id]);
 
   // Kim Gia exchange rate history state
   const [kimGiaChartRange, setKimGiaChartRange] = useState<"day" | "week" | "month">("week");
