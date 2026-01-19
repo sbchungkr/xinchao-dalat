@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { ArrowLeft, Crown, Loader2, Mail, Lock, Eye, EyeOff, User, KeyRound, CheckCircle2, XCircle } from "lucide-react";
+import { ArrowLeft, Crown, Loader2, Mail, Lock, Eye, EyeOff, User, CheckCircle2, XCircle } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { RiKakaoTalkFill } from "react-icons/ri";
 import { useAuth } from "@/hooks/use-auth";
@@ -19,7 +19,6 @@ interface AuthUrls {
   emailConfigured: boolean;
 }
 
-// Password validation rules
 const validatePassword = (password: string) => {
   const rules = {
     minLength: password.length >= 10,
@@ -40,7 +39,7 @@ export default function Login() {
   const { primaryColor } = useTheme();
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const [mode, setMode] = useState<"login" | "register" | "forgot">("login");
+  const [mode, setMode] = useState<"login" | "register" | "forgot" | "findId">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
@@ -107,6 +106,21 @@ export default function Login() {
     },
   });
 
+  const findIdMutation = useMutation({
+    mutationFn: async (data: { displayName: string }) => {
+      const response = await apiRequest("POST", "/api/auth/find-id", data);
+      return response.json();
+    },
+    onSuccess: (data: { email: string }) => {
+      const maskedEmail = data.email.replace(/(.{2})(.*)(@.*)/, "$1***$3");
+      setSuccessMessage(`가입된 이메일: ${maskedEmail}`);
+      setError(null);
+    },
+    onError: () => {
+      setError("해당 닉네임으로 등록된 계정을 찾을 수 없습니다.");
+    },
+  });
+
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -114,6 +128,11 @@ export default function Login() {
     
     if (mode === "forgot") {
       forgotPasswordMutation.mutate({ email });
+      return;
+    }
+
+    if (mode === "findId") {
+      findIdMutation.mutate({ displayName });
       return;
     }
     
@@ -128,9 +147,9 @@ export default function Login() {
     }
   };
 
-  const isSubmitting = loginMutation.isPending || registerMutation.isPending || forgotPasswordMutation.isPending;
+  const isSubmitting = loginMutation.isPending || registerMutation.isPending || forgotPasswordMutation.isPending || findIdMutation.isPending;
 
-  const switchMode = (newMode: "login" | "register" | "forgot") => {
+  const switchMode = (newMode: "login" | "register" | "forgot" | "findId") => {
     setMode(newMode);
     setError(null);
     setSuccessMessage(null);
@@ -175,309 +194,357 @@ export default function Login() {
     );
   }
 
-  return (
-    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <header className="sticky top-0 z-50 bg-white/80 dark:bg-[#2A2C2E]/80 backdrop-blur-xl border-b border-[#E0E0E0]/50 dark:border-[#404244]/50">
-        <div className="flex items-center justify-between px-4 py-3 max-w-lg lg:max-w-4xl mx-auto">
-          <button
-            onClick={() => setLocation("/settings")}
-            className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
-            data-testid="button-back"
-          >
-            <ArrowLeft className="w-5 h-5 text-[#1A1A1A] dark:text-[#ECEDEE]" />
-          </button>
-          <h1 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
-            {mode === "forgot" ? "비밀번호 찾기" : "로그인"}
-          </h1>
-          <div className="w-10" />
-        </div>
-      </header>
+  const getHeaderTitle = () => {
+    switch (mode) {
+      case "forgot": return "비밀번호 찾기";
+      case "findId": return "아이디 찾기";
+      case "register": return "회원가입";
+      default: return "로그인";
+    }
+  };
 
-      <main className="px-4 py-6 max-w-lg mx-auto">
-        {/* Hero Banner with Beach Image */}
-        <div className="relative rounded-2xl overflow-hidden mb-4 h-40">
+  return (
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A]">
+      {/* Hero Section with Overlapping Card */}
+      <div className="relative">
+        {/* Background Image */}
+        <div className="relative h-72 overflow-hidden">
           <img 
             src={beachBackground} 
             alt="다낭 해변" 
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-          <div className="absolute bottom-4 left-4 right-4 text-white">
-            <h2 className="text-2xl font-bold mb-1">XinChao DaNang</h2>
-            <p className="text-sm text-white/90">로그인하여 더 많은 기능을 이용하세요</p>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60" />
+          
+          {/* Header */}
+          <div className="absolute top-0 left-0 right-0 z-10 flex items-center justify-between px-4 py-4">
+            <button
+              onClick={() => setLocation("/settings")}
+              className="w-10 h-10 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors"
+              data-testid="button-back"
+            >
+              <ArrowLeft className="w-5 h-5 text-white" />
+            </button>
+            <h1 className="text-lg font-bold text-white">
+              {getHeaderTitle()}
+            </h1>
+            <div className="w-10" />
+          </div>
+          
+          {/* Welcome Text */}
+          <div className="absolute bottom-16 left-0 right-0 text-center text-white px-4">
+            <h2 className="text-3xl font-bold mb-2">XinChao DaNang</h2>
+            <p className="text-sm text-white/90">다낭 여행의 모든 것을 한 곳에서</p>
           </div>
         </div>
 
-        {error && (
-          <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-4 mb-4">
-            <p className="text-red-600 dark:text-red-400 text-sm text-center">{error}</p>
-          </div>
-        )}
-
-        {successMessage && (
-          <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-4 mb-4">
-            <p className="text-green-600 dark:text-green-400 text-sm text-center">{successMessage}</p>
-          </div>
-        )}
-
-        {/* Email Login Card */}
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_8px_rgba(0,0,0,0.08)] p-5 mb-3">
-          <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 text-center">
-            {mode === "register" ? "이메일로 회원가입" : mode === "forgot" ? "비밀번호 찾기" : "이메일로 로그인"}
-          </h3>
-          
-          <form onSubmit={handleEmailSubmit} className="space-y-2.5">
-            {mode === "register" && (
-              <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
-                <Input
-                  type="text"
-                  placeholder="닉네임 (선택)"
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  className="pl-10 h-11 rounded-xl"
-                  data-testid="input-displayname"
-                />
+        {/* Overlapping Login Card */}
+        <div className="relative -mt-12 px-4 pb-6">
+          <div className="max-w-lg mx-auto">
+            {error && (
+              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-3 mb-3">
+                <p className="text-red-600 dark:text-red-400 text-sm text-center">{error}</p>
               </div>
             )}
-            
-            <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
-              <Input
-                type="email"
-                placeholder="이메일"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="pl-10 h-11 rounded-xl"
-                data-testid="input-email"
-              />
-            </div>
-            
-            {mode !== "forgot" && (
-              <>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
-                  <Input
-                    type={showPassword ? "text" : "password"}
-                    placeholder={mode === "register" ? "비밀번호 (10자 이상)" : "비밀번호"}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    onFocus={() => mode === "register" && setShowPasswordRules(true)}
-                    required
-                    className="pl-10 pr-10 h-11 rounded-xl"
-                    data-testid="input-password"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#999999] hover:text-[#666666]"
-                    data-testid="button-toggle-password"
-                  >
-                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                  </button>
-                </div>
 
-                {/* Password Rules (only for register mode) */}
-                {mode === "register" && showPasswordRules && password.length > 0 && (
-                  <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl p-3 space-y-1.5">
-                    <p className="text-xs font-medium text-[#666666] dark:text-[#AAAAAA] mb-2">비밀번호 조건:</p>
-                    <div className="flex items-center gap-2">
-                      {passwordValidation.rules.minLength ? (
-                        <CheckCircle2 className="w-4 h-4 text-green-500" />
-                      ) : (
-                        <XCircle className="w-4 h-4 text-red-400" />
-                      )}
-                      <span className={`text-xs ${passwordValidation.rules.minLength ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
-                        10자 이상
-                      </span>
+            {successMessage && (
+              <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-3 mb-3">
+                <p className="text-green-600 dark:text-green-400 text-sm text-center">{successMessage}</p>
+              </div>
+            )}
+
+            {/* Combined Login Card */}
+            <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-lg p-5">
+              {mode === "login" && (
+                <>
+                  {/* Social Login Buttons */}
+                  <div className="space-y-2.5 mb-4">
+                    <a
+                      href="/api/auth/google"
+                      className={`w-full flex items-center justify-center gap-3 py-3 rounded-xl font-medium transition-all ${
+                        authUrls?.googleConfigured 
+                          ? "bg-white dark:bg-[#3C3F41] border-2 border-[#E0E0E0] dark:border-[#505254] text-[#1A1A1A] dark:text-[#ECEDEE] hover:bg-[#F5F5F5] dark:hover:bg-[#4A4D4F]"
+                          : "bg-gray-100 dark:bg-[#3C3F41] text-gray-400 dark:text-gray-500 cursor-not-allowed"
+                      }`}
+                      onClick={(e) => {
+                        if (!authUrls?.googleConfigured) {
+                          e.preventDefault();
+                          setError("Google 로그인이 아직 설정되지 않았습니다.");
+                        }
+                      }}
+                      data-testid="button-google-login"
+                    >
+                      <FcGoogle className="w-5 h-5" />
+                      Google로 로그인
+                    </a>
+
+                    <a
+                      href="/api/auth/kakao"
+                      className={`w-full flex items-center justify-center gap-3 py-3 rounded-xl font-medium transition-all ${
+                        authUrls?.kakaoConfigured 
+                          ? "bg-[#FEE500] text-[#000000] hover:bg-[#F6DD00]"
+                          : "bg-[#FEE500]/50 text-[#000000]/50 cursor-not-allowed"
+                      }`}
+                      onClick={(e) => {
+                        if (!authUrls?.kakaoConfigured) {
+                          e.preventDefault();
+                          setError("카카오 로그인이 아직 설정되지 않았습니다.");
+                        }
+                      }}
+                      data-testid="button-kakao-login"
+                    >
+                      <RiKakaoTalkFill className="w-5 h-5" />
+                      카카오로 로그인
+                    </a>
+                  </div>
+
+                  {/* Divider */}
+                  <div className="relative my-4">
+                    <div className="absolute inset-0 flex items-center">
+                      <div className="w-full border-t border-[#E0E0E0] dark:border-[#404244]" />
                     </div>
-                    <div className="flex items-center gap-2">
-                      {passwordValidation.rules.hasLetter ? (
-                        <CheckCircle2 className="w-4 h-4 text-green-500" />
-                      ) : (
-                        <XCircle className="w-4 h-4 text-red-400" />
-                      )}
-                      <span className={`text-xs ${passwordValidation.rules.hasLetter ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
-                        영문자 포함
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {passwordValidation.rules.hasNumber ? (
-                        <CheckCircle2 className="w-4 h-4 text-green-500" />
-                      ) : (
-                        <XCircle className="w-4 h-4 text-red-400" />
-                      )}
-                      <span className={`text-xs ${passwordValidation.rules.hasNumber ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
-                        숫자 포함
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {passwordValidation.rules.hasSpecial ? (
-                        <CheckCircle2 className="w-4 h-4 text-green-500" />
-                      ) : (
-                        <XCircle className="w-4 h-4 text-red-400" />
-                      )}
-                      <span className={`text-xs ${passwordValidation.rules.hasSpecial ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
-                        특수문자 포함 (!@#$%^&* 등)
+                    <div className="relative flex justify-center text-sm">
+                      <span className="px-4 bg-white dark:bg-[#2A2C2E] text-[#999999] dark:text-[#777777]">
+                        또는
                       </span>
                     </div>
                   </div>
-                )}
-              </>
-            )}
-            
-            <Button
-              type="submit"
-              disabled={isSubmitting || (mode === "register" && !passwordValidation.isValid && password.length > 0)}
-              className="w-full h-11 rounded-xl font-medium"
-              style={{ backgroundColor: primaryColor }}
-              data-testid="button-email-submit"
-            >
-              {isSubmitting ? (
-                <Loader2 className="w-5 h-5 animate-spin" />
-              ) : mode === "register" ? (
-                "회원가입"
-              ) : mode === "forgot" ? (
-                "비밀번호 재설정 링크 발송"
-              ) : (
-                "로그인"
+                </>
               )}
-            </Button>
-          </form>
-          
-          <div className="mt-3 text-center space-y-1.5">
+
+              {/* Email Form */}
+              <form onSubmit={handleEmailSubmit} className="space-y-2.5">
+                {mode === "findId" && (
+                  <div className="relative">
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
+                    <Input
+                      type="text"
+                      placeholder="가입 시 등록한 닉네임"
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      required
+                      className="pl-10 h-11 rounded-xl"
+                      data-testid="input-displayname-find"
+                    />
+                  </div>
+                )}
+
+                {mode === "register" && (
+                  <div className="relative">
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
+                    <Input
+                      type="text"
+                      placeholder="닉네임 (선택)"
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      className="pl-10 h-11 rounded-xl"
+                      data-testid="input-displayname"
+                    />
+                  </div>
+                )}
+                
+                {mode !== "findId" && (
+                  <div className="relative">
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
+                    <Input
+                      type="email"
+                      placeholder="이메일"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                      className="pl-10 h-11 rounded-xl"
+                      data-testid="input-email"
+                    />
+                  </div>
+                )}
+                
+                {(mode === "login" || mode === "register") && (
+                  <>
+                    <div className="relative">
+                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
+                      <Input
+                        type={showPassword ? "text" : "password"}
+                        placeholder={mode === "register" ? "비밀번호 (10자 이상)" : "비밀번호"}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        onFocus={() => mode === "register" && setShowPasswordRules(true)}
+                        required
+                        className="pl-10 pr-10 h-11 rounded-xl"
+                        data-testid="input-password"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#999999] hover:text-[#666666]"
+                        data-testid="button-toggle-password"
+                      >
+                        {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                      </button>
+                    </div>
+
+                    {/* Password Rules (only for register mode) */}
+                    {mode === "register" && showPasswordRules && password.length > 0 && (
+                      <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl p-3 space-y-1.5">
+                        <p className="text-xs font-medium text-[#666666] dark:text-[#AAAAAA] mb-2">비밀번호 조건:</p>
+                        <div className="flex items-center gap-2">
+                          {passwordValidation.rules.minLength ? (
+                            <CheckCircle2 className="w-4 h-4 text-green-500" />
+                          ) : (
+                            <XCircle className="w-4 h-4 text-red-400" />
+                          )}
+                          <span className={`text-xs ${passwordValidation.rules.minLength ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
+                            10자 이상
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          {passwordValidation.rules.hasLetter ? (
+                            <CheckCircle2 className="w-4 h-4 text-green-500" />
+                          ) : (
+                            <XCircle className="w-4 h-4 text-red-400" />
+                          )}
+                          <span className={`text-xs ${passwordValidation.rules.hasLetter ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
+                            영문자 포함
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          {passwordValidation.rules.hasNumber ? (
+                            <CheckCircle2 className="w-4 h-4 text-green-500" />
+                          ) : (
+                            <XCircle className="w-4 h-4 text-red-400" />
+                          )}
+                          <span className={`text-xs ${passwordValidation.rules.hasNumber ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
+                            숫자 포함
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          {passwordValidation.rules.hasSpecial ? (
+                            <CheckCircle2 className="w-4 h-4 text-green-500" />
+                          ) : (
+                            <XCircle className="w-4 h-4 text-red-400" />
+                          )}
+                          <span className={`text-xs ${passwordValidation.rules.hasSpecial ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
+                            특수문자 포함 (!@#$%^&* 등)
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                  </>
+                )}
+                
+                <Button
+                  type="submit"
+                  disabled={isSubmitting || (mode === "register" && !passwordValidation.isValid && password.length > 0)}
+                  className="w-full h-11 rounded-xl font-medium"
+                  style={{ backgroundColor: primaryColor }}
+                  data-testid="button-email-submit"
+                >
+                  {isSubmitting ? (
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                  ) : mode === "register" ? (
+                    "회원가입"
+                  ) : mode === "forgot" ? (
+                    "비밀번호 재설정 링크 발송"
+                  ) : mode === "findId" ? (
+                    "아이디 찾기"
+                  ) : (
+                    "로그인"
+                  )}
+                </Button>
+              </form>
+              
+              {/* Mode Switch Links */}
+              <div className="mt-4 flex items-center justify-center text-sm text-[#666666] dark:text-[#BBBBBB]">
+                {mode === "login" && (
+                  <>
+                    <button
+                      onClick={() => switchMode("findId")}
+                      className="hover:underline"
+                      data-testid="button-find-id"
+                    >
+                      아이디찾기
+                    </button>
+                    <span className="mx-2 text-[#D0D0D0] dark:text-[#555555]">|</span>
+                    <button
+                      onClick={() => switchMode("forgot")}
+                      className="hover:underline"
+                      data-testid="button-forgot-password"
+                    >
+                      비밀번호찾기
+                    </button>
+                    <span className="mx-2 text-[#D0D0D0] dark:text-[#555555]">|</span>
+                    <button
+                      onClick={() => switchMode("register")}
+                      className="hover:underline"
+                      data-testid="button-toggle-mode"
+                    >
+                      회원가입
+                    </button>
+                  </>
+                )}
+                {(mode === "register" || mode === "forgot" || mode === "findId") && (
+                  <button
+                    onClick={() => switchMode("login")}
+                    className="hover:underline"
+                    data-testid="button-back-to-login"
+                  >
+                    로그인으로 돌아가기
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Benefits Card - Only show in login mode */}
             {mode === "login" && (
-              <>
+              <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-lg p-5 mt-4">
+                <div className="flex items-start gap-3">
+                  <div 
+                    className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
+                    style={{ backgroundColor: `${primaryColor}20` }}
+                  >
+                    <Crown className="w-5 h-5" style={{ color: primaryColor }} />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">
+                      회원 혜택
+                    </h4>
+                    <ul className="text-sm text-[#666666] dark:text-[#BBBBBB] space-y-0.5">
+                      <li>• 무제한 쿠폰 발급</li>
+                      <li>• 나만의 여행 리스트 저장</li>
+                      <li>• 프리미엄 정보 제공</li>
+                      <li>• 일정표 및 각종 소통카드 제공</li>
+                      <li>• 로컬사람들만 아는 시크릿 명소정보 제공</li>
+                      <li>• 커뮤니티 참여</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Terms and Privacy */}
+            <div className="mt-4 text-center">
+              <p className="text-xs text-[#999999] dark:text-[#777777]">
+                로그인 시{" "}
                 <button
-                  onClick={() => switchMode("forgot")}
-                  className="text-sm text-[#666666] dark:text-[#BBBBBB] hover:underline flex items-center justify-center gap-1 mx-auto"
-                  data-testid="button-forgot-password"
+                  onClick={() => setLocation("/terms")}
+                  className="underline hover:text-[#666666] dark:hover:text-[#AAAAAA]"
+                  data-testid="link-terms"
                 >
-                  <KeyRound className="w-4 h-4" />
-                  비밀번호를 잊으셨나요?
+                  이용약관
                 </button>
+                {" "}및{" "}
                 <button
-                  onClick={() => switchMode("register")}
-                  className="text-sm text-[#666666] dark:text-[#BBBBBB] hover:underline block mx-auto"
-                  data-testid="button-toggle-mode"
+                  onClick={() => setLocation("/privacy")}
+                  className="underline hover:text-[#666666] dark:hover:text-[#AAAAAA]"
+                  data-testid="link-privacy"
                 >
-                  계정이 없으신가요? 회원가입
+                  개인정보처리방침
                 </button>
-              </>
-            )}
-            {mode === "register" && (
-              <button
-                onClick={() => switchMode("login")}
-                className="text-sm text-[#666666] dark:text-[#BBBBBB] hover:underline"
-                data-testid="button-toggle-mode"
-              >
-                이미 계정이 있으신가요? 로그인
-              </button>
-            )}
-            {mode === "forgot" && (
-              <button
-                onClick={() => switchMode("login")}
-                className="text-sm text-[#666666] dark:text-[#BBBBBB] hover:underline"
-                data-testid="button-back-to-login"
-              >
-                로그인으로 돌아가기
-              </button>
-            )}
+                에 동의하게 됩니다.
+              </p>
+            </div>
           </div>
         </div>
-
-        {mode !== "forgot" && (
-          <>
-            {/* Divider */}
-            <div className="relative my-3">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-[#E0E0E0] dark:border-[#404244]" />
-              </div>
-              <div className="relative flex justify-center text-sm">
-                <span className="px-4 bg-[#F8F9FA] dark:bg-[#1A1A1A] text-[#999999] dark:text-[#777777]">
-                  또는
-                </span>
-              </div>
-            </div>
-
-            {/* Social Login Card */}
-            <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_8px_rgba(0,0,0,0.08)] p-5 mb-3">
-              <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 text-center">
-                소셜 로그인
-              </h3>
-              
-              <div className="space-y-2.5">
-                <a
-                  href="/api/auth/google"
-                  className={`w-full flex items-center justify-center gap-3 py-3 rounded-xl font-medium transition-all ${
-                    authUrls?.googleConfigured 
-                      ? "bg-white dark:bg-[#3C3F41] border-2 border-[#E0E0E0] dark:border-[#505254] text-[#1A1A1A] dark:text-[#ECEDEE] hover:bg-[#F5F5F5] dark:hover:bg-[#4A4D4F]"
-                      : "bg-gray-100 dark:bg-[#3C3F41] text-gray-400 dark:text-gray-500 cursor-not-allowed"
-                  }`}
-                  onClick={(e) => {
-                    if (!authUrls?.googleConfigured) {
-                      e.preventDefault();
-                      setError("Google 로그인이 아직 설정되지 않았습니다.");
-                    }
-                  }}
-                  data-testid="button-google-login"
-                >
-                  <FcGoogle className="w-5 h-5" />
-                  Google로 로그인
-                </a>
-
-                <a
-                  href="/api/auth/kakao"
-                  className={`w-full flex items-center justify-center gap-3 py-3 rounded-xl font-medium transition-all ${
-                    authUrls?.kakaoConfigured 
-                      ? "bg-[#FEE500] text-[#000000] hover:bg-[#F6DD00]"
-                      : "bg-[#FEE500]/50 text-[#000000]/50 cursor-not-allowed"
-                  }`}
-                  onClick={(e) => {
-                    if (!authUrls?.kakaoConfigured) {
-                      e.preventDefault();
-                      setError("카카오 로그인이 아직 설정되지 않았습니다. 곧 추가될 예정입니다.");
-                    }
-                  }}
-                  data-testid="button-kakao-login"
-                >
-                  <RiKakaoTalkFill className="w-5 h-5" />
-                  카카오로 로그인
-                </a>
-              </div>
-            </div>
-
-            {/* Benefits Card */}
-            <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_8px_rgba(0,0,0,0.08)] p-5">
-              <div className="flex items-start gap-3">
-                <div 
-                  className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
-                  style={{ backgroundColor: `${primaryColor}20` }}
-                >
-                  <Crown className="w-5 h-5" style={{ color: primaryColor }} />
-                </div>
-                <div>
-                  <h4 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">
-                    회원 혜택
-                  </h4>
-                  <ul className="text-sm text-[#666666] dark:text-[#BBBBBB] space-y-0.5">
-                    <li>• 무제한 쿠폰 발급</li>
-                    <li>• 나만의 여행 리스트 저장</li>
-                    <li>• 실시간 환율 알림</li>
-                    <li>• 커뮤니티 참여</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </>
-        )}
-
-        <p className="text-xs text-center text-[#999999] dark:text-[#777777] mt-4">
-          로그인 시 <span className="underline">이용약관</span> 및{" "}
-          <span className="underline">개인정보처리방침</span>에 동의하게 됩니다.
-        </p>
-      </main>
+      </div>
     </div>
   );
 }

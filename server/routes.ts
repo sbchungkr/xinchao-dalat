@@ -231,6 +231,27 @@ export async function registerRoutes(
   // Password reset token storage (in production, use database)
   const passwordResetTokens = new Map<string, { email: string; expiresAt: Date }>();
   
+  // Find ID (username/email) by display name
+  app.post("/api/auth/find-id", async (req, res) => {
+    try {
+      const { displayName } = req.body;
+      
+      if (!displayName) {
+        return res.status(400).json({ error: "닉네임을 입력해주세요." });
+      }
+      
+      const user = await storage.getUserByDisplayName(displayName);
+      if (!user || !user.email) {
+        return res.status(404).json({ error: "해당 닉네임으로 등록된 계정을 찾을 수 없습니다." });
+      }
+      
+      res.json({ email: user.email });
+    } catch (error) {
+      console.error("Find ID error:", error);
+      res.status(500).json({ error: "아이디 찾기 중 오류가 발생했습니다." });
+    }
+  });
+  
   // Forgot password - request reset
   app.post("/api/auth/forgot-password", async (req, res) => {
     try {
