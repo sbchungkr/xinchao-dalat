@@ -15,18 +15,18 @@ function getUserRoleBadge(user: { role: string; tier: string }) {
   if (user.role === 'admin') {
     return { 
       text: '관리자', 
-      className: 'bg-orange-500/10 text-orange-600 dark:text-orange-400',
-      bgColor: 'bg-orange-500/20',
-      iconColor: 'text-orange-600 dark:text-orange-400',
+      className: 'bg-red-500/10 text-red-600 dark:text-red-400',
+      bgColor: 'bg-red-500/20',
+      iconColor: 'text-red-600 dark:text-red-400',
       icon: Shield
     };
   }
   if (user.role === 'sub_admin') {
     return { 
       text: '부관리자', 
-      className: 'bg-orange-500/10 text-orange-600 dark:text-orange-400',
-      bgColor: 'bg-orange-500/20',
-      iconColor: 'text-orange-600 dark:text-orange-400',
+      className: 'bg-red-500/10 text-red-600 dark:text-red-400',
+      bgColor: 'bg-red-500/20',
+      iconColor: 'text-red-600 dark:text-red-400',
       icon: ShieldCheck
     };
   }
@@ -106,10 +106,13 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
         <div className="flex flex-col h-full">
           {/* Header with Logo, Title and Close Button */}
           <div className="flex items-center justify-between p-4 border-b border-border">
-            <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+            <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
               <img src={logoImage} alt="Logo" className="w-full h-full object-cover" />
             </div>
-            <h2 className="text-lg font-bold text-foreground flex-1 text-center">씬짜오 다낭</h2>
+            <div className="flex-1 text-center">
+              <h2 className="text-lg font-bold text-foreground">씬짜오 다낭</h2>
+              <p className="text-xs text-muted-foreground">다낭여행의 모든것</p>
+            </div>
             <button
               onClick={onClose}
               className="p-2 text-foreground/80 hover:text-foreground transition-colors"
@@ -220,7 +223,7 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                   </button>
 
                   {/* Separator */}
-                  <div className="my-3 border-t border-border" />
+                  <div className="my-1 border-t border-border" />
 
                   {/* Logout Menu Item */}
                   <button
