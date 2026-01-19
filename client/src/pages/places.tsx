@@ -213,7 +213,7 @@ function SearchModal({
                   className="w-full p-4 rounded-xl bg-gray-50 dark:bg-[#1A1A1A] hover:bg-gray-100 dark:hover:bg-[#333] transition-colors text-left flex gap-3"
                   data-testid={`search-result-${place.id}`}
                 >
-                  <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-gray-200 dark:bg-gray-700">
+                  <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-gray-200 dark:bg-gray-700">
                     {(place.mainImage || place.images?.[0]) && (
                       <img
                         src={place.mainImage || place.images?.[0]}
@@ -221,6 +221,9 @@ function SearchModal({
                         className="w-full h-full object-cover"
                       />
                     )}
+                    <div className="absolute bottom-0.5 right-0.5 text-base">
+                      {place.businessOrigin === 'korean' ? '🇰🇷' : '🇻🇳'}
+                    </div>
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">

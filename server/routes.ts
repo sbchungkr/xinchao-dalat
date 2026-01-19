@@ -3296,9 +3296,23 @@ export async function registerRoutes(
         });
       }
       
+      // Remove duplicate businesses with same name (keep first occurrence, prefer korean over vietnamese)
+      const uniqueBusinesses = filtered.reduce((acc, business) => {
+        const existingIndex = acc.findIndex(b => b.name === business.name);
+        if (existingIndex === -1) {
+          acc.push(business);
+        } else {
+          // If current is korean and existing is vietnamese, replace
+          if (business.businessOrigin === 'korean' && acc[existingIndex].businessOrigin === 'vietnamese') {
+            acc[existingIndex] = business;
+          }
+        }
+        return acc;
+      }, [] as typeof filtered);
+      
       res.json({
-        businesses: filtered,
-        total: filtered.length,
+        businesses: uniqueBusinesses,
+        total: uniqueBusinesses.length,
       });
     } catch (error) {
       console.error("Failed to search businesses:", error);
