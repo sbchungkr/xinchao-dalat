@@ -223,7 +223,7 @@ export default function BusinessDetail() {
       </div>
 
       <div className="pb-24">
-        <div className="relative w-full h-56 bg-gray-200 dark:bg-[#2A2A2A]">
+        <div className="relative w-full h-[219px] bg-gray-200 dark:bg-[#2A2A2A]">
           {business.mainImage ? (
             <img
               src={business.mainImage}
@@ -243,7 +243,7 @@ export default function BusinessDetail() {
             <div className="absolute inset-0 bg-black/50 flex items-center justify-center" data-testid="status-overlay">
               <div className="bg-black/70 px-4 py-3 rounded-xl text-center max-w-[80%]">
                 <Clock className="w-6 h-6 text-white mx-auto mb-2" />
-                <p className="text-white text-sm font-medium leading-relaxed whitespace-pre-line" data-testid="status-message">
+                <p className="text-white text-lg font-medium leading-relaxed whitespace-pre-line" data-testid="status-message">
                   {businessStatus.message}
                 </p>
               </div>

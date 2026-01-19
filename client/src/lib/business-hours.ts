@@ -34,12 +34,17 @@ export interface BusinessStatusResult {
 const parseCache = new Map<string, ParsedBusinessHours>();
 
 // Parse time string like "09:00" to minutes from midnight
+// Supports 24:00 as end of day (equivalent to midnight next day = 1440 minutes)
 function parseTime(timeStr: string): number | null {
   const match = timeStr.match(/(\d{1,2}):(\d{2})/);
   if (!match) return null;
   const hours = parseInt(match[1], 10);
   const minutes = parseInt(match[2], 10);
-  if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) return null;
+  // Allow 24:00 as a valid end time (midnight)
+  if (hours < 0 || hours > 24 || minutes < 0 || minutes > 59) return null;
+  // 24:00 is treated as 1440 minutes (end of day)
+  if (hours === 24 && minutes === 0) return 1440;
+  if (hours === 24) return null; // 24:xx (except 24:00) is invalid
   return hours * 60 + minutes;
 }
 
