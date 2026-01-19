@@ -633,7 +633,7 @@ export function BusinessDetailEditor({
                 <p className="text-xs text-[#999] mt-1 text-right">{formData.description.length}/200자</p>
               </div>
             ) : (
-              <p className="text-[15px] text-[#666666] dark:text-[#BBBBBB] leading-[22px]">
+              <p className="text-[15px] text-[#666666] dark:text-[#BBBBBB] leading-[22px] whitespace-pre-line">
                 {formData.description || "업소 설명을 입력하세요..."}
               </p>
             )}
