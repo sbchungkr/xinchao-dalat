@@ -51,6 +51,7 @@ const Community = lazy(() => import("@/pages/community"));
 const BusinessInquiry = lazy(() => import("@/pages/business-inquiry"));
 const Itinerary = lazy(() => import("@/pages/itinerary"));
 const Login = lazy(() => import("@/pages/login"));
+const ResetPassword = lazy(() => import("@/pages/reset-password"));
 const MyBusiness = lazy(() => import("@/pages/my-business"));
 const BusinessDetail = lazy(() => import("@/pages/business-detail"));
 const NotFound = lazy(() => import("@/pages/not-found"));
@@ -91,6 +92,7 @@ function Routes() {
         <Route path="/business-inquiry" component={BusinessInquiry} />
         <Route path="/itinerary" component={Itinerary} />
         <Route path="/login" component={Login} />
+        <Route path="/reset-password" component={ResetPassword} />
         <Route path="/my-business" component={MyBusiness} />
         <Route path="/business/:id" component={BusinessDetail} />
         <Route path="/admin">

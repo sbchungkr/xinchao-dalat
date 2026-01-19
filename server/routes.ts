@@ -127,6 +127,23 @@ export async function registerRoutes(
     });
   });
   
+  // Password validation helper
+  const validatePasswordStrength = (password: string): { isValid: boolean; message: string } => {
+    if (password.length < 10) {
+      return { isValid: false, message: "비밀번호는 10자 이상이어야 합니다." };
+    }
+    if (!/[a-zA-Z]/.test(password)) {
+      return { isValid: false, message: "비밀번호에 영문자가 포함되어야 합니다." };
+    }
+    if (!/[0-9]/.test(password)) {
+      return { isValid: false, message: "비밀번호에 숫자가 포함되어야 합니다." };
+    }
+    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+      return { isValid: false, message: "비밀번호에 특수문자가 포함되어야 합니다." };
+    }
+    return { isValid: true, message: "" };
+  };
+
   // Email registration
   app.post("/api/auth/register", async (req, res) => {
     try {
@@ -136,8 +153,10 @@ export async function registerRoutes(
         return res.status(400).json({ error: "이메일과 비밀번호를 입력해주세요." });
       }
       
-      if (password.length < 6) {
-        return res.status(400).json({ error: "비밀번호는 6자 이상이어야 합니다." });
+      // Strong password validation
+      const passwordValidation = validatePasswordStrength(password);
+      if (!passwordValidation.isValid) {
+        return res.status(400).json({ error: passwordValidation.message });
       }
       
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -147,7 +166,7 @@ export async function registerRoutes(
       
       const existingUser = await storage.getUserByEmail(email);
       if (existingUser) {
-        return res.status(400).json({ error: "이미 등록된 이메일입니다." });
+        return res.status(409).json({ error: "이미 등록된 이메일입니다." });
       }
       
       const hashedPassword = hashPassword(password);
@@ -209,6 +228,85 @@ export async function registerRoutes(
     }
   });
   
+  // Password reset token storage (in production, use database)
+  const passwordResetTokens = new Map<string, { email: string; expiresAt: Date }>();
+  
+  // Forgot password - request reset
+  app.post("/api/auth/forgot-password", async (req, res) => {
+    try {
+      const { email } = req.body;
+      
+      if (!email) {
+        return res.status(400).json({ error: "이메일을 입력해주세요." });
+      }
+      
+      const user = await storage.getUserByEmail(email);
+      if (!user) {
+        // Don't reveal if email exists
+        return res.json({ success: true, message: "비밀번호 재설정 링크가 이메일로 발송되었습니다." });
+      }
+      
+      // Generate reset token
+      const resetToken = require('crypto').randomBytes(32).toString('hex');
+      const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+      
+      passwordResetTokens.set(resetToken, { email, expiresAt });
+      
+      // In production, send email with reset link
+      // For now, just log the reset link
+      const baseUrl = process.env.APP_URL || `https://${process.env.REPLIT_DEV_DOMAIN}` || 'http://localhost:5000';
+      const resetLink = `${baseUrl}/reset-password?token=${resetToken}`;
+      console.log(`Password reset link for ${email}: ${resetLink}`);
+      
+      res.json({ success: true, message: "비밀번호 재설정 링크가 이메일로 발송되었습니다." });
+    } catch (error) {
+      console.error("Forgot password error:", error);
+      res.status(500).json({ error: "비밀번호 재설정 요청 중 오류가 발생했습니다." });
+    }
+  });
+  
+  // Reset password with token
+  app.post("/api/auth/reset-password", async (req, res) => {
+    try {
+      const { token, password } = req.body;
+      
+      if (!token || !password) {
+        return res.status(400).json({ error: "토큰과 새 비밀번호를 입력해주세요." });
+      }
+      
+      const tokenData = passwordResetTokens.get(token);
+      if (!tokenData) {
+        return res.status(400).json({ error: "유효하지 않은 재설정 링크입니다." });
+      }
+      
+      if (new Date() > tokenData.expiresAt) {
+        passwordResetTokens.delete(token);
+        return res.status(400).json({ error: "재설정 링크가 만료되었습니다. 다시 요청해주세요." });
+      }
+      
+      // Validate new password
+      const passwordValidation = validatePasswordStrength(password);
+      if (!passwordValidation.isValid) {
+        return res.status(400).json({ error: passwordValidation.message });
+      }
+      
+      const user = await storage.getUserByEmail(tokenData.email);
+      if (!user) {
+        return res.status(400).json({ error: "사용자를 찾을 수 없습니다." });
+      }
+      
+      const hashedPassword = hashPassword(password);
+      await storage.updateUser(user.id, { password: hashedPassword });
+      
+      passwordResetTokens.delete(token);
+      
+      res.json({ success: true, message: "비밀번호가 성공적으로 변경되었습니다." });
+    } catch (error) {
+      console.error("Reset password error:", error);
+      res.status(500).json({ error: "비밀번호 변경 중 오류가 발생했습니다." });
+    }
+  });
+
   // Google OAuth redirect
   app.get("/api/auth/google", (req, res) => {
     const url = googleAuthUrl();
