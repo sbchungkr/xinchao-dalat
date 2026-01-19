@@ -110,17 +110,19 @@ function formatPrice(price: string): string {
   return Number(num).toLocaleString('ko-KR') + ' VND';
 }
 
-// Lazy loading gallery grid - shows icons, loads images on click
+// Lazy loading gallery grid - owners see actual images, users see icons until clicked
 function GalleryGrid({ 
   galleryImages, 
   onRemove, 
   onAdd, 
-  isUploadingGallery 
+  isUploadingGallery,
+  isOwner = true
 }: { 
   galleryImages: string[]; 
   onRemove: (idx: number) => void; 
   onAdd: () => void; 
-  isUploadingGallery: boolean; 
+  isUploadingGallery: boolean;
+  isOwner?: boolean;
 }) {
   const [loadedImages, setLoadedImages] = useState<Set<number>>(new Set());
   const [viewingImage, setViewingImage] = useState<string | null>(null);
@@ -136,10 +138,11 @@ function GalleryGrid({
         {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) => {
           const imageUrl = galleryImages[idx];
           const isLoaded = loadedImages.has(idx);
+          const showActualImage = isOwner || isLoaded;
           
           return imageUrl ? (
             <div key={idx} className="relative aspect-square rounded-lg overflow-hidden">
-              {isLoaded ? (
+              {showActualImage ? (
                 <img 
                   src={imageUrl} 
                   alt={`갤러리 ${idx + 1}`} 
@@ -155,34 +158,38 @@ function GalleryGrid({
                   <span className="text-[10px] text-[#999] dark:text-[#666] mt-1">{idx + 1}</span>
                 </div>
               )}
-              <button
-                onClick={(e) => { e.stopPropagation(); onRemove(idx); }}
-                className="absolute top-1 right-1 w-6 h-6 bg-black/60 text-white hover:bg-black/80 rounded-full flex items-center justify-center"
-                data-testid={`button-remove-gallery-${idx}`}
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          ) : (
-            <div 
-              key={idx} 
-              className="aspect-square rounded-lg border-2 border-dashed border-border flex items-center justify-center cursor-pointer hover:border-primary/50 transition-colors"
-              onClick={() => galleryImages.length === idx && onAdd()}
-            >
-              {galleryImages.length === idx ? (
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  onClick={(e) => { e.stopPropagation(); onAdd(); }}
-                  disabled={isUploadingGallery}
-                  data-testid={`button-add-gallery-${idx}`}
+              {isOwner && (
+                <button
+                  onClick={(e) => { e.stopPropagation(); onRemove(idx); }}
+                  className="absolute top-1 right-1 w-6 h-6 bg-black/60 text-white hover:bg-black/80 rounded-full flex items-center justify-center"
+                  data-testid={`button-remove-gallery-${idx}`}
                 >
-                  {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin" /> : <Plus className="w-6 h-6 text-[#999]" />}
-                </Button>
-              ) : (
-                <Plus className="w-6 h-6 text-[#CCC] dark:text-[#555]" />
+                  <X className="w-4 h-4" />
+                </button>
               )}
             </div>
+          ) : (
+            isOwner && (
+              <div 
+                key={idx} 
+                className="aspect-square rounded-lg border-2 border-dashed border-border flex items-center justify-center cursor-pointer hover:border-primary/50 transition-colors"
+                onClick={() => galleryImages.length === idx && onAdd()}
+              >
+                {galleryImages.length === idx ? (
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    onClick={(e) => { e.stopPropagation(); onAdd(); }}
+                    disabled={isUploadingGallery}
+                    data-testid={`button-add-gallery-${idx}`}
+                  >
+                    {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin" /> : <Plus className="w-6 h-6 text-[#999]" />}
+                  </Button>
+                ) : (
+                  <Plus className="w-6 h-6 text-[#CCC] dark:text-[#555]" />
+                )}
+              </div>
+            )
           );
         })}
       </div>
@@ -813,7 +820,7 @@ export function BusinessDetailEditor({
                 <div className="flex items-start gap-3">
                   <Tags className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
                   <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
-                    서비스 태그는 10자이내 8개까지 가능 합니다
+                    서비스태그는 10자이내 8개까지 가능합니다
                   </span>
                 </div>
               )}
@@ -960,7 +967,7 @@ export function BusinessDetailEditor({
                 {formData.menuItems.filter(item => item.name || editingSection === "menu").map((item, index) => (
                   <div
                     key={index}
-                    className={`flex items-center gap-2 px-4 py-3 ${
+                    className={`flex items-center gap-1 px-2 py-2 ${
                       index < formData.menuItems.length - 1 ? "border-b border-[#E9ECEF] dark:border-white/10" : ""
                     }`}
                   >
@@ -980,15 +987,15 @@ export function BusinessDetailEditor({
                             updateMenuItem(index, "price", value ? Number(value).toLocaleString('ko-KR') : '');
                           }}
                           placeholder="가격"
-                          className="w-28"
+                          className="w-32"
                           data-testid={`input-menu-price-${index}`}
                         />
-                        <span className="text-sm text-[#666] shrink-0 mr-0">VND</span>
+                        <span className="text-sm text-[#666] shrink-0">VND</span>
                         <Button 
                           size="icon" 
                           variant="ghost" 
                           onClick={() => removeMenuItem(index)} 
-                          className="text-red-500 ml-0 -mr-2"
+                          className="text-red-500 shrink-0"
                           data-testid={`button-remove-menu-${index}`}
                         >
                           <Trash2 className="w-4 h-4" />
@@ -1143,7 +1150,7 @@ export function BusinessDetailEditor({
           {/* Business Hours Section */}
           <div className="mb-5">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">영업시간</h2>
+              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">영업시간/긴급휴무</h2>
               <SectionEditButton section="hours" />
             </div>
             
