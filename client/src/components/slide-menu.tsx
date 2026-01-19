@@ -106,6 +106,7 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
         <div className="flex flex-col h-full">
           {/* Header with Title and Close Button */}
           <div className="flex items-center justify-between p-4 border-b border-border">
+            <div className="w-10" />
             <div className="flex-1 text-center">
               <h2 className="text-lg font-bold text-foreground">씬짜오 다낭</h2>
               <p className="text-xs text-muted-foreground">다낭여행의 모든것</p>
@@ -124,7 +125,7 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
           <div className="p-4 border-b border-border bg-muted/20">
             {user ? (
               <div className="flex flex-col items-center text-center gap-2">
-                <div className={`w-16 h-16 rounded-full flex items-center justify-center overflow-hidden border-2 border-current/20 ${roleBadge?.bgColor || 'bg-gray-500/20'}`}>
+                <div className={`w-20 h-20 rounded-full flex items-center justify-center overflow-hidden border-2 border-current/20 ${roleBadge?.bgColor || 'bg-gray-500/20'}`}>
                   {user.profileImage ? (
                     <img src={user.profileImage} alt="프로필" className="w-full h-full object-cover" />
                   ) : (
@@ -148,7 +149,7 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
               </div>
             ) : (
               <div className="text-center py-2">
-                <div className="w-14 h-14 mx-auto mb-3 rounded-full bg-muted flex items-center justify-center overflow-hidden">
+                <div className="w-18 h-18 mx-auto mb-3 rounded-full bg-muted flex items-center justify-center overflow-hidden" style={{ width: '72px', height: '72px' }}>
                   <img src={logoImage} alt="프로필" className="w-full h-full object-cover" />
                 </div>
                 <p className="text-muted-foreground mb-4">로그인이 필요합니다</p>
