@@ -3108,15 +3108,16 @@ export async function registerRoutes(
             if (!is24) return false;
           }
           
-          // Opening time check
+          // Opening time check - find businesses that open at exactly the specified time (±1 hour tolerance)
           if (openAt) {
             const targetHour = parseInt((openAt as string).split(':')[0], 10);
             const weekday = hours.weekday || '';
             const timeMatch = weekday.match(/(\d{1,2}):(\d{2})/);
-            if (timeMatch) {
-              const openHour = parseInt(timeMatch[1], 10);
-              if (openHour > targetHour) return false;
-            }
+            if (!timeMatch) return false; // No opening time found, exclude
+            const openHour = parseInt(timeMatch[1], 10);
+            // Allow ±1 hour tolerance for "opens at X time"
+            const hourDiff = Math.abs(openHour - targetHour);
+            if (hourDiff > 1) return false;
           }
           
           // Closing time check

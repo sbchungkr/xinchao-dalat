@@ -160,7 +160,7 @@ function SearchModal({
             <Button
               onClick={handleSearch}
               disabled={isSearching || !searchQuery.trim()}
-              className="px-4 rounded-xl"
+              className="px-4 rounded-xl border-0"
               style={{ backgroundColor: primaryColor }}
               data-testid="button-search"
             >
@@ -189,7 +189,7 @@ function SearchModal({
                     onClick={() => {
                       setSearchQuery(example);
                     }}
-                    className="px-3 py-2 text-sm rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                    className="px-3 py-2 text-sm rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors border-0"
                     data-testid={`example-query-${idx}`}
                   >
                     {example}
@@ -198,6 +198,8 @@ function SearchModal({
               </div>
             </div>
           )}
+          
+          {/* Categories removed as requested */}
           
           {isSearching && (
             <div className="flex items-center justify-center py-12">
@@ -1271,7 +1273,7 @@ export default function Places() {
             <Button
               onClick={toggleNearbyMode}
               variant="outline"
-              className="flex-1 py-3 h-auto text-base font-semibold"
+              className="flex-1 py-3 h-auto text-base font-semibold border-0"
               disabled={locationLoading}
               data-testid="button-nearby-mode"
             >
@@ -1290,8 +1292,8 @@ export default function Places() {
             <Button
               onClick={() => setShowSearchModal(true)}
               variant="outline"
-              className="flex-1 py-3 h-auto text-base font-semibold border-2"
-              style={{ borderColor: primaryColor, color: primaryColor }}
+              className="flex-1 py-3 h-auto text-base font-semibold border-0"
+              style={{ backgroundColor: primaryColor, color: 'white' }}
               data-testid="button-search-modal"
             >
               <Search className="w-5 h-5 mr-2" />
