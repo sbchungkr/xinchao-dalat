@@ -396,6 +396,7 @@ interface Place {
   menuTitle?: string;
   latitude?: number;
   longitude?: number;
+  businessOrigin?: 'korean' | 'vietnamese';
   businessHours?: {
     weekday?: string;
     weekend?: string;
