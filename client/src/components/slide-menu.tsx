@@ -178,7 +178,10 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                   {/* Admin Dashboard - Only for admin/sub_admin */}
                   {isAdminOrSubAdmin && (
                     <button
-                      onClick={() => handleMenuItemClick('/admin')}
+                      onClick={() => {
+                        sessionStorage.setItem('openAdminSidebar', 'true');
+                        handleMenuItemClick('/admin');
+                      }}
                       className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors"
                       data-testid="button-menu-admin"
                     >

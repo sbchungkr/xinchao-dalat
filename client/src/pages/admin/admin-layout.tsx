@@ -14,7 +14,7 @@ import {
   MessageSquare,
   Shield
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -44,26 +44,44 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 
   const closeSidebar = () => setSidebarOpen(false);
 
+  useEffect(() => {
+    const fromSlideMenu = sessionStorage.getItem('openAdminSidebar');
+    if (fromSlideMenu === 'true') {
+      setSidebarOpen(true);
+      sessionStorage.removeItem('openAdminSidebar');
+    }
+  }, []);
+
+  const getCurrentPageTitle = () => {
+    const currentItem = menuItems.find(item => isActive(item.path, item.exact));
+    return currentItem?.label || '관리자';
+  };
+
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A] flex">
-      <button
-        onClick={() => setSidebarOpen(!sidebarOpen)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-white dark:bg-[#1E293B] rounded-lg shadow-md"
-        data-testid="button-mobile-menu"
-      >
-        <Menu className="w-5 h-5" />
-      </button>
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A] flex flex-col lg:flex-row">
+      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 h-14 bg-white dark:bg-[#1E293B] border-b border-[#E2E8F0] dark:border-[#334155] flex items-center px-4">
+        <button
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+          className="p-2"
+          data-testid="button-mobile-menu"
+        >
+          <Menu className="w-5 h-5 text-[#64748B]" />
+        </button>
+        <h1 className="flex-1 text-center text-lg font-bold text-[#0F172A] dark:text-white pr-10">
+          {getCurrentPageTitle()}
+        </h1>
+      </header>
 
       <aside 
         className={`
           fixed lg:static inset-y-0 left-0 z-40
-          w-1/2 lg:w-48 bg-white dark:bg-[#1E293B] border-r border-[#E2E8F0] dark:border-[#334155]
+          w-3/5 lg:w-48 bg-white dark:bg-[#1E293B] border-r border-[#E2E8F0] dark:border-[#334155]
           transform transition-transform duration-200 ease-in-out
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
       >
         <div className="h-full flex flex-col">
-          <div className="p-3 border-b border-[#E2E8F0] dark:border-[#334155]">
+          <div className="p-3 border-b border-[#E2E8F0] dark:border-[#334155] text-center">
             <h1 className="text-lg font-bold text-[#0F172A] dark:text-white">
               XinChao DaNang
             </h1>
@@ -81,7 +99,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                       flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium
                       transition-all duration-200 cursor-pointer
                       ${active 
-                        ? 'bg-[#1E3A5F] text-white shadow-md shadow-[#1E3A5F]/25' 
+                        ? 'bg-[#5B7AA2] text-white shadow-md shadow-[#5B7AA2]/25' 
                         : 'text-[#64748B] hover:bg-[#F1F5F9] dark:hover:bg-[#334155] hover:text-[#0F172A] dark:hover:text-white'
                       }
                     `}
@@ -112,7 +130,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                 <Shield className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-[#0F172A] dark:text-white truncate">
+                <p className="text-base font-bold text-[#0F172A] dark:text-white truncate">
                   {user?.displayName || '관리자'}
                 </p>
                 <p className="text-xs text-[#64748B] truncate">
@@ -131,7 +149,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         />
       )}
 
-      <main className="flex-1 min-h-screen overflow-auto">
+      <main className="flex-1 min-h-screen overflow-auto pt-14 lg:pt-0">
         <div className="p-6 lg:p-8">
           {children}
         </div>

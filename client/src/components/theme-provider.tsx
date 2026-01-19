@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 type Theme = "light" | "dark" | "system";
-type AppColor = "auto" | "teal" | "pink" | "blue" | "purple" | "coral" | "khaki" | "orange" | "navy" | "mint" | "charcoal";
+type AppColor = "auto" | "teal" | "pink" | "blue" | "purple" | "coral" | "khaki" | "orange" | "navy" | "mint" | "charcoal" | "yellow";
 
 type ThemeContextType = {
   theme: Theme;
@@ -23,7 +23,8 @@ const colorMap: Record<AppColor, { primary: string; light: string; dark: string 
   orange: { primary: "#FFA54F", light: "#FFBE7A", dark: "#E68A3C" },
   navy: { primary: "#5B7AA2", light: "#7A96B8", dark: "#466285" },
   mint: { primary: "#98D7C2", light: "#B5E4D4", dark: "#7BC4AD" },
-  charcoal: { primary: "#4A4A4A", light: "#6B6B6B", dark: "#333333" }
+  charcoal: { primary: "#4A4A4A", light: "#6B6B6B", dark: "#333333" },
+  yellow: { primary: "#F5B800", light: "#FFCC33", dark: "#D4A000" }
 };
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
