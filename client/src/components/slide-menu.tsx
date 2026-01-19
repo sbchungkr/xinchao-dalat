@@ -105,8 +105,8 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
         data-testid="slide-menu"
       >
         <div className="flex flex-col h-full">
-          {/* Header with Title and Close Button - 메인 헤더와 동일한 h-16, 연한 노란색 배경 */}
-          <div className="flex items-center justify-between h-16 px-4 border-b border-border bg-amber-50 dark:bg-amber-900/20">
+          {/* Header with Title and Close Button - h-18 (72px), 연한 노란색 배경 */}
+          <div className="flex items-center justify-between h-[72px] px-4 border-b border-border bg-amber-50 dark:bg-amber-900/20">
             <div className="w-10" />
             <div className="flex-1 text-center">
               <h2 className="text-xl font-bold text-foreground">씬짜오 다낭</h2>
