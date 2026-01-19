@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { 
   Pencil, X, Plus, Check, MapPin, Clock, Phone, Globe, 
   MessageCircle, Upload, Loader2, Trash2, Image as ImageIcon,
-  ChevronDown, ChevronUp, Gift, Tag, Bell, Camera
+  ChevronDown, ChevronUp, Gift, Tag, Bell, Camera, UtensilsCrossed
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -750,7 +750,10 @@ export function BusinessDetailEditor({
                 })}
               </div>
             ) : (
-              <p className="text-sm text-[#999]">쿠폰, 할인, 이벤트 등 알림을 추가하세요</p>
+              <p className="text-sm text-[#999] flex items-center gap-2">
+                <Bell className="w-4 h-4" />
+                쿠폰, 할인, 이벤트 등 알림을 추가하세요
+              </p>
             )}
             
             {editingSection === "alerts" && (
@@ -805,7 +808,10 @@ export function BusinessDetailEditor({
                   </div>
                 ))
               ) : (
-                <span className="text-sm text-[#999]">서비스 태그는 10자이내 8개까지 가능, 배달가능, 애완동물 동반가능, 24시간 오픈, 야외테라스..</span>
+                <span className="text-sm text-[#999] flex items-center gap-2">
+                  <Check className="w-4 h-4" />
+                  서비스 태그는 10자이내 8개까지 가능 합니다
+                </span>
               )}
             </div>
             {editingSection === "services" && formData.services.length < 8 && (
@@ -813,7 +819,7 @@ export function BusinessDetailEditor({
                 <Input
                   value={newService}
                   onChange={(e) => setNewService(e.target.value.slice(0, 10))}
-                  placeholder="서비스 태그 (10자 이내)"
+                  placeholder="예: 배달가능, 애완동물 동반가능, 24시간 오픈, 야외테라스.."
                   className="flex-1"
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addService())}
                   data-testid="input-new-service"
@@ -989,12 +995,16 @@ export function BusinessDetailEditor({
                         <span className="text-sm font-semibold" style={{ color: primaryColor }}>
                           {formatPrice(item.price)}
                         </span>
+                        <span className="text-xs text-[#999] ml-1">VND</span>
                       </>
                     )}
                   </div>
                 ))}
                 {formData.menuItems.every(item => !item.name) && editingSection !== "menu" && (
-                  <div className="px-4 py-3 text-sm text-[#999]">대표메뉴 항목은 최대 5개까지 가능</div>
+                  <div className="px-4 py-3 text-sm text-[#999] flex items-center gap-2">
+                    <UtensilsCrossed className="w-4 h-4" />
+                    대표메뉴 항목은 최대 5개까지 가능합니다
+                  </div>
                 )}
               </div>
               
@@ -1079,33 +1089,43 @@ export function BusinessDetailEditor({
               </div>
             ) : (
               <div className="flex flex-col gap-3">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-                  <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
-                    {formData.address || "주소를 입력하세요"}
-                  </span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Phone className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-                  <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
-                    {formData.phone || "전화번호를 입력하세요"}
-                  </span>
-                </div>
-                {formData.kakaoUrl && (
-                  <div className="flex items-start gap-3">
-                    <MessageCircle className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-                    <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5 truncate">
-                      {formData.kakaoUrl}
-                    </span>
-                  </div>
+                {!formData.address && !formData.phone && !formData.mapUrl && !formData.gpsLocation && (
+                  <p className="text-sm text-[#999] flex items-center gap-2">
+                    <MapPin className="w-4 h-4" />
+                    주소와 연락처, 위치를 입력하세요
+                  </p>
                 )}
-                {formData.website && (
-                  <div className="flex items-start gap-3">
-                    <Globe className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-                    <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5 truncate">
-                      {formData.website}
-                    </span>
-                  </div>
+                {(formData.address || formData.phone || formData.mapUrl || formData.gpsLocation) && (
+                  <>
+                    <div className="flex items-start gap-3">
+                      <MapPin className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                      <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
+                        {formData.address || "주소를 입력하세요"}
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <Phone className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                      <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
+                        {formData.phone || "전화번호를 입력하세요"}
+                      </span>
+                    </div>
+                    {formData.kakaoUrl && (
+                      <div className="flex items-start gap-3">
+                        <MessageCircle className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                        <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5 truncate">
+                          {formData.kakaoUrl}
+                        </span>
+                      </div>
+                    )}
+                    {formData.website && (
+                      <div className="flex items-start gap-3">
+                        <Globe className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                        <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5 truncate">
+                          {formData.website}
+                        </span>
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
             )}
