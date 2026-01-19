@@ -10,7 +10,7 @@ import { queryClient, apiRequest } from "@/lib/queryClient";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import beachBackground from "@assets/pngtree-summer-sea-beach-waves-sunset-coconut-tree-background-_1768810514373.jpg";
+import beachBackground from "@assets/image_1768813289005.png";
 
 interface AuthUrls {
   google: string;
@@ -221,21 +221,21 @@ export default function Login() {
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#F8F9FA] dark:from-[#1A1A1A] via-[#F8F9FA]/80 dark:via-[#1A1A1A]/80 to-transparent" />
           
-          {/* Back Button */}
+          {/* Header with Back Button and Title */}
           <div className="absolute top-0 left-0 right-0 z-10 px-4 pt-8">
-            <button
-              onClick={() => setLocation("/settings")}
-              className="w-10 h-10 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors"
-              data-testid="button-back"
-            >
-              <ArrowLeft className="w-5 h-5 text-white" />
-            </button>
-          </div>
-          
-          {/* Title Text at Top */}
-          <div className="absolute top-16 left-0 right-0 text-center text-white px-4">
-            <h2 className="text-3xl font-bold mb-2">XinChao DaNang</h2>
-            <p className="text-sm text-white/90">다낭 여행의 모든 것을 한 곳에서</p>
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => setLocation("/settings")}
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors flex-shrink-0"
+                data-testid="button-back"
+              >
+                <ArrowLeft className="w-5 h-5 text-white" />
+              </button>
+              <div className="text-white">
+                <h2 className="text-2xl font-bold">XinChao DaNang</h2>
+                <p className="text-xs text-white/90">다낭 여행의 모든 것을 한 곳에서</p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -515,53 +515,51 @@ export default function Login() {
             {/* Benefits Card - Only show in login mode */}
             {mode === "login" && (
               <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-lg p-5 mt-4">
-                <div className="flex items-start gap-3">
+                <div className="flex items-center gap-3 mb-3">
                   <div 
                     className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
                     style={{ backgroundColor: `${primaryColor}20` }}
                   >
                     <Crown className="w-5 h-5" style={{ color: primaryColor }} />
                   </div>
-                  <div className="flex-1">
-                    <h4 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">
-                      회원 혜택
-                    </h4>
-                    <div className="text-sm text-[#666666] dark:text-[#BBBBBB] space-y-1 text-left">
-                      <p>나만의 여행 리스트 저장</p>
-                      <p>프리미엄 정보 제공</p>
-                      <p>일정표 및 각종 소통카드 제공</p>
-                      <p>로컬사람들만 아는 시크릿 명소정보 제공</p>
-                      <p>커뮤니티 참여</p>
-                    </div>
-                  </div>
+                  <h4 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                    회원 혜택
+                  </h4>
+                </div>
+                <div className="text-sm text-[#666666] dark:text-[#BBBBBB] space-y-1 pl-0">
+                  <p>나만의 여행 리스트 저장</p>
+                  <p>프리미엄 정보 제공</p>
+                  <p>일정표 및 각종 소통카드 제공</p>
+                  <p>로컬사람들만 아는 시크릿 명소정보 제공</p>
+                  <p>커뮤니티 참여</p>
                 </div>
               </div>
             )}
-
-            {/* Terms and Privacy */}
-            <div className="mt-4 pb-6 text-center">
-              <p className="text-xs text-[#666666] dark:text-[#999999]">
-                로그인 시{" "}
-                <button
-                  onClick={() => setLocation("/terms")}
-                  className="underline hover:text-[#333333] dark:hover:text-[#CCCCCC]"
-                  data-testid="link-terms"
-                >
-                  이용약관
-                </button>
-                {" "}및{" "}
-                <button
-                  onClick={() => setLocation("/privacy")}
-                  className="underline hover:text-[#333333] dark:hover:text-[#CCCCCC]"
-                  data-testid="link-privacy"
-                >
-                  개인정보처리방침
-                </button>
-                에 동의하게 됩니다.
-              </p>
-            </div>
           </div>
         </div>
+      </div>
+
+      {/* Terms and Privacy - Fixed at bottom */}
+      <div className="px-4 pb-8 text-center bg-[#F8F9FA] dark:bg-[#1A1A1A]">
+        <p className="text-xs text-[#666666] dark:text-[#999999]">
+          로그인 시{" "}
+          <button
+            onClick={() => setLocation("/terms")}
+            className="underline hover:text-[#333333] dark:hover:text-[#CCCCCC]"
+            data-testid="link-terms"
+          >
+            이용약관
+          </button>
+          {" "}및{" "}
+          <button
+            onClick={() => setLocation("/privacy")}
+            className="underline hover:text-[#333333] dark:hover:text-[#CCCCCC]"
+            data-testid="link-privacy"
+          >
+            개인정보처리방침
+          </button>
+          에 동의하게 됩니다.
+        </p>
       </div>
     </div>
   );
