@@ -52,11 +52,13 @@ interface BusinessFormData {
   website: string;
   address: string;
   mapUrl: string;
+  gpsLocation: string;
   businessHours: {
     weekday: string;
     weekend: string;
     breakTime: string;
     holiday: string;
+    emergencyClosure: string;
   };
   alerts: Alert[];
 }
@@ -106,6 +108,104 @@ function formatPrice(price: string): string {
   const num = price.replace(/[^0-9]/g, '');
   if (!num) return price;
   return Number(num).toLocaleString('ko-KR') + ' VND';
+}
+
+// Lazy loading gallery grid - shows icons, loads images on click
+function GalleryGrid({ 
+  galleryImages, 
+  onRemove, 
+  onAdd, 
+  isUploadingGallery 
+}: { 
+  galleryImages: string[]; 
+  onRemove: (idx: number) => void; 
+  onAdd: () => void; 
+  isUploadingGallery: boolean; 
+}) {
+  const [loadedImages, setLoadedImages] = useState<Set<number>>(new Set());
+  const [viewingImage, setViewingImage] = useState<string | null>(null);
+
+  const handleImageClick = (idx: number, imageUrl: string) => {
+    setLoadedImages(prev => new Set(prev).add(idx));
+    setViewingImage(imageUrl);
+  };
+
+  return (
+    <>
+      <div className="grid grid-cols-4 gap-2 mb-2">
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) => {
+          const imageUrl = galleryImages[idx];
+          const isLoaded = loadedImages.has(idx);
+          
+          return imageUrl ? (
+            <div key={idx} className="relative aspect-square rounded-lg overflow-hidden">
+              {isLoaded ? (
+                <img 
+                  src={imageUrl} 
+                  alt={`갤러리 ${idx + 1}`} 
+                  className="w-full h-full object-cover cursor-pointer" 
+                  onClick={() => setViewingImage(imageUrl)}
+                />
+              ) : (
+                <div 
+                  className="w-full h-full bg-[#E5E5E5] dark:bg-[#333] flex flex-col items-center justify-center cursor-pointer hover:bg-[#D5D5D5] dark:hover:bg-[#444] transition-colors"
+                  onClick={() => handleImageClick(idx, imageUrl)}
+                >
+                  <ImageIcon className="w-6 h-6 text-[#999] dark:text-[#666]" />
+                  <span className="text-[10px] text-[#999] dark:text-[#666] mt-1">{idx + 1}</span>
+                </div>
+              )}
+              <button
+                onClick={(e) => { e.stopPropagation(); onRemove(idx); }}
+                className="absolute top-1 right-1 w-6 h-6 bg-black/60 text-white hover:bg-black/80 rounded-full flex items-center justify-center"
+                data-testid={`button-remove-gallery-${idx}`}
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <div 
+              key={idx} 
+              className="aspect-square rounded-lg border-2 border-dashed border-border flex items-center justify-center cursor-pointer hover:border-primary/50 transition-colors"
+              onClick={() => galleryImages.length === idx && onAdd()}
+            >
+              {galleryImages.length === idx ? (
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  onClick={(e) => { e.stopPropagation(); onAdd(); }}
+                  disabled={isUploadingGallery}
+                  data-testid={`button-add-gallery-${idx}`}
+                >
+                  {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin" /> : <Plus className="w-6 h-6 text-[#999]" />}
+                </Button>
+              ) : (
+                <Plus className="w-6 h-6 text-[#CCC] dark:text-[#555]" />
+              )}
+            </div>
+          );
+        })}
+      </div>
+      
+      {/* Image Viewer Modal */}
+      {viewingImage && (
+        <div 
+          className="fixed inset-0 bg-black/80 z-[70] flex items-center justify-center p-4"
+          onClick={() => setViewingImage(null)}
+        >
+          <div className="relative max-w-4xl max-h-[90vh]">
+            <img src={viewingImage} alt="갤러리 이미지" className="max-w-full max-h-[90vh] object-contain rounded-lg" />
+            <button
+              onClick={() => setViewingImage(null)}
+              className="absolute top-2 right-2 w-10 h-10 bg-black/60 text-white hover:bg-black/80 rounded-full flex items-center justify-center"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
 }
 
 export function BusinessDetailEditor({ 
@@ -540,43 +640,12 @@ export function BusinessDetailEditor({
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">갤러리</h2>
             </div>
-            <div className="grid grid-cols-4 gap-2 mb-2">
-              {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) => {
-                const imageUrl = formData.galleryImages[idx];
-                return imageUrl ? (
-                  <div key={idx} className="relative aspect-square rounded-lg overflow-hidden">
-                    <img src={imageUrl} alt={`갤러리 ${idx + 1}`} className="w-full h-full object-cover" />
-                    <button
-                      onClick={() => removeGalleryImage(idx)}
-                      className="absolute top-1 right-1 w-6 h-6 bg-black/60 text-white hover:bg-black/80 rounded-full flex items-center justify-center"
-                      data-testid={`button-remove-gallery-${idx}`}
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-                ) : (
-                  <div 
-                    key={idx} 
-                    className="aspect-square rounded-lg border-2 border-dashed border-border flex items-center justify-center cursor-pointer hover:border-primary/50 transition-colors"
-                    onClick={() => formData.galleryImages.length === idx && galleryImageInputRef.current?.click()}
-                  >
-                    {formData.galleryImages.length === idx ? (
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        onClick={(e) => { e.stopPropagation(); galleryImageInputRef.current?.click(); }}
-                        disabled={isUploadingGallery}
-                        data-testid={`button-add-gallery-${idx}`}
-                      >
-                        {isUploadingGallery ? <Loader2 className="w-5 h-5 animate-spin" /> : <Plus className="w-6 h-6 text-[#999]" />}
-                      </Button>
-                    ) : (
-                      <Plus className="w-6 h-6 text-[#CCC] dark:text-[#555]" />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+            <GalleryGrid 
+              galleryImages={formData.galleryImages}
+              onRemove={removeGalleryImage}
+              onAdd={() => galleryImageInputRef.current?.click()}
+              isUploadingGallery={isUploadingGallery}
+            />
             <p className="text-xs text-[#999] dark:text-[#777] text-right">갤러리 이미지는 최대 8장까지 가능</p>
           </div>
 
@@ -754,6 +823,7 @@ export function BusinessDetailEditor({
                 </Button>
               </div>
             )}
+            <p className="text-xs text-[#999] dark:text-[#777] text-right mt-2">서비스 태그는 10자이내 8개까지 가능, 배달가능, 애완동물 동반가능, 24시간 오픈, 야외테라스..</p>
           </div>
 
           {/* Menu/Price Section or Exchange Rate Section */}
@@ -929,18 +999,19 @@ export function BusinessDetailEditor({
                 )}
               </div>
               
-              {editingSection === "menu" && (
+              {editingSection === "menu" && formData.menuItems.length < 5 && (
                 <Button onClick={addMenuItem} variant="outline" size="sm" className="mt-2 w-full" data-testid="button-add-menu">
                   <Plus className="w-4 h-4 mr-1" /> 메뉴 추가
                 </Button>
               )}
+              <p className="text-xs text-[#999] dark:text-[#777] text-right mt-2">대표메뉴 항목은 최대 5개까지 가능</p>
             </div>
           )}
 
           {/* Contact Info Section */}
           <div className="mb-5">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">연락처 / 위치</h2>
+              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">연락처/위치</h2>
               <SectionEditButton section="contact" />
             </div>
             
@@ -995,6 +1066,17 @@ export function BusinessDetailEditor({
                     className="mt-1"
                     data-testid="input-map-url"
                   />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">GPS 위치</Label>
+                  <Input
+                    value={formData.gpsLocation || ""}
+                    onChange={(e) => setFormData({ ...formData, gpsLocation: e.target.value })}
+                    placeholder="예: 16.0544, 108.2022"
+                    className="mt-1"
+                    data-testid="input-gps-location"
+                  />
+                  <p className="text-xs text-[#999] dark:text-[#777] mt-1">구글맵에서 업소위치 길게 클릭하고 상단검색창에 나오는 숫자 복사</p>
                 </div>
               </div>
             ) : (
@@ -1075,9 +1157,19 @@ export function BusinessDetailEditor({
                   <Input
                     value={formData.businessHours.holiday}
                     onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, holiday: e.target.value } })}
-                    placeholder="예: 매월 첫째, 셋째 일요일 / 1/1 ~ 1/3 휴무"
+                    placeholder="예: 매월 첫째, 셋째 일요일, 1/1~1/3 휴무"
                     className="mt-1"
                     data-testid="input-hours-holiday"
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">긴급휴무</Label>
+                  <Input
+                    value={formData.businessHours.emergencyClosure || ""}
+                    onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, emergencyClosure: e.target.value } })}
+                    placeholder="예: 개인사정으로 14:00 ~ 16:00까지 자리 비웁니다. 죄송합니다."
+                    className="mt-1"
+                    data-testid="input-hours-emergency"
                   />
                 </div>
               </div>
@@ -1091,6 +1183,7 @@ export function BusinessDetailEditor({
                       {formData.businessHours.weekend && <div>주말: {formData.businessHours.weekend}</div>}
                       {formData.businessHours.breakTime && <div>브레이크: {formData.businessHours.breakTime}</div>}
                       {formData.businessHours.holiday && <div>휴무: {formData.businessHours.holiday}</div>}
+                      {formData.businessHours.emergencyClosure && <div className="text-red-500">긴급휴무: {formData.businessHours.emergencyClosure}</div>}
                     </>
                   ) : (
                     "영업시간을 입력하세요"

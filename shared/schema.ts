@@ -515,11 +515,12 @@ export const businessRegistrations = pgTable("business_registrations", {
   // 위치 정보
   address: text("address"), // 구글 주소
   mapUrl: text("map_url"), // 구글맵 URL
+  gpsLocation: text("gps_location"), // GPS 좌표 (예: 16.0544, 108.2022)
   latitude: real("latitude"),
   longitude: real("longitude"),
   
   // 영업시간
-  businessHours: jsonb("business_hours"), // {weekday: string, weekend: string, breakTime: string, holiday: string}
+  businessHours: jsonb("business_hours"), // {weekday: string, weekend: string, breakTime: string, holiday: string, emergencyClosure: string}
   
   // 업소 알림 (공지, 이벤트, 할인쿠폰)
   alerts: jsonb("alerts"), // [{id, type, title, message, details, discountRate, isActive}]

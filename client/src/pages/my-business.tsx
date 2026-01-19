@@ -99,11 +99,13 @@ interface BusinessFormData {
   website: string;
   address: string;
   mapUrl: string;
+  gpsLocation: string;
   businessHours: {
     weekday: string;
     weekend: string;
     breakTime: string;
     holiday: string;
+    emergencyClosure: string;
   };
   alerts: Alert[];
 }
@@ -126,11 +128,13 @@ const initialFormData: BusinessFormData = {
   website: "",
   address: "",
   mapUrl: "",
+  gpsLocation: "",
   businessHours: {
     weekday: "",
     weekend: "",
     breakTime: "",
     holiday: "",
+    emergencyClosure: "",
   },
   alerts: [],
 };
@@ -231,11 +235,13 @@ export default function MyBusiness() {
       website: business.website || "",
       address: business.address || "",
       mapUrl: business.mapUrl || "",
+      gpsLocation: business.gpsLocation || "",
       businessHours: {
         weekday: business.businessHours?.weekday || "",
         weekend: business.businessHours?.weekend || "",
         breakTime: business.businessHours?.breakTime || "",
         holiday: business.businessHours?.holiday || "",
+        emergencyClosure: business.businessHours?.emergencyClosure || "",
       },
       alerts: (business.alerts || []).map(a => ({
         ...a,
