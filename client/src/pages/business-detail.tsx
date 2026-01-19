@@ -291,15 +291,13 @@ export default function BusinessDetail() {
               위치 및 연락처
             </h2>
             <div className="space-y-3">
-              {business.address && (
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#999999] mt-0.5 flex-shrink-0" />
-                  <span className="text-[#1A1A1A] dark:text-white">{business.address}</span>
-                </div>
-              )}
-              {business.phone && (
-                <div className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-[#999999] flex-shrink-0" />
+              <div className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-[#999999] mt-0.5 flex-shrink-0" />
+                <span className="text-[#1A1A1A] dark:text-white">{business.address || "주소 정보 없음"}</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Phone className="w-5 h-5 text-[#999999] flex-shrink-0" />
+                {business.phone ? (
                   <button
                     onClick={callPhone}
                     className="text-[#1A1A1A] dark:text-white underline"
@@ -307,11 +305,13 @@ export default function BusinessDetail() {
                   >
                     {business.phone}
                   </button>
-                </div>
-              )}
-              {business.businessHours?.weekday && (
-                <div className="flex items-start gap-3">
-                  <Clock className="w-5 h-5 text-[#999999] mt-0.5 flex-shrink-0" />
+                ) : (
+                  <span className="text-[#999999]">전화번호 정보 없음</span>
+                )}
+              </div>
+              <div className="flex items-start gap-3">
+                <Clock className="w-5 h-5 text-[#999999] mt-0.5 flex-shrink-0" />
+                {business.businessHours?.weekday ? (
                   <div>
                     <p className="text-[#1A1A1A] dark:text-white">평일: {business.businessHours.weekday}</p>
                     {business.businessHours.weekend && (
@@ -321,17 +321,19 @@ export default function BusinessDetail() {
                       <p className="text-[#1A1A1A] dark:text-white">휴일: {business.businessHours.holiday}</p>
                     )}
                   </div>
-                </div>
-              )}
+                ) : (
+                  <span className="text-[#999999]">영업시간 정보 없음</span>
+                )}
+              </div>
             </div>
           </div>
 
-          {business.services && business.services.length > 0 && (
-            <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
-                <Tag className="w-5 h-5" style={{ color: primaryColor }} />
-                서비스
-              </h2>
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
+            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
+              <Tag className="w-5 h-5" style={{ color: primaryColor }} />
+              서비스
+            </h2>
+            {business.services && business.services.length > 0 ? (
               <div className="flex flex-wrap gap-2">
                 {business.services.map((service, index) => (
                   <span
@@ -344,15 +346,17 @@ export default function BusinessDetail() {
                   </span>
                 ))}
               </div>
-            </div>
-          )}
+            ) : (
+              <p className="text-[#999999] text-sm">서비스 정보 없음</p>
+            )}
+          </div>
 
-          {business.menuItems && business.menuItems.length > 0 && (
-            <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
-                <DollarSign className="w-5 h-5" style={{ color: primaryColor }} />
-                {business.menuTitle || "메뉴"}
-              </h2>
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
+            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
+              <DollarSign className="w-5 h-5" style={{ color: primaryColor }} />
+              {business.menuTitle || "메뉴"}
+            </h2>
+            {business.menuItems && business.menuItems.length > 0 ? (
               <div className="space-y-2">
                 {business.menuItems.map((item, index) => (
                   <div
@@ -365,8 +369,10 @@ export default function BusinessDetail() {
                   </div>
                 ))}
               </div>
-            </div>
-          )}
+            ) : (
+              <p className="text-[#999999] text-sm">메뉴 정보 없음</p>
+            )}
+          </div>
 
           {business.galleryImages && business.galleryImages.length > 0 && (
             <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
