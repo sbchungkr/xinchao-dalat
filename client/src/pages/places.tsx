@@ -46,14 +46,14 @@ interface SearchModalProps {
   onClose: () => void;
   searchQuery: string;
   setSearchQuery: (query: string) => void;
-  searchResults: Place[];
-  setSearchResults: (results: Place[]) => void;
+  searchResults: any[];
+  setSearchResults: (results: any[]) => void;
   isSearching: boolean;
   setIsSearching: (searching: boolean) => void;
   parsedSearchInfo: string;
   setParsedSearchInfo: (info: string) => void;
   primaryColor: string;
-  onSelectPlace: (place: Place) => void;
+  onSelectPlace: (place: any) => void;
 }
 
 function SearchModal({
@@ -96,7 +96,7 @@ function SearchModal({
       const data = await response.json();
       
       // Transform business data to Place format
-      const places: Place[] = data.businesses.map((b: any) => ({
+      const places = data.businesses.map((b: any) => ({
         id: b.id,
         name: b.name,
         category: b.categoryId?.replace('vn-', '') || '',
