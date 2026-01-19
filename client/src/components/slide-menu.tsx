@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
-import { X, Settings, User, List, MessageSquare, LogOut, ChevronRight, LayoutDashboard, Crown, Shield, ShieldCheck, Briefcase, UserCircle } from "lucide-react";
+import { X, Settings, User, List, MessageSquare, LogOut, LogIn, ChevronRight, LayoutDashboard, Crown, Shield, ShieldCheck, Briefcase, UserCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import logoImage from "@assets/씬짜오다낭_-_복사본_1768820307425.jpg";
@@ -155,9 +155,11 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                 <p className="text-muted-foreground mb-4">로그인이 필요합니다</p>
                 <Button 
                   onClick={() => handleMenuItemClick('/login')}
-                  className="w-full"
+                  className="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 border-0"
+                  variant="ghost"
                   data-testid="button-slide-login"
                 >
+                  <LogIn className="w-4 h-4 mr-2" />
                   로그인 / 회원가입
                 </Button>
               </div>
