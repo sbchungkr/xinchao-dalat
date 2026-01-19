@@ -196,7 +196,7 @@ const getTipItemInfo = (id: string): { title: string } | null => {
 export default function MyList() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
-  const { isAuthenticated, isLoading: authLoading } = useAuth();
+  const { isAuthenticated, isLoading: authLoading, user } = useAuth();
   const [, setLocation] = useLocation();
   const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
   const [memos, setMemos] = useState<Record<string, string>>({});
@@ -226,14 +226,18 @@ export default function MyList() {
   const [editingCustom, setEditingCustom] = useState({ name: "", category: "", customCategory: "", address: "", memo: "", mapUrl: "" });
 
   useEffect(() => {
-    const savedMemos = localStorage.getItem("categoryMemos");
+    if (!user?.id) return;
+    const savedMemos = localStorage.getItem(`categoryMemos_${user.id}`);
     if (savedMemos) {
       setMemos(JSON.parse(savedMemos));
+    } else {
+      setMemos({});
     }
-  }, []);
+  }, [user?.id]);
 
   useEffect(() => {
-    const saved = localStorage.getItem("savedItems");
+    if (!user?.id) return;
+    const saved = localStorage.getItem(`savedItems_${user.id}`);
     if (saved) {
       let items: SavedItem[] = JSON.parse(saved);
       
@@ -255,11 +259,13 @@ export default function MyList() {
       
       const needsUpdate = JSON.stringify(items) !== JSON.stringify(filtered);
       if (needsUpdate) {
-        localStorage.setItem("savedItems", JSON.stringify(filtered));
+        localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(filtered));
       }
       setSavedItems(filtered);
+    } else {
+      setSavedItems([]);
     }
-  }, []);
+  }, [user?.id]);
 
   if (authLoading) {
     return (
@@ -281,13 +287,13 @@ export default function MyList() {
   const updateMemo = (category: string, value: string) => {
     const updated = { ...memos, [category]: value };
     setMemos(updated);
-    localStorage.setItem("categoryMemos", JSON.stringify(updated));
+    if (user?.id) localStorage.setItem(`categoryMemos_${user.id}`, JSON.stringify(updated));
   };
 
   const removeItem = (id: string, type: ItemType) => {
     const updated = savedItems.filter(item => !(item.id === id && item.type === type));
     setSavedItems(updated);
-    localStorage.setItem("savedItems", JSON.stringify(updated));
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(updated));
   };
 
 
@@ -299,7 +305,7 @@ export default function MyList() {
       return item;
     });
     setSavedItems(updated);
-    localStorage.setItem("savedItems", JSON.stringify(updated));
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(updated));
   };
 
   const hasLocationInfo = newPlace.address || newPlace.mapUrl;
@@ -324,7 +330,7 @@ export default function MyList() {
     
     const updated = [...savedItems, customItem];
     setSavedItems(updated);
-    localStorage.setItem("savedItems", JSON.stringify(updated));
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(updated));
     
     setNewPlace({ name: "", category: "", customCategory: "", address: "", memo: "", mapUrl: "" });
     setIsAddDialogOpen(false);
@@ -357,7 +363,7 @@ export default function MyList() {
     
     const updated = [...savedItems, infoItem];
     setSavedItems(updated);
-    localStorage.setItem("savedItems", JSON.stringify(updated));
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(updated));
     
     setNewInfo({ name: "", category: "", customCategory: "", memo: "", image: "" });
     setIsAddInfoDialogOpen(false);
@@ -387,7 +393,7 @@ export default function MyList() {
       return item;
     });
     setSavedItems(updated);
-    localStorage.setItem("savedItems", JSON.stringify(updated));
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(updated));
     setSelectedInfoItem({ ...selectedInfoItem, name: editingInfo.name, category: finalCategory, memo: editingInfo.memo, image: editingInfo.image });
     setIsEditingInfo(false);
     toast({ title: "수정되었습니다" });
@@ -418,7 +424,7 @@ export default function MyList() {
       return item;
     });
     setSavedItems(updated);
-    localStorage.setItem("savedItems", JSON.stringify(updated));
+    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(updated));
     setSelectedCustomItem({ ...selectedCustomItem, name: editingCustom.name, category: finalCategory, address: editingCustom.address, memo: editingCustom.memo, mapUrl: editingCustom.mapUrl });
     setIsEditingCustom(false);
     toast({ title: "수정되었습니다" });
