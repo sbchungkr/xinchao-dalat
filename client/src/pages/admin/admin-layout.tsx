@@ -95,7 +95,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         `}
       >
         <div className="h-full flex flex-col">
-          <div className="p-3 border-b border-[#E2E8F0] dark:border-[#334155] text-center">
+          <div className="p-3 border-b border-[#E2E8F0] dark:border-[#334155] text-center bg-[#F8FAFC] dark:bg-[#1E293B]/50">
             <img 
               src={logoIcon} 
               alt="XinChao DaNang Logo" 
@@ -107,7 +107,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             <p className="text-sm text-[#64748B]">관리자</p>
           </div>
 
-          <nav className="flex-1 p-2 space-y-2 overflow-y-auto">
+          <nav className="flex-1 p-2 space-y-2 lg:space-y-1 overflow-y-auto">
             <Link href="/">
               <div
                 onClick={closeSidebar}
@@ -156,7 +156,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             </div>
           </nav>
 
-          <div className="p-4 border-t border-[#E2E8F0] dark:border-[#334155]">
+          <div className="p-4 border-t border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B]/50">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-full bg-red-500 flex items-center justify-center text-white">
                 <Shield className="w-6 h-6" />
