@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useBusinessStatus } from "@/hooks/use-business-status";
 import { getBusinessStatus } from "@/lib/business-hours";
+import { parseSearchQuery, EXAMPLE_QUERIES, type ParsedSearchQuery } from "@/lib/search-parser";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
@@ -39,6 +40,227 @@ const userLocationIcon = new L.Icon({
   popupAnchor: [1, -34],
   shadowSize: [41, 41],
 });
+
+interface SearchModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
+  searchResults: Place[];
+  setSearchResults: (results: Place[]) => void;
+  isSearching: boolean;
+  setIsSearching: (searching: boolean) => void;
+  parsedSearchInfo: string;
+  setParsedSearchInfo: (info: string) => void;
+  primaryColor: string;
+  onSelectPlace: (place: Place) => void;
+}
+
+function SearchModal({
+  isOpen,
+  onClose,
+  searchQuery,
+  setSearchQuery,
+  searchResults,
+  setSearchResults,
+  isSearching,
+  setIsSearching,
+  parsedSearchInfo,
+  setParsedSearchInfo,
+  primaryColor,
+  onSelectPlace,
+}: SearchModalProps) {
+  const handleSearch = async () => {
+    if (!searchQuery.trim()) return;
+    
+    setIsSearching(true);
+    
+    // Parse the natural language query
+    const parsed = parseSearchQuery(searchQuery);
+    setParsedSearchInfo(parsed.parsedDescription);
+    
+    try {
+      // Build query params from parsed query
+      const params = new URLSearchParams();
+      if (parsed.categories.length > 0) params.append('categories', parsed.categories.join(','));
+      if (parsed.services.length > 0) params.append('services', parsed.services.join(','));
+      if (parsed.menuKeywords.length > 0) params.append('menuKeywords', parsed.menuKeywords.join(','));
+      if (parsed.open24) params.append('open24', 'true');
+      if (parsed.openAt) params.append('openAt', parsed.openAt);
+      if (parsed.closeAt) params.append('closeAt', parsed.closeAt);
+      if (parsed.openNow) params.append('openNow', 'true');
+      
+      const response = await fetch(`/api/businesses/search?${params.toString()}`);
+      if (!response.ok) throw new Error('Search failed');
+      
+      const data = await response.json();
+      
+      // Transform business data to Place format
+      const places: Place[] = data.businesses.map((b: any) => ({
+        id: b.id,
+        name: b.name,
+        category: b.categoryId?.replace('vn-', '') || '',
+        subcategory: b.subcategoryId || '',
+        rating: 0,
+        reviews: '',
+        description: b.description || '',
+        address: b.address || '',
+        mapUrl: b.mapUrl || '',
+        phone: b.phone,
+        website: b.website,
+        hours: '',
+        kakaoUrl: b.kakaoUrl,
+        images: b.galleryImages || [],
+        mainImage: b.mainImage,
+        latitude: b.latitude,
+        longitude: b.longitude,
+        businessHours: b.businessHours ? (typeof b.businessHours === 'string' ? JSON.parse(b.businessHours) : b.businessHours) : undefined,
+      }));
+      
+      setSearchResults(places);
+    } catch (error) {
+      console.error('Search failed:', error);
+      setSearchResults([]);
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 bg-black/50 flex items-start justify-center pt-8 px-4">
+      <div className="w-full max-w-lg bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-2xl max-h-[85vh] overflow-hidden flex flex-col animate-in slide-in-from-top duration-300">
+        <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
+              <Search className="w-5 h-5" style={{ color: primaryColor }} />
+              업소 상세검색
+            </h2>
+            <button
+              onClick={onClose}
+              className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center"
+              data-testid="button-close-search"
+            >
+              <X className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+            </button>
+          </div>
+          
+          <div className="flex gap-2">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+              placeholder="예: 24시간 마사지, 새벽 4시까지 포차..."
+              className="flex-1 px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#ECEDEE] placeholder-gray-400 focus:outline-none focus:ring-2"
+              style={{ '--tw-ring-color': primaryColor } as any}
+              data-testid="input-search-query"
+            />
+            <Button
+              onClick={handleSearch}
+              disabled={isSearching || !searchQuery.trim()}
+              className="px-4 rounded-xl"
+              style={{ backgroundColor: primaryColor }}
+              data-testid="button-search"
+            >
+              {isSearching ? <Loader2 className="w-5 h-5 animate-spin" /> : <Search className="w-5 h-5" />}
+            </Button>
+          </div>
+          
+          {parsedSearchInfo && (
+            <div className="mt-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+              <p className="text-sm text-blue-700 dark:text-blue-300 flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                <span>{parsedSearchInfo}</span>
+              </p>
+            </div>
+          )}
+        </div>
+        
+        <div className="flex-1 overflow-y-auto p-4">
+          {!searchQuery && !parsedSearchInfo && (
+            <div className="space-y-4">
+              <p className="text-sm text-gray-500 dark:text-gray-400">검색 예시:</p>
+              <div className="flex flex-wrap gap-2">
+                {EXAMPLE_QUERIES.map((example, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => {
+                      setSearchQuery(example);
+                    }}
+                    className="px-3 py-2 text-sm rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                    data-testid={`example-query-${idx}`}
+                  >
+                    {example}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          
+          {isSearching && (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
+            </div>
+          )}
+          
+          {!isSearching && searchResults.length > 0 && (
+            <div className="space-y-3">
+              <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
+                검색 결과: {searchResults.length}곳
+              </p>
+              {searchResults.map((place) => (
+                <button
+                  key={place.id}
+                  onClick={() => onSelectPlace(place)}
+                  className="w-full p-4 rounded-xl bg-gray-50 dark:bg-[#1A1A1A] hover:bg-gray-100 dark:hover:bg-[#333] transition-colors text-left flex gap-3"
+                  data-testid={`search-result-${place.id}`}
+                >
+                  <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-gray-200 dark:bg-gray-700">
+                    {(place.mainImage || place.images?.[0]) && (
+                      <img
+                        src={place.mainImage || place.images?.[0]}
+                        alt={place.name}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                      {place.name}
+                    </h3>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 truncate">
+                      {place.address || place.description}
+                    </p>
+                    {place.businessHours?.weekday && (
+                      <p className="text-xs text-gray-400 dark:text-gray-500 mt-1 flex items-center gap-1">
+                        <Clock className="w-3 h-3" />
+                        {place.businessHours.weekday}
+                      </p>
+                    )}
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+          
+          {!isSearching && parsedSearchInfo && searchResults.length === 0 && (
+            <div className="text-center py-12">
+              <Search className="w-12 h-12 mx-auto text-gray-300 dark:text-gray-600 mb-3" />
+              <p className="text-gray-500 dark:text-gray-400">
+                검색 결과가 없습니다.
+              </p>
+              <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+                다른 검색어로 시도해보세요.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function MapCenterUpdater({ center }: { center: [number, number] }) {
   const map = useMap();
@@ -1043,31 +1265,43 @@ export default function Places() {
           </button>
         </div>
         
-        <Button
-          onClick={toggleNearbyMode}
-          variant={nearbyMode ? "default" : "outline"}
-          className="w-full mt-3 py-3 h-auto text-base font-semibold"
-          style={nearbyMode ? { backgroundColor: primaryColor } : {}}
-          disabled={locationLoading}
-          data-testid="button-nearby-mode"
-        >
-          {locationLoading ? (
-            <>
-              <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-              위치 확인 중...
-            </>
-          ) : nearbyMode ? (
-            <>
-              <Navigation className="w-5 h-5 mr-2" />
-              내 주변 업소 ({filteredNearbyBusinesses.length}곳)
-            </>
-          ) : (
-            <>
-              <Navigation className="w-5 h-5 mr-2" />
-              내 주변 업소보기
-            </>
-          )}
-        </Button>
+        <div className="flex gap-2 mt-3">
+          <Button
+            onClick={toggleNearbyMode}
+            variant={nearbyMode ? "default" : "outline"}
+            className="flex-1 py-3 h-auto text-base font-semibold"
+            style={nearbyMode ? { backgroundColor: primaryColor } : {}}
+            disabled={locationLoading}
+            data-testid="button-nearby-mode"
+          >
+            {locationLoading ? (
+              <>
+                <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                위치 확인 중...
+              </>
+            ) : nearbyMode ? (
+              <>
+                <Navigation className="w-5 h-5 mr-2" />
+                내 주변 업소 ({filteredNearbyBusinesses.length}곳)
+              </>
+            ) : (
+              <>
+                <Navigation className="w-5 h-5 mr-2" />
+                내 주변 업소보기
+              </>
+            )}
+          </Button>
+          <Button
+            onClick={() => setShowSearchModal(true)}
+            variant="outline"
+            className="flex-1 py-3 h-auto text-base font-semibold border-2"
+            style={{ borderColor: primaryColor, color: primaryColor }}
+            data-testid="button-search-modal"
+          >
+            <Search className="w-5 h-5 mr-2" />
+            업소 상세검색
+          </Button>
+        </div>
         
         {locationError && (
           <div className="mt-2 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
@@ -1585,6 +1819,31 @@ export default function Places() {
             </div>
           )}
         </div>
+      )}
+      
+      {showSearchModal && (
+        <SearchModal
+          isOpen={showSearchModal}
+          onClose={() => {
+            setShowSearchModal(false);
+            setSearchQuery("");
+            setSearchResults([]);
+            setParsedSearchInfo("");
+          }}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          searchResults={searchResults}
+          setSearchResults={setSearchResults}
+          isSearching={isSearching}
+          setIsSearching={setIsSearching}
+          parsedSearchInfo={parsedSearchInfo}
+          setParsedSearchInfo={setParsedSearchInfo}
+          primaryColor={primaryColor}
+          onSelectPlace={(place) => {
+            setSelectedPlace(place);
+            setShowSearchModal(false);
+          }}
+        />
       )}
     </div>
   );

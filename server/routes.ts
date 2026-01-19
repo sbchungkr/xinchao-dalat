@@ -3027,6 +3027,174 @@ export async function registerRoutes(
     }
   });
 
+  // Natural language search for businesses
+  app.get("/api/businesses/search", async (req: Request, res: Response) => {
+    try {
+      const { 
+        categories,
+        services,
+        menuKeywords,
+        openAt,
+        closeAt,
+        open24,
+        openNow
+      } = req.query;
+      
+      // Get all approved businesses
+      const result = await storage.getBusinessRegistrations({ 
+        page: 1, 
+        limit: 1000,
+        status: "approved",
+      });
+      
+      let filtered = result.registrations.filter(b => b.isActive);
+      
+      // Filter by categories
+      if (categories) {
+        const catList = (categories as string).split(',');
+        filtered = filtered.filter(b => {
+          const businessCat = b.categoryId?.replace('vn-', '') || '';
+          return catList.some(cat => businessCat.includes(cat) || cat.includes(businessCat));
+        });
+      }
+      
+      // Filter by services
+      if (services) {
+        const serviceList = (services as string).split(',');
+        filtered = filtered.filter(b => {
+          if (!b.services) return false;
+          const businessServices = typeof b.services === 'string' 
+            ? JSON.parse(b.services) 
+            : b.services;
+          if (!Array.isArray(businessServices)) return false;
+          return serviceList.some(s => 
+            businessServices.some((bs: string) => 
+              bs.toLowerCase().includes(s.toLowerCase()) || 
+              s.toLowerCase().includes(bs.toLowerCase())
+            )
+          );
+        });
+      }
+      
+      // Filter by menu keywords
+      if (menuKeywords) {
+        const keywords = (menuKeywords as string).split(',');
+        filtered = filtered.filter(b => {
+          if (!b.menus) return false;
+          const menus = typeof b.menus === 'string' ? JSON.parse(b.menus) : b.menus;
+          if (!Array.isArray(menus)) return false;
+          return keywords.some(kw => 
+            menus.some((menu: any) => 
+              menu.name?.toLowerCase().includes(kw.toLowerCase())
+            )
+          );
+        });
+      }
+      
+      // Filter by business hours
+      if (open24 === 'true' || openAt || closeAt || openNow === 'true') {
+        filtered = filtered.filter(b => {
+          if (!b.businessHours) return false;
+          const hours = typeof b.businessHours === 'string' 
+            ? JSON.parse(b.businessHours) 
+            : b.businessHours;
+          
+          // 24-hour check
+          if (open24 === 'true') {
+            const weekday = hours.weekday || '';
+            const weekend = hours.weekend || '';
+            const is24 = weekday.includes('24시간') || weekend.includes('24시간') ||
+              weekday.includes('00:00-24:00') || weekday.includes('00:00~24:00');
+            if (!is24) return false;
+          }
+          
+          // Opening time check
+          if (openAt) {
+            const targetHour = parseInt((openAt as string).split(':')[0], 10);
+            const weekday = hours.weekday || '';
+            const timeMatch = weekday.match(/(\d{1,2}):(\d{2})/);
+            if (timeMatch) {
+              const openHour = parseInt(timeMatch[1], 10);
+              if (openHour > targetHour) return false;
+            }
+          }
+          
+          // Closing time check
+          if (closeAt) {
+            const targetHour = parseInt((closeAt as string).split(':')[0], 10);
+            const weekday = hours.weekday || '';
+            const timeMatch = weekday.match(/(\d{1,2}:\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})/);
+            if (timeMatch) {
+              const closeHour = parseInt(timeMatch[2], 10);
+              // Handle overnight hours
+              if (closeHour < 12 && targetHour < 12) {
+                if (closeHour < targetHour) return false;
+              } else if (closeHour >= targetHour) {
+                // Normal hours
+              } else {
+                return false;
+              }
+            }
+          }
+          
+          // Open now check
+          if (openNow === 'true') {
+            // Get current Vietnam time
+            const now = new Date();
+            const vnTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
+            const currentHour = vnTime.getHours();
+            const currentMinutes = vnTime.getMinutes();
+            const currentTotalMinutes = currentHour * 60 + currentMinutes;
+            
+            // Check emergency closure
+            if (hours.emergencyClosure) return false;
+            
+            // Check weekday/weekend hours
+            const dayOfWeek = vnTime.getDay();
+            const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+            const hoursStr = isWeekend ? (hours.weekend || hours.weekday || '') : (hours.weekday || '');
+            
+            const timeMatch = hoursStr.match(/(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})/);
+            if (timeMatch) {
+              const openMinutes = parseInt(timeMatch[1], 10) * 60 + parseInt(timeMatch[2], 10);
+              const closeMinutes = parseInt(timeMatch[3], 10) * 60 + parseInt(timeMatch[4], 10);
+              
+              // Handle overnight hours
+              if (closeMinutes > openMinutes) {
+                if (currentTotalMinutes < openMinutes || currentTotalMinutes >= closeMinutes) return false;
+              } else {
+                if (currentTotalMinutes < openMinutes && currentTotalMinutes >= closeMinutes) return false;
+              }
+              
+              // Check break time
+              if (hours.breakTime) {
+                const breakMatch = hours.breakTime.match(/(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})/);
+                if (breakMatch) {
+                  const breakStart = parseInt(breakMatch[1], 10) * 60 + parseInt(breakMatch[2], 10);
+                  const breakEnd = parseInt(breakMatch[3], 10) * 60 + parseInt(breakMatch[4], 10);
+                  if (currentTotalMinutes >= breakStart && currentTotalMinutes < breakEnd) return false;
+                }
+              }
+            } else {
+              // No valid hours found - exclude
+              return false;
+            }
+          }
+          
+          return true;
+        });
+      }
+      
+      res.json({
+        businesses: filtered,
+        total: filtered.length,
+      });
+    } catch (error) {
+      console.error("Failed to search businesses:", error);
+      res.status(500).json({ error: "Failed to search businesses" });
+    }
+  });
+
   // Get single approved business (public)
   app.get("/api/businesses/:id", async (req, res) => {
     try {
