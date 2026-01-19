@@ -1100,7 +1100,7 @@ export default function Places() {
               <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
               
               {businessStatus.status !== 'open' && (
-                <div className="absolute top-24 left-4 right-4 bottom-4 bg-black/50 flex items-center justify-center z-[5] rounded-xl" data-testid="status-overlay">
+                <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-[5]" data-testid="status-overlay">
                   <div className="bg-black/70 px-5 py-4 rounded-xl text-center max-w-[85%]">
                     <Clock className="w-7 h-7 text-white mx-auto mb-2" />
                     <p className="text-white text-base font-medium leading-relaxed whitespace-pre-line" data-testid="status-message">
@@ -1128,7 +1128,7 @@ export default function Places() {
               </button>
             </div>
 
-            <div className="relative -mt-6 mx-3 bg-white dark:bg-[#2A2C2E] rounded-3xl shadow-2xl pb-6">
+            <div className="relative -mt-6 mx-3 bg-white dark:bg-[#2A2C2E] rounded-3xl shadow-2xl pb-6 z-10">
               <div className="p-5 space-y-5">
                 <div>
                   <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{place.name}</h2>
