@@ -488,7 +488,6 @@ export default function Places() {
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [locationLoading, setLocationLoading] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
-  const [viewMode, setViewMode] = useState<"list" | "map">("list");
   const [showOpenOnly, setShowOpenOnly] = useState(true);
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -1226,82 +1225,46 @@ export default function Places() {
       />
 
       <div className="px-4 pt-4 pb-2 max-w-lg lg:max-w-7xl mx-auto">
-        <div className="flex bg-[#E8E8E8] dark:bg-[#2A2C2E] rounded-xl p-1">
-          <button
-            onClick={() => {
-              setBusinessOriginTab("korean");
-              setExpandedCategory(null);
-              setSelectedSubcategory("전체");
-              setSelectedSubSubcategory("전체");
-              setNearbyMode(false);
-            }}
-            className="flex-1 py-3 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
-            style={{
-              backgroundColor: businessOriginTab === "korean" && !nearbyMode ? primaryColor : 'transparent',
-              color: businessOriginTab === "korean" && !nearbyMode ? '#FFFFFF' : '#666666',
-            }}
-            data-testid="tab-korean-business"
-          >
-            <img src={FLAG_KOREAN} alt="한국" className="w-5 h-3.5 object-cover rounded-sm" />
-            한인업소
-          </button>
-          <button
-            onClick={() => {
-              setBusinessOriginTab("vietnamese");
-              setExpandedCategory(null);
-              setSelectedSubcategory("전체");
-              setSelectedSubSubcategory("전체");
-              setNearbyMode(false);
-            }}
-            className="flex-1 py-3 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
-            style={{
-              backgroundColor: businessOriginTab === "vietnamese" && !nearbyMode ? primaryColor : 'transparent',
-              color: businessOriginTab === "vietnamese" && !nearbyMode ? '#FFFFFF' : '#666666',
-            }}
-            data-testid="tab-vietnamese-business"
-          >
-            <img src={FLAG_VIETNAM} alt="베트남" className="w-5 h-3.5 object-cover rounded-sm" />
-            베트남업소
-          </button>
-        </div>
-        
-        <div className="flex gap-2 mt-3">
-          <Button
-            onClick={toggleNearbyMode}
-            variant={nearbyMode ? "default" : "outline"}
-            className="flex-1 py-3 h-auto text-base font-semibold"
-            style={nearbyMode ? { backgroundColor: primaryColor } : {}}
-            disabled={locationLoading}
-            data-testid="button-nearby-mode"
-          >
-            {locationLoading ? (
-              <>
-                <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                위치 확인 중...
-              </>
-            ) : nearbyMode ? (
-              <>
-                <Navigation className="w-5 h-5 mr-2" />
-                내 주변 업소 ({filteredNearbyBusinesses.length}곳)
-              </>
-            ) : (
-              <>
-                <Navigation className="w-5 h-5 mr-2" />
-                내 주변 업소보기
-              </>
-            )}
-          </Button>
-          <Button
-            onClick={() => setShowSearchModal(true)}
-            variant="outline"
-            className="flex-1 py-3 h-auto text-base font-semibold border-2"
-            style={{ borderColor: primaryColor, color: primaryColor }}
-            data-testid="button-search-modal"
-          >
-            <Search className="w-5 h-5 mr-2" />
-            업소 상세검색
-          </Button>
-        </div>
+        {!nearbyMode && (
+          <div className="flex bg-[#E8E8E8] dark:bg-[#2A2C2E] rounded-xl p-1">
+            <button
+              onClick={() => {
+                setBusinessOriginTab("korean");
+                setExpandedCategory(null);
+                setSelectedSubcategory("전체");
+                setSelectedSubSubcategory("전체");
+                setNearbyMode(false);
+              }}
+              className="flex-1 py-3 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
+              style={{
+                backgroundColor: businessOriginTab === "korean" ? primaryColor : 'transparent',
+                color: businessOriginTab === "korean" ? '#FFFFFF' : '#666666',
+              }}
+              data-testid="tab-korean-business"
+            >
+              <img src={FLAG_KOREAN} alt="한국" className="w-5 h-3.5 object-cover rounded-sm" />
+              한인업소
+            </button>
+            <button
+              onClick={() => {
+                setBusinessOriginTab("vietnamese");
+                setExpandedCategory(null);
+                setSelectedSubcategory("전체");
+                setSelectedSubSubcategory("전체");
+                setNearbyMode(false);
+              }}
+              className="flex-1 py-3 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
+              style={{
+                backgroundColor: businessOriginTab === "vietnamese" ? primaryColor : 'transparent',
+                color: businessOriginTab === "vietnamese" ? '#FFFFFF' : '#666666',
+              }}
+              data-testid="tab-vietnamese-business"
+            >
+              <img src={FLAG_VIETNAM} alt="베트남" className="w-5 h-3.5 object-cover rounded-sm" />
+              베트남업소
+            </button>
+          </div>
+        )}
         
         {locationError && (
           <div className="mt-2 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
@@ -1326,7 +1289,7 @@ export default function Places() {
               <div className="flex items-center gap-3">
                 <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
                   <Navigation className="w-5 h-5" style={{ color: primaryColor }} />
-                  내 주변 업소
+                  내 주변 업소 ({filteredNearbyBusinesses.length}곳)
                 </h2>
                 <button
                   onClick={() => setShowOpenOnly(!showOpenOnly)}
@@ -1338,38 +1301,8 @@ export default function Places() {
                   data-testid="toggle-open-only"
                 >
                   <Clock className="w-3.5 h-3.5" />
-                  영업중만
+                  현재영업중인 업소
                 </button>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="flex bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
-                  <Button
-                    variant={viewMode === "list" ? "default" : "ghost"}
-                    size="sm"
-                    onClick={() => setViewMode("list")}
-                    className="px-3"
-                    data-testid="button-list-view"
-                  >
-                    <List className="w-4 h-4" />
-                  </Button>
-                  <Button
-                    variant={viewMode === "map" ? "default" : "ghost"}
-                    size="sm"
-                    onClick={() => setViewMode("map")}
-                    className="px-3"
-                    data-testid="button-map-view"
-                  >
-                    <Map className="w-4 h-4" />
-                  </Button>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => { setNearbyMode(false); setViewMode("list"); }}
-                  data-testid="button-close-nearby"
-                >
-                  <X className="w-4 h-4" />
-                </Button>
               </div>
             </div>
             
@@ -1378,130 +1311,6 @@ export default function Places() {
                 <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
               </div>
             ) : filteredNearbyBusinesses.length > 0 ? (
-              <>
-                {viewMode === "map" && userLocation && (
-                  <div className="rounded-xl overflow-hidden shadow-lg mb-4" style={{ height: "400px" }}>
-                    <MapContainer
-                      center={[userLocation.lat, userLocation.lng]}
-                      zoom={16}
-                      style={{ height: "100%", width: "100%" }}
-                      scrollWheelZoom={true}
-                    >
-                      <TileLayer
-                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                      />
-                      <MapCenterUpdater center={[userLocation.lat, userLocation.lng]} />
-                      
-                      <Marker position={[userLocation.lat, userLocation.lng]} icon={userLocationIcon}>
-                        <Popup>
-                          <div className="text-center">
-                            <strong>내 위치</strong>
-                          </div>
-                        </Popup>
-                      </Marker>
-                      
-                      {filteredNearbyBusinesses.map((business: any) => (
-                        business.latitude && business.longitude && (
-                          <Marker
-                            key={business.id}
-                            position={[business.latitude, business.longitude]}
-                            icon={business.businessOrigin === "korean" ? koreanIcon : vietnameseIcon}
-                            eventHandlers={{
-                              click: () => {
-                                const place: Place = {
-                                  id: business.id,
-                                  name: business.name,
-                                  category: business.categoryId,
-                                  subcategory: business.subcategoryId || "",
-                                  rating: 0,
-                                  reviews: "",
-                                  description: business.description || "",
-                                  address: business.address || "",
-                                  mapUrl: business.mapUrl || "",
-                                  phone: business.phone,
-                                  website: business.website,
-                                  hours: "",
-                                  kakaoUrl: business.kakaoUrl,
-                                  images: business.galleryImages || [],
-                                  mainImage: business.mainImage,
-                                  latitude: business.latitude,
-                                  longitude: business.longitude,
-                                };
-                                setSelectedPlace(place);
-                              },
-                            }}
-                          >
-                            <Popup>
-                              <div className="min-w-[150px]">
-                                <div className="flex items-center gap-2 mb-1">
-                                  <img 
-                                    src={business.businessOrigin === "korean" ? FLAG_KOREAN : FLAG_VIETNAM}
-                                    alt={business.businessOrigin === "korean" ? "한국" : "베트남"}
-                                    className="w-5 h-3 object-cover rounded-sm"
-                                  />
-                                  <strong className="text-sm">{business.name}</strong>
-                                </div>
-                                <p className="text-xs text-gray-600 flex items-center gap-1">
-                                  <MapPin className="w-3 h-3" />
-                                  {business.distance}m
-                                </p>
-                                {business.address && (
-                                  <p className="text-xs text-gray-500 mt-1 truncate">{business.address}</p>
-                                )}
-                                <Button
-                                  size="sm"
-                                  className="mt-2 w-full text-xs"
-                                  onClick={() => {
-                                    const place: Place = {
-                                      id: business.id,
-                                      name: business.name,
-                                      category: business.categoryId,
-                                      subcategory: business.subcategoryId || "",
-                                      rating: 0,
-                                      reviews: "",
-                                      description: business.description || "",
-                                      address: business.address || "",
-                                      mapUrl: business.mapUrl || "",
-                                      phone: business.phone,
-                                      website: business.website,
-                                      hours: "",
-                                      kakaoUrl: business.kakaoUrl,
-                                      images: business.galleryImages || [],
-                                      mainImage: business.mainImage,
-                                      latitude: business.latitude,
-                                      longitude: business.longitude,
-                                    };
-                                    setSelectedPlace(place);
-                                  }}
-                                >
-                                  상세보기
-                                </Button>
-                              </div>
-                            </Popup>
-                          </Marker>
-                        )
-                      ))}
-                    </MapContainer>
-                    
-                    <div className="flex items-center justify-center gap-4 mt-3 text-xs text-[#666666] dark:text-[#94A3B8]">
-                      <div className="flex items-center gap-1">
-                        <div className="w-3 h-3 rounded-full bg-blue-500"></div>
-                        <span>한인업소</span>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                        <span>베트남업소</span>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                        <span>내 위치</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-                
-                {viewMode === "list" && (
               <div className="space-y-6">
                 {/* Group businesses by category */}
                 {(() => {
@@ -1599,8 +1408,6 @@ export default function Places() {
                   ));
                 })()}
               </div>
-                )}
-              </>
             ) : (
               <div className="text-center py-12">
                 <Navigation className="w-12 h-12 mx-auto text-gray-300 dark:text-gray-600 mb-3" />
