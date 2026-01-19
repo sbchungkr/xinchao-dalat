@@ -106,11 +106,20 @@ export default function Settings() {
             <div className="space-y-3">
               {/* 계정정보 - 모든 회원 공통 */}
               <div className="flex items-center gap-3 p-3 bg-[#F5F5F5] dark:bg-[#353739] rounded-xl">
-                <div className={`w-14 h-14 rounded-full flex items-center justify-center overflow-hidden ${tierInfo?.iconColor ? 'bg-current/10' : 'bg-[#E0E0E0] dark:bg-[#505254]'}`} style={isBusiness ? { backgroundColor: `${primaryColor}20` } : undefined}>
+                <div 
+                  className="w-14 h-14 rounded-full flex items-center justify-center overflow-hidden border-2"
+                  style={{ 
+                    backgroundColor: isBusiness ? '#1E3A5F20' : tierInfo?.iconColor ? undefined : '#E0E0E0',
+                    borderColor: isBusiness ? '#1E3A5F' : isAdmin || isSubAdmin ? '#EF4444' : isPremium ? '#F59E0B' : '#9CA3AF'
+                  }}
+                >
                   {user.profileImage ? (
                     <img src={user.profileImage} alt={displayName || "프로필"} className="w-full h-full object-cover" />
                   ) : (
-                    <TierIcon className={`w-7 h-7 ${tierInfo?.iconColor || 'text-[#999999]'}`} style={isBusiness ? { color: primaryColor } : undefined} />
+                    <TierIcon 
+                      className="w-7 h-7" 
+                      style={{ color: isBusiness ? '#1E3A5F' : isAdmin || isSubAdmin ? '#EF4444' : isPremium ? '#F59E0B' : '#9CA3AF' }} 
+                    />
                   )}
                 </div>
                 <div className="flex-1">
@@ -120,23 +129,37 @@ export default function Settings() {
                   <div className="text-sm text-[#666666] dark:text-[#BBBBBB]">
                     {user.email}
                   </div>
-                  {/* 관리자/부관리자 타이틀을 회원정보 카드 안에 표시 */}
+                  {/* 관리자/부관리자 타이틀을 회원정보 카드 안에 표시 (아이콘 없이) */}
                   {(isAdmin || isSubAdmin) && tierInfo && (
-                    <div className="flex items-center gap-1.5 mt-1">
-                      {isAdmin ? (
-                        <Shield className="w-4 h-4 text-red-500" />
-                      ) : (
-                        <ShieldCheck className="w-4 h-4 text-red-500" />
-                      )}
-                      <span className="text-sm font-medium text-red-500">{tierInfo.text}</span>
-                    </div>
+                    <span className="text-sm font-medium text-red-500 mt-1 block">{tierInfo.text}</span>
+                  )}
+                  {/* 프리미엄 회원 표시 */}
+                  {isPremium && tierInfo && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 mt-1">
+                      {tierInfo.badgeText}
+                    </span>
+                  )}
+                  {/* 비즈니스 회원 표시 */}
+                  {isBusiness && tierInfo && (
+                    <span 
+                      className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full mt-1"
+                      style={{ backgroundColor: '#1E3A5F20', color: '#1E3A5F' }}
+                    >
+                      {tierInfo.badgeText}
+                    </span>
+                  )}
+                  {/* 일반회원 표시 */}
+                  {isFree && tierInfo && (
+                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full mt-1 ${tierInfo.className}`}>
+                      {tierInfo.badgeText}
+                    </span>
                   )}
                 </div>
               </div>
 
               {/* 관리자: 관리자 대시보드 */}
               {isAdmin && (
-                <Link href="/admin">
+                <Link href="/admin" className="block mt-4">
                   <button
                     className="w-full flex items-center justify-between py-3 px-4 rounded-xl bg-red-500 text-white font-medium hover-elevate"
                     data-testid="button-admin-dashboard"
@@ -152,7 +175,7 @@ export default function Settings() {
 
               {/* 부관리자: 관리자 대시보드 */}
               {isSubAdmin && (
-                <Link href="/admin">
+                <Link href="/admin" className="block mt-4">
                   <button
                     className="w-full flex items-center justify-between py-3 px-4 rounded-xl bg-red-500 text-white font-medium hover-elevate"
                     data-testid="button-admin-dashboard"
@@ -167,43 +190,25 @@ export default function Settings() {
               )}
 
               {/* 비즈니스 회원: 내 업소 관리 */}
-              {isBusiness && tierInfo && (
-                <>
-                  <div className="flex items-center justify-between p-3 bg-[#F5F5F5] dark:bg-[#353739] rounded-xl">
+              {isBusiness && (
+                <Link href="/my-business" className="block mt-4">
+                  <button
+                    className="w-full flex items-center justify-between py-3 px-4 rounded-xl text-white font-medium hover-elevate"
+                    style={{ backgroundColor: '#1E3A5F' }}
+                    data-testid="button-my-business"
+                  >
                     <div className="flex items-center gap-2">
-                      <Store className="w-5 h-5" style={{ color: primaryColor }} />
-                      <span className="text-[#1A1A1A] dark:text-[#ECEDEE]">회원등급</span>
+                      <Store className="w-5 h-5" />
+                      내 업소 관리
                     </div>
-                    <span 
-                      className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full"
-                      style={{ backgroundColor: `${primaryColor}20`, color: primaryColor }}
-                    >
-                      {tierInfo.badgeText}
-                    </span>
-                  </div>
-                  <Link href="/my-business">
-                    <button
-                      className="w-full flex items-center justify-between py-3 px-4 rounded-xl text-white font-medium hover-elevate"
-                      style={{ backgroundColor: primaryColor }}
-                      data-testid="button-my-business"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Store className="w-5 h-5" />
-                        내 업소 관리
-                      </div>
-                      <ChevronRight className="w-5 h-5" />
-                    </button>
-                  </Link>
-                </>
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </Link>
               )}
 
-              {/* 프리미엄 회원: 구독플랜 및 구독기간 통합 카드 */}
-              {isPremium && tierInfo && (
-                <div className="p-4 bg-gradient-to-r from-amber-50 to-amber-100 dark:from-amber-900/20 dark:to-amber-800/20 rounded-xl border border-amber-200 dark:border-amber-700/50">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Crown className="w-5 h-5 text-amber-500" />
-                    <span className="font-bold text-amber-700 dark:text-amber-400">프리미엄 회원</span>
-                  </div>
+              {/* 프리미엄 회원: 구독기간 카드 */}
+              {isPremium && (
+                <div className="p-4 bg-gradient-to-r from-amber-50 to-amber-100 dark:from-amber-900/20 dark:to-amber-800/20 rounded-xl border border-amber-200 dark:border-amber-700/50 mt-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4 text-amber-600 dark:text-amber-400" />
@@ -213,19 +218,6 @@ export default function Settings() {
                       2026.12.31까지
                     </span>
                   </div>
-                </div>
-              )}
-
-              {/* 일반회원: 회원등급 표시 */}
-              {isFree && tierInfo && (
-                <div className="flex items-center justify-between p-3 bg-[#F5F5F5] dark:bg-[#353739] rounded-xl">
-                  <div className="flex items-center gap-2">
-                    <UserCircle className="w-5 h-5 text-gray-500" />
-                    <span className="text-[#1A1A1A] dark:text-[#ECEDEE]">회원등급</span>
-                  </div>
-                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full ${tierInfo.className}`}>
-                    {tierInfo.badgeText}
-                  </span>
                 </div>
               )}
             </div>
