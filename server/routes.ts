@@ -2824,7 +2824,7 @@ export async function registerRoutes(
         categoryId: place.category,
         subcategoryId: place.subcategory || null,
         description: place.description || "",
-        mainImage: place.galleryImages?.[0] || null,
+        mainImage: place.mainImage || place.galleryImages?.[0] || null,
         galleryImages: place.galleryImages || [],
         services: place.services || [],
         menuTitle: place.menuTitle || "메뉴",
