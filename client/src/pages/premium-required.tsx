@@ -76,7 +76,7 @@ export default function PremiumRequired() {
           </h2>
           
           <p className="text-[#666666] dark:text-[#999999] text-center max-w-sm">
-            프리미엄 멤버십에 가입하시면 더 많은 혜택을 누리실 수 있습니다.
+            프리미엄 멤버십에 가입하시면<br />더 많은 혜택을 누리실 수 있습니다.
           </p>
         </div>
 
@@ -131,14 +131,6 @@ export default function PremiumRequired() {
                   <h4 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
                     {plan.name}
                   </h4>
-                  {plan.discount && (
-                    <span 
-                      className="text-xs font-bold px-2 py-0.5 rounded-full text-white"
-                      style={{ backgroundColor: '#E53935' }}
-                    >
-                      {plan.discount} 할인
-                    </span>
-                  )}
                 </div>
                 <div className="text-right">
                   {plan.originalPrice && (
