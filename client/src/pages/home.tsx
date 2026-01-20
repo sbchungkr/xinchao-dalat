@@ -23,6 +23,7 @@ import { WeatherSubtitle } from "@/components/weather-subtitle";
 import { useTheme } from "@/components/theme-provider";
 import { SlideMenu } from "@/components/slide-menu";
 
+import mangoLogo from "@/assets/mango-logo.png";
 import checklistImage from "@assets/thumbnails/thumb_01_1768683552434_thumb.webp";
 import weatherImage from "@assets/thumbnails/다운로드_1768686176845_thumb.webp";
 import currencyImage from "@assets/thumbnails/Vietnamese-Currency-1_1768687843245_thumb.webp";
@@ -171,7 +172,7 @@ export default function Home() {
             style={{ opacity: isVisible ? 1 : 0 }}
             data-testid="text-app-title"
           >
-            <Plane className="w-5 h-5 sm:w-6 sm:h-6" />
+            <img src={mangoLogo} alt="XinChao DaNang" className="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
             {rotatingTitles[titleIndex].main}
           </h1>
           <p 
