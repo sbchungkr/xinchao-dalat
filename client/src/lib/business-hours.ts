@@ -48,9 +48,24 @@ function parseTime(timeStr: string): number | null {
   return hours * 60 + minutes;
 }
 
+// Check if string indicates 24-hour operation
+function is24Hours(str: string): boolean {
+  if (!str) return false;
+  const normalized = str.trim().toLowerCase();
+  // Check for patterns like "24시간", "00:00-24:00", "24시", "24h", "항시", "상시"
+  if (/24시간|24시|24h|항시|상시/.test(normalized)) return true;
+  if (/00:00\s*[-~]\s*24:00/.test(normalized)) return true;
+  if (/0:00\s*[-~]\s*24:00/.test(normalized)) return true;
+  return false;
+}
+
 // Parse time range like "09:00-18:00" or "09:00~18:00"
 function parseTimeRange(str: string): ParsedTimeRange | null {
   if (!str) return null;
+  // Check for 24-hour operation first
+  if (is24Hours(str)) {
+    return { start: 0, end: 1440 }; // 00:00 to 24:00
+  }
   const match = str.match(/(\d{1,2}:\d{2})\s*[-~]\s*(\d{1,2}:\d{2})/);
   if (!match) return null;
   const start = parseTime(match[1]);
