@@ -2,7 +2,11 @@ import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const FROM_EMAIL = process.env.FROM_EMAIL || 'admin@xinchao.co.kr';
+// Note: Custom domain requires verification in Resend dashboard
+// Until domain is verified, use Resend's default sender
+const FROM_EMAIL = process.env.RESEND_VERIFIED === 'true' 
+  ? (process.env.FROM_EMAIL || 'admin@xinchao.co.kr')
+  : 'Smart Tour Guide <onboarding@resend.dev>';
 const APP_NAME = 'Smart Tour Guide-DN';
 const REPLY_NOTE = '(발신전용) 이 이메일은 발신 전용입니다. 회신하지 마세요.';
 

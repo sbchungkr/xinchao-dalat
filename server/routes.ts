@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
+import * as crypto from "crypto";
 import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory } from "@shared/schema";
 import { eq, asc, desc, ne, and } from "drizzle-orm";
 import { 
@@ -275,7 +276,7 @@ export async function registerRoutes(
       }
       
       // Generate reset token
-      const resetToken = require('crypto').randomBytes(32).toString('hex');
+      const resetToken = crypto.randomBytes(32).toString('hex');
       const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
       
       passwordResetTokens.set(resetToken, { email, expiresAt });
