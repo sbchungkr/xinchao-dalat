@@ -1,0 +1,186 @@
+{message: 'Migration completed', summary: {…}, details: {…}}
+details
+: 
+errors
+: 
+Array(15)
+0
+: 
+"User sbchung.kr@gmail.com: duplicate key value violates unique constraint \"users_email_key\""
+1
+: 
+"Business: name is null, skipping"
+2
+: 
+"Business 배달가능: Invalid time value"
+3
+: 
+"Premium Guide 이사짐 옮길때: null value in column \"guide_type\" of relation \"premium_guides\" violates not-null constraint"
+4
+: 
+"Premium Guide null: null value in column \"guide_type\" of relation \"premium_guides\" violates not-null constraint"
+5
+: 
+"Premium Guide null: null value in column \"guide_type\" of relation \"premium_guides\" violates not-null constraint"
+6
+: 
+"Premium Guide null: null value in column \"id\" of relation \"premium_guides\" violates not-null constraint"
+7
+: 
+"Premium Guide null: null value in column \"guide_type\" of relation \"premium_guides\" violates not-null constraint"
+8
+: 
+"Premium Guide null: null value in column \"guide_type\" of relation \"premium_guides\" violates not-null constraint"
+9
+: 
+"Premium Guide null: null value in column \"guide_type\" of relation \"premium_guides\" violates not-null constraint"
+10
+: 
+"Premium Guide null: null value in column \"id\" of relation \"premium_guides\" violates not-null constraint"
+11
+: 
+"Premium Guide null: null value in column \"guide_type\" of relation \"premium_guides\" violates not-null constraint"
+12
+: 
+"Premium Guide null: null value in column \"guide_type\" of relation \"premium_guides\" violates not-null constraint"
+13
+: 
+"Premium Guide null: null value in column \"guide_type\" of relation \"premium_guides\" violates not-null constraint"
+14
+: 
+"Premium Guide 2026년 베트남 휴일: null value in column \"guide_type\" of relation \"premium_guides\" violates not-null constraint"
+length
+: 
+15
+[[Prototype]]
+: 
+Array(0)
+skipped
+: 
+Array(323)
+[0 … 99]
+[100 … 199]
+[200 … 299]
+[300 … 322]
+length
+: 
+323
+[[Prototype]]
+: 
+Array(0)
+success
+: 
+Array(1)
+0
+: 
+"Business: /objects/uploads/e2c4ede3-2a5d-4b46-939a-5dde066d211c (sub: 썬스파)"
+length
+: 
+1
+[[Prototype]]
+: 
+Array(0)
+[[Prototype]]
+: 
+Object
+constructor
+: 
+ƒ Object()
+hasOwnProperty
+: 
+ƒ hasOwnProperty()
+isPrototypeOf
+: 
+ƒ isPrototypeOf()
+propertyIsEnumerable
+: 
+ƒ propertyIsEnumerable()
+toLocaleString
+: 
+ƒ toLocaleString()
+toString
+: 
+ƒ toString()
+valueOf
+: 
+ƒ valueOf()
+__defineGetter__
+: 
+ƒ __defineGetter__()
+__defineSetter__
+: 
+ƒ __defineSetter__()
+__lookupGetter__
+: 
+ƒ __lookupGetter__()
+__lookupSetter__
+: 
+ƒ __lookupSetter__()
+__proto__
+: 
+(...)
+get __proto__
+: 
+ƒ __proto__()
+set __proto__
+: 
+ƒ __proto__()
+message
+: 
+"Migration completed"
+summary
+: 
+errors
+: 
+15
+skipped
+: 
+323
+successful
+: 
+1
+[[Prototype]]
+: 
+Object
+constructor
+: 
+ƒ Object()
+hasOwnProperty
+: 
+ƒ hasOwnProperty()
+isPrototypeOf
+: 
+ƒ isPrototypeOf()
+propertyIsEnumerable
+: 
+ƒ propertyIsEnumerable()
+toLocaleString
+: 
+ƒ toLocaleString()
+toString
+: 
+ƒ toString()
+valueOf
+: 
+ƒ valueOf()
+__defineGetter__
+: 
+ƒ __defineGetter__()
+__defineSetter__
+: 
+ƒ __defineSetter__()
+__lookupGetter__
+: 
+ƒ __lookupGetter__()
+__lookupSetter__
+: 
+ƒ __lookupSetter__()
+__proto__
+: 
+(...)
+get __proto__
+: 
+ƒ __proto__()
+set __proto__
+: 
+ƒ __proto__()

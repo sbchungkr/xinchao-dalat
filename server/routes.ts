@@ -1383,13 +1383,13 @@ export async function registerRoutes(
             const categoryId = biz.category_id || "massage";
             const businessOrigin = biz.business_origin || "korean";
             
-            // Parse array/object fields from PostgreSQL string format
-            const galleryImages = parsePgArray(biz.gallery_images);
-            const menuImages = parsePgArray(biz.menu_images);
-            const tags = parsePgArray(biz.services);
-            const representativeMenu = parsePgArray(biz.menu_items);
-            const operatingHours = parseJsonObj(biz.business_hours);
-            const alerts = parsePgArray(biz.alerts);
+            // Get array/object fields (new JSON format is already proper JS arrays/objects)
+            const galleryImages = Array.isArray(biz.gallery_images) ? biz.gallery_images : [];
+            const menuImages = Array.isArray(biz.menu_images) ? biz.menu_images : [];
+            const tags = Array.isArray(biz.services) ? biz.services : [];
+            const representativeMenu = Array.isArray(biz.menu_items) ? biz.menu_items : [];
+            const operatingHours = (biz.business_hours && typeof biz.business_hours === 'object') ? biz.business_hours : null;
+            const alerts = Array.isArray(biz.alerts) ? biz.alerts : [];
             
             if (existing.length === 0) {
               // Insert new business
