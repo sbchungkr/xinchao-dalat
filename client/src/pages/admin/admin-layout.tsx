@@ -103,7 +103,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                 className="w-10 h-10 rounded-lg object-cover flex-shrink-0"
               />
               <div className="min-w-0">
-                <h1 className="text-sm font-extrabold tracking-tight text-[#0F172A] dark:text-white truncate">
+                <h1 className="text-base font-extrabold tracking-tight text-[#0F172A] dark:text-white truncate">
                   XinChao DaNang
                 </h1>
                 <p className="text-xs text-[#64748B]">관리자</p>
