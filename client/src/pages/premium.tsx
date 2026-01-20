@@ -366,7 +366,7 @@ export default function Premium() {
                       className="overflow-hidden hover-elevate cursor-pointer"
                       data-testid={`card-guide-${guide.id}`}
                     >
-                      <div className="relative h-32 bg-muted">
+                      <div className="relative h-24 bg-muted">
                         {guide.coverImage ? (
                           <img 
                             src={guide.coverImage}
