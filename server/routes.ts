@@ -1400,11 +1400,18 @@ export async function registerRoutes(
               });
               results.success.push(`Business: ${biz.name}`);
             } else {
-              // Update businessOrigin for existing business
+              // Update categoryId and businessOrigin for existing business
               await db.update(businessRegistrations)
-                .set({ businessOrigin: businessOrigin })
+                .set({ 
+                  businessOrigin: businessOrigin,
+                  categoryId: categoryId,
+                  name: biz.name || existing[0].name,
+                  description: biz.description || existing[0].description,
+                  address: biz.address || existing[0].address,
+                  phone: biz.phone || existing[0].phone,
+                })
                 .where(eq(businessRegistrations.id, biz.id));
-              results.skipped.push(`Business updated origin: ${biz.name}`);
+              results.skipped.push(`Business updated: ${biz.name} -> category: ${categoryId}`);
             }
           } catch (e: any) {
             results.errors.push(`Business ${biz.name}: ${e.message}`);
