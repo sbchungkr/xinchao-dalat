@@ -111,9 +111,12 @@ npm run dev
 4. **비밀번호 알림 해제**: 
    - API: `POST /api/auth/password-reminder-dismiss`
 
-### 이메일 발송 (미구현)
-- Resend 또는 SendGrid 통합이 필요합니다
-- 통합 설정 시 비밀번호 재설정 이메일 발송 기능 추가 가능
+### 이메일 발송 (Resend 사용)
+- **RESEND_API_KEY**: Resend API 키 (시크릿으로 저장됨)
+- **FROM_EMAIL**: 발신자 이메일 (기본값: onboarding@resend.dev)
+- 비밀번호 재설정 이메일 자동 발송
+- 관리자가 비밀번호 설정 시 사용자에게 알림 이메일 발송
+- 이메일 서비스 파일: `server/email.ts`
 
 ### 프로덕션 DB 비밀번호 문제
 - 개발 DB에서 프로덕션 DB로 데이터 이관 시 password 필드가 이관되지 않음

@@ -22,6 +22,7 @@ import {
 } from "./auth";
 import cookieParser from "cookie-parser";
 import { registerObjectStorageRoutes } from "./replit_integrations/object_storage";
+import { sendPasswordResetEmail, sendPasswordSetNotification } from "./email";
 
 // Cache for exchange rate history
 let exchangeHistoryCache: { data: any; timestamp: number; range: string } | null = null;
@@ -279,11 +280,16 @@ export async function registerRoutes(
       
       passwordResetTokens.set(resetToken, { email, expiresAt });
       
-      // In production, send email with reset link
-      // For now, just log the reset link
+      // Send password reset email
       const baseUrl = process.env.APP_URL || `https://${process.env.REPLIT_DEV_DOMAIN}` || 'http://localhost:5000';
-      const resetLink = `${baseUrl}/reset-password?token=${resetToken}`;
-      console.log(`Password reset link for ${email}: ${resetLink}`);
+      
+      const emailResult = await sendPasswordResetEmail(email, resetToken, baseUrl);
+      if (!emailResult.success) {
+        console.error(`Failed to send password reset email to ${email}:`, emailResult.error);
+        // Still return success to prevent email enumeration
+      } else {
+        console.log(`Password reset email sent to ${email}`);
+      }
       
       res.json({ success: true, message: "비밀번호 재설정 링크가 이메일로 발송되었습니다." });
     } catch (error) {
@@ -1706,6 +1712,15 @@ export async function registerRoutes(
       
       if (!updated) {
         return res.status(404).json({ error: "사용자를 찾을 수 없습니다." });
+      }
+      
+      // Send notification email
+      const user = await storage.getUser(userId);
+      if (user?.email) {
+        const emailResult = await sendPasswordSetNotification(user.email, user.name || user.email);
+        if (!emailResult.success) {
+          console.error(`Failed to send password set notification to ${user.email}:`, emailResult.error);
+        }
       }
       
       res.json({ success: true, message: "비밀번호가 성공적으로 설정되었습니다." });
