@@ -2959,6 +2959,7 @@ export async function registerRoutes(
   // ============================================
 
   // Get approved businesses (public - for places page)
+  // Falls back to JSON file if database has no businesses (e.g., new production deployment)
   app.get("/api/businesses", async (req, res) => {
     try {
       const { categoryId, subcategoryId, featured, origin, page, limit } = req.query;
@@ -2968,9 +2969,82 @@ export async function registerRoutes(
         isFeatured: featured === "true" ? true : undefined,
         businessOrigin: origin as string,
         page: page ? parseInt(page as string) : 1,
-        limit: limit ? parseInt(limit as string) : 50,
+        limit: limit ? parseInt(limit as string) : 500,
       });
-      res.json(result);
+      
+      // If database has businesses, return them
+      if (result.businesses && result.businesses.length > 0) {
+        res.json(result);
+        return;
+      }
+      
+      // Fallback: Load from JSON file if database is empty (production first deployment)
+      const placesJsonPath = path.join(process.cwd(), "client/src/data/places.json");
+      let jsonPlaces: any[] = [];
+      
+      try {
+        const placesData = JSON.parse(fs.readFileSync(placesJsonPath, "utf-8"));
+        jsonPlaces = placesData.places || [];
+      } catch (e) {
+        console.error("Failed to read places.json for fallback:", e);
+        res.json({ businesses: [], total: 0 });
+        return;
+      }
+      
+      // Transform JSON places to match BusinessRegistration format
+      let transformedPlaces = jsonPlaces.map((place: any) => ({
+        id: place.id,
+        userId: null,
+        name: place.name,
+        categoryId: place.category,
+        subcategoryId: place.subcategory || null,
+        description: place.description || "",
+        businessOrigin: "korean",
+        mainImage: place.mainImage || place.galleryImages?.[0] || null,
+        galleryImages: place.galleryImages || [],
+        services: place.services || [],
+        menuTitle: place.menuTitle || "메뉴",
+        menuItems: place.menu?.map((m: any) => ({ name: m.name, price: m.price })) || [],
+        phone: place.phone || null,
+        kakaoUrl: place.kakaoUrl || null,
+        website: place.website || null,
+        address: place.address || null,
+        mapUrl: place.mapUrl || null,
+        latitude: place.latitude || null,
+        longitude: place.longitude || null,
+        businessHours: place.hours ? { 
+          weekday: place.hours, 
+          weekend: "", 
+          breakTime: "", 
+          holiday: "" 
+        } : null,
+        alerts: place.alerts || [],
+        status: "approved",
+        isActive: true,
+        isFeatured: true,
+        isPremium: false,
+        isPaid: false,
+        order: parseInt(place.id) || 0,
+        viewCount: 0,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      }));
+      
+      // Apply filters
+      if (categoryId) {
+        transformedPlaces = transformedPlaces.filter((p: any) => p.categoryId === categoryId);
+      }
+      if (subcategoryId) {
+        transformedPlaces = transformedPlaces.filter((p: any) => p.subcategoryId === subcategoryId);
+      }
+      if (origin) {
+        transformedPlaces = transformedPlaces.filter((p: any) => p.businessOrigin === origin);
+      }
+      
+      // Exclude exchange category from public listings
+      transformedPlaces = transformedPlaces.filter((p: any) => p.categoryId !== "exchange");
+      
+      res.json({ businesses: transformedPlaces, total: transformedPlaces.length });
     } catch (error) {
       console.error("Failed to fetch businesses:", error);
       res.status(500).json({ error: "Failed to fetch businesses" });
@@ -3002,18 +3076,56 @@ export async function registerRoutes(
         status: "approved",
       });
       
+      let businessesToFilter = result.registrations.filter(b => b.isActive);
+      
+      // Fallback: If no businesses in DB, use JSON file
+      if (businessesToFilter.length === 0) {
+        const placesJsonPath = path.join(process.cwd(), "client/src/data/places.json");
+        try {
+          const placesData = JSON.parse(fs.readFileSync(placesJsonPath, "utf-8"));
+          const jsonPlaces = placesData.places || [];
+          businessesToFilter = jsonPlaces.map((place: any) => ({
+            id: place.id,
+            name: place.name,
+            categoryId: place.category,
+            subcategoryId: place.subcategory || null,
+            description: place.description || "",
+            businessOrigin: "korean",
+            mainImage: place.mainImage || place.galleryImages?.[0] || null,
+            galleryImages: place.galleryImages || [],
+            services: place.services || [],
+            menuTitle: place.menuTitle || "메뉴",
+            menuItems: place.menu?.map((m: any) => ({ name: m.name, price: m.price })) || [],
+            phone: place.phone || null,
+            kakaoUrl: place.kakaoUrl || null,
+            website: place.website || null,
+            address: place.address || null,
+            mapUrl: place.mapUrl || null,
+            latitude: place.latitude || null,
+            longitude: place.longitude || null,
+            businessHours: place.hours ? { weekday: place.hours, weekend: "", breakTime: "", holiday: "" } : null,
+            alerts: place.alerts || [],
+            status: "approved",
+            isActive: true,
+            isFeatured: true,
+          }));
+        } catch (e) {
+          console.error("Failed to read places.json for nearby fallback:", e);
+        }
+      }
+      
       // Filter businesses by distance using Haversine formula
-      const nearbyBusinesses = result.registrations
-        .filter(b => b.isActive && b.latitude && b.longitude)
-        .map(business => {
+      const nearbyBusinesses = businessesToFilter
+        .filter((b: any) => b.latitude && b.longitude)
+        .map((business: any) => {
           const distance = calculateDistance(
             userLat, userLng,
             business.latitude!, business.longitude!
           );
           return { ...business, distance: Math.round(distance) };
         })
-        .filter(b => b.distance <= radiusMeters)
-        .sort((a, b) => a.distance - b.distance);
+        .filter((b: any) => b.distance <= radiusMeters)
+        .sort((a: any, b: any) => a.distance - b.distance);
       
       res.json({
         businesses: nearbyBusinesses,
@@ -3051,7 +3163,43 @@ export async function registerRoutes(
         status: "approved",
       });
       
-      let filtered = result.registrations.filter(b => b.isActive);
+      let filtered: any[] = result.registrations.filter(b => b.isActive);
+      
+      // Fallback: If no businesses in DB, use JSON file
+      if (filtered.length === 0) {
+        const placesJsonPath = path.join(process.cwd(), "client/src/data/places.json");
+        try {
+          const placesData = JSON.parse(fs.readFileSync(placesJsonPath, "utf-8"));
+          const jsonPlaces = placesData.places || [];
+          filtered = jsonPlaces.map((place: any) => ({
+            id: place.id,
+            name: place.name,
+            categoryId: place.category,
+            subcategoryId: place.subcategory || null,
+            description: place.description || "",
+            businessOrigin: "korean",
+            mainImage: place.mainImage || place.galleryImages?.[0] || null,
+            galleryImages: place.galleryImages || [],
+            services: place.services || [],
+            menuTitle: place.menuTitle || "메뉴",
+            menuItems: place.menu?.map((m: any) => ({ name: m.name, price: m.price })) || [],
+            phone: place.phone || null,
+            kakaoUrl: place.kakaoUrl || null,
+            website: place.website || null,
+            address: place.address || null,
+            mapUrl: place.mapUrl || null,
+            latitude: place.latitude || null,
+            longitude: place.longitude || null,
+            businessHours: place.hours ? { weekday: place.hours, weekend: "", breakTime: "", holiday: "" } : null,
+            alerts: place.alerts || [],
+            status: "approved",
+            isActive: true,
+            isFeatured: true,
+          }));
+        } catch (e) {
+          console.error("Failed to read places.json for search fallback:", e);
+        }
+      }
       
       // Filter by categories
       if (categories) {
