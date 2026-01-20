@@ -59,7 +59,7 @@ export function DashboardCard({
                   className="w-4 h-4 text-white" 
                 />
               </div>
-              <h3 className="text-base font-bold text-white leading-tight line-clamp-2 drop-shadow-md">
+              <h3 className="text-sm font-bold text-white leading-tight line-clamp-2 drop-shadow-md">
                 {title.includes('\n') ? (
                   title.split('\n').map((line, i) => (
                     <span key={i}>
@@ -93,7 +93,7 @@ export function DashboardCard({
                   {title}
                 </span>
               ) : (
-                <h3 className="text-sm font-bold text-black dark:text-white leading-tight line-clamp-2">
+                <h3 className="text-xs font-bold text-black dark:text-white leading-tight line-clamp-2">
                   {title.includes('\n') ? (
                     title.split('\n').map((line, i) => (
                       <span key={i}>

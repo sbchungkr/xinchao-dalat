@@ -51,7 +51,7 @@ export function DestinationCard({ destination, onBookmark, isBookmarked }: Desti
         </Button>
 
         <div className="absolute bottom-3 left-3 right-3">
-          <h3 className="text-lg font-semibold text-white mb-1" data-testid={`text-destination-name-${destination.id}`}>
+          <h3 className="text-lg font-bold text-white mb-1" data-testid={`text-destination-name-${destination.id}`}>
             {destination.nameKo}
           </h3>
           <div className="flex items-center gap-2 text-white/90 text-sm">

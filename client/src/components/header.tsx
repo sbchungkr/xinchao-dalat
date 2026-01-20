@@ -4,6 +4,7 @@ import { Menu, X, Search, Sun, Moon, MapPin, Settings, User, List, MessageSquare
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
+import mangoLogo from "@/assets/mango-logo.png";
 
 const rotatingTitles = [
   { main: "XinChao DaNang", sub: "신짜오 다낭" },
@@ -61,8 +62,8 @@ export function Header() {
         <div className="max-w-7xl mx-auto px-2 md:px-4 lg:px-6">
           <div className="flex items-center justify-between h-16">
             <Link href="/" className="flex items-center gap-2">
-              <div className="flex items-center justify-center w-8 h-8 rounded-md bg-primary text-primary-foreground">
-                <MapPin className="w-4 h-4" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-md overflow-hidden">
+                <img src={mangoLogo} alt="XinChao DaNang" className="w-8 h-8 object-contain" />
               </div>
               <div className="flex flex-col min-w-[100px]">
                 <span className="text-sm font-bold leading-tight transition-all duration-500" data-testid="text-app-name">
