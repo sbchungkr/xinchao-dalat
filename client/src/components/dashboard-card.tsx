@@ -38,11 +38,11 @@ export function DashboardCard({
   return (
     <Link href={href}>
       <div 
-        className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] flex flex-col h-full min-h-[140px]"
+        className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] flex flex-col h-full min-h-[110px]"
         data-testid={`card-${title}`}
       >
         {image ? (
-          <div className="relative w-full aspect-[3/1] overflow-hidden">
+          <div className="relative w-full h-20 overflow-hidden">
             <img 
               src={image} 
               alt={title} 
