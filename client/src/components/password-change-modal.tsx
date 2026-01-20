@@ -80,13 +80,30 @@ export function PasswordChangeModal() {
     },
   });
 
+  const validatePassword = (password: string): { isValid: boolean; message: string } => {
+    if (password.length < 10) {
+      return { isValid: false, message: "비밀번호는 10자 이상이어야 합니다." };
+    }
+    if (!/[a-zA-Z]/.test(password)) {
+      return { isValid: false, message: "비밀번호에 영문자가 포함되어야 합니다." };
+    }
+    if (!/[0-9]/.test(password)) {
+      return { isValid: false, message: "비밀번호에 숫자가 포함되어야 합니다." };
+    }
+    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+      return { isValid: false, message: "비밀번호에 특수문자가 포함되어야 합니다." };
+    }
+    return { isValid: true, message: "" };
+  };
+
   const handleChangePassword = () => {
     if (newPassword !== confirmPassword) {
       toast({ title: "새 비밀번호가 일치하지 않습니다.", variant: "destructive" });
       return;
     }
-    if (newPassword.length < 8) {
-      toast({ title: "비밀번호는 최소 8자 이상이어야 합니다.", variant: "destructive" });
+    const validation = validatePassword(newPassword);
+    if (!validation.isValid) {
+      toast({ title: validation.message, variant: "destructive" });
       return;
     }
     changePasswordMutation.mutate({ currentPassword, newPassword });
@@ -104,15 +121,17 @@ export function PasswordChangeModal() {
             <Shield className="w-5 h-5" />
             <DialogTitle>비밀번호 변경 권고</DialogTitle>
           </div>
-          <DialogDescription className="pt-2">
-            <div className="flex items-center gap-2 text-[#64748B]">
-              <Clock className="w-4 h-4" />
-              <span>비밀번호를 변경한 지 {passwordStatus.passwordAgeDays || 90}일이 지났습니다.</span>
+          <DialogDescription asChild>
+            <div className="pt-2">
+              <div className="flex items-center gap-2 text-[#64748B]">
+                <Clock className="w-4 h-4" />
+                <span>비밀번호를 변경한 지 {passwordStatus.passwordAgeDays || 90}일이 지났습니다.</span>
+              </div>
+              <p className="mt-2 text-sm text-muted-foreground">
+                보안을 위해 정기적인 비밀번호 변경을 권장합니다. 
+                지금 비밀번호를 변경하시거나, 현재 비밀번호를 유지할 수 있습니다.
+              </p>
             </div>
-            <p className="mt-2">
-              보안을 위해 정기적인 비밀번호 변경을 권장합니다. 
-              지금 비밀번호를 변경하시거나, 현재 비밀번호를 유지할 수 있습니다.
-            </p>
           </DialogDescription>
         </DialogHeader>
 
@@ -148,7 +167,7 @@ export function PasswordChangeModal() {
                   type={showNewPassword ? "text" : "password"}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="최소 8자 이상"
+                  placeholder="10자 이상, 영문/숫자/특수문자 포함"
                   className="pr-10"
                   data-testid="input-new-password-modal"
                 />

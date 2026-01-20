@@ -234,10 +234,27 @@ export default function AdminUsers() {
     setPasswordDialogOpen(true);
   };
 
+  const validatePassword = (password: string): { isValid: boolean; message: string } => {
+    if (password.length < 10) {
+      return { isValid: false, message: "비밀번호는 10자 이상이어야 합니다." };
+    }
+    if (!/[a-zA-Z]/.test(password)) {
+      return { isValid: false, message: "비밀번호에 영문자가 포함되어야 합니다." };
+    }
+    if (!/[0-9]/.test(password)) {
+      return { isValid: false, message: "비밀번호에 숫자가 포함되어야 합니다." };
+    }
+    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+      return { isValid: false, message: "비밀번호에 특수문자가 포함되어야 합니다." };
+    }
+    return { isValid: true, message: "" };
+  };
+
   const handleSavePassword = () => {
     if (!selectedUser || !newPassword) return;
-    if (newPassword.length < 8) {
-      toast({ title: "비밀번호는 최소 8자 이상이어야 합니다.", variant: "destructive" });
+    const validation = validatePassword(newPassword);
+    if (!validation.isValid) {
+      toast({ title: validation.message, variant: "destructive" });
       return;
     }
     setPasswordMutation.mutate({
@@ -555,7 +572,7 @@ export default function AdminUsers() {
                     type={showPassword ? "text" : "password"}
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="최소 8자 이상"
+                    placeholder="10자 이상"
                     className="pr-10"
                     data-testid="input-new-password"
                   />
@@ -570,7 +587,7 @@ export default function AdminUsers() {
                   </Button>
                 </div>
                 <p className="text-xs text-[#64748B]">
-                  비밀번호는 최소 8자 이상, 영문/숫자/특수문자를 포함해야 합니다.
+                  비밀번호는 10자 이상, 영문/숫자/특수문자를 포함해야 합니다.
                 </p>
               </div>
             </div>
@@ -580,7 +597,7 @@ export default function AdminUsers() {
               </Button>
               <Button 
                 onClick={handleSavePassword} 
-                disabled={setPasswordMutation.isPending || newPassword.length < 8}
+                disabled={setPasswordMutation.isPending || newPassword.length < 10}
                 data-testid="button-save-password"
               >
                 {setPasswordMutation.isPending ? "설정 중..." : "비밀번호 설정"}

@@ -93,3 +93,28 @@ npm run dev
 
 ## 환경 변수
 - `SESSION_SECRET`: 세션 암호화 키 (설정됨)
+
+## 비밀번호 관리 시스템
+
+### 구현된 기능
+1. **관리자 비밀번호 설정**: 관리자가 사용자 관리 페이지에서 비밀번호 설정 가능
+   - API: `POST /api/admin/users/:userId/set-password`
+   - 프로덕션 DB에서 비밀번호가 없는 사용자를 위해 사용
+
+2. **비밀번호 변경 주기 체크**: 90일 경과 시 비밀번호 변경 권고 모달 표시
+   - API: `GET /api/auth/password-status`
+   - 사용자가 "현재 비밀번호 유지" 선택 시 7일간 알림 해제
+
+3. **사용자 비밀번호 변경**: 본인이 직접 비밀번호 변경
+   - API: `POST /api/auth/change-password`
+
+4. **비밀번호 알림 해제**: 
+   - API: `POST /api/auth/password-reminder-dismiss`
+
+### 이메일 발송 (미구현)
+- Resend 또는 SendGrid 통합이 필요합니다
+- 통합 설정 시 비밀번호 재설정 이메일 발송 기능 추가 가능
+
+### 프로덕션 DB 비밀번호 문제
+- 개발 DB에서 프로덕션 DB로 데이터 이관 시 password 필드가 이관되지 않음
+- 해결책: 관리자 패널에서 사용자별로 비밀번호 수동 설정

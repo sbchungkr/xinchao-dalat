@@ -1691,8 +1691,14 @@ export async function registerRoutes(
       const { userId } = req.params;
       const { password } = req.body;
       
-      if (!password || password.length < 8) {
-        return res.status(400).json({ error: "비밀번호는 최소 8자 이상이어야 합니다." });
+      if (!password) {
+        return res.status(400).json({ error: "비밀번호를 입력해주세요." });
+      }
+      
+      // Validate password strength - same rules as registration
+      const passwordValidation = validatePasswordStrength(password);
+      if (!passwordValidation.isValid) {
+        return res.status(400).json({ error: passwordValidation.message });
       }
       
       const hashedPassword = hashPassword(password);
