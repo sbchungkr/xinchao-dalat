@@ -147,11 +147,14 @@ export async function registerRoutes(
   // Email registration
   app.post("/api/auth/register", async (req, res) => {
     try {
-      const { email, password, displayName } = req.body;
+      const { email: rawEmail, password, displayName } = req.body;
       
-      if (!email || !password) {
+      if (!rawEmail || !password) {
         return res.status(400).json({ error: "이메일과 비밀번호를 입력해주세요." });
       }
+      
+      // Normalize email to lowercase
+      const email = rawEmail.toLowerCase().trim();
       
       // Strong password validation
       const passwordValidation = validatePasswordStrength(password);
@@ -196,11 +199,14 @@ export async function registerRoutes(
   // Email login
   app.post("/api/auth/login", async (req, res) => {
     try {
-      const { email, password } = req.body;
+      const { email: rawEmail, password } = req.body;
       
-      if (!email || !password) {
+      if (!rawEmail || !password) {
         return res.status(400).json({ error: "이메일과 비밀번호를 입력해주세요." });
       }
+      
+      // Normalize email to lowercase
+      const email = rawEmail.toLowerCase().trim();
       
       const user = await storage.getUserByEmail(email);
       if (!user) {
