@@ -90,7 +90,11 @@ export const sessions = pgTable("sessions", {
   country: text("country"),
   lastActiveAt: timestamp("last_active_at").defaultNow(),
   createdAt: timestamp("created_at").defaultNow(),
-});
+}, (table) => ({
+  userIdIdx: index("sessions_user_id_idx").on(table.userId),
+  expiresAtIdx: index("sessions_expires_at_idx").on(table.expiresAt),
+  userIdExpiresAtIdx: index("sessions_user_id_expires_at_idx").on(table.userId, table.expiresAt),
+}));
 
 export const insertSessionSchema = createInsertSchema(sessions).omit({
   id: true,
@@ -154,7 +158,14 @@ export const analyticsEvents = pgTable("analytics_events", {
   country: text("country"),
   userAgent: text("user_agent"),
   createdAt: timestamp("created_at").defaultNow(),
-});
+}, (table) => ({
+  userIdIdx: index("analytics_events_user_id_idx").on(table.userId),
+  placeIdIdx: index("analytics_events_place_id_idx").on(table.placeId),
+  createdAtIdx: index("analytics_events_created_at_idx").on(table.createdAt),
+  eventTypeIdx: index("analytics_events_event_type_idx").on(table.eventType),
+  userIdCreatedAtIdx: index("analytics_events_user_id_created_at_idx").on(table.userId, table.createdAt),
+  placeIdCreatedAtIdx: index("analytics_events_place_id_created_at_idx").on(table.placeId, table.createdAt),
+}));
 
 export const insertAnalyticsEventSchema = createInsertSchema(analyticsEvents).omit({
   id: true,
@@ -174,7 +185,9 @@ export const dailyTrafficStats = pgTable("daily_traffic_stats", {
   vietnamUsers: integer("vietnam_users").default(0),
   otherUsers: integer("other_users").default(0),
   createdAt: timestamp("created_at").defaultNow(),
-});
+}, (table) => ({
+  dateIdx: index("daily_traffic_stats_date_idx").on(table.date),
+}));
 
 export type DailyTrafficStat = typeof dailyTrafficStats.$inferSelect;
 
@@ -190,7 +203,11 @@ export const placeStats = pgTable("place_stats", {
   grabClicks: integer("grab_clicks").default(0),
   couponDownloads: integer("coupon_downloads").default(0),
   createdAt: timestamp("created_at").defaultNow(),
-});
+}, (table) => ({
+  placeIdIdx: index("place_stats_place_id_idx").on(table.placeId),
+  dateIdx: index("place_stats_date_idx").on(table.date),
+  placeIdDateIdx: index("place_stats_place_id_date_idx").on(table.placeId, table.date),
+}));
 
 export type PlaceStat = typeof placeStats.$inferSelect;
 
@@ -201,7 +218,11 @@ export const couponUsages = pgTable("coupon_usages", {
   placeId: varchar("place_id").notNull(),
   alertId: varchar("alert_id").notNull(),
   usedAt: timestamp("used_at").defaultNow(),
-});
+}, (table) => ({
+  userIdIdx: index("coupon_usages_user_id_idx").on(table.userId),
+  placeIdIdx: index("coupon_usages_place_id_idx").on(table.placeId),
+  userPlaceIdx: index("coupon_usages_user_place_idx").on(table.userId, table.placeId),
+}));
 
 export type CouponUsage = typeof couponUsages.$inferSelect;
 
@@ -220,7 +241,12 @@ export const subscriptions = pgTable("subscriptions", {
   autoRenew: boolean("auto_renew").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
-});
+}, (table) => ({
+  userIdIdx: index("subscriptions_user_id_idx").on(table.userId),
+  statusIdx: index("subscriptions_status_idx").on(table.status),
+  userIdStatusIdx: index("subscriptions_user_id_status_idx").on(table.userId, table.status),
+  endDateIdx: index("subscriptions_end_date_idx").on(table.endDate),
+}));
 
 export type Subscription = typeof subscriptions.$inferSelect;
 
@@ -236,7 +262,11 @@ export const payments = pgTable("payments", {
   orderId: text("order_id"),
   method: text("method"),
   createdAt: timestamp("created_at").defaultNow(),
-});
+}, (table) => ({
+  userIdIdx: index("payments_user_id_idx").on(table.userId),
+  statusIdx: index("payments_status_idx").on(table.status),
+  createdAtIdx: index("payments_created_at_idx").on(table.createdAt),
+}));
 
 export type Payment = typeof payments.$inferSelect;
 
@@ -346,7 +376,11 @@ export const businessInquiries = pgTable("business_inquiries", {
   adminFeedback: text("admin_feedback"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at"),
-});
+}, (table) => ({
+  userIdIdx: index("business_inquiries_user_id_idx").on(table.userId),
+  statusIdx: index("business_inquiries_status_idx").on(table.status),
+  createdAtIdx: index("business_inquiries_created_at_idx").on(table.createdAt),
+}));
 
 export const insertBusinessInquirySchema = createInsertSchema(businessInquiries).omit({
   id: true,
@@ -488,7 +522,12 @@ export const premiumGuides = pgTable("premium_guides", {
   isPremiumOnly: boolean("is_premium_only").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
-});
+}, (table) => ({
+  guideTypeIdx: index("premium_guides_guide_type_idx").on(table.guideType),
+  isActiveIdx: index("premium_guides_is_active_idx").on(table.isActive),
+  categoryIdIdx: index("premium_guides_category_id_idx").on(table.categoryId),
+  guideTypeActiveIdx: index("premium_guides_guide_type_active_idx").on(table.guideType, table.isActive),
+}));
 
 export const insertPremiumGuideSchema = createInsertSchema(premiumGuides).omit({
   id: true,
@@ -568,7 +607,15 @@ export const businessRegistrations = pgTable("business_registrations", {
   updatedAt: timestamp("updated_at").defaultNow(),
   approvedAt: timestamp("approved_at"),
   approvedBy: varchar("approved_by"),
-});
+}, (table) => ({
+  userIdIdx: index("business_registrations_user_id_idx").on(table.userId),
+  statusIdx: index("business_registrations_status_idx").on(table.status),
+  categoryIdIdx: index("business_registrations_category_id_idx").on(table.categoryId),
+  businessOriginIdx: index("business_registrations_business_origin_idx").on(table.businessOrigin),
+  createdAtIdx: index("business_registrations_created_at_idx").on(table.createdAt),
+  statusCategoryIdx: index("business_registrations_status_category_idx").on(table.status, table.categoryId),
+  statusOriginIdx: index("business_registrations_status_origin_idx").on(table.status, table.businessOrigin),
+}));
 
 export const insertBusinessRegistrationSchema = createInsertSchema(businessRegistrations).omit({
   id: true,
@@ -609,7 +656,11 @@ export const categories = pgTable("categories", {
   businessOrigin: text("business_origin").notNull().default("korean"), // korean, vietnamese - 한인업소/베트남업소 분리
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
-});
+}, (table) => ({
+  parentIdIdx: index("categories_parent_id_idx").on(table.parentId),
+  businessOriginIdx: index("categories_business_origin_idx").on(table.businessOrigin),
+  levelIdx: index("categories_level_idx").on(table.level),
+}));
 
 export const insertCategorySchema = createInsertSchema(categories).omit({
   createdAt: true,
