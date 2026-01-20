@@ -232,6 +232,7 @@ export default function MyList() {
     customCategory: "",
     memo: "",
     image: "",
+    url: "",
   });
   const [infoImageFile, setInfoImageFile] = useState<File | null>(null);
   const [infoImagePreview, setInfoImagePreview] = useState<string | null>(null);
@@ -241,7 +242,7 @@ export default function MyList() {
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
   const [isEditingInfo, setIsEditingInfo] = useState(false);
   const [isEditingCustom, setIsEditingCustom] = useState(false);
-  const [editingInfo, setEditingInfo] = useState({ name: "", category: "", customCategory: "", memo: "", image: "" });
+  const [editingInfo, setEditingInfo] = useState({ name: "", category: "", customCategory: "", memo: "", image: "", url: "" });
   const [editingCustom, setEditingCustom] = useState({ name: "", category: "", customCategory: "", address: "", memo: "", mapUrl: "" });
 
   useEffect(() => {
@@ -447,7 +448,7 @@ export default function MyList() {
       body: JSON.stringify({
         name: fileName,
         size: file.size,
-        contentType: file instanceof Blob ? 'image/jpeg' : file.type,
+        contentType: (file as File).type || 'image/jpeg',
       }),
     });
     
@@ -459,7 +460,7 @@ export default function MyList() {
       method: 'PUT',
       body: file,
       headers: {
-        'Content-Type': file instanceof Blob ? 'image/jpeg' : (file as File).type,
+        'Content-Type': (file as File).type || 'image/jpeg',
       },
     });
     
@@ -506,15 +507,16 @@ export default function MyList() {
       category: finalCategory,
       memo: newInfo.memo,
       image: imageUrl,
+      url: newInfo.url,
       createdAt: new Date().toISOString(),
       isCustom: true,
-    };
+    } as SavedItem;
     
     const updated = [...savedItems, infoItem];
     setSavedItems(updated);
     if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(updated));
     
-    setNewInfo({ name: "", category: "", customCategory: "", memo: "", image: "" });
+    setNewInfo({ name: "", category: "", customCategory: "", memo: "", image: "", url: "" });
     setInfoImageFile(null);
     setInfoImagePreview(null);
     setIsAddInfoDialogOpen(false);
@@ -528,6 +530,7 @@ export default function MyList() {
       customCategory: isCustomCategory ? (item.category || "") : "",
       memo: item.memo || "",
       image: item.image || "",
+      url: (item as any).url || "",
     });
     setIsEditingInfo(true);
   };
@@ -1308,6 +1311,17 @@ export default function MyList() {
                                       />
                                     </label>
                                   )}
+                                </div>
+                                <div>
+                                  <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
+                                    관련 URL (선택)
+                                  </label>
+                                  <Input
+                                    placeholder="https://example.com"
+                                    value={newInfo.url}
+                                    onChange={(e) => setNewInfo({ ...newInfo, url: e.target.value })}
+                                    data-testid="input-info-url"
+                                  />
                                 </div>
                                 <div>
                                   <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
