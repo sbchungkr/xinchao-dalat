@@ -1256,25 +1256,31 @@ export async function registerRoutes(
       const { categories, businessRegistrations, users, premiumGuides } = await import("@shared/schema");
       const { eq } = await import("drizzle-orm");
       
-      // Migrate categories
+      // Migrate categories (JSON uses snake_case field names)
       const categoriesData = readJsonFile("categories.json");
       if (categoriesData && Array.isArray(categoriesData)) {
         for (const cat of categoriesData) {
           try {
             const existing = await db.select().from(categories).where(eq(categories.id, cat.id)).limit(1);
+            const businessOrigin = cat.business_origin || "korean";
+            
             if (existing.length === 0) {
               await db.insert(categories).values({
                 id: cat.id,
                 name: cat.name,
-                nameKo: cat.nameKo,
+                nameKo: cat.name_ko || cat.name,
                 icon: cat.icon,
-                sortOrder: cat.sortOrder || 0,
-                parentId: cat.parentId,
-                businessOrigin: cat.businessOrigin || "korean",
+                sortOrder: cat.sort_order || 0,
+                parentId: cat.parent_id,
+                businessOrigin: businessOrigin,
               });
               results.success.push(`Category: ${cat.id}`);
             } else {
-              results.skipped.push(`Category exists: ${cat.id}`);
+              // Update businessOrigin for existing category
+              await db.update(categories)
+                .set({ businessOrigin: businessOrigin })
+                .where(eq(categories.id, cat.id));
+              results.skipped.push(`Category updated origin: ${cat.id}`);
             }
           } catch (e: any) {
             results.errors.push(`Category ${cat.id}: ${e.message}`);
@@ -1321,62 +1327,78 @@ export async function registerRoutes(
         }
       }
       
-      // Migrate business registrations
+      // Migrate business registrations (JSON uses snake_case field names)
       const businessData = readJsonFile("business_registrations.json");
       if (businessData && Array.isArray(businessData)) {
         for (const biz of businessData) {
           try {
             const existing = await db.select().from(businessRegistrations).where(eq(businessRegistrations.id, biz.id)).limit(1);
+            // Use snake_case field names from JSON
+            const userId = biz.user_id || defaultAdminId;
+            const categoryId = biz.category_id || "massage";
+            const businessOrigin = biz.business_origin || "korean";
+            
             if (existing.length === 0) {
-              // Use defaultAdminId if userId is null
-              const userId = biz.userId || defaultAdminId;
+              // Insert new business
               if (!userId) {
                 results.errors.push(`Business ${biz.name}: No valid userId and no admin user found`);
                 continue;
               }
-              // Use default category if categoryId is null
-              const categoryId = biz.categoryId || "massage";
-              if (!categoryId) {
-                results.errors.push(`Business ${biz.name}: No valid categoryId`);
+              if (!biz.name) {
+                results.errors.push(`Business: name is null, skipping`);
                 continue;
               }
+              // Parse latitude/longitude safely
+              let lat = null, lng = null;
+              try {
+                if (biz.latitude) lat = parseFloat(String(biz.latitude));
+                if (biz.longitude) lng = parseFloat(String(biz.longitude));
+                if (isNaN(lat as number)) lat = null;
+                if (isNaN(lng as number)) lng = null;
+              } catch (e) {}
+              
               await db.insert(businessRegistrations).values({
                 id: biz.id,
                 userId: userId,
                 name: biz.name,
-                nameVi: biz.nameVi,
+                nameVi: biz.name_vi,
                 categoryId: categoryId,
+                businessOrigin: businessOrigin,
                 description: biz.description,
-                descriptionVi: biz.descriptionVi,
+                descriptionVi: biz.description_vi,
                 phone: biz.phone,
-                kakaoId: biz.kakaoId,
+                kakaoId: biz.kakao_url,
                 address: biz.address,
-                addressVi: biz.addressVi,
-                latitude: biz.latitude,
-                longitude: biz.longitude,
+                addressVi: biz.address_vi,
+                latitude: lat ? String(lat) : null,
+                longitude: lng ? String(lng) : null,
                 district: biz.district,
-                mainImage: biz.mainImage,
-                galleryImages: biz.galleryImages,
-                menuImages: biz.menuImages,
-                priceRange: biz.priceRange,
-                representativeMenu: biz.representativeMenu,
-                tags: biz.tags,
-                specialNote: biz.specialNote,
-                specialNoteVi: biz.specialNoteVi,
-                operatingHours: biz.operatingHours,
-                closedDays: biz.closedDays,
-                ownershipType: biz.ownershipType,
-                reservationRequired: biz.reservationRequired ?? false,
-                parkingAvailable: biz.parkingAvailable ?? false,
+                mainImage: biz.main_image,
+                galleryImages: biz.gallery_images,
+                menuImages: biz.menu_images,
+                priceRange: biz.price_range,
+                representativeMenu: biz.menu_items,
+                tags: biz.services,
+                specialNote: biz.special_note,
+                specialNoteVi: biz.special_note_vi,
+                operatingHours: biz.business_hours,
+                closedDays: biz.closed_days,
+                ownershipType: biz.ownership_type,
+                reservationRequired: biz.reservation_required ?? false,
+                parkingAvailable: biz.parking_available ?? false,
                 status: biz.status || "approved",
-                approvedAt: biz.approvedAt ? new Date(biz.approvedAt) : null,
-                rejectionReason: biz.rejectionReason,
-                createdAt: biz.createdAt ? new Date(biz.createdAt) : new Date(),
-                updatedAt: biz.updatedAt ? new Date(biz.updatedAt) : new Date(),
+                approvedAt: biz.approved_at ? new Date(biz.approved_at) : null,
+                rejectionReason: biz.rejection_reason,
+                createdAt: biz.created_at ? new Date(biz.created_at) : new Date(),
+                updatedAt: biz.updated_at ? new Date(biz.updated_at) : new Date(),
               });
               results.success.push(`Business: ${biz.name}`);
             } else {
-              results.skipped.push(`Business exists: ${biz.name}`);
+              // Update businessOrigin for existing business
+              await db.update(businessRegistrations)
+                .set({ businessOrigin: businessOrigin })
+                .where(eq(businessRegistrations.id, biz.id));
+              results.skipped.push(`Business updated origin: ${biz.name}`);
             }
           } catch (e: any) {
             results.errors.push(`Business ${biz.name}: ${e.message}`);
