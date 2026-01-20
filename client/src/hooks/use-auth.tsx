@@ -85,7 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     isLoading,
     isGuest: !isAuthenticated || tier === "guest",
     isFree: tier === "free",
-    isPremium: tier === "premium",
+    isPremium: tier === "premium" || role === "admin",
     isAdmin: role === "admin",
     isSubAdmin: role === "subadmin",
     isBusiness: role === "business",
