@@ -127,6 +127,8 @@ export default function Premium() {
   const { primaryColor } = useTheme();
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
   const isPremium = user?.tier === "premium";
+  const isAdmin = user?.role === "admin" || user?.role === "subadmin";
+  const canAccessPremium = isPremium || isAdmin;
   const searchString = useSearch();
   const [, navigate] = useLocation();
   const [selectedFilter, setSelectedFilter] = useState("all");
@@ -140,12 +142,12 @@ export default function Premium() {
 
   const { data: premiumData, isLoading } = useQuery<PremiumData>({
     queryKey: ["/api/premium/data"],
-    enabled: isAuthenticated && isPremium,
+    enabled: isAuthenticated && canAccessPremium,
   });
 
   const { data: guidesData } = useQuery<GuidesResponse>({
     queryKey: ["/api/premium-guides"],
-    enabled: isAuthenticated && isPremium,
+    enabled: isAuthenticated && canAccessPremium,
   });
 
   useEffect(() => {
@@ -227,7 +229,7 @@ export default function Premium() {
     );
   }
 
-  if (!isAuthenticated || !isPremium) {
+  if (!isAuthenticated || !canAccessPremium) {
     return <PremiumRequired />;
   }
 
