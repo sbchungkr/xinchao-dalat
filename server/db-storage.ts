@@ -5,7 +5,7 @@ import {
   analyticsEvents, dailyTrafficStats, placeStats, 
   payments, subscriptions, couponUsages,
   destinations, restaurants, accommodations, exchangeRates, businessInquiries,
-  premiumGuides, businessRegistrations,
+  premiumGuides, businessRegistrations, passwordResetTokens,
   type User, type InsertUser,
   type Session, type InsertSession,
   type BusinessProfile, type InsertBusinessProfile,
@@ -23,6 +23,7 @@ import {
   type BusinessInquiry, type InsertBusinessInquiry,
   type PremiumGuide, type InsertPremiumGuide,
   type BusinessRegistration, type InsertBusinessRegistration,
+  type PasswordResetToken, type InsertPasswordResetToken,
 } from "@shared/schema";
 import type { IStorage } from "./storage";
 
@@ -930,5 +931,45 @@ export class DatabaseStorage implements IStorage {
       ...totals,
       dailyStats: stats,
     };
+  }
+
+  // Password Reset Token methods
+  async createPasswordResetToken(data: InsertPasswordResetToken): Promise<PasswordResetToken> {
+    const [token] = await db.insert(passwordResetTokens).values(data).returning();
+    return token;
+  }
+
+  async getPasswordResetToken(token: string): Promise<PasswordResetToken | undefined> {
+    const [resetToken] = await db.select().from(passwordResetTokens)
+      .where(and(
+        eq(passwordResetTokens.token, token),
+        eq(passwordResetTokens.used, false),
+        gte(passwordResetTokens.expiresAt, new Date())
+      ));
+    return resetToken;
+  }
+
+  async markPasswordResetTokenUsed(token: string): Promise<void> {
+    await db.update(passwordResetTokens)
+      .set({ used: true })
+      .where(eq(passwordResetTokens.token, token));
+  }
+
+  async updateUserPassword(userId: string, hashedPassword: string): Promise<User | undefined> {
+    const [user] = await db.update(users)
+      .set({ 
+        password: hashedPassword,
+        passwordLastChangedAt: new Date(),
+        updatedAt: new Date()
+      })
+      .where(eq(users.id, userId))
+      .returning();
+    return user;
+  }
+
+  async updatePasswordChangeReminder(userId: string): Promise<void> {
+    await db.update(users)
+      .set({ passwordChangeRemindedAt: new Date() })
+      .where(eq(users.id, userId));
   }
 }
