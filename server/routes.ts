@@ -1333,6 +1333,45 @@ export async function registerRoutes(
         }
       }
       
+      // Helper function to parse PostgreSQL array string format like "{a,b,c}" to array
+      const parsePgArray = (val: any): any[] => {
+        if (!val) return [];
+        if (Array.isArray(val)) return val;
+        if (typeof val === 'string') {
+          // Handle PostgreSQL array format: "{item1,item2,item3}"
+          if (val.startsWith('{') && val.endsWith('}')) {
+            const inner = val.slice(1, -1);
+            if (!inner) return [];
+            // Split by comma but respect quoted strings
+            return inner.split(',').map(s => s.trim().replace(/^"|"$/g, ''));
+          }
+          // Try JSON parse
+          try {
+            const parsed = JSON.parse(val);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (e) {
+            return [];
+          }
+        }
+        return [];
+      };
+      
+      // Helper to parse JSON object from string
+      const parseJsonObj = (val: any): any => {
+        if (!val) return null;
+        if (typeof val === 'object') return val;
+        if (typeof val === 'string') {
+          // Handle empty PostgreSQL object "{}"
+          if (val === '{}') return null;
+          try {
+            return JSON.parse(val);
+          } catch (e) {
+            return null;
+          }
+        }
+        return null;
+      };
+      
       // Migrate business registrations (JSON uses snake_case field names)
       const businessData = readJsonFile("business_registrations.json");
       if (businessData && Array.isArray(businessData)) {
@@ -1343,6 +1382,14 @@ export async function registerRoutes(
             const userId = biz.user_id || defaultAdminId;
             const categoryId = biz.category_id || "massage";
             const businessOrigin = biz.business_origin || "korean";
+            
+            // Parse array/object fields from PostgreSQL string format
+            const galleryImages = parsePgArray(biz.gallery_images);
+            const menuImages = parsePgArray(biz.menu_images);
+            const tags = parsePgArray(biz.services);
+            const representativeMenu = parsePgArray(biz.menu_items);
+            const operatingHours = parseJsonObj(biz.business_hours);
+            const alerts = parsePgArray(biz.alerts);
             
             if (existing.length === 0) {
               // Insert new business
@@ -1383,16 +1430,17 @@ export async function registerRoutes(
                 longitude: lng ? String(lng) : null,
                 district: biz.district,
                 mainImage: biz.main_image,
-                galleryImages: biz.gallery_images,
-                menuImages: biz.menu_images,
+                galleryImages: galleryImages.length > 0 ? galleryImages : null,
+                menuImages: menuImages.length > 0 ? menuImages : null,
                 menuTitle: biz.menu_title,
                 priceRange: biz.price_range,
-                representativeMenu: biz.menu_items,
-                tags: biz.services,
+                representativeMenu: representativeMenu.length > 0 ? representativeMenu : null,
+                tags: tags.length > 0 ? tags : null,
                 specialNote: biz.special_note,
                 specialNoteVi: biz.special_note_vi,
-                operatingHours: biz.business_hours,
+                operatingHours: operatingHours,
                 closedDays: biz.closed_days,
+                alerts: alerts.length > 0 ? alerts : null,
                 ownershipType: biz.ownership_type,
                 reservationRequired: biz.reservation_required ?? false,
                 parkingAvailable: biz.parking_available ?? false,
@@ -1436,16 +1484,17 @@ export async function registerRoutes(
                   longitude: lng ? String(lng) : null,
                   district: biz.district,
                   mainImage: biz.main_image,
-                  galleryImages: biz.gallery_images,
-                  menuImages: biz.menu_images,
+                  galleryImages: galleryImages.length > 0 ? galleryImages : null,
+                  menuImages: menuImages.length > 0 ? menuImages : null,
                   menuTitle: biz.menu_title,
                   priceRange: biz.price_range,
-                  representativeMenu: biz.menu_items,
-                  tags: biz.services,
+                  representativeMenu: representativeMenu.length > 0 ? representativeMenu : null,
+                  tags: tags.length > 0 ? tags : null,
                   specialNote: biz.special_note,
                   specialNoteVi: biz.special_note_vi,
-                  operatingHours: biz.business_hours,
+                  operatingHours: operatingHours,
                   closedDays: biz.closed_days,
+                  alerts: alerts.length > 0 ? alerts : null,
                   ownershipType: biz.ownership_type,
                   reservationRequired: biz.reservation_required ?? false,
                   parkingAvailable: biz.parking_available ?? false,

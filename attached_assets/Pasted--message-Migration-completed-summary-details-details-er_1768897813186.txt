@@ -1,0 +1,77 @@
+{message: 'Migration completed', summary: {…}, details: {…}}
+details
+: 
+errors
+: 
+(154) ['User sbchung.kr@gmail.com: duplicate key value violates unique constraint "users_email_key"', 'Business Kim Yen 환전소: e.map is not a function', 'Business 다낭 고향 이발관: e.map is not a function', 'Business 다낭 찜질방: e.map is not a function', 'Business 미카즈키 온천: e.map is not a function', 'Business 아오자이 부티크: e.map is not a function', 'Business 한인타운 포차: e.map is not a function', 'Business 파티 풀빌라: e.map is not a function', 'Business 씬짜오 다낭카페: e.map is not a function', 'Business 썬라이즈 렌트카: e.map is not a function', 'Business 크라운 이발관: e.map is not a function', 'Business 다낭 토킹바: e.map is not a function', 'Business 스카이36 바: e.map is not a function', 'Business 다낭 황제 이발관: e.map is not a function', 'Business 다낭 퀸즈네일&이발소: e.map is not a function', 'Business 하루스파 이발관&네일: e.map is not a function', 'Business 다낭 제일 이발관: e.map is not a function', 'Business Kim Gia 환전소: e.map is not a function', 'Business 다낭 이발관 & 스파: e.map is not a function', 'Business 문문이발관&네일: e.map is not a function', 'Business 다낭 하늘이발관: e.map is not a function', 'Business 럭셔리 이발소: e.map is not a function', 'Business 다낭 토킹바: e.map is not a function', 'Business 헤라 스파 & 마사지: e.map is not a function', 'Business 미케비치 마사지: e.map is not a function', 'Business 로컬 타이마사지: e.map is not a function', 'Business 파리바게뜨 다낭: e.map is not a function', 'Business 낙원 이발관: e.map is not a function', 'Business 뷰티 네일 스파: e.map is not a function', 'Business 페이스 스킨케어: e.map is not a function', 'Business 맨즈 스파 다낭: e.map is not a function', 'Business 김떡순 다낭점: e.map is not a function', 'Business 보스이발소&Boss spa: e.map is not a function', 'Business 코인 노래방: e.map is not a function', 'Business 스시 다이닝 하루: e.map is not a function', 'Business 바바뷔페: e.map is not a function', 'Business 더 브런치: e.map is not a function', 'Business 뷰티 네일 스파: e.map is not a function', 'Business 씬짜오다낭 마사지: e.map is not a function', 'Business 유가네 과일 한시장점: e.map is not a function', 'Business 유가네 과일 미케비치점: e.map is not a function', 'Business 미미 후르츠 목식당점: e.map is not a function', 'Business 미미 후르츠 한시장점: e.map is not a function', 'Business /objects/uploads/e2c4ede3-2a5d-4b46-939a-5dde066d211c: e.map is not a function', 'Business 한국 때밀이 스파: e.map is not a function', 'Business 다낭 찜질방: e.map is not a function', 'Business 미카즈키 온천: e.map is not a function', 'Business 다낭스크린 골프: e.map is not a function', 'Business 롯데마트 다낭점: e.map is not a function', 'Business 스위트 디저트: e.map is not a function', 'Business K-Mart: e.map is not a function', 'Business K-Market: e.map is not a function', 'Business Hi Mart: e.map is not a function', 'Business 다낭 한인 부동산: e.map is not a function', 'Business 인터컨티넨탈 다낭: e.map is not a function', 'Business 코리안 게스트하우스: e.map is not a function', 'Business 빈펄 리조트 다낭: e.map is not a function', 'Business 골프존 다낭: e.map is not a function', 'Business 아오자이 부티크: e.map is not a function', 'Business 이미테이션 마켓: e.map is not a function', 'Business 레전드 다낭 골프 리조트: e.map is not a function', 'Business 몽고메리 링크스 골프클럽: e.map is not a function', 'Business 한시장 기념품: e.map is not a function', 'Business 바나힐 골프클럽: e.map is not a function', 'Business 핫스프링 파크: e.map is not a function', 'Business 스파필드 네일&이발소: e.map is not a function', 'Business 부산이발관 1호점: e.map is not a function', 'Business 빈펄 남호이안 골프클럽: e.map is not a function', 'Business 호이아나 쇼어스 골프클럽: e.map is not a function', 'Business 서울이발관: e.map is not a function', 'Business 다낭이발관 아지트: e.map is not a function', 'Business Kim Yen 환전소: e.map is not a function', 'Business 스카이36 바: e.map is not a function', 'Business 부산이발관 한시장점 원조: e.map is not a function', 'Business 다낭 부산이발관&뷰스파(본점): e.map is not a function', 'Business 몽고메리 CC 연습장: e.map is not a function', 'Business 다낭 스크린골프 벙커: e.map is not a function', 'Business 다낭 88이발관&네일: e.map is not a function', 'Business 한인 기념품샵: e.map is not a function', 'Business 다낭 골프존 모나치점: e.map is not a function', 'Business 호이안 공예품샵: e.map is not a function', 'Business 로컬 드라이버 렌트카: e.map is not a function', 'Business 프리미어 빌리지 다낭: e.map is not a function', 'Business 프리미엄 가라오케: e.map is not a function', 'Business Kim Gia 환전소: e.map is not a function', 'Business VIP 라운지: e.map is not a function', 'Business 베이징 덕: e.map is not a function', 'Business 맨즈 스파 다낭: e.map is not a function', 'Business 하이산꽌 레스토랑: e.map is not a function', 'Business 빈트립 렌트카: e.map is not a function', 'Business 코인 노래방: e.map is not a function', 'Business 다낭 로컬 모토: e.map is not a function', 'Business MAXX Golf Club: e.map is not a function', 'Business 다낭 VIP 렌트카: e.map is not a function', 'Business 로켓 후르츠: e.map is not a function', 'Business On The Radio: e.map is not a function', 'Business 미케비치 마사지: e.map is not a function', 'Business 로컬 타이마사지: e.map is not a function', 'Business 페이스 스킨케어: e.map is not a function', 'Business 롯데마트 다낭점: e.map is not a function', …]
+skipped
+: 
+(185) ['Category updated: massage', 'Category updated: restaurant', 'Category updated: barbershop', 'Category updated: cafe', 'Category updated: sauna', 'Category updated: mart', 'Category updated: realestate', 'Category updated: golf', 'Category updated: souvenir', 'Category updated: imitation', 'Category updated: talkingbar', 'Category updated: karaoke', 'Category updated: poolvilla', 'Category updated: rentcar', 'Category updated: motorbike', 'Category updated: exchange', 'Category updated: massage-premium', 'Category updated: massage-value', 'Category updated: massage-nail', 'Category updated: massage-face', 'Category updated: massage-men', 'Category updated: restaurant-korean', 'Category updated: restaurant-seafood', 'Category updated: restaurant-japanese', 'Category updated: restaurant-chinese', 'Category updated: restaurant-western', 'Category updated: restaurant-snack', 'Category updated: restaurant-buffet', 'Category updated: barbershop-men-package', 'Category updated: barbershop-unisex', 'Category updated: barbershop-haircut-only', 'Category updated: cafe-bakery', 'Category updated: cafe-dessert', 'Category updated: cafe-bingsu', 'Category updated: cafe-rooftop', 'Category updated: cafe-brunch', 'Category updated: cafe-local', 'Category updated: cafe-fruit', 'Category updated: sauna-korean-scrub', 'Category updated: sauna-jjimjilbang', 'Category updated: sauna-japanese', 'Category updated: mart-large', 'Category updated: mart-korean-conv', 'Category updated: realestate-korean', 'Category updated: hotel-korean-run', 'Category updated: golf-course', 'Category updated: golf-screen', 'Category updated: souvenir-korean', 'Category updated: souvenir-coffee-tea', 'Category updated: souvenir-craft', 'Category updated: souvenir-clothing', 'Category updated: souvenir-etc', 'Category updated: bar-korean-pocha', 'Category updated: bar-rooftop', 'Category updated: bar-cocktail', 'Category updated: talkingbar-korean-run', 'Category updated: talkingbar-lounge', 'Category updated: karaoke-karaoke', 'Category updated: karaoke-korean-noraebang', 'Category updated: poolvilla-private', 'Category updated: bar', 'Category updated: hotel', 'Category updated: poolvilla-group', 'Category updated: rentcar-korean-driver', 'Category updated: rentcar-vietnamese-driver', 'Category updated: motorbike-korean-run', 'Category updated: exchange-hanmarket', 'Category updated: exchange-dragon-bridge', 'Category updated: korean-all', 'Category updated: korean-baekban', 'Category updated: korean-bunsik', 'Category updated: korean-meat', 'Category updated: korean-soup', 'Category updated: korean-jokbal', 'Category updated: korean-chinese', 'Category updated: korean-sashimi', 'Category updated: korean-pocha', 'Category updated: korean-donkatsu', 'Category updated: korean-etc', 'Category updated: vn-massage', 'Category updated: vn-restaurant', 'Category updated: vn-barbershop', 'Category updated: vn-cafe', 'Category updated: vn-sauna', 'Category updated: vn-mart', 'Category updated: vn-realestate', 'Category updated: vn-golf', 'Category updated: vn-souvenir', 'Category updated: vn-talkingbar', 'Category updated: vn-karaoke', 'Category updated: vn-poolvilla', 'Category updated: vn-rentcar', 'Category updated: vn-motorbike', 'Category updated: vn-exchange', 'Category updated: vn-massage-premium', 'Category updated: vn-massage-value', 'Category updated: vn-massage-nail', 'Category updated: vn-massage-face', 'Category updated: vn-massage-men', 'Category updated: vn-restaurant-korean', …]
+success
+: 
+[]
+[[Prototype]]
+: 
+Object
+message
+: 
+"Migration completed"
+summary
+: 
+errors
+: 
+154
+skipped
+: 
+185
+successful
+: 
+0
+[[Prototype]]
+: 
+Object
+[[Prototype]]
+: 
+Object
+constructor
+: 
+ƒ Object()
+hasOwnProperty
+: 
+ƒ hasOwnProperty()
+isPrototypeOf
+: 
+ƒ isPrototypeOf()
+propertyIsEnumerable
+: 
+ƒ propertyIsEnumerable()
+toLocaleString
+: 
+ƒ toLocaleString()
+toString
+: 
+ƒ toString()
+valueOf
+: 
+ƒ valueOf()
+__defineGetter__
+: 
+ƒ __defineGetter__()
+__defineSetter__
+: 
+ƒ __defineSetter__()
+__lookupGetter__
+: 
+ƒ __lookupGetter__()
+__lookupSetter__
+: 
+ƒ __lookupSetter__()
+__proto__
+: 
+(...)
+get __proto__
+: 
+ƒ __proto__()
+set __proto__
+: 
+ƒ __proto__()
