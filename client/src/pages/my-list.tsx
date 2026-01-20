@@ -170,6 +170,22 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "4star": "4성급",
   "korean-run": "한국인운영",
   "resort": "리조트",
+  "shopping": "쇼핑",
+  "pharmacy": "약국",
+  "club": "클럽",
+  "bar": "주점",
+  "spa": "스파",
+  "beauty": "뷰티",
+  "travel": "여행",
+  "tour": "투어",
+  "rental": "렌탈",
+  "service": "서비스",
+  "food": "음식",
+  "drink": "음료",
+  "accommodation": "숙박",
+  "transport": "교통",
+  "activity": "액티비티",
+  "other": "기타",
 };
 
 const translateCategory = (category: string | undefined): string => {
@@ -655,21 +671,6 @@ export default function MyList() {
               </DialogContent>
             </Dialog>
             </div>
-            
-            <div className="mt-3 mb-4">
-              <div className="flex items-center gap-2 mb-2">
-                <Plus className="w-4 h-4" style={{ color: "#5DBDBD" }} />
-                <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">내가 추가한 장소</span>
-              </div>
-              <Textarea
-                placeholder="추가로 필요한 장소 메모를 입력하세요.."
-                value={memos['custom'] || ""}
-                onChange={(e) => updateMemo('custom', e.target.value)}
-                className="min-h-[60px] text-sm resize-none border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#1A1A1A] focus-visible:ring-1 focus-visible:ring-offset-0"
-                style={{ '--tw-ring-color': primaryColor } as React.CSSProperties}
-                data-testid="memo-custom-places"
-              />
-            </div>
           </div>
 
           {savedItems.length === 0 ? (
@@ -999,6 +1000,20 @@ export default function MyList() {
                   
                   return (
                     <div key={categoryType} data-testid={`category-${categoryType}`}>
+                      {categoryType === 'custom' && (
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 장소를 추가해 보세요</span>
+                          <Button 
+                            className="text-white border-0"
+                            style={{ backgroundColor: "#1E3A5F" }}
+                            onClick={() => setIsAddDialogOpen(true)}
+                            data-testid="button-add-place-inline"
+                          >
+                            <Plus className="w-4 h-4 mr-1" />
+                            내 장소추가
+                          </Button>
+                        </div>
+                      )}
                       {categoryType === 'info' && (
                         <div className="flex items-center justify-between gap-2 mb-3">
                           <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 정보를 추가해 보세요</span>
@@ -1119,7 +1134,7 @@ export default function MyList() {
                             return (
                               <div key={subCat}>
                                 <div className="flex items-center gap-1 mb-2">
-                                  <span className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB]">{translateCategory(subCat)}</span>
+                                  <span className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB]">{subCat}</span>
                                   <span className="text-xs text-[#999999]">({subItems.length})</span>
                                 </div>
                                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-2">
