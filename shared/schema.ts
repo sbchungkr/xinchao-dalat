@@ -41,6 +41,10 @@ export const users = pgTable("users", {
   passwordLastChangedAt: timestamp("password_last_changed_at"),
   passwordChangeRemindedAt: timestamp("password_change_reminded_at"),
   
+  // Security question for ID recovery
+  securityQuestion: text("security_question"),
+  securityAnswer: text("security_answer"),
+  
   // Tracking
   lastLoginAt: timestamp("last_login_at"),
   createdAt: timestamp("created_at").defaultNow(),
