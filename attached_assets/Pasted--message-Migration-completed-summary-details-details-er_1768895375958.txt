@@ -1,0 +1,77 @@
+{message: 'Migration completed', summary: {…}, details: {…}}
+details
+: 
+errors
+: 
+(16) ['User sbchung.kr@gmail.com: duplicate key value violates unique constraint "users_email_key"', 'Business /objects/uploads/e2c4ede3-2a5d-4b46-939a-…valid input syntax for type real: " type: notice"', 'Business null: null value in column "name" of rela…iness_registrations" violates not-null constraint', 'Business 배달가능: invalid input syntax for type real:…ps.app.goo.gl/eKpcSdrujGxXFLeQA,,,{holiday: 매월 2"', 'Premium Guide 이사짐 옮길때: null value in column "guide…ion "premium_guides" violates not-null constraint', 'Premium Guide null: null value in column "guide_ty…ion "premium_guides" violates not-null constraint', 'Premium Guide null: null value in column "guide_ty…ion "premium_guides" violates not-null constraint', 'Premium Guide null: null value in column "id" of r…ion "premium_guides" violates not-null constraint', 'Premium Guide null: null value in column "guide_ty…ion "premium_guides" violates not-null constraint', 'Premium Guide null: null value in column "guide_ty…ion "premium_guides" violates not-null constraint', 'Premium Guide null: null value in column "guide_ty…ion "premium_guides" violates not-null constraint', 'Premium Guide null: null value in column "id" of r…ion "premium_guides" violates not-null constraint', 'Premium Guide null: null value in column "guide_ty…ion "premium_guides" violates not-null constraint', 'Premium Guide null: null value in column "guide_ty…ion "premium_guides" violates not-null constraint', 'Premium Guide null: null value in column "guide_ty…ion "premium_guides" violates not-null constraint', 'Premium Guide 2026년 베트남 휴일: null value in column "…ion "premium_guides" violates not-null constraint']
+skipped
+: 
+(166) ['Category exists: massage', 'Category exists: restaurant', 'Category exists: barbershop', 'Category exists: cafe', 'Category exists: sauna', 'Category exists: mart', 'Category exists: realestate', 'Category exists: golf', 'Category exists: souvenir', 'Category exists: imitation', 'Category exists: talkingbar', 'Category exists: karaoke', 'Category exists: poolvilla', 'Category exists: rentcar', 'Category exists: motorbike', 'Category exists: exchange', 'Category exists: massage-premium', 'Category exists: massage-value', 'Category exists: massage-nail', 'Category exists: massage-face', 'Category exists: massage-men', 'Category exists: restaurant-korean', 'Category exists: restaurant-seafood', 'Category exists: restaurant-japanese', 'Category exists: restaurant-chinese', 'Category exists: restaurant-western', 'Category exists: restaurant-snack', 'Category exists: restaurant-buffet', 'Category exists: barbershop-men-package', 'Category exists: barbershop-unisex', 'Category exists: barbershop-haircut-only', 'Category exists: cafe-bakery', 'Category exists: cafe-dessert', 'Category exists: cafe-bingsu', 'Category exists: cafe-rooftop', 'Category exists: cafe-brunch', 'Category exists: cafe-local', 'Category exists: cafe-fruit', 'Category exists: sauna-korean-scrub', 'Category exists: sauna-jjimjilbang', 'Category exists: sauna-japanese', 'Category exists: mart-large', 'Category exists: mart-korean-conv', 'Category exists: realestate-korean', 'Category exists: hotel-korean-run', 'Category exists: golf-course', 'Category exists: golf-screen', 'Category exists: souvenir-korean', 'Category exists: souvenir-coffee-tea', 'Category exists: souvenir-craft', 'Category exists: souvenir-clothing', 'Category exists: souvenir-etc', 'Category exists: bar-korean-pocha', 'Category exists: bar-rooftop', 'Category exists: bar-cocktail', 'Category exists: talkingbar-korean-run', 'Category exists: talkingbar-lounge', 'Category exists: karaoke-karaoke', 'Category exists: karaoke-korean-noraebang', 'Category exists: poolvilla-private', 'Category exists: bar', 'Category exists: hotel', 'Category exists: poolvilla-group', 'Category exists: rentcar-korean-driver', 'Category exists: rentcar-vietnamese-driver', 'Category exists: motorbike-korean-run', 'Category exists: exchange-hanmarket', 'Category exists: exchange-dragon-bridge', 'Category exists: korean-all', 'Category exists: korean-baekban', 'Category exists: korean-bunsik', 'Category exists: korean-meat', 'Category exists: korean-soup', 'Category exists: korean-jokbal', 'Category exists: korean-chinese', 'Category exists: korean-sashimi', 'Category exists: korean-pocha', 'Category exists: korean-donkatsu', 'Category exists: korean-etc', 'Category exists: vn-massage', 'Category exists: vn-restaurant', 'Category exists: vn-barbershop', 'Category exists: vn-cafe', 'Category exists: vn-sauna', 'Category exists: vn-mart', 'Category exists: vn-realestate', 'Category exists: vn-golf', 'Category exists: vn-souvenir', 'Category exists: vn-talkingbar', 'Category exists: vn-karaoke', 'Category exists: vn-poolvilla', 'Category exists: vn-rentcar', 'Category exists: vn-motorbike', 'Category exists: vn-exchange', 'Category exists: vn-massage-premium', 'Category exists: vn-massage-value', 'Category exists: vn-massage-nail', 'Category exists: vn-massage-face', 'Category exists: vn-massage-men', 'Category exists: vn-restaurant-korean', …]
+success
+: 
+(157) ['Business: Kim Yen 환전소', 'Business: 다낭 고향 이발관', 'Business: 다낭 찜질방', 'Business: 미카즈키 온천', 'Business: 아오자이 부티크', 'Business: 한인타운 포차', 'Business: 고향집', 'Business: 파티 풀빌라', 'Business: 씬짜오 다낭카페', 'Business: 썬라이즈 렌트카', 'Business: 크라운 이발관', 'Business: 소문난 부산돼지국밥', 'Business: 온달설렁탕', 'Business: 다낭 토킹바', 'Business: 스카이36 바', 'Business: 아잉낌식당', 'Business: 오감', 'Business: 삼덕화백집', 'Business: 정릉집', 'Business: 도도한삼계탕', 'Business: 소소한갈비', 'Business: 김떡순', 'Business: 광주김밥', 'Business: 바바뷔페', 'Business: 진미족발', 'Business: 돼지발꼬락', 'Business: 한강라면 카페', 'Business: 칠성돈까스', 'Business: 다낭 황제 이발관', 'Business: 다낭 퀸즈네일&이발소', 'Business: 하루스파 이발관&네일', 'Business: 다낭 제일 이발관', 'Business: Kim Gia 환전소', 'Business: 다낭 이발관 & 스파', 'Business: 문문이발관&네일', 'Business: 다낭 하늘이발관', 'Business: 럭셔리 이발소', 'Business: 아잉낌식당', 'Business: 다낭 토킹바', 'Business: 헤라 스파 & 마사지', 'Business: 미케비치 마사지', 'Business: 로컬 타이마사지', 'Business: 파리바게뜨 다낭', 'Business: 낙원 이발관', 'Business: 뷰티 네일 스파', 'Business: 페이스 스킨케어', 'Business: 맨즈 스파 다낭', 'Business: 김떡순 다낭점', 'Business: 보스이발소&Boss spa', 'Business: 코인 노래방', 'Business: 스시 다이닝 하루', 'Business: 바바뷔페', 'Business: 더 브런치', 'Business: 뷰티 네일 스파', 'Business: 씬짜오다낭 마사지', 'Business: 유가네 과일 한시장점', 'Business: 유가네 과일 미케비치점', 'Business: 미미 후르츠 목식당점', 'Business: 미미 후르츠 한시장점', 'Business: 썬스파', 'Business: 한국 때밀이 스파', 'Business: 다낭 찜질방', 'Business: 미카즈키 온천', 'Business: 다낭스크린 골프', 'Business: 롯데마트 다낭점', 'Business: 스위트 디저트', 'Business: K-Mart', 'Business: K-Market', 'Business: Hi Mart', 'Business: 다낭 한인 부동산', 'Business: 인터컨티넨탈 다낭', 'Business: 코리안 게스트하우스', 'Business: 빈펄 리조트 다낭', 'Business: 골프존 다낭', 'Business: 아오자이 부티크', 'Business: 이미테이션 마켓', 'Business: 레전드 다낭 골프 리조트', 'Business: 몽고메리 링크스 골프클럽', 'Business: 한시장 기념품', 'Business: 바나힐 골프클럽', 'Business: 핫스프링 파크', 'Business: 스파필드 네일&이발소', 'Business: 부산이발관 1호점', 'Business: 빈펄 남호이안 골프클럽', 'Business: 호이아나 쇼어스 골프클럽', 'Business: 서울이발관', 'Business: 다낭이발관 아지트', 'Business: Kim Yen 환전소', 'Business: 스카이36 바', 'Business: 부산이발관 한시장점 원조', 'Business: 다낭 부산이발관&뷰스파(본점)', 'Business: 몽고메리 CC 연습장', 'Business: 다낭 스크린골프 벙커', 'Business: 다낭 88이발관&네일', 'Business: 한인 기념품샵', 'Business: 다낭 골프존 모나치점', 'Business: 호이안 공예품샵', 'Business: 로컬 드라이버 렌트카', 'Business: 프리미어 빌리지 다낭', 'Business: 프리미엄 가라오케', …]
+[[Prototype]]
+: 
+Object
+message
+: 
+"Migration completed"
+summary
+: 
+errors
+: 
+16
+skipped
+: 
+166
+successful
+: 
+157
+[[Prototype]]
+: 
+Object
+[[Prototype]]
+: 
+Object
+constructor
+: 
+ƒ Object()
+hasOwnProperty
+: 
+ƒ hasOwnProperty()
+isPrototypeOf
+: 
+ƒ isPrototypeOf()
+propertyIsEnumerable
+: 
+ƒ propertyIsEnumerable()
+toLocaleString
+: 
+ƒ toLocaleString()
+toString
+: 
+ƒ toString()
+valueOf
+: 
+ƒ valueOf()
+__defineGetter__
+: 
+ƒ __defineGetter__()
+__defineSetter__
+: 
+ƒ __defineSetter__()
+__lookupGetter__
+: 
+ƒ __lookupGetter__()
+__lookupSetter__
+: 
+ƒ __lookupSetter__()
+__proto__
+: 
+(...)
+get __proto__
+: 
+ƒ __proto__()
+set __proto__
+: 
+ƒ __proto__()
