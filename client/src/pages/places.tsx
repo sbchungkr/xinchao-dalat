@@ -904,6 +904,7 @@ export default function Places() {
         hours: hoursStr || undefined,
         menu: menuItems.length > 0 ? menuItems : undefined,
         kakaoUrl: b.kakaoUrl || undefined,
+        mainImage: b.mainImage || undefined,
         images: [mainImage],
         galleryImages: galleryArr.length > 0 ? galleryArr : undefined,
         services: servicesArr.length > 0 ? servicesArr : undefined,
