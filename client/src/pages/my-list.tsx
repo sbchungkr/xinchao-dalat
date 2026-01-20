@@ -456,7 +456,7 @@ export default function MyList() {
   }, {} as Record<ItemType, SavedItem[]>);
 
   const categoryOrder: ItemType[] = ["custom", "info", "spot", "restaurant", "place", "hotel", "exchange", "card", "atm", "tip", "premium", "emergency", "airport"];
-  const sortedCategories = categoryOrder.filter(cat => cat === 'info' || groupedItems[cat]?.length > 0);
+  const sortedCategories = categoryOrder.filter(cat => cat !== 'custom' && (cat === 'info' || groupedItems[cat]?.length > 0));
 
   const locationItems = savedItems.filter(item => 
     (item.mapUrl || item.address) && 
@@ -670,6 +670,66 @@ export default function MyList() {
                 </div>
               </DialogContent>
             </Dialog>
+            </div>
+            
+            {/* 내가 추가한 장소 섹션 */}
+            <div className="mt-4">
+              <div className="flex items-center gap-2 mb-3">
+                <div 
+                  className="w-8 h-8 rounded-full flex items-center justify-center"
+                  style={{ backgroundColor: "#5DBDBD20" }}
+                >
+                  <Plus className="w-4 h-4" style={{ color: "#5DBDBD" }} />
+                </div>
+                <h2 className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                  내가 추가한 장소
+                </h2>
+                <span className="text-sm text-[#999999]">({savedItems.filter(item => item.type === 'custom').length})</span>
+              </div>
+              
+              {savedItems.filter(item => item.type === 'custom').length > 0 && (
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-2 mb-3">
+                  {savedItems.filter(item => item.type === 'custom').map((item) => (
+                    <div 
+                      key={`custom-${item.id}`}
+                      className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] cursor-pointer hover-elevate"
+                      onClick={() => setSelectedCustomItem(item)}
+                      data-testid={`custom-place-${item.id}`}
+                    >
+                      <div className="aspect-[4/3] overflow-hidden">
+                        <img 
+                          src={PLACE_IMAGES[item.category || ""] || PLACE_IMAGES["default"]}
+                          alt={item.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="p-2">
+                        <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                          {item.name}
+                        </h3>
+                        <p className="text-xs text-[#999999] truncate">{item.category}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              
+              <div className="bg-white dark:bg-[#2A2C2E] rounded-xl p-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
+                <div className="flex items-center gap-2 mb-2">
+                  <StickyNote className="w-4 h-4 text-[#999999]" />
+                  <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
+                    내가 추가한 장소 메모
+                  </span>
+                </div>
+                <Textarea
+                  placeholder="추가로 필요한 메모를 입력하세요.."
+                  value={memos['custom'] || ""}
+                  onChange={(e) => updateMemo('custom', e.target.value)}
+                  className="min-h-[60px] text-sm resize-none border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#1A1A1A] focus-visible:ring-1 focus-visible:ring-offset-0"
+                  style={{ '--tw-ring-color': primaryColor } as React.CSSProperties}
+                  data-testid="memo-custom-places"
+                />
+              </div>
             </div>
           </div>
 
@@ -1000,20 +1060,6 @@ export default function MyList() {
                   
                   return (
                     <div key={categoryType} data-testid={`category-${categoryType}`}>
-                      {categoryType === 'custom' && (
-                        <div className="flex items-center justify-between gap-2 mb-3">
-                          <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 장소를 추가해 보세요</span>
-                          <Button 
-                            className="text-white border-0"
-                            style={{ backgroundColor: "#1E3A5F" }}
-                            onClick={() => setIsAddDialogOpen(true)}
-                            data-testid="button-add-place-inline"
-                          >
-                            <Plus className="w-4 h-4 mr-1" />
-                            내 장소추가
-                          </Button>
-                        </div>
-                      )}
                       {categoryType === 'info' && (
                         <div className="flex items-center justify-between gap-2 mb-3">
                           <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 정보를 추가해 보세요</span>
