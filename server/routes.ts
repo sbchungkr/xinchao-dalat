@@ -1384,11 +1384,12 @@ export async function registerRoutes(
             const businessOrigin = biz.business_origin || "korean";
             
             // Get array/object fields (new JSON format is already proper JS arrays/objects)
+            // Mapping: JSON field → schema field
+            // services → services, menu_items → menuItems, business_hours → businessHours
             const galleryImages = Array.isArray(biz.gallery_images) ? biz.gallery_images : [];
-            const menuImages = Array.isArray(biz.menu_images) ? biz.menu_images : [];
-            const tags = Array.isArray(biz.services) ? biz.services : [];
-            const representativeMenu = Array.isArray(biz.menu_items) ? biz.menu_items : [];
-            const operatingHours = (biz.business_hours && typeof biz.business_hours === 'object') ? biz.business_hours : null;
+            const services = Array.isArray(biz.services) ? biz.services : [];
+            const menuItems = Array.isArray(biz.menu_items) ? biz.menu_items : [];
+            const businessHours = (biz.business_hours && typeof biz.business_hours === 'object') ? biz.business_hours : null;
             const alerts = Array.isArray(biz.alerts) ? biz.alerts : [];
             
             if (existing.length === 0) {
@@ -1414,42 +1415,35 @@ export async function registerRoutes(
                 id: biz.id,
                 userId: userId,
                 name: biz.name,
-                nameVi: biz.name_vi,
                 categoryId: categoryId,
                 subcategoryId: biz.subcategory_id || null,
                 businessOrigin: businessOrigin,
                 description: biz.description,
-                descriptionVi: biz.description_vi,
                 phone: biz.phone,
-                kakaoId: biz.kakao_url,
+                kakaoUrl: biz.kakao_url,
                 website: biz.website,
                 address: biz.address,
-                addressVi: biz.address_vi,
                 mapUrl: biz.map_url,
-                latitude: lat ? String(lat) : null,
-                longitude: lng ? String(lng) : null,
-                district: biz.district,
+                gpsLocation: biz.gps_location,
+                latitude: lat,
+                longitude: lng,
                 mainImage: biz.main_image,
                 galleryImages: galleryImages.length > 0 ? galleryImages : null,
-                menuImages: menuImages.length > 0 ? menuImages : null,
+                services: services.length > 0 ? services : null,
                 menuTitle: biz.menu_title,
-                priceRange: biz.price_range,
-                representativeMenu: representativeMenu.length > 0 ? representativeMenu : null,
-                tags: tags.length > 0 ? tags : null,
-                specialNote: biz.special_note,
-                specialNoteVi: biz.special_note_vi,
-                operatingHours: operatingHours,
-                closedDays: biz.closed_days,
+                menuItems: menuItems.length > 0 ? menuItems : null,
+                businessHours: businessHours,
                 alerts: alerts.length > 0 ? alerts : null,
-                ownershipType: biz.ownership_type,
-                reservationRequired: biz.reservation_required ?? false,
-                parkingAvailable: biz.parking_available ?? false,
+                status: biz.status || "approved",
+                rejectionReason: biz.rejection_reason,
+                isActive: biz.is_active ?? true,
                 isFeatured: biz.is_featured ?? false,
                 isPremium: biz.is_premium ?? false,
+                isPaid: biz.is_paid ?? false,
+                order: biz.order || 0,
                 viewCount: biz.view_count || 0,
-                status: biz.status || "approved",
                 approvedAt: biz.approved_at ? new Date(biz.approved_at) : null,
-                rejectionReason: biz.rejection_reason,
+                approvedBy: biz.approved_by,
                 createdAt: biz.created_at ? new Date(biz.created_at) : new Date(),
                 updatedAt: biz.updated_at ? new Date(biz.updated_at) : new Date(),
               });
@@ -1464,47 +1458,41 @@ export async function registerRoutes(
                 if (isNaN(lng as number)) lng = null;
               } catch (e) {}
               
-              // Update ALL fields for existing business
+              // Update ALL fields for existing business using correct schema field names
               await db.update(businessRegistrations)
                 .set({ 
                   businessOrigin: businessOrigin,
                   categoryId: categoryId,
                   subcategoryId: biz.subcategory_id || null,
                   name: biz.name || existing[0].name,
-                  nameVi: biz.name_vi,
                   description: biz.description,
-                  descriptionVi: biz.description_vi,
                   phone: biz.phone,
-                  kakaoId: biz.kakao_url,
+                  kakaoUrl: biz.kakao_url,
                   website: biz.website,
                   address: biz.address,
-                  addressVi: biz.address_vi,
                   mapUrl: biz.map_url,
-                  latitude: lat ? String(lat) : null,
-                  longitude: lng ? String(lng) : null,
-                  district: biz.district,
+                  gpsLocation: biz.gps_location,
+                  latitude: lat,
+                  longitude: lng,
                   mainImage: biz.main_image,
                   galleryImages: galleryImages.length > 0 ? galleryImages : null,
-                  menuImages: menuImages.length > 0 ? menuImages : null,
+                  services: services.length > 0 ? services : null,
                   menuTitle: biz.menu_title,
-                  priceRange: biz.price_range,
-                  representativeMenu: representativeMenu.length > 0 ? representativeMenu : null,
-                  tags: tags.length > 0 ? tags : null,
-                  specialNote: biz.special_note,
-                  specialNoteVi: biz.special_note_vi,
-                  operatingHours: operatingHours,
-                  closedDays: biz.closed_days,
+                  menuItems: menuItems.length > 0 ? menuItems : null,
+                  businessHours: businessHours,
                   alerts: alerts.length > 0 ? alerts : null,
-                  ownershipType: biz.ownership_type,
-                  reservationRequired: biz.reservation_required ?? false,
-                  parkingAvailable: biz.parking_available ?? false,
+                  status: biz.status || "approved",
+                  rejectionReason: biz.rejection_reason,
+                  isActive: biz.is_active ?? true,
                   isFeatured: biz.is_featured ?? false,
                   isPremium: biz.is_premium ?? false,
+                  isPaid: biz.is_paid ?? false,
+                  order: biz.order || 0,
                   viewCount: biz.view_count || 0,
                   updatedAt: new Date(),
                 })
                 .where(eq(businessRegistrations.id, biz.id));
-              results.skipped.push(`Business updated: ${biz.name} -> cat: ${categoryId}, sub: ${biz.subcategory_id}`);
+              results.skipped.push(`Business updated: ${biz.name} -> services: ${services.length}, menu: ${menuItems.length}`);
             }
           } catch (e: any) {
             results.errors.push(`Business ${biz.name}: ${e.message}`);
