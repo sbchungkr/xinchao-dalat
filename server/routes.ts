@@ -1211,6 +1211,154 @@ export async function registerRoutes(
     }
   });
 
+  // Migration API: Import data from JSON files (for production deployment)
+  app.post("/api/admin/migrate-from-json", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const migrationDir = path.join(process.cwd(), "migration-data");
+      const results: any = { success: [], errors: [], skipped: [] };
+      
+      // Helper to read JSON file
+      const readJsonFile = (filename: string) => {
+        const filePath = path.join(migrationDir, filename);
+        if (!fs.existsSync(filePath)) {
+          return null;
+        }
+        return JSON.parse(fs.readFileSync(filePath, "utf-8"));
+      };
+      
+      // Migrate categories
+      const categoriesData = readJsonFile("categories.json");
+      if (categoriesData && Array.isArray(categoriesData)) {
+        for (const cat of categoriesData) {
+          try {
+            const existing = await storage.getCategoryById(cat.id);
+            if (!existing) {
+              await storage.createCategory(cat);
+              results.success.push(`Category: ${cat.id}`);
+            } else {
+              results.skipped.push(`Category exists: ${cat.id}`);
+            }
+          } catch (e: any) {
+            results.errors.push(`Category ${cat.id}: ${e.message}`);
+          }
+        }
+      }
+      
+      // Migrate business registrations
+      const businessData = readJsonFile("business_registrations.json");
+      if (businessData && Array.isArray(businessData)) {
+        for (const biz of businessData) {
+          try {
+            const existing = await storage.getBusinessRegistrationById(biz.id);
+            if (!existing) {
+              // Create new business with original ID
+              await storage.createBusinessRegistration({
+                ...biz,
+                createdAt: biz.createdAt ? new Date(biz.createdAt) : new Date(),
+                updatedAt: biz.updatedAt ? new Date(biz.updatedAt) : new Date(),
+              });
+              results.success.push(`Business: ${biz.name}`);
+            } else {
+              results.skipped.push(`Business exists: ${biz.name}`);
+            }
+          } catch (e: any) {
+            results.errors.push(`Business ${biz.name}: ${e.message}`);
+          }
+        }
+      }
+      
+      // Migrate users (admin accounts)
+      const usersData = readJsonFile("users.json");
+      if (usersData && Array.isArray(usersData)) {
+        for (const user of usersData) {
+          try {
+            const existing = await storage.getUser(user.id);
+            if (!existing) {
+              await storage.createUser({
+                id: user.id,
+                email: user.email,
+                name: user.name,
+                profileImageUrl: user.profileImageUrl,
+                role: user.role,
+                tier: user.tier,
+                provider: user.provider,
+              });
+              results.success.push(`User: ${user.email}`);
+            } else {
+              results.skipped.push(`User exists: ${user.email}`);
+            }
+          } catch (e: any) {
+            results.errors.push(`User ${user.email}: ${e.message}`);
+          }
+        }
+      }
+      
+      // Migrate premium guides
+      const guidesData = readJsonFile("premium_guides.json");
+      if (guidesData && Array.isArray(guidesData)) {
+        for (const guide of guidesData) {
+          try {
+            await storage.createPremiumGuide(guide);
+            results.success.push(`Premium Guide: ${guide.title}`);
+          } catch (e: any) {
+            if (e.message?.includes("duplicate") || e.message?.includes("already exists")) {
+              results.skipped.push(`Premium Guide exists: ${guide.title}`);
+            } else {
+              results.errors.push(`Premium Guide ${guide.title}: ${e.message}`);
+            }
+          }
+        }
+      }
+      
+      // Migrate premium sections
+      const sectionsData = readJsonFile("premium_sections.json");
+      if (sectionsData && Array.isArray(sectionsData)) {
+        for (const section of sectionsData) {
+          try {
+            await storage.createPremiumSection(section);
+            results.success.push(`Premium Section: ${section.title}`);
+          } catch (e: any) {
+            if (e.message?.includes("duplicate") || e.message?.includes("already exists")) {
+              results.skipped.push(`Premium Section exists: ${section.title}`);
+            } else {
+              results.errors.push(`Premium Section ${section.title}: ${e.message}`);
+            }
+          }
+        }
+      }
+      
+      // Migrate premium items
+      const itemsData = readJsonFile("premium_items.json");
+      if (itemsData && Array.isArray(itemsData)) {
+        for (const item of itemsData) {
+          try {
+            await storage.createPremiumItem(item);
+            results.success.push(`Premium Item: ${item.name}`);
+          } catch (e: any) {
+            if (e.message?.includes("duplicate") || e.message?.includes("already exists")) {
+              results.skipped.push(`Premium Item exists: ${item.name}`);
+            } else {
+              results.errors.push(`Premium Item ${item.name}: ${e.message}`);
+            }
+          }
+        }
+      }
+      
+      res.json({
+        message: "Migration completed",
+        summary: {
+          successful: results.success.length,
+          skipped: results.skipped.length,
+          errors: results.errors.length,
+        },
+        details: results,
+      });
+    } catch (error: any) {
+      console.error("Migration failed:", error);
+      res.status(500).json({ error: "Migration failed", details: error.message });
+    }
+  });
+
   // Temporary route to promote logged-in user to admin (for testing)
   app.post("/api/dev/promote-to-admin", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
     try {

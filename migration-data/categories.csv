@@ -1,0 +1,163 @@
+id,name,icon,parent_id,level,sort_order,is_active,created_at,updated_at,business_origin
+massage,마사지&네일샵,Sparkles,,1,1,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+restaurant,식당,Utensils,,1,2,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+barbershop,이발관,Scissors,,1,3,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+cafe,카페/디저트,Coffee,,1,4,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+sauna,사우나/찜질방,Flame,,1,5,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+mart,마트,ShoppingCart,,1,6,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+realestate,부동산,Building,,1,7,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+golf,골프,Flag,,1,9,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+souvenir,기념품샵,Gift,,1,10,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+imitation,명품스타일샵,ShoppingBag,,1,11,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+talkingbar,토킹바,MessageCircle,,1,13,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+karaoke,가라오케,Mic,,1,14,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+poolvilla,풀빌라,Waves,,1,16,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+rentcar,렌트카,Car,,1,17,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+motorbike,오토바이렌탈,Bike,,1,18,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+exchange,환전소,Coins,,1,19,t,2026-01-16 04:42:11.796823,2026-01-16 04:42:11.796823,korean
+massage-premium,프리미엄 마사지샵,,massage,2,1,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+massage-value,가성비 마사지샵,,massage,2,2,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+massage-nail,네일/풋마사지샵,,massage,2,4,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+massage-face,페이스관리 전문샵,,massage,2,5,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+massage-men,남성 전문샵,,massage,2,6,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+restaurant-korean,한식당,,restaurant,2,1,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+restaurant-seafood,씨푸드,,restaurant,2,2,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+restaurant-japanese,일식,,restaurant,2,3,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+restaurant-chinese,중식,,restaurant,2,4,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+restaurant-western,양식,,restaurant,2,5,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+restaurant-snack,분식,,restaurant,2,6,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+restaurant-buffet,뷔페,,restaurant,2,7,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+barbershop-men-package,남성전문 패키지,,barbershop,2,1,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+barbershop-unisex,남녀공용,,barbershop,2,2,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+barbershop-haircut-only,이발만,,barbershop,2,4,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+cafe-bakery,베이커리 카페,,cafe,2,1,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+cafe-dessert,디저트카페,,cafe,2,2,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+cafe-bingsu,빙수카페,,cafe,2,3,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+cafe-rooftop,루프탑카페,,cafe,2,4,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+cafe-brunch,브런치카페,,cafe,2,5,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+cafe-local,로컬카페,,cafe,2,6,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+cafe-fruit,과일디저트,,cafe,2,7,t,2026-01-16 04:42:34.517493,2026-01-16 04:42:34.517493,korean
+sauna-korean-scrub,한국식 때밀이,,sauna,2,1,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+sauna-jjimjilbang,찜질방,,sauna,2,2,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+sauna-japanese,일본식 사우나,,sauna,2,3,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+mart-large,대형마트,,mart,2,1,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+mart-korean-conv,한국편의점,,mart,2,2,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+realestate-korean,한국인 부동산,,realestate,2,1,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+hotel-korean-run,한국인운영 호텔,,hotel,2,3,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+golf-course,골프장,,golf,2,1,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+golf-screen,스크린골프,,golf,2,2,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+souvenir-korean,한국인 기념품샵,,souvenir,2,1,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+souvenir-coffee-tea,커피/차,,souvenir,2,2,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+souvenir-craft,공예품,,souvenir,2,3,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+souvenir-clothing,의류,,souvenir,2,4,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+souvenir-etc,기타,,souvenir,2,5,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+bar-korean-pocha,한국식포차,,bar,2,1,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+bar-rooftop,루프탑바,,bar,2,2,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+bar-cocktail,칵테일바,,bar,2,4,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+talkingbar-korean-run,한국인운영 토킹바,,talkingbar,2,1,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+talkingbar-lounge,라운지,,talkingbar,2,2,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+karaoke-karaoke,가라오케,,karaoke,2,1,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+karaoke-korean-noraebang,한국식 노래방,,karaoke,2,2,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+poolvilla-private,프라이빗 풀빌라,,poolvilla,2,1,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+bar,주점,Wine,,1,12,t,2026-01-16 04:42:11.796823,2026-01-16 19:11:30.533,korean
+hotel,호텔,Hotel,,1,8,t,2026-01-16 04:42:11.796823,2026-01-16 19:46:45.099,korean
+poolvilla-group,단체 풀빌라,,poolvilla,2,2,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+rentcar-korean-driver,한국어가능기사,,rentcar,2,1,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+rentcar-vietnamese-driver,베트남어기사,,rentcar,2,2,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+motorbike-korean-run,한국인운영 렌탈샵,,motorbike,2,1,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+exchange-hanmarket,한시장 인근,,exchange,2,1,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+exchange-dragon-bridge,용다리 인근,,exchange,2,2,t,2026-01-16 04:43:04.376986,2026-01-16 04:43:04.376986,korean
+korean-all,전체,,restaurant-korean,3,0,t,2026-01-16 04:43:20.15252,2026-01-16 04:43:20.15252,korean
+korean-baekban,한정식/백반,,restaurant-korean,3,1,t,2026-01-16 04:43:20.15252,2026-01-16 04:43:20.15252,korean
+korean-bunsik,분식,,restaurant-korean,3,2,t,2026-01-16 04:43:20.15252,2026-01-16 04:43:20.15252,korean
+korean-meat,삼겹살/고기,,restaurant-korean,3,3,t,2026-01-16 04:43:20.15252,2026-01-16 04:43:20.15252,korean
+korean-soup,탕/국물,,restaurant-korean,3,4,t,2026-01-16 04:43:20.15252,2026-01-16 04:43:20.15252,korean
+korean-jokbal,족발/보쌈,,restaurant-korean,3,5,t,2026-01-16 04:43:20.15252,2026-01-16 04:43:20.15252,korean
+korean-chinese,중식,,restaurant-korean,3,6,t,2026-01-16 04:43:20.15252,2026-01-16 04:43:20.15252,korean
+korean-sashimi,횟집,,restaurant-korean,3,7,t,2026-01-16 04:43:20.15252,2026-01-16 04:43:20.15252,korean
+korean-pocha,포차,,restaurant-korean,3,8,t,2026-01-16 04:43:20.15252,2026-01-16 04:43:20.15252,korean
+korean-donkatsu,돈까스,,restaurant-korean,3,9,t,2026-01-16 04:43:20.15252,2026-01-16 04:43:20.15252,korean
+korean-etc,기타,,restaurant-korean,3,10,t,2026-01-16 04:43:20.15252,2026-01-16 04:43:20.15252,korean
+vn-massage,마사지&네일샵,Sparkles,,1,1,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-restaurant,식당,Utensils,,1,2,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-barbershop,이발관,Scissors,,1,3,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-cafe,카페/디저트,Coffee,,1,4,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-sauna,사우나/찜질방,Flame,,1,5,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-mart,마트,ShoppingCart,,1,6,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-realestate,부동산,Building,,1,7,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-golf,골프,Flag,,1,9,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-souvenir,기념품샵,Gift,,1,10,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-talkingbar,토킹바,MessageCircle,,1,13,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-karaoke,가라오케,Mic,,1,14,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-poolvilla,풀빌라,Waves,,1,16,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-rentcar,렌트카,Car,,1,17,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-motorbike,오토바이렌탈,Bike,,1,18,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-exchange,환전소,Coins,,1,19,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-massage-premium,프리미엄 마사지샵,,vn-massage,2,1,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-massage-value,가성비 마사지샵,,vn-massage,2,2,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-massage-nail,네일/풋마사지샵,,vn-massage,2,4,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-massage-face,페이스관리 전문샵,,vn-massage,2,5,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-massage-men,남성 전문샵,,vn-massage,2,6,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-restaurant-korean,한식당,,vn-restaurant,2,1,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-restaurant-seafood,씨푸드,,vn-restaurant,2,2,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-restaurant-japanese,일식,,vn-restaurant,2,3,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-restaurant-chinese,중식,,vn-restaurant,2,4,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-restaurant-western,양식,,vn-restaurant,2,5,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-restaurant-buffet,뷔페,,vn-restaurant,2,7,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-barbershop-men-package,남성전문 패키지,,vn-barbershop,2,1,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-barbershop-haircut-only,이발만,,vn-barbershop,2,4,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-cafe-bakery,베이커리 카페,,vn-cafe,2,1,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-cafe-dessert,디저트카페,,vn-cafe,2,2,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-cafe-bingsu,빙수카페,,vn-cafe,2,3,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-cafe-rooftop,루프탑카페,,vn-cafe,2,4,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-cafe-brunch,브런치카페,,vn-cafe,2,5,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-cafe-local,로컬카페,,vn-cafe,2,6,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-cafe-fruit,과일디저트,,vn-cafe,2,7,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-sauna-jjimjilbang,찜질방,,vn-sauna,2,2,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-sauna-japanese,일본식 사우나,,vn-sauna,2,3,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-mart-large,대형마트,,vn-mart,2,1,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-golf-course,골프장,,vn-golf,2,1,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-souvenir-coffee-tea,커피/차,,vn-souvenir,2,2,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-souvenir-craft,공예품,,vn-souvenir,2,3,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-souvenir-clothing,의류,,vn-souvenir,2,4,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-souvenir-etc,기타,,vn-souvenir,2,5,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-bar-korean-pocha,한국식포차,,vn-bar,2,1,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-bar-rooftop,루프탑바,,vn-bar,2,2,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-bar-cocktail,칵테일바,,vn-bar,2,4,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-talkingbar-lounge,라운지,,vn-talkingbar,2,2,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-karaoke-karaoke,가라오케,,vn-karaoke,2,1,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-poolvilla-private,프라이빗 풀빌라,,vn-poolvilla,2,1,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-bar,주점,Wine,,1,12,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-poolvilla-group,단체 풀빌라,,vn-poolvilla,2,2,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-rentcar-korean-driver,한국어가능기사,,vn-rentcar,2,1,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-rentcar-vietnamese-driver,베트남어기사,,vn-rentcar,2,2,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-exchange-hanmarket,한시장 인근,,vn-exchange,2,1,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-exchange-dragon-bridge,용다리 인근,,vn-exchange,2,2,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-korean-all,전체,,vn-restaurant-korean,3,0,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-korean-baekban,한정식/백반,,vn-restaurant-korean,3,1,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-korean-bunsik,분식,,vn-restaurant-korean,3,2,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-korean-meat,삼겹살/고기,,vn-restaurant-korean,3,3,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-korean-soup,탕/국물,,vn-restaurant-korean,3,4,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-korean-jokbal,족발/보쌈,,vn-restaurant-korean,3,5,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-korean-chinese,중식,,vn-restaurant-korean,3,6,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-korean-sashimi,횟집,,vn-restaurant-korean,3,7,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-korean-pocha,포차,,vn-restaurant-korean,3,8,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-korean-donkatsu,돈까스,,vn-restaurant-korean,3,9,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-korean-etc,기타,,vn-restaurant-korean,3,10,t,2026-01-16 20:05:13.719022,2026-01-16 20:05:13.719022,vietnamese
+vn-club,클럽,PartyPopper,,1,15,t,2026-01-16 20:22:10.617095,2026-01-16 20:22:10.617095,vietnamese
+vn-vn-mart-conv,편의점,,vn-mart,2,0,t,2026-01-16 20:31:45.920254,2026-01-16 20:31:45.920254,vietnamese
+vn-hotel-3star,3성급 호텔,,vn-hotel,2,0,t,2026-01-16 20:34:44.089202,2026-01-16 20:34:44.089202,vietnamese
+vn-hotel-4star,4성급 호텔,,vn-hotel,2,0,t,2026-01-16 20:34:24.979602,2026-01-16 20:34:52.572,vietnamese
+vn-hotel-5star,5성급 호텔,,vn-hotel,2,0,t,2026-01-16 20:34:03.480655,2026-01-16 20:34:57.053,vietnamese
+vn-resort,리조트,,vn-hotel,2,0,t,2026-01-16 20:35:17.624921,2026-01-16 20:35:17.624921,vietnamese
+vn-apartment,아파트,,vn-hotel,2,0,t,2026-01-16 20:35:37.923032,2026-01-16 20:35:37.923032,vietnamese
+vn-golf-indoor,골프연습장,,vn-golf,2,0,t,2026-01-16 20:36:45.736189,2026-01-16 20:36:45.736189,vietnamese
+vn-souvenir-nuts,견과류,,vn-souvenir,2,0,t,2026-01-16 20:37:30.656228,2026-01-16 20:37:30.656228,vietnamese
+vn-karaoke-local,로컬 노래방,,vn-karaoke,2,0,t,2026-01-16 20:40:12.846588,2026-01-16 20:40:12.846588,vietnamese
+vn-club-edm,EDM/DJ클럽,,vn-club,2,0,t,2026-01-16 20:41:06.352681,2026-01-16 20:41:06.352681,vietnamese
+vn-club-band,밴드공연 클럽,,vn-club,2,0,t,2026-01-16 20:41:26.851315,2026-01-16 20:41:26.851315,vietnamese
+vn-motorbike-local,오토바이 렌탈샵,,vn-motorbike,2,0,t,2026-01-16 20:42:11.904436,2026-01-16 20:42:11.904436,vietnamese
+vn-motorbike-electric,전기오토바이 전문렌탈,,vn-motorbike,2,0,t,2026-01-16 20:42:41.702174,2026-01-16 20:42:41.702174,vietnamese
+vn-talkingbar-local,토킹바,,vn-talkingbar,2,0,t,2026-01-16 20:43:24.439304,2026-01-16 20:43:24.439304,vietnamese
+vn-hotel,호텔/리조트,Hotel,,1,8,t,2026-01-16 20:05:13.719022,2026-01-17 06:01:17.194,vietnamese
+vn-hotel-0.5,0.5박 호텔,,vn-hotel,2,0,t,2026-01-18 14:33:39.063796,2026-01-18 14:33:39.063796,vietnamese
