@@ -1685,6 +1685,137 @@ export async function registerRoutes(
     }
   });
 
+  // Admin: Set user password (for users without passwords after data migration)
+  app.post("/api/admin/users/:userId/set-password", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { userId } = req.params;
+      const { password } = req.body;
+      
+      if (!password || password.length < 8) {
+        return res.status(400).json({ error: "비밀번호는 최소 8자 이상이어야 합니다." });
+      }
+      
+      const hashedPassword = hashPassword(password);
+      const updated = await storage.updateUserPassword(userId, hashedPassword);
+      
+      if (!updated) {
+        return res.status(404).json({ error: "사용자를 찾을 수 없습니다." });
+      }
+      
+      res.json({ success: true, message: "비밀번호가 성공적으로 설정되었습니다." });
+    } catch (error) {
+      console.error("Admin set password error:", error);
+      res.status(500).json({ error: "비밀번호 설정 중 오류가 발생했습니다." });
+    }
+  });
+
+  // User: Check if password change is recommended (90 days policy)
+  app.get("/api/auth/password-status", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({ error: "인증이 필요합니다." });
+      }
+      
+      const user = await storage.getUser(req.user.id);
+      if (!user) {
+        return res.status(404).json({ error: "사용자를 찾을 수 없습니다." });
+      }
+      
+      // If user has no password (OAuth only), no reminder needed
+      if (!user.password) {
+        return res.json({ 
+          needsPasswordChange: false, 
+          hasPassword: false,
+          reason: "oauth_user" 
+        });
+      }
+      
+      const now = new Date();
+      const passwordAge = user.passwordLastChangedAt 
+        ? Math.floor((now.getTime() - new Date(user.passwordLastChangedAt).getTime()) / (1000 * 60 * 60 * 24))
+        : 365; // If never changed, assume very old
+      
+      const PASSWORD_CHANGE_DAYS = 90;
+      const needsChange = passwordAge >= PASSWORD_CHANGE_DAYS;
+      
+      // Check if user was reminded recently (within 7 days)
+      const wasRemindedRecently = user.passwordChangeRemindedAt &&
+        (now.getTime() - new Date(user.passwordChangeRemindedAt).getTime()) < (7 * 24 * 60 * 60 * 1000);
+      
+      res.json({
+        needsPasswordChange: needsChange && !wasRemindedRecently,
+        hasPassword: true,
+        passwordAgeDays: passwordAge,
+        lastChangedAt: user.passwordLastChangedAt,
+        reason: needsChange ? "password_expired" : "password_valid"
+      });
+    } catch (error) {
+      console.error("Password status check error:", error);
+      res.status(500).json({ error: "비밀번호 상태 확인 중 오류가 발생했습니다." });
+    }
+  });
+
+  // User: Dismiss password change reminder (keep current password)
+  app.post("/api/auth/password-reminder-dismiss", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({ error: "인증이 필요합니다." });
+      }
+      
+      await storage.updatePasswordChangeReminder(req.user.id);
+      res.json({ success: true, message: "알림이 해제되었습니다. 7일 후 다시 알려드립니다." });
+    } catch (error) {
+      console.error("Password reminder dismiss error:", error);
+      res.status(500).json({ error: "알림 해제 중 오류가 발생했습니다." });
+    }
+  });
+
+  // User: Change own password
+  app.post("/api/auth/change-password", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({ error: "인증이 필요합니다." });
+      }
+      
+      const { currentPassword, newPassword } = req.body;
+      
+      if (!newPassword || newPassword.length < 8) {
+        return res.status(400).json({ error: "새 비밀번호는 최소 8자 이상이어야 합니다." });
+      }
+      
+      const user = await storage.getUser(req.user.id);
+      if (!user) {
+        return res.status(404).json({ error: "사용자를 찾을 수 없습니다." });
+      }
+      
+      // If user has an existing password, verify current password
+      if (user.password) {
+        if (!currentPassword) {
+          return res.status(400).json({ error: "현재 비밀번호를 입력해주세요." });
+        }
+        
+        const hashedCurrentPassword = hashPassword(currentPassword);
+        if (hashedCurrentPassword !== user.password) {
+          return res.status(401).json({ error: "현재 비밀번호가 올바르지 않습니다." });
+        }
+      }
+      
+      // Validate new password strength
+      const passwordValidation = validatePasswordStrength(newPassword);
+      if (!passwordValidation.isValid) {
+        return res.status(400).json({ error: passwordValidation.message });
+      }
+      
+      const hashedNewPassword = hashPassword(newPassword);
+      await storage.updateUserPassword(req.user.id, hashedNewPassword);
+      
+      res.json({ success: true, message: "비밀번호가 성공적으로 변경되었습니다." });
+    } catch (error) {
+      console.error("Change password error:", error);
+      res.status(500).json({ error: "비밀번호 변경 중 오류가 발생했습니다." });
+    }
+  });
+
   // Admin: Get all business profiles with pagination and filtering
   app.get("/api/admin/businesses", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
     try {
