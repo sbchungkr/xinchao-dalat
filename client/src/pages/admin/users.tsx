@@ -10,11 +10,11 @@ import {
   Calendar,
   ChevronLeft,
   ChevronRight,
-  Pencil,
-  Key,
+  Settings,
   Eye,
   EyeOff,
-  Trash2
+  Trash2,
+  AlertTriangle
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -115,13 +115,13 @@ export default function AdminUsers() {
   const [planFilter, setPlanFilter] = useState<string>("all");
   const [page, setPage] = useState(1);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
-  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [manageDialogOpen, setManageDialogOpen] = useState(false);
   const [editRole, setEditRole] = useState("");
   const [editTier, setEditTier] = useState("");
-  const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
   const [newPassword, setNewPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [updatingUserId, setUpdatingUserId] = useState<string | null>(null);
 
   const { data, isLoading } = useQuery<UsersResponse>({
     queryKey: ["/api/admin/users", { search, role: roleFilter, tier: tierFilter, plan: planFilter, page }],
@@ -142,6 +142,8 @@ export default function AdminUsers() {
     },
   });
 
+  const queryKey = ["/api/admin/users", { search, role: roleFilter, tier: tierFilter, plan: planFilter, page }];
+
   const updateUserMutation = useMutation({
     mutationFn: async ({ userId, role, tier }: { userId: string; role: string; tier: string }) => {
       const response = await fetch(`/api/admin/users/${userId}`, {
@@ -153,10 +155,16 @@ export default function AdminUsers() {
       if (!response.ok) throw new Error("Failed to update user");
       return response.json();
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
+    onSuccess: (updatedUser) => {
+      queryClient.setQueryData<UsersResponse>(queryKey, (old) => {
+        if (!old) return old;
+        return {
+          ...old,
+          users: old.users.map(u => u.id === updatedUser.id ? { ...u, ...updatedUser } : u)
+        };
+      });
       toast({ title: "사용자 정보가 업데이트되었습니다." });
-      setEditDialogOpen(false);
+      setManageDialogOpen(false);
       setSelectedUser(null);
     },
     onError: () => {
@@ -166,6 +174,7 @@ export default function AdminUsers() {
 
   const updateStatusMutation = useMutation({
     mutationFn: async ({ userId, status }: { userId: string; status: string }) => {
+      setUpdatingUserId(userId);
       const response = await fetch(`/api/admin/users/${userId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -176,30 +185,29 @@ export default function AdminUsers() {
       return response.json();
     },
     onMutate: async ({ userId, status }) => {
-      await queryClient.cancelQueries({ queryKey: ["/api/admin/users"] });
-      const previousData = queryClient.getQueryData<UsersResponse>(["/api/admin/users", { search, role: roleFilter, tier: tierFilter, page }]);
+      await queryClient.cancelQueries({ queryKey });
+      const previousData = queryClient.getQueryData<UsersResponse>(queryKey);
       
       if (previousData) {
-        queryClient.setQueryData<UsersResponse>(
-          ["/api/admin/users", { search, role: roleFilter, tier: tierFilter, page }],
-          {
-            ...previousData,
-            users: previousData.users.map(u => 
-              u.id === userId ? { ...u, status } : u
-            )
-          }
-        );
+        queryClient.setQueryData<UsersResponse>(queryKey, {
+          ...previousData,
+          users: previousData.users.map(u => 
+            u.id === userId ? { ...u, status } : u
+          )
+        });
       }
       return { previousData };
     },
     onSuccess: (_, variables) => {
+      setUpdatingUserId(null);
       toast({ 
         title: variables.status === "active" ? "사용자가 활성화되었습니다" : "사용자가 비활성화되었습니다" 
       });
     },
     onError: (_, __, context) => {
+      setUpdatingUserId(null);
       if (context?.previousData) {
-        queryClient.setQueryData(["/api/admin/users", { search, role: roleFilter, tier: tierFilter, page }], context.previousData);
+        queryClient.setQueryData(queryKey, context.previousData);
       }
       toast({ title: "상태 변경 실패", description: "다시 시도해주세요.", variant: "destructive" });
     },
@@ -221,9 +229,7 @@ export default function AdminUsers() {
     },
     onSuccess: () => {
       toast({ title: "비밀번호가 성공적으로 설정되었습니다." });
-      setPasswordDialogOpen(false);
       setNewPassword("");
-      setSelectedUser(null);
     },
     onError: (error: Error) => {
       toast({ title: "비밀번호 설정 실패", description: error.message, variant: "destructive" });
@@ -240,26 +246,23 @@ export default function AdminUsers() {
       return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
+      queryClient.setQueryData<UsersResponse>(queryKey, (old) => {
+        if (!old) return old;
+        return {
+          ...old,
+          users: old.users.filter(u => u.id !== selectedUser?.id),
+          total: old.total - 1
+        };
+      });
       toast({ title: "사용자가 삭제되었습니다." });
-      setDeleteDialogOpen(false);
+      setManageDialogOpen(false);
+      setShowDeleteConfirm(false);
       setSelectedUser(null);
     },
     onError: () => {
       toast({ title: "삭제 실패", description: "다시 시도해주세요.", variant: "destructive" });
     },
   });
-
-  const handleSetPassword = (user: User) => {
-    setSelectedUser(user);
-    setNewPassword("");
-    setPasswordDialogOpen(true);
-  };
-
-  const handleDeleteUser = (user: User) => {
-    setSelectedUser(user);
-    setDeleteDialogOpen(true);
-  };
 
   const confirmDeleteUser = () => {
     if (!selectedUser) return;
@@ -295,11 +298,14 @@ export default function AdminUsers() {
     });
   };
 
-  const handleEditUser = (user: User) => {
+  const handleManageUser = (user: User) => {
     setSelectedUser(user);
     setEditRole(user.role);
     setEditTier(user.tier);
-    setEditDialogOpen(true);
+    setNewPassword("");
+    setShowPassword(false);
+    setShowDeleteConfirm(false);
+    setManageDialogOpen(true);
   };
 
   const handleSaveUser = () => {
@@ -459,31 +465,11 @@ export default function AdminUsers() {
                                 variant="outline" 
                                 size="sm"
                                 className="h-6 px-1.5 text-xs"
-                                onClick={() => handleEditUser(user)}
-                                data-testid={`button-edit-user-${user.id}`}
+                                onClick={() => handleManageUser(user)}
+                                data-testid={`button-manage-user-${user.id}`}
                               >
-                                <Pencil className="w-3 h-3 mr-0.5" />
-                                수정
-                              </Button>
-                              <Button 
-                                variant="outline" 
-                                size="sm"
-                                className="h-6 px-1.5 text-xs"
-                                onClick={() => handleSetPassword(user)}
-                                data-testid={`button-set-password-${user.id}`}
-                              >
-                                <Key className="w-3 h-3 mr-0.5" />
-                                비번
-                              </Button>
-                              <Button 
-                                variant="outline" 
-                                size="sm"
-                                className="h-6 px-1.5 text-xs text-red-500 hover:text-red-600 hover:bg-red-50"
-                                onClick={() => handleDeleteUser(user)}
-                                disabled={user.role === "admin"}
-                                data-testid={`button-delete-user-${user.id}`}
-                              >
-                                <Trash2 className="w-3 h-3" />
+                                <Settings className="w-3 h-3 mr-0.5" />
+                                관리
                               </Button>
                               <Switch 
                                 checked={user.status !== "inactive"}
@@ -500,8 +486,8 @@ export default function AdminUsers() {
                                     status: checked ? "active" : "inactive"
                                   });
                                 }}
-                                disabled={updateStatusMutation.isPending}
-                                className="data-[state=checked]:bg-[#5B7A9D] data-[state=unchecked]:bg-red-400 scale-90"
+                                disabled={updatingUserId === user.id}
+                                className="data-[state=checked]:bg-[#5B7A9D] data-[state=unchecked]:bg-red-500 scale-90"
                                 data-testid={`switch-user-status-${user.id}`}
                               />
                             </div>
@@ -547,128 +533,157 @@ export default function AdminUsers() {
           )}
         </Card>
 
-        <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
-          <DialogContent className="sm:max-w-[425px]">
+        <Dialog open={manageDialogOpen} onOpenChange={(open) => {
+          setManageDialogOpen(open);
+          if (!open) {
+            setShowDeleteConfirm(false);
+            setNewPassword("");
+          }
+        }}>
+          <DialogContent className="sm:max-w-[500px]">
             <DialogHeader>
-              <DialogTitle>사용자 정보 수정</DialogTitle>
+              <DialogTitle>사용자 관리</DialogTitle>
               <DialogDescription>
-                {selectedUser?.displayName || selectedUser?.email}의 역할과 등급을 수정합니다.
+                {selectedUser?.displayName || selectedUser?.email}
               </DialogDescription>
             </DialogHeader>
-            <div className="grid gap-4 py-4">
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-[#0F172A] dark:text-white">역할</label>
-                <Select value={editRole} onValueChange={setEditRole}>
-                  <SelectTrigger data-testid="select-edit-role">
-                    <SelectValue placeholder="역할 선택" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {roleOptions.map((role) => (
-                      <SelectItem key={role.value} value={role.value}>{role.label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-[#0F172A] dark:text-white">등급</label>
-                <Select value={editTier} onValueChange={setEditTier}>
-                  <SelectTrigger data-testid="select-edit-tier">
-                    <SelectValue placeholder="등급 선택" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {tierOptions.map((tier) => (
-                      <SelectItem key={tier.value} value={tier.value}>{tier.label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setEditDialogOpen(false)}>
-                취소
-              </Button>
-              <Button 
-                onClick={handleSaveUser} 
-                disabled={updateUserMutation.isPending}
-                data-testid="button-save-user"
-              >
-                {updateUserMutation.isPending ? "저장 중..." : "저장"}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-
-        <Dialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen}>
-          <DialogContent className="sm:max-w-[425px]">
-            <DialogHeader>
-              <DialogTitle>비밀번호 설정</DialogTitle>
-              <DialogDescription>
-                {selectedUser?.displayName || selectedUser?.email}의 새 비밀번호를 설정합니다.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="grid gap-4 py-4">
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-[#0F172A] dark:text-white">새 비밀번호</label>
-                <div className="relative">
-                  <Input
-                    type={showPassword ? "text" : "password"}
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="10자 이상"
-                    className="pr-10"
-                    data-testid="input-new-password"
-                  />
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="absolute right-0 top-0 h-full px-3"
-                    onClick={() => setShowPassword(!showPassword)}
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </Button>
+            
+            <div className="space-y-6 py-4">
+              <div className="space-y-4">
+                <h4 className="font-medium text-sm text-[#0F172A] dark:text-white">역할 및 등급</h4>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <label className="text-xs text-[#64748B]">역할</label>
+                    <Select value={editRole} onValueChange={setEditRole}>
+                      <SelectTrigger data-testid="select-edit-role">
+                        <SelectValue placeholder="역할 선택" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {roleOptions.map((role) => (
+                          <SelectItem key={role.value} value={role.value}>{role.label}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-xs text-[#64748B]">등급</label>
+                    <Select value={editTier} onValueChange={setEditTier}>
+                      <SelectTrigger data-testid="select-edit-tier">
+                        <SelectValue placeholder="등급 선택" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {tierOptions.map((tier) => (
+                          <SelectItem key={tier.value} value={tier.value}>{tier.label}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
-                <p className="text-xs text-[#64748B]">
-                  비밀번호는 10자 이상, 영문/숫자/특수문자를 포함해야 합니다.
-                </p>
+                <Button 
+                  onClick={handleSaveUser} 
+                  disabled={updateUserMutation.isPending}
+                  className="w-full"
+                  data-testid="button-save-user"
+                >
+                  {updateUserMutation.isPending ? "저장 중..." : "역할/등급 저장"}
+                </Button>
               </div>
-            </div>
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setPasswordDialogOpen(false)}>
-                취소
-              </Button>
-              <Button 
-                onClick={handleSavePassword} 
-                disabled={setPasswordMutation.isPending || newPassword.length < 10}
-                data-testid="button-save-password"
-              >
-                {setPasswordMutation.isPending ? "설정 중..." : "비밀번호 설정"}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
 
-        <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-          <DialogContent className="sm:max-w-[425px]">
-            <DialogHeader>
-              <DialogTitle className="text-red-600">사용자 삭제</DialogTitle>
-              <DialogDescription>
-                정말로 <strong>{selectedUser?.displayName || selectedUser?.email}</strong> 사용자를 삭제하시겠습니까?
-                <br />
-                <span className="text-red-500">이 작업은 되돌릴 수 없습니다.</span>
-              </DialogDescription>
-            </DialogHeader>
+              <div className="border-t border-[#E2E8F0] dark:border-[#334155]" />
+
+              <div className="space-y-4">
+                <h4 className="font-medium text-sm text-[#0F172A] dark:text-white">비밀번호 변경</h4>
+                <div className="space-y-2">
+                  <div className="relative">
+                    <Input
+                      type={showPassword ? "text" : "password"}
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      placeholder="새 비밀번호 (10자 이상)"
+                      className="pr-10"
+                      data-testid="input-new-password"
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="absolute right-0 top-0 h-full px-3"
+                      onClick={() => setShowPassword(!showPassword)}
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </Button>
+                  </div>
+                  <p className="text-xs text-[#64748B]">
+                    비밀번호는 10자 이상, 영문/숫자/특수문자를 포함해야 합니다.
+                  </p>
+                </div>
+                <Button 
+                  onClick={handleSavePassword} 
+                  disabled={setPasswordMutation.isPending || newPassword.length < 10}
+                  className="w-full"
+                  variant="secondary"
+                  data-testid="button-save-password"
+                >
+                  {setPasswordMutation.isPending ? "설정 중..." : "비밀번호 변경"}
+                </Button>
+              </div>
+
+              {selectedUser?.role !== "admin" && (
+                <>
+                  <div className="border-t border-[#E2E8F0] dark:border-[#334155]" />
+
+                  <div className="space-y-4">
+                    <h4 className="font-medium text-sm text-red-600 flex items-center gap-2">
+                      <AlertTriangle className="w-4 h-4" />
+                      위험 영역
+                    </h4>
+                    {!showDeleteConfirm ? (
+                      <Button 
+                        variant="outline"
+                        className="w-full text-red-500 border-red-200 hover:bg-red-50 hover:text-red-600"
+                        onClick={() => setShowDeleteConfirm(true)}
+                        data-testid="button-show-delete"
+                      >
+                        <Trash2 className="w-4 h-4 mr-2" />
+                        사용자 삭제
+                      </Button>
+                    ) : (
+                      <div className="p-4 bg-red-50 dark:bg-red-950/20 rounded-lg space-y-3">
+                        <p className="text-sm text-red-600">
+                          정말로 <strong>{selectedUser?.displayName || selectedUser?.email}</strong>을(를) 삭제하시겠습니까?
+                          <br />
+                          <span className="text-xs">이 작업은 되돌릴 수 없습니다.</span>
+                        </p>
+                        <div className="flex gap-2">
+                          <Button 
+                            variant="outline"
+                            size="sm"
+                            className="flex-1"
+                            onClick={() => setShowDeleteConfirm(false)}
+                          >
+                            취소
+                          </Button>
+                          <Button 
+                            variant="destructive"
+                            size="sm"
+                            className="flex-1"
+                            onClick={confirmDeleteUser}
+                            disabled={deleteUserMutation.isPending}
+                            data-testid="button-confirm-delete"
+                          >
+                            {deleteUserMutation.isPending ? "삭제 중..." : "삭제 확인"}
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+
             <DialogFooter>
-              <Button variant="outline" onClick={() => setDeleteDialogOpen(false)}>
-                취소
-              </Button>
-              <Button 
-                variant="destructive"
-                onClick={confirmDeleteUser}
-                disabled={deleteUserMutation.isPending}
-                data-testid="button-confirm-delete"
-              >
-                {deleteUserMutation.isPending ? "삭제 중..." : "삭제"}
+              <Button variant="outline" onClick={() => setManageDialogOpen(false)}>
+                닫기
               </Button>
             </DialogFooter>
           </DialogContent>
