@@ -95,16 +95,20 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         `}
       >
         <div className="h-full flex flex-col">
-          <div className="p-2 border-b border-[#E2E8F0] dark:border-[#334155] text-center bg-[#F8FAFC] dark:bg-[#1E293B]/50">
-            <img 
-              src={logoIcon} 
-              alt="XinChao DaNang Logo" 
-              className="w-14 h-14 mx-auto rounded-xl object-cover"
-            />
-            <h1 className="text-lg font-extrabold tracking-tight text-[#0F172A] dark:text-white">
-              XinChao DaNang
-            </h1>
-            <p className="text-sm text-[#64748B]">관리자</p>
+          <div className="p-2 border-b border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B]/50">
+            <div className="flex items-center gap-2">
+              <img 
+                src={logoIcon} 
+                alt="XinChao DaNang Logo" 
+                className="w-10 h-10 rounded-lg object-cover flex-shrink-0"
+              />
+              <div className="min-w-0">
+                <h1 className="text-sm font-extrabold tracking-tight text-[#0F172A] dark:text-white truncate">
+                  XinChao DaNang
+                </h1>
+                <p className="text-xs text-[#64748B]">관리자</p>
+              </div>
+            </div>
           </div>
 
           <nav className="flex-1 p-2 lg:p-1.5 space-y-2 lg:space-y-0.5 overflow-y-auto">
