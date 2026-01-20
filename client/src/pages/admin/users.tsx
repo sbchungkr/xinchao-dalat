@@ -13,7 +13,8 @@ import {
   Pencil,
   Key,
   Eye,
-  EyeOff
+  EyeOff,
+  Trash2
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -120,6 +121,7 @@ export default function AdminUsers() {
   const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
   const [newPassword, setNewPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
   const { data, isLoading } = useQuery<UsersResponse>({
     queryKey: ["/api/admin/users", { search, role: roleFilter, tier: tierFilter, plan: planFilter, page }],
@@ -228,10 +230,40 @@ export default function AdminUsers() {
     },
   });
 
+  const deleteUserMutation = useMutation({
+    mutationFn: async (userId: string) => {
+      const response = await fetch(`/api/admin/users/${userId}`, {
+        method: "DELETE",
+        credentials: "include",
+      });
+      if (!response.ok) throw new Error("Failed to delete user");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
+      toast({ title: "사용자가 삭제되었습니다." });
+      setDeleteDialogOpen(false);
+      setSelectedUser(null);
+    },
+    onError: () => {
+      toast({ title: "삭제 실패", description: "다시 시도해주세요.", variant: "destructive" });
+    },
+  });
+
   const handleSetPassword = (user: User) => {
     setSelectedUser(user);
     setNewPassword("");
     setPasswordDialogOpen(true);
+  };
+
+  const handleDeleteUser = (user: User) => {
+    setSelectedUser(user);
+    setDeleteDialogOpen(true);
+  };
+
+  const confirmDeleteUser = () => {
+    if (!selectedUser) return;
+    deleteUserMutation.mutate(selectedUser.id);
   };
 
   const validatePassword = (password: string): { isValid: boolean; message: string } => {
@@ -443,6 +475,16 @@ export default function AdminUsers() {
                                 <Key className="w-3 h-3 mr-0.5" />
                                 비번
                               </Button>
+                              <Button 
+                                variant="outline" 
+                                size="sm"
+                                className="h-6 px-1.5 text-xs text-red-500 hover:text-red-600 hover:bg-red-50"
+                                onClick={() => handleDeleteUser(user)}
+                                disabled={user.role === "admin"}
+                                data-testid={`button-delete-user-${user.id}`}
+                              >
+                                <Trash2 className="w-3 h-3" />
+                              </Button>
                               <Switch 
                                 checked={user.status !== "inactive"}
                                 onCheckedChange={(checked) => {
@@ -601,6 +643,32 @@ export default function AdminUsers() {
                 data-testid="button-save-password"
               >
                 {setPasswordMutation.isPending ? "설정 중..." : "비밀번호 설정"}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+          <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle className="text-red-600">사용자 삭제</DialogTitle>
+              <DialogDescription>
+                정말로 <strong>{selectedUser?.displayName || selectedUser?.email}</strong> 사용자를 삭제하시겠습니까?
+                <br />
+                <span className="text-red-500">이 작업은 되돌릴 수 없습니다.</span>
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setDeleteDialogOpen(false)}>
+                취소
+              </Button>
+              <Button 
+                variant="destructive"
+                onClick={confirmDeleteUser}
+                disabled={deleteUserMutation.isPending}
+                data-testid="button-confirm-delete"
+              >
+                {deleteUserMutation.isPending ? "삭제 중..." : "삭제"}
               </Button>
             </DialogFooter>
           </DialogContent>

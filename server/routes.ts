@@ -377,6 +377,40 @@ export async function registerRoutes(
     }
   });
 
+  // Delete user (admin only)
+  app.delete("/api/admin/users/:id", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || !["admin", "subadmin"].includes(req.user.role)) {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { id } = req.params;
+      
+      // Prevent deleting admin users
+      const userToDelete = await storage.getUser(id);
+      if (!userToDelete) {
+        return res.status(404).json({ error: "User not found" });
+      }
+      
+      if (userToDelete.role === "admin") {
+        return res.status(403).json({ error: "관리자 계정은 삭제할 수 없습니다" });
+      }
+      
+      // Delete user sessions first
+      await storage.deleteUserSessions(id);
+      
+      // Delete user
+      const { users } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+      await db.delete(users).where(eq(users.id, id));
+      
+      res.json({ success: true, message: "User deleted" });
+    } catch (error) {
+      console.error("Admin delete user error:", error);
+      res.status(500).json({ error: "Failed to delete user" });
+    }
+  });
+
   // Legacy find-id endpoint (for backward compatibility)
   app.post("/api/auth/find-id", async (req, res) => {
     try {
