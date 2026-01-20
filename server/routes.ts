@@ -1271,16 +1271,22 @@ export async function registerRoutes(
                 nameKo: cat.name_ko || cat.name,
                 icon: cat.icon,
                 sortOrder: cat.sort_order || 0,
-                parentId: cat.parent_id,
+                parentId: cat.parent_id || null,
+                level: cat.level || 1,
                 businessOrigin: businessOrigin,
               });
               results.success.push(`Category: ${cat.id}`);
             } else {
-              // Update businessOrigin for existing category
+              // Update businessOrigin, parentId, and level for existing category
               await db.update(categories)
-                .set({ businessOrigin: businessOrigin })
+                .set({ 
+                  businessOrigin: businessOrigin,
+                  parentId: cat.parent_id || null,
+                  level: cat.level || 1,
+                  sortOrder: cat.sort_order || 0,
+                })
                 .where(eq(categories.id, cat.id));
-              results.skipped.push(`Category updated origin: ${cat.id}`);
+              results.skipped.push(`Category updated: ${cat.id}`);
             }
           } catch (e: any) {
             results.errors.push(`Category ${cat.id}: ${e.message}`);
