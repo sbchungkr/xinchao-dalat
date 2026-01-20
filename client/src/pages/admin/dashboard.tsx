@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import AdminLayout from "./admin-layout";
+import { useAuth } from "@/hooks/use-auth";
 import { 
   Users, 
   Eye, 
@@ -9,7 +10,8 @@ import {
   TrendingDown,
   Calendar,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  User
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -125,6 +127,8 @@ function StatCard({
 }
 
 export default function AdminDashboard() {
+  const { user } = useAuth();
+  
   const { data, isLoading } = useQuery<DashboardData>({
     queryKey: ["/api/admin/dashboard"],
     queryFn: async () => {
@@ -142,6 +146,27 @@ export default function AdminDashboard() {
   const weeklyData = data?.weeklyVisitors || [];
   const distribution = data?.countryDistribution || [];
   const activities = data?.recentActivity || [];
+
+  // Map user country value to display name
+  const getUserCountryDisplayName = (country: string | null | undefined): string | null => {
+    if (!country) return null;
+    const countryMap: Record<string, string> = {
+      "korea": "한국",
+      "kr": "한국",
+      "south korea": "한국",
+      "vietnam": "베트남",
+      "vn": "베트남",
+      "japan": "일본",
+      "jp": "일본",
+      "usa": "미국",
+      "us": "미국",
+      "united states": "미국",
+      "unknown": "기타",
+    };
+    return countryMap[country.toLowerCase()] || country;
+  };
+
+  const userCountry = getUserCountryDisplayName(user?.lastLoginCountry);
   
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -468,20 +493,32 @@ export default function AdminDashboard() {
               </div>
               <div className="flex-1 space-y-4">
                 {distribution.length > 0 && distribution[0].count > 0 ? (
-                  distribution.map((item) => (
-                    <div key={item.country} className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div 
-                          className="w-3 h-3 rounded-full" 
-                          style={{ backgroundColor: item.color }}
-                        />
-                        <span className="text-sm text-[#0F172A] dark:text-white">{item.country}</span>
+                  distribution.map((item) => {
+                    const isUserCountry = userCountry === item.country;
+                    return (
+                      <div key={item.country} className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          {isUserCountry ? (
+                            <div className="w-4 h-4 rounded-full bg-[#1E3A5F] flex items-center justify-center">
+                              <User className="w-2.5 h-2.5 text-white" />
+                            </div>
+                          ) : (
+                            <div 
+                              className="w-3 h-3 rounded-full" 
+                              style={{ backgroundColor: item.color }}
+                            />
+                          )}
+                          <span className={`text-sm ${isUserCountry ? 'font-semibold text-[#1E3A5F] dark:text-white' : 'text-[#0F172A] dark:text-white'}`}>
+                            {item.country}
+                            {isUserCountry && <span className="ml-1 text-xs text-[#64748B]">(내 위치)</span>}
+                          </span>
+                        </div>
+                        <span className="text-sm font-medium text-[#0F172A] dark:text-white">
+                          {item.count.toLocaleString()}
+                        </span>
                       </div>
-                      <span className="text-sm font-medium text-[#0F172A] dark:text-white">
-                        {item.count.toLocaleString()}
-                      </span>
-                    </div>
-                  ))
+                    );
+                  })
                 ) : (
                   <div className="text-sm text-[#64748B]">사용자 데이터가 없습니다</div>
                 )}

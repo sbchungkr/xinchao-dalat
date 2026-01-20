@@ -214,7 +214,7 @@ export default function AnalyticsPage() {
     return countryMap[country.toLowerCase()] || country;
   };
 
-  const userCountry = getUserCountryDisplayName(user?.country);
+  const userCountry = getUserCountryDisplayName(user?.lastLoginCountry);
 
   return (
     <AdminLayout>

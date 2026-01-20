@@ -47,6 +47,8 @@ export const users = pgTable("users", {
   
   // Tracking
   lastLoginAt: timestamp("last_login_at"),
+  lastLoginIp: text("last_login_ip"),
+  lastLoginCountry: text("last_login_country"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

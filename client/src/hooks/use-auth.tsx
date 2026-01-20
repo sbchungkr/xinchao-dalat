@@ -12,7 +12,7 @@ interface User {
   tier: "guest" | "free" | "premium";
   subscriptionStatus: string | null;
   createdAt: string;
-  country: string | null;
+  lastLoginCountry: string | null;
 }
 
 interface AuthContextType {
