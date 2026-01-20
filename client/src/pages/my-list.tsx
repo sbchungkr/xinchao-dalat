@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save, AlertTriangle, Plane } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save, AlertTriangle, Plane, Upload, Loader2, ImageIcon } from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import { Button } from "@/components/ui/button";
@@ -233,6 +233,9 @@ export default function MyList() {
     memo: "",
     image: "",
   });
+  const [infoImageFile, setInfoImageFile] = useState<File | null>(null);
+  const [infoImagePreview, setInfoImagePreview] = useState<string | null>(null);
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [selectedInfoItem, setSelectedInfoItem] = useState<SavedItem | null>(null);
   const [selectedCustomItem, setSelectedCustomItem] = useState<SavedItem | null>(null);
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
@@ -362,9 +365,139 @@ export default function MyList() {
     { value: "기타", label: "기타" },
   ];
 
-  const addCustomInfo = () => {
+  const compressImage = async (file: File, maxSizeMB: number = 3): Promise<Blob> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let { width, height } = img;
+          
+          const fileSizeMB = file.size / (1024 * 1024);
+          if (fileSizeMB <= maxSizeMB) {
+            resolve(file);
+            return;
+          }
+          
+          const scaleFactor = Math.sqrt(maxSizeMB / fileSizeMB);
+          width = Math.floor(width * scaleFactor);
+          height = Math.floor(height * scaleFactor);
+          
+          canvas.width = width;
+          canvas.height = height;
+          
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            reject(new Error('Failed to get canvas context'));
+            return;
+          }
+          
+          ctx.drawImage(img, 0, 0, width, height);
+          
+          let quality = 0.8;
+          const tryCompress = () => {
+            canvas.toBlob(
+              (blob) => {
+                if (!blob) {
+                  reject(new Error('Failed to compress image'));
+                  return;
+                }
+                
+                if (blob.size <= maxSizeMB * 1024 * 1024 || quality <= 0.1) {
+                  resolve(blob);
+                } else {
+                  quality -= 0.1;
+                  tryCompress();
+                }
+              },
+              'image/jpeg',
+              quality
+            );
+          };
+          
+          tryCompress();
+        };
+        img.onerror = () => reject(new Error('Failed to load image'));
+        img.src = event.target?.result as string;
+      };
+      reader.onerror = () => reject(new Error('Failed to read file'));
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const handleInfoImageSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    if (!file.type.startsWith('image/')) {
+      toast({ title: "이미지 파일만 업로드 가능합니다", variant: "destructive" });
+      return;
+    }
+    
+    setInfoImageFile(file);
+    const preview = URL.createObjectURL(file);
+    setInfoImagePreview(preview);
+  };
+
+  const uploadImageToStorage = async (file: File | Blob, fileName: string): Promise<string> => {
+    const response = await fetch('/api/uploads/request-url', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: fileName,
+        size: file.size,
+        contentType: file instanceof Blob ? 'image/jpeg' : file.type,
+      }),
+    });
+    
+    if (!response.ok) throw new Error('Failed to get upload URL');
+    
+    const { uploadURL, objectPath } = await response.json();
+    
+    const uploadResponse = await fetch(uploadURL, {
+      method: 'PUT',
+      body: file,
+      headers: {
+        'Content-Type': file instanceof Blob ? 'image/jpeg' : (file as File).type,
+      },
+    });
+    
+    if (!uploadResponse.ok) throw new Error('Failed to upload image');
+    
+    return objectPath;
+  };
+
+  const addCustomInfo = async () => {
     const finalCategory = newInfo.category === "직접입력" ? newInfo.customCategory : newInfo.category;
     if (!newInfo.name || !finalCategory) return;
+    
+    let imageUrl = newInfo.image;
+    
+    if (infoImageFile) {
+      try {
+        setIsUploadingImage(true);
+        
+        const fileSizeMB = infoImageFile.size / (1024 * 1024);
+        let fileToUpload: File | Blob = infoImageFile;
+        
+        if (fileSizeMB > 3) {
+          toast({ title: "이미지 압축 중..." });
+          fileToUpload = await compressImage(infoImageFile, 3);
+        }
+        
+        const fileName = `info-${Date.now()}-${infoImageFile.name}`;
+        imageUrl = await uploadImageToStorage(fileToUpload, fileName);
+        
+      } catch (error) {
+        console.error('Image upload error:', error);
+        toast({ title: "이미지 업로드 실패", description: "다시 시도해주세요", variant: "destructive" });
+        setIsUploadingImage(false);
+        return;
+      } finally {
+        setIsUploadingImage(false);
+      }
+    }
     
     const infoItem: SavedItem = {
       id: `info-${Date.now()}`,
@@ -372,7 +505,7 @@ export default function MyList() {
       type: "info",
       category: finalCategory,
       memo: newInfo.memo,
-      image: newInfo.image,
+      image: imageUrl,
       createdAt: new Date().toISOString(),
       isCustom: true,
     };
@@ -382,6 +515,8 @@ export default function MyList() {
     if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(updated));
     
     setNewInfo({ name: "", category: "", customCategory: "", memo: "", image: "" });
+    setInfoImageFile(null);
+    setInfoImagePreview(null);
     setIsAddInfoDialogOpen(false);
   };
 
@@ -1063,7 +1198,13 @@ export default function MyList() {
                       {categoryType === 'info' && (
                         <div className="flex items-center justify-between gap-2 mb-3">
                           <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 정보를 추가해 보세요</span>
-                          <Dialog open={isAddInfoDialogOpen} onOpenChange={setIsAddInfoDialogOpen}>
+                          <Dialog open={isAddInfoDialogOpen} onOpenChange={(open) => {
+                            setIsAddInfoDialogOpen(open);
+                            if (!open) {
+                              setInfoImageFile(null);
+                              setInfoImagePreview(null);
+                            }
+                          }}>
                             <DialogTrigger asChild>
                               <Button 
                                 className="text-white border-0"
@@ -1124,14 +1265,49 @@ export default function MyList() {
                                 </div>
                                 <div>
                                   <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
-                                    이미지 URL (선택)
+                                    이미지 (선택)
                                   </label>
-                                  <Input
-                                    placeholder="이미지 주소를 붙여넣기 하세요"
-                                    value={newInfo.image}
-                                    onChange={(e) => setNewInfo({ ...newInfo, image: e.target.value })}
-                                    data-testid="input-info-image"
-                                  />
+                                  {infoImagePreview ? (
+                                    <div className="relative mb-2">
+                                      <img 
+                                        src={infoImagePreview} 
+                                        alt="미리보기" 
+                                        className="w-full h-32 object-cover rounded-md"
+                                      />
+                                      <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="icon"
+                                        className="absolute top-1 right-1 h-6 w-6 bg-black/50 hover:bg-black/70"
+                                        onClick={() => {
+                                          setInfoImageFile(null);
+                                          setInfoImagePreview(null);
+                                        }}
+                                        data-testid="button-remove-info-image"
+                                      >
+                                        <X className="h-4 w-4 text-white" />
+                                      </Button>
+                                    </div>
+                                  ) : (
+                                    <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-md cursor-pointer hover:border-[#1E3A5F] transition-colors">
+                                      <div className="flex flex-col items-center justify-center pt-2 pb-3">
+                                        <Upload className="w-8 h-8 text-gray-400 mb-2" />
+                                        <p className="text-sm text-gray-500 dark:text-gray-400">
+                                          클릭하여 이미지 업로드
+                                        </p>
+                                        <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
+                                          3MB 초과시 자동 압축
+                                        </p>
+                                      </div>
+                                      <input
+                                        type="file"
+                                        accept="image/*"
+                                        className="hidden"
+                                        onChange={handleInfoImageSelect}
+                                        data-testid="input-info-image-file"
+                                      />
+                                    </label>
+                                  )}
                                 </div>
                                 <div>
                                   <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">
@@ -1147,13 +1323,22 @@ export default function MyList() {
                                 </div>
                                 <Button 
                                   onClick={addCustomInfo}
-                                  disabled={!newInfo.name || !newInfo.category || (newInfo.category === "직접입력" && !newInfo.customCategory)}
+                                  disabled={!newInfo.name || !newInfo.category || (newInfo.category === "직접입력" && !newInfo.customCategory) || isUploadingImage}
                                   className="w-full text-white border-0"
                                   style={{ backgroundColor: "#1E3A5F" }}
                                   data-testid="button-save-info"
                                 >
-                                  <Save className="w-4 h-4 mr-1" />
-                                  저장하기
+                                  {isUploadingImage ? (
+                                    <>
+                                      <Loader2 className="w-4 h-4 mr-1 animate-spin" />
+                                      이미지 업로드 중...
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Save className="w-4 h-4 mr-1" />
+                                      저장하기
+                                    </>
+                                  )}
                                 </Button>
                               </div>
                             </DialogContent>
