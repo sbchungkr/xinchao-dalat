@@ -303,8 +303,8 @@ export default function AdminDashboard() {
           />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-          <Card className="col-span-1 lg:col-span-2 p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
+        <div className="grid grid-cols-1 gap-3">
+          <Card className="p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
             <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white mb-4">트래픽 추이</h3>
             <div className="h-[280px]">
               {isLoading ? (
@@ -380,7 +380,9 @@ export default function AdminDashboard() {
               </div>
             </div>
           </Card>
+        </div>
 
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           <Card className="p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
             <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white mb-4">주간 방문자</h3>
             <div className="h-[180px]">
@@ -415,7 +417,7 @@ export default function AdminDashboard() {
                     />
                     <Bar 
                       dataKey="visitors" 
-                      fill="#3B82F6" 
+                      fill="#1E3A5F" 
                       radius={[4, 4, 0, 0]}
                       name="방문자"
                     />
@@ -428,9 +430,7 @@ export default function AdminDashboard() {
               )}
             </div>
           </Card>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           <Card className="p-6 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
             <div className="mb-6">
               <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">국가별 사용자 분포</h3>
@@ -486,41 +486,6 @@ export default function AdminDashboard() {
                   <div className="text-sm text-[#64748B]">사용자 데이터가 없습니다</div>
                 )}
               </div>
-            </div>
-          </Card>
-
-          <Card className="p-6 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
-            <div className="mb-6">
-              <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">최근 활동</h3>
-              <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">최근 사용자 활동 로그</p>
-            </div>
-            <div className="space-y-4">
-              {isLoading ? (
-                <div className="flex items-center justify-center py-8">
-                  <div className="animate-pulse text-[#64748B]">로딩중...</div>
-                </div>
-              ) : activities.length > 0 ? (
-                activities.map((activity, index) => (
-                  <div key={index} className="flex items-center justify-between py-2 border-b border-[#E2E8F0] dark:border-[#334155] last:border-0">
-                    <div className="flex items-center gap-3">
-                      <div className={`w-2 h-2 rounded-full ${
-                        activity.type === 'premium' ? 'bg-[#F59E0B]' :
-                        activity.type === 'user' ? 'bg-[#10B981]' :
-                        'bg-[#3B82F6]'
-                      }`} />
-                      <div>
-                        <p className="text-sm font-medium text-[#0F172A] dark:text-white">{activity.action}</p>
-                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">{activity.user}</p>
-                      </div>
-                    </div>
-                    <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{activity.time}</span>
-                  </div>
-                ))
-              ) : (
-                <div className="text-center py-8 text-[#64748B]">
-                  최근 활동이 없습니다
-                </div>
-              )}
             </div>
           </Card>
         </div>
