@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { ArrowLeft, Crown, Loader2, Mail, Lock, Eye, EyeOff, User, CheckCircle2, XCircle, ShieldQuestion } from "lucide-react";
+import { ArrowLeft, Crown, Loader2, Mail, Lock, Eye, EyeOff, User, CheckCircle2, XCircle } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { RiKakaoTalkFill } from "react-icons/ri";
 import { useAuth } from "@/hooks/use-auth";
@@ -10,7 +10,6 @@ import { queryClient, apiRequest } from "@/lib/queryClient";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import beachBackground from "@assets/image_1768813289005.png";
 
 interface AuthUrls {
@@ -54,19 +53,8 @@ export default function Login() {
     return localStorage.getItem("savedEmail") !== null;
   });
   
-  // Security question states
-  const [securityQuestion, setSecurityQuestion] = useState("");
-  const [securityAnswer, setSecurityAnswer] = useState("");
-  
-  // Find ID states (simplified - no longer need step tracking)
 
   const passwordValidation = validatePassword(password);
-  
-  // Fetch security questions list
-  const { data: securityQuestionsData } = useQuery<{ questions: string[] }>({
-    queryKey: ["/api/auth/security-questions"],
-    enabled: mode === "register" || mode === "findId",
-  });
 
   const { data: authUrls } = useQuery<AuthUrls>({
     queryKey: ["/api/auth/urls"],
@@ -97,7 +85,7 @@ export default function Login() {
   });
 
   const registerMutation = useMutation({
-    mutationFn: async (data: { email: string; password: string; displayName?: string; securityQuestion: string; securityAnswer: string }) => {
+    mutationFn: async (data: { email: string; password: string; displayName: string }) => {
       const response = await apiRequest("POST", "/api/auth/register", data);
       return response.json();
     },
@@ -110,9 +98,8 @@ export default function Login() {
       if (message.includes("409")) {
         setError("이미 등록된 이메일입니다.");
       } else if (message.includes("400")) {
-        // Check if it's a security question error or password error
-        if (message.includes("SECURITY_QUESTION") || message.includes("보안 질문")) {
-          setError("보안 질문과 답변을 입력해주세요.");
+        if (message.includes("이름") || message.includes("별명")) {
+          setError("이름 또는 별명을 입력해주세요.");
         } else {
           setError("비밀번호는 문자, 숫자, 특수문자를 포함한 10자 이상이어야 합니다.");
         }
@@ -136,27 +123,18 @@ export default function Login() {
     },
   });
 
-  // Find ID by security question and answer (new simplified flow)
-  const findIdByQuestionMutation = useMutation({
-    mutationFn: async (data: { securityQuestion: string; securityAnswer: string }) => {
-      const response = await apiRequest("POST", "/api/auth/find-id/by-question", data);
+  // Find ID by display name (simple flow)
+  const findIdMutation = useMutation({
+    mutationFn: async (data: { displayName: string }) => {
+      const response = await apiRequest("POST", "/api/auth/find-id", data);
       return response.json();
     },
     onSuccess: (data: { email: string }) => {
       setSuccessMessage(`가입된 이메일: ${data.email}`);
       setError(null);
     },
-    onError: (error: Error) => {
-      const message = error.message;
-      if (message.includes("409")) {
-        setError("동일한 보안 질문과 답변을 가진 계정이 여러 개 있습니다. 관리자에게 문의해주세요.");
-      } else if (message.includes("401")) {
-        setError("보안 질문 답변이 일치하지 않습니다.");
-      } else if (message.includes("404")) {
-        setError("일치하는 계정을 찾을 수 없습니다.");
-      } else {
-        setError("아이디 찾기 중 오류가 발생했습니다.");
-      }
+    onError: () => {
+      setError("해당 이름/별명으로 등록된 계정을 찾을 수 없습니다.");
     },
   });
 
@@ -171,11 +149,11 @@ export default function Login() {
     }
 
     if (mode === "findId") {
-      if (!securityQuestion || !securityAnswer) {
-        setError("보안 질문을 선택하고 답변을 입력해주세요.");
+      if (!displayName) {
+        setError("이름 또는 별명을 입력해주세요.");
         return;
       }
-      findIdByQuestionMutation.mutate({ securityQuestion, securityAnswer });
+      findIdMutation.mutate({ displayName });
       return;
     }
     
@@ -184,23 +162,21 @@ export default function Login() {
         setError("비밀번호는 문자, 숫자, 특수문자를 포함한 10자 이상이어야 합니다.");
         return;
       }
-      if (!securityQuestion || !securityAnswer) {
-        setError("보안 질문과 답변을 입력해주세요.");
+      if (!displayName) {
+        setError("이름 또는 별명을 입력해주세요.");
         return;
       }
       registerMutation.mutate({ 
         email, 
         password, 
-        displayName: displayName || undefined,
-        securityQuestion,
-        securityAnswer
+        displayName
       });
     } else {
       loginMutation.mutate({ email, password });
     }
   };
 
-  const isSubmitting = loginMutation.isPending || registerMutation.isPending || forgotPasswordMutation.isPending || findIdByQuestionMutation.isPending;
+  const isSubmitting = loginMutation.isPending || registerMutation.isPending || forgotPasswordMutation.isPending || findIdMutation.isPending;
 
   const switchMode = (newMode: "login" | "register" | "forgot" | "findId") => {
     setMode(newMode);
@@ -210,8 +186,6 @@ export default function Login() {
     setPassword("");
     setDisplayName("");
     setShowPasswordRules(false);
-    setSecurityQuestion("");
-    setSecurityAnswer("");
   };
 
   useEffect(() => {
@@ -301,36 +275,19 @@ export default function Login() {
             <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-lg p-5">
               {/* Email Form - Now First */}
               <form onSubmit={handleEmailSubmit} className="space-y-2.5">
-                {/* Find ID - Single step: Security question selection and answer */}
+                {/* Find ID - Simple displayName input */}
                 {mode === "findId" && (
-                  <div className="space-y-3">
-                    <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl p-3 space-y-2.5">
-                      <div className="flex items-center gap-2">
-                        <ShieldQuestion className="w-4 h-4 text-[#666666] dark:text-[#AAAAAA]" />
-                        <span className="text-xs font-medium text-[#666666] dark:text-[#AAAAAA]">회원가입 시 설정한 보안 질문 선택</span>
-                      </div>
-                      <Select value={securityQuestion} onValueChange={setSecurityQuestion}>
-                        <SelectTrigger className="h-10 rounded-lg" data-testid="select-security-question-find">
-                          <SelectValue placeholder="보안 질문 선택" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {securityQuestionsData?.questions.map((question, index) => (
-                            <SelectItem key={index} value={question}>
-                              {question}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <Input
-                        type="text"
-                        placeholder="보안 질문 답변"
-                        value={securityAnswer}
-                        onChange={(e) => setSecurityAnswer(e.target.value)}
-                        required
-                        className="h-10 rounded-lg"
-                        data-testid="input-security-answer-find"
-                      />
-                    </div>
+                  <div className="relative">
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
+                    <Input
+                      type="text"
+                      placeholder="가입 시 등록한 이름/별명"
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      required
+                      className="pl-10 h-11 rounded-xl"
+                      data-testid="input-displayname-find"
+                    />
                   </div>
                 )}
 
@@ -421,39 +378,25 @@ export default function Login() {
                   </div>
                 )}
 
-                {/* Security Question - Only for register mode */}
+                {/* Display Name - Only for register mode */}
                 {mode === "register" && (
-                  <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl p-3 space-y-2.5">
-                    <div className="flex items-center gap-2">
-                      <ShieldQuestion className="w-4 h-4 text-[#666666] dark:text-[#AAAAAA]" />
-                      <span className="text-xs font-medium text-[#666666] dark:text-[#AAAAAA]">보안 질문 (아이디 찾기용)</span>
-                    </div>
-                    <Select value={securityQuestion} onValueChange={setSecurityQuestion}>
-                      <SelectTrigger className="h-10 rounded-lg" data-testid="select-security-question">
-                        <SelectValue placeholder="보안 질문 선택" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {securityQuestionsData?.questions.map((question, index) => (
-                          <SelectItem key={index} value={question}>
-                            {question}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                  <div className="relative">
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
                     <Input
                       type="text"
-                      placeholder="보안 질문 답변"
-                      value={securityAnswer}
-                      onChange={(e) => setSecurityAnswer(e.target.value)}
-                      className="h-10 rounded-lg"
-                      data-testid="input-security-answer"
+                      placeholder="이름 또는 별명 (아이디 찾기용)"
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      required
+                      className="pl-10 h-11 rounded-xl"
+                      data-testid="input-displayname"
                     />
                   </div>
                 )}
                 
                 <Button
                   type="submit"
-                  disabled={isSubmitting || (mode === "register" && !passwordValidation.isValid && password.length > 0) || (mode === "register" && (!securityQuestion || !securityAnswer)) || (mode === "findId" && (!securityQuestion || !securityAnswer))}
+                  disabled={isSubmitting || (mode === "register" && !passwordValidation.isValid && password.length > 0) || (mode === "register" && !displayName) || (mode === "findId" && !displayName)}
                   className="w-full h-12 rounded-xl font-bold text-lg border-0 shadow-none"
                   style={{ backgroundColor: primaryColor }}
                   data-testid="button-email-submit"

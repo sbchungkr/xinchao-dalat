@@ -168,19 +168,14 @@ export async function registerRoutes(
   // Email registration
   app.post("/api/auth/register", async (req, res) => {
     try {
-      const { email: rawEmail, password, displayName, securityQuestion, securityAnswer } = req.body;
+      const { email: rawEmail, password, displayName } = req.body;
       
       if (!rawEmail || !password) {
         return res.status(400).json({ error: "이메일과 비밀번호를 입력해주세요." });
       }
 
-      if (!securityQuestion || !securityAnswer) {
-        return res.status(400).json({ error: "보안 질문과 답변을 입력해주세요.", code: "SECURITY_QUESTION_REQUIRED" });
-      }
-
-      // Validate security question is from allowed list
-      if (!SECURITY_QUESTIONS.includes(securityQuestion)) {
-        return res.status(400).json({ error: "유효하지 않은 보안 질문입니다.", code: "INVALID_SECURITY_QUESTION" });
+      if (!displayName || !displayName.trim()) {
+        return res.status(400).json({ error: "이름 또는 별명을 입력해주세요." });
       }
       
       // Normalize email to lowercase
@@ -203,15 +198,11 @@ export async function registerRoutes(
       }
       
       const hashedPassword = hashPassword(password);
-      // Hash security answer for secure storage
-      const hashedSecurityAnswer = hashPassword(securityAnswer.toLowerCase().trim());
       
       const user = await storage.createUser({
         email,
-        securityQuestion,
-        securityAnswer: hashedSecurityAnswer,
         password: hashedPassword,
-        displayName: displayName || email.split("@")[0],
+        displayName: displayName.trim(),
         providerType: "email",
         providerId: null,
         role: "general",
@@ -392,24 +383,15 @@ export async function registerRoutes(
       const { displayName } = req.body;
       
       if (!displayName) {
-        return res.status(400).json({ error: "닉네임을 입력해주세요." });
+        return res.status(400).json({ error: "이름 또는 별명을 입력해주세요." });
       }
       
       const user = await storage.getUserByDisplayName(displayName);
       if (!user || !user.email) {
-        return res.status(404).json({ error: "해당 닉네임으로 등록된 계정을 찾을 수 없습니다." });
+        return res.status(404).json({ error: "해당 이름/별명으로 등록된 계정을 찾을 수 없습니다." });
       }
       
-      // If user has security question, redirect to new flow
-      if (user.securityQuestion) {
-        return res.json({ 
-          requiresSecurityQuestion: true,
-          securityQuestion: user.securityQuestion,
-          userId: user.id
-        });
-      }
-      
-      // Legacy: return masked email for accounts without security question
+      // Return masked email directly
       const email = user.email;
       const [localPart, domain] = email.split("@");
       const maskedLocal = localPart.length > 2 
