@@ -164,7 +164,7 @@ export default function Home() {
           data-testid="button-menu"
           onClick={() => setIsSlideMenuOpen(true)}
         >
-          <Menu className="w-6 h-6" strokeWidth={3} />
+          <Menu className="w-7 h-7" strokeWidth={3} />
         </Button>
         <div className="text-center">
           <h1 
@@ -190,7 +190,7 @@ export default function Home() {
         <div className="flex items-center gap-2">
           <Link href="/search">
             <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20" data-testid="button-search">
-              <Search className="w-6 h-6" strokeWidth={3} />
+              <Search className="w-7 h-7" strokeWidth={3} />
             </Button>
           </Link>
         </div>
