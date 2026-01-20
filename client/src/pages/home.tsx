@@ -156,7 +156,7 @@ export default function Home() {
       <SlideMenu isOpen={isSlideMenuOpen} onClose={() => setIsSlideMenuOpen(false)} />
 
       {/* Header with hamburger menu and search */}
-      <header className="px-4 py-3 flex items-center justify-between border-b border-[#E0E0E0] dark:border-[#404244]" style={{ backgroundColor: primaryColor }}>
+      <header className="px-4 py-2 flex items-center justify-between border-b border-[#E0E0E0] dark:border-[#404244]" style={{ backgroundColor: primaryColor }}>
         <Button 
           variant="ghost" 
           size="icon" 
@@ -164,17 +164,19 @@ export default function Home() {
           data-testid="button-menu"
           onClick={() => setIsSlideMenuOpen(true)}
         >
-          <Menu className="w-7 h-7" strokeWidth={3} />
+          <Menu className="w-8 h-8" strokeWidth={3} />
         </Button>
-        <div className="text-center">
-          <h1 
-            className="text-xl sm:text-2xl font-bold text-white flex items-center justify-center gap-1.5 transition-opacity duration-700 ease-in-out tracking-tight" 
-            style={{ opacity: isVisible ? 1 : 0 }}
-            data-testid="text-app-title"
-          >
+        <div className="text-center flex flex-col items-center">
+          <div className="flex items-center gap-1.5">
             <img src={mangoLogo} alt="XinChao DaNang" className="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
-            {rotatingTitles[titleIndex].main}
-          </h1>
+            <h1 
+              className="text-xl sm:text-2xl font-bold text-white transition-opacity duration-700 ease-in-out tracking-tight" 
+              style={{ opacity: isVisible ? 1 : 0 }}
+              data-testid="text-app-title"
+            >
+              {rotatingTitles[titleIndex].main}
+            </h1>
+          </div>
           <p 
             className="italic transition-opacity duration-700 ease-in-out"
             style={{ 
@@ -190,7 +192,7 @@ export default function Home() {
         <div className="flex items-center gap-2">
           <Link href="/search">
             <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20" data-testid="button-search">
-              <Search className="w-7 h-7" strokeWidth={3} />
+              <Search className="w-8 h-8" strokeWidth={3} />
             </Button>
           </Link>
         </div>
