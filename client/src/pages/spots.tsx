@@ -115,7 +115,7 @@ export default function Spots() {
               className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden block hover-elevate active-elevate-2"
               data-testid={`card-spot-${spot.id}`}
             >
-              <div className="relative h-20">
+              <div className="relative h-24">
                 <img
                   src={getSpotImage(spot.id)}
                   alt={spot.name}
@@ -146,8 +146,8 @@ export default function Spots() {
                   </span>
                 </div>
               </div>
-              <div className="p-3">
-                <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-sm mb-1 line-clamp-1">
+              <div className="p-2.5">
+                <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-sm mb-0.5 line-clamp-1">
                   {spot.name}
                 </h3>
                 <p className="text-xs text-[#666666] dark:text-[#BBBBBB] line-clamp-2">
