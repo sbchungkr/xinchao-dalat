@@ -484,9 +484,27 @@ export default function BusinessApprovals() {
     });
   };
 
+  // Helper function to check if image URL is valid
+  const isValidImageUrl = (url: string | undefined): boolean => {
+    if (!url) return false;
+    if (url.startsWith('/objects/')) return true;
+    if (url.startsWith('http://') || url.startsWith('https://')) return true;
+    return false;
+  };
+
+  // Helper function to get display name (filter out path-like names)
+  const getDisplayName = (name: string): string => {
+    if (name.startsWith('/objects/') || name.startsWith('/uploads/')) {
+      return '이름 없음';
+    }
+    return name;
+  };
+
   // Business Card Component
   const BusinessCard = ({ business }: { business: BusinessRegistration }) => {
     const CategoryIcon = categoryIcons[business.categoryId] || Store;
+    const [imageError, setImageError] = useState(false);
+    const hasValidImage = isValidImageUrl(business.mainImage) && !imageError;
     
     return (
       <Card 
@@ -498,11 +516,12 @@ export default function BusinessApprovals() {
           onClick={() => handleEdit(business)}
           data-testid={`image-edit-${business.id}`}
         >
-          {business.mainImage ? (
+          {hasValidImage && business.mainImage ? (
             <img 
               src={business.mainImage} 
-              alt={business.name}
+              alt={getDisplayName(business.name)}
               className="w-full h-full object-cover"
+              onError={() => setImageError(true)}
             />
           ) : (
             <div className="w-full h-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
@@ -532,7 +551,7 @@ export default function BusinessApprovals() {
         
         <div className="p-3">
           <div className="flex items-center justify-between gap-1">
-            <h3 className="font-semibold text-sm text-[#0F172A] dark:text-white truncate flex-1">{business.name}</h3>
+            <h3 className="font-semibold text-sm text-[#0F172A] dark:text-white truncate flex-1">{getDisplayName(business.name)}</h3>
             <Button
               size="sm"
               variant="ghost"
