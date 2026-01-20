@@ -146,13 +146,41 @@ export async function registerRoutes(
     return { isValid: true, message: "" };
   };
 
+  // Security questions list
+  const SECURITY_QUESTIONS = [
+    "어머니의 성함은?",
+    "태어난 도시는?",
+    "초등학교 이름은?",
+    "첫 번째 반려동물 이름은?",
+    "가장 좋아하는 음식은?",
+    "어린 시절 별명은?",
+    "가장 기억에 남는 여행지는?",
+    "졸업한 고등학교 이름은?",
+    "가장 친한 친구의 이름은?",
+    "첫 직장 이름은?",
+  ];
+
+  // Get security questions list
+  app.get("/api/auth/security-questions", (_req, res) => {
+    res.json({ questions: SECURITY_QUESTIONS });
+  });
+
   // Email registration
   app.post("/api/auth/register", async (req, res) => {
     try {
-      const { email: rawEmail, password, displayName } = req.body;
+      const { email: rawEmail, password, displayName, securityQuestion, securityAnswer } = req.body;
       
       if (!rawEmail || !password) {
         return res.status(400).json({ error: "이메일과 비밀번호를 입력해주세요." });
+      }
+
+      if (!securityQuestion || !securityAnswer) {
+        return res.status(400).json({ error: "보안 질문과 답변을 입력해주세요.", code: "SECURITY_QUESTION_REQUIRED" });
+      }
+
+      // Validate security question is from allowed list
+      if (!SECURITY_QUESTIONS.includes(securityQuestion)) {
+        return res.status(400).json({ error: "유효하지 않은 보안 질문입니다.", code: "INVALID_SECURITY_QUESTION" });
       }
       
       // Normalize email to lowercase
@@ -175,9 +203,13 @@ export async function registerRoutes(
       }
       
       const hashedPassword = hashPassword(password);
+      // Hash security answer for secure storage
+      const hashedSecurityAnswer = hashPassword(securityAnswer.toLowerCase().trim());
       
       const user = await storage.createUser({
         email,
+        securityQuestion,
+        securityAnswer: hashedSecurityAnswer,
         password: hashedPassword,
         displayName: displayName || email.split("@")[0],
         providerType: "email",
@@ -239,7 +271,70 @@ export async function registerRoutes(
   // Password reset token storage (in production, use database)
   const passwordResetTokens = new Map<string, { email: string; expiresAt: Date }>();
   
-  // Find ID (username/email) by display name
+  // Find ID - Step 1: Get security question by display name
+  app.post("/api/auth/find-id/question", async (req, res) => {
+    try {
+      const { displayName } = req.body;
+      
+      if (!displayName) {
+        return res.status(400).json({ error: "닉네임을 입력해주세요." });
+      }
+      
+      const user = await storage.getUserByDisplayName(displayName);
+      if (!user || !user.email) {
+        return res.status(404).json({ error: "해당 닉네임으로 등록된 계정을 찾을 수 없습니다." });
+      }
+
+      if (!user.securityQuestion) {
+        return res.status(404).json({ error: "보안 질문이 설정되지 않은 계정입니다. 관리자에게 문의해주세요." });
+      }
+      
+      res.json({ 
+        securityQuestion: user.securityQuestion,
+        userId: user.id 
+      });
+    } catch (error) {
+      console.error("Find ID question error:", error);
+      res.status(500).json({ error: "아이디 찾기 중 오류가 발생했습니다." });
+    }
+  });
+
+  // Find ID - Step 2: Verify answer and return masked email
+  app.post("/api/auth/find-id/verify", async (req, res) => {
+    try {
+      const { userId, securityAnswer } = req.body;
+      
+      if (!userId || !securityAnswer) {
+        return res.status(400).json({ error: "필수 정보가 누락되었습니다." });
+      }
+      
+      const user = await storage.getUser(userId);
+      if (!user || !user.email || !user.securityAnswer) {
+        return res.status(404).json({ error: "계정을 찾을 수 없습니다." });
+      }
+      
+      // Verify security answer using the same verify function as passwords
+      const isAnswerCorrect = verifyPassword(securityAnswer.toLowerCase().trim(), user.securityAnswer);
+      if (!isAnswerCorrect) {
+        return res.status(401).json({ error: "보안 질문 답변이 일치하지 않습니다." });
+      }
+      
+      // Mask email: show first 2 chars and domain
+      const email = user.email;
+      const [localPart, domain] = email.split("@");
+      const maskedLocal = localPart.length > 2 
+        ? localPart.substring(0, 2) + "***" 
+        : localPart + "***";
+      const maskedEmail = `${maskedLocal}@${domain}`;
+      
+      res.json({ email: maskedEmail });
+    } catch (error) {
+      console.error("Find ID verify error:", error);
+      res.status(500).json({ error: "아이디 찾기 중 오류가 발생했습니다." });
+    }
+  });
+
+  // Legacy find-id endpoint (for backward compatibility)
   app.post("/api/auth/find-id", async (req, res) => {
     try {
       const { displayName } = req.body;
@@ -253,7 +348,22 @@ export async function registerRoutes(
         return res.status(404).json({ error: "해당 닉네임으로 등록된 계정을 찾을 수 없습니다." });
       }
       
-      res.json({ email: user.email });
+      // If user has security question, redirect to new flow
+      if (user.securityQuestion) {
+        return res.json({ 
+          requiresSecurityQuestion: true,
+          securityQuestion: user.securityQuestion,
+          userId: user.id
+        });
+      }
+      
+      // Legacy: return masked email for accounts without security question
+      const email = user.email;
+      const [localPart, domain] = email.split("@");
+      const maskedLocal = localPart.length > 2 
+        ? localPart.substring(0, 2) + "***" 
+        : localPart + "***";
+      res.json({ email: `${maskedLocal}@${domain}` });
     } catch (error) {
       console.error("Find ID error:", error);
       res.status(500).json({ error: "아이디 찾기 중 오류가 발생했습니다." });
