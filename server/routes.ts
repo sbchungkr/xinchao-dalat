@@ -1226,14 +1226,27 @@ export async function registerRoutes(
         return JSON.parse(fs.readFileSync(filePath, "utf-8"));
       };
       
+      // Direct DB import using drizzle
+      const { db } = await import("./db");
+      const { categories, businessRegistrations, users, premiumGuides } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+      
       // Migrate categories
       const categoriesData = readJsonFile("categories.json");
       if (categoriesData && Array.isArray(categoriesData)) {
         for (const cat of categoriesData) {
           try {
-            const existing = await storage.getCategoryById(cat.id);
-            if (!existing) {
-              await storage.createCategory(cat);
+            const existing = await db.select().from(categories).where(eq(categories.id, cat.id)).limit(1);
+            if (existing.length === 0) {
+              await db.insert(categories).values({
+                id: cat.id,
+                name: cat.name,
+                nameKo: cat.nameKo,
+                icon: cat.icon,
+                sortOrder: cat.sortOrder || 0,
+                parentId: cat.parentId,
+                businessOrigin: cat.businessOrigin || "korean",
+              });
               results.success.push(`Category: ${cat.id}`);
             } else {
               results.skipped.push(`Category exists: ${cat.id}`);
@@ -1249,11 +1262,39 @@ export async function registerRoutes(
       if (businessData && Array.isArray(businessData)) {
         for (const biz of businessData) {
           try {
-            const existing = await storage.getBusinessRegistrationById(biz.id);
-            if (!existing) {
-              // Create new business with original ID
-              await storage.createBusinessRegistration({
-                ...biz,
+            const existing = await db.select().from(businessRegistrations).where(eq(businessRegistrations.id, biz.id)).limit(1);
+            if (existing.length === 0) {
+              await db.insert(businessRegistrations).values({
+                id: biz.id,
+                userId: biz.userId,
+                name: biz.name,
+                nameVi: biz.nameVi,
+                categoryId: biz.categoryId,
+                description: biz.description,
+                descriptionVi: biz.descriptionVi,
+                phone: biz.phone,
+                kakaoId: biz.kakaoId,
+                address: biz.address,
+                addressVi: biz.addressVi,
+                latitude: biz.latitude,
+                longitude: biz.longitude,
+                district: biz.district,
+                mainImage: biz.mainImage,
+                galleryImages: biz.galleryImages,
+                menuImages: biz.menuImages,
+                priceRange: biz.priceRange,
+                representativeMenu: biz.representativeMenu,
+                tags: biz.tags,
+                specialNote: biz.specialNote,
+                specialNoteVi: biz.specialNoteVi,
+                operatingHours: biz.operatingHours,
+                closedDays: biz.closedDays,
+                ownershipType: biz.ownershipType,
+                reservationRequired: biz.reservationRequired ?? false,
+                parkingAvailable: biz.parkingAvailable ?? false,
+                status: biz.status || "approved",
+                approvedAt: biz.approvedAt ? new Date(biz.approvedAt) : null,
+                rejectionReason: biz.rejectionReason,
                 createdAt: biz.createdAt ? new Date(biz.createdAt) : new Date(),
                 updatedAt: biz.updatedAt ? new Date(biz.updatedAt) : new Date(),
               });
@@ -1272,16 +1313,16 @@ export async function registerRoutes(
       if (usersData && Array.isArray(usersData)) {
         for (const user of usersData) {
           try {
-            const existing = await storage.getUser(user.id);
-            if (!existing) {
-              await storage.createUser({
+            const existing = await db.select().from(users).where(eq(users.id, user.id)).limit(1);
+            if (existing.length === 0) {
+              await db.insert(users).values({
                 id: user.id,
                 email: user.email,
                 name: user.name,
                 profileImageUrl: user.profileImageUrl,
-                role: user.role,
-                tier: user.tier,
-                provider: user.provider,
+                role: user.role || "general",
+                tier: user.tier || "free",
+                provider: user.provider || "google",
               });
               results.success.push(`User: ${user.email}`);
             } else {
@@ -1298,48 +1339,25 @@ export async function registerRoutes(
       if (guidesData && Array.isArray(guidesData)) {
         for (const guide of guidesData) {
           try {
-            await storage.createPremiumGuide(guide);
-            results.success.push(`Premium Guide: ${guide.title}`);
-          } catch (e: any) {
-            if (e.message?.includes("duplicate") || e.message?.includes("already exists")) {
+            const existing = await db.select().from(premiumGuides).where(eq(premiumGuides.id, guide.id)).limit(1);
+            if (existing.length === 0) {
+              await db.insert(premiumGuides).values({
+                id: guide.id,
+                title: guide.title,
+                subtitle: guide.subtitle,
+                description: guide.description,
+                category: guide.category,
+                icon: guide.icon,
+                coverImage: guide.coverImage,
+                sortOrder: guide.sortOrder || 0,
+                isPublished: guide.isPublished ?? true,
+              });
+              results.success.push(`Premium Guide: ${guide.title}`);
+            } else {
               results.skipped.push(`Premium Guide exists: ${guide.title}`);
-            } else {
-              results.errors.push(`Premium Guide ${guide.title}: ${e.message}`);
             }
-          }
-        }
-      }
-      
-      // Migrate premium sections
-      const sectionsData = readJsonFile("premium_sections.json");
-      if (sectionsData && Array.isArray(sectionsData)) {
-        for (const section of sectionsData) {
-          try {
-            await storage.createPremiumSection(section);
-            results.success.push(`Premium Section: ${section.title}`);
           } catch (e: any) {
-            if (e.message?.includes("duplicate") || e.message?.includes("already exists")) {
-              results.skipped.push(`Premium Section exists: ${section.title}`);
-            } else {
-              results.errors.push(`Premium Section ${section.title}: ${e.message}`);
-            }
-          }
-        }
-      }
-      
-      // Migrate premium items
-      const itemsData = readJsonFile("premium_items.json");
-      if (itemsData && Array.isArray(itemsData)) {
-        for (const item of itemsData) {
-          try {
-            await storage.createPremiumItem(item);
-            results.success.push(`Premium Item: ${item.name}`);
-          } catch (e: any) {
-            if (e.message?.includes("duplicate") || e.message?.includes("already exists")) {
-              results.skipped.push(`Premium Item exists: ${item.name}`);
-            } else {
-              results.errors.push(`Premium Item ${item.name}: ${e.message}`);
-            }
+            results.errors.push(`Premium Guide ${guide.title}: ${e.message}`);
           }
         }
       }
