@@ -334,6 +334,58 @@ export async function registerRoutes(
     }
   });
 
+  // Find ID by security question and answer (new flow - no nickname required)
+  app.post("/api/auth/find-id/by-question", async (req, res) => {
+    try {
+      const { securityQuestion, securityAnswer } = req.body;
+      
+      if (!securityQuestion || !securityAnswer) {
+        return res.status(400).json({ error: "보안 질문과 답변을 입력해주세요." });
+      }
+      
+      // Find all users with this security question
+      const users = await storage.getUsersBySecurityQuestion(securityQuestion);
+      
+      if (!users || users.length === 0) {
+        return res.status(404).json({ error: "일치하는 계정을 찾을 수 없습니다." });
+      }
+      
+      // Check each user's answer
+      let matchedUser = null;
+      for (const user of users) {
+        if (user.securityAnswer) {
+          const isAnswerCorrect = verifyPassword(securityAnswer.toLowerCase().trim(), user.securityAnswer);
+          if (isAnswerCorrect) {
+            if (matchedUser) {
+              // Multiple matches - ask for more info
+              return res.status(409).json({ 
+                error: "동일한 보안 질문과 답변을 가진 계정이 여러 개 있습니다. 관리자에게 문의해주세요." 
+              });
+            }
+            matchedUser = user;
+          }
+        }
+      }
+      
+      if (!matchedUser || !matchedUser.email) {
+        return res.status(401).json({ error: "보안 질문 답변이 일치하지 않습니다." });
+      }
+      
+      // Mask email: show first 2 chars and domain
+      const email = matchedUser.email;
+      const [localPart, domain] = email.split("@");
+      const maskedLocal = localPart.length > 2 
+        ? localPart.substring(0, 2) + "***" 
+        : localPart + "***";
+      const maskedEmail = `${maskedLocal}@${domain}`;
+      
+      res.json({ email: maskedEmail });
+    } catch (error) {
+      console.error("Find ID by question error:", error);
+      res.status(500).json({ error: "아이디 찾기 중 오류가 발생했습니다." });
+    }
+  });
+
   // Legacy find-id endpoint (for backward compatibility)
   app.post("/api/auth/find-id", async (req, res) => {
     try {

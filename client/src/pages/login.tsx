@@ -58,17 +58,14 @@ export default function Login() {
   const [securityQuestion, setSecurityQuestion] = useState("");
   const [securityAnswer, setSecurityAnswer] = useState("");
   
-  // Find ID states
-  const [findIdStep, setFindIdStep] = useState<1 | 2>(1);
-  const [foundSecurityQuestion, setFoundSecurityQuestion] = useState("");
-  const [foundUserId, setFoundUserId] = useState("");
+  // Find ID states (simplified - no longer need step tracking)
 
   const passwordValidation = validatePassword(password);
   
   // Fetch security questions list
   const { data: securityQuestionsData } = useQuery<{ questions: string[] }>({
     queryKey: ["/api/auth/security-questions"],
-    enabled: mode === "register",
+    enabled: mode === "register" || mode === "findId",
   });
 
   const { data: authUrls } = useQuery<AuthUrls>({
@@ -139,65 +136,27 @@ export default function Login() {
     },
   });
 
-  // Find ID - Legacy fallback for users without security questions
-  const findIdLegacyMutation = useMutation({
-    mutationFn: async (data: { displayName: string }) => {
-      const response = await apiRequest("POST", "/api/auth/find-id", data);
-      return response.json();
-    },
-    onSuccess: (data: { email?: string; requiresSecurityQuestion?: boolean; securityQuestion?: string; userId?: string }) => {
-      if (data.requiresSecurityQuestion && data.securityQuestion && data.userId) {
-        // User has security question, switch to step 2
-        setFoundSecurityQuestion(data.securityQuestion);
-        setFoundUserId(data.userId);
-        setFindIdStep(2);
-        setError(null);
-      } else if (data.email) {
-        // Legacy user without security question - show masked email directly
-        setSuccessMessage(`가입된 이메일: ${data.email}`);
-        setError(null);
-      }
-    },
-    onError: () => {
-      setError("해당 닉네임으로 등록된 계정을 찾을 수 없습니다.");
-    },
-  });
-
-  // Find ID Step 1: Get security question (with backward compatibility)
-  const findIdQuestionMutation = useMutation({
-    mutationFn: async (data: { displayName: string }) => {
-      const response = await apiRequest("POST", "/api/auth/find-id/question", data);
-      return response.json();
-    },
-    onSuccess: (data: { securityQuestion: string; userId: string }) => {
-      setFoundSecurityQuestion(data.securityQuestion);
-      setFoundUserId(data.userId);
-      setFindIdStep(2);
-      setError(null);
-    },
-    onError: (error: Error, variables: { displayName: string }) => {
-      const message = error.message;
-      if (message.includes("보안 질문이 설정되지 않은") || message.includes("404")) {
-        // Try legacy endpoint for users without security questions
-        findIdLegacyMutation.mutate({ displayName: variables.displayName });
-      } else {
-        setError("해당 닉네임으로 등록된 계정을 찾을 수 없습니다.");
-      }
-    },
-  });
-
-  // Find ID Step 2: Verify security answer
-  const findIdVerifyMutation = useMutation({
-    mutationFn: async (data: { userId: string; securityAnswer: string }) => {
-      const response = await apiRequest("POST", "/api/auth/find-id/verify", data);
+  // Find ID by security question and answer (new simplified flow)
+  const findIdByQuestionMutation = useMutation({
+    mutationFn: async (data: { securityQuestion: string; securityAnswer: string }) => {
+      const response = await apiRequest("POST", "/api/auth/find-id/by-question", data);
       return response.json();
     },
     onSuccess: (data: { email: string }) => {
       setSuccessMessage(`가입된 이메일: ${data.email}`);
       setError(null);
     },
-    onError: () => {
-      setError("보안 질문 답변이 일치하지 않습니다.");
+    onError: (error: Error) => {
+      const message = error.message;
+      if (message.includes("409")) {
+        setError("동일한 보안 질문과 답변을 가진 계정이 여러 개 있습니다. 관리자에게 문의해주세요.");
+      } else if (message.includes("401")) {
+        setError("보안 질문 답변이 일치하지 않습니다.");
+      } else if (message.includes("404")) {
+        setError("일치하는 계정을 찾을 수 없습니다.");
+      } else {
+        setError("아이디 찾기 중 오류가 발생했습니다.");
+      }
     },
   });
 
@@ -212,11 +171,11 @@ export default function Login() {
     }
 
     if (mode === "findId") {
-      if (findIdStep === 1) {
-        findIdQuestionMutation.mutate({ displayName });
-      } else {
-        findIdVerifyMutation.mutate({ userId: foundUserId, securityAnswer });
+      if (!securityQuestion || !securityAnswer) {
+        setError("보안 질문을 선택하고 답변을 입력해주세요.");
+        return;
       }
+      findIdByQuestionMutation.mutate({ securityQuestion, securityAnswer });
       return;
     }
     
@@ -241,7 +200,7 @@ export default function Login() {
     }
   };
 
-  const isSubmitting = loginMutation.isPending || registerMutation.isPending || forgotPasswordMutation.isPending || findIdQuestionMutation.isPending || findIdVerifyMutation.isPending || findIdLegacyMutation.isPending;
+  const isSubmitting = loginMutation.isPending || registerMutation.isPending || forgotPasswordMutation.isPending || findIdByQuestionMutation.isPending;
 
   const switchMode = (newMode: "login" | "register" | "forgot" | "findId") => {
     setMode(newMode);
@@ -253,9 +212,6 @@ export default function Login() {
     setShowPasswordRules(false);
     setSecurityQuestion("");
     setSecurityAnswer("");
-    setFindIdStep(1);
-    setFoundSecurityQuestion("");
-    setFoundUserId("");
   };
 
   useEffect(() => {
@@ -345,42 +301,37 @@ export default function Login() {
             <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-lg p-5">
               {/* Email Form - Now First */}
               <form onSubmit={handleEmailSubmit} className="space-y-2.5">
-                {mode === "findId" && findIdStep === 1 && (
-                  <div className="relative">
-                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
-                    <Input
-                      type="text"
-                      placeholder="가입 시 등록한 닉네임"
-                      value={displayName}
-                      onChange={(e) => setDisplayName(e.target.value)}
-                      required
-                      className="pl-10 h-11 rounded-xl"
-                      data-testid="input-displayname-find"
-                    />
-                  </div>
-                )}
-
-                {mode === "findId" && findIdStep === 2 && (
-                  <>
-                    <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl p-3 mb-2">
-                      <div className="flex items-center gap-2 mb-2">
-                        <ShieldQuestion className="w-5 h-5 text-[#666666] dark:text-[#AAAAAA]" />
-                        <span className="text-sm font-medium text-[#666666] dark:text-[#AAAAAA]">보안 질문</span>
+                {/* Find ID - Single step: Security question selection and answer */}
+                {mode === "findId" && (
+                  <div className="space-y-3">
+                    <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl p-3 space-y-2.5">
+                      <div className="flex items-center gap-2">
+                        <ShieldQuestion className="w-4 h-4 text-[#666666] dark:text-[#AAAAAA]" />
+                        <span className="text-xs font-medium text-[#666666] dark:text-[#AAAAAA]">회원가입 시 설정한 보안 질문 선택</span>
                       </div>
-                      <p className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{foundSecurityQuestion}</p>
-                    </div>
-                    <div className="relative">
+                      <Select value={securityQuestion} onValueChange={setSecurityQuestion}>
+                        <SelectTrigger className="h-10 rounded-lg" data-testid="select-security-question-find">
+                          <SelectValue placeholder="보안 질문 선택" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {securityQuestionsData?.questions.map((question, index) => (
+                            <SelectItem key={index} value={question}>
+                              {question}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                       <Input
                         type="text"
-                        placeholder="보안 질문 답변 입력"
+                        placeholder="보안 질문 답변"
                         value={securityAnswer}
                         onChange={(e) => setSecurityAnswer(e.target.value)}
                         required
-                        className="h-11 rounded-xl"
+                        className="h-10 rounded-lg"
                         data-testid="input-security-answer-find"
                       />
                     </div>
-                  </>
+                  </div>
                 )}
 
                 {mode !== "findId" && (
@@ -398,110 +349,111 @@ export default function Login() {
                   </div>
                 )}
                 
+                {/* Password field - Login and Register */}
                 {(mode === "login" || mode === "register") && (
-                  <>
-                    <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
-                      <Input
-                        type={showPassword ? "text" : "password"}
-                        placeholder={mode === "register" ? "비밀번호 (10자 이상)" : "비밀번호"}
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        onFocus={() => mode === "register" && setShowPasswordRules(true)}
-                        required
-                        className="pl-10 pr-10 h-11 rounded-xl"
-                        data-testid="input-password"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#999999] hover:text-[#666666]"
-                        data-testid="button-toggle-password"
-                      >
-                        {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                      </button>
-                    </div>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
+                    <Input
+                      type={showPassword ? "text" : "password"}
+                      placeholder={mode === "register" ? "비밀번호 (10자 이상)" : "비밀번호"}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      onFocus={() => mode === "register" && setShowPasswordRules(true)}
+                      required
+                      className="pl-10 pr-10 h-11 rounded-xl"
+                      data-testid="input-password"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#999999] hover:text-[#666666]"
+                      data-testid="button-toggle-password"
+                    >
+                      {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    </button>
+                  </div>
+                )}
 
-                    {/* Password Rules (only for register mode) */}
-                    {mode === "register" && showPasswordRules && password.length > 0 && (
-                      <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl p-3 space-y-1.5">
-                        <p className="text-xs font-medium text-[#666666] dark:text-[#AAAAAA] mb-2">비밀번호 조건:</p>
-                        <div className="flex items-center gap-2">
-                          {passwordValidation.rules.minLength ? (
-                            <CheckCircle2 className="w-4 h-4 text-green-500" />
-                          ) : (
-                            <XCircle className="w-4 h-4 text-red-400" />
-                          )}
-                          <span className={`text-xs ${passwordValidation.rules.minLength ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
-                            10자 이상
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          {passwordValidation.rules.hasLetter ? (
-                            <CheckCircle2 className="w-4 h-4 text-green-500" />
-                          ) : (
-                            <XCircle className="w-4 h-4 text-red-400" />
-                          )}
-                          <span className={`text-xs ${passwordValidation.rules.hasLetter ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
-                            영문자 포함
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          {passwordValidation.rules.hasNumber ? (
-                            <CheckCircle2 className="w-4 h-4 text-green-500" />
-                          ) : (
-                            <XCircle className="w-4 h-4 text-red-400" />
-                          )}
-                          <span className={`text-xs ${passwordValidation.rules.hasNumber ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
-                            숫자 포함
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          {passwordValidation.rules.hasSpecial ? (
-                            <CheckCircle2 className="w-4 h-4 text-green-500" />
-                          ) : (
-                            <XCircle className="w-4 h-4 text-red-400" />
-                          )}
-                          <span className={`text-xs ${passwordValidation.rules.hasSpecial ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
-                            특수문자 포함 (!@#$%^&* 등)
-                          </span>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Security Question for Registration */}
-                    <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl p-3 space-y-2.5">
-                      <div className="flex items-center gap-2">
-                        <ShieldQuestion className="w-4 h-4 text-[#666666] dark:text-[#AAAAAA]" />
-                        <span className="text-xs font-medium text-[#666666] dark:text-[#AAAAAA]">보안 질문 (아이디 찾기용)</span>
-                      </div>
-                      <Select value={securityQuestion} onValueChange={setSecurityQuestion}>
-                        <SelectTrigger className="h-10 rounded-lg" data-testid="select-security-question">
-                          <SelectValue placeholder="보안 질문 선택" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {securityQuestionsData?.questions.map((question, index) => (
-                            <SelectItem key={index} value={question}>
-                              {question}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <Input
-                        type="text"
-                        placeholder="보안 질문 답변"
-                        value={securityAnswer}
-                        onChange={(e) => setSecurityAnswer(e.target.value)}
-                        className="h-10 rounded-lg"
-                        data-testid="input-security-answer"
-                      />
+                {/* Password Rules - Only for register mode */}
+                {mode === "register" && showPasswordRules && password.length > 0 && (
+                  <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl p-3 space-y-1.5">
+                    <p className="text-xs font-medium text-[#666666] dark:text-[#AAAAAA] mb-2">비밀번호 조건:</p>
+                    <div className="flex items-center gap-2">
+                      {passwordValidation.rules.minLength ? (
+                        <CheckCircle2 className="w-4 h-4 text-green-500" />
+                      ) : (
+                        <XCircle className="w-4 h-4 text-red-400" />
+                      )}
+                      <span className={`text-xs ${passwordValidation.rules.minLength ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
+                        10자 이상
+                      </span>
                     </div>
-                  </>
+                    <div className="flex items-center gap-2">
+                      {passwordValidation.rules.hasLetter ? (
+                        <CheckCircle2 className="w-4 h-4 text-green-500" />
+                      ) : (
+                        <XCircle className="w-4 h-4 text-red-400" />
+                      )}
+                      <span className={`text-xs ${passwordValidation.rules.hasLetter ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
+                        영문자 포함
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {passwordValidation.rules.hasNumber ? (
+                        <CheckCircle2 className="w-4 h-4 text-green-500" />
+                      ) : (
+                        <XCircle className="w-4 h-4 text-red-400" />
+                      )}
+                      <span className={`text-xs ${passwordValidation.rules.hasNumber ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
+                        숫자 포함
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {passwordValidation.rules.hasSpecial ? (
+                        <CheckCircle2 className="w-4 h-4 text-green-500" />
+                      ) : (
+                        <XCircle className="w-4 h-4 text-red-400" />
+                      )}
+                      <span className={`text-xs ${passwordValidation.rules.hasSpecial ? "text-green-600 dark:text-green-400" : "text-[#666666] dark:text-[#AAAAAA]"}`}>
+                        특수문자 포함 (!@#$%^&* 등)
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Security Question - Only for register mode */}
+                {mode === "register" && (
+                  <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl p-3 space-y-2.5">
+                    <div className="flex items-center gap-2">
+                      <ShieldQuestion className="w-4 h-4 text-[#666666] dark:text-[#AAAAAA]" />
+                      <span className="text-xs font-medium text-[#666666] dark:text-[#AAAAAA]">보안 질문 (아이디 찾기용)</span>
+                    </div>
+                    <Select value={securityQuestion} onValueChange={setSecurityQuestion}>
+                      <SelectTrigger className="h-10 rounded-lg" data-testid="select-security-question">
+                        <SelectValue placeholder="보안 질문 선택" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {securityQuestionsData?.questions.map((question, index) => (
+                          <SelectItem key={index} value={question}>
+                            {question}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <Input
+                      type="text"
+                      placeholder="보안 질문 답변"
+                      value={securityAnswer}
+                      onChange={(e) => setSecurityAnswer(e.target.value)}
+                      className="h-10 rounded-lg"
+                      data-testid="input-security-answer"
+                    />
+                  </div>
                 )}
                 
                 <Button
                   type="submit"
-                  disabled={isSubmitting || (mode === "register" && !passwordValidation.isValid && password.length > 0) || (mode === "register" && (!securityQuestion || !securityAnswer))}
+                  disabled={isSubmitting || (mode === "register" && !passwordValidation.isValid && password.length > 0) || (mode === "register" && (!securityQuestion || !securityAnswer)) || (mode === "findId" && (!securityQuestion || !securityAnswer))}
                   className="w-full h-12 rounded-xl font-bold text-lg border-0 shadow-none"
                   style={{ backgroundColor: primaryColor }}
                   data-testid="button-email-submit"
@@ -513,7 +465,7 @@ export default function Login() {
                   ) : mode === "forgot" ? (
                     "비밀번호 재설정 링크 발송"
                   ) : mode === "findId" ? (
-                    findIdStep === 1 ? "보안 질문 확인" : "아이디 확인"
+                    "아이디 찾기"
                   ) : (
                     "로그인"
                   )}

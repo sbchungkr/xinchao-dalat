@@ -53,6 +53,11 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
+  async getUsersBySecurityQuestion(securityQuestion: string): Promise<User[]> {
+    const matchedUsers = await db.select().from(users).where(eq(users.securityQuestion, securityQuestion));
+    return matchedUsers;
+  }
+
   async getUserByProviderId(providerType: string, providerId: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(
       and(eq(users.providerType, providerType), eq(users.providerId, providerId))
