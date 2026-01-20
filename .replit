@@ -48,3 +48,6 @@ defaultBucketID = "replit-objstore-57414f5f-4caf-46a0-b812-8cb809368f4e"
 
 [userenv.production]
 APP_URL = "https://xinchao.co.kr"
+
+[userenv.shared]
+FROM_EMAIL = "admin@xinchao.co.kr"

@@ -2,8 +2,9 @@ import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const FROM_EMAIL = process.env.FROM_EMAIL || 'onboarding@resend.dev';
+const FROM_EMAIL = process.env.FROM_EMAIL || 'admin@xinchao.co.kr';
 const APP_NAME = 'Smart Tour Guide-DN';
+const REPLY_NOTE = '(발신전용) 이 이메일은 발신 전용입니다. 회신하지 마세요.';
 
 export async function sendPasswordResetEmail(
   to: string,
@@ -53,8 +54,8 @@ export async function sendPasswordResetEmail(
               </div>
             </div>
             <div class="footer">
+              <p>${REPLY_NOTE}</p>
               <p>이 이메일은 ${APP_NAME}에서 자동으로 발송되었습니다.</p>
-              <p>문의사항이 있으시면 관리자에게 연락해주세요.</p>
             </div>
           </div>
         </body>
@@ -115,6 +116,7 @@ export async function sendWelcomeEmail(
               <p>즐거운 여행 되세요!</p>
             </div>
             <div class="footer">
+              <p>${REPLY_NOTE}</p>
               <p>이 이메일은 ${APP_NAME}에서 자동으로 발송되었습니다.</p>
             </div>
           </div>
@@ -174,6 +176,7 @@ export async function sendPasswordSetNotification(
               </div>
             </div>
             <div class="footer">
+              <p>${REPLY_NOTE}</p>
               <p>이 이메일은 ${APP_NAME}에서 자동으로 발송되었습니다.</p>
             </div>
           </div>
