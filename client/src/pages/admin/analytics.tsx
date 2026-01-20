@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AdminLayout from "./admin-layout";
+import { useAuth } from "@/hooks/use-auth";
 import { 
   BarChart3,
   Users,
@@ -13,7 +14,8 @@ import {
   Globe,
   Star,
   Calendar,
-  Download
+  Download,
+  User
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -192,6 +194,27 @@ function StatCard({
 
 export default function AnalyticsPage() {
   const [dateRange, setDateRange] = useState("7d");
+  const { user } = useAuth();
+
+  // Map user country value to display name
+  const getUserCountryDisplayName = (country: string | null | undefined): string | null => {
+    if (!country) return null;
+    const countryMap: Record<string, string> = {
+      "korea": "한국",
+      "kr": "한국",
+      "south korea": "한국",
+      "vietnam": "베트남",
+      "vn": "베트남",
+      "japan": "일본",
+      "jp": "일본",
+      "usa": "미국",
+      "us": "미국",
+      "united states": "미국",
+    };
+    return countryMap[country.toLowerCase()] || country;
+  };
+
+  const userCountry = getUserCountryDisplayName(user?.country);
 
   return (
     <AdminLayout>
@@ -459,27 +482,41 @@ export default function AnalyticsPage() {
           <Card className="p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
             <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white mb-4">국가별 방문자</h3>
             <div className="space-y-3">
-              {mockCountryData.map((country) => (
-                <div key={country.country} className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#F1F5F9] dark:bg-[#334155] flex items-center justify-center">
-                    <Globe className="w-4 h-4 text-[#64748B]" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-[#0F172A] dark:text-white">{country.country}</span>
-                      <span className="text-sm text-[#64748B]">
-                        {country.visitors.toLocaleString()}명 ({country.percentage}%)
-                      </span>
+              {mockCountryData.map((country) => {
+                const isUserCountry = userCountry === country.country;
+                return (
+                  <div key={country.country} className="flex items-center gap-3">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center ${isUserCountry ? 'bg-[#1E3A5F]' : 'bg-[#F1F5F9] dark:bg-[#334155]'}`}>
+                      {isUserCountry ? (
+                        <User className="w-4 h-4 text-white" />
+                      ) : (
+                        <Globe className="w-4 h-4 text-[#64748B]" />
+                      )}
                     </div>
-                    <div className="mt-1 h-1.5 bg-[#E2E8F0] dark:bg-[#334155] rounded-full overflow-hidden">
-                      <div 
-                        className="h-full bg-[#1E3A5F] rounded-full"
-                        style={{ width: `${country.percentage}%` }}
-                      />
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-medium text-[#0F172A] dark:text-white">{country.country}</span>
+                          {isUserCountry && (
+                            <Badge className="bg-[#1E3A5F] text-white text-[10px] px-1.5 py-0">
+                              내 위치
+                            </Badge>
+                          )}
+                        </div>
+                        <span className="text-sm text-[#64748B]">
+                          {country.visitors.toLocaleString()}명 ({country.percentage}%)
+                        </span>
+                      </div>
+                      <div className="mt-1 h-1.5 bg-[#E2E8F0] dark:bg-[#334155] rounded-full overflow-hidden">
+                        <div 
+                          className={`h-full rounded-full ${isUserCountry ? 'bg-[#1E3A5F]' : 'bg-[#1E3A5F]'}`}
+                          style={{ width: `${country.percentage}%` }}
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </Card>
         </div>
