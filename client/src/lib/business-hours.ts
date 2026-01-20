@@ -33,9 +33,22 @@ export interface BusinessStatusResult {
 // Cache for parsed business hours
 const parseCache = new Map<string, ParsedBusinessHours>();
 
-// Parse time string like "09:00" to minutes from midnight
+// Parse time string like "09:00" or "오전 09:00" or "오후 08:00" to minutes from midnight
 // Supports 24:00 as end of day (equivalent to midnight next day = 1440 minutes)
 function parseTime(timeStr: string): number | null {
+  // Check for 오전/오후 format first
+  const ampmMatch = timeStr.match(/(오전|오후)\s*(\d{1,2}):(\d{2})/);
+  if (ampmMatch) {
+    const isPM = ampmMatch[1] === '오후';
+    let hours = parseInt(ampmMatch[2], 10);
+    const minutes = parseInt(ampmMatch[3], 10);
+    // Convert to 24-hour format
+    if (isPM && hours !== 12) hours += 12;
+    if (!isPM && hours === 12) hours = 0;
+    if (hours < 0 || hours > 24 || minutes < 0 || minutes > 59) return null;
+    return hours * 60 + minutes;
+  }
+  
   const match = timeStr.match(/(\d{1,2}):(\d{2})/);
   if (!match) return null;
   const hours = parseInt(match[1], 10);
@@ -59,13 +72,32 @@ function is24Hours(str: string): boolean {
   return false;
 }
 
-// Parse time range like "09:00-18:00" or "09:00~18:00"
+// Parse time range like "09:00-18:00", "09:00~18:00", or "오전 09:00 ~ 오후 08:00"
 function parseTimeRange(str: string): ParsedTimeRange | null {
   if (!str) return null;
   // Check for 24-hour operation first
   if (is24Hours(str)) {
     return { start: 0, end: 1440 }; // 00:00 to 24:00
   }
+  
+  // Check for 오전/오후 format: "오전 09:00 ~ 오후 08:00" or "오전 09:00 - 오후 08:00"
+  const ampmMatch = str.match(/(오전\s*\d{1,2}:\d{2})\s*[-~]\s*(오후\s*\d{1,2}:\d{2}|오전\s*\d{1,2}:\d{2})/);
+  if (ampmMatch) {
+    const start = parseTime(ampmMatch[1]);
+    const end = parseTime(ampmMatch[2]);
+    if (start === null || end === null) return null;
+    return { start, end };
+  }
+  
+  // Also handle "오후 ~ 오후" format
+  const ampmMatch2 = str.match(/(오후\s*\d{1,2}:\d{2})\s*[-~]\s*(오후\s*\d{1,2}:\d{2}|오전\s*\d{1,2}:\d{2})/);
+  if (ampmMatch2) {
+    const start = parseTime(ampmMatch2[1]);
+    const end = parseTime(ampmMatch2[2]);
+    if (start === null || end === null) return null;
+    return { start, end };
+  }
+  
   const match = str.match(/(\d{1,2}:\d{2})\s*[-~]\s*(\d{1,2}:\d{2})/);
   if (!match) return null;
   const start = parseTime(match[1]);
