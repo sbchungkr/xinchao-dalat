@@ -121,3 +121,28 @@ npm run dev
 ### 프로덕션 DB 비밀번호 문제
 - 개발 DB에서 프로덕션 DB로 데이터 이관 시 password 필드가 이관되지 않음
 - 해결책: 관리자 패널에서 사용자별로 비밀번호 수동 설정
+
+## 데이터베이스 마이그레이션
+
+### 마이그레이션 시스템
+- **마이그레이션 파일 위치**: `migrations/` 폴더
+- **인덱스 마이그레이션**: `migrations/0001_add_indexes.sql`
+- **마이그레이션 러너**: `server/migrate.ts`
+
+### 프로덕션 배포 시 자동 마이그레이션
+- 프로덕션 환경(NODE_ENV=production)에서 서버 시작 시 자동으로 인덱스 마이그레이션 실행
+- `server/index.ts`에서 `runMigrations()` 호출
+- `CREATE INDEX IF NOT EXISTS` 사용으로 중복 실행 시에도 안전
+
+### 인덱스 최적화 (40개 이상)
+추가된 인덱스 목록:
+- **sessions**: user_id, expires_at, (user_id, expires_at)
+- **analytics_events**: user_id, place_id, created_at, event_type + 복합 인덱스
+- **place_stats**: place_id, date, (place_id, date)
+- **business_registrations**: user_id, status, category_id, business_origin, created_at + 복합 인덱스
+- **premium_guides**: guide_type, is_active, category_id, (guide_type, is_active)
+- **coupon_usages**: user_id, place_id, (user_id, place_id)
+- **subscriptions**: user_id, status, (user_id, status)
+- **payments**: user_id, status, created_at
+- **business_inquiries**: user_id, status, created_at
+- **categories**: parent_id, business_origin, level
