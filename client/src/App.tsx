@@ -1,12 +1,13 @@
 import { Switch, Route, Router, useLocation } from "wouter";
 import { useEffect, lazy, Suspense } from "react";
 import { queryClient } from "./lib/queryClient";
-import { QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { AdminGuard } from "@/components/admin-guard";
+import { PasswordChangeModal } from "@/components/password-change-modal";
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -168,6 +169,17 @@ function Routes() {
   );
 }
 
+function PasswordChangeChecker() {
+  const { data: user } = useQuery({
+    queryKey: ["/api/auth/me"],
+    retry: false,
+  });
+  
+  if (!user) return null;
+  
+  return <PasswordChangeModal />;
+}
+
 function AppContent() {
   const [location] = useLocation();
   const isAdminPage = location.startsWith('/admin');
@@ -177,6 +189,7 @@ function AppContent() {
       <ScrollToTop />
       <Routes />
       {!isAdminPage && <BottomTabNav />}
+      <PasswordChangeChecker />
     </div>
   );
 }

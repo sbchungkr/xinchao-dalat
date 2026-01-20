@@ -10,7 +10,10 @@ import {
   Calendar,
   ChevronLeft,
   ChevronRight,
-  Pencil
+  Pencil,
+  Key,
+  Eye,
+  EyeOff
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -114,6 +117,9 @@ export default function AdminUsers() {
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [editRole, setEditRole] = useState("");
   const [editTier, setEditTier] = useState("");
+  const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const { data, isLoading } = useQuery<UsersResponse>({
     queryKey: ["/api/admin/users", { search, role: roleFilter, tier: tierFilter, plan: planFilter, page }],
@@ -196,6 +202,49 @@ export default function AdminUsers() {
       toast({ title: "상태 변경 실패", description: "다시 시도해주세요.", variant: "destructive" });
     },
   });
+
+  const setPasswordMutation = useMutation({
+    mutationFn: async ({ userId, password }: { userId: string; password: string }) => {
+      const response = await fetch(`/api/admin/users/${userId}/set-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ password }),
+      });
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.error || "Failed to set password");
+      }
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({ title: "비밀번호가 성공적으로 설정되었습니다." });
+      setPasswordDialogOpen(false);
+      setNewPassword("");
+      setSelectedUser(null);
+    },
+    onError: (error: Error) => {
+      toast({ title: "비밀번호 설정 실패", description: error.message, variant: "destructive" });
+    },
+  });
+
+  const handleSetPassword = (user: User) => {
+    setSelectedUser(user);
+    setNewPassword("");
+    setPasswordDialogOpen(true);
+  };
+
+  const handleSavePassword = () => {
+    if (!selectedUser || !newPassword) return;
+    if (newPassword.length < 8) {
+      toast({ title: "비밀번호는 최소 8자 이상이어야 합니다.", variant: "destructive" });
+      return;
+    }
+    setPasswordMutation.mutate({
+      userId: selectedUser.id,
+      password: newPassword,
+    });
+  };
 
   const handleEditUser = (user: User) => {
     setSelectedUser(user);
@@ -367,6 +416,16 @@ export default function AdminUsers() {
                                 <Pencil className="w-3 h-3 mr-0.5" />
                                 수정
                               </Button>
+                              <Button 
+                                variant="outline" 
+                                size="sm"
+                                className="h-6 px-1.5 text-xs"
+                                onClick={() => handleSetPassword(user)}
+                                data-testid={`button-set-password-${user.id}`}
+                              >
+                                <Key className="w-3 h-3 mr-0.5" />
+                                비번
+                              </Button>
                               <Switch 
                                 checked={user.status !== "inactive"}
                                 onCheckedChange={(checked) => {
@@ -475,6 +534,56 @@ export default function AdminUsers() {
                 data-testid="button-save-user"
               >
                 {updateUserMutation.isPending ? "저장 중..." : "저장"}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen}>
+          <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle>비밀번호 설정</DialogTitle>
+              <DialogDescription>
+                {selectedUser?.displayName || selectedUser?.email}의 새 비밀번호를 설정합니다.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-[#0F172A] dark:text-white">새 비밀번호</label>
+                <div className="relative">
+                  <Input
+                    type={showPassword ? "text" : "password"}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="최소 8자 이상"
+                    className="pr-10"
+                    data-testid="input-new-password"
+                  />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="absolute right-0 top-0 h-full px-3"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </Button>
+                </div>
+                <p className="text-xs text-[#64748B]">
+                  비밀번호는 최소 8자 이상, 영문/숫자/특수문자를 포함해야 합니다.
+                </p>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setPasswordDialogOpen(false)}>
+                취소
+              </Button>
+              <Button 
+                onClick={handleSavePassword} 
+                disabled={setPasswordMutation.isPending || newPassword.length < 8}
+                data-testid="button-save-password"
+              >
+                {setPasswordMutation.isPending ? "설정 중..." : "비밀번호 설정"}
               </Button>
             </DialogFooter>
           </DialogContent>
