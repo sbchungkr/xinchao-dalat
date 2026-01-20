@@ -1109,12 +1109,12 @@ export default function MyList() {
                           <div className="flex items-start justify-between gap-1">
                             <div className="flex-1 min-w-0">
                               {item.type !== 'custom' && (
-                                <h3 className="font-medium text-xs text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
+                                <h3 className={`font-medium text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 ${item.type === 'tip' ? 'text-sm' : 'text-xs'}`}>
                                   {displayName}
                                 </h3>
                               )}
                               {item.category && !isRestaurantType && !isPremiumCommunity && (
-                                <Badge variant="secondary" className="text-[9px] mt-1">
+                                <Badge variant="secondary" className={`mt-1 ${item.type === 'tip' ? 'text-[10px]' : 'text-[9px]'}`}>
                                   {translateCategory(item.category)}
                                 </Badge>
                               )}
