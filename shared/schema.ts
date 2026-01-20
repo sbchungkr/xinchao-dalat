@@ -37,11 +37,33 @@ export const users = pgTable("users", {
   subscriptionPlan: text("subscription_plan"), // 30day, 6month, 1year, lifetime
   subscriptionExpiresAt: timestamp("subscription_expires_at"),
   
+  // Password management
+  passwordLastChangedAt: timestamp("password_last_changed_at"),
+  passwordChangeRemindedAt: timestamp("password_change_reminded_at"),
+  
   // Tracking
   lastLoginAt: timestamp("last_login_at"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
+
+// Password Reset Tokens Table
+export const passwordResetTokens = pgTable("password_reset_tokens", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  token: text("token").notNull().unique(),
+  expiresAt: timestamp("expires_at").notNull(),
+  used: boolean("used").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertPasswordResetTokenSchema = createInsertSchema(passwordResetTokens).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertPasswordResetToken = z.infer<typeof insertPasswordResetTokenSchema>;
+export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;
 
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
