@@ -1257,6 +1257,45 @@ export async function registerRoutes(
         }
       }
       
+      // Migrate users FIRST (before businesses)
+      const usersData = readJsonFile("users.json");
+      let defaultAdminId: string | null = null;
+      if (usersData && Array.isArray(usersData)) {
+        for (const user of usersData) {
+          try {
+            const existing = await db.select().from(users).where(eq(users.id, user.id)).limit(1);
+            if (existing.length === 0) {
+              await db.insert(users).values({
+                id: user.id,
+                email: user.email,
+                name: user.name,
+                profileImageUrl: user.profileImageUrl,
+                role: user.role || "general",
+                tier: user.tier || "free",
+                provider: user.provider || "google",
+              });
+              results.success.push(`User: ${user.email}`);
+            } else {
+              results.skipped.push(`User exists: ${user.email}`);
+            }
+            // Find an admin user to use as default
+            if (user.role === "admin" && !defaultAdminId) {
+              defaultAdminId = user.id;
+            }
+          } catch (e: any) {
+            results.errors.push(`User ${user.email}: ${e.message}`);
+          }
+        }
+      }
+      
+      // If no admin found, get the first admin from DB
+      if (!defaultAdminId) {
+        const admins = await db.select().from(users).where(eq(users.role, "admin")).limit(1);
+        if (admins.length > 0) {
+          defaultAdminId = admins[0].id;
+        }
+      }
+      
       // Migrate business registrations
       const businessData = readJsonFile("business_registrations.json");
       if (businessData && Array.isArray(businessData)) {
@@ -1264,9 +1303,15 @@ export async function registerRoutes(
           try {
             const existing = await db.select().from(businessRegistrations).where(eq(businessRegistrations.id, biz.id)).limit(1);
             if (existing.length === 0) {
+              // Use defaultAdminId if userId is null
+              const userId = biz.userId || defaultAdminId;
+              if (!userId) {
+                results.errors.push(`Business ${biz.name}: No valid userId and no admin user found`);
+                continue;
+              }
               await db.insert(businessRegistrations).values({
                 id: biz.id,
-                userId: biz.userId,
+                userId: userId,
                 name: biz.name,
                 nameVi: biz.nameVi,
                 categoryId: biz.categoryId,
@@ -1304,32 +1349,6 @@ export async function registerRoutes(
             }
           } catch (e: any) {
             results.errors.push(`Business ${biz.name}: ${e.message}`);
-          }
-        }
-      }
-      
-      // Migrate users (admin accounts)
-      const usersData = readJsonFile("users.json");
-      if (usersData && Array.isArray(usersData)) {
-        for (const user of usersData) {
-          try {
-            const existing = await db.select().from(users).where(eq(users.id, user.id)).limit(1);
-            if (existing.length === 0) {
-              await db.insert(users).values({
-                id: user.id,
-                email: user.email,
-                name: user.name,
-                profileImageUrl: user.profileImageUrl,
-                role: user.role || "general",
-                tier: user.tier || "free",
-                provider: user.provider || "google",
-              });
-              results.success.push(`User: ${user.email}`);
-            } else {
-              results.skipped.push(`User exists: ${user.email}`);
-            }
-          } catch (e: any) {
-            results.errors.push(`User ${user.email}: ${e.message}`);
           }
         }
       }
