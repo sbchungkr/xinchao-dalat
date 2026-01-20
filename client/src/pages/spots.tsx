@@ -115,7 +115,7 @@ export default function Spots() {
               className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden block hover-elevate active-elevate-2"
               data-testid={`card-spot-${spot.id}`}
             >
-              <div className="relative h-28">
+              <div className="relative h-20">
                 <img
                   src={getSpotImage(spot.id)}
                   alt={spot.name}
