@@ -1369,19 +1369,23 @@ export async function registerRoutes(
                 name: biz.name,
                 nameVi: biz.name_vi,
                 categoryId: categoryId,
+                subcategoryId: biz.subcategory_id || null,
                 businessOrigin: businessOrigin,
                 description: biz.description,
                 descriptionVi: biz.description_vi,
                 phone: biz.phone,
                 kakaoId: biz.kakao_url,
+                website: biz.website,
                 address: biz.address,
                 addressVi: biz.address_vi,
+                mapUrl: biz.map_url,
                 latitude: lat ? String(lat) : null,
                 longitude: lng ? String(lng) : null,
                 district: biz.district,
                 mainImage: biz.main_image,
                 galleryImages: biz.gallery_images,
                 menuImages: biz.menu_images,
+                menuTitle: biz.menu_title,
                 priceRange: biz.price_range,
                 representativeMenu: biz.menu_items,
                 tags: biz.services,
@@ -1392,26 +1396,66 @@ export async function registerRoutes(
                 ownershipType: biz.ownership_type,
                 reservationRequired: biz.reservation_required ?? false,
                 parkingAvailable: biz.parking_available ?? false,
+                isFeatured: biz.is_featured ?? false,
+                isPremium: biz.is_premium ?? false,
+                viewCount: biz.view_count || 0,
                 status: biz.status || "approved",
                 approvedAt: biz.approved_at ? new Date(biz.approved_at) : null,
                 rejectionReason: biz.rejection_reason,
                 createdAt: biz.created_at ? new Date(biz.created_at) : new Date(),
                 updatedAt: biz.updated_at ? new Date(biz.updated_at) : new Date(),
               });
-              results.success.push(`Business: ${biz.name}`);
+              results.success.push(`Business: ${biz.name} (sub: ${biz.subcategory_id})`);
             } else {
-              // Update categoryId and businessOrigin for existing business
+              // Parse lat/lng for update too
+              let lat = null, lng = null;
+              try {
+                if (biz.latitude) lat = parseFloat(String(biz.latitude));
+                if (biz.longitude) lng = parseFloat(String(biz.longitude));
+                if (isNaN(lat as number)) lat = null;
+                if (isNaN(lng as number)) lng = null;
+              } catch (e) {}
+              
+              // Update ALL fields for existing business
               await db.update(businessRegistrations)
                 .set({ 
                   businessOrigin: businessOrigin,
                   categoryId: categoryId,
+                  subcategoryId: biz.subcategory_id || null,
                   name: biz.name || existing[0].name,
-                  description: biz.description || existing[0].description,
-                  address: biz.address || existing[0].address,
-                  phone: biz.phone || existing[0].phone,
+                  nameVi: biz.name_vi,
+                  description: biz.description,
+                  descriptionVi: biz.description_vi,
+                  phone: biz.phone,
+                  kakaoId: biz.kakao_url,
+                  website: biz.website,
+                  address: biz.address,
+                  addressVi: biz.address_vi,
+                  mapUrl: biz.map_url,
+                  latitude: lat ? String(lat) : null,
+                  longitude: lng ? String(lng) : null,
+                  district: biz.district,
+                  mainImage: biz.main_image,
+                  galleryImages: biz.gallery_images,
+                  menuImages: biz.menu_images,
+                  menuTitle: biz.menu_title,
+                  priceRange: biz.price_range,
+                  representativeMenu: biz.menu_items,
+                  tags: biz.services,
+                  specialNote: biz.special_note,
+                  specialNoteVi: biz.special_note_vi,
+                  operatingHours: biz.business_hours,
+                  closedDays: biz.closed_days,
+                  ownershipType: biz.ownership_type,
+                  reservationRequired: biz.reservation_required ?? false,
+                  parkingAvailable: biz.parking_available ?? false,
+                  isFeatured: biz.is_featured ?? false,
+                  isPremium: biz.is_premium ?? false,
+                  viewCount: biz.view_count || 0,
+                  updatedAt: new Date(),
                 })
                 .where(eq(businessRegistrations.id, biz.id));
-              results.skipped.push(`Business updated: ${biz.name} -> category: ${categoryId}`);
+              results.skipped.push(`Business updated: ${biz.name} -> cat: ${categoryId}, sub: ${biz.subcategory_id}`);
             }
           } catch (e: any) {
             results.errors.push(`Business ${biz.name}: ${e.message}`);
