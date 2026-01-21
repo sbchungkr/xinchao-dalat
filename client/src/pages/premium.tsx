@@ -339,7 +339,7 @@ export default function Premium() {
       />
 
       <div className="px-4 py-3 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] overflow-x-auto">
-        <div className="flex flex-wrap gap-2 lg:flex-nowrap lg:overflow-x-auto">
+        <div className="flex flex-wrap gap-2 max-h-[76px] overflow-x-auto">
           {premiumData.sectionFilters.map((filter) => {
             const Icon = getIcon(filter.icon);
             const isSelected = selectedFilter === filter.id;
@@ -383,25 +383,18 @@ export default function Premium() {
                     href={article.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 px-4 py-3 hover:bg-muted/50 transition-colors"
+                    className="block px-4 py-3 hover:bg-muted/50 transition-colors"
                     data-testid={`news-article-${article.rank}`}
                   >
-                    <div 
-                      className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm text-white"
-                      style={{ backgroundColor: article.rank <= 3 ? primaryColor : "#999" }}
-                    >
-                      {article.rank}
-                    </div>
-                    <span className="flex-1 text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-2">
+                    <span className="text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-2">
                       {article.title}
                     </span>
-                    <ExternalLink className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                   </a>
                 ))}
               </div>
               <div className="px-4 py-2 bg-muted/30 border-t">
                 <p className="text-xs text-muted-foreground text-center">
-                  출처: insidevina.com | 매일 자동 업데이트
+                  출처: insidevina.com
                 </p>
               </div>
             </Card>
