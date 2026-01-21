@@ -201,16 +201,15 @@ export default function BusinessReservations() {
                       <User className="w-4 h-4" style={{ color: primaryColor }} />
                       <span className="font-medium">{reservation.customerName}</span>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <Calendar className="w-4 h-4" style={{ color: primaryColor }} />
                       <span>{formatDate(reservation.reservationDate)}</span>
                       <span className="text-muted-foreground">|</span>
                       <span>{reservation.reservationTime}</span>
+                      <span className="text-muted-foreground">|</span>
+                      <span>{reservation.partySize}명</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Users className="w-4 h-4" style={{ color: primaryColor }} />
-                      <span>{reservation.partySize}명</span>
-                      <span className="text-muted-foreground">|</span>
                       <Phone className="w-4 h-4" style={{ color: primaryColor }} />
                       <a href={`tel:${reservation.customerPhone}`} className="text-blue-600">
                         {reservation.customerPhone}
@@ -230,7 +229,7 @@ export default function BusinessReservations() {
                     <div className="flex gap-2 mt-4 pt-4 border-t border-border">
                       <Button
                         variant="outline"
-                        className="flex-1"
+                        className="flex-1 border-0 bg-gray-100 dark:bg-gray-800"
                         onClick={() => handleAction(reservation, "cancel")}
                         data-testid={`button-cancel-${reservation.id}`}
                       >
@@ -238,7 +237,7 @@ export default function BusinessReservations() {
                         거절
                       </Button>
                       <Button
-                        className="flex-1"
+                        className="flex-1 border-0"
                         style={{ backgroundColor: primaryColor }}
                         onClick={() => handleAction(reservation, "confirm")}
                         data-testid={`button-confirm-${reservation.id}`}
@@ -253,14 +252,14 @@ export default function BusinessReservations() {
                     <div className="flex gap-2 mt-4 pt-4 border-t border-border">
                       <Button
                         variant="outline"
-                        className="flex-1"
+                        className="flex-1 border-0 bg-gray-100 dark:bg-gray-800"
                         onClick={() => handleAction(reservation, "cancel")}
                         data-testid={`button-cancel-${reservation.id}`}
                       >
                         취소
                       </Button>
                       <Button
-                        className="flex-1"
+                        className="flex-1 border-0"
                         style={{ backgroundColor: primaryColor }}
                         onClick={() => handleAction(reservation, "complete")}
                         data-testid={`button-complete-${reservation.id}`}
@@ -285,44 +284,52 @@ export default function BusinessReservations() {
       </div>
 
       <Dialog open={actionDialog.isOpen} onOpenChange={(open) => !open && setActionDialog({ isOpen: false, reservation: null, action: null })}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>
+        <DialogContent className="p-0 overflow-hidden">
+          <div 
+            className="flex items-center justify-center gap-2 py-4"
+            style={{ backgroundColor: actionDialog.action === "cancel" ? "#ef4444" : primaryColor }}
+          >
+            {actionDialog.action === "confirm" && <CheckCircle className="w-6 h-6 text-white" />}
+            {actionDialog.action === "cancel" && <XCircle className="w-6 h-6 text-white" />}
+            {actionDialog.action === "complete" && <CheckCircle className="w-6 h-6 text-white" />}
+            <span className="text-lg font-bold text-white">
               {actionDialog.action === "confirm" && "예약 확정"}
               {actionDialog.action === "cancel" && "예약 취소"}
               {actionDialog.action === "complete" && "예약 완료 처리"}
-            </DialogTitle>
-            <DialogDescription className="whitespace-pre-line">
+            </span>
+          </div>
+          <div className="p-4">
+            <p className="text-center text-muted-foreground whitespace-pre-line mb-4">
               {actionDialog.action === "confirm" && "이 예약을 확정하시겠습니까?\n고객에게 확정 알림이 발송됩니다."}
               {actionDialog.action === "cancel" && "이 예약을 취소하시겠습니까?\n고객에게 취소 알림이 발송됩니다."}
               {actionDialog.action === "complete" && "이 예약을 완료 처리하시겠습니까?"}
-            </DialogDescription>
-          </DialogHeader>
-          {actionDialog.reservation && (
-            <div className="py-4 space-y-2">
-              <p><strong>고객:</strong> {actionDialog.reservation.customerName}</p>
-              <p><strong>날짜:</strong> {formatDate(actionDialog.reservation.reservationDate)}</p>
-              <p><strong>시간:</strong> {actionDialog.reservation.reservationTime}</p>
-              <p><strong>인원:</strong> {actionDialog.reservation.partySize}명</p>
+            </p>
+            {actionDialog.reservation && (
+              <div className="py-4 space-y-2 border-t border-b border-border">
+                <p><strong>고객:</strong> {actionDialog.reservation.customerName}</p>
+                <p><strong>날짜:</strong> {formatDate(actionDialog.reservation.reservationDate)}</p>
+                <p><strong>시간:</strong> {actionDialog.reservation.reservationTime}</p>
+                <p><strong>인원:</strong> {actionDialog.reservation.partySize}명</p>
+              </div>
+            )}
+            <div className="flex gap-2 mt-4">
+              <Button
+                variant="outline"
+                className="flex-1 border-0 bg-gray-100 dark:bg-gray-800"
+                onClick={() => setActionDialog({ isOpen: false, reservation: null, action: null })}
+              >
+                취소
+              </Button>
+              <Button
+                className="flex-1 border-0"
+                style={{ backgroundColor: actionDialog.action === "cancel" ? "#ef4444" : primaryColor }}
+                onClick={confirmAction}
+                disabled={updateReservationStatus.isPending}
+              >
+                {updateReservationStatus.isPending ? "처리중..." : "확인"}
+              </Button>
             </div>
-          )}
-          <DialogFooter className="flex-row gap-2">
-            <Button
-              variant="outline"
-              className="flex-1"
-              onClick={() => setActionDialog({ isOpen: false, reservation: null, action: null })}
-            >
-              취소
-            </Button>
-            <Button
-              className="flex-1"
-              style={{ backgroundColor: actionDialog.action === "cancel" ? "#ef4444" : primaryColor }}
-              onClick={confirmAction}
-              disabled={updateReservationStatus.isPending}
-            >
-              {updateReservationStatus.isPending ? "처리중..." : "확인"}
-            </Button>
-          </DialogFooter>
+          </div>
         </DialogContent>
       </Dialog>
 
