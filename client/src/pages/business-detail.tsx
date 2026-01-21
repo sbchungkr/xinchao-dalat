@@ -85,6 +85,8 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "exchange": "환전소",
 };
 
+const EMPTY_BUSINESS_HOURS = { weekday: '', weekend: '', holiday: '', breakTime: '' };
+
 export default function BusinessDetail() {
   const { id } = useParams<{ id: string }>();
   const { primaryColor } = useTheme();
@@ -102,6 +104,8 @@ export default function BusinessDetail() {
   });
   const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
   const [, setLocation] = useLocation();
+  
+  const businessStatus = useBusinessStatus(business?.businessHours || EMPTY_BUSINESS_HOURS);
 
   useEffect(() => {
     if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
@@ -200,8 +204,6 @@ export default function BusinessDetail() {
 
   const translatedCategory = CATEGORY_TRANSLATIONS[business.categoryId] || business.categoryId;
   const activeAlerts = business.alerts?.filter(a => a.isActive) || [];
-  
-  const businessStatus = useBusinessStatus(business.businessHours);
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#121212]">
@@ -346,6 +348,25 @@ export default function BusinessDetail() {
               >
                 <MapPin className="w-5 h-5" />
                 지도 보기
+              </button>
+              <button
+                onClick={() => {
+                  if (!user) {
+                    toast({
+                      title: "로그인 필요",
+                      description: "예약을 하시려면 먼저 로그인해 주세요.",
+                      variant: "destructive",
+                    });
+                    return;
+                  }
+                  setIsReservationModalOpen(true);
+                }}
+                className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-white"
+                style={{ backgroundColor: "#4CAF50" }}
+                data-testid="button-reservation"
+              >
+                <CalendarPlus className="w-5 h-5" />
+                예약문의
               </button>
               <button
                 onClick={business.kakaoUrl ? openKakao : undefined}
