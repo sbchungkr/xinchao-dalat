@@ -5,7 +5,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification } from "@shared/schema";
 import { eq, asc, desc, ne, and } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -4268,6 +4268,324 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Failed to batch update coordinates:", error);
       res.status(500).json({ error: "Failed to batch update coordinates" });
+    }
+  });
+
+  // ==================== RESERVATION API ====================
+  
+  // Create a new reservation (customer)
+  app.post("/api/reservations", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const { businessId, businessOwnerId, customerName, customerPhone, reservationDate, reservationTime, partySize, requestNote } = req.body;
+
+      if (!businessId || !businessOwnerId || !customerName || !customerPhone || !reservationDate || !reservationTime) {
+        return res.status(400).json({ error: "Missing required fields" });
+      }
+
+      const [reservation] = await db.insert(reservations).values({
+        userId: user.id,
+        businessId,
+        businessOwnerId,
+        customerName,
+        customerPhone,
+        reservationDate,
+        reservationTime,
+        partySize: partySize || 1,
+        requestNote,
+        status: "pending",
+      }).returning();
+
+      // Create notification for business owner
+      await db.insert(notifications).values({
+        userId: businessOwnerId,
+        type: "reservation_new",
+        title: "새 예약 요청",
+        message: `${customerName}님이 ${reservationDate} ${reservationTime}에 ${partySize || 1}명 예약을 요청했습니다.`,
+        relatedId: reservation.id,
+        relatedType: "reservation",
+      });
+
+      res.status(201).json(reservation);
+    } catch (error) {
+      console.error("Failed to create reservation:", error);
+      res.status(500).json({ error: "Failed to create reservation" });
+    }
+  });
+
+  // Get user's reservations (customer)
+  app.get("/api/reservations/my", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const userReservations = await db.select()
+        .from(reservations)
+        .where(eq(reservations.userId, user.id))
+        .orderBy(desc(reservations.createdAt));
+
+      res.json(userReservations);
+    } catch (error) {
+      console.error("Failed to get user reservations:", error);
+      res.status(500).json({ error: "Failed to get reservations" });
+    }
+  });
+
+  // Get business reservations (business owner)
+  app.get("/api/reservations/business", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const businessReservations = await db.select()
+        .from(reservations)
+        .where(eq(reservations.businessOwnerId, user.id))
+        .orderBy(desc(reservations.createdAt));
+
+      res.json(businessReservations);
+    } catch (error) {
+      console.error("Failed to get business reservations:", error);
+      res.status(500).json({ error: "Failed to get reservations" });
+    }
+  });
+
+  // Update reservation status (business owner)
+  app.patch("/api/reservations/:id/status", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const { id } = req.params;
+      const { status } = req.body;
+
+      if (!["pending", "confirmed", "completed", "cancelled"].includes(status)) {
+        return res.status(400).json({ error: "Invalid status" });
+      }
+
+      // Get reservation first
+      const [existingReservation] = await db.select()
+        .from(reservations)
+        .where(eq(reservations.id, id));
+
+      if (!existingReservation) {
+        return res.status(404).json({ error: "Reservation not found" });
+      }
+
+      // Check if user is business owner or the customer
+      if (existingReservation.businessOwnerId !== user.id && existingReservation.userId !== user.id) {
+        return res.status(403).json({ error: "Not authorized" });
+      }
+
+      const [updatedReservation] = await db.update(reservations)
+        .set({ status, updatedAt: new Date() })
+        .where(eq(reservations.id, id))
+        .returning();
+
+      // Create notification for customer (if business owner changed status)
+      if (existingReservation.businessOwnerId === user.id) {
+        let message = "";
+        let title = "";
+        if (status === "confirmed") {
+          title = "예약 확정";
+          message = `${existingReservation.reservationDate} ${existingReservation.reservationTime} 예약이 확정되었습니다.`;
+        } else if (status === "completed") {
+          title = "예약 완료";
+          message = `예약이 완료 처리되었습니다. 이용해 주셔서 감사합니다.`;
+        } else if (status === "cancelled") {
+          title = "예약 취소";
+          message = `죄송합니다. 예약이 취소되었습니다.`;
+        }
+
+        if (title && message) {
+          await db.insert(notifications).values({
+            userId: existingReservation.userId,
+            type: status === "confirmed" ? "reservation_confirmed" : status === "cancelled" ? "reservation_cancelled" : "system",
+            title,
+            message,
+            relatedId: id,
+            relatedType: "reservation",
+          });
+        }
+      }
+
+      // Create notification for business owner (if customer changed status)
+      if (existingReservation.userId === user.id && status === "cancelled") {
+        await db.insert(notifications).values({
+          userId: existingReservation.businessOwnerId,
+          type: "reservation_customer_action",
+          title: "고객 예약 취소",
+          message: `${existingReservation.customerName}님이 ${existingReservation.reservationDate} ${existingReservation.reservationTime} 예약을 취소했습니다.`,
+          relatedId: id,
+          relatedType: "reservation",
+        });
+      }
+
+      res.json(updatedReservation);
+    } catch (error) {
+      console.error("Failed to update reservation status:", error);
+      res.status(500).json({ error: "Failed to update reservation" });
+    }
+  });
+
+  // Customer action on reservation (confirm/cancel before appointment)
+  app.patch("/api/reservations/:id/customer-action", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const { id } = req.params;
+      const { action } = req.body; // "confirm" or "cancel"
+
+      if (!["confirm", "cancel"].includes(action)) {
+        return res.status(400).json({ error: "Invalid action" });
+      }
+
+      const [existingReservation] = await db.select()
+        .from(reservations)
+        .where(eq(reservations.id, id));
+
+      if (!existingReservation) {
+        return res.status(404).json({ error: "Reservation not found" });
+      }
+
+      if (existingReservation.userId !== user.id) {
+        return res.status(403).json({ error: "Not authorized" });
+      }
+
+      const newStatus = action === "cancel" ? "cancelled" : existingReservation.status;
+
+      const [updatedReservation] = await db.update(reservations)
+        .set({ 
+          customerAction: action, 
+          customerActionAt: new Date(),
+          status: newStatus,
+          updatedAt: new Date() 
+        })
+        .where(eq(reservations.id, id))
+        .returning();
+
+      // Notify business owner
+      await db.insert(notifications).values({
+        userId: existingReservation.businessOwnerId,
+        type: "reservation_customer_action",
+        title: action === "confirm" ? "고객 예약 실행 확인" : "고객 예약 취소",
+        message: action === "confirm" 
+          ? `${existingReservation.customerName}님이 ${existingReservation.reservationDate} ${existingReservation.reservationTime} 예약 실행을 확인했습니다.`
+          : `${existingReservation.customerName}님이 ${existingReservation.reservationDate} ${existingReservation.reservationTime} 예약을 취소했습니다.`,
+        relatedId: id,
+        relatedType: "reservation",
+      });
+
+      res.json(updatedReservation);
+    } catch (error) {
+      console.error("Failed to update customer action:", error);
+      res.status(500).json({ error: "Failed to update reservation" });
+    }
+  });
+
+  // ==================== NOTIFICATION API ====================
+
+  // Get user's notifications
+  app.get("/api/notifications", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const userNotifications = await db.select()
+        .from(notifications)
+        .where(eq(notifications.userId, user.id))
+        .orderBy(desc(notifications.createdAt));
+
+      res.json(userNotifications);
+    } catch (error) {
+      console.error("Failed to get notifications:", error);
+      res.status(500).json({ error: "Failed to get notifications" });
+    }
+  });
+
+  // Get unread notification count
+  app.get("/api/notifications/unread-count", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const unreadNotifications = await db.select()
+        .from(notifications)
+        .where(and(eq(notifications.userId, user.id), eq(notifications.isRead, false)));
+
+      res.json({ count: unreadNotifications.length });
+    } catch (error) {
+      console.error("Failed to get unread count:", error);
+      res.status(500).json({ error: "Failed to get unread count" });
+    }
+  });
+
+  // Mark notification as read
+  app.patch("/api/notifications/:id/read", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const { id } = req.params;
+
+      const [notification] = await db.select()
+        .from(notifications)
+        .where(eq(notifications.id, id));
+
+      if (!notification) {
+        return res.status(404).json({ error: "Notification not found" });
+      }
+
+      if (notification.userId !== user.id) {
+        return res.status(403).json({ error: "Not authorized" });
+      }
+
+      const [updatedNotification] = await db.update(notifications)
+        .set({ isRead: true, readAt: new Date() })
+        .where(eq(notifications.id, id))
+        .returning();
+
+      res.json(updatedNotification);
+    } catch (error) {
+      console.error("Failed to mark notification as read:", error);
+      res.status(500).json({ error: "Failed to update notification" });
+    }
+  });
+
+  // Mark all notifications as read
+  app.patch("/api/notifications/read-all", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      await db.update(notifications)
+        .set({ isRead: true, readAt: new Date() })
+        .where(and(eq(notifications.userId, user.id), eq(notifications.isRead, false)));
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to mark all as read:", error);
+      res.status(500).json({ error: "Failed to update notifications" });
     }
   });
 
