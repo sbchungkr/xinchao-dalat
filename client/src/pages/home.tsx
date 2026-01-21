@@ -183,20 +183,20 @@ export default function Home() {
         >
           <Menu className="w-7 h-7" strokeWidth={3} />
         </Button>
-        <div className="text-center flex flex-col items-center relative">
-          <img 
-            src={mangoLogo} 
-            alt="XinChao DaNang" 
-            className="absolute left-[-32px] top-1/2 -translate-y-1/2 w-6 h-6 sm:w-7 sm:h-7 object-contain rounded-full transition-opacity duration-700 ease-in-out"
+        <div className="text-center flex flex-col items-center">
+          <div 
+            className="flex items-center gap-1.5 transition-opacity duration-700 ease-in-out"
             style={{ opacity: isVisible ? 1 : 0 }}
-          />
-          <h1 
-            className="text-xl sm:text-2xl font-bold text-white tracking-tight transition-opacity duration-700 ease-in-out" 
-            style={{ opacity: isVisible ? 1 : 0 }}
-            data-testid="text-app-title"
           >
-            {rotatingTitles[titleIndex].main}
-          </h1>
+            <img src={mangoLogo} alt="XinChao DaNang" className="w-6 h-6 sm:w-7 sm:h-7 object-contain rounded-full" />
+            <h1 
+              className="text-xl sm:text-2xl font-bold text-white tracking-tight" 
+              data-testid="text-app-title"
+            >
+              {rotatingTitles[titleIndex].main}
+            </h1>
+            <div className="w-6 h-6 sm:w-7 sm:h-7" />
+          </div>
           <p 
             className="italic transition-opacity duration-700 ease-in-out"
             style={{ 
