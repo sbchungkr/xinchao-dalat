@@ -4659,6 +4659,37 @@ export async function registerRoutes(
     }
   });
 
+  // ==================== News Articles API ====================
+  
+  // Get latest news articles (public)
+  app.get("/api/news", async (req: Request, res: Response) => {
+    try {
+      const { getLatestNews } = await import("./news-scraper");
+      const articles = await getLatestNews();
+      res.json(articles);
+    } catch (error) {
+      console.error("Failed to fetch news:", error);
+      res.status(500).json({ error: "Failed to fetch news" });
+    }
+  });
+
+  // Force refresh news (admin only)
+  app.post("/api/admin/news/refresh", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user || (user.role !== "admin" && user.role !== "subadmin")) {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+
+      const { updateNewsArticles } = await import("./news-scraper");
+      const result = await updateNewsArticles();
+      res.json(result);
+    } catch (error) {
+      console.error("Failed to refresh news:", error);
+      res.status(500).json({ error: "Failed to refresh news" });
+    }
+  });
+
   return httpServer;
 }
 
