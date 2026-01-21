@@ -404,16 +404,16 @@ export default function AdminAnnouncements() {
                                 {announcement.content}
                               </p>
                             )}
-                            <div className="flex items-center gap-4 mt-2 text-xs text-[#999999] flex-wrap">
-                              <span>시작: {formatDate(announcement.startAt)}</span>
-                              <span>종료: {formatDate(announcement.endAt)}</span>
+                            <div className="flex items-center gap-4 mt-2 text-xs text-[#999999]">
+                              <span>시작: {formatDate(announcement.startAt)} ~ 종료: {formatDate(announcement.endAt)}</span>
                               <span>조회: {announcement.viewCount}</span>
                             </div>
                           </div>
-                          <div className="flex items-center gap-2 flex-shrink-0">
+                          <div className="flex items-center gap-2 flex-shrink-0 ml-auto">
                             <Button 
                               size="sm"
-                              className="border-0 bg-green-500 hover:bg-green-600 text-white"
+                              variant="outline"
+                              className="border-0"
                               onClick={() => openEditDialog(announcement)}
                               data-testid={`button-edit-${announcement.id}`}
                             >
@@ -459,10 +459,11 @@ export default function AdminAnnouncements() {
                                   {announcement.title}
                                 </h3>
                               </div>
-                              <div className="flex items-center gap-2 mt-2">
+                              <div className="flex items-center gap-2 mt-2 justify-end">
                                 <Button 
                                   size="sm"
-                                  className="border-0 bg-green-500 hover:bg-green-600 text-white h-7 px-2"
+                                  variant="outline"
+                                  className="border-0 h-7 px-2"
                                   onClick={() => openEditDialog(announcement)}
                                 >
                                   <Pencil className="w-3 h-3 mr-1" />
@@ -491,9 +492,8 @@ export default function AdminAnnouncements() {
                               {announcement.content}
                             </p>
                           )}
-                          <div className="flex items-center gap-3 text-xs text-[#999999] flex-wrap">
-                            <span>시작: {formatDate(announcement.startAt)}</span>
-                            <span>종료: {formatDate(announcement.endAt)}</span>
+                          <div className="text-xs text-[#999999]">
+                            <span>시작: {formatDate(announcement.startAt)} ~ 종료: {formatDate(announcement.endAt)}</span>
                           </div>
                         </div>
                       </CardContent>

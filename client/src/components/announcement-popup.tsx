@@ -176,35 +176,37 @@ export function AnnouncementPopup() {
             </div>
           </div>
           
-          <div className="p-4 pt-2 space-y-3 border-t bg-muted/30">
-            <div className="flex items-center gap-2">
-              <Checkbox 
-                id="hide-week" 
-                checked={hideForWeek}
-                onCheckedChange={(checked) => setHideForWeek(checked === true)}
-                data-testid="checkbox-hide-week"
-              />
-              <Label htmlFor="hide-week" className="text-sm text-muted-foreground cursor-pointer">
-                일주일동안 보지 않기
-              </Label>
-            </div>
-            
-            <div className="flex items-center justify-end gap-2">
-              {currentAnnouncement.linkUrl && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="border-0"
-                  onClick={() => window.open(currentAnnouncement.linkUrl!, "_blank")}
-                  data-testid="button-announcement-link"
-                >
-                  <ExternalLink className="w-3 h-3 mr-1" />
-                  {currentAnnouncement.linkText || "자세히 보기"}
+          <div className="p-4 pt-2 border-t bg-muted/30">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Checkbox 
+                  id="hide-week" 
+                  checked={hideForWeek}
+                  onCheckedChange={(checked) => setHideForWeek(checked === true)}
+                  data-testid="checkbox-hide-week"
+                />
+                <Label htmlFor="hide-week" className="text-sm text-muted-foreground cursor-pointer">
+                  일주일동안 보지 않기
+                </Label>
+              </div>
+              
+              <div className="flex items-center gap-2">
+                {currentAnnouncement.linkUrl && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="border-0"
+                    onClick={() => window.open(currentAnnouncement.linkUrl!, "_blank")}
+                    data-testid="button-announcement-link"
+                  >
+                    <ExternalLink className="w-3 h-3 mr-1" />
+                    {currentAnnouncement.linkText || "자세히 보기"}
+                  </Button>
+                )}
+                <Button size="sm" className="border-0" onClick={handleClose} data-testid="button-close-announcement">
+                  확인
                 </Button>
-              )}
-              <Button size="sm" className="border-0" onClick={handleClose} data-testid="button-close-announcement">
-                닫기
-              </Button>
+              </div>
             </div>
           </div>
         </Card>
