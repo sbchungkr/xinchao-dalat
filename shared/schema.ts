@@ -672,3 +672,93 @@ export const insertCategorySchema = createInsertSchema(categories).omit({
 
 export type InsertCategory = z.infer<typeof insertCategorySchema>;
 export type Category = typeof categories.$inferSelect;
+
+// Reservation Status
+export const reservationStatuses = ["pending", "confirmed", "completed", "cancelled"] as const;
+export type ReservationStatus = typeof reservationStatuses[number];
+
+// Reservations Table - 예약 관리
+export const reservations = pgTable("reservations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(), // 예약 고객
+  businessId: varchar("business_id").notNull(), // 업소 ID (business_registrations)
+  businessOwnerId: varchar("business_owner_id").notNull(), // 업소 사업자 ID
+  
+  // 예약자 정보
+  customerName: text("customer_name").notNull(),
+  customerPhone: text("customer_phone").notNull(),
+  
+  // 예약 정보
+  reservationDate: text("reservation_date").notNull(), // YYYY-MM-DD
+  reservationTime: text("reservation_time").notNull(), // HH:mm
+  partySize: integer("party_size").notNull().default(1), // 인원수
+  requestNote: text("request_note"), // 요청사항
+  
+  // 상태
+  status: text("status").notNull().default("pending"), // pending, confirmed, completed, cancelled
+  
+  // 리마인더
+  reminderSentAt: timestamp("reminder_sent_at"), // 리마인더 발송 시간
+  customerAction: text("customer_action"), // confirm, cancel (고객 응답)
+  customerActionAt: timestamp("customer_action_at"),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  userIdIdx: index("reservations_user_id_idx").on(table.userId),
+  businessIdIdx: index("reservations_business_id_idx").on(table.businessId),
+  businessOwnerIdIdx: index("reservations_business_owner_id_idx").on(table.businessOwnerId),
+  statusIdx: index("reservations_status_idx").on(table.status),
+  reservationDateIdx: index("reservations_reservation_date_idx").on(table.reservationDate),
+}));
+
+export const insertReservationSchema = createInsertSchema(reservations).omit({
+  id: true,
+  reminderSentAt: true,
+  customerAction: true,
+  customerActionAt: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertReservation = z.infer<typeof insertReservationSchema>;
+export type Reservation = typeof reservations.$inferSelect;
+
+// Notification Types
+export const notificationTypes = ["reservation_new", "reservation_confirmed", "reservation_cancelled", "reservation_reminder", "reservation_customer_action", "system"] as const;
+export type NotificationType = typeof notificationTypes[number];
+
+// Notifications Table - 앱 내 알림
+export const notifications = pgTable("notifications", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(), // 알림 수신자
+  
+  type: text("type").notNull(), // notification type
+  title: text("title").notNull(),
+  message: text("message").notNull(),
+  
+  // 관련 데이터 참조
+  relatedId: varchar("related_id"), // 예약 ID 등
+  relatedType: text("related_type"), // reservation, business 등
+  
+  // 상태
+  isRead: boolean("is_read").default(false),
+  readAt: timestamp("read_at"),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => ({
+  userIdIdx: index("notifications_user_id_idx").on(table.userId),
+  isReadIdx: index("notifications_is_read_idx").on(table.isRead),
+  userIdIsReadIdx: index("notifications_user_id_is_read_idx").on(table.userId, table.isRead),
+  createdAtIdx: index("notifications_created_at_idx").on(table.createdAt),
+}));
+
+export const insertNotificationSchema = createInsertSchema(notifications).omit({
+  id: true,
+  isRead: true,
+  readAt: true,
+  createdAt: true,
+});
+
+export type InsertNotification = z.infer<typeof insertNotificationSchema>;
+export type Notification = typeof notifications.$inferSelect;
