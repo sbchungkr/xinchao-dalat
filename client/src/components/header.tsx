@@ -26,6 +26,7 @@ export function Header() {
   const [location, setLocation] = useLocation();
   const { theme, toggleTheme } = useTheme();
   const [titleIndex, setTitleIndex] = useState(0);
+  const [isFading, setIsFading] = useState(false);
   const { user, logout, isLoading } = useAuth();
 
   const { data: unreadData } = useQuery<{ count: number }>({
@@ -37,7 +38,11 @@ export function Header() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setTitleIndex((prev) => (prev + 1) % rotatingTitles.length);
+      setIsFading(true);
+      setTimeout(() => {
+        setTitleIndex((prev) => (prev + 1) % rotatingTitles.length);
+        setIsFading(false);
+      }, 800);
     }, 3000);
     return () => clearInterval(interval);
   }, []);
@@ -74,11 +79,11 @@ export function Header() {
                 <img src={mangoLogo} alt="XinChao DaNang" className="w-8 h-8 object-contain" />
               </div>
               <div className="flex flex-col min-w-[100px]">
-                <span className="text-sm font-bold leading-tight transition-all duration-500" data-testid="text-app-name">
+                <span className={`text-sm font-bold leading-tight transition-opacity duration-700 ${isFading ? 'opacity-0' : 'opacity-100'}`} data-testid="text-app-name">
                   {rotatingTitles[titleIndex].main}
                 </span>
                 <span 
-                  className="text-[10px] text-muted-foreground leading-tight transition-all duration-500"
+                  className={`text-[10px] text-muted-foreground leading-tight transition-opacity duration-700 ${isFading ? 'opacity-0' : 'opacity-100'}`}
                   data-testid="text-app-subtitle"
                 >
                   {rotatingTitles[titleIndex].sub}
