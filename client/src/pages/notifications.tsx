@@ -102,16 +102,25 @@ export default function Notifications() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#121212]">
-      <div className="sticky top-0 z-50 bg-white dark:bg-[#1A1A1A] shadow-sm">
+      <div className="sticky top-0 z-50 shadow-sm" style={{ backgroundColor: primaryColor }}>
         <div className="flex items-center h-14 px-4">
           <button
-            onClick={() => window.history.back()}
+            onClick={() => {
+              if (window.history.length > 1) {
+                window.history.back();
+              } else {
+                setLocation("/");
+              }
+            }}
             className="w-10 h-10 flex items-center justify-center rounded-full hover-elevate"
             data-testid="button-back"
           >
-            <ArrowLeft className="w-6 h-6 text-[#1A1A1A] dark:text-white" />
+            <ArrowLeft className="w-6 h-6 text-white" />
           </button>
-          <span className="flex-1 text-center font-semibold text-[#1A1A1A] dark:text-white">알림</span>
+          <span className="flex-1 text-center text-lg font-semibold text-white flex items-center justify-center gap-2">
+            <Bell className="w-5 h-5" />
+            알림
+          </span>
           <div className="w-10" />
         </div>
       </div>
