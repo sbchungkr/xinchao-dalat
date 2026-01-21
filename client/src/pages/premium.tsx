@@ -298,22 +298,7 @@ export default function Premium() {
     return Icon || LucideIcons.Crown;
   };
 
-  if (isLoading || !premiumData) {
-    return (
-      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-        <PageHeader 
-          title="프리미엄 가이드"
-          subtitle="다낭 여행 상세 정보"
-          icon={Crown}
-        />
-        <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 animate-spin" style={{ color: primaryColor }} />
-        </div>
-      </div>
-    );
-  }
-
-  const categoriesWithData = premiumData.categories.map(cat => {
+  const categoriesWithData = premiumData?.categories?.map(cat => {
     if (cat.id === "barbershops") {
       return { ...cat, restaurants: premiumData.barbershops || [] };
     }
@@ -327,8 +312,8 @@ export default function Premium() {
   });
 
   const filteredCategories = selectedFilter === "all" 
-    ? categoriesWithData 
-    : categoriesWithData.filter(cat => cat.section === selectedFilter);
+    ? (categoriesWithData || [])
+    : (categoriesWithData || []).filter(cat => cat.section === selectedFilter);
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20 protected-content">
@@ -338,9 +323,10 @@ export default function Premium() {
         icon={Crown}
       />
 
-      <div className="px-4 py-3 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] overflow-x-auto">
-        <div className="flex flex-wrap gap-2 max-h-[76px] overflow-x-auto">
-          {premiumData.sectionFilters.map((filter) => {
+      {premiumData?.sectionFilters && premiumData.sectionFilters.length > 0 && (
+        <div className="px-4 py-3 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] overflow-x-auto">
+          <div className="flex flex-wrap gap-2 max-h-[76px] overflow-x-auto">
+            {premiumData.sectionFilters.map((filter) => {
             const Icon = getIcon(filter.icon);
             const isSelected = selectedFilter === filter.id;
             return (
@@ -359,9 +345,10 @@ export default function Premium() {
                 {filter.name}
               </button>
             );
-          })}
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
       <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
         {newsData && newsData.length > 0 && (
