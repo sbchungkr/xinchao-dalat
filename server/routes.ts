@@ -5,7 +5,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement } from "@shared/schema";
 import { eq, asc, desc, ne, and } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -4706,6 +4706,158 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Failed to refresh news:", error);
       res.status(500).json({ error: "Failed to refresh news" });
+    }
+  });
+
+  // ============== ANNOUNCEMENTS API ==============
+  
+  // Get active announcements for current user
+  app.get("/api/announcements", async (req: Request, res: Response) => {
+    try {
+      const authReq = req as AuthenticatedRequest;
+      const user = authReq.user;
+      
+      // Determine user type for target filtering
+      let userType = "guest";
+      if (user) {
+        if (user.role === "business" || user.role === "exchange") {
+          userType = "business";
+        } else if (user.tier === "premium") {
+          userType = "premium";
+        } else {
+          userType = "general";
+        }
+      }
+      
+      const now = new Date();
+      const allAnnouncements = await db.select().from(announcements)
+        .where(eq(announcements.isActive, true))
+        .orderBy(desc(announcements.priority), desc(announcements.createdAt));
+      
+      // Filter by target and date
+      const filtered = allAnnouncements.filter(a => {
+        // Check date range
+        if (a.startAt && new Date(a.startAt) > now) return false;
+        if (a.endAt && new Date(a.endAt) < now) return false;
+        
+        // Check target
+        if (a.target === "all") return true;
+        if (a.target === userType) return true;
+        
+        return false;
+      });
+      
+      res.json(filtered);
+    } catch (error) {
+      console.error("Failed to fetch announcements:", error);
+      res.status(500).json({ error: "Failed to fetch announcements" });
+    }
+  });
+  
+  // Admin: Get all announcements
+  app.get("/api/admin/announcements", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const result = await db.select().from(announcements)
+        .orderBy(desc(announcements.createdAt));
+      
+      res.json(result);
+    } catch (error) {
+      console.error("Failed to fetch announcements:", error);
+      res.status(500).json({ error: "Failed to fetch announcements" });
+    }
+  });
+  
+  // Admin: Create announcement
+  app.post("/api/admin/announcements", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { title, content, imageUrl, linkUrl, linkText, type, target, startAt, endAt, priority, isActive } = req.body;
+      
+      if (!title) {
+        return res.status(400).json({ error: "Title is required" });
+      }
+      
+      const [created] = await db.insert(announcements).values({
+        title,
+        content,
+        imageUrl,
+        linkUrl,
+        linkText,
+        type: type || "info",
+        target: target || "all",
+        startAt: startAt ? new Date(startAt) : new Date(),
+        endAt: endAt ? new Date(endAt) : null,
+        priority: priority || 0,
+        isActive: isActive !== false,
+        createdBy: req.user.id,
+      }).returning();
+      
+      res.json(created);
+    } catch (error) {
+      console.error("Failed to create announcement:", error);
+      res.status(500).json({ error: "Failed to create announcement" });
+    }
+  });
+  
+  // Admin: Update announcement
+  app.patch("/api/admin/announcements/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { id } = req.params;
+      const updates = req.body;
+      
+      // Convert date strings to Date objects
+      if (updates.startAt) updates.startAt = new Date(updates.startAt);
+      if (updates.endAt) updates.endAt = updates.endAt ? new Date(updates.endAt) : null;
+      updates.updatedAt = new Date();
+      
+      const [updated] = await db.update(announcements)
+        .set(updates)
+        .where(eq(announcements.id, id))
+        .returning();
+      
+      if (!updated) {
+        return res.status(404).json({ error: "Announcement not found" });
+      }
+      
+      res.json(updated);
+    } catch (error) {
+      console.error("Failed to update announcement:", error);
+      res.status(500).json({ error: "Failed to update announcement" });
+    }
+  });
+  
+  // Admin: Delete announcement
+  app.delete("/api/admin/announcements/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { id } = req.params;
+      
+      const [deleted] = await db.delete(announcements)
+        .where(eq(announcements.id, id))
+        .returning();
+      
+      if (!deleted) {
+        return res.status(404).json({ error: "Announcement not found" });
+      }
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete announcement:", error);
+      res.status(500).json({ error: "Failed to delete announcement" });
     }
   });
 
