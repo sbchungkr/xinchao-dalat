@@ -181,14 +181,14 @@ export default function Home() {
           data-testid="button-menu"
           onClick={() => setIsSlideMenuOpen(true)}
         >
-          <Menu className="w-8 h-8" strokeWidth={3} />
+          <Menu className="w-9 h-9" strokeWidth={3} />
         </Button>
         <div className="text-center flex flex-col items-center">
           <div 
             className="flex items-center gap-1.5 transition-opacity duration-700 ease-in-out"
             style={{ opacity: isVisible ? 1 : 0 }}
           >
-            <img src={mangoLogo} alt="XinChao DaNang" className="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
+            <img src={mangoLogo} alt="XinChao DaNang" className="w-6 h-6 sm:w-7 sm:h-7 object-contain rounded-full" />
             <h1 
               className="text-xl sm:text-2xl font-bold text-white tracking-tight" 
               data-testid="text-app-title"
@@ -212,20 +212,15 @@ export default function Home() {
           {user && (
             <Link href="/notifications">
               <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20 relative" data-testid="button-notifications">
-                <Bell className="w-7 h-7" strokeWidth={2.5} />
+                <Bell className="w-8 h-8" strokeWidth={2.5} />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full min-w-[18px] h-[18px] flex items-center justify-center font-bold">
+                  <span className="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-[10px] rounded-full min-w-[18px] h-[18px] flex items-center justify-center font-bold px-1">
                     {unreadCount > 99 ? "99+" : unreadCount}
                   </span>
                 )}
               </Button>
             </Link>
           )}
-          <Link href="/search">
-            <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20" data-testid="button-search">
-              <Search className="w-8 h-8" strokeWidth={3} />
-            </Button>
-          </Link>
         </div>
       </header>
 
