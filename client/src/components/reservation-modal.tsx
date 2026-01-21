@@ -108,7 +108,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-  const hours = Array.from({ length: 13 }, (_, i) => i.toString().padStart(2, "0"));
+  const hours = Array.from({ length: 24 }, (_, i) => i.toString().padStart(2, "0"));
   const minutes = ["00", "10", "20", "30", "40", "50"];
 
   return (
@@ -186,7 +186,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
                     {reservationDate ? format(reservationDate, "yyyy-MM-dd") : "날짜 선택"}
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-auto p-0 z-[200]" align="start">
+                <PopoverContent className="w-auto p-0 z-[200] bg-white dark:bg-white" align="start">
                   <Calendar
                     mode="single"
                     selected={reservationDate}
@@ -197,6 +197,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
                     disabled={(date) => date < today}
                     locale={ko}
                     initialFocus
+                    className="text-gray-900"
                   />
                   <div className="p-2 border-t">
                     <Button
@@ -221,9 +222,9 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
                   <SelectTrigger className="flex-1" data-testid="select-hour">
                     <SelectValue placeholder="시" />
                   </SelectTrigger>
-                  <SelectContent className="z-[200]">
+                  <SelectContent className="z-[200] bg-white dark:bg-white max-h-60">
                     {hours.map((hour) => (
-                      <SelectItem key={hour} value={hour}>
+                      <SelectItem key={hour} value={hour} className="text-gray-900">
                         {hour}시
                       </SelectItem>
                     ))}
@@ -233,9 +234,9 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
                   <SelectTrigger className="flex-1" data-testid="select-minute">
                     <SelectValue placeholder="분" />
                   </SelectTrigger>
-                  <SelectContent className="z-[200]">
+                  <SelectContent className="z-[200] bg-white dark:bg-white">
                     {minutes.map((minute) => (
-                      <SelectItem key={minute} value={minute}>
+                      <SelectItem key={minute} value={minute} className="text-gray-900">
                         {minute}분
                       </SelectItem>
                     ))}
