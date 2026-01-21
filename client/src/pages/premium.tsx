@@ -139,6 +139,35 @@ export default function Premium() {
   const [showAllRestaurants, setShowAllRestaurants] = useState<Record<string, boolean>>({});
   const [cardCategoryFilters, setCardCategoryFilters] = useState<Record<string, string>>({});
   const [selectedCardImage, setSelectedCardImage] = useState<{ cards: any[], index: number } | null>(null);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+
+  const minSwipeDistance = 50;
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+    
+    if (selectedCardImage) {
+      if (isLeftSwipe && selectedCardImage.index < selectedCardImage.cards.length - 1) {
+        setSelectedCardImage(prev => prev ? { ...prev, index: prev.index + 1 } : null);
+      }
+      if (isRightSwipe && selectedCardImage.index > 0) {
+        setSelectedCardImage(prev => prev ? { ...prev, index: prev.index - 1 } : null);
+      }
+    }
+  };
 
   const { data: premiumData, isLoading } = useQuery<PremiumData>({
     queryKey: ["/api/premium/data"],
@@ -687,20 +716,33 @@ export default function Premium() {
                         }
                         
                         return (
-                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+                          <div className="grid grid-cols-2 gap-2">
                             {cards.map((card: any, idx: number) => (
                               <button
                                 key={idx}
                                 onClick={() => setSelectedCardImage({ cards, index: idx })}
-                                className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3 text-left hover-elevate flex flex-col justify-between h-24"
+                                className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl overflow-hidden text-left hover-elevate"
                                 data-testid={`card-${card.korean}`}
                               >
-                                <p className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-2">
-                                  {card.korean}
-                                </p>
-                                <p className="text-xs text-[#666666] dark:text-[#BBBBBB] line-clamp-2">
-                                  {card.vietnamese}
-                                </p>
+                                {card.image && communicationCardImages[card.image] ? (
+                                  <img
+                                    src={communicationCardImages[card.image]}
+                                    alt={card.korean}
+                                    className="w-full aspect-[4/3] object-cover"
+                                  />
+                                ) : (
+                                  <div className="w-full aspect-[4/3] bg-[#E0E0E0] dark:bg-[#404244] flex items-center justify-center">
+                                    <MessageCircle className="w-8 h-8 text-[#999999]" />
+                                  </div>
+                                )}
+                                <div className="p-2">
+                                  <p className="font-medium text-xs text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
+                                    {card.korean}
+                                  </p>
+                                  <p className="text-[10px] text-[#666666] dark:text-[#BBBBBB] line-clamp-1">
+                                    {card.vietnamese}
+                                  </p>
+                                </div>
                               </button>
                             ))}
                           </div>
@@ -844,11 +886,15 @@ export default function Premium() {
           <div 
             className="max-w-md w-full mx-4"
             onClick={(e) => e.stopPropagation()}
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
           >
             <img
               src={communicationCardImages[selectedCardImage.cards[selectedCardImage.index].image]}
               alt={selectedCardImage.cards[selectedCardImage.index].korean}
-              className="w-full rounded-2xl"
+              className="w-full rounded-2xl select-none"
+              draggable={false}
             />
             <div className="text-center mt-4 text-white/60 text-sm">
               {selectedCardImage.index + 1} / {selectedCardImage.cards.length}
