@@ -4639,6 +4639,97 @@ export async function registerRoutes(
 
   // ==================== NOTIFICATION API ====================
 
+  // Admin: Get all notifications
+  app.get("/api/admin/notifications", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user || (user.role !== "admin" && user.role !== "subadmin")) {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+
+      const allNotifications = await db.select()
+        .from(notifications)
+        .orderBy(desc(notifications.createdAt))
+        .limit(100);
+
+      res.json(allNotifications);
+    } catch (error) {
+      console.error("Failed to get admin notifications:", error);
+      res.status(500).json({ error: "Failed to get notifications" });
+    }
+  });
+
+  // Admin: Send notification to users
+  app.post("/api/admin/notifications", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user || (user.role !== "admin" && user.role !== "subadmin")) {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+
+      const { title, message, target, type = "admin" } = req.body;
+
+      if (!title || !message) {
+        return res.status(400).json({ error: "Title and message are required" });
+      }
+
+      // Get target users based on target type
+      let targetUsers: { id: string }[] = [];
+      
+      if (target === "all") {
+        targetUsers = await db.select({ id: users.id }).from(users);
+      } else if (target === "general") {
+        targetUsers = await db.select({ id: users.id }).from(users).where(eq(users.role, "general"));
+      } else if (target === "premium") {
+        targetUsers = await db.select({ id: users.id }).from(users).where(eq(users.tier, "premium"));
+      } else if (target === "business") {
+        targetUsers = await db.select({ id: users.id }).from(users).where(eq(users.role, "business"));
+      } else {
+        return res.status(400).json({ error: "Invalid target" });
+      }
+
+      // Create notifications for all target users
+      const createdNotifications = [];
+      for (const targetUser of targetUsers) {
+        const [notification] = await db.insert(notifications).values({
+          userId: targetUser.id,
+          type,
+          title,
+          message,
+        }).returning();
+        createdNotifications.push(notification);
+      }
+
+      res.json({ 
+        success: true, 
+        count: createdNotifications.length,
+        message: `${createdNotifications.length}명에게 알림을 전송했습니다.` 
+      });
+    } catch (error) {
+      console.error("Failed to send notifications:", error);
+      res.status(500).json({ error: "Failed to send notifications" });
+    }
+  });
+
+  // Admin: Delete notification
+  app.delete("/api/admin/notifications/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user || (user.role !== "admin" && user.role !== "subadmin")) {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+
+      const { id } = req.params;
+      
+      await db.delete(notifications).where(eq(notifications.id, id));
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete notification:", error);
+      res.status(500).json({ error: "Failed to delete notification" });
+    }
+  });
+
   // Get user's notifications
   app.get("/api/notifications", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
     try {
