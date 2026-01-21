@@ -216,7 +216,7 @@ export default function MyReservations() {
                       </span>
                     </div>
                     <span className="text-xs text-muted-foreground">
-                      {new Date(reservation.createdAt).toLocaleDateString("ko-KR")}
+                      {new Date(reservation.createdAt).toLocaleDateString("ko-KR")} {new Date(reservation.createdAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })}
                     </span>
                   </div>
 
