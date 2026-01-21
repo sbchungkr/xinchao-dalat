@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, Calendar, Clock, Users, Phone, MapPin, CheckCircle, XCircle, Clock3, AlertCircle } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Users, MapPin, CheckCircle, XCircle, Clock3, AlertCircle, CalendarCheck, Store, FileText, Edit } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
 import { useTheme } from "@/components/theme-provider";
@@ -8,6 +8,7 @@ import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { useLocation } from "wouter";
+import { ReservationEditModal } from "@/components/reservation-edit-modal";
 
 interface Reservation {
   id: string;
@@ -23,6 +24,7 @@ interface Reservation {
   status: string;
   customerAction: string | null;
   createdAt: string;
+  businessName?: string;
 }
 
 const STATUS_LABELS: Record<string, { label: string; color: string; icon: typeof CheckCircle }> = {
@@ -39,6 +41,7 @@ export default function MyReservations() {
   const queryClient = useQueryClient();
   const [, setLocation] = useLocation();
   const [selectedTab, setSelectedTab] = useState<"upcoming" | "past">("upcoming");
+  const [editingReservation, setEditingReservation] = useState<Reservation | null>(null);
 
   const { data: reservations = [], isLoading } = useQuery<Reservation[]>({
     queryKey: ["/api/reservations/my"],
@@ -60,26 +63,6 @@ export default function MyReservations() {
       toast({
         title: "취소 실패",
         description: "예약 취소 중 오류가 발생했습니다.",
-        variant: "destructive",
-      });
-    },
-  });
-
-  const confirmReservation = useMutation({
-    mutationFn: async (reservationId: string) => {
-      return apiRequest("PATCH", `/api/reservations/${reservationId}/customer-action`, { action: "confirm" });
-    },
-    onSuccess: () => {
-      toast({
-        title: "예약 확인됨",
-        description: "예약 실행을 확인했습니다.",
-      });
-      queryClient.invalidateQueries({ queryKey: ["/api/reservations/my"] });
-    },
-    onError: () => {
-      toast({
-        title: "확인 실패",
-        description: "예약 확인 중 오류가 발생했습니다.",
         variant: "destructive",
       });
     },
@@ -107,23 +90,26 @@ export default function MyReservations() {
 
   const displayReservations = selectedTab === "upcoming" ? upcomingReservations : pastReservations;
 
-  const formatDate = (dateStr: string) => {
+  const formatDateWithWeekday = (dateStr: string) => {
     const date = new Date(dateStr);
-    return date.toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "short" });
+    return date.toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "short" });
   };
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#121212]">
-      <div className="sticky top-0 z-50 bg-white dark:bg-[#1A1A1A] shadow-sm">
+      <div className="sticky top-0 z-50 shadow-sm" style={{ backgroundColor: primaryColor }}>
         <div className="flex items-center h-14 px-4">
           <button
             onClick={() => window.history.back()}
-            className="w-10 h-10 flex items-center justify-center rounded-full hover-elevate"
+            className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/20"
             data-testid="button-back"
           >
-            <ArrowLeft className="w-6 h-6 text-[#1A1A1A] dark:text-white" />
+            <ArrowLeft className="w-6 h-6 text-white" />
           </button>
-          <span className="flex-1 text-center font-semibold text-[#1A1A1A] dark:text-white">내 예약</span>
+          <span className="flex-1 text-center text-lg font-semibold text-white flex items-center justify-center gap-2">
+            <CalendarCheck className="w-5 h-5" />
+            내 예약
+          </span>
           <div className="w-10" />
         </div>
       </div>
@@ -132,7 +118,7 @@ export default function MyReservations() {
         <div className="flex gap-2 mb-4">
           <Button
             variant={selectedTab === "upcoming" ? "default" : "outline"}
-            className="flex-1"
+            className={`flex-1 border-0`}
             onClick={() => setSelectedTab("upcoming")}
             style={selectedTab === "upcoming" ? { backgroundColor: primaryColor } : {}}
             data-testid="tab-upcoming"
@@ -141,7 +127,7 @@ export default function MyReservations() {
           </Button>
           <Button
             variant={selectedTab === "past" ? "default" : "outline"}
-            className="flex-1"
+            className={`flex-1 border-0`}
             onClick={() => setSelectedTab("past")}
             style={selectedTab === "past" ? { backgroundColor: primaryColor } : {}}
             data-testid="tab-past"
@@ -175,8 +161,8 @@ export default function MyReservations() {
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div>
-                      <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${statusInfo.color}`}>
-                        <StatusIcon className="w-3 h-3" />
+                      <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium ${statusInfo.color}`}>
+                        <StatusIcon className="w-4 h-4" />
                         {statusInfo.label}
                       </span>
                     </div>
@@ -185,58 +171,46 @@ export default function MyReservations() {
                     </span>
                   </div>
 
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4" style={{ color: primaryColor }} />
-                      <span className="font-medium">{formatDate(reservation.reservationDate)}</span>
+                  {reservation.businessName && (
+                    <div className="flex items-center gap-2 mb-3">
+                      <Store className="w-4 h-4" style={{ color: primaryColor }} />
+                      <span className="font-semibold text-base">{reservation.businessName}</span>
                     </div>
-                    <div className="flex items-center gap-2">
+                  )}
+
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <Calendar className="w-4 h-4" style={{ color: primaryColor }} />
+                      <span className="font-medium">{formatDateWithWeekday(reservation.reservationDate)}</span>
+                      <span className="text-muted-foreground">|</span>
                       <Clock className="w-4 h-4" style={{ color: primaryColor }} />
                       <span>{reservation.reservationTime}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
+                      <span className="text-muted-foreground">|</span>
                       <Users className="w-4 h-4" style={{ color: primaryColor }} />
                       <span>{reservation.partySize}명</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Phone className="w-4 h-4" style={{ color: primaryColor }} />
-                      <span>{reservation.customerPhone}</span>
-                    </div>
                     {reservation.requestNote && (
-                      <div className="mt-2 p-2 bg-muted/50 rounded-lg">
+                      <div className="flex items-start gap-2 mt-2 p-2 bg-muted/50 rounded-lg">
+                        <FileText className="w-4 h-4 mt-0.5" style={{ color: primaryColor }} />
                         <p className="text-sm text-muted-foreground">{reservation.requestNote}</p>
                       </div>
                     )}
                   </div>
 
-                  {reservation.status === "confirmed" && !reservation.customerAction && selectedTab === "upcoming" && (
+                  {(reservation.status === "pending" || reservation.status === "confirmed") && selectedTab === "upcoming" && (
                     <div className="flex gap-2 mt-4 pt-4 border-t border-border">
                       <Button
                         variant="outline"
-                        className="flex-1"
-                        onClick={() => cancelReservation.mutate(reservation.id)}
-                        disabled={cancelReservation.isPending}
-                        data-testid={`button-cancel-${reservation.id}`}
+                        className="flex-1 border-0 bg-muted/50"
+                        onClick={() => setEditingReservation(reservation)}
+                        data-testid={`button-edit-${reservation.id}`}
                       >
-                        예약 취소
+                        <Edit className="w-4 h-4 mr-1" />
+                        예약 변경
                       </Button>
-                      <Button
-                        className="flex-1"
-                        style={{ backgroundColor: primaryColor }}
-                        onClick={() => confirmReservation.mutate(reservation.id)}
-                        disabled={confirmReservation.isPending}
-                        data-testid={`button-confirm-${reservation.id}`}
-                      >
-                        예약 실행
-                      </Button>
-                    </div>
-                  )}
-
-                  {reservation.status === "pending" && selectedTab === "upcoming" && (
-                    <div className="flex gap-2 mt-4 pt-4 border-t border-border">
                       <Button
                         variant="outline"
-                        className="flex-1"
+                        className="flex-1 border-0 bg-red-50 text-red-600 hover:bg-red-100"
                         onClick={() => cancelReservation.mutate(reservation.id)}
                         disabled={cancelReservation.isPending}
                         data-testid={`button-cancel-${reservation.id}`}
@@ -262,6 +236,14 @@ export default function MyReservations() {
 
       <div className="h-20" />
       <BottomTabNav />
+
+      {editingReservation && (
+        <ReservationEditModal
+          isOpen={!!editingReservation}
+          onClose={() => setEditingReservation(null)}
+          reservation={editingReservation}
+        />
+      )}
     </div>
   );
 }

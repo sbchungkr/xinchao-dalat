@@ -4330,7 +4330,20 @@ export async function registerRoutes(
         .where(eq(reservations.userId, user.id))
         .orderBy(desc(reservations.createdAt));
 
-      res.json(userReservations);
+      // Get business names for each reservation
+      const reservationsWithBusinessNames = await Promise.all(
+        userReservations.map(async (reservation) => {
+          const [business] = await db.select({ name: businessRegistrations.name })
+            .from(businessRegistrations)
+            .where(eq(businessRegistrations.id, reservation.businessId));
+          return {
+            ...reservation,
+            businessName: business?.name || "알 수 없는 업소",
+          };
+        })
+      );
+
+      res.json(reservationsWithBusinessNames);
     } catch (error) {
       console.error("Failed to get user reservations:", error);
       res.status(500).json({ error: "Failed to get reservations" });
@@ -4491,6 +4504,63 @@ export async function registerRoutes(
       res.json(updatedReservation);
     } catch (error) {
       console.error("Failed to update customer action:", error);
+      res.status(500).json({ error: "Failed to update reservation" });
+    }
+  });
+
+  // Update reservation (customer can modify their own reservation)
+  app.patch("/api/reservations/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const { id } = req.params;
+      const { customerName, reservationDate, reservationTime, partySize, requestNote } = req.body;
+
+      const [existingReservation] = await db.select()
+        .from(reservations)
+        .where(eq(reservations.id, id));
+
+      if (!existingReservation) {
+        return res.status(404).json({ error: "Reservation not found" });
+      }
+
+      if (existingReservation.userId !== user.id) {
+        return res.status(403).json({ error: "Not authorized" });
+      }
+
+      // Only allow modification of pending or confirmed reservations
+      if (!["pending", "confirmed"].includes(existingReservation.status)) {
+        return res.status(400).json({ error: "Cannot modify this reservation" });
+      }
+
+      const [updatedReservation] = await db.update(reservations)
+        .set({
+          customerName: customerName || existingReservation.customerName,
+          reservationDate: reservationDate || existingReservation.reservationDate,
+          reservationTime: reservationTime || existingReservation.reservationTime,
+          partySize: partySize ?? existingReservation.partySize,
+          requestNote: requestNote !== undefined ? requestNote : existingReservation.requestNote,
+          status: "pending", // Reset to pending after modification
+        })
+        .where(eq(reservations.id, id))
+        .returning();
+
+      // Notify business owner about reservation modification
+      await db.insert(notifications).values({
+        userId: existingReservation.businessOwnerId,
+        type: "reservation_modified",
+        title: "예약 변경",
+        message: `${customerName || existingReservation.customerName}님이 ${reservationDate || existingReservation.reservationDate} ${reservationTime || existingReservation.reservationTime} 예약을 변경했습니다.`,
+        relatedId: id,
+        relatedType: "reservation",
+      });
+
+      res.json(updatedReservation);
+    } catch (error) {
+      console.error("Failed to update reservation:", error);
       res.status(500).json({ error: "Failed to update reservation" });
     }
   });
