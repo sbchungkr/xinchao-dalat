@@ -71,10 +71,10 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
       return;
     }
 
-    if (!customerName || !customerPhone || !reservationDate || !reservationTime) {
+    if (!customerName || !reservationDate || !reservationTime) {
       toast({
         title: "필수 정보 입력",
-        description: "이름, 연락처, 날짜, 시간을 모두 입력해 주세요.",
+        description: "이름, 날짜, 시간을 모두 입력해 주세요.",
         variant: "destructive",
       });
       return;
@@ -107,11 +107,11 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
         className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-[101] max-w-md mx-auto bg-background rounded-2xl shadow-xl max-h-[85vh] overflow-y-auto"
         data-testid="reservation-modal"
       >
-        <div className="sticky top-0 bg-background border-b border-border p-4 flex items-center justify-between">
+        <div className="sticky top-0 bg-primary text-primary-foreground p-4 flex items-center justify-between rounded-t-2xl">
           <h2 className="text-lg font-bold">예약 문의</h2>
           <button 
             onClick={onClose}
-            className="p-2 hover:bg-muted rounded-full transition-colors"
+            className="p-2 hover:bg-primary-foreground/20 rounded-full transition-colors"
             data-testid="button-close-reservation"
           >
             <X className="w-5 h-5" />
@@ -141,14 +141,13 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
           <div className="space-y-1">
             <label className="text-sm font-medium flex items-center gap-2">
               <Phone className="w-4 h-4" />
-              연락처 *
+              연락처 (선택)
             </label>
             <Input
               type="tel"
               value={customerPhone}
               onChange={(e) => setCustomerPhone(e.target.value)}
               placeholder="010-0000-0000"
-              required
               data-testid="input-customer-phone"
             />
           </div>
@@ -219,7 +218,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
             <Textarea
               value={requestNote}
               onChange={(e) => setRequestNote(e.target.value)}
-              placeholder="요청사항을 입력해 주세요 (선택)"
+              placeholder="서비스, 메뉴등 요청사항을 입력해 주세요(선택)"
               rows={3}
               data-testid="input-request-note"
             />
@@ -227,11 +226,12 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
 
           <Button
             type="submit"
-            className="w-full"
+            size="lg"
+            className="w-full text-base font-semibold"
             disabled={createReservation.isPending}
             data-testid="button-submit-reservation"
           >
-            {createReservation.isPending ? "요청 중..." : "예약 요청하기"}
+            {createReservation.isPending ? "요청 중..." : "예약요청"}
           </Button>
         </form>
       </div>
