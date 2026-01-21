@@ -735,11 +735,6 @@ export default function Premium() {
                                     <MessageCircle className="w-8 h-8 text-[#999999]" />
                                   </div>
                                 )}
-                                <div className="p-2">
-                                  <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
-                                    {card.korean}
-                                  </p>
-                                </div>
                               </button>
                             ))}
                           </div>
