@@ -30,16 +30,9 @@ export function AnnouncementPopup() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [dismissedIds, setDismissedIds] = useState<Set<string>>(new Set());
   
-  const { data: user } = useQuery<{ role: string } | null>({
-    queryKey: ["/api/auth/me"],
-    retry: false,
-  });
-  
   const { data: announcements } = useQuery<Announcement[]>({
     queryKey: ["/api/announcements"],
   });
-  
-  const userRole = user?.role || "guest";
   
   const filteredAnnouncements = announcements?.filter((a) => {
     if (dismissedIds.has(a.id)) return false;
@@ -47,13 +40,7 @@ export function AnnouncementPopup() {
     const sessionDismissed = sessionStorage.getItem(`dismissed-announcement-${a.id}`);
     if (sessionDismissed) return false;
     
-    if (a.target === "all") return true;
-    if (a.target === "guest" && !user) return true;
-    if (a.target === "general" && userRole === "general") return true;
-    if (a.target === "premium" && userRole === "premium") return true;
-    if (a.target === "business" && userRole === "business") return true;
-    
-    return false;
+    return true;
   }) || [];
   
   useEffect(() => {
