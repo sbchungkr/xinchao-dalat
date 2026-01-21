@@ -180,7 +180,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
                 <PopoverTrigger asChild>
                   <Button
                     variant="outline"
-                    className="w-full justify-start text-left font-normal text-base"
+                    className="w-full justify-start text-left font-normal text-base h-9"
                     data-testid="button-select-date"
                   >
                     {reservationDate ? format(reservationDate, "yyyy-MM-dd") : "날짜 선택"}
@@ -291,15 +291,18 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
             />
           </div>
 
-          <Button
-            type="submit"
-            size="lg"
-            className="w-full text-base font-semibold border-0"
-            disabled={createReservation.isPending}
-            data-testid="button-submit-reservation"
-          >
-            {createReservation.isPending ? "요청 중..." : "예약 요청"}
-          </Button>
+          <div className="flex justify-center">
+            <Button
+              type="submit"
+              size="lg"
+              className="w-4/5 text-base font-semibold border-0"
+              disabled={createReservation.isPending}
+              data-testid="button-submit-reservation"
+            >
+              <CalendarPlus className="w-5 h-5 mr-2" />
+              {createReservation.isPending ? "요청 중..." : "예약 요청"}
+            </Button>
+          </div>
         </form>
       </div>
     </>
