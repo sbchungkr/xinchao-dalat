@@ -47,11 +47,7 @@ export default function MyReservations() {
 
   const cancelReservation = useMutation({
     mutationFn: async (reservationId: string) => {
-      return apiRequest(`/api/reservations/${reservationId}/customer-action`, {
-        method: "PATCH",
-        body: JSON.stringify({ action: "cancel" }),
-        headers: { "Content-Type": "application/json" },
-      });
+      return apiRequest("PATCH", `/api/reservations/${reservationId}/customer-action`, { action: "cancel" });
     },
     onSuccess: () => {
       toast({
@@ -71,11 +67,7 @@ export default function MyReservations() {
 
   const confirmReservation = useMutation({
     mutationFn: async (reservationId: string) => {
-      return apiRequest(`/api/reservations/${reservationId}/customer-action`, {
-        method: "PATCH",
-        body: JSON.stringify({ action: "confirm" }),
-        headers: { "Content-Type": "application/json" },
-      });
+      return apiRequest("PATCH", `/api/reservations/${reservationId}/customer-action`, { action: "confirm" });
     },
     onSuccess: () => {
       toast({
