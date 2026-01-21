@@ -125,8 +125,8 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
           {/* User Info Section */}
           <div className="p-3 border-b border-border bg-muted/20">
             {user ? (
-              <div className="flex flex-col items-center text-center gap-1">
-                <div className={`w-16 h-16 rounded-full flex items-center justify-center overflow-hidden border-2 border-current/20 ${roleBadge?.bgColor || 'bg-gray-500/20'}`}>
+              <div className="flex flex-col items-center text-center gap-0.5">
+                <div className={`w-20 h-20 rounded-full flex items-center justify-center overflow-hidden border-2 border-current/20 ${roleBadge?.bgColor || 'bg-gray-500/20'}`}>
                   {user.profileImage ? (
                     <img src={user.profileImage} alt="프로필" className="w-full h-full object-cover" />
                   ) : (
@@ -134,15 +134,15 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                   )}
                 </div>
                 <div className="w-full">
-                  <p className="font-bold text-lg text-foreground" data-testid="text-user-name">
+                  <p className="font-bold text-lg text-foreground leading-tight" data-testid="text-user-name">
                     {user.displayName || user.email?.split('@')[0] || '사용자'}
                   </p>
-                  <p className="text-sm text-muted-foreground truncate" data-testid="text-user-email">
+                  <p className="text-sm text-muted-foreground truncate leading-tight" data-testid="text-user-email">
                     {user.email}
                   </p>
                   {roleBadge && (
                     <span 
-                      className={`inline-flex items-center gap-1.5 mt-2 px-3 py-1 text-xs font-medium rounded-full ${roleBadge.className}`}
+                      className={`inline-flex items-center gap-1.5 mt-1 px-3 py-1 text-xs font-medium rounded-full ${roleBadge.className}`}
                       style={roleBadge.textColor ? { color: roleBadge.textColor } : undefined}
                     >
                       <roleBadge.icon className="w-3.5 h-3.5" />
@@ -296,7 +296,7 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                 <img src={logoIcon} alt="XinChao DaNang" className="w-full h-full object-cover" />
               </div>
               <div>
-                <p className="font-bold text-lg text-foreground">XinChao DaNang</p>
+                <p className="font-bold text-base text-foreground">XinChao DaNang</p>
                 <p className="text-xs text-muted-foreground">다낭여행의 모든것</p>
               </div>
             </div>
