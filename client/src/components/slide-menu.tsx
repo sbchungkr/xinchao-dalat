@@ -105,8 +105,8 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
         data-testid="slide-menu"
       >
         <div className="flex flex-col h-full">
-          {/* Header with Title and Close Button - h-18 (72px), 연한 노란색 배경 */}
-          <div className="flex items-center justify-between h-[72px] px-4 border-b border-border bg-amber-50 dark:bg-amber-900/20">
+          {/* Header with Title and Close Button - h-18 (72px), 연한 회색 배경 */}
+          <div className="flex items-center justify-between h-[72px] px-4 border-b border-border bg-gray-100 dark:bg-gray-800/50">
             <div className="w-10" />
             <div className="flex-1 text-center">
               <h2 className="text-xl font-bold text-foreground">씬짜오 다낭</h2>
@@ -123,10 +123,10 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
           </div>
 
           {/* User Info Section */}
-          <div className="p-4 border-b border-border bg-muted/20">
+          <div className="p-3 border-b border-border bg-muted/20">
             {user ? (
-              <div className="flex flex-col items-center text-center gap-2">
-                <div className={`w-20 h-20 rounded-full flex items-center justify-center overflow-hidden border-2 border-current/20 ${roleBadge?.bgColor || 'bg-gray-500/20'}`}>
+              <div className="flex flex-col items-center text-center gap-1">
+                <div className={`w-16 h-16 rounded-full flex items-center justify-center overflow-hidden border-2 border-current/20 ${roleBadge?.bgColor || 'bg-gray-500/20'}`}>
                   {user.profileImage ? (
                     <img src={user.profileImage} alt="프로필" className="w-full h-full object-cover" />
                   ) : (
@@ -281,13 +281,16 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                     <LogOut className="w-5 h-5 text-muted-foreground" />
                     <span className="font-medium">로그아웃</span>
                   </button>
+
+                  {/* Separator after logout */}
+                  <div className="my-1 border-t border-border" />
                 </>
               )}
             </nav>
           </div>
 
-          {/* Footer with Logo - 연한 노란색 배경 */}
-          <div className="p-4 border-t border-border bg-amber-50 dark:bg-amber-900/20">
+          {/* Footer with Logo - 연한 회색 배경 */}
+          <div className="p-4 border-t border-border bg-gray-100 dark:bg-gray-800/50">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
                 <img src={logoIcon} alt="XinChao DaNang" className="w-full h-full object-cover" />
