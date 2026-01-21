@@ -676,7 +676,15 @@ export default function MyList() {
         <div className="mb-4">
           <div className="flex flex-col gap-2 mb-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 장소를 추가해 보세요</span>
+              <div className="flex items-center gap-2">
+                <div 
+                  className="w-8 h-8 rounded-full flex items-center justify-center"
+                  style={{ backgroundColor: "#5DBDBD20" }}
+                >
+                  <Plus className="w-4 h-4" style={{ color: "#5DBDBD" }} />
+                </div>
+                <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 장소를 추가해 보세요</span>
+              </div>
               <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
               <DialogTrigger asChild>
                 <Button 
@@ -813,12 +821,6 @@ export default function MyList() {
             {/* 내가 추가한 장소 섹션 */}
             <div className="mt-4">
               <div className="flex items-center gap-2 mb-3">
-                <div 
-                  className="w-8 h-8 rounded-full flex items-center justify-center"
-                  style={{ backgroundColor: "#5DBDBD20" }}
-                >
-                  <Plus className="w-4 h-4" style={{ color: "#5DBDBD" }} />
-                </div>
                 <h2 className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
                   내가 추가한 장소
                 </h2>
@@ -873,7 +875,15 @@ export default function MyList() {
             {/* 내가 추가한 정보 섹션 */}
             <div className="mt-4">
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 정보를 추가해 보세요</span>
+                <div className="flex items-center gap-2">
+                  <div 
+                    className="w-8 h-8 rounded-full flex items-center justify-center"
+                    style={{ backgroundColor: `${CATEGORY_CONFIG.info.color}20` }}
+                  >
+                    <StickyNote className="w-4 h-4" style={{ color: CATEGORY_CONFIG.info.color }} />
+                  </div>
+                  <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 정보를 추가해 보세요</span>
+                </div>
                 <Dialog open={isAddInfoDialogOpen} onOpenChange={(open) => {
                   setIsAddInfoDialogOpen(open);
                   if (!open) {
@@ -1034,12 +1044,6 @@ export default function MyList() {
               
               {/* 내가 추가한 정보 헤더 */}
               <div className="flex items-center gap-2 mb-3">
-                <div 
-                  className="w-8 h-8 rounded-full flex items-center justify-center"
-                  style={{ backgroundColor: `${CATEGORY_CONFIG.info.color}20` }}
-                >
-                  <StickyNote className="w-4 h-4" style={{ color: CATEGORY_CONFIG.info.color }} />
-                </div>
                 <h2 className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
                   내가 추가한 정보
                 </h2>
