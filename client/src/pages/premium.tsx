@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
@@ -147,6 +147,21 @@ export default function Premium() {
 
   const { data: guidesData } = useQuery<GuidesResponse>({
     queryKey: ["/api/premium-guides"],
+    enabled: isAuthenticated && canAccessPremium,
+  });
+
+  interface NewsArticle {
+    id: string;
+    rank: number;
+    title: string;
+    url: string;
+    thumbnailUrl?: string;
+    source: string;
+    fetchedAt: string;
+  }
+
+  const { data: newsData } = useQuery<NewsArticle[]>({
+    queryKey: ["/api/news"],
     enabled: isAuthenticated && canAccessPremium,
   });
 
@@ -349,6 +364,50 @@ export default function Premium() {
       </div>
 
       <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
+        {newsData && newsData.length > 0 && (
+          <div className="mb-6">
+            <div className="flex items-center gap-2 mb-4">
+              <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
+              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-news-section-title">
+                베트남 뉴스
+              </h2>
+              <Badge variant="secondary" className="text-xs">
+                많이 본 뉴스 TOP 5
+              </Badge>
+            </div>
+            <Card className="overflow-hidden">
+              <div className="divide-y divide-border">
+                {newsData.map((article) => (
+                  <a
+                    key={article.id}
+                    href={article.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-muted/50 transition-colors"
+                    data-testid={`news-article-${article.rank}`}
+                  >
+                    <div 
+                      className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm text-white"
+                      style={{ backgroundColor: article.rank <= 3 ? primaryColor : "#999" }}
+                    >
+                      {article.rank}
+                    </div>
+                    <span className="flex-1 text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-2">
+                      {article.title}
+                    </span>
+                    <ExternalLink className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                  </a>
+                ))}
+              </div>
+              <div className="px-4 py-2 bg-muted/30 border-t">
+                <p className="text-xs text-muted-foreground text-center">
+                  출처: insidevina.com | 매일 자동 업데이트
+                </p>
+              </div>
+            </Card>
+          </div>
+        )}
+
         {guidesData && guidesData.guides && guidesData.guides.length > 0 && (
           <div className="mb-6">
             <div className="flex items-center justify-between mb-4">
