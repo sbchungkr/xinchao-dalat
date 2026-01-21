@@ -728,19 +728,16 @@ export default function Premium() {
                                   <img
                                     src={communicationCardImages[card.image]}
                                     alt={card.korean}
-                                    className="w-full aspect-[4/3] object-cover"
+                                    className="w-full aspect-[3/4] object-cover"
                                   />
                                 ) : (
-                                  <div className="w-full aspect-[4/3] bg-[#E0E0E0] dark:bg-[#404244] flex items-center justify-center">
+                                  <div className="w-full aspect-[3/4] bg-[#E0E0E0] dark:bg-[#404244] flex items-center justify-center">
                                     <MessageCircle className="w-8 h-8 text-[#999999]" />
                                   </div>
                                 )}
                                 <div className="p-2">
-                                  <p className="font-medium text-xs text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
+                                  <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
                                     {card.korean}
-                                  </p>
-                                  <p className="text-[10px] text-[#666666] dark:text-[#BBBBBB] line-clamp-1">
-                                    {card.vietnamese}
                                   </p>
                                 </div>
                               </button>
