@@ -345,14 +345,6 @@ export default function AdminAnnouncements() {
   return (
     <AdminLayout>
       <div className="p-4 lg:p-6 space-y-4">
-        <div className="flex items-center gap-3">
-          <Megaphone className="w-6 h-6 text-primary" />
-          <div>
-            <h1 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">공지/알림 관리</h1>
-            <p className="text-sm text-[#666666] dark:text-[#999999]">공지사항 및 사용자 알림을 관리합니다</p>
-          </div>
-        </div>
-
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="announcements" className="flex items-center gap-2" data-testid="tab-announcements">
@@ -399,14 +391,14 @@ export default function AdminAnnouncements() {
                                 <TypeIcon className="w-3 h-3 mr-1" />
                                 {typeInfo.label}
                               </Badge>
+                              <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                                {announcement.title}
+                              </h3>
                               <Badge variant="outline">{getTargetLabel(announcement.target)}</Badge>
                               {announcement.priority > 0 && (
                                 <Badge variant="secondary">우선순위 {announcement.priority}</Badge>
                               )}
                             </div>
-                            <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
-                              {announcement.title}
-                            </h3>
                             {announcement.content && (
                               <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-2 mt-1">
                                 {announcement.content}
@@ -419,13 +411,6 @@ export default function AdminAnnouncements() {
                             </div>
                           </div>
                           <div className="flex items-center gap-2 flex-shrink-0">
-                            <Switch
-                              checked={announcement.isActive}
-                              onCheckedChange={(checked) => 
-                                toggleActiveMutation.mutate({ id: announcement.id, isActive: checked })
-                              }
-                              data-testid={`switch-active-${announcement.id}`}
-                            />
                             <Button 
                               size="sm"
                               className="border-0 bg-green-500 hover:bg-green-600 text-white"
@@ -444,6 +429,13 @@ export default function AdminAnnouncements() {
                               <Trash2 className="w-3 h-3 mr-1" />
                               삭제
                             </Button>
+                            <Switch
+                              checked={announcement.isActive}
+                              onCheckedChange={(checked) => 
+                                toggleActiveMutation.mutate({ id: announcement.id, isActive: checked })
+                              }
+                              data-testid={`switch-active-${announcement.id}`}
+                            />
                           </div>
                         </div>
 
@@ -463,18 +455,11 @@ export default function AdminAnnouncements() {
                                   <TypeIcon className="w-3 h-3 mr-1" />
                                   {typeInfo.label}
                                 </Badge>
+                                <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                                  {announcement.title}
+                                </h3>
                               </div>
-                              <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-2">
-                                {announcement.title}
-                              </h3>
                               <div className="flex items-center gap-2 mt-2">
-                                <Switch
-                                  checked={announcement.isActive}
-                                  onCheckedChange={(checked) => 
-                                    toggleActiveMutation.mutate({ id: announcement.id, isActive: checked })
-                                  }
-                                  data-testid={`switch-active-mobile-${announcement.id}`}
-                                />
                                 <Button 
                                   size="sm"
                                   className="border-0 bg-green-500 hover:bg-green-600 text-white h-7 px-2"
@@ -491,11 +476,18 @@ export default function AdminAnnouncements() {
                                   <Trash2 className="w-3 h-3 mr-1" />
                                   삭제
                                 </Button>
+                                <Switch
+                                  checked={announcement.isActive}
+                                  onCheckedChange={(checked) => 
+                                    toggleActiveMutation.mutate({ id: announcement.id, isActive: checked })
+                                  }
+                                  data-testid={`switch-active-mobile-${announcement.id}`}
+                                />
                               </div>
                             </div>
                           </div>
                           {announcement.content && (
-                            <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-3">
+                            <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-2">
                               {announcement.content}
                             </p>
                           )}
