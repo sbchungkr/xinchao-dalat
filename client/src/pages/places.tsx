@@ -892,7 +892,7 @@ export default function Places() {
       const mainImage = b.mainImage || fallbackImage;
       
       return {
-        id: `business-${b.id}`,
+        id: b.id,
         name: b.name || "",
         category: categoryId,
         subcategory: b.subcategoryId || "",
@@ -914,6 +914,7 @@ export default function Places() {
         menuTitle: b.menuTitle || undefined,
         latitude: b.latitude || undefined,
         longitude: b.longitude || undefined,
+        userId: b.userId || undefined,
         businessHours: b.businessHours ? (typeof b.businessHours === "string" ? JSON.parse(b.businessHours) : b.businessHours) : undefined,
       };
     });
