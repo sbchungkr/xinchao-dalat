@@ -4283,7 +4283,7 @@ export async function registerRoutes(
 
       const { businessId, businessOwnerId, customerName, customerPhone, reservationDate, reservationTime, partySize, requestNote } = req.body;
 
-      if (!businessId || !businessOwnerId || !customerName || !customerPhone || !reservationDate || !reservationTime) {
+      if (!businessId || !businessOwnerId || !customerName || !reservationDate || !reservationTime) {
         return res.status(400).json({ error: "Missing required fields" });
       }
 

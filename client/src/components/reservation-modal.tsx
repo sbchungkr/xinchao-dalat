@@ -3,6 +3,7 @@ import { X, Calendar, Clock, Users, Phone, User, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -24,7 +25,8 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
   const [customerName, setCustomerName] = useState(user?.displayName || "");
   const [customerPhone, setCustomerPhone] = useState("");
   const [reservationDate, setReservationDate] = useState("");
-  const [reservationTime, setReservationTime] = useState("");
+  const [selectedHour, setSelectedHour] = useState("");
+  const [selectedMinute, setSelectedMinute] = useState("");
   const [partySize, setPartySize] = useState(2);
   const [requestNote, setRequestNote] = useState("");
 
@@ -54,7 +56,8 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
     setCustomerName(user?.displayName || "");
     setCustomerPhone("");
     setReservationDate("");
-    setReservationTime("");
+    setSelectedHour("");
+    setSelectedMinute("");
     setPartySize(2);
     setRequestNote("");
   };
@@ -71,7 +74,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
       return;
     }
 
-    if (!customerName || !reservationDate || !reservationTime) {
+    if (!customerName || !reservationDate || !selectedHour || !selectedMinute) {
       toast({
         title: "필수 정보 입력",
         description: "이름, 날짜, 시간을 모두 입력해 주세요.",
@@ -79,6 +82,8 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
       });
       return;
     }
+
+    const reservationTime = `${selectedHour}:${selectedMinute}`;
 
     createReservation.mutate({
       businessId,
@@ -95,6 +100,9 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
   if (!isOpen) return null;
 
   const today = new Date().toISOString().split("T")[0];
+
+  const hours = Array.from({ length: 13 }, (_, i) => i.toString().padStart(2, "0"));
+  const minutes = ["00", "10", "20", "30", "40", "50"];
 
   return (
     <>
@@ -125,8 +133,8 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
           </div>
 
           <div className="space-y-1">
-            <label className="text-sm font-medium flex items-center gap-2">
-              <User className="w-4 h-4" />
+            <label className="text-base font-medium flex items-center gap-2">
+              <User className="w-4 h-4 text-primary" />
               예약자 이름 *
             </label>
             <Input
@@ -139,8 +147,8 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
           </div>
 
           <div className="space-y-1">
-            <label className="text-sm font-medium flex items-center gap-2">
-              <Phone className="w-4 h-4" />
+            <label className="text-base font-medium flex items-center gap-2">
+              <Phone className="w-4 h-4 text-primary" />
               연락처 (선택)
             </label>
             <Input
@@ -152,39 +160,58 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
-              <label className="text-sm font-medium flex items-center gap-2">
-                <Calendar className="w-4 h-4" />
-                날짜 *
-              </label>
-              <Input
-                type="date"
-                value={reservationDate}
-                onChange={(e) => setReservationDate(e.target.value)}
-                min={today}
-                required
-                data-testid="input-reservation-date"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-sm font-medium flex items-center gap-2">
-                <Clock className="w-4 h-4" />
-                시간 *
-              </label>
-              <Input
-                type="time"
-                value={reservationTime}
-                onChange={(e) => setReservationTime(e.target.value)}
-                required
-                data-testid="input-reservation-time"
-              />
+          <div className="space-y-1">
+            <label className="text-base font-medium flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-primary" />
+              날짜 *
+            </label>
+            <Input
+              type="date"
+              value={reservationDate}
+              onChange={(e) => setReservationDate(e.target.value)}
+              min={today}
+              required
+              className="[&::-webkit-calendar-picker-indicator]:cursor-pointer"
+              data-testid="input-reservation-date"
+            />
+          </div>
+
+          <div className="space-y-1">
+            <label className="text-base font-medium flex items-center gap-2">
+              <Clock className="w-4 h-4 text-primary" />
+              시간 *
+            </label>
+            <div className="grid grid-cols-2 gap-3">
+              <Select value={selectedHour} onValueChange={setSelectedHour}>
+                <SelectTrigger data-testid="select-hour">
+                  <SelectValue placeholder="시" />
+                </SelectTrigger>
+                <SelectContent>
+                  {hours.map((hour) => (
+                    <SelectItem key={hour} value={hour}>
+                      {hour}시
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select value={selectedMinute} onValueChange={setSelectedMinute}>
+                <SelectTrigger data-testid="select-minute">
+                  <SelectValue placeholder="분" />
+                </SelectTrigger>
+                <SelectContent>
+                  {minutes.map((minute) => (
+                    <SelectItem key={minute} value={minute}>
+                      {minute}분
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="text-sm font-medium flex items-center gap-2">
-              <Users className="w-4 h-4" />
+            <label className="text-base font-medium flex items-center gap-2">
+              <Users className="w-4 h-4 text-primary" />
               인원
             </label>
             <div className="flex items-center gap-3">
@@ -211,14 +238,14 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
           </div>
 
           <div className="space-y-1">
-            <label className="text-sm font-medium flex items-center gap-2">
-              <FileText className="w-4 h-4" />
-              요청사항
+            <label className="text-base font-medium flex items-center gap-2">
+              <FileText className="w-4 h-4 text-primary" />
+              요청사항 (선택)
             </label>
             <Textarea
               value={requestNote}
               onChange={(e) => setRequestNote(e.target.value)}
-              placeholder="서비스, 메뉴등 요청사항을 입력해 주세요(선택)"
+              placeholder="서비스, 메뉴등 요청사항을 입력해 주세요"
               rows={3}
               data-testid="input-request-note"
             />
@@ -227,7 +254,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
           <Button
             type="submit"
             size="lg"
-            className="w-full text-base font-semibold"
+            className="w-full text-base font-semibold border-0"
             disabled={createReservation.isPending}
             data-testid="button-submit-reservation"
           >
