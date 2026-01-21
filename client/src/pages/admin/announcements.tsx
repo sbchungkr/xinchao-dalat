@@ -365,9 +365,6 @@ export default function AdminAnnouncements() {
               <DialogTitle>
                 {editingAnnouncement ? "공지 수정" : "새 공지 작성"}
               </DialogTitle>
-              <DialogDescription>
-                공지사항을 작성하고 대상 회원에게 표시합니다.
-              </DialogDescription>
             </DialogHeader>
             
             <div className="space-y-4">
@@ -409,9 +406,9 @@ export default function AdminAnnouncements() {
                       className="w-full h-40 object-cover rounded-lg"
                     />
                     <Button
-                      variant="destructive"
+                      variant="ghost"
                       size="icon"
-                      className="absolute top-2 right-2 w-8 h-8 border-0"
+                      className="absolute bottom-2 right-2 w-8 h-8 border-0 bg-black/50 hover:bg-black/70 text-white rounded-full"
                       onClick={() => setFormData({ ...formData, imageUrl: "" })}
                     >
                       <X className="w-4 h-4" />
@@ -472,7 +469,6 @@ export default function AdminAnnouncements() {
               
               <div className="space-y-2">
                 <Label className="text-base font-medium">예약 게시 설정</Label>
-                <p className="text-xs text-muted-foreground">시작/종료 일시를 지정하면 해당 기간에만 공지가 표시됩니다.</p>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <Label className="text-sm">시작 일시</Label>
@@ -480,7 +476,7 @@ export default function AdminAnnouncements() {
                       type="datetime-local"
                       value={formData.startAt}
                       onChange={(e) => setFormData({ ...formData, startAt: e.target.value })}
-                      className="[&::-webkit-calendar-picker-indicator]:opacity-100"
+                      className="[&::-webkit-calendar-picker-indicator]:opacity-100 md:[&]:block [&]:text-sm"
                       data-testid="input-start-at"
                     />
                   </div>
@@ -491,7 +487,7 @@ export default function AdminAnnouncements() {
                       type="datetime-local"
                       value={formData.endAt}
                       onChange={(e) => setFormData({ ...formData, endAt: e.target.value })}
-                      className="[&::-webkit-calendar-picker-indicator]:opacity-100"
+                      className="[&::-webkit-calendar-picker-indicator]:opacity-100 md:[&]:block [&]:text-sm"
                       data-testid="input-end-at"
                     />
                   </div>
@@ -538,25 +534,27 @@ export default function AdminAnnouncements() {
               </div>
             </div>
             
-            <DialogFooter className="flex-row justify-end gap-2">
+            <DialogFooter className="flex-row justify-end gap-2 mt-4">
               <Button 
                 variant="outline" 
-                className="border-0"
+                className="border-0 min-h-10 px-4"
                 onClick={() => setIsPreviewOpen(true)}
                 disabled={!formData.title}
               >
                 <Eye className="w-4 h-4 mr-2" />
                 미리보기
               </Button>
-              <Button variant="outline" className="border-0" onClick={() => setIsDialogOpen(false)}>
+              <Button variant="outline" className="border-0 min-h-10 px-4" onClick={() => setIsDialogOpen(false)}>
+                <X className="w-4 h-4 mr-2" />
                 취소
               </Button>
               <Button 
-                className="border-0"
+                className="border-0 min-h-10 px-4"
                 onClick={handleSubmit}
                 disabled={createMutation.isPending || updateMutation.isPending}
                 data-testid="button-submit"
               >
+                <Plus className="w-4 h-4 mr-2" />
                 {editingAnnouncement ? "수정" : "생성"}
               </Button>
             </DialogFooter>
