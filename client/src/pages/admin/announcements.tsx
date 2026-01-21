@@ -562,68 +562,60 @@ export default function AdminAnnouncements() {
         </Dialog>
 
         <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
-          <DialogContent className="p-0 max-w-md overflow-hidden rounded-xl">
+          <DialogContent className="p-0 max-w-md overflow-hidden rounded-xl [&>button]:hidden">
             <DialogHeader className="sr-only">
               <DialogTitle>공지 미리보기</DialogTitle>
               <DialogDescription>공지가 사용자에게 어떻게 보이는지 확인합니다.</DialogDescription>
             </DialogHeader>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="absolute right-2 top-2 z-10 bg-black/30 hover:bg-black/50 text-white rounded-full w-8 h-8 border-0"
-              onClick={() => setIsPreviewOpen(false)}
-            >
-              <X className="h-4 w-4" />
-            </Button>
             
             <Card className="border-0 shadow-lg">
-              {formData.imageUrl ? (
-                <div className="aspect-[3/4] relative bg-muted">
-                  <img 
-                    src={formData.imageUrl} 
-                    alt={formData.title}
-                    className="w-full h-full object-cover rounded-t-xl"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  
-                  <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-                    <Badge className={`${previewTypeInfo.color} text-white mb-2`}>
-                      <PreviewTypeIcon className="w-3 h-3 mr-1" />
-                      {previewTypeInfo.label}
-                    </Badge>
-                    <h3 className="font-bold text-lg mb-1">{formData.title || "제목 없음"}</h3>
-                    {formData.content && (
-                      <p className="text-sm text-white/90 line-clamp-2">{formData.content}</p>
-                    )}
-                  </div>
-                </div>
-              ) : (
-                <CardContent className="p-6">
-                  <Badge className={`${previewTypeInfo.color} text-white mb-3`}>
+              <CardContent className="p-4 pb-2">
+                <div className="flex items-center gap-2 mb-2">
+                  <Badge className={`${previewTypeInfo.color} text-white`}>
                     <PreviewTypeIcon className="w-3 h-3 mr-1" />
                     {previewTypeInfo.label}
                   </Badge>
-                  <h3 className="font-bold text-lg text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">
-                    {formData.title || "제목 없음"}
-                  </h3>
-                  {formData.content && (
-                    <p className="text-sm text-[#666666] dark:text-[#999999]">
-                      {formData.content}
-                    </p>
-                  )}
+                </div>
+                <h3 className="font-bold text-lg text-[#1A1A1A] dark:text-[#ECEDEE]">
+                  {formData.title || "제목 없음"}
+                </h3>
+              </CardContent>
+              
+              {formData.imageUrl && (
+                <div className="px-4">
+                  <img 
+                    src={formData.imageUrl} 
+                    alt={formData.title}
+                    className="w-full aspect-video object-cover rounded-lg"
+                  />
+                </div>
+              )}
+              
+              {formData.content && (
+                <CardContent className="p-4 pt-3">
+                  <p className="text-sm text-[#666666] dark:text-[#999999] whitespace-pre-wrap">
+                    {formData.content}
+                  </p>
                 </CardContent>
               )}
               
-              <div className="p-4 flex items-center justify-end gap-2 bg-muted/30">
-                {formData.linkUrl && (
-                  <Button variant="outline" size="sm" className="border-0">
-                    <ExternalLink className="w-3 h-3 mr-1" />
-                    {formData.linkText || "자세히 보기"}
+              <div className="p-4 pt-2 space-y-3 border-t bg-muted/30">
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded border border-muted-foreground/30" />
+                  <span className="text-sm text-muted-foreground">일주일동안 보지 않기</span>
+                </div>
+                
+                <div className="flex items-center justify-end gap-2">
+                  {formData.linkUrl && (
+                    <Button variant="outline" size="sm" className="border-0">
+                      <ExternalLink className="w-3 h-3 mr-1" />
+                      {formData.linkText || "자세히 보기"}
+                    </Button>
+                  )}
+                  <Button size="sm" className="border-0" onClick={() => setIsPreviewOpen(false)}>
+                    닫기
                   </Button>
-                )}
-                <Button size="sm" className="border-0" onClick={() => setIsPreviewOpen(false)}>
-                  확인
-                </Button>
+                </div>
               </div>
             </Card>
           </DialogContent>

@@ -9,29 +9,33 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 import { 
   AlertTriangle, 
   AlertCircle, 
   Info, 
-  PartyPopper, 
-  X,
+  PartyPopper,
   ExternalLink,
   ChevronLeft,
   ChevronRight
 } from "lucide-react";
 import type { Announcement } from "@shared/schema";
 
-const typeConfig: Record<string, { icon: typeof AlertTriangle; color: string; bgColor: string }> = {
-  urgent: { icon: AlertTriangle, color: "text-red-500", bgColor: "bg-red-500" },
-  warning: { icon: AlertCircle, color: "text-orange-500", bgColor: "bg-orange-500" },
-  info: { icon: Info, color: "text-blue-500", bgColor: "bg-blue-500" },
-  event: { icon: PartyPopper, color: "text-purple-500", bgColor: "bg-purple-500" },
+const typeConfig: Record<string, { icon: typeof AlertTriangle; color: string; bgColor: string; label: string }> = {
+  urgent: { icon: AlertTriangle, color: "text-red-500", bgColor: "bg-red-500", label: "긴급" },
+  warning: { icon: AlertCircle, color: "text-orange-500", bgColor: "bg-orange-500", label: "주의" },
+  info: { icon: Info, color: "text-blue-500", bgColor: "bg-blue-500", label: "안내" },
+  event: { icon: PartyPopper, color: "text-purple-500", bgColor: "bg-purple-500", label: "이벤트" },
 };
+
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 export function AnnouncementPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [dismissedIds, setDismissedIds] = useState<Set<string>>(new Set());
+  const [hideForWeek, setHideForWeek] = useState(false);
   
   const { data: announcements } = useQuery<Announcement[]>({
     queryKey: ["/api/announcements"],
@@ -42,6 +46,12 @@ export function AnnouncementPopup() {
     
     const sessionDismissed = sessionStorage.getItem(`dismissed-announcement-${a.id}`);
     if (sessionDismissed) return false;
+    
+    const weekDismissed = localStorage.getItem(`week-dismissed-announcement-${a.id}`);
+    if (weekDismissed) {
+      const dismissedAt = parseInt(weekDismissed);
+      if (Date.now() - dismissedAt < WEEK_MS) return false;
+    }
     
     return true;
   }) || [];
@@ -55,11 +65,17 @@ export function AnnouncementPopup() {
   
   const currentAnnouncement = filteredAnnouncements[currentIndex];
   
-  const handleDismiss = () => {
+  const handleClose = () => {
     if (currentAnnouncement) {
-      sessionStorage.setItem(`dismissed-announcement-${currentAnnouncement.id}`, "true");
+      if (hideForWeek) {
+        localStorage.setItem(`week-dismissed-announcement-${currentAnnouncement.id}`, Date.now().toString());
+      } else {
+        sessionStorage.setItem(`dismissed-announcement-${currentAnnouncement.id}`, "true");
+      }
       setDismissedIds(prev => new Set(prev).add(currentAnnouncement.id));
     }
+    
+    setHideForWeek(false);
     
     if (currentIndex >= filteredAnnouncements.length - 1) {
       setIsOpen(false);
@@ -75,81 +91,60 @@ export function AnnouncementPopup() {
     setCurrentIndex((prev) => Math.min(filteredAnnouncements.length - 1, prev + 1));
   };
   
-  const handleClose = () => {
-    filteredAnnouncements.forEach((a) => {
-      sessionStorage.setItem(`dismissed-announcement-${a.id}`, "true");
-      setDismissedIds(prev => new Set(prev).add(a.id));
-    });
-    setIsOpen(false);
-  };
-  
   if (!currentAnnouncement) return null;
   
   const config = typeConfig[currentAnnouncement.type] || typeConfig.info;
   const TypeIcon = config.icon;
   
+  const renderContent = (text: string) => {
+    return text.split('\n').map((line, i) => (
+      <span key={i}>
+        {line}
+        {i < text.split('\n').length - 1 && <br />}
+      </span>
+    ));
+  };
+  
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="p-0 max-w-md overflow-hidden rounded-xl">
+      <DialogContent className="p-0 max-w-md overflow-hidden rounded-xl [&>button]:hidden">
         <DialogTitle className="sr-only">공지사항</DialogTitle>
         <DialogDescription className="sr-only">
           현재 활성화된 공지사항을 확인합니다.
         </DialogDescription>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="absolute right-2 top-2 z-10 bg-black/30 hover:bg-black/50 text-white rounded-full w-8 h-8 border-0"
-          onClick={handleClose}
-          data-testid="button-close-announcement"
-        >
-          <X className="h-4 w-4" />
-        </Button>
         
         <Card className="border-0 shadow-lg overflow-hidden">
-          {currentAnnouncement.imageUrl ? (
-            <div className="aspect-[3/4] relative bg-muted">
+          <CardContent className="p-4 pb-2">
+            <div className="flex items-center gap-2 mb-2">
+              <Badge className={`${config.bgColor} text-white`}>
+                <TypeIcon className="w-3 h-3 mr-1" />
+                {config.label}
+              </Badge>
+            </div>
+            <h3 className="font-bold text-lg text-[#1A1A1A] dark:text-[#ECEDEE]">
+              {currentAnnouncement.title}
+            </h3>
+          </CardContent>
+          
+          {currentAnnouncement.imageUrl && (
+            <div className="px-4">
               <img 
                 src={currentAnnouncement.imageUrl} 
                 alt={currentAnnouncement.title}
-                className="w-full h-full object-cover"
+                className="w-full aspect-video object-cover rounded-lg"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              
-              <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-                <Badge className={`${config.bgColor} text-white mb-2`}>
-                  <TypeIcon className="w-3 h-3 mr-1" />
-                  {currentAnnouncement.type === "urgent" && "긴급"}
-                  {currentAnnouncement.type === "warning" && "주의"}
-                  {currentAnnouncement.type === "info" && "안내"}
-                  {currentAnnouncement.type === "event" && "이벤트"}
-                </Badge>
-                <h3 className="font-bold text-lg mb-1">{currentAnnouncement.title}</h3>
-                {currentAnnouncement.content && (
-                  <p className="text-sm text-white/90 line-clamp-2">{currentAnnouncement.content}</p>
-                )}
-              </div>
             </div>
-          ) : (
-            <CardContent className="p-6">
-              <Badge className={`${config.bgColor} text-white mb-3`}>
-                <TypeIcon className="w-3 h-3 mr-1" />
-                {currentAnnouncement.type === "urgent" && "긴급"}
-                {currentAnnouncement.type === "warning" && "주의"}
-                {currentAnnouncement.type === "info" && "안내"}
-                {currentAnnouncement.type === "event" && "이벤트"}
-              </Badge>
-              <h3 className="font-bold text-lg text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">
-                {currentAnnouncement.title}
-              </h3>
-              {currentAnnouncement.content && (
-                <p className="text-sm text-[#666666] dark:text-[#999999]">
-                  {currentAnnouncement.content}
-                </p>
-              )}
+          )}
+          
+          {currentAnnouncement.content && (
+            <CardContent className="p-4 pt-3">
+              <p className="text-sm text-[#666666] dark:text-[#999999]">
+                {renderContent(currentAnnouncement.content)}
+              </p>
             </CardContent>
           )}
           
-          <div className="p-4 flex items-center justify-between bg-muted/30">
+          <div className="px-4 pb-2">
             <div className="flex items-center gap-1">
               {filteredAnnouncements.length > 1 && (
                 <>
@@ -179,8 +174,22 @@ export function AnnouncementPopup() {
                 </>
               )}
             </div>
-            
+          </div>
+          
+          <div className="p-4 pt-2 space-y-3 border-t bg-muted/30">
             <div className="flex items-center gap-2">
+              <Checkbox 
+                id="hide-week" 
+                checked={hideForWeek}
+                onCheckedChange={(checked) => setHideForWeek(checked === true)}
+                data-testid="checkbox-hide-week"
+              />
+              <Label htmlFor="hide-week" className="text-sm text-muted-foreground cursor-pointer">
+                일주일동안 보지 않기
+              </Label>
+            </div>
+            
+            <div className="flex items-center justify-end gap-2">
               {currentAnnouncement.linkUrl && (
                 <Button
                   variant="outline"
@@ -193,8 +202,8 @@ export function AnnouncementPopup() {
                   {currentAnnouncement.linkText || "자세히 보기"}
                 </Button>
               )}
-              <Button size="sm" className="border-0" onClick={handleDismiss} data-testid="button-dismiss-announcement">
-                확인
+              <Button size="sm" className="border-0" onClick={handleClose} data-testid="button-close-announcement">
+                닫기
               </Button>
             </div>
           </div>
