@@ -181,7 +181,7 @@ export default function Home() {
           data-testid="button-menu"
           onClick={() => setIsSlideMenuOpen(true)}
         >
-          <Menu className="w-10 h-10" strokeWidth={3} />
+          <Menu className="w-12 h-12" strokeWidth={3} />
         </Button>
         <div className="text-center flex flex-col items-center">
           <div 
@@ -212,7 +212,7 @@ export default function Home() {
           {user && (
             <Link href="/notifications">
               <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20 rounded-full relative" data-testid="button-notifications">
-                <Bell className="w-9 h-9" strokeWidth={2.5} />
+                <Bell className="w-12 h-12" strokeWidth={2.5} />
                 {unreadCount > 0 && (
                   <span className="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-[10px] rounded-full min-w-[18px] h-[18px] flex items-center justify-center font-bold px-1">
                     {unreadCount > 99 ? "99+" : unreadCount}
