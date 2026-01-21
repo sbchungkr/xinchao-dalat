@@ -42,7 +42,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
     onSuccess: () => {
       toast({
         title: "예약 요청 완료",
-        description: "예약 요청이 전송되었습니다. 사업자 확인 후 알림을 받으실 수 있습니다.",
+        description: "예약 요청이 전송되었습니다. 업소에서 확인 후 알림을 받으실 수 있습니다.",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/reservations/my"] });
       onClose();

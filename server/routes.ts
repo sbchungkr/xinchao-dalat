@@ -5,7 +5,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations } from "@shared/schema";
 import { eq, asc, desc, ne, and } from "drizzle-orm";
 import { 
   authMiddleware, 
