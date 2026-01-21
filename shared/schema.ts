@@ -785,3 +785,46 @@ export const insertNewsArticleSchema = createInsertSchema(newsArticles).omit({
 
 export type InsertNewsArticle = z.infer<typeof insertNewsArticleSchema>;
 export type NewsArticle = typeof newsArticles.$inferSelect;
+
+// Announcement Target Types
+export const announcementTargets = ["all", "guest", "general", "premium", "business"] as const;
+export type AnnouncementTarget = typeof announcementTargets[number];
+
+// Announcement Types
+export const announcementTypes = ["urgent", "warning", "info", "event"] as const;
+export type AnnouncementType = typeof announcementTypes[number];
+
+// Announcements - 긴급공지 시스템
+export const announcements = pgTable("announcements", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  content: text("content"),
+  imageUrl: text("image_url"),
+  linkUrl: text("link_url"),
+  linkText: text("link_text"),
+  type: text("type").notNull().default("info"), // urgent, warning, info, event
+  target: text("target").notNull().default("all"), // all, guest, general, premium, business
+  startAt: timestamp("start_at").defaultNow(),
+  endAt: timestamp("end_at"),
+  isActive: boolean("is_active").notNull().default(true),
+  priority: integer("priority").notNull().default(0), // higher = more important
+  viewCount: integer("view_count").notNull().default(0),
+  createdBy: varchar("created_by"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  isActiveIdx: index("announcements_is_active_idx").on(table.isActive),
+  targetIdx: index("announcements_target_idx").on(table.target),
+  startAtIdx: index("announcements_start_at_idx").on(table.startAt),
+  endAtIdx: index("announcements_end_at_idx").on(table.endAt),
+}));
+
+export const insertAnnouncementSchema = createInsertSchema(announcements).omit({
+  id: true,
+  viewCount: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertAnnouncement = z.infer<typeof insertAnnouncementSchema>;
+export type Announcement = typeof announcements.$inferSelect;
