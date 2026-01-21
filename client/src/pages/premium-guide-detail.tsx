@@ -20,7 +20,10 @@ import {
   Save,
   X,
   Upload,
-  Plus
+  Plus,
+  Newspaper,
+  ExternalLink,
+  RefreshCw
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -70,6 +73,16 @@ interface PremiumGuide {
   updatedAt?: string;
 }
 
+interface NewsArticle {
+  id: string;
+  rank: number;
+  title: string;
+  url: string;
+  thumbnailUrl?: string;
+  source: string;
+  fetchedAt?: string;
+}
+
 const guideTypeInfo: Record<string, { label: string; icon: typeof BookOpen; color: string }> = {
   monthly: { label: "월간 다낭", icon: Calendar, color: "#8B5CF6" },
   travel_course: { label: "여행 코스", icon: BookOpen, color: "#3B82F6" },
@@ -88,6 +101,28 @@ export default function PremiumGuideDetail() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   const isAdmin = user?.role === "admin" || user?.role === "subadmin";
+
+  const { data: newsArticles = [], isLoading: newsLoading } = useQuery<NewsArticle[]>({
+    queryKey: ["/api/news"],
+  });
+
+  const refreshNewsMutation = useMutation({
+    mutationFn: async () => {
+      const response = await fetch("/api/admin/news/refresh", {
+        method: "POST",
+        credentials: "include",
+      });
+      if (!response.ok) throw new Error("Failed to refresh");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/news"] });
+      toast({ title: "뉴스가 업데이트되었습니다." });
+    },
+    onError: () => {
+      toast({ title: "뉴스 업데이트 실패", variant: "destructive" });
+    },
+  });
 
   useEffect(() => {
     const handleContextMenu = (e: MouseEvent) => {
@@ -754,6 +789,65 @@ export default function PremiumGuideDetail() {
             ))}
           </div>
         )}
+
+        {/* Vietnam News Section */}
+        <Card className="p-4">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-semibold flex items-center gap-2">
+              <Newspaper className="w-4 h-4 text-red-500" />
+              오늘의 베트남 뉴스
+            </h3>
+            {isAdmin && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => refreshNewsMutation.mutate()}
+                disabled={refreshNewsMutation.isPending}
+                className="h-8 w-8"
+                data-testid="button-refresh-news"
+              >
+                <RefreshCw className={`w-4 h-4 ${refreshNewsMutation.isPending ? 'animate-spin' : ''}`} />
+              </Button>
+            )}
+          </div>
+          
+          {newsLoading ? (
+            <div className="flex items-center justify-center py-8">
+              <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+            </div>
+          ) : newsArticles.length > 0 ? (
+            <div className="space-y-3">
+              {newsArticles.map((article) => (
+                <a
+                  key={article.id}
+                  href={article.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 p-2 rounded-lg hover-elevate transition-colors group"
+                  data-testid={`news-article-${article.rank}`}
+                >
+                  <span className="w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
+                    {article.rank}
+                  </span>
+                  <span className="flex-1 text-sm leading-relaxed group-hover:text-primary transition-colors">
+                    {article.title}
+                  </span>
+                  <ExternalLink className="w-4 h-4 text-muted-foreground flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </a>
+              ))}
+            </div>
+          ) : (
+            <p className="text-center text-muted-foreground py-4 text-sm">
+              뉴스를 불러오는 중입니다...
+            </p>
+          )}
+          
+          <div className="mt-4 pt-3 border-t border-border">
+            <p className="text-xs text-muted-foreground text-center">
+              출처: insidevina.com · 매일 오전 6시 자동 업데이트
+            </p>
+          </div>
+        </Card>
       </div>
 
       {selectedImage && (

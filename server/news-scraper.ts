@@ -26,57 +26,50 @@ export async function scrapeTopNews(): Promise<ScrapedArticle[]> {
     const html = await response.text();
     const articles: ScrapedArticle[] = [];
 
-    const rankPattern = /(\d)\s*\n\s*\[\*\*([^*]+)\*\*\]\((https:\/\/www\.insidevina\.com\/news\/articleView\.html\?idxno=\d+)\)/g;
+    // Find "많이 본 뉴스" section and extract articles
+    // Pattern: <div class="auto-number">1</div> followed by <a href="..."><H2 class="auto-titles">Title</H2></a>
     
-    let match;
-    while ((match = rankPattern.exec(html)) !== null && articles.length < 5) {
-      const rank = parseInt(match[1], 10);
-      const title = match[2].trim();
-      const url = match[3];
+    // Extract the "많이 본 뉴스" section
+    const mostViewedMatch = html.match(/많이\s*본\s*뉴스[\s\S]*?<div\s+id="skin-2"[\s\S]*?<\/section>/i);
+    
+    if (mostViewedMatch) {
+      const sectionHtml = mostViewedMatch[0];
       
-      if (rank >= 1 && rank <= 5 && !articles.find(a => a.rank === rank)) {
-        const thumbPattern = new RegExp(
-          `\\[!\\[${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\]\\((https://cdn\\.insidevina\\.com[^)]+)\\)\\]`,
-          'i'
-        );
-        const thumbMatch = html.match(thumbPattern);
+      // Pattern: auto-number with rank, followed by link with H2 title
+      const itemPattern = /<div\s+class="auto-number">(\d)<\/div>[\s\S]*?<a\s+href="([^"]+)"[^>]*>[\s\S]*?<H2[^>]*>([^<]+)<\/H2>/gi;
+      
+      let match;
+      while ((match = itemPattern.exec(sectionHtml)) !== null && articles.length < 5) {
+        const rank = parseInt(match[1], 10);
+        let url = match[2];
+        if (!url.startsWith('http')) {
+          url = `https://www.insidevina.com${url}`;
+        }
+        const title = match[3].trim();
         
-        articles.push({
-          rank,
-          title,
-          url,
-          thumbnailUrl: thumbMatch ? thumbMatch[1] : undefined,
-        });
-      }
-    }
-
-    if (articles.length === 0) {
-      const simplePattern = /\n(\d)\s*\n\s*\[\*\*(.+?)\*\*\]/g;
-      const urlPattern = /\(https:\/\/www\.insidevina\.com\/news\/articleView\.html\?idxno=(\d+)\)/g;
-      
-      const lines = html.split('\n');
-      for (let i = 0; i < lines.length && articles.length < 5; i++) {
-        const line = lines[i].trim();
-        if (/^[1-5]$/.test(line)) {
-          const rank = parseInt(line, 10);
-          for (let j = i + 1; j < Math.min(i + 5, lines.length); j++) {
-            const titleMatch = lines[j].match(/\[\*\*(.+?)\*\*\]/);
-            const urlMatch = lines[j].match(/\(https:\/\/www\.insidevina\.com\/news\/articleView\.html\?idxno=(\d+)\)/);
-            if (titleMatch && urlMatch) {
-              if (!articles.find(a => a.rank === rank)) {
-                articles.push({
-                  rank,
-                  title: titleMatch[1].trim(),
-                  url: `https://www.insidevina.com/news/articleView.html?idxno=${urlMatch[1]}`,
-                });
-              }
-              break;
-            }
-          }
+        if (rank >= 1 && rank <= 5 && !articles.find(a => a.rank === rank)) {
+          articles.push({ rank, title, url });
         }
       }
     }
 
+    // Fallback: Try to find auto-number pattern directly
+    if (articles.length === 0) {
+      const directPattern = /<div\s+class="auto-number">(\d)<\/div>[\s\S]*?<a\s+href="(https?:\/\/[^"]+articleView[^"]+)"[^>]*>[\s\S]*?<H2[^>]*class="auto-titles[^"]*"[^>]*>([^<]+)<\/H2>/gi;
+      
+      let match;
+      while ((match = directPattern.exec(html)) !== null && articles.length < 5) {
+        const rank = parseInt(match[1], 10);
+        const url = match[2];
+        const title = match[3].trim();
+        
+        if (rank >= 1 && rank <= 5 && !articles.find(a => a.rank === rank)) {
+          articles.push({ rank, title, url });
+        }
+      }
+    }
+
+    console.log(`[News Scraper] Found ${articles.length} articles`);
     return articles.sort((a, b) => a.rank - b.rank);
   } catch (error) {
     console.error("Error scraping news:", error);
