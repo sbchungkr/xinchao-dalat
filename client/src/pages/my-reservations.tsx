@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ArrowLeft, Calendar, Clock, Users, CheckCircle, XCircle, Clock3, AlertCircle, CalendarCheck, Store, FileText, Edit, Bell } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Users, CheckCircle, XCircle, Clock3, AlertCircle, CalendarCheck, Store, FileText, Edit, Bell, Trash2 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
 import { useTheme } from "@/components/theme-provider";
@@ -43,6 +43,7 @@ export default function MyReservations() {
   const [selectedTab, setSelectedTab] = useState<"upcoming" | "past">("upcoming");
   const [editingReservation, setEditingReservation] = useState<Reservation | null>(null);
   const [upcomingAlertReservation, setUpcomingAlertReservation] = useState<Reservation | null>(null);
+  const [cancelConfirmReservation, setCancelConfirmReservation] = useState<Reservation | null>(null);
 
   const { data: reservations = [], isLoading } = useQuery<Reservation[]>({
     queryKey: ["/api/reservations/my"],
@@ -203,8 +204,8 @@ export default function MyReservations() {
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div>
-                      <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium ${statusInfo.color}`}>
-                        <StatusIcon className="w-4 h-4" />
+                      <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${statusInfo.color}`}>
+                        <StatusIcon className="w-3.5 h-3.5" />
                         {statusInfo.label}
                       </span>
                     </div>
@@ -253,10 +254,11 @@ export default function MyReservations() {
                       <Button
                         variant="outline"
                         className="flex-1 border-0 bg-red-50 text-red-600 hover:bg-red-100"
-                        onClick={() => cancelReservation.mutate(reservation.id)}
+                        onClick={() => setCancelConfirmReservation(reservation)}
                         disabled={cancelReservation.isPending}
                         data-testid={`button-cancel-${reservation.id}`}
                       >
+                        <Trash2 className="w-4 h-4 mr-1" />
                         예약 취소
                       </Button>
                     </div>
@@ -344,6 +346,72 @@ export default function MyReservations() {
                   disabled={confirmReservation.isPending}
                 >
                   예약 실행
+                </Button>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+
+      {/* 예약 취소 확인 모달 */}
+      {cancelConfirmReservation && (
+        <>
+          <div 
+            className="fixed inset-0 z-[100] bg-black/50" 
+            onClick={() => setCancelConfirmReservation(null)}
+          />
+          <div className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-[101] max-w-md mx-auto bg-background rounded-2xl shadow-xl overflow-hidden">
+            <div className="bg-red-500 text-white p-4 flex items-center gap-3">
+              <Trash2 className="w-6 h-6" />
+              <h2 className="text-lg font-bold">예약 취소</h2>
+            </div>
+            <div className="p-6">
+              <div className="text-center mb-6">
+                <p className="text-lg font-semibold mb-2">
+                  예약을 취소하시겠습니까?
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  취소된 예약은 복구할 수 없습니다.
+                </p>
+              </div>
+
+              <div className="bg-muted/50 rounded-xl p-4 mb-6 space-y-2">
+                {cancelConfirmReservation.businessName && (
+                  <div className="flex items-center gap-2">
+                    <Store className="w-4 h-4" style={{ color: primaryColor }} />
+                    <span className="font-semibold">{cancelConfirmReservation.businessName}</span>
+                  </div>
+                )}
+                <div className="flex items-center gap-2 flex-wrap text-sm">
+                  <Calendar className="w-4 h-4" style={{ color: primaryColor }} />
+                  <span>{formatDateWithWeekday(cancelConfirmReservation.reservationDate)}</span>
+                  <span className="text-muted-foreground">|</span>
+                  <Clock className="w-4 h-4" style={{ color: primaryColor }} />
+                  <span>{cancelConfirmReservation.reservationTime}</span>
+                  <span className="text-muted-foreground">|</span>
+                  <Users className="w-4 h-4" style={{ color: primaryColor }} />
+                  <span>{cancelConfirmReservation.partySize}명</span>
+                </div>
+              </div>
+
+              <div className="flex gap-3">
+                <Button
+                  variant="outline"
+                  className="flex-1 border-0 bg-muted/50"
+                  onClick={() => setCancelConfirmReservation(null)}
+                >
+                  돌아가기
+                </Button>
+                <Button
+                  className="flex-1 border-0 bg-red-500 hover:bg-red-600 text-white"
+                  onClick={() => {
+                    cancelReservation.mutate(cancelConfirmReservation.id);
+                    setCancelConfirmReservation(null);
+                  }}
+                  disabled={cancelReservation.isPending}
+                >
+                  <Trash2 className="w-4 h-4 mr-1" />
+                  예약 취소
                 </Button>
               </div>
             </div>
