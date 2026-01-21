@@ -24,6 +24,8 @@ import {
 import cookieParser from "cookie-parser";
 import { registerObjectStorageRoutes } from "./replit_integrations/object_storage";
 import { sendPasswordResetEmail, sendPasswordSetNotification } from "./email";
+import multer from "multer";
+import { ObjectStorageService, objectStorageClient } from "./replit_integrations/object_storage/objectStorage";
 
 // Cache for exchange rate history
 let exchangeHistoryCache: { data: any; timestamp: number; range: string } | null = null;
@@ -101,6 +103,57 @@ export async function registerRoutes(
   
   // Register object storage routes for file uploads
   registerObjectStorageRoutes(app);
+
+  // File upload endpoint using multer
+  const upload = multer({ 
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 10 * 1024 * 1024 }, // 10MB limit
+    fileFilter: (req, file, cb) => {
+      if (file.mimetype.startsWith("image/")) {
+        cb(null, true);
+      } else {
+        cb(new Error("Only image files are allowed"));
+      }
+    }
+  });
+
+  app.post("/api/upload", requireAuth, upload.single("file"), async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ error: "No file uploaded" });
+      }
+
+      const objectStorageService = new ObjectStorageService();
+      const privateDir = objectStorageService.getPrivateObjectDir();
+      const objectId = crypto.randomUUID();
+      const ext = path.extname(req.file.originalname) || ".jpg";
+      const objectName = `uploads/${objectId}${ext}`;
+      
+      // Parse the private dir to get bucket name
+      const privateDirParts = privateDir.split("/").filter(Boolean);
+      const bucketName = privateDirParts[0];
+      const prefix = privateDirParts.slice(1).join("/");
+      const fullObjectName = prefix ? `${prefix}/${objectName}` : objectName;
+
+      const bucket = objectStorageClient.bucket(bucketName);
+      const file = bucket.file(fullObjectName);
+
+      await file.save(req.file.buffer, {
+        contentType: req.file.mimetype,
+        metadata: {
+          originalName: req.file.originalname,
+          uploadedBy: req.user?.id,
+        },
+      });
+
+      // Return the URL to access the file
+      const url = `/objects/${objectName}`;
+      res.json({ url, objectPath: url });
+    } catch (error) {
+      console.error("Error uploading file:", error);
+      res.status(500).json({ error: "Failed to upload file" });
+    }
+  });
 
   // ============ CUSTOM AUTH ROUTES ============
   

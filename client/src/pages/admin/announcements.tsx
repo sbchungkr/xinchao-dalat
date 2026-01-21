@@ -34,7 +34,9 @@ import {
   Eye,
   Upload,
   X,
-  ExternalLink
+  ExternalLink,
+  Pencil,
+  Trash2
 } from "lucide-react";
 import type { Announcement } from "@shared/schema";
 
@@ -53,6 +55,17 @@ const targetOptions = [
   { value: "business", label: "사업자회원" },
 ];
 
+function getDefaultDateTime() {
+  const now = new Date();
+  return now.toISOString().slice(0, 16);
+}
+
+function getDefaultEndDateTime() {
+  const now = new Date();
+  now.setDate(now.getDate() + 7);
+  return now.toISOString().slice(0, 16);
+}
+
 export default function AdminAnnouncements() {
   const { toast } = useToast();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -68,8 +81,8 @@ export default function AdminAnnouncements() {
     linkText: "",
     type: "info",
     target: "all",
-    startAt: "",
-    endAt: "",
+    startAt: getDefaultDateTime(),
+    endAt: getDefaultEndDateTime(),
     priority: 0,
     isActive: true,
   });
@@ -139,8 +152,8 @@ export default function AdminAnnouncements() {
       linkText: "",
       type: "info",
       target: "all",
-      startAt: "",
-      endAt: "",
+      startAt: getDefaultDateTime(),
+      endAt: getDefaultEndDateTime(),
       priority: 0,
       isActive: true,
     });
@@ -162,8 +175,8 @@ export default function AdminAnnouncements() {
       linkText: announcement.linkText || "",
       type: announcement.type,
       target: announcement.target,
-      startAt: announcement.startAt ? new Date(announcement.startAt).toISOString().slice(0, 16) : "",
-      endAt: announcement.endAt ? new Date(announcement.endAt).toISOString().slice(0, 16) : "",
+      startAt: announcement.startAt ? new Date(announcement.startAt).toISOString().slice(0, 16) : getDefaultDateTime(),
+      endAt: announcement.endAt ? new Date(announcement.endAt).toISOString().slice(0, 16) : getDefaultEndDateTime(),
       priority: announcement.priority,
       isActive: announcement.isActive,
     });
@@ -303,7 +316,7 @@ export default function AdminAnnouncements() {
                           <span>조회: {announcement.viewCount}</span>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 flex-shrink-0 flex-wrap">
+                      <div className="flex items-center gap-2 flex-shrink-0">
                         <Switch
                           checked={announcement.isActive}
                           onCheckedChange={(checked) => 
@@ -312,21 +325,21 @@ export default function AdminAnnouncements() {
                           data-testid={`switch-active-${announcement.id}`}
                         />
                         <Button 
-                          variant="outline"
                           size="sm"
-                          className="border-0"
+                          className="border-0 bg-green-500 hover:bg-green-600 text-white"
                           onClick={() => openEditDialog(announcement)}
                           data-testid={`button-edit-${announcement.id}`}
                         >
+                          <Pencil className="w-3 h-3 mr-1" />
                           수정
                         </Button>
                         <Button 
-                          variant="outline"
                           size="sm"
-                          className="border-0 text-red-500 hover:text-red-600"
+                          className="border-0 bg-red-500 hover:bg-red-600 text-white"
                           onClick={() => handleDelete(announcement.id)}
                           data-testid={`button-delete-${announcement.id}`}
                         >
+                          <Trash2 className="w-3 h-3 mr-1" />
                           삭제
                         </Button>
                       </div>
@@ -467,6 +480,7 @@ export default function AdminAnnouncements() {
                       type="datetime-local"
                       value={formData.startAt}
                       onChange={(e) => setFormData({ ...formData, startAt: e.target.value })}
+                      className="[&::-webkit-calendar-picker-indicator]:opacity-100"
                       data-testid="input-start-at"
                     />
                   </div>
@@ -477,6 +491,7 @@ export default function AdminAnnouncements() {
                       type="datetime-local"
                       value={formData.endAt}
                       onChange={(e) => setFormData({ ...formData, endAt: e.target.value })}
+                      className="[&::-webkit-calendar-picker-indicator]:opacity-100"
                       data-testid="input-end-at"
                     />
                   </div>
@@ -523,7 +538,7 @@ export default function AdminAnnouncements() {
               </div>
             </div>
             
-            <DialogFooter className="gap-2">
+            <DialogFooter className="flex-row justify-end gap-2">
               <Button 
                 variant="outline" 
                 className="border-0"
@@ -549,7 +564,7 @@ export default function AdminAnnouncements() {
         </Dialog>
 
         <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
-          <DialogContent className="p-0 max-w-md overflow-hidden border-0 rounded-xl">
+          <DialogContent className="p-0 max-w-md overflow-hidden rounded-xl">
             <DialogHeader className="sr-only">
               <DialogTitle>공지 미리보기</DialogTitle>
               <DialogDescription>공지가 사용자에게 어떻게 보이는지 확인합니다.</DialogDescription>
@@ -563,54 +578,56 @@ export default function AdminAnnouncements() {
               <X className="h-4 w-4" />
             </Button>
             
-            {formData.imageUrl ? (
-              <div className="aspect-[3/4] relative bg-muted">
-                <img 
-                  src={formData.imageUrl} 
-                  alt={formData.title}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                
-                <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-                  <Badge className={`${previewTypeInfo.color} text-white mb-2`}>
+            <Card className="border-0 shadow-lg">
+              {formData.imageUrl ? (
+                <div className="aspect-[3/4] relative bg-muted">
+                  <img 
+                    src={formData.imageUrl} 
+                    alt={formData.title}
+                    className="w-full h-full object-cover rounded-t-xl"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  
+                  <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
+                    <Badge className={`${previewTypeInfo.color} text-white mb-2`}>
+                      <PreviewTypeIcon className="w-3 h-3 mr-1" />
+                      {previewTypeInfo.label}
+                    </Badge>
+                    <h3 className="font-bold text-lg mb-1">{formData.title || "제목 없음"}</h3>
+                    {formData.content && (
+                      <p className="text-sm text-white/90 line-clamp-2">{formData.content}</p>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <CardContent className="p-6">
+                  <Badge className={`${previewTypeInfo.color} text-white mb-3`}>
                     <PreviewTypeIcon className="w-3 h-3 mr-1" />
                     {previewTypeInfo.label}
                   </Badge>
-                  <h3 className="font-bold text-lg mb-1">{formData.title || "제목 없음"}</h3>
+                  <h3 className="font-bold text-lg text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">
+                    {formData.title || "제목 없음"}
+                  </h3>
                   {formData.content && (
-                    <p className="text-sm text-white/90 line-clamp-2">{formData.content}</p>
+                    <p className="text-sm text-[#666666] dark:text-[#999999]">
+                      {formData.content}
+                    </p>
                   )}
-                </div>
-              </div>
-            ) : (
-              <div className="p-6">
-                <Badge className={`${previewTypeInfo.color} text-white mb-3`}>
-                  <PreviewTypeIcon className="w-3 h-3 mr-1" />
-                  {previewTypeInfo.label}
-                </Badge>
-                <h3 className="font-bold text-lg text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">
-                  {formData.title || "제목 없음"}
-                </h3>
-                {formData.content && (
-                  <p className="text-sm text-[#666666] dark:text-[#999999]">
-                    {formData.content}
-                  </p>
-                )}
-              </div>
-            )}
-            
-            <div className="p-4 flex items-center justify-end gap-2 bg-muted/30">
-              {formData.linkUrl && (
-                <Button variant="outline" size="sm" className="border-0">
-                  <ExternalLink className="w-3 h-3 mr-1" />
-                  {formData.linkText || "자세히 보기"}
-                </Button>
+                </CardContent>
               )}
-              <Button size="sm" className="border-0" onClick={() => setIsPreviewOpen(false)}>
-                확인
-              </Button>
-            </div>
+              
+              <div className="p-4 flex items-center justify-end gap-2 bg-muted/30">
+                {formData.linkUrl && (
+                  <Button variant="outline" size="sm" className="border-0">
+                    <ExternalLink className="w-3 h-3 mr-1" />
+                    {formData.linkText || "자세히 보기"}
+                  </Button>
+                )}
+                <Button size="sm" className="border-0" onClick={() => setIsPreviewOpen(false)}>
+                  확인
+                </Button>
+              </div>
+            </Card>
           </DialogContent>
         </Dialog>
       </div>
