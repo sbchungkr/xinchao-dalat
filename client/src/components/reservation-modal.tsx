@@ -1,0 +1,244 @@
+import { useState } from "react";
+import { X, Calendar, Clock, Users, Phone, User, FileText } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+
+interface ReservationModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  businessId: string;
+  businessOwnerId: string;
+  businessName: string;
+}
+
+export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId, businessName }: ReservationModalProps) {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const [customerName, setCustomerName] = useState(user?.displayName || "");
+  const [customerPhone, setCustomerPhone] = useState("");
+  const [reservationDate, setReservationDate] = useState("");
+  const [reservationTime, setReservationTime] = useState("");
+  const [partySize, setPartySize] = useState(2);
+  const [requestNote, setRequestNote] = useState("");
+
+  const createReservation = useMutation({
+    mutationFn: async (data: any) => {
+      return apiRequest("/api/reservations", {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json" },
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "예약 요청 완료",
+        description: "예약 요청이 전송되었습니다. 사업자 확인 후 알림을 받으실 수 있습니다.",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/reservations/my"] });
+      onClose();
+      resetForm();
+    },
+    onError: (error: any) => {
+      toast({
+        title: "예약 요청 실패",
+        description: error.message || "예약 요청 중 오류가 발생했습니다.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const resetForm = () => {
+    setCustomerName(user?.displayName || "");
+    setCustomerPhone("");
+    setReservationDate("");
+    setReservationTime("");
+    setPartySize(2);
+    setRequestNote("");
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!user) {
+      toast({
+        title: "로그인 필요",
+        description: "예약을 하시려면 먼저 로그인해 주세요.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!customerName || !customerPhone || !reservationDate || !reservationTime) {
+      toast({
+        title: "필수 정보 입력",
+        description: "이름, 연락처, 날짜, 시간을 모두 입력해 주세요.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    createReservation.mutate({
+      businessId,
+      businessOwnerId,
+      customerName,
+      customerPhone,
+      reservationDate,
+      reservationTime,
+      partySize,
+      requestNote,
+    });
+  };
+
+  if (!isOpen) return null;
+
+  const today = new Date().toISOString().split("T")[0];
+
+  return (
+    <>
+      <div 
+        className="fixed inset-0 z-[100] bg-black/50" 
+        onClick={onClose}
+        data-testid="reservation-modal-overlay"
+      />
+      <div 
+        className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-[101] max-w-md mx-auto bg-background rounded-2xl shadow-xl max-h-[85vh] overflow-y-auto"
+        data-testid="reservation-modal"
+      >
+        <div className="sticky top-0 bg-background border-b border-border p-4 flex items-center justify-between">
+          <h2 className="text-lg font-bold">예약 문의</h2>
+          <button 
+            onClick={onClose}
+            className="p-2 hover:bg-muted rounded-full transition-colors"
+            data-testid="button-close-reservation"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="p-4 space-y-4">
+          <div className="bg-muted/50 rounded-xl p-3 mb-4">
+            <p className="text-sm text-muted-foreground">예약 업소</p>
+            <p className="font-semibold">{businessName}</p>
+          </div>
+
+          <div className="space-y-1">
+            <label className="text-sm font-medium flex items-center gap-2">
+              <User className="w-4 h-4" />
+              예약자 이름 *
+            </label>
+            <Input
+              value={customerName}
+              onChange={(e) => setCustomerName(e.target.value)}
+              placeholder="예약자 이름"
+              required
+              data-testid="input-customer-name"
+            />
+          </div>
+
+          <div className="space-y-1">
+            <label className="text-sm font-medium flex items-center gap-2">
+              <Phone className="w-4 h-4" />
+              연락처 *
+            </label>
+            <Input
+              type="tel"
+              value={customerPhone}
+              onChange={(e) => setCustomerPhone(e.target.value)}
+              placeholder="010-0000-0000"
+              required
+              data-testid="input-customer-phone"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label className="text-sm font-medium flex items-center gap-2">
+                <Calendar className="w-4 h-4" />
+                날짜 *
+              </label>
+              <Input
+                type="date"
+                value={reservationDate}
+                onChange={(e) => setReservationDate(e.target.value)}
+                min={today}
+                required
+                data-testid="input-reservation-date"
+              />
+            </div>
+            <div className="space-y-1">
+              <label className="text-sm font-medium flex items-center gap-2">
+                <Clock className="w-4 h-4" />
+                시간 *
+              </label>
+              <Input
+                type="time"
+                value={reservationTime}
+                onChange={(e) => setReservationTime(e.target.value)}
+                required
+                data-testid="input-reservation-time"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            <label className="text-sm font-medium flex items-center gap-2">
+              <Users className="w-4 h-4" />
+              인원
+            </label>
+            <div className="flex items-center gap-3">
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                onClick={() => setPartySize(Math.max(1, partySize - 1))}
+                data-testid="button-decrease-party"
+              >
+                -
+              </Button>
+              <span className="w-12 text-center font-semibold text-lg">{partySize}명</span>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                onClick={() => setPartySize(partySize + 1)}
+                data-testid="button-increase-party"
+              >
+                +
+              </Button>
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            <label className="text-sm font-medium flex items-center gap-2">
+              <FileText className="w-4 h-4" />
+              요청사항
+            </label>
+            <Textarea
+              value={requestNote}
+              onChange={(e) => setRequestNote(e.target.value)}
+              placeholder="요청사항을 입력해 주세요 (선택)"
+              rows={3}
+              data-testid="input-request-note"
+            />
+          </div>
+
+          <Button
+            type="submit"
+            className="w-full"
+            disabled={createReservation.isPending}
+            data-testid="button-submit-reservation"
+          >
+            {createReservation.isPending ? "요청 중..." : "예약 요청하기"}
+          </Button>
+        </form>
+      </div>
+    </>
+  );
+}

@@ -57,6 +57,7 @@ const Terms = lazy(() => import("@/pages/terms"));
 const Privacy = lazy(() => import("@/pages/privacy"));
 const MyBusiness = lazy(() => import("@/pages/my-business"));
 const BusinessDetail = lazy(() => import("@/pages/business-detail"));
+const MyReservations = lazy(() => import("@/pages/my-reservations"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 const AdminDashboard = lazy(() => import("@/pages/admin/dashboard"));
@@ -75,6 +76,7 @@ function Routes() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/my-list" component={MyList} />
+        <Route path="/my-reservations" component={MyReservations} />
         <Route path="/search" component={Search} />
         <Route path="/translator" component={Translator} />
         <Route path="/settings" component={Settings} />

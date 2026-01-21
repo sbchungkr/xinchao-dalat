@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
-import { useParams } from "wouter";
-import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign } from "lucide-react";
+import { useParams, useLocation } from "wouter";
+import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign, CalendarPlus } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { useQuery } from "@tanstack/react-query";
 import { useBusinessStatus } from "@/hooks/use-business-status";
+import { ReservationModal } from "@/components/reservation-modal";
+import { Button } from "@/components/ui/button";
 
 interface MenuItem {
   name: string;
@@ -31,6 +33,7 @@ interface BusinessHours {
 
 interface BusinessData {
   id: string;
+  userId: string;
   name: string;
   categoryId: string;
   subcategoryId: string | null;
@@ -97,6 +100,8 @@ export default function BusinessDetail() {
     const saved = localStorage.getItem(`savedItems_${user?.id}`);
     return saved ? JSON.parse(saved) : [];
   });
+  const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
     if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
@@ -419,8 +424,39 @@ export default function BusinessDetail() {
               </div>
             </div>
           )}
+
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
+            <Button
+              className="w-full py-6 text-lg font-semibold"
+              style={{ backgroundColor: primaryColor }}
+              onClick={() => {
+                if (!user) {
+                  toast({
+                    title: "로그인 필요",
+                    description: "예약을 하시려면 먼저 로그인해 주세요.",
+                    variant: "destructive",
+                  });
+                  setLocation("/login");
+                  return;
+                }
+                setIsReservationModalOpen(true);
+              }}
+              data-testid="button-reservation"
+            >
+              <CalendarPlus className="w-5 h-5 mr-2" />
+              예약 문의하기
+            </Button>
+          </div>
         </div>
       </div>
+
+      <ReservationModal
+        isOpen={isReservationModalOpen}
+        onClose={() => setIsReservationModalOpen(false)}
+        businessId={business?.id || ""}
+        businessOwnerId={business?.userId || ""}
+        businessName={business?.name || ""}
+      />
 
       <BottomTabNav />
     </div>
