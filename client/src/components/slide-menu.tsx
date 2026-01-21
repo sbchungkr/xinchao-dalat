@@ -99,7 +99,7 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
 
       {/* Slide Menu - Left side */}
       <div 
-        className={`fixed top-0 left-0 z-[101] h-full w-2/3 max-w-[320px] bg-background shadow-xl transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 z-[101] h-full w-[60%] max-w-[320px] bg-background shadow-xl transform transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
         data-testid="slide-menu"
