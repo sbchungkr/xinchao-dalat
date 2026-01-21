@@ -4647,8 +4647,16 @@ export async function registerRoutes(
         return res.status(403).json({ error: "Admin access required" });
       }
 
+      // Only get admin/system notifications (exclude business reservation notifications)
       const allNotifications = await db.select()
         .from(notifications)
+        .where(
+          or(
+            eq(notifications.type, "admin"),
+            eq(notifications.type, "system"),
+            isNull(notifications.type)
+          )
+        )
         .orderBy(desc(notifications.createdAt))
         .limit(100);
 

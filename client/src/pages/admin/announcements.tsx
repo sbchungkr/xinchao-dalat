@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Dialog,
   DialogContent,
@@ -34,11 +35,14 @@ import {
   Eye,
   Upload,
   X,
-  ExternalLink,
   Pencil,
-  Trash2
+  Trash2,
+  Megaphone,
+  Send,
+  Bell,
+  Users
 } from "lucide-react";
-import type { Announcement } from "@shared/schema";
+import type { Announcement, Notification } from "@shared/schema";
 
 const typeOptions = [
   { value: "urgent", label: "긴급", icon: AlertTriangle, color: "bg-red-500" },
@@ -50,6 +54,13 @@ const typeOptions = [
 const targetOptions = [
   { value: "all", label: "전체" },
   { value: "guest", label: "비회원" },
+  { value: "general", label: "일반회원" },
+  { value: "premium", label: "프리미엄회원" },
+  { value: "business", label: "사업자회원" },
+];
+
+const notificationTargetOptions = [
+  { value: "all", label: "전체 회원", icon: Users },
   { value: "general", label: "일반회원" },
   { value: "premium", label: "프리미엄회원" },
   { value: "business", label: "사업자회원" },
@@ -68,6 +79,7 @@ function getDefaultEndDateTime() {
 
 export default function AdminAnnouncements() {
   const { toast } = useToast();
+  const [activeTab, setActiveTab] = useState("announcements");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [editingAnnouncement, setEditingAnnouncement] = useState<Announcement | null>(null);
@@ -87,9 +99,26 @@ export default function AdminAnnouncements() {
     isActive: true,
   });
 
+  // Notification form
+  const [isNotificationDialogOpen, setIsNotificationDialogOpen] = useState(false);
+  const [notificationFormData, setNotificationFormData] = useState({
+    title: "",
+    message: "",
+    target: "all",
+  });
+
   const { data: announcements, isLoading } = useQuery<Announcement[]>({
     queryKey: ["/api/admin/announcements"],
   });
+
+  const { data: notifications, isLoading: isNotificationsLoading } = useQuery<Notification[]>({
+    queryKey: ["/api/admin/notifications"],
+  });
+
+  // Filter only admin notifications (exclude business reservation notifications)
+  const adminNotifications = notifications?.filter(n => 
+    n.type === "admin" || n.type === "system" || !n.type
+  );
 
   const createMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
@@ -143,6 +172,35 @@ export default function AdminAnnouncements() {
     },
   });
 
+  const sendNotificationMutation = useMutation({
+    mutationFn: async (data: typeof notificationFormData) => {
+      return apiRequest("POST", "/api/admin/notifications", data);
+    },
+    onSuccess: async (response) => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/notifications"] });
+      setIsNotificationDialogOpen(false);
+      resetNotificationForm();
+      const result = await response.json();
+      toast({ title: result.message || "알림이 전송되었습니다." });
+    },
+    onError: () => {
+      toast({ title: "알림 전송에 실패했습니다.", variant: "destructive" });
+    },
+  });
+
+  const deleteNotificationMutation = useMutation({
+    mutationFn: async (id: string) => {
+      return apiRequest("DELETE", `/api/admin/notifications/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/notifications"] });
+      toast({ title: "알림이 삭제되었습니다." });
+    },
+    onError: () => {
+      toast({ title: "알림 삭제에 실패했습니다.", variant: "destructive" });
+    },
+  });
+
   const resetForm = () => {
     setFormData({
       title: "",
@@ -158,6 +216,14 @@ export default function AdminAnnouncements() {
       isActive: true,
     });
     setEditingAnnouncement(null);
+  };
+
+  const resetNotificationForm = () => {
+    setNotificationFormData({
+      title: "",
+      message: "",
+      target: "all",
+    });
   };
 
   const openCreateDialog = () => {
@@ -199,6 +265,20 @@ export default function AdminAnnouncements() {
   const handleDelete = (id: string) => {
     if (confirm("정말 삭제하시겠습니까?")) {
       deleteMutation.mutate(id);
+    }
+  };
+
+  const handleNotificationSubmit = () => {
+    if (!notificationFormData.title.trim() || !notificationFormData.message.trim()) {
+      toast({ title: "제목과 내용을 입력해주세요.", variant: "destructive" });
+      return;
+    }
+    sendNotificationMutation.mutate(notificationFormData);
+  };
+
+  const handleNotificationDelete = (id: string) => {
+    if (confirm("정말 삭제하시겠습니까?")) {
+      deleteNotificationMutation.mutate(id);
     }
   };
 
@@ -244,6 +324,10 @@ export default function AdminAnnouncements() {
     return targetOptions.find(t => t.value === target)?.label || target;
   };
 
+  const getNotificationTargetLabel = (target: string) => {
+    return notificationTargetOptions.find(t => t.value === target)?.label || target;
+  };
+
   const formatDate = (date: Date | string | null) => {
     if (!date) return "-";
     return new Date(date).toLocaleString("ko-KR", {
@@ -261,104 +345,243 @@ export default function AdminAnnouncements() {
   return (
     <AdminLayout>
       <div className="p-4 lg:p-6 space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Megaphone className="w-6 h-6 text-primary" />
           <div>
-            <h1 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">공지 관리</h1>
-            <p className="text-sm text-[#666666] dark:text-[#999999]">긴급공지 및 알림을 관리합니다</p>
+            <h1 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">공지/알림 관리</h1>
+            <p className="text-sm text-[#666666] dark:text-[#999999]">공지사항 및 사용자 알림을 관리합니다</p>
           </div>
-          <Button className="border-0" onClick={openCreateDialog} data-testid="button-create-announcement">
-            <Plus className="w-4 h-4 mr-2" />
-            새 공지
-          </Button>
         </div>
 
-        {isLoading ? (
-          <div className="text-center py-10">로딩 중...</div>
-        ) : (
-          <div className="space-y-3">
-            {announcements?.map((announcement) => {
-              const typeInfo = getTypeInfo(announcement.type);
-              const TypeIcon = typeInfo.icon;
-              
-              return (
-                <Card key={announcement.id} className={`${!announcement.isActive ? 'opacity-50' : ''}`}>
-                  <CardContent className="p-4">
-                    <div className="flex items-start gap-4">
-                      {announcement.imageUrl && (
-                        <img 
-                          src={announcement.imageUrl} 
-                          alt={announcement.title}
-                          className="w-20 h-20 rounded-lg object-cover flex-shrink-0"
-                        />
-                      )}
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1 flex-wrap">
-                          <Badge className={`${typeInfo.color} text-white`}>
-                            <TypeIcon className="w-3 h-3 mr-1" />
-                            {typeInfo.label}
-                          </Badge>
-                          <Badge variant="outline">{getTargetLabel(announcement.target)}</Badge>
-                          {announcement.priority > 0 && (
-                            <Badge variant="secondary">우선순위 {announcement.priority}</Badge>
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="announcements" className="flex items-center gap-2" data-testid="tab-announcements">
+              <Megaphone className="w-4 h-4" />
+              공지 관리
+            </TabsTrigger>
+            <TabsTrigger value="notifications" className="flex items-center gap-2" data-testid="tab-notifications">
+              <Bell className="w-4 h-4" />
+              알림 관리
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="announcements" className="mt-4 space-y-4">
+            <div className="flex justify-end">
+              <Button className="border-0" onClick={openCreateDialog} data-testid="button-create-announcement">
+                <Plus className="w-4 h-4 mr-2" />
+                새 공지
+              </Button>
+            </div>
+
+            {isLoading ? (
+              <div className="text-center py-10">로딩 중...</div>
+            ) : (
+              <div className="space-y-3">
+                {announcements?.map((announcement) => {
+                  const typeInfo = getTypeInfo(announcement.type);
+                  const TypeIcon = typeInfo.icon;
+                  
+                  return (
+                    <Card key={announcement.id} className={`${!announcement.isActive ? 'opacity-50' : ''}`}>
+                      <CardContent className="p-4">
+                        {/* Desktop Layout */}
+                        <div className="hidden md:flex items-start gap-4">
+                          {announcement.imageUrl && (
+                            <img 
+                              src={announcement.imageUrl} 
+                              alt={announcement.title}
+                              className="w-20 h-20 rounded-lg object-cover flex-shrink-0"
+                            />
                           )}
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 mb-1 flex-wrap">
+                              <Badge className={`${typeInfo.color} text-white`}>
+                                <TypeIcon className="w-3 h-3 mr-1" />
+                                {typeInfo.label}
+                              </Badge>
+                              <Badge variant="outline">{getTargetLabel(announcement.target)}</Badge>
+                              {announcement.priority > 0 && (
+                                <Badge variant="secondary">우선순위 {announcement.priority}</Badge>
+                              )}
+                            </div>
+                            <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                              {announcement.title}
+                            </h3>
+                            {announcement.content && (
+                              <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-2 mt-1">
+                                {announcement.content}
+                              </p>
+                            )}
+                            <div className="flex items-center gap-4 mt-2 text-xs text-[#999999] flex-wrap">
+                              <span>시작: {formatDate(announcement.startAt)}</span>
+                              <span>종료: {formatDate(announcement.endAt)}</span>
+                              <span>조회: {announcement.viewCount}</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 flex-shrink-0">
+                            <Switch
+                              checked={announcement.isActive}
+                              onCheckedChange={(checked) => 
+                                toggleActiveMutation.mutate({ id: announcement.id, isActive: checked })
+                              }
+                              data-testid={`switch-active-${announcement.id}`}
+                            />
+                            <Button 
+                              size="sm"
+                              className="border-0 bg-green-500 hover:bg-green-600 text-white"
+                              onClick={() => openEditDialog(announcement)}
+                              data-testid={`button-edit-${announcement.id}`}
+                            >
+                              <Pencil className="w-3 h-3 mr-1" />
+                              수정
+                            </Button>
+                            <Button 
+                              size="sm"
+                              className="border-0 bg-red-500 hover:bg-red-600 text-white"
+                              onClick={() => handleDelete(announcement.id)}
+                              data-testid={`button-delete-${announcement.id}`}
+                            >
+                              <Trash2 className="w-3 h-3 mr-1" />
+                              삭제
+                            </Button>
+                          </div>
                         </div>
-                        <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
-                          {announcement.title}
-                        </h3>
-                        {announcement.content && (
+
+                        {/* Mobile Layout */}
+                        <div className="md:hidden space-y-3">
+                          <div className="flex items-start gap-3">
+                            {announcement.imageUrl && (
+                              <img 
+                                src={announcement.imageUrl} 
+                                alt={announcement.title}
+                                className="w-16 h-16 rounded-lg object-cover flex-shrink-0"
+                              />
+                            )}
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-1 mb-1 flex-wrap">
+                                <Badge className={`${typeInfo.color} text-white text-xs`}>
+                                  <TypeIcon className="w-3 h-3 mr-1" />
+                                  {typeInfo.label}
+                                </Badge>
+                              </div>
+                              <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-2">
+                                {announcement.title}
+                              </h3>
+                              <div className="flex items-center gap-2 mt-2">
+                                <Switch
+                                  checked={announcement.isActive}
+                                  onCheckedChange={(checked) => 
+                                    toggleActiveMutation.mutate({ id: announcement.id, isActive: checked })
+                                  }
+                                  data-testid={`switch-active-mobile-${announcement.id}`}
+                                />
+                                <Button 
+                                  size="sm"
+                                  className="border-0 bg-green-500 hover:bg-green-600 text-white h-7 px-2"
+                                  onClick={() => openEditDialog(announcement)}
+                                >
+                                  <Pencil className="w-3 h-3 mr-1" />
+                                  수정
+                                </Button>
+                                <Button 
+                                  size="sm"
+                                  className="border-0 bg-red-500 hover:bg-red-600 text-white h-7 px-2"
+                                  onClick={() => handleDelete(announcement.id)}
+                                >
+                                  <Trash2 className="w-3 h-3 mr-1" />
+                                  삭제
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                          {announcement.content && (
+                            <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-3">
+                              {announcement.content}
+                            </p>
+                          )}
+                          <div className="flex items-center gap-3 text-xs text-[#999999] flex-wrap">
+                            <span>시작: {formatDate(announcement.startAt)}</span>
+                            <span>종료: {formatDate(announcement.endAt)}</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+                
+                {(!announcements || announcements.length === 0) && (
+                  <Card>
+                    <CardContent className="py-10 text-center text-[#999999]">
+                      등록된 공지가 없습니다.
+                    </CardContent>
+                  </Card>
+                )}
+              </div>
+            )}
+          </TabsContent>
+
+          <TabsContent value="notifications" className="mt-4 space-y-4">
+            <div className="flex justify-end">
+              <Button className="border-0" onClick={() => setIsNotificationDialogOpen(true)} data-testid="button-send-notification">
+                <Plus className="w-4 h-4 mr-2" />
+                새 알림
+              </Button>
+            </div>
+
+            {isNotificationsLoading ? (
+              <div className="text-center py-10">로딩 중...</div>
+            ) : (
+              <div className="space-y-3">
+                {adminNotifications?.map((notification) => (
+                  <Card key={notification.id}>
+                    <CardContent className="p-4">
+                      <div className="flex items-start gap-4">
+                        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                          <Bell className="w-5 h-5 text-primary" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            <Badge variant={notification.isRead ? "secondary" : "default"}>
+                              {notification.isRead ? "읽음" : "안읽음"}
+                            </Badge>
+                            <span className="text-xs text-muted-foreground">
+                              {formatDate(notification.createdAt)}
+                            </span>
+                          </div>
+                          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                            {notification.title}
+                          </h3>
                           <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-2 mt-1">
-                            {announcement.content}
+                            {notification.message}
                           </p>
-                        )}
-                        <div className="flex items-center gap-4 mt-2 text-xs text-[#999999] flex-wrap">
-                          <span>시작: {formatDate(announcement.startAt)}</span>
-                          <span>종료: {formatDate(announcement.endAt)}</span>
-                          <span>조회: {announcement.viewCount}</span>
                         </div>
-                      </div>
-                      <div className="flex items-center gap-2 flex-shrink-0">
-                        <Switch
-                          checked={announcement.isActive}
-                          onCheckedChange={(checked) => 
-                            toggleActiveMutation.mutate({ id: announcement.id, isActive: checked })
-                          }
-                          data-testid={`switch-active-${announcement.id}`}
-                        />
                         <Button 
                           size="sm"
-                          className="border-0 bg-green-500 hover:bg-green-600 text-white"
-                          onClick={() => openEditDialog(announcement)}
-                          data-testid={`button-edit-${announcement.id}`}
-                        >
-                          <Pencil className="w-3 h-3 mr-1" />
-                          수정
-                        </Button>
-                        <Button 
-                          size="sm"
-                          className="border-0 bg-red-500 hover:bg-red-600 text-white"
-                          onClick={() => handleDelete(announcement.id)}
-                          data-testid={`button-delete-${announcement.id}`}
+                          className="border-0 bg-red-500 hover:bg-red-600 text-white flex-shrink-0"
+                          onClick={() => handleNotificationDelete(notification.id)}
+                          data-testid={`button-delete-notification-${notification.id}`}
                         >
                           <Trash2 className="w-3 h-3 mr-1" />
                           삭제
                         </Button>
                       </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-            
-            {(!announcements || announcements.length === 0) && (
-              <Card>
-                <CardContent className="py-10 text-center text-[#999999]">
-                  등록된 공지가 없습니다.
-                </CardContent>
-              </Card>
+                    </CardContent>
+                  </Card>
+                ))}
+                
+                {(!adminNotifications || adminNotifications.length === 0) && (
+                  <Card>
+                    <CardContent className="py-10 text-center text-[#999999]">
+                      전송된 알림이 없습니다.
+                    </CardContent>
+                  </Card>
+                )}
+              </div>
             )}
-          </div>
-        )}
+          </TabsContent>
+        </Tabs>
 
+        {/* Announcement Dialog */}
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
             <DialogHeader>
@@ -561,6 +784,7 @@ export default function AdminAnnouncements() {
           </DialogContent>
         </Dialog>
 
+        {/* Preview Dialog */}
         <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
           <DialogContent className="p-0 max-w-md overflow-hidden rounded-xl [&>button]:hidden">
             <DialogHeader className="sr-only">
@@ -602,22 +826,80 @@ export default function AdminAnnouncements() {
               <div className="p-4 pt-2 space-y-3 border-t bg-muted/30">
                 <div className="flex items-center gap-2">
                   <div className="w-4 h-4 rounded border border-muted-foreground/30" />
-                  <span className="text-sm text-muted-foreground">일주일동안 보지 않기</span>
+                  <span className="text-sm text-muted-foreground">일주일 동안 보지 않기</span>
                 </div>
-                
-                <div className="flex items-center justify-end gap-2">
-                  {formData.linkUrl && (
-                    <Button variant="outline" size="sm" className="border-0">
-                      <ExternalLink className="w-3 h-3 mr-1" />
-                      {formData.linkText || "자세히 보기"}
-                    </Button>
-                  )}
-                  <Button size="sm" className="border-0" onClick={() => setIsPreviewOpen(false)}>
-                    닫기
-                  </Button>
-                </div>
+                <Button className="w-full border-0" onClick={() => setIsPreviewOpen(false)}>
+                  확인
+                </Button>
               </div>
             </Card>
+          </DialogContent>
+        </Dialog>
+
+        {/* Notification Dialog */}
+        <Dialog open={isNotificationDialogOpen} onOpenChange={setIsNotificationDialogOpen}>
+          <DialogContent className="max-w-lg">
+            <DialogHeader>
+              <DialogTitle>새 알림 전송</DialogTitle>
+            </DialogHeader>
+            
+            <div className="space-y-4">
+              <div>
+                <Label>대상</Label>
+                <Select
+                  value={notificationFormData.target}
+                  onValueChange={(value) => setNotificationFormData({ ...notificationFormData, target: value })}
+                >
+                  <SelectTrigger data-testid="select-notification-target">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {notificationTargetOptions.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              
+              <div>
+                <Label>제목 *</Label>
+                <Input
+                  value={notificationFormData.title}
+                  onChange={(e) => setNotificationFormData({ ...notificationFormData, title: e.target.value })}
+                  placeholder="알림 제목"
+                  data-testid="input-notification-title"
+                />
+              </div>
+              
+              <div>
+                <Label>내용 *</Label>
+                <Textarea
+                  value={notificationFormData.message}
+                  onChange={(e) => setNotificationFormData({ ...notificationFormData, message: e.target.value })}
+                  placeholder="알림 내용"
+                  rows={4}
+                  data-testid="input-notification-message"
+                />
+              </div>
+            </div>
+            
+            <DialogFooter className="flex-row justify-end gap-2 mt-4">
+              <Button variant="outline" className="border-0 min-h-10 px-4" onClick={() => setIsNotificationDialogOpen(false)}>
+                <X className="w-4 h-4 mr-2" />
+                취소
+              </Button>
+              <Button 
+                className="border-0 min-h-10 px-4"
+                onClick={handleNotificationSubmit}
+                disabled={sendNotificationMutation.isPending}
+                data-testid="button-submit-notification"
+              >
+                <Send className="w-4 h-4 mr-2" />
+                전송
+              </Button>
+            </DialogFooter>
           </DialogContent>
         </Dialog>
       </div>
