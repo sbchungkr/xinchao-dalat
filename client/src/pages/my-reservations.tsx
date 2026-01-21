@@ -143,8 +143,14 @@ export default function MyReservations() {
       <div className="sticky top-0 z-50 shadow-sm" style={{ backgroundColor: primaryColor }}>
         <div className="flex items-center h-14 px-4">
           <button
-            onClick={() => window.history.back()}
-            className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/20"
+            onClick={() => {
+              if (window.history.length > 1) {
+                window.history.back();
+              } else {
+                setLocation("/");
+              }
+            }}
+            className="w-10 h-10 flex items-center justify-center rounded-full hover-elevate"
             data-testid="button-back"
           >
             <ArrowLeft className="w-6 h-6 text-white" />
