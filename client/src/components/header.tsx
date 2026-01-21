@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Search, Sun, Moon, MapPin, Settings, User, List, MessageSquare, LogOut, ChevronRight } from "lucide-react";
+import { Menu, X, Sun, Moon, MapPin, Settings, User, List, MessageSquare, LogOut, ChevronRight, Bell } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
@@ -26,6 +27,13 @@ export function Header() {
   const { theme, toggleTheme } = useTheme();
   const [titleIndex, setTitleIndex] = useState(0);
   const { user, logout, isLoading } = useAuth();
+
+  const { data: unreadData } = useQuery<{ count: number }>({
+    queryKey: ["/api/notifications/unread-count"],
+    enabled: !!user,
+    refetchInterval: 30000,
+  });
+  const unreadCount = unreadData?.count || 0;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -62,7 +70,7 @@ export function Header() {
         <div className="max-w-7xl mx-auto px-2 md:px-4 lg:px-6">
           <div className="flex items-center justify-between h-16">
             <Link href="/" className="flex items-center gap-2">
-              <div className="flex items-center justify-center w-8 h-8 rounded-md overflow-hidden">
+              <div className="flex items-center justify-center w-8 h-8 rounded-full overflow-hidden">
                 <img src={mangoLogo} alt="XinChao DaNang" className="w-8 h-8 object-contain" />
               </div>
               <div className="flex flex-col min-w-[100px]">
@@ -107,13 +115,6 @@ export function Header() {
               </Link>
               <button
                 className="p-2 text-foreground/80 hover:text-foreground transition-colors"
-                aria-label="검색"
-                data-testid="button-search"
-              >
-                <Search className="w-5 h-5" />
-              </button>
-              <button
-                className="p-2 text-foreground/80 hover:text-foreground transition-colors"
                 onClick={toggleTheme}
                 aria-label={theme === "light" ? "다크 모드" : "라이트 모드"}
                 data-testid="button-theme-toggle"
@@ -125,12 +126,25 @@ export function Header() {
                 )}
               </button>
               <button
+                className="relative p-2 text-foreground/80 hover:text-foreground transition-colors"
+                onClick={() => setLocation("/notifications")}
+                aria-label="알림"
+                data-testid="button-notifications"
+              >
+                <Bell className="w-6 h-6" />
+                {unreadCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] flex items-center justify-center bg-red-500 text-white text-[10px] font-bold rounded-full px-1">
+                    {unreadCount > 99 ? "99+" : unreadCount}
+                  </span>
+                )}
+              </button>
+              <button
                 className="p-2 text-foreground/80 hover:text-foreground transition-colors"
                 onClick={() => setIsSlideMenuOpen(true)}
                 aria-label="메뉴"
                 data-testid="button-menu-toggle"
               >
-                <Menu className="w-5 h-5" />
+                <Menu className="w-6 h-6" />
               </button>
             </div>
           </div>
