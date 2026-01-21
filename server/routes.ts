@@ -1938,9 +1938,9 @@ export async function registerRoutes(
       const PASSWORD_CHANGE_DAYS = 90;
       const needsChange = passwordAge >= PASSWORD_CHANGE_DAYS;
       
-      // Check if user was reminded recently (within 7 days)
+      // Check if user was reminded recently (within 6 months / 180 days)
       const wasRemindedRecently = user.passwordChangeRemindedAt &&
-        (now.getTime() - new Date(user.passwordChangeRemindedAt).getTime()) < (7 * 24 * 60 * 60 * 1000);
+        (now.getTime() - new Date(user.passwordChangeRemindedAt).getTime()) < (180 * 24 * 60 * 60 * 1000);
       
       res.json({
         needsPasswordChange: needsChange && !wasRemindedRecently,
@@ -1963,7 +1963,7 @@ export async function registerRoutes(
       }
       
       await storage.updatePasswordChangeReminder(req.user.id);
-      res.json({ success: true, message: "알림이 해제되었습니다. 7일 후 다시 알려드립니다." });
+      res.json({ success: true, message: "알림이 해제되었습니다. 6개월 후 다시 알려드립니다." });
     } catch (error) {
       console.error("Password reminder dismiss error:", error);
       res.status(500).json({ error: "알림 해제 중 오류가 발생했습니다." });
