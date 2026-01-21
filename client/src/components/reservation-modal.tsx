@@ -30,11 +30,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
 
   const createReservation = useMutation({
     mutationFn: async (data: any) => {
-      return apiRequest("/api/reservations", {
-        method: "POST",
-        body: JSON.stringify(data),
-        headers: { "Content-Type": "application/json" },
-      });
+      return apiRequest("POST", "/api/reservations", data);
     },
     onSuccess: () => {
       toast({

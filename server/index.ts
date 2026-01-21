@@ -3,6 +3,7 @@ import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
 import { runMigrations } from "./migrate";
+import { startReservationScheduler } from "./reservation-scheduler";
 
 const app = express();
 const httpServer = createServer(app);
@@ -103,6 +104,7 @@ app.use((req, res, next) => {
     },
     () => {
       log(`serving on port ${port}`);
+      startReservationScheduler();
     },
   );
 })();

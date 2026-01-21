@@ -13,7 +13,8 @@ interface Notification {
   type: string;
   title: string;
   message: string;
-  data: Record<string, unknown> | null;
+  relatedId: string | null;
+  relatedType: string | null;
   isRead: boolean;
   createdAt: string;
 }
@@ -89,8 +90,9 @@ export default function Notifications() {
       markAsRead.mutate(notification.id);
     }
     
-    if (notification.data?.reservationId) {
-      if (notification.type === "reservation_new") {
+    if (notification.relatedType === "reservation" && notification.relatedId) {
+      if (notification.type === "reservation_new" || 
+          (notification.type === "reservation_reminder" && user?.role === "business")) {
         setLocation("/business-reservations");
       } else {
         setLocation("/my-reservations");
