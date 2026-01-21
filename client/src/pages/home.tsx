@@ -26,6 +26,7 @@ import { useTheme } from "@/components/theme-provider";
 import { SlideMenu } from "@/components/slide-menu";
 import { useAuth } from "@/hooks/use-auth";
 
+import { AnnouncementPopup } from "@/components/announcement-popup";
 import mangoLogo from "@/assets/mango-logo.png";
 import checklistImage from "@assets/thumbnails/thumb_01_1768683552434_thumb.webp";
 import weatherImage from "@assets/thumbnails/다운로드_1768686176845_thumb.webp";
@@ -248,6 +249,8 @@ export default function Home() {
           ))}
         </div>
       </main>
+      
+      <AnnouncementPopup />
     </div>
   );
 }
