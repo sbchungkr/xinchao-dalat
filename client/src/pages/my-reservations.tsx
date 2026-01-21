@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ArrowLeft, Calendar, Clock, Users, MapPin, CheckCircle, XCircle, Clock3, AlertCircle, CalendarCheck, Store, FileText, Edit } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ArrowLeft, Calendar, Clock, Users, CheckCircle, XCircle, Clock3, AlertCircle, CalendarCheck, Store, FileText, Edit, Bell } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
 import { useTheme } from "@/components/theme-provider";
@@ -42,6 +42,7 @@ export default function MyReservations() {
   const [, setLocation] = useLocation();
   const [selectedTab, setSelectedTab] = useState<"upcoming" | "past">("upcoming");
   const [editingReservation, setEditingReservation] = useState<Reservation | null>(null);
+  const [upcomingAlertReservation, setUpcomingAlertReservation] = useState<Reservation | null>(null);
 
   const { data: reservations = [], isLoading } = useQuery<Reservation[]>({
     queryKey: ["/api/reservations/my"],
@@ -58,6 +59,7 @@ export default function MyReservations() {
         description: "예약이 취소되었습니다.",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/reservations/my"] });
+      setUpcomingAlertReservation(null);
     },
     onError: () => {
       toast({
@@ -67,6 +69,46 @@ export default function MyReservations() {
       });
     },
   });
+
+  const confirmReservation = useMutation({
+    mutationFn: async (reservationId: string) => {
+      return apiRequest("PATCH", `/api/reservations/${reservationId}/customer-action`, { action: "confirm" });
+    },
+    onSuccess: () => {
+      toast({
+        title: "예약 실행 확인",
+        description: "예약 실행을 확인했습니다. 즐거운 시간 되세요!",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/reservations/my"] });
+      setUpcomingAlertReservation(null);
+    },
+    onError: () => {
+      toast({
+        title: "확인 실패",
+        description: "예약 확인 중 오류가 발생했습니다.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Check for reservations within 1 hour
+  useEffect(() => {
+    if (!reservations.length) return;
+
+    const now = new Date();
+    const oneHourLater = new Date(now.getTime() + 60 * 60 * 1000);
+
+    const upcomingSoon = reservations.find((r) => {
+      if (r.status !== "confirmed" || r.customerAction) return false;
+      
+      const reservationDateTime = new Date(`${r.reservationDate}T${r.reservationTime}`);
+      return reservationDateTime >= now && reservationDateTime <= oneHourLater;
+    });
+
+    if (upcomingSoon) {
+      setUpcomingAlertReservation(upcomingSoon);
+    }
+  }, [reservations]);
 
   if (!user) {
     return (
@@ -197,7 +239,7 @@ export default function MyReservations() {
                     )}
                   </div>
 
-                  {(reservation.status === "pending" || reservation.status === "confirmed") && selectedTab === "upcoming" && (
+                  {(reservation.status === "pending" || reservation.status === "confirmed") && selectedTab === "upcoming" && !reservation.customerAction && (
                     <div className="flex gap-2 mt-4 pt-4 border-t border-border">
                       <Button
                         variant="outline"
@@ -243,6 +285,70 @@ export default function MyReservations() {
           onClose={() => setEditingReservation(null)}
           reservation={editingReservation}
         />
+      )}
+
+      {/* 예약 1시간 전 알림 모달 */}
+      {upcomingAlertReservation && (
+        <>
+          <div 
+            className="fixed inset-0 z-[100] bg-black/50" 
+            onClick={() => setUpcomingAlertReservation(null)}
+          />
+          <div className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-[101] max-w-md mx-auto bg-background rounded-2xl shadow-xl overflow-hidden">
+            <div className="bg-primary text-primary-foreground p-4 flex items-center gap-3">
+              <Bell className="w-6 h-6" />
+              <h2 className="text-lg font-bold">예약 알림</h2>
+            </div>
+            <div className="p-6">
+              <div className="text-center mb-6">
+                <p className="text-lg font-semibold mb-2">
+                  곧 예약 시간입니다!
+                </p>
+                <p className="text-muted-foreground">
+                  예약을 실행하시겠습니까?
+                </p>
+              </div>
+
+              <div className="bg-muted/50 rounded-xl p-4 mb-6 space-y-2">
+                {upcomingAlertReservation.businessName && (
+                  <div className="flex items-center gap-2">
+                    <Store className="w-4 h-4" style={{ color: primaryColor }} />
+                    <span className="font-semibold">{upcomingAlertReservation.businessName}</span>
+                  </div>
+                )}
+                <div className="flex items-center gap-2 flex-wrap text-sm">
+                  <Calendar className="w-4 h-4" style={{ color: primaryColor }} />
+                  <span>{formatDateWithWeekday(upcomingAlertReservation.reservationDate)}</span>
+                  <span className="text-muted-foreground">|</span>
+                  <Clock className="w-4 h-4" style={{ color: primaryColor }} />
+                  <span>{upcomingAlertReservation.reservationTime}</span>
+                  <span className="text-muted-foreground">|</span>
+                  <Users className="w-4 h-4" style={{ color: primaryColor }} />
+                  <span>{upcomingAlertReservation.partySize}명</span>
+                </div>
+              </div>
+
+              <div className="flex gap-3">
+                <Button
+                  variant="outline"
+                  className="flex-1 border-0 bg-red-50 text-red-600 hover:bg-red-100"
+                  onClick={() => cancelReservation.mutate(upcomingAlertReservation.id)}
+                  disabled={cancelReservation.isPending}
+                >
+                  예약 취소
+                </Button>
+                <Button
+                  className="flex-1 border-0"
+                  style={{ backgroundColor: primaryColor }}
+                  onClick={() => confirmReservation.mutate(upcomingAlertReservation.id)}
+                  disabled={confirmReservation.isPending}
+                >
+                  예약 실행
+                </Button>
+              </div>
+            </div>
+          </div>
+        </>
       )}
     </div>
   );
