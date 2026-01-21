@@ -1102,7 +1102,7 @@ export default function MyList() {
           </div>
 
           {savedItems.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-16 text-center" data-testid="empty-state">
+              <div className="flex flex-col items-center justify-start pt-4 pb-8 text-center" data-testid="empty-state">
                 <div 
                   className="w-20 h-20 rounded-full flex items-center justify-center mb-4"
                   style={{ backgroundColor: `${primaryColor}15` }}
@@ -1119,7 +1119,7 @@ export default function MyList() {
                 <Button 
                   onClick={() => setIsAddDialogOpen(true)}
                   style={{ backgroundColor: primaryColor }}
-                  className="text-white"
+                  className="text-white border-0"
                 >
                   <Plus className="w-4 h-4 mr-1" />
                   첫 장소 추가하기
