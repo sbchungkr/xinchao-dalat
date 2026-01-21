@@ -198,6 +198,12 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
                     locale={ko}
                     initialFocus
                     className="text-gray-900"
+                    classNames={{
+                      day_today: reservationDate 
+                        ? "border-2 border-red-500 text-red-500 rounded-full bg-transparent"
+                        : "bg-red-500 text-white rounded-full",
+                      day_selected: "bg-red-500 text-white rounded-full hover:bg-red-600",
+                    }}
                   />
                   <div className="p-2 border-t">
                     <Button
