@@ -440,26 +440,36 @@ export default function MyBusiness() {
       </div>
 
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>업소 삭제</DialogTitle>
-            <DialogDescription>
-              "{deleteTarget?.name}"을(를) 정말 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setDeleteDialogOpen(false)} data-testid="button-cancel-delete">
-              취소
-            </Button>
-            <Button 
-              variant="destructive" 
-              onClick={() => deleteTarget && deleteMutation.mutate(deleteTarget.id)}
-              disabled={deleteMutation.isPending}
-              data-testid="button-confirm-delete"
-            >
-              삭제
-            </Button>
-          </DialogFooter>
+        <DialogContent className="p-0 overflow-hidden rounded-2xl max-w-[90%] sm:max-w-md">
+          <div className="flex items-center justify-center gap-2 py-4 rounded-t-2xl bg-red-500">
+            <Trash2 className="w-6 h-6 text-white" />
+            <span className="text-lg font-bold text-white">업소 삭제</span>
+          </div>
+          <div className="p-4">
+            <p className="text-center text-muted-foreground mb-4">
+              "{deleteTarget?.name}"을(를) 정말 삭제하시겠습니까?<br />이 작업은 되돌릴 수 없습니다.
+            </p>
+            <div className="flex gap-2">
+              <Button 
+                variant="outline" 
+                className="flex-1 border-0 bg-gray-100 dark:bg-gray-800"
+                onClick={() => setDeleteDialogOpen(false)} 
+                data-testid="button-cancel-delete"
+              >
+                취소
+              </Button>
+              <Button 
+                variant="destructive" 
+                className="flex-1 border-0"
+                onClick={() => deleteTarget && deleteMutation.mutate(deleteTarget.id)}
+                disabled={deleteMutation.isPending}
+                data-testid="button-confirm-delete"
+              >
+                <Trash2 className="w-4 h-4 mr-1" />
+                삭제
+              </Button>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
