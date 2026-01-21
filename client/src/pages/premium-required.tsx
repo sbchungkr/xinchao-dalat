@@ -60,7 +60,7 @@ export default function PremiumRequired() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <PageHeader title="프리미엄 멤버십" />
+      <PageHeader title="프리미엄 멤버십" icon={Crown} />
       
       <div className="px-4 py-6">
         <div className="flex flex-col items-center mb-8">

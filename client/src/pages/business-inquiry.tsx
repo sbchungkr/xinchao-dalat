@@ -346,6 +346,7 @@ export default function BusinessInquiryPage() {
       <PageHeader 
         title="비즈니스 문의"
         subtitle="비즈니스 문의, 제안, 제보"
+        icon={Briefcase}
         showBack
       />
       
