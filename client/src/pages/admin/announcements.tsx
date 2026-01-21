@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import AdminLayout from "./admin-layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -14,6 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogFooter,
+  DialogDescription,
 } from "@/components/ui/dialog";
 import {
   Select,
@@ -26,14 +27,14 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { 
   Plus, 
-  Pencil, 
-  Trash2, 
   AlertTriangle,
   AlertCircle,
   Info,
   PartyPopper,
   Eye,
-  EyeOff
+  Upload,
+  X,
+  ExternalLink
 } from "lucide-react";
 import type { Announcement } from "@shared/schema";
 
@@ -55,7 +56,10 @@ const targetOptions = [
 export default function AdminAnnouncements() {
   const { toast } = useToast();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [editingAnnouncement, setEditingAnnouncement] = useState<Announcement | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState({
     title: "",
     content: "",
@@ -185,6 +189,40 @@ export default function AdminAnnouncements() {
     }
   };
 
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast({ title: "이미지 파일만 업로드 가능합니다.", variant: "destructive" });
+      return;
+    }
+
+    setIsUploading(true);
+    const formDataUpload = new FormData();
+    formDataUpload.append("file", file);
+
+    try {
+      const response = await fetch("/api/upload", {
+        method: "POST",
+        body: formDataUpload,
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        throw new Error("Upload failed");
+      }
+
+      const data = await response.json();
+      setFormData({ ...formData, imageUrl: data.url });
+      toast({ title: "이미지가 업로드되었습니다." });
+    } catch {
+      toast({ title: "이미지 업로드에 실패했습니다.", variant: "destructive" });
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
   const getTypeInfo = (type: string) => {
     return typeOptions.find(t => t.value === type) || typeOptions[2];
   };
@@ -204,6 +242,9 @@ export default function AdminAnnouncements() {
     });
   };
 
+  const previewTypeInfo = getTypeInfo(formData.type);
+  const PreviewTypeIcon = previewTypeInfo.icon;
+
   return (
     <AdminLayout>
       <div className="p-4 lg:p-6 space-y-4">
@@ -212,7 +253,7 @@ export default function AdminAnnouncements() {
             <h1 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">공지 관리</h1>
             <p className="text-sm text-[#666666] dark:text-[#999999]">긴급공지 및 알림을 관리합니다</p>
           </div>
-          <Button onClick={openCreateDialog} data-testid="button-create-announcement">
+          <Button className="border-0" onClick={openCreateDialog} data-testid="button-create-announcement">
             <Plus className="w-4 h-4 mr-2" />
             새 공지
           </Button>
@@ -238,7 +279,7 @@ export default function AdminAnnouncements() {
                         />
                       )}
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
+                        <div className="flex items-center gap-2 mb-1 flex-wrap">
                           <Badge className={`${typeInfo.color} text-white`}>
                             <TypeIcon className="w-3 h-3 mr-1" />
                             {typeInfo.label}
@@ -256,13 +297,13 @@ export default function AdminAnnouncements() {
                             {announcement.content}
                           </p>
                         )}
-                        <div className="flex items-center gap-4 mt-2 text-xs text-[#999999]">
+                        <div className="flex items-center gap-4 mt-2 text-xs text-[#999999] flex-wrap">
                           <span>시작: {formatDate(announcement.startAt)}</span>
                           <span>종료: {formatDate(announcement.endAt)}</span>
                           <span>조회: {announcement.viewCount}</span>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 flex-shrink-0">
+                      <div className="flex items-center gap-2 flex-shrink-0 flex-wrap">
                         <Switch
                           checked={announcement.isActive}
                           onCheckedChange={(checked) => 
@@ -271,20 +312,22 @@ export default function AdminAnnouncements() {
                           data-testid={`switch-active-${announcement.id}`}
                         />
                         <Button 
-                          variant="ghost" 
-                          size="icon"
+                          variant="outline"
+                          size="sm"
+                          className="border-0"
                           onClick={() => openEditDialog(announcement)}
                           data-testid={`button-edit-${announcement.id}`}
                         >
-                          <Pencil className="w-4 h-4" />
+                          수정
                         </Button>
                         <Button 
-                          variant="ghost" 
-                          size="icon"
+                          variant="outline"
+                          size="sm"
+                          className="border-0 text-red-500 hover:text-red-600"
                           onClick={() => handleDelete(announcement.id)}
                           data-testid={`button-delete-${announcement.id}`}
                         >
-                          <Trash2 className="w-4 h-4 text-red-500" />
+                          삭제
                         </Button>
                       </div>
                     </div>
@@ -309,6 +352,9 @@ export default function AdminAnnouncements() {
               <DialogTitle>
                 {editingAnnouncement ? "공지 수정" : "새 공지 작성"}
               </DialogTitle>
+              <DialogDescription>
+                공지사항을 작성하고 대상 회원에게 표시합니다.
+              </DialogDescription>
             </DialogHeader>
             
             <div className="space-y-4">
@@ -334,19 +380,40 @@ export default function AdminAnnouncements() {
               </div>
               
               <div>
-                <Label>이미지 URL</Label>
-                <Input
-                  value={formData.imageUrl}
-                  onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                  placeholder="https://..."
-                  data-testid="input-image-url"
+                <Label>이미지</Label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  ref={fileInputRef}
+                  onChange={handleImageUpload}
+                  className="hidden"
                 />
-                {formData.imageUrl && (
-                  <img 
-                    src={formData.imageUrl} 
-                    alt="Preview" 
-                    className="w-full h-32 object-cover rounded-lg mt-2"
-                  />
+                {formData.imageUrl ? (
+                  <div className="relative mt-2">
+                    <img 
+                      src={formData.imageUrl} 
+                      alt="Preview" 
+                      className="w-full h-40 object-cover rounded-lg"
+                    />
+                    <Button
+                      variant="destructive"
+                      size="icon"
+                      className="absolute top-2 right-2 w-8 h-8 border-0"
+                      onClick={() => setFormData({ ...formData, imageUrl: "" })}
+                    >
+                      <X className="w-4 h-4" />
+                    </Button>
+                  </div>
+                ) : (
+                  <div 
+                    className="mt-2 border-2 border-dashed rounded-lg p-6 text-center cursor-pointer hover:bg-muted/50 transition-colors"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <Upload className="w-8 h-8 mx-auto text-muted-foreground mb-2" />
+                    <p className="text-sm text-muted-foreground">
+                      {isUploading ? "업로드 중..." : "클릭하여 이미지 업로드"}
+                    </p>
+                  </div>
                 )}
               </div>
               
@@ -390,25 +457,29 @@ export default function AdminAnnouncements() {
                 </div>
               </div>
               
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label>시작일시</Label>
-                  <Input
-                    type="datetime-local"
-                    value={formData.startAt}
-                    onChange={(e) => setFormData({ ...formData, startAt: e.target.value })}
-                    data-testid="input-start-at"
-                  />
-                </div>
-                
-                <div>
-                  <Label>종료일시</Label>
-                  <Input
-                    type="datetime-local"
-                    value={formData.endAt}
-                    onChange={(e) => setFormData({ ...formData, endAt: e.target.value })}
-                    data-testid="input-end-at"
-                  />
+              <div className="space-y-2">
+                <Label className="text-base font-medium">예약 게시 설정</Label>
+                <p className="text-xs text-muted-foreground">시작/종료 일시를 지정하면 해당 기간에만 공지가 표시됩니다.</p>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label className="text-sm">시작 일시</Label>
+                    <Input
+                      type="datetime-local"
+                      value={formData.startAt}
+                      onChange={(e) => setFormData({ ...formData, startAt: e.target.value })}
+                      data-testid="input-start-at"
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label className="text-sm">종료 일시</Label>
+                    <Input
+                      type="datetime-local"
+                      value={formData.endAt}
+                      onChange={(e) => setFormData({ ...formData, endAt: e.target.value })}
+                      data-testid="input-end-at"
+                    />
+                  </div>
                 </div>
               </div>
               
@@ -452,11 +523,21 @@ export default function AdminAnnouncements() {
               </div>
             </div>
             
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setIsDialogOpen(false)}>
+            <DialogFooter className="gap-2">
+              <Button 
+                variant="outline" 
+                className="border-0"
+                onClick={() => setIsPreviewOpen(true)}
+                disabled={!formData.title}
+              >
+                <Eye className="w-4 h-4 mr-2" />
+                미리보기
+              </Button>
+              <Button variant="outline" className="border-0" onClick={() => setIsDialogOpen(false)}>
                 취소
               </Button>
               <Button 
+                className="border-0"
                 onClick={handleSubmit}
                 disabled={createMutation.isPending || updateMutation.isPending}
                 data-testid="button-submit"
@@ -464,6 +545,72 @@ export default function AdminAnnouncements() {
                 {editingAnnouncement ? "수정" : "생성"}
               </Button>
             </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
+          <DialogContent className="p-0 max-w-md overflow-hidden border-0 rounded-xl">
+            <DialogHeader className="sr-only">
+              <DialogTitle>공지 미리보기</DialogTitle>
+              <DialogDescription>공지가 사용자에게 어떻게 보이는지 확인합니다.</DialogDescription>
+            </DialogHeader>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="absolute right-2 top-2 z-10 bg-black/30 hover:bg-black/50 text-white rounded-full w-8 h-8 border-0"
+              onClick={() => setIsPreviewOpen(false)}
+            >
+              <X className="h-4 w-4" />
+            </Button>
+            
+            {formData.imageUrl ? (
+              <div className="aspect-[3/4] relative bg-muted">
+                <img 
+                  src={formData.imageUrl} 
+                  alt={formData.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                
+                <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
+                  <Badge className={`${previewTypeInfo.color} text-white mb-2`}>
+                    <PreviewTypeIcon className="w-3 h-3 mr-1" />
+                    {previewTypeInfo.label}
+                  </Badge>
+                  <h3 className="font-bold text-lg mb-1">{formData.title || "제목 없음"}</h3>
+                  {formData.content && (
+                    <p className="text-sm text-white/90 line-clamp-2">{formData.content}</p>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="p-6">
+                <Badge className={`${previewTypeInfo.color} text-white mb-3`}>
+                  <PreviewTypeIcon className="w-3 h-3 mr-1" />
+                  {previewTypeInfo.label}
+                </Badge>
+                <h3 className="font-bold text-lg text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">
+                  {formData.title || "제목 없음"}
+                </h3>
+                {formData.content && (
+                  <p className="text-sm text-[#666666] dark:text-[#999999]">
+                    {formData.content}
+                  </p>
+                )}
+              </div>
+            )}
+            
+            <div className="p-4 flex items-center justify-end gap-2 bg-muted/30">
+              {formData.linkUrl && (
+                <Button variant="outline" size="sm" className="border-0">
+                  <ExternalLink className="w-3 h-3 mr-1" />
+                  {formData.linkText || "자세히 보기"}
+                </Button>
+              )}
+              <Button size="sm" className="border-0" onClick={() => setIsPreviewOpen(false)}>
+                확인
+              </Button>
+            </div>
           </DialogContent>
         </Dialog>
       </div>
