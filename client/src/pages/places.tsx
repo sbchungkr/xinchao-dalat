@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle } from "lucide-react";
+import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle, CalendarPlus } from "lucide-react";
+import { ReservationModal } from "@/components/reservation-modal";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
@@ -462,6 +463,7 @@ interface Place {
   menuTitle?: string;
   latitude?: number;
   longitude?: number;
+  userId?: string;
   businessOrigin?: 'korean' | 'vietnamese';
   businessHours?: {
     weekday?: string;
@@ -1092,6 +1094,7 @@ export default function Places() {
     const subcategoryName = categoryInfo?.subcategories.find(s => s.id === place.subcategory)?.name || place.subcategory;
     const activeAlerts = place.alerts?.filter(a => a.isActive) || [];
     const [expandedAlerts, setExpandedAlerts] = useState<string[]>([]);
+    const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
     const businessStatus = useBusinessStatus(place.businessHours);
 
     const toggleAlert = (alertId: string) => {
@@ -1329,6 +1332,25 @@ export default function Places() {
                 
                 <div className="mt-4 pt-4 border-t border-[#E8E8E8] dark:border-[#333] flex gap-2">
                   <button
+                    onClick={() => {
+                      if (!user) {
+                        toast({
+                          title: "로그인 필요",
+                          description: "예약을 하시려면 먼저 로그인해 주세요.",
+                          variant: "destructive",
+                        });
+                        return;
+                      }
+                      setIsReservationModalOpen(true);
+                    }}
+                    className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 text-white"
+                    style={{ backgroundColor: "#1a237e" }}
+                    data-testid="button-reservation"
+                  >
+                    <CalendarPlus className="w-4 h-4" />
+                    예약문의
+                  </button>
+                  <button
                     onClick={place.kakaoUrl ? () => openKakaoTalk(place.kakaoUrl!) : undefined}
                     className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
                       place.kakaoUrl ? 'bg-[#FEE500] text-[#3C1E1E]' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] cursor-not-allowed'
@@ -1373,6 +1395,14 @@ export default function Places() {
             <div className="h-24 bg-[#E8E8E8] dark:bg-[#1A1A1A]" />
           </div>
         </div>
+
+        <ReservationModal
+          isOpen={isReservationModalOpen}
+          onClose={() => setIsReservationModalOpen(false)}
+          businessId={place.id}
+          businessOwnerId={place.userId || ""}
+          businessName={place.name}
+        />
       </div>
     );
   };
