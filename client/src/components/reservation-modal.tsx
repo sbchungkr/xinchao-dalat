@@ -1,12 +1,17 @@
 import { useState } from "react";
-import { X, Calendar, Clock, Users, Phone, User, FileText } from "lucide-react";
+import { X, Calendar as CalendarIcon, Clock, Users, Phone, User, FileText, CalendarPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { format } from "date-fns";
+import { ko } from "date-fns/locale";
 
 interface ReservationModalProps {
   isOpen: boolean;
@@ -23,10 +28,12 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
 
   const [customerName, setCustomerName] = useState(user?.displayName || "");
   const [customerPhone, setCustomerPhone] = useState("");
-  const [reservationDate, setReservationDate] = useState("");
-  const [reservationTime, setReservationTime] = useState("");
+  const [reservationDate, setReservationDate] = useState<Date | undefined>(undefined);
+  const [selectedHour, setSelectedHour] = useState("");
+  const [selectedMinute, setSelectedMinute] = useState("");
   const [partySize, setPartySize] = useState(2);
   const [requestNote, setRequestNote] = useState("");
+  const [calendarOpen, setCalendarOpen] = useState(false);
 
   const createReservation = useMutation({
     mutationFn: async (data: any) => {
@@ -53,8 +60,9 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
   const resetForm = () => {
     setCustomerName(user?.displayName || "");
     setCustomerPhone("");
-    setReservationDate("");
-    setReservationTime("");
+    setReservationDate(undefined);
+    setSelectedHour("");
+    setSelectedMinute("");
     setPartySize(2);
     setRequestNote("");
   };
@@ -71,7 +79,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
       return;
     }
 
-    if (!customerName || !reservationDate || !reservationTime) {
+    if (!customerName || !reservationDate || !selectedHour || !selectedMinute) {
       toast({
         title: "필수 정보 입력",
         description: "이름, 날짜, 시간을 모두 입력해 주세요.",
@@ -80,12 +88,15 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
       return;
     }
 
+    const dateStr = format(reservationDate, "yyyy-MM-dd");
+    const reservationTime = `${selectedHour}:${selectedMinute}`;
+
     createReservation.mutate({
       businessId,
       businessOwnerId,
       customerName,
       customerPhone,
-      reservationDate,
+      reservationDate: dateStr,
       reservationTime,
       partySize,
       requestNote,
@@ -94,7 +105,11 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
 
   if (!isOpen) return null;
 
-  const today = new Date().toISOString().split("T")[0];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const hours = Array.from({ length: 13 }, (_, i) => i.toString().padStart(2, "0"));
+  const minutes = ["00", "10", "20", "30", "40", "50"];
 
   return (
     <>
@@ -108,7 +123,10 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
         data-testid="reservation-modal"
       >
         <div className="sticky top-0 bg-primary text-primary-foreground p-4 flex items-center justify-between rounded-t-2xl">
-          <h2 className="text-lg font-bold">예약 문의</h2>
+          <h2 className="text-lg font-bold flex items-center gap-2">
+            <CalendarPlus className="w-5 h-5" />
+            예약 문의
+          </h2>
           <button 
             onClick={onClose}
             className="p-2 hover:bg-primary-foreground/20 rounded-full transition-colors"
@@ -155,31 +173,75 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <label className="text-base font-medium flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-primary" />
+                <CalendarIcon className="w-4 h-4 text-primary" />
                 날짜 *
               </label>
-              <Input
-                type="date"
-                value={reservationDate}
-                onChange={(e) => setReservationDate(e.target.value)}
-                min={today}
-                required
-                className="reservation-date-input"
-                data-testid="input-reservation-date"
-              />
+              <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start text-left font-normal"
+                    data-testid="button-select-date"
+                  >
+                    {reservationDate ? format(reservationDate, "yyyy-MM-dd") : "날짜 선택"}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0 z-[200]" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={reservationDate}
+                    onSelect={(date) => {
+                      setReservationDate(date);
+                      setCalendarOpen(false);
+                    }}
+                    disabled={(date) => date < today}
+                    locale={ko}
+                    initialFocus
+                  />
+                  <div className="p-2 border-t">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full"
+                      onClick={() => setCalendarOpen(false)}
+                    >
+                      닫기
+                    </Button>
+                  </div>
+                </PopoverContent>
+              </Popover>
             </div>
             <div className="space-y-1">
               <label className="text-base font-medium flex items-center gap-2">
                 <Clock className="w-4 h-4 text-primary" />
                 시간 *
               </label>
-              <Input
-                type="time"
-                value={reservationTime}
-                onChange={(e) => setReservationTime(e.target.value)}
-                required
-                data-testid="input-reservation-time"
-              />
+              <div className="flex gap-2">
+                <Select value={selectedHour} onValueChange={setSelectedHour}>
+                  <SelectTrigger className="flex-1" data-testid="select-hour">
+                    <SelectValue placeholder="시" />
+                  </SelectTrigger>
+                  <SelectContent className="z-[200]">
+                    {hours.map((hour) => (
+                      <SelectItem key={hour} value={hour}>
+                        {hour}시
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Select value={selectedMinute} onValueChange={setSelectedMinute}>
+                  <SelectTrigger className="flex-1" data-testid="select-minute">
+                    <SelectValue placeholder="분" />
+                  </SelectTrigger>
+                  <SelectContent className="z-[200]">
+                    {minutes.map((minute) => (
+                      <SelectItem key={minute} value={minute}>
+                        {minute}분
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
           </div>
 
@@ -232,7 +294,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
             disabled={createReservation.isPending}
             data-testid="button-submit-reservation"
           >
-            {createReservation.isPending ? "요청 중..." : "예약요청"}
+            {createReservation.isPending ? "요청 중..." : "예약 요청"}
           </Button>
         </form>
       </div>
