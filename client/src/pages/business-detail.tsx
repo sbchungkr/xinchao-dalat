@@ -350,25 +350,6 @@ export default function BusinessDetail() {
                 지도 보기
               </button>
               <button
-                onClick={() => {
-                  if (!user) {
-                    toast({
-                      title: "로그인 필요",
-                      description: "예약을 하시려면 먼저 로그인해 주세요.",
-                      variant: "destructive",
-                    });
-                    return;
-                  }
-                  setIsReservationModalOpen(true);
-                }}
-                className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-white"
-                style={{ backgroundColor: "#4CAF50" }}
-                data-testid="button-reservation"
-              >
-                <CalendarPlus className="w-5 h-5" />
-                예약문의
-              </button>
-              <button
                 onClick={business.kakaoUrl ? openKakao : undefined}
                 className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-semibold ${
                   business.kakaoUrl ? '' : 'text-[#999999] bg-[#E5E5E5] dark:bg-[#333] cursor-not-allowed'
@@ -446,29 +427,51 @@ export default function BusinessDetail() {
             </div>
           )}
 
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
-            <Button
-              className="w-full py-6 text-lg font-semibold"
-              style={{ backgroundColor: primaryColor }}
-              onClick={() => {
-                if (!user) {
-                  toast({
-                    title: "로그인 필요",
-                    description: "예약을 하시려면 먼저 로그인해 주세요.",
-                    variant: "destructive",
-                  });
-                  setLocation("/login");
-                  return;
-                }
-                setIsReservationModalOpen(true);
-              }}
-              data-testid="button-reservation"
-            >
-              <CalendarPlus className="w-5 h-5 mr-2" />
-              예약 문의하기
-            </Button>
-          </div>
         </div>
+      </div>
+
+      <div className="flex gap-3 mx-4 mt-4 pb-5">
+        <button 
+          onClick={() => {
+            if (!user) {
+              toast({
+                title: "로그인 필요",
+                description: "예약을 하시려면 먼저 로그인해 주세요.",
+                variant: "destructive",
+              });
+              return;
+            }
+            setIsReservationModalOpen(true);
+          }}
+          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity hover:opacity-80"
+          style={{ backgroundColor: "#1a237e" }}
+          data-testid="button-reservation-bottom"
+        >
+          <CalendarPlus className="w-5 h-5 text-white" />
+          <span className="text-sm font-semibold text-white">예약문의</span>
+        </button>
+
+        <button 
+          onClick={business.kakaoUrl ? openKakao : undefined}
+          className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity ${business.kakaoUrl ? 'hover:opacity-80' : 'opacity-50 cursor-not-allowed'}`}
+          style={{ backgroundColor: "#FEE500" }}
+          disabled={!business.kakaoUrl}
+          data-testid="button-kakao-bottom"
+        >
+          <MessageSquare className="w-5 h-5 text-[#3C1E1E] fill-[#3C1E1E]" />
+          <span className="text-sm font-semibold text-[#3C1E1E]">카톡문의</span>
+        </button>
+
+        <button
+          onClick={business.mapUrl ? openMap : undefined}
+          className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity ${business.mapUrl ? 'hover:opacity-80' : 'opacity-50 cursor-not-allowed'}`}
+          style={{ backgroundColor: primaryColor }}
+          disabled={!business.mapUrl}
+          data-testid="button-map-bottom"
+        >
+          <MapPin className="w-5 h-5 text-white" />
+          <span className="text-sm font-semibold text-white">위치보기</span>
+        </button>
       </div>
 
       <ReservationModal
