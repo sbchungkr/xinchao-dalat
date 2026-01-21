@@ -117,16 +117,16 @@ export default function BusinessReservations() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#121212]">
-      <div className="sticky top-0 z-50 bg-white dark:bg-[#1A1A1A] shadow-sm">
+      <div className="sticky top-0 z-50 shadow-sm" style={{ backgroundColor: primaryColor }}>
         <div className="flex items-center h-14 px-4">
           <button
             onClick={() => window.history.back()}
-            className="w-10 h-10 flex items-center justify-center rounded-full hover-elevate"
+            className="w-10 h-10 flex items-center justify-center rounded-full bg-white/20 hover-elevate"
             data-testid="button-back"
           >
-            <ArrowLeft className="w-6 h-6 text-[#1A1A1A] dark:text-white" />
+            <ArrowLeft className="w-6 h-6 text-white" />
           </button>
-          <span className="flex-1 text-center font-semibold text-[#1A1A1A] dark:text-white">예약 관리</span>
+          <span className="flex-1 text-center text-lg font-bold text-white">예약 관리</span>
           <div className="w-10" />
         </div>
       </div>
@@ -192,7 +192,7 @@ export default function BusinessReservations() {
                       {statusInfo.label}
                     </span>
                     <span className="text-xs text-muted-foreground">
-                      {new Date(reservation.createdAt).toLocaleDateString("ko-KR")} 요청
+                      {new Date(reservation.createdAt).toLocaleDateString("ko-KR")} {new Date(reservation.createdAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })} 요청
                     </span>
                   </div>
 
@@ -204,16 +204,13 @@ export default function BusinessReservations() {
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4" style={{ color: primaryColor }} />
                       <span>{formatDate(reservation.reservationDate)}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4" style={{ color: primaryColor }} />
+                      <span className="text-muted-foreground">|</span>
                       <span>{reservation.reservationTime}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Users className="w-4 h-4" style={{ color: primaryColor }} />
                       <span>{reservation.partySize}명</span>
-                    </div>
-                    <div className="flex items-center gap-2">
+                      <span className="text-muted-foreground">|</span>
                       <Phone className="w-4 h-4" style={{ color: primaryColor }} />
                       <a href={`tel:${reservation.customerPhone}`} className="text-blue-600">
                         {reservation.customerPhone}
@@ -295,9 +292,9 @@ export default function BusinessReservations() {
               {actionDialog.action === "cancel" && "예약 취소"}
               {actionDialog.action === "complete" && "예약 완료 처리"}
             </DialogTitle>
-            <DialogDescription>
-              {actionDialog.action === "confirm" && "이 예약을 확정하시겠습니까? 고객에게 확정 알림이 발송됩니다."}
-              {actionDialog.action === "cancel" && "이 예약을 취소하시겠습니까? 고객에게 취소 알림이 발송됩니다."}
+            <DialogDescription className="whitespace-pre-line">
+              {actionDialog.action === "confirm" && "이 예약을 확정하시겠습니까?\n고객에게 확정 알림이 발송됩니다."}
+              {actionDialog.action === "cancel" && "이 예약을 취소하시겠습니까?\n고객에게 취소 알림이 발송됩니다."}
               {actionDialog.action === "complete" && "이 예약을 완료 처리하시겠습니까?"}
             </DialogDescription>
           </DialogHeader>
@@ -309,14 +306,16 @@ export default function BusinessReservations() {
               <p><strong>인원:</strong> {actionDialog.reservation.partySize}명</p>
             </div>
           )}
-          <DialogFooter>
+          <DialogFooter className="flex-row gap-2">
             <Button
               variant="outline"
+              className="flex-1"
               onClick={() => setActionDialog({ isOpen: false, reservation: null, action: null })}
             >
               취소
             </Button>
             <Button
+              className="flex-1"
               style={{ backgroundColor: actionDialog.action === "cancel" ? "#ef4444" : primaryColor }}
               onClick={confirmAction}
               disabled={updateReservationStatus.isPending}
