@@ -139,7 +139,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
         <form onSubmit={handleSubmit} className="p-4 space-y-4">
           <div className="bg-muted/50 rounded-xl p-3 mb-4">
             <p className="text-sm text-muted-foreground">예약 업소</p>
-            <p className="font-semibold">{businessName}</p>
+            <p className="text-lg font-semibold">{businessName}</p>
           </div>
 
           <div className="space-y-1">
@@ -180,7 +180,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
                 <PopoverTrigger asChild>
                   <Button
                     variant="outline"
-                    className="w-full justify-start text-left font-normal"
+                    className="w-full justify-start text-left font-normal text-base"
                     data-testid="button-select-date"
                   >
                     {reservationDate ? format(reservationDate, "yyyy-MM-dd") : "날짜 선택"}
@@ -192,16 +192,13 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
                     selected={reservationDate}
                     onSelect={(date) => {
                       setReservationDate(date);
-                      setCalendarOpen(false);
                     }}
                     disabled={(date) => date < today}
                     locale={ko}
                     initialFocus
                     className="text-gray-900"
                     classNames={{
-                      day_today: reservationDate 
-                        ? "border-2 border-red-500 text-red-500 rounded-full bg-transparent"
-                        : "bg-red-500 text-white rounded-full",
+                      day_today: "border-2 border-red-500 text-gray-900 rounded-full bg-transparent",
                       day_selected: "bg-red-500 text-white rounded-full hover:bg-red-600",
                     }}
                   />
@@ -225,7 +222,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
               </label>
               <div className="flex gap-2">
                 <Select value={selectedHour} onValueChange={setSelectedHour}>
-                  <SelectTrigger className="flex-1" data-testid="select-hour">
+                  <SelectTrigger className="flex-1 text-base" data-testid="select-hour">
                     <SelectValue placeholder="시" />
                   </SelectTrigger>
                   <SelectContent className="z-[200] bg-white dark:bg-white max-h-60">
@@ -237,7 +234,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
                   </SelectContent>
                 </Select>
                 <Select value={selectedMinute} onValueChange={setSelectedMinute}>
-                  <SelectTrigger className="flex-1" data-testid="select-minute">
+                  <SelectTrigger className="flex-1 text-base" data-testid="select-minute">
                     <SelectValue placeholder="분" />
                   </SelectTrigger>
                   <SelectContent className="z-[200] bg-white dark:bg-white">
