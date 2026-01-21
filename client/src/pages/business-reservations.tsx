@@ -284,9 +284,9 @@ export default function BusinessReservations() {
       </div>
 
       <Dialog open={actionDialog.isOpen} onOpenChange={(open) => !open && setActionDialog({ isOpen: false, reservation: null, action: null })}>
-        <DialogContent className="p-0 overflow-hidden">
+        <DialogContent className="p-0 overflow-hidden rounded-2xl max-w-[90%] sm:max-w-md">
           <div 
-            className="flex items-center justify-center gap-2 py-4"
+            className="flex items-center justify-center gap-2 py-4 rounded-t-2xl"
             style={{ backgroundColor: actionDialog.action === "cancel" ? "#ef4444" : primaryColor }}
           >
             {actionDialog.action === "confirm" && <CheckCircle className="w-6 h-6 text-white" />}
