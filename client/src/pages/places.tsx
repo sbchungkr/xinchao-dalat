@@ -1351,20 +1351,6 @@ export default function Places() {
                     예약문의
                   </button>
                   <button
-                    onClick={place.kakaoUrl ? () => openKakaoTalk(place.kakaoUrl!) : undefined}
-                    className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
-                      place.kakaoUrl ? 'bg-[#FEE500] text-[#3C1E1E]' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] cursor-not-allowed'
-                    }`}
-                    disabled={!place.kakaoUrl}
-                    data-testid="button-kakao"
-                  >
-                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 3C6.48 3 2 6.58 2 11c0 2.8 1.86 5.27 4.66 6.67-.15.52-.58 2.03-.67 2.35-.1.38.14.37.3.27.12-.08 1.94-1.32 2.73-1.86.64.1 1.3.15 1.98.15 5.52 0 10-3.58 10-8S17.52 3 12 3z"/>
-                    </svg>
-                    카톡문의
-                  </button>
-                  
-                  <button
                     onClick={place.mapUrl ? () => openGoogleMaps(place.mapUrl) : undefined}
                     className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 border ${
                       place.mapUrl ? 'bg-white dark:bg-[#2A2C2E] text-[#1A1A1A] dark:text-[#ECEDEE] border-[#E0E0E0] dark:border-[#444]' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] border-transparent cursor-not-allowed'
