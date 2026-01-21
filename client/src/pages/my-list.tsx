@@ -1032,6 +1032,20 @@ export default function MyList() {
                 </Dialog>
               </div>
               
+              {/* 내가 추가한 정보 헤더 */}
+              <div className="flex items-center gap-2 mb-3">
+                <div 
+                  className="w-8 h-8 rounded-full flex items-center justify-center"
+                  style={{ backgroundColor: `${CATEGORY_CONFIG.info.color}20` }}
+                >
+                  <StickyNote className="w-4 h-4" style={{ color: CATEGORY_CONFIG.info.color }} />
+                </div>
+                <h2 className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                  내가 추가한 정보
+                </h2>
+                <span className="text-sm text-[#999999]">({savedItems.filter(item => item.type === 'info').length})</span>
+              </div>
+              
               {/* 내가 추가한 정보 목록 */}
               {savedItems.filter(item => item.type === 'info').length > 0 && (
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-2 mb-3">
