@@ -2658,9 +2658,28 @@ export async function registerRoutes(
   app.get("/api/premium-guides/:id", async (req: Request, res: Response) => {
     try {
       const guide = await storage.getPremiumGuide(req.params.id);
-      if (!guide || !guide.isActive) {
+      if (!guide) {
         return res.status(404).json({ error: "Guide not found" });
       }
+      
+      // Check if user can view inactive guides (admin/premium users)
+      const sessionId = req.cookies?.session_id;
+      let canViewInactive = false;
+      
+      if (sessionId) {
+        const session = await storage.getSession(sessionId);
+        if (session && session.userId) {
+          const user = await storage.getUser(session.userId);
+          if (user && (user.role === 'admin' || user.role === 'subadmin' || user.tier === 'premium' || user.tier === 'admin')) {
+            canViewInactive = true;
+          }
+        }
+      }
+      
+      if (!guide.isActive && !canViewInactive) {
+        return res.status(404).json({ error: "Guide not found" });
+      }
+      
       // Increment view count
       await storage.incrementGuideViewCount(req.params.id);
       res.json(guide);
