@@ -13,15 +13,18 @@ import {
   Briefcase,
   Menu,
   Search,
-  Settings
+  Settings,
+  Bell
 } from "lucide-react";
 import { Link } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { DashboardCard } from "@/components/dashboard-card";
 import { HeroBanner } from "@/components/hero-banner";
 import { WeatherSubtitle } from "@/components/weather-subtitle";
 import { useTheme } from "@/components/theme-provider";
 import { SlideMenu } from "@/components/slide-menu";
+import { useAuth } from "@/hooks/use-auth";
 
 import mangoLogo from "@/assets/mango-logo.png";
 import checklistImage from "@assets/thumbnails/thumb_01_1768683552434_thumb.webp";
@@ -126,12 +129,26 @@ const rotatingTitles = [
   { main: "신짜오 다낭", sub: "XinChao DaNang" },
 ];
 
+interface Notification {
+  id: string;
+  isRead: boolean;
+}
+
 export default function Home() {
   const { primaryColor } = useTheme();
+  const { user } = useAuth();
   const [sloganIndex, setSloganIndex] = useState(0);
   const [titleIndex, setTitleIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
   const [isSlideMenuOpen, setIsSlideMenuOpen] = useState(false);
+
+  const { data: notifications = [] } = useQuery<Notification[]>({
+    queryKey: ["/api/notifications"],
+    enabled: !!user,
+    refetchInterval: 30000,
+  });
+
+  const unreadCount = notifications.filter(n => !n.isRead).length;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -191,7 +208,19 @@ export default function Home() {
             {slogans[sloganIndex]}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
+          {user && (
+            <Link href="/notifications">
+              <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20 relative" data-testid="button-notifications">
+                <Bell className="w-7 h-7" strokeWidth={2.5} />
+                {unreadCount > 0 && (
+                  <span className="absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full min-w-[18px] h-[18px] flex items-center justify-center font-bold">
+                    {unreadCount > 99 ? "99+" : unreadCount}
+                  </span>
+                )}
+              </Button>
+            </Link>
+          )}
           <Link href="/search">
             <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20" data-testid="button-search">
               <Search className="w-8 h-8" strokeWidth={3} />
