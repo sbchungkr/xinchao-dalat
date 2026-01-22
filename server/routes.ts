@@ -4667,6 +4667,7 @@ export async function registerRoutes(
         target: string;
         totalCount: number;
         readCount: number;
+        isRecalled: boolean;
         createdAt: Date | null;
       }>();
 
@@ -4675,7 +4676,9 @@ export async function registerRoutes(
         if (!batchId) continue;
 
         if (!batchMap.has(batchId)) {
-          const target = notification.relatedType?.replace('admin_batch:', '') || 'all';
+          const relatedType = notification.relatedType || '';
+          const isRecalled = relatedType.includes(':recalled');
+          const target = relatedType.replace('admin_batch:', '').replace(':recalled', '') || 'all';
           batchMap.set(batchId, {
             batchId,
             title: notification.title,
@@ -4683,6 +4686,7 @@ export async function registerRoutes(
             target,
             totalCount: 0,
             readCount: 0,
+            isRecalled,
             createdAt: notification.createdAt,
           });
         }
@@ -4785,7 +4789,7 @@ export async function registerRoutes(
     }
   });
 
-  // Admin: Recall notification batch (delete only unread notifications)
+  // Admin: Recall notification batch (mark as recalled)
   app.post("/api/admin/notifications/:batchId/recall", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
     try {
       const user = req.user;
@@ -4795,15 +4799,27 @@ export async function registerRoutes(
 
       const { batchId } = req.params;
       
-      // Delete only unread notifications with this batch ID
-      const result = await db.delete(notifications).where(
-        and(
-          eq(notifications.relatedId, batchId),
-          eq(notifications.isRead, false)
-        )
-      );
+      // Get current notifications to check their relatedType
+      const existingNotifications = await db.select()
+        .from(notifications)
+        .where(eq(notifications.relatedId, batchId))
+        .limit(1);
       
-      res.json({ success: true, message: "읽지 않은 알림이 회수되었습니다." });
+      if (existingNotifications.length === 0) {
+        return res.status(404).json({ error: "Notification batch not found" });
+      }
+      
+      const currentRelatedType = existingNotifications[0].relatedType || '';
+      
+      // Mark as recalled by updating relatedType to include :recalled suffix
+      if (!currentRelatedType.includes(':recalled')) {
+        const newRelatedType = currentRelatedType + ':recalled';
+        await db.update(notifications)
+          .set({ relatedType: newRelatedType })
+          .where(eq(notifications.relatedId, batchId));
+      }
+      
+      res.json({ success: true, message: "알림이 회수되었습니다." });
     } catch (error) {
       console.error("Failed to recall notification:", error);
       res.status(500).json({ error: "Failed to recall notification" });
@@ -4820,7 +4836,13 @@ export async function registerRoutes(
 
       const userNotifications = await db.select()
         .from(notifications)
-        .where(eq(notifications.userId, user.id))
+        .where(
+          and(
+            eq(notifications.userId, user.id),
+            // Exclude recalled notifications
+            sql`(${notifications.relatedType} IS NULL OR ${notifications.relatedType} NOT LIKE '%:recalled%')`
+          )
+        )
         .orderBy(desc(notifications.createdAt));
 
       res.json(userNotifications);
@@ -4840,7 +4862,14 @@ export async function registerRoutes(
 
       const unreadNotifications = await db.select()
         .from(notifications)
-        .where(and(eq(notifications.userId, user.id), eq(notifications.isRead, false)));
+        .where(
+          and(
+            eq(notifications.userId, user.id),
+            eq(notifications.isRead, false),
+            // Exclude recalled notifications
+            sql`(${notifications.relatedType} IS NULL OR ${notifications.relatedType} NOT LIKE '%:recalled%')`
+          )
+        );
 
       res.json({ count: unreadNotifications.length });
     } catch (error) {

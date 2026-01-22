@@ -120,6 +120,7 @@ export default function AdminAnnouncements() {
     target: string;
     totalCount: number;
     readCount: number;
+    isRecalled: boolean;
     createdAt: string;
   };
 
@@ -571,6 +572,12 @@ export default function AdminAnnouncements() {
                                 <Eye className="w-3 h-3 mr-1" />
                                 읽음 {notification.readCount}/{notification.totalCount}
                               </Badge>
+                              {notification.isRecalled && (
+                                <Badge className="border-0 bg-orange-500 text-white">
+                                  <Undo2 className="w-3 h-3 mr-1" />
+                                  회수됨
+                                </Badge>
+                              )}
                             </div>
                             <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
                               {notification.title}
@@ -584,17 +591,19 @@ export default function AdminAnnouncements() {
                           </div>
                         </div>
                         <div className="flex justify-end gap-2">
-                          <Button 
-                            size="sm"
-                            variant="outline"
-                            className="border-0"
-                            onClick={() => handleNotificationRecall(notification.batchId)}
-                            disabled={recallNotificationMutation.isPending}
-                            data-testid={`button-recall-notification-${notification.batchId}`}
-                          >
-                            <Undo2 className="w-3 h-3 mr-1" />
-                            회수
-                          </Button>
+                          {!notification.isRecalled && (
+                            <Button 
+                              size="sm"
+                              variant="outline"
+                              className="border-0"
+                              onClick={() => handleNotificationRecall(notification.batchId)}
+                              disabled={recallNotificationMutation.isPending}
+                              data-testid={`button-recall-notification-${notification.batchId}`}
+                            >
+                              <Undo2 className="w-3 h-3 mr-1" />
+                              회수
+                            </Button>
+                          )}
                           <Button 
                             size="sm"
                             className="border-0 bg-red-500 hover:bg-red-600 text-white"
