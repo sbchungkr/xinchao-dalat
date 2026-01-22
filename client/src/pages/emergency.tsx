@@ -26,7 +26,7 @@ import theftImage from "@assets/generated_images/theft_prevention_image.png";
 import accidentImage from "@assets/generated_images/ambulance_with_red_cross.png";
 import hospitalImage from "@assets/generated_images/hospital_with_green_sign.png";
 import pharmacyImage from "@assets/generated_images/korean_pharmacy_image.png";
-import lostPersonImage from "@assets/generated_images/parent_child_lost_person.png";
+import lostPersonImage from "@assets/87396635-H-768x525_1769043510551.webp";
 import policeBgImage from "@assets/generated_images/black_white_police_car.png";
 import ambulanceBgImage from "@assets/generated_images/ambulance_background_image.png";
 import firetruckBgImage from "@assets/generated_images/bright_red_fire_truck.png";
@@ -289,10 +289,6 @@ export default function Emergency() {
                 <div className="bg-white dark:bg-[#2A2C2E] rounded-lg p-2">
                   <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-1">{LOST_PERSON_PHRASES.helpRequest.korean}</p>
                   <p className="text-sm font-medium" style={{ color: primaryColor }}>{LOST_PERSON_PHRASES.helpRequest.vietnamese}</p>
-                </div>
-                <div className="bg-white dark:bg-[#2A2C2E] rounded-lg p-2">
-                  <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-1">{LOST_PERSON_PHRASES.clothingDescription.korean}</p>
-                  <p className="text-sm font-medium" style={{ color: primaryColor }}>{LOST_PERSON_PHRASES.clothingDescription.vietnamese}</p>
                 </div>
                 <div className="bg-white dark:bg-[#2A2C2E] rounded-lg p-2">
                   <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-1">{LOST_PERSON_PHRASES.callPolice.korean}</p>
