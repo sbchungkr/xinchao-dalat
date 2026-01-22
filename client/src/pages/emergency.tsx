@@ -295,16 +295,16 @@ export default function Emergency() {
             <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
               <div className="flex items-center gap-2 mb-2">
                 <MessageCircle className="w-4 h-4" style={{ color: primaryColor }} />
-                <span className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">베트남어 도움 요청 문구</span>
+                <span className="font-semibold text-base text-[#1A1A1A] dark:text-[#ECEDEE]">베트남어 도움 요청 문구</span>
               </div>
               <div className="space-y-3">
                 <div className="bg-white dark:bg-[#2A2C2E] rounded-lg p-2">
-                  <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-1">{LOST_PERSON_PHRASES.helpRequest.korean}</p>
-                  <p className="text-sm font-medium" style={{ color: primaryColor }}>{LOST_PERSON_PHRASES.helpRequest.vietnamese}</p>
+                  <p className="text-sm text-[#666666] dark:text-[#AAAAAA] mb-1">{LOST_PERSON_PHRASES.helpRequest.korean}</p>
+                  <p className="text-base font-medium" style={{ color: primaryColor }}>{LOST_PERSON_PHRASES.helpRequest.vietnamese}</p>
                 </div>
                 <div className="bg-white dark:bg-[#2A2C2E] rounded-lg p-2">
-                  <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-1">{LOST_PERSON_PHRASES.callPolice.korean}</p>
-                  <p className="text-sm font-medium" style={{ color: primaryColor }}>{LOST_PERSON_PHRASES.callPolice.vietnamese}</p>
+                  <p className="text-sm text-[#666666] dark:text-[#AAAAAA] mb-1">{LOST_PERSON_PHRASES.callPolice.korean}</p>
+                  <p className="text-base font-medium" style={{ color: primaryColor }}>{LOST_PERSON_PHRASES.callPolice.vietnamese}</p>
                 </div>
               </div>
             </div>
@@ -312,38 +312,38 @@ export default function Emergency() {
             <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
               <div className="flex items-center gap-2 mb-2">
                 <MapPin className="w-4 h-4" style={{ color: primaryColor }} />
-                <span className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">장소별 대응 팁</span>
+                <span className="font-semibold text-base text-[#1A1A1A] dark:text-[#ECEDEE]">장소별 대응 팁</span>
               </div>
               <div className="space-y-2">
                 {Object.values(LOST_PERSON_LOCATION_TIPS).map((location, index) => (
                   <div key={index} className="bg-white dark:bg-[#2A2C2E] rounded-lg p-2">
-                    <p className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{location.title}</p>
-                    <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">{location.tip}</p>
+                    <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{location.title}</p>
+                    <p className="text-sm text-[#666666] dark:text-[#AAAAAA]">{location.tip}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="bg-[#E8F5E9] dark:bg-[#1B3D2F] rounded-xl p-3 border-l-3" style={{ borderLeftColor: '#4CAF50', borderLeftWidth: 3 }}>
+            <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
               <div className="flex items-center gap-2 mb-2">
                 <Shield className="w-4 h-4 text-green-600" />
-                <span className="font-semibold text-sm text-green-700 dark:text-green-400">미리 해두면 좋은 예방법</span>
+                <span className="font-semibold text-base text-green-700 dark:text-green-400">미리 해두면 좋은 예방법</span>
               </div>
               <div className="space-y-1">
                 {LOST_PERSON_PREVENTION.map((tip, index) => (
-                  <p key={index} className="text-xs text-[#666666] dark:text-[#AAAAAA]">• {tip}</p>
+                  <p key={index} className="text-sm text-[#666666] dark:text-[#AAAAAA]">• {tip}</p>
                 ))}
               </div>
             </div>
 
-            <div className="bg-[#FFF9E6] dark:bg-[#3D3A2E] rounded-xl p-3 border-l-3" style={{ borderLeftColor: '#FFB800', borderLeftWidth: 3 }}>
+            <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
               <div className="flex items-center gap-1 mb-1">
                 <Lightbulb className="w-4 h-4 text-[#FFB800]" />
-                <span className="text-sm font-semibold text-[#CC9400]">Tip</span>
+                <span className="text-base font-semibold text-[#CC9400]">Tip</span>
               </div>
               <div className="space-y-1">
                 {LOST_PERSON_TIPS.map((tip, index) => (
-                  <p key={index} className="text-xs text-[#666666] dark:text-[#AAAAAA]">• {tip}</p>
+                  <p key={index} className="text-sm text-[#666666] dark:text-[#AAAAAA]">• {tip}</p>
                 ))}
               </div>
             </div>
