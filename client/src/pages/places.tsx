@@ -805,7 +805,7 @@ export default function Places() {
   // Fetch approved business registrations from API filtered by origin tab
   const { data: approvedBusinesses } = useQuery<{ businesses: any[]; total: number }>({
     queryKey: [`/api/businesses?limit=500&origin=${businessOriginTab}`],
-    staleTime: 1000 * 60 * 5, // 5 minutes
+    staleTime: 1000 * 60 * 1, // 1 minute - refresh more frequently for admin changes
   });
 
   // Merge static places with approved businesses
