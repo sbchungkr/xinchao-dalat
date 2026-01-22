@@ -451,25 +451,9 @@ export default function Premium() {
                     data-testid={`embassy-notice-${notice.id}`}
                   >
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        {notice.isPinned && (
-                          <Pin className="w-3 h-3 text-amber-500 flex-shrink-0" />
-                        )}
-                        <Badge 
-                          variant="outline" 
-                          className={`text-xs flex-shrink-0 ${
-                            notice.source === "embassy" 
-                              ? "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-700" 
-                              : "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700"
-                          }`}
-                        >
-                          {notice.source === "embassy" ? (
-                            <><Landmark className="w-3 h-3 mr-1" />대사관</>
-                          ) : (
-                            <><Building2 className="w-3 h-3 mr-1" />총영사관</>
-                          )}
-                        </Badge>
-                      </div>
+                      {notice.isPinned && (
+                        <Pin className="w-3 h-3 text-amber-500 mb-1" />
+                      )}
                       <p className="text-base font-medium text-[#1A1A1A] dark:text-white line-clamp-2">
                         {notice.title}
                       </p>
