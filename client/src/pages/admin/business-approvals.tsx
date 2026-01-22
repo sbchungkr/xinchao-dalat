@@ -604,7 +604,12 @@ export default function BusinessApprovals() {
               <Trash2 className="w-3.5 h-3.5" />
             </Button>
           </div>
-          <p className="text-xs text-[#64748B] truncate -mt-0.5">{getCategoryName(business.categoryId)}</p>
+          <div className="flex items-center gap-1 -mt-0.5">
+            <p className="text-xs text-[#64748B] truncate">{getCategoryName(business.categoryId)}</p>
+            <Badge variant="secondary" className="h-4 px-1 text-[10px] shrink-0">
+              {business.viewCount || 0}
+            </Badge>
+          </div>
           
           <div className="flex items-center gap-1.5 mt-0.5">
             <Button
@@ -741,9 +746,25 @@ export default function BusinessApprovals() {
           </button>
         </div>
 
-        {/* Category icon filter */}
-        <div className="mt-1">
-          <CategoryIconFilter />
+        {/* Exchange button + Category icon filter */}
+        <div className="mt-1 flex items-center gap-2">
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => setBusinessTab("exchange")}
+            className="h-6 text-xs border-0 px-2 shrink-0"
+            style={{ 
+              backgroundColor: businessTab === "exchange" ? "#1E3A5F" : "transparent",
+              color: businessTab === "exchange" ? "white" : undefined
+            }}
+            data-testid="tab-exchange"
+          >
+            <Coins className="w-3.5 h-3.5 mr-0.5" />
+            환전소 ({exchangeBusinesses.length})
+          </Button>
+          <div className="flex-1">
+            <CategoryIconFilter />
+          </div>
         </div>
 
         {/* Divider and filter buttons */}
@@ -813,19 +834,6 @@ export default function BusinessApprovals() {
               data-testid="tab-paid"
             >
               유료 ({paidBusinesses.length})
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setBusinessTab("exchange")}
-              className="h-6 text-xs border-0 px-2"
-              style={{ 
-                backgroundColor: businessTab === "exchange" ? "#1E3A5F" : "transparent",
-                color: businessTab === "exchange" ? "white" : undefined
-              }}
-              data-testid="tab-exchange"
-            >
-              환전소 ({exchangeBusinesses.length})
             </Button>
           </div>
         </div>
