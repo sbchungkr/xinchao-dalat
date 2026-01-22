@@ -318,7 +318,7 @@ export default function Airport() {
                   <span>미케비치</span>
                   <div className="flex items-center">
                     <span className="font-medium w-24 text-right" style={{ color: primaryColor }}>약 10-15만동</span>
-                    <span className="mx-2 text-[#999999]">|</span>
+                    <span className="ml-2 mr-1 text-[#999999]">|</span>
                     <span className="font-medium w-20 text-right" style={{ color: primaryColor }}>25분-30분</span>
                   </div>
                 </div>
@@ -326,7 +326,7 @@ export default function Airport() {
                   <span>한시장</span>
                   <div className="flex items-center">
                     <span className="font-medium w-24 text-right" style={{ color: primaryColor }}>약 8-10만동</span>
-                    <span className="mx-2 text-[#999999]">|</span>
+                    <span className="ml-2 mr-1 text-[#999999]">|</span>
                     <span className="font-medium w-20 text-right" style={{ color: primaryColor }}>15분-20분</span>
                   </div>
                 </div>
@@ -334,7 +334,7 @@ export default function Airport() {
                   <span>호이안</span>
                   <div className="flex items-center">
                     <span className="font-medium w-24 text-right" style={{ color: primaryColor }}>약 35-45만동</span>
-                    <span className="mx-2 text-[#999999]">|</span>
+                    <span className="ml-2 mr-1 text-[#999999]">|</span>
                     <span className="font-medium w-20 text-right" style={{ color: primaryColor }}>50분-1시간</span>
                   </div>
                 </div>
