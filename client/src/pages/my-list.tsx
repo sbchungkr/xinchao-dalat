@@ -1041,67 +1041,6 @@ export default function MyList() {
                   </DialogContent>
                 </Dialog>
               </div>
-              
-              {/* 내가 추가한 정보 헤더 */}
-              <div className="flex items-center gap-2 mb-3">
-                <h2 className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                  내가 추가한 정보
-                </h2>
-                <span className="text-sm text-[#999999]">({savedItems.filter(item => item.type === 'info').length})</span>
-              </div>
-              
-              {/* 내가 추가한 정보 목록 */}
-              {savedItems.filter(item => item.type === 'info').length > 0 && (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-2 mb-3">
-                  {savedItems.filter(item => item.type === 'info').map((item) => (
-                    <div 
-                      key={`info-always-${item.id}`}
-                      className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] cursor-pointer hover-elevate"
-                      onClick={() => setSelectedInfoItem(item)}
-                      data-testid={`info-item-always-${item.id}`}
-                    >
-                      {item.image ? (
-                        <div className="aspect-[4/3] overflow-hidden">
-                          <img 
-                            src={item.image}
-                            alt={item.name}
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                      ) : (
-                        <div className="aspect-[4/3] flex items-center justify-center" style={{ backgroundColor: `${CATEGORY_CONFIG.info.color}15` }}>
-                          <span className="text-base font-bold text-center px-2" style={{ color: CATEGORY_CONFIG.info.color }}>
-                            {item.category || '정보'}
-                          </span>
-                        </div>
-                      )}
-                      <div className="p-2">
-                        <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
-                          {item.name}
-                        </h3>
-                        <p className="text-xs text-[#999999] truncate">{item.category}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-              
-              <div className="bg-white dark:bg-[#2A2C2E] rounded-xl p-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
-                <div className="flex items-center gap-2 mb-2">
-                  <StickyNote className="w-4 h-4 text-[#999999]" />
-                  <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
-                    내가 추가한 정보 메모
-                  </span>
-                </div>
-                <Textarea
-                  placeholder="추가로 필요한 메모를 입력하세요.."
-                  value={memos['info'] || ""}
-                  onChange={(e) => updateMemo('info', e.target.value)}
-                  className="min-h-[60px] text-sm resize-none border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#1A1A1A] focus-visible:ring-1 focus-visible:ring-offset-0"
-                  style={{ '--tw-ring-color': primaryColor } as React.CSSProperties}
-                  data-testid="memo-info-always"
-                />
-              </div>
             </div>
           </div>
 
