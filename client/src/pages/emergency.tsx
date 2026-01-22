@@ -10,7 +10,8 @@ import {
   KOREAN_PHARMACY,
   PASSPORT_LOSS_STEPS,
   PASSPORT_LOSS_DETAILS,
-  PASSPORT_LOSS_TIPS,
+  PASSPORT_MONEY_TIPS,
+  PASSPORT_PHRASE,
   THEFT_STEPS,
   THEFT_DETAILS,
   THEFT_TYPES,
@@ -352,36 +353,37 @@ export default function Emergency() {
       case "passport":
         return (
           <div className="p-4 space-y-3">
-            {/* 요약 체크리스트 */}
+            {/* 핵심 요약 */}
             <div className="bg-[#E8F4FD] dark:bg-[#2A3A4A] rounded-xl p-3">
-              <p className="text-xs font-semibold text-[#1976D2] dark:text-[#90CAF9] mb-2">📋 요약 체크리스트</p>
+              <p className="text-xs font-semibold text-[#1976D2] dark:text-[#90CAF9] mb-2">📌 핵심 요약</p>
               {PASSPORT_LOSS_STEPS.map((step, index) => (
-                <p key={index} className="text-xs text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{step}</p>
+                <p key={index} className="text-xs text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">• {step}</p>
               ))}
             </div>
 
-            {/* 1단계: 경찰서 신고 */}
+            {/* 1단계: 침착하게 확인 */}
             <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
               <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{PASSPORT_LOSS_DETAILS.step1.title}</p>
               <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-2">{PASSPORT_LOSS_DETAILS.step1.content}</p>
-              <p className="text-xs text-[#CC9400]">💡 {PASSPORT_LOSS_DETAILS.step1.tip}</p>
+              <p className="text-xs text-[#CC9400]">👉 {PASSPORT_LOSS_DETAILS.step1.tip}</p>
             </div>
 
-            {/* 2단계: 총영사관 방문 */}
+            {/* 2단계: 가장 중요한 순서 */}
             <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
-              <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{PASSPORT_LOSS_DETAILS.step2.title}</p>
-              <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-2">{PASSPORT_LOSS_DETAILS.step2.content}</p>
-              <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">준비물:</p>
-              {PASSPORT_LOSS_DETAILS.step2.documents.map((doc, index) => (
-                <p key={index} className="text-xs text-[#666666] dark:text-[#AAAAAA]">• {doc}</p>
+              <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">{PASSPORT_LOSS_DETAILS.step2.title}</p>
+              {PASSPORT_LOSS_DETAILS.step2.items.map((item: { subtitle: string; content: string; phone?: string }, index: number) => (
+                <div key={index} className="mb-2 last:mb-0">
+                  <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{item.subtitle}</p>
+                  <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">{item.content}</p>
+                  {item.phone && <p className="text-xs text-[#1976D2] dark:text-[#90CAF9]">📞 {item.phone}</p>}
+                </div>
               ))}
             </div>
 
-            {/* 3단계: 출입국 관리국 */}
+            {/* 3단계: 총영사관 신고 */}
             <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
               <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{PASSPORT_LOSS_DETAILS.step3.title}</p>
-              <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-2">{PASSPORT_LOSS_DETAILS.step3.content}</p>
-              <p className="text-xs text-[#D32F2F]">⚠️ {PASSPORT_LOSS_DETAILS.step3.warning}</p>
+              <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">{PASSPORT_LOSS_DETAILS.step3.content}</p>
             </div>
 
             {/* 영사관 연락처 */}
@@ -389,26 +391,47 @@ export default function Emergency() {
               <p className="text-xs font-semibold text-[#1976D2] dark:text-[#90CAF9] mb-2">{PASSPORT_LOSS_DETAILS.consulate.name}</p>
               <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">📍 {PASSPORT_LOSS_DETAILS.consulate.address}</p>
               <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">📞 {PASSPORT_LOSS_DETAILS.consulate.phone}</p>
-              <p className="text-xs text-[#D32F2F]">🆘 긴급: {PASSPORT_LOSS_DETAILS.consulate.emergency}</p>
+              <p className="text-xs text-[#D32F2F]">📞 긴급: {PASSPORT_LOSS_DETAILS.consulate.emergency}</p>
+              <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">📧 {PASSPORT_LOSS_DETAILS.consulate.email}</p>
             </div>
 
-            {/* 출입국 관리국 */}
-            <div className="bg-[#E3F2FD] dark:bg-[#1E3A5F] rounded-xl p-3">
-              <p className="text-xs font-semibold text-[#1976D2] dark:text-[#90CAF9] mb-1">{PASSPORT_LOSS_DETAILS.immigration.name}</p>
-              <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">📍 {PASSPORT_LOSS_DETAILS.immigration.address}</p>
+            {/* 4단계: 귀국용 문서 발급 */}
+            <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
+              <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{PASSPORT_LOSS_DETAILS.step4.title}</p>
+              <p className="text-xs font-medium text-[#1976D2] dark:text-[#90CAF9] mb-1">{PASSPORT_LOSS_DETAILS.step4.subtitle}</p>
+              <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-2">{PASSPORT_LOSS_DETAILS.step4.content}</p>
+              <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">필요 서류:</p>
+              {PASSPORT_LOSS_DETAILS.step4.documents.map((doc: string, index: number) => (
+                <p key={index} className="text-xs text-[#666666] dark:text-[#AAAAAA]">• {doc}</p>
+              ))}
+              <p className="text-xs text-[#CC9400] mt-2">💡 {PASSPORT_LOSS_DETAILS.step4.note}</p>
             </div>
 
-            {/* 예방 팁 */}
-            <div className="bg-[#FFF9E6] dark:bg-[#3D3A2E] rounded-xl p-3 border-l-3" style={{ borderLeftColor: '#FFB800', borderLeftWidth: 3 }}>
-              <div className="flex items-center gap-1 mb-1">
-                <Lightbulb className="w-4 h-4 text-[#FFB800]" />
-                <span className="text-sm font-semibold text-[#CC9400]">여권 분실 예방 팁</span>
-              </div>
-              <div className="space-y-1">
-                {PASSPORT_LOSS_TIPS.map((tip, index) => (
-                  <p key={index} className="text-xs text-[#666666] dark:text-[#AAAAAA]">• {tip}</p>
-                ))}
-              </div>
+            {/* 5단계: 출국 시 필수 체크 */}
+            <div className="bg-[#FFEBEE] dark:bg-[#4A2A2A] rounded-xl p-3 border-l-3" style={{ borderLeftColor: '#D32F2F', borderLeftWidth: 3 }}>
+              <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">{PASSPORT_LOSS_DETAILS.step5.title}</p>
+              {PASSPORT_LOSS_DETAILS.step5.items.map((item: string, index: number) => (
+                <p key={index} className="text-xs text-[#666666] dark:text-[#AAAAAA]">✔ {item}</p>
+              ))}
+              <p className="text-xs text-[#D32F2F] mt-2">👉 {PASSPORT_LOSS_DETAILS.step5.warning}</p>
+            </div>
+
+            {/* 돈·교통 상황 팁 */}
+            <div className="bg-[#FFF3E0] dark:bg-[#3D3525] rounded-xl p-3">
+              <p className="text-xs font-semibold text-[#E65100] dark:text-[#FFB74D] mb-2">💡 돈·교통 상황 관련 팁</p>
+              {PASSPORT_MONEY_TIPS.map((item, index) => (
+                <div key={index} className="mb-2 last:mb-0">
+                  <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{item.title}</p>
+                  <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">{item.tip}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* 베트남어 표현 */}
+            <div className="bg-[#E8F5E9] dark:bg-[#1E3D2F] rounded-xl p-3">
+              <p className="text-xs font-semibold text-[#2E7D32] dark:text-[#81C784] mb-2">📱 바로 쓰는 베트남어 한마디</p>
+              <p className="text-xs text-[#666666] dark:text-[#AAAAAA] italic">{PASSPORT_PHRASE.vietnamese}</p>
+              <p className="text-xs text-[#1A1A1A] dark:text-[#ECEDEE] mt-1">({PASSPORT_PHRASE.korean})</p>
             </div>
           </div>
         );
