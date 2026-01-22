@@ -370,6 +370,7 @@ export default function AdminAnnouncements() {
       day: "2-digit",
       hour: "2-digit",
       minute: "2-digit",
+      hour12: false,
     });
   };
 
@@ -411,39 +412,41 @@ export default function AdminAnnouncements() {
                     <Card key={announcement.id} className={`${!announcement.isActive ? 'opacity-50' : ''}`}>
                       <CardContent className="p-4">
                         {/* Desktop Layout */}
-                        <div className="hidden md:flex items-start gap-4">
-                          {announcement.imageUrl && (
-                            <img 
-                              src={announcement.imageUrl} 
-                              alt={announcement.title}
-                              className="w-20 h-20 rounded-lg object-cover flex-shrink-0"
-                            />
-                          )}
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 mb-1 flex-wrap">
-                              <Badge className={`${typeInfo.color} text-white`}>
-                                <TypeIcon className="w-3 h-3 mr-1" />
-                                {typeInfo.label}
-                              </Badge>
-                              <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
-                                {announcement.title}
-                              </h3>
-                              <Badge variant="outline">{getTargetLabel(announcement.target)}</Badge>
-                              {announcement.priority > 0 && (
-                                <Badge variant="secondary">우선순위 {announcement.priority}</Badge>
+                        <div className="hidden md:flex flex-col gap-3">
+                          <div className="flex items-start gap-4">
+                            {announcement.imageUrl && (
+                              <img 
+                                src={announcement.imageUrl} 
+                                alt={announcement.title}
+                                className="w-24 h-24 rounded-lg object-cover flex-shrink-0"
+                              />
+                            )}
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 mb-1 flex-wrap">
+                                <Badge className={`${typeInfo.color} text-white border-0`}>
+                                  <TypeIcon className="w-3 h-3 mr-1" />
+                                  {typeInfo.label}
+                                </Badge>
+                                <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                                  {announcement.title}
+                                </h3>
+                                <Badge variant="outline" className="border-0">{getTargetLabel(announcement.target)}</Badge>
+                                {announcement.priority > 0 && (
+                                  <Badge variant="secondary" className="border-0">우선순위 {announcement.priority}</Badge>
+                                )}
+                              </div>
+                              <div className="text-xs text-[#999999] mt-1">
+                                <span>{formatDate(announcement.startAt)} ~ {formatDate(announcement.endAt)}</span>
+                                <span className="ml-3">조회: {announcement.viewCount}</span>
+                              </div>
+                              {announcement.content && (
+                                <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-2 mt-2">
+                                  {announcement.content}
+                                </p>
                               )}
                             </div>
-                            {announcement.content && (
-                              <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-2 mt-1">
-                                {announcement.content}
-                              </p>
-                            )}
-                            <div className="flex items-center gap-4 mt-2 text-xs text-[#999999]">
-                              <span>시작: {formatDate(announcement.startAt)} ~ 종료: {formatDate(announcement.endAt)}</span>
-                              <span>조회: {announcement.viewCount}</span>
-                            </div>
                           </div>
-                          <div className="flex items-center gap-2 flex-shrink-0 ml-auto">
+                          <div className="flex items-center gap-2 justify-end">
                             <Button 
                               size="sm"
                               variant="outline"
@@ -480,12 +483,12 @@ export default function AdminAnnouncements() {
                               <img 
                                 src={announcement.imageUrl} 
                                 alt={announcement.title}
-                                className="w-16 h-16 rounded-lg object-cover flex-shrink-0"
+                                className="w-20 h-20 rounded-lg object-cover flex-shrink-0"
                               />
                             )}
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-1 mb-1 flex-wrap">
-                                <Badge className={`${typeInfo.color} text-white text-xs`}>
+                                <Badge className={`${typeInfo.color} text-white text-xs border-0`}>
                                   <TypeIcon className="w-3 h-3 mr-1" />
                                   {typeInfo.label}
                                 </Badge>
@@ -493,41 +496,41 @@ export default function AdminAnnouncements() {
                                   {announcement.title}
                                 </h3>
                               </div>
-                              <div className="flex items-center gap-2 mt-2 justify-end">
-                                <Button 
-                                  size="sm"
-                                  variant="outline"
-                                  className="border-0 h-7 px-2"
-                                  onClick={() => openEditDialog(announcement)}
-                                >
-                                  <Pencil className="w-3 h-3 mr-1" />
-                                  수정
-                                </Button>
-                                <Button 
-                                  size="sm"
-                                  className="border-0 bg-red-500 hover:bg-red-600 text-white h-7 px-2"
-                                  onClick={() => handleDelete(announcement.id)}
-                                >
-                                  <Trash2 className="w-3 h-3 mr-1" />
-                                  삭제
-                                </Button>
-                                <Switch
-                                  checked={announcement.isActive}
-                                  onCheckedChange={(checked) => 
-                                    toggleActiveMutation.mutate({ id: announcement.id, isActive: checked })
-                                  }
-                                  data-testid={`switch-active-mobile-${announcement.id}`}
-                                />
+                              <div className="text-xs text-[#999999] mt-1">
+                                {formatDate(announcement.startAt)} ~ {formatDate(announcement.endAt)}
                               </div>
+                              {announcement.content && (
+                                <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-2 mt-1">
+                                  {announcement.content}
+                                </p>
+                              )}
                             </div>
                           </div>
-                          {announcement.content && (
-                            <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-2">
-                              {announcement.content}
-                            </p>
-                          )}
-                          <div className="text-xs text-[#999999]">
-                            <span>시작: {formatDate(announcement.startAt)} ~ 종료: {formatDate(announcement.endAt)}</span>
+                          <div className="flex items-center gap-2 justify-end">
+                            <Button 
+                              size="sm"
+                              variant="outline"
+                              className="border-0 h-7 px-2"
+                              onClick={() => openEditDialog(announcement)}
+                            >
+                              <Pencil className="w-3 h-3 mr-1" />
+                              수정
+                            </Button>
+                            <Button 
+                              size="sm"
+                              className="border-0 bg-red-500 hover:bg-red-600 text-white h-7 px-2"
+                              onClick={() => handleDelete(announcement.id)}
+                            >
+                              <Trash2 className="w-3 h-3 mr-1" />
+                              삭제
+                            </Button>
+                            <Switch
+                              checked={announcement.isActive}
+                              onCheckedChange={(checked) => 
+                                toggleActiveMutation.mutate({ id: announcement.id, isActive: checked })
+                              }
+                              data-testid={`switch-active-mobile-${announcement.id}`}
+                            />
                           </div>
                         </div>
                       </CardContent>
