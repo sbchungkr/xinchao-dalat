@@ -16,7 +16,8 @@ import {
   Shield,
   ArrowLeft,
   Megaphone,
-  Bell
+  Bell,
+  Landmark
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import logoIcon from "@assets/씬짜오다낭_-_복사본_1768832642456.jpg";
@@ -32,6 +33,7 @@ const menuItems = [
   { path: "/admin/business-registrations", icon: ClipboardList, label: "입점 관리", subtitle: "입점 신청 처리" },
   { path: "/admin/inquiries", icon: MessageSquare, label: "문의 관리", subtitle: "고객 문의 응대" },
   { path: "/admin/announcements", icon: Megaphone, label: "공지/알림 관리", subtitle: "공지사항 및 알림 전송" },
+  { path: "/admin/embassy-notices", icon: Landmark, label: "대사관 공지", subtitle: "대사관/영사관 공지 관리" },
   { path: "/admin/premium-guides", icon: BookOpen, label: "프리미엄 가이드", subtitle: "가이드 콘텐츠 관리" },
   { path: "/admin/premium-content", icon: FolderOpen, label: "프리미엄 기본정보", subtitle: "기본 정보 설정" },
   { path: "/admin/payments", icon: CreditCard, label: "결제/구독", subtitle: "결제 및 구독 관리" },
