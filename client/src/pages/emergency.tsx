@@ -16,6 +16,11 @@ import {
   THEFT_TYPES,
   THEFT_TIPS,
   ACCIDENT_STEPS,
+  ACCIDENT_DETAILS,
+  DANANG_HOSPITALS,
+  ACCIDENT_SITUATION_TIPS,
+  ACCIDENT_PHRASES,
+  ACCIDENT_TIPS,
   DASAMO_INFO,
   TIPS,
   LOST_PERSON_STEPS,
@@ -481,17 +486,81 @@ export default function Emergency() {
       case "accident":
         return (
           <div className="p-4 space-y-3">
-            {ACCIDENT_STEPS.map((step, index) => (
-              <div key={index} className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
-                <p className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{step}</p>
-              </div>
-            ))}
+            {/* 요약 체크리스트 */}
+            <div className="bg-[#E8F4FD] dark:bg-[#2A3A4A] rounded-xl p-3">
+              <p className="text-xs font-semibold text-[#1976D2] dark:text-[#90CAF9] mb-2">📋 요약 체크리스트</p>
+              {ACCIDENT_STEPS.map((step, index) => (
+                <p key={index} className="text-xs text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{step}</p>
+              ))}
+            </div>
+
+            {/* 1단계: 즉시 조치 */}
+            <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
+              <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{ACCIDENT_DETAILS.step1.title}</p>
+              <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-2">{ACCIDENT_DETAILS.step1.content}</p>
+              <p className="text-xs text-[#CC9400]">💡 {ACCIDENT_DETAILS.step1.tip}</p>
+            </div>
+
+            {/* 2단계: 외국인 친화 병원 */}
+            <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
+              <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{ACCIDENT_DETAILS.step2.title}</p>
+              <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-2">{ACCIDENT_DETAILS.step2.content}</p>
+            </div>
+
+            {/* 다낭 주요 병원 목록 */}
+            <div className="bg-[#E3F2FD] dark:bg-[#1E3A5F] rounded-xl p-3">
+              <p className="text-xs font-semibold text-[#1976D2] dark:text-[#90CAF9] mb-2">🏥 다낭 주요 병원 (외국인 친화)</p>
+              {DANANG_HOSPITALS.map((hospital, index) => (
+                <div key={index} className="mb-2 last:mb-0">
+                  <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{hospital.name}</p>
+                  <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">{hospital.feature}</p>
+                  <p className="text-xs text-[#1976D2] dark:text-[#90CAF9]">📞 {hospital.phone}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* 3단계: 영사관/보험사 */}
+            <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
+              <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{ACCIDENT_DETAILS.step3.title}</p>
+              <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-2">{ACCIDENT_DETAILS.step3.content}</p>
+              {ACCIDENT_DETAILS.step3.items.map((item, index) => (
+                <p key={index} className="text-xs text-[#666666] dark:text-[#AAAAAA]">• {item}</p>
+              ))}
+            </div>
+
+            {/* 상황별 대처 팁 */}
+            <div className="bg-[#FFF3E0] dark:bg-[#3D3525] rounded-xl p-3">
+              <p className="text-xs font-semibold text-[#E65100] dark:text-[#FFB74D] mb-2">📌 상황별 대처 팁</p>
+              {ACCIDENT_SITUATION_TIPS.map((item, index) => (
+                <div key={index} className="mb-2 last:mb-0">
+                  <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{item.title}</p>
+                  <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">→ {item.tip}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* 베트남어 표현 */}
+            <div className="bg-[#E8F5E9] dark:bg-[#1E3D2F] rounded-xl p-3">
+              <p className="text-xs font-semibold text-[#2E7D32] dark:text-[#81C784] mb-2">🗣️ 유용한 베트남어 표현</p>
+              {ACCIDENT_PHRASES.map((phrase, index) => (
+                <div key={index} className="mb-1 last:mb-0">
+                  <p className="text-xs text-[#1A1A1A] dark:text-[#ECEDEE]">{phrase.korean}</p>
+                  <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">→ {phrase.vietnamese}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* 팁 */}
             <div className="bg-[#FFF9E6] dark:bg-[#3D3A2E] rounded-xl p-3 border-l-3" style={{ borderLeftColor: '#FFB800', borderLeftWidth: 3 }}>
               <div className="flex items-center gap-1 mb-1">
                 <Lightbulb className="w-4 h-4 text-[#FFB800]" />
                 <span className="text-sm font-semibold text-[#CC9400]">Tip</span>
               </div>
-              <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">{TIPS.accident}</p>
+              <div className="space-y-1">
+                {ACCIDENT_TIPS.map((tip, index) => (
+                  <p key={index} className="text-xs text-[#666666] dark:text-[#AAAAAA]">• {tip}</p>
+                ))}
+              </div>
             </div>
           </div>
         );
