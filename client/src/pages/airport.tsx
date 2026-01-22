@@ -148,7 +148,7 @@ export default function Airport() {
               <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
                 <p>관광객은 보통 간단히 통과</p>
                 <p>전자담배 소지시 압수되고 과태료가 부과될 수 있으므로 소지금지 (베트남내에서 전자담배 흡연 적발시 과태료부과)</p>
-                <p>5000달러 이상의 현금(원화, 달러, 금목걸이, 금팔찌 포함) 소지시 세관신고 필수</p>
+                <p>5000달러 상당의 현금(원화, 달러, 금목걸이, 금팔찌 포함) 소지시 세관신고 필수</p>
               </div>
             </div>
           </div>
