@@ -396,11 +396,23 @@ export default function Premium() {
       <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
         {newsData && newsData.length > 0 && (
           <div className="mb-6">
-            <div className="flex items-center gap-2 mb-4">
-              <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
-              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-news-section-title">
-                많이 본 베트남 뉴스
-              </h2>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
+                <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-news-section-title">
+                  많이 본 베트남 뉴스
+                </h2>
+              </div>
+              {newsData[0]?.fetchedAt && (
+                <span className="text-xs text-muted-foreground">
+                  {new Date(newsData[0].fetchedAt).toLocaleDateString("ko-KR", {
+                    month: "short",
+                    day: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })} 업데이트
+                </span>
+              )}
             </div>
             <Card className="overflow-hidden">
               <div className="divide-y divide-border">
@@ -410,7 +422,7 @@ export default function Premium() {
                     href={article.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block px-4 py-2 hover:bg-muted/50 transition-colors"
+                    className="block px-4 py-1.5 hover:bg-muted/50 transition-colors"
                     data-testid={`news-article-${article.rank}`}
                   >
                     <span className="text-base font-medium text-[#1A1A1A] dark:text-white line-clamp-2">
@@ -444,7 +456,7 @@ export default function Premium() {
                     href={notice.originalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-start gap-3 px-4 py-3 hover:bg-muted/50 transition-colors"
+                    className="flex items-start gap-3 px-4 py-2 hover:bg-muted/50 transition-colors"
                     data-testid={`embassy-notice-${notice.id}`}
                   >
                     <div className="flex-1 min-w-0">
