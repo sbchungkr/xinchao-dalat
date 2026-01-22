@@ -13,6 +13,10 @@ import {
   ACCIDENT_STEPS,
   DASAMO_INFO,
   TIPS,
+  LOST_PERSON_STEPS,
+  LOST_PERSON_LOCATION_TIPS,
+  LOST_PERSON_PHRASES,
+  LOST_PERSON_PREVENTION,
 } from "@/lib/emergency-data";
 import "@/styles/emergency.css";
 
@@ -22,6 +26,7 @@ import theftImage from "@assets/generated_images/theft_prevention_image.png";
 import accidentImage from "@assets/generated_images/ambulance_with_red_cross.png";
 import hospitalImage from "@assets/generated_images/hospital_with_green_sign.png";
 import pharmacyImage from "@assets/generated_images/korean_pharmacy_image.png";
+import lostPersonImage from "@assets/generated_images/parent_child_lost_person.png";
 import policeBgImage from "@assets/generated_images/black_white_police_car.png";
 import ambulanceBgImage from "@assets/generated_images/ambulance_background_image.png";
 import firetruckBgImage from "@assets/generated_images/bright_red_fire_truck.png";
@@ -36,6 +41,7 @@ interface EmergencySection {
 
 const EMERGENCY_SECTIONS: EmergencySection[] = [
   { id: "emergency", title: "긴급 전화번호", icon: "phone", color: "#FF4444", image: emergencyCallImage },
+  { id: "lostperson", title: "아이/노인 실종시", icon: "lostperson", color: "#FF6B6B", image: lostPersonImage },
   { id: "passport", title: "여권 분실시", icon: "passport", color: "#5B8DEF", image: passportImage },
   { id: "theft", title: "물품 도난시", icon: "theft", color: "#9B59B6", image: theftImage },
   { id: "accident", title: "사고/응급 상황", icon: "accident", color: "#E74C3C", image: accidentImage },
@@ -111,6 +117,7 @@ export default function Emergency() {
   const getIconForSection = (iconName: string) => {
     const iconBgColors: Record<string, string> = {
       phone: "#D32F2F",
+      lostperson: "#FF6B6B",
       passport: "#1565C0",
       theft: "#FF9800",
       accident: "#E53935",
@@ -123,6 +130,11 @@ export default function Emergency() {
     const renderIcon = () => {
       switch (iconName) {
         case "phone": return <Phone className="w-3.5 h-3.5 text-white" />;
+        case "lostperson": return (
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+        );
         case "passport": return (
           <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
             <path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2H6zm6 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 14H6v-1c0-2 4-3.1 6-3.1s6 1.1 6 3.1v1z"/>
@@ -249,6 +261,79 @@ export default function Emergency() {
                 <span className="flex-1 text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{DASAMO_INFO.name}</span>
                 <ExternalLink className="w-3 h-3" style={{ color: primaryColor }} />
               </div>
+            </div>
+          </div>
+        );
+
+      case "lostperson":
+        return (
+          <div className="p-4 space-y-4">
+            <div className="bg-red-50 dark:bg-red-950/30 rounded-xl p-3 border-l-3" style={{ borderLeftColor: '#FF6B6B', borderLeftWidth: 3 }}>
+              <div className="flex items-center gap-2 mb-2">
+                <AlertTriangle className="w-4 h-4 text-red-500" />
+                <span className="font-semibold text-sm text-red-600 dark:text-red-400">즉시 대응 순서</span>
+              </div>
+              <div className="space-y-2">
+                {LOST_PERSON_STEPS.map((step, index) => (
+                  <p key={index} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{step}</p>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
+              <div className="flex items-center gap-2 mb-2">
+                <MessageCircle className="w-4 h-4" style={{ color: primaryColor }} />
+                <span className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">베트남어 도움 요청 문구</span>
+              </div>
+              <div className="space-y-3">
+                <div className="bg-white dark:bg-[#2A2C2E] rounded-lg p-2">
+                  <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-1">{LOST_PERSON_PHRASES.helpRequest.korean}</p>
+                  <p className="text-sm font-medium" style={{ color: primaryColor }}>{LOST_PERSON_PHRASES.helpRequest.vietnamese}</p>
+                </div>
+                <div className="bg-white dark:bg-[#2A2C2E] rounded-lg p-2">
+                  <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-1">{LOST_PERSON_PHRASES.clothingDescription.korean}</p>
+                  <p className="text-sm font-medium" style={{ color: primaryColor }}>{LOST_PERSON_PHRASES.clothingDescription.vietnamese}</p>
+                </div>
+                <div className="bg-white dark:bg-[#2A2C2E] rounded-lg p-2">
+                  <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-1">{LOST_PERSON_PHRASES.callPolice.korean}</p>
+                  <p className="text-sm font-medium" style={{ color: primaryColor }}>{LOST_PERSON_PHRASES.callPolice.vietnamese}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
+              <div className="flex items-center gap-2 mb-2">
+                <MapPin className="w-4 h-4" style={{ color: primaryColor }} />
+                <span className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">장소별 대응 팁</span>
+              </div>
+              <div className="space-y-2">
+                {Object.values(LOST_PERSON_LOCATION_TIPS).map((location, index) => (
+                  <div key={index} className="bg-white dark:bg-[#2A2C2E] rounded-lg p-2">
+                    <p className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{location.title}</p>
+                    <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">{location.tip}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-[#E8F5E9] dark:bg-[#1B3D2F] rounded-xl p-3 border-l-3" style={{ borderLeftColor: '#4CAF50', borderLeftWidth: 3 }}>
+              <div className="flex items-center gap-2 mb-2">
+                <Shield className="w-4 h-4 text-green-600" />
+                <span className="font-semibold text-sm text-green-700 dark:text-green-400">미리 해두면 좋은 예방법</span>
+              </div>
+              <div className="space-y-1">
+                {LOST_PERSON_PREVENTION.map((tip, index) => (
+                  <p key={index} className="text-xs text-[#666666] dark:text-[#AAAAAA]">• {tip}</p>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-[#FFF9E6] dark:bg-[#3D3A2E] rounded-xl p-3 border-l-3" style={{ borderLeftColor: '#FFB800', borderLeftWidth: 3 }}>
+              <div className="flex items-center gap-1 mb-1">
+                <Lightbulb className="w-4 h-4 text-[#FFB800]" />
+                <span className="text-sm font-semibold text-[#CC9400]">Tip</span>
+              </div>
+              <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">{TIPS.lostPerson}</p>
             </div>
           </div>
         );

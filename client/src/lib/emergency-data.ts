@@ -94,4 +94,55 @@ export const TIPS = {
   theft: "외출 시 고액 현금과 여권은 호텔 금고에 보관하고, 사본만 휴대하세요.",
   accident: "사고나 응급의료 상황이 발생할 경우를 대비해서 한국어통역 가능 병원의 연락처나 급하게 도움을 청할수 있는 현지 단톡방에 미리 가입해 두세요.",
   community: "갑작스럽게 위급한 상황에 처하면 경황이 없는 경우가 많으니 이럴땐 먼저 현지 한인 단체 대화방(카카오톡)에 도움을 청해 보세요.",
+  lostPerson: "아이/노인의 목걸이나 팔찌에 호텔명 + 보호자 연락처를 적어두고, 튀는 색(형광, 노랑, 빨강) 옷을 입히면 찾기 쉬워요.",
 };
+
+// 아이/노인 실종시 대응 단계
+export const LOST_PERSON_STEPS: string[] = [
+  "1. 마지막으로 본 장소에서 대기 (아이/노인은 되돌아오는 경우 많음)",
+  "2. 한 명은 대기, 한 명만 100~200m 이내 주변 탐색",
+  "3. 주변 직원에게 즉시 도움 요청 (호텔/쇼핑몰/해변 관리요원)",
+  "4. 최근 사진과 옷 색상, 신발, 가방 특징 공유",
+  "5. 호텔 통해 경찰(113) 연락 요청",
+];
+
+// 장소별 대응 팁
+export const LOST_PERSON_LOCATION_TIPS = {
+  beach: {
+    title: "해변 (미케비치/안방비치)",
+    tip: "해변 관리소나 파라솔 대여 직원에게 먼저 문의. 아이는 소리나 사람 많은 쪽으로 이동하는 경우 많음",
+  },
+  mall: {
+    title: "쇼핑몰 (Vincom, Lotte Mart 등)",
+    tip: "안내데스크에서 방송 가능. 10~20분 내 발견되는 경우 많음",
+  },
+  hotel: {
+    title: "호텔 안에서",
+    tip: "리셉션에서 CCTV 확인 요청. 호텔 직원들이 층별 수색 바로 시작",
+  },
+};
+
+// 베트남어 도움 요청 문구
+export const LOST_PERSON_PHRASES = {
+  helpRequest: {
+    korean: "제 아이 / 노인을 잃어버렸어요. 도와주세요.",
+    vietnamese: "Tôi bị lạc mất con / người già. Xin giúp tôi với.",
+  },
+  clothingDescription: {
+    korean: "아이는 ___색 옷, ___색 바지 입었어요",
+    vietnamese: "Bé mặc áo màu ___, quần màu ___.",
+  },
+  callPolice: {
+    korean: "제 아이가 길을 잃었어요. 경찰 불러주세요.",
+    vietnamese: "Con tôi bị lạc. Xin giúp tôi gọi cảnh sát.",
+  },
+};
+
+// 예방 조치
+export const LOST_PERSON_PREVENTION = [
+  "목걸이·팔찌에 호텔명 + 보호자 번호 기재",
+  "핸드폰 주머니에 메모 (Hotel: ○○ Hotel, Phone: +82-10-XXXX-XXXX)",
+  "튀는 색 옷 (형광, 노랑, 빨강) 입히기 - 모자보다 상의 색이 중요",
+  "아이에게 '길 잃으면 경찰/유니폼 입은 사람에게 가' 알려주기",
+  "아이에게 '가게 안으로 들어가' 알려주기",
+];
