@@ -645,19 +645,19 @@ export default function BusinessApprovals() {
   }, [categories, businessOriginFilter]);
 
   const CategoryIconFilter = () => (
-    <div className="w-full flex flex-wrap gap-1 px-0 py-2 bg-gray-50 dark:bg-[#0F172A] rounded-lg">
+    <div className="w-full flex flex-wrap gap-0.5 px-0 py-1 bg-gray-50 dark:bg-[#0F172A] rounded-lg">
       <Button
         size="sm"
         variant="ghost"
         onClick={() => setSelectedCategory(null)}
-        className="h-7 text-xs border-0 px-2"
+        className="h-6 text-xs border-0 px-1.5"
         style={{ 
           backgroundColor: selectedCategory === null ? "#1E3A5F" : "transparent",
           color: selectedCategory === null ? "white" : undefined
         }}
         data-testid="button-category-all"
       >
-        <LayoutGrid className="w-4 h-4 mr-1 shrink-0" />
+        <LayoutGrid className="w-3.5 h-3.5 mr-0.5 shrink-0" />
         전체
       </Button>
       {filteredCategories.map(cat => {
@@ -668,7 +668,7 @@ export default function BusinessApprovals() {
             size="sm"
             variant="ghost"
             onClick={() => setSelectedCategory(cat.id)}
-            className="h-7 text-xs px-2 border-0 whitespace-nowrap"
+            className="h-6 text-xs px-1.5 border-0 whitespace-nowrap"
             style={{ 
               backgroundColor: selectedCategory === cat.id ? "#1E3A5F" : "transparent",
               color: selectedCategory === cat.id ? "white" : undefined
@@ -676,7 +676,7 @@ export default function BusinessApprovals() {
             title={cat.name}
             data-testid={`button-category-${cat.id}`}
           >
-            <Icon className="w-4 h-4 mr-1 shrink-0" />
+            <Icon className="w-3.5 h-3.5 mr-0.5 shrink-0" />
             <span>{cat.name}</span>
           </Button>
         );
@@ -741,34 +741,96 @@ export default function BusinessApprovals() {
           </button>
         </div>
 
-        {/* Category tabs - left aligned */}
-        <Tabs value={businessTab} onValueChange={setBusinessTab}>
-          <TabsList className="flex flex-wrap justify-start h-auto gap-1 bg-transparent p-0">
-            <TabsTrigger value="all" className="text-sm" data-testid="tab-all-businesses">
-              전체 ({approvedBusinesses.length})
-            </TabsTrigger>
-            <TabsTrigger value="featured" className="text-sm" data-testid="tab-featured">
-              메인화면 노출업소 ({featuredBusinesses.length})
-            </TabsTrigger>
-            <TabsTrigger value="premium" className="text-sm" data-testid="tab-premium">
-              프리미엄화면 노출업소 ({premiumBusinesses.length})
-            </TabsTrigger>
-            <TabsTrigger value="free" className="text-sm" data-testid="tab-free">
-              무료입점업소 ({freeBusinesses.length})
-            </TabsTrigger>
-            <TabsTrigger value="paid" className="text-sm" data-testid="tab-paid">
-              유료입점업소 ({paidBusinesses.length})
-            </TabsTrigger>
-            <TabsTrigger value="exchange" className="text-sm" data-testid="tab-exchange">
-              환전소 ({exchangeBusinesses.length})
-            </TabsTrigger>
-          </TabsList>
+        {/* Category icon filter */}
+        <div className="mt-1">
+          <CategoryIconFilter />
+        </div>
 
-          <div className="space-y-4 mt-4">
-            {/* Category icon filter with more spacing */}
-            <div className="mt-2">
-              <CategoryIconFilter />
-            </div>
+        {/* Divider and filter buttons */}
+        <div className="border-t border-gray-200 dark:border-gray-700 pt-2 mt-1">
+          <div className="flex flex-wrap gap-1">
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setBusinessTab("all")}
+              className="h-6 text-xs border-0 px-2"
+              style={{ 
+                backgroundColor: businessTab === "all" ? "#1E3A5F" : "transparent",
+                color: businessTab === "all" ? "white" : undefined
+              }}
+              data-testid="tab-all-businesses"
+            >
+              전체 ({approvedBusinesses.length})
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setBusinessTab("featured")}
+              className="h-6 text-xs border-0 px-2"
+              style={{ 
+                backgroundColor: businessTab === "featured" ? "#1E3A5F" : "transparent",
+                color: businessTab === "featured" ? "white" : undefined
+              }}
+              data-testid="tab-featured"
+            >
+              메인 ({featuredBusinesses.length})
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setBusinessTab("premium")}
+              className="h-6 text-xs border-0 px-2"
+              style={{ 
+                backgroundColor: businessTab === "premium" ? "#1E3A5F" : "transparent",
+                color: businessTab === "premium" ? "white" : undefined
+              }}
+              data-testid="tab-premium"
+            >
+              프리미엄 ({premiumBusinesses.length})
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setBusinessTab("free")}
+              className="h-6 text-xs border-0 px-2"
+              style={{ 
+                backgroundColor: businessTab === "free" ? "#1E3A5F" : "transparent",
+                color: businessTab === "free" ? "white" : undefined
+              }}
+              data-testid="tab-free"
+            >
+              무료 ({freeBusinesses.length})
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setBusinessTab("paid")}
+              className="h-6 text-xs border-0 px-2"
+              style={{ 
+                backgroundColor: businessTab === "paid" ? "#1E3A5F" : "transparent",
+                color: businessTab === "paid" ? "white" : undefined
+              }}
+              data-testid="tab-paid"
+            >
+              유료 ({paidBusinesses.length})
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setBusinessTab("exchange")}
+              className="h-6 text-xs border-0 px-2"
+              style={{ 
+                backgroundColor: businessTab === "exchange" ? "#1E3A5F" : "transparent",
+                color: businessTab === "exchange" ? "white" : undefined
+              }}
+              data-testid="tab-exchange"
+            >
+              환전소 ({exchangeBusinesses.length})
+            </Button>
+          </div>
+        </div>
+
+        <div className="space-y-3 mt-2">
 
             {/* Action buttons - moved below category icons, right aligned */}
             <div className="flex gap-2 justify-end">
@@ -817,79 +879,24 @@ export default function BusinessApprovals() {
               </Select>
             </div>
                 
-                <TabsContent value="all" className="mt-0">
-                  {isLoading ? (
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                      {[1, 2, 3, 4, 5, 6].map(i => (
-                        <Card key={i} className="aspect-[4/3] animate-pulse bg-gray-200 dark:bg-gray-700" />
-                      ))}
-                    </div>
-                  ) : (
-                    <BusinessGrid businesses={approvedBusinesses} />
-                  )}
-                </TabsContent>
-
-                <TabsContent value="featured" className="mt-0">
-                  {isLoading ? (
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                      {[1, 2, 3, 4, 5, 6].map(i => (
-                        <Card key={i} className="aspect-[4/3] animate-pulse bg-gray-200 dark:bg-gray-700" />
-                      ))}
-                    </div>
-                  ) : (
-                    <BusinessGrid businesses={featuredBusinesses} />
-                  )}
-                </TabsContent>
-
-                <TabsContent value="premium" className="mt-0">
-                  {isLoading ? (
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                      {[1, 2, 3, 4, 5, 6].map(i => (
-                        <Card key={i} className="aspect-[4/3] animate-pulse bg-gray-200 dark:bg-gray-700" />
-                      ))}
-                    </div>
-                  ) : (
-                    <BusinessGrid businesses={premiumBusinesses} />
-                  )}
-                </TabsContent>
-
-                <TabsContent value="free" className="mt-0">
-                  {isLoading ? (
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                      {[1, 2, 3, 4, 5, 6].map(i => (
-                        <Card key={i} className="aspect-[4/3] animate-pulse bg-gray-200 dark:bg-gray-700" />
-                      ))}
-                    </div>
-                  ) : (
-                    <BusinessGrid businesses={freeBusinesses} />
-                  )}
-                </TabsContent>
-
-                <TabsContent value="paid" className="mt-0">
-                  {isLoading ? (
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                      {[1, 2, 3, 4, 5, 6].map(i => (
-                        <Card key={i} className="aspect-[4/3] animate-pulse bg-gray-200 dark:bg-gray-700" />
-                      ))}
-                    </div>
-                  ) : (
-                    <BusinessGrid businesses={paidBusinesses} />
-                  )}
-                </TabsContent>
-
-                <TabsContent value="exchange" className="mt-0">
-                  {isLoading ? (
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                      {[1, 2, 3, 4, 5, 6].map(i => (
-                        <Card key={i} className="aspect-[4/3] animate-pulse bg-gray-200 dark:bg-gray-700" />
-                      ))}
-                    </div>
-                  ) : (
-                    <BusinessGrid businesses={exchangeBusinesses} />
-                  )}
-                </TabsContent>
+            {isLoading ? (
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                {[1, 2, 3, 4, 5, 6].map(i => (
+                  <Card key={i} className="aspect-[4/3] animate-pulse bg-gray-200 dark:bg-gray-700" />
+                ))}
               </div>
-            </Tabs>
+            ) : (
+              <BusinessGrid businesses={
+                businessTab === "all" ? approvedBusinesses :
+                businessTab === "featured" ? featuredBusinesses :
+                businessTab === "premium" ? premiumBusinesses :
+                businessTab === "free" ? freeBusinesses :
+                businessTab === "paid" ? paidBusinesses :
+                businessTab === "exchange" ? exchangeBusinesses :
+                approvedBusinesses
+              } />
+            )}
+        </div>
       </div>
 
       {/* Delete Confirmation Dialog */}
