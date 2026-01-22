@@ -520,7 +520,7 @@ const FLAG_VIETNAM = "https://flagcdn.com/w40/vn.png";
 
 const SAMPLE_IMAGES_VN: Record<string, string> = {
   "vn-massage": "/category-images/massage.jpg",
-  "vn-restaurant": "/category-images/restaurant.jpg",
+  "vn-restaurant": "/category-images/vn-restaurant.jpg",
   "vn-barbershop": "/category-images/barbershop.jpg",
   "vn-cafe": "/category-images/cafe.jpeg",
   "vn-sauna": "/category-images/sauna.jpeg",
