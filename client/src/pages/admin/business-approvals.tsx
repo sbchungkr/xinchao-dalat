@@ -103,6 +103,45 @@ const categoryIcons: Record<string, any> = {
   exchange: Coins,
 };
 
+const CATEGORY_DEFAULT_IMAGES: Record<string, string> = {
+  "massage": "/category-images/massage.jpg",
+  "restaurant": "/category-images/restaurant.jpg",
+  "barbershop": "/category-images/barbershop.jpg",
+  "cafe": "/category-images/cafe.jpeg",
+  "sauna": "/category-images/sauna.jpeg",
+  "mart": "/category-images/mart.webp",
+  "realestate": "/category-images/realestate.jpeg",
+  "hotel": "/category-images/hotel.jpg",
+  "golf": "/category-images/golf.webp",
+  "souvenir": "/category-images/souvenir.jpg",
+  "imitation": "/category-images/luxury.jpg",
+  "bar": "/category-images/bar.jpg",
+  "talkingbar": "/category-images/talkingbar.jpg",
+  "karaoke": "/category-images/karaoke.jpeg",
+  "poolvilla": "/category-images/poolvilla.jpeg",
+  "rentcar": "/category-images/rentcar.jpg",
+  "motorbike": "/category-images/motorbike.jpg",
+  "exchange": "/category-images/exchange.webp",
+  "vn-massage": "/category-images/massage.jpg",
+  "vn-restaurant": "/category-images/vn-restaurant.jpg",
+  "vn-barbershop": "/category-images/barbershop.jpg",
+  "vn-cafe": "/category-images/cafe.jpeg",
+  "vn-sauna": "/category-images/sauna.jpeg",
+  "vn-mart": "/category-images/mart.webp",
+  "vn-realestate": "/category-images/realestate.jpeg",
+  "vn-hotel": "/category-images/hotel.jpg",
+  "vn-golf": "/category-images/golf.webp",
+  "vn-souvenir": "/category-images/souvenir.jpg",
+  "vn-imitation": "/category-images/luxury.jpg",
+  "vn-bar": "/category-images/bar.jpg",
+  "vn-talkingbar": "/category-images/talkingbar.jpg",
+  "vn-karaoke": "/category-images/karaoke.jpeg",
+  "vn-poolvilla": "/category-images/poolvilla.jpeg",
+  "vn-rentcar": "/category-images/rentcar.jpg",
+  "vn-motorbike": "/category-images/motorbike.jpg",
+  "vn-exchange": "/category-images/exchange.webp",
+};
+
 interface BusinessFormData {
   name: string;
   categoryId: string;
@@ -524,9 +563,11 @@ export default function BusinessApprovals() {
               onError={() => setImageError(true)}
             />
           ) : (
-            <div className="w-full h-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
-              <CategoryIcon className="w-12 h-12 text-[#64748B]" />
-            </div>
+            <img 
+              src={CATEGORY_DEFAULT_IMAGES[business.categoryId] || CATEGORY_DEFAULT_IMAGES[business.categoryId.replace("vn-", "")] || "/category-images/massage.jpg"} 
+              alt={getDisplayName(business.name)}
+              className="w-full h-full object-cover"
+            />
           )}
           {!business.isActive && (
             <div className="absolute inset-0 bg-black/50 flex items-center justify-center pointer-events-none">
