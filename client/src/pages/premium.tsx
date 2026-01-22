@@ -394,6 +394,47 @@ export default function Premium() {
       )}
 
       <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
+        {embassyNotices && embassyNotices.length > 0 && (
+          <div className="mb-6">
+            <div className="flex items-center gap-2 mb-4">
+              <Landmark className="w-5 h-5" style={{ color: primaryColor }} />
+              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-embassy-section-title">
+                재외공관 공지
+              </h2>
+            </div>
+            <Card className="overflow-hidden">
+              <div className="divide-y divide-border">
+                {embassyNotices.map((notice) => (
+                  <a
+                    key={notice.id}
+                    href={notice.originalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block px-4 py-1.5 hover:bg-muted/50 transition-colors"
+                    data-testid={`embassy-notice-${notice.id}`}
+                  >
+                    <div className="flex-1 min-w-0">
+                      {notice.isPinned && (
+                        <Pin className="w-3 h-3 text-amber-500 mb-1" />
+                      )}
+                      <p className="text-base font-medium text-[#1A1A1A] dark:text-white line-clamp-2">
+                        {notice.title}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-0.5">
+                        {new Date(notice.publishedAt).toLocaleDateString("ko-KR", {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                        })}
+                      </p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </Card>
+          </div>
+        )}
+
         {newsData && newsData.length > 0 && (
           <div className="mb-6">
             <div className="flex items-center justify-between mb-4">
@@ -435,58 +476,6 @@ export default function Premium() {
                 <p className="text-xs text-muted-foreground text-center">
                   출처: insidevina.com
                 </p>
-              </div>
-            </Card>
-          </div>
-        )}
-
-        {embassyNotices && embassyNotices.length > 0 && (
-          <div className="mb-6">
-            <div className="flex items-center gap-2 mb-4">
-              <Landmark className="w-5 h-5" style={{ color: primaryColor }} />
-              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-embassy-section-title">
-                재외공관 공지
-              </h2>
-            </div>
-            <Card className="overflow-hidden">
-              <div className="divide-y divide-border">
-                {embassyNotices.map((notice) => (
-                  <a
-                    key={notice.id}
-                    href={notice.originalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-start gap-3 px-4 py-2 hover:bg-muted/50 transition-colors"
-                    data-testid={`embassy-notice-${notice.id}`}
-                  >
-                    <div className="flex-1 min-w-0">
-                      {notice.isPinned && (
-                        <Pin className="w-3 h-3 text-amber-500 mb-1" />
-                      )}
-                      <p className="text-base font-medium text-[#1A1A1A] dark:text-white line-clamp-2">
-                        {notice.title}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        {new Date(notice.publishedAt).toLocaleDateString("ko-KR", {
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric",
-                        })}
-                      </p>
-                    </div>
-                    <ExternalLink className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1" />
-                  </a>
-                ))}
-              </div>
-              <div className="px-4 py-2 bg-muted/30 border-t">
-                <a 
-                  href="https://overseas.mofa.go.kr/vn-danang-ko/brd/m_27026/list.do"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-muted-foreground text-center block hover:underline"
-                >
-                  외교부 해외안전여행 사이트 바로가기
-                </a>
               </div>
             </Card>
           </div>
