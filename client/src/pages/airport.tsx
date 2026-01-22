@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Plane, Car, ClipboardCheck, Smartphone, Banknote, Lightbulb, AlertTriangle, Wallet, X, Heart } from "lucide-react";
+import { Plane, Car, ClipboardCheck, Smartphone, Banknote, Lightbulb, AlertTriangle, Wallet, X, Heart, Zap, FileCheck, Luggage, AlertCircle, Shield, CreditCard, MapPin } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
@@ -96,7 +96,10 @@ export default function Airport() {
         return (
           <div className="space-y-4">
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-              <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">패스트트랙 (Fast Track)</p>
+              <div className="flex items-center gap-2 mb-2">
+                <Zap className="w-4 h-4" style={{ color: primaryColor }} />
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">패스트트랙 (Fast Track)</p>
+              </div>
               <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
                 <p>유료 서비스로 입국심사 대기줄을 건너뛰고 VIP 전용 통로로 빠르게 통과 가능</p>
                 <p>성수기·가족 여행 시 대기 시간 대폭 단축(사전 예약 필수)</p>
@@ -108,20 +111,29 @@ export default function Airport() {
               </div>
             </div>
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-              <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">여권 심사</p>
+              <div className="flex items-center gap-2 mb-2">
+                <FileCheck className="w-4 h-4" style={{ color: primaryColor }} />
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">여권 심사</p>
+              </div>
               <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
                 <p>관광객은 대부분 빠르게 통과</p>
                 <p>성수기때 항공편 동시 도착시 입국심사가 지연되는 경우가 종종 있음 (보통 20~30분 소요)</p>
               </div>
             </div>
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-              <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">위탁수하물 찾기</p>
+              <div className="flex items-center gap-2 mb-2">
+                <Luggage className="w-4 h-4" style={{ color: primaryColor }} />
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">위탁수하물 찾기</p>
+              </div>
               <p className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed">
                 입국심사가 빨리 진행되도 위탁수하물 수령시까지 상당한 시간소요될 수 있음
               </p>
             </div>
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-              <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">짐이 안 나올 때 대처법</p>
+              <div className="flex items-center gap-2 mb-2">
+                <AlertCircle className="w-4 h-4" style={{ color: primaryColor }} />
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">짐이 안 나올 때 대처법</p>
+              </div>
               <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
                 <p>Lost & Found 카운터에 신고</p>
                 <p>항공사 택(tag) 보관(중요)</p>
@@ -130,7 +142,10 @@ export default function Airport() {
               </div>
             </div>
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-              <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">통관 검사</p>
+              <div className="flex items-center gap-2 mb-2">
+                <Shield className="w-4 h-4" style={{ color: primaryColor }} />
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">통관 검사</p>
+              </div>
               <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
                 <p>관광객은 보통 간단히 통과</p>
                 <p>전자담배 소지시 압수되고 과태료가 부과될 수 있으므로 소지금지 (베트남내에서 전자담배 흡연 적발시 과태료부과)</p>
@@ -178,7 +193,10 @@ export default function Airport() {
         return (
           <div className="space-y-3">
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-              <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">환전소</p>
+              <div className="flex items-center gap-2 mb-1">
+                <Banknote className="w-4 h-4" style={{ color: primaryColor }} />
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">환전소</p>
+              </div>
               <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
                 입국장 바깥쪽에 환전소 있음(새벽까지 운영)
               </p>
@@ -187,7 +205,10 @@ export default function Airport() {
               </p>
             </div>
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-              <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">ATM 위치</p>
+              <div className="flex items-center gap-2 mb-1">
+                <CreditCard className="w-4 h-4" style={{ color: primaryColor }} />
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">ATM 위치</p>
+              </div>
               <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
                 입국장을 나와 오른쪽에 BIDV ATM, 출국장 2층에 Vietin ATM 있음
               </p>
@@ -222,7 +243,10 @@ export default function Airport() {
         return (
           <div className="space-y-4">
             <div>
-              <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">그랩 이용방법</p>
+              <div className="flex items-center gap-2 mb-2">
+                <MapPin className="w-4 h-4" style={{ color: primaryColor }} />
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">그랩 이용방법</p>
+              </div>
               <ol className="space-y-2">
                 <li className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
                   <span className="font-medium" style={{ color: primaryColor }}>1.</span>
