@@ -529,7 +529,7 @@ export default function AdminAnnouncements() {
             </TabsTrigger>
             <TabsTrigger value="embassy" className="flex items-center gap-2" data-testid="tab-embassy">
               <Landmark className="w-4 h-4" />
-              재외공관
+              재외공관 공지
             </TabsTrigger>
           </TabsList>
 
@@ -859,20 +859,6 @@ export default function AdminAnnouncements() {
                           <Button
                             size="icon"
                             variant="ghost"
-                            onClick={() => toggleEmbassyActiveMutation.mutate({ id: notice.id, isActive: !notice.isActive })}
-                            title={notice.isActive ? "비활성화" : "활성화"}
-                            className="border-0"
-                            data-testid={`button-toggle-embassy-${notice.id}`}
-                          >
-                            {notice.isActive ? (
-                              <Eye className="w-4 h-4 text-green-500" />
-                            ) : (
-                              <EyeOff className="w-4 h-4" />
-                            )}
-                          </Button>
-                          <Button
-                            size="icon"
-                            variant="ghost"
                             onClick={() => window.open(notice.originalUrl, "_blank")}
                             title="원본 보기"
                             className="border-0"
@@ -898,6 +884,12 @@ export default function AdminAnnouncements() {
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>
+                          <Switch
+                            checked={notice.isActive}
+                            onCheckedChange={(checked) => toggleEmbassyActiveMutation.mutate({ id: notice.id, isActive: checked })}
+                            className={notice.isActive ? "data-[state=checked]:bg-green-500" : "data-[state=unchecked]:bg-red-500"}
+                            data-testid={`switch-toggle-embassy-${notice.id}`}
+                          />
                         </div>
                       </div>
                     </CardContent>
