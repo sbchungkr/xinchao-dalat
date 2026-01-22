@@ -17,6 +17,7 @@ import {
   LOST_PERSON_LOCATION_TIPS,
   LOST_PERSON_PHRASES,
   LOST_PERSON_PREVENTION,
+  LOST_PERSON_TIPS,
 } from "@/lib/emergency-data";
 import "@/styles/emergency.css";
 
@@ -329,7 +330,11 @@ export default function Emergency() {
                 <Lightbulb className="w-4 h-4 text-[#FFB800]" />
                 <span className="text-sm font-semibold text-[#CC9400]">Tip</span>
               </div>
-              <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">{TIPS.lostPerson}</p>
+              <div className="space-y-1">
+                {LOST_PERSON_TIPS.map((tip, index) => (
+                  <p key={index} className="text-xs text-[#666666] dark:text-[#AAAAAA]">• {tip}</p>
+                ))}
+              </div>
             </div>
           </div>
         );
