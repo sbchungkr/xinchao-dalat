@@ -99,11 +99,12 @@ export default function Airport() {
               <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">패스트트랙 (Fast Track)</p>
               <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
                 <p>유료 서비스로 입국심사 대기줄을 건너뛰고 VIP 전용 통로로 빠르게 통과 가능</p>
+                <p>성수기·가족 여행 시 대기 시간 대폭 단축(사전 예약 필수)</p>
                 <p>패스트 트랙으로 입국심사는 빠르게 통과해도 위탁수하물 수령시까지 시간이 꽤 걸릴 수 있음</p>
                 <div className="h-4"></div>
-                <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">패스트트랙 비용</p>
-                <p>입국 패스트트랙 비용 : 1인당 11,000~13,000원선</p>
-                <p>출국 패스트트랙 비용 : 1인당 22,000~23,000원선</p>
+                <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">비용</p>
+                <p>입국 패스트트랙: 1인당 11,000~13,000원선</p>
+                <p>출국 패스트트랙: 1인당 22,000~23,000원선</p>
               </div>
             </div>
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
@@ -114,10 +115,19 @@ export default function Airport() {
               </div>
             </div>
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-              <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">위탁수하물 수령</p>
+              <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">위탁수하물 찾기</p>
               <p className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed">
                 입국심사가 빨리 진행되도 위탁수하물 수령시까지 상당한 시간소요될 수 있음
               </p>
+            </div>
+            <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+              <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">짐이 안 나올 때 대처법</p>
+              <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
+                <p>Lost & Found 카운터에 신고</p>
+                <p>항공사 택(tag) 보관(중요)</p>
+                <p>숙소로 배송 가능 여부 확인</p>
+                <p>여행자보험에 가입한 경우 보험사 신고 및 보장범위 확인, 관련서류 보관</p>
+              </div>
             </div>
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
               <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">통관 검사</p>
@@ -268,20 +278,20 @@ export default function Airport() {
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
               <div className="flex items-center gap-2 mb-2">
                 <Wallet className="w-4 h-4" style={{ color: primaryColor }} />
-                <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">요금 안내</span>
+                <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">요금/소요시간 안내</span>
               </div>
               <div className="space-y-1 text-sm text-[#666666] dark:text-[#BBBBBB]">
                 <div className="flex justify-between">
                   <span>미케비치</span>
-                  <span className="font-medium" style={{ color: primaryColor }}>약 10-15만동</span>
+                  <span className="font-medium" style={{ color: primaryColor }}>약 10-15만동 | 25분-30분</span>
                 </div>
                 <div className="flex justify-between">
                   <span>한시장</span>
-                  <span className="font-medium" style={{ color: primaryColor }}>약 8-10만동</span>
+                  <span className="font-medium" style={{ color: primaryColor }}>약 8-10만동 | 15분-20분</span>
                 </div>
                 <div className="flex justify-between">
                   <span>호이안</span>
-                  <span className="font-medium" style={{ color: primaryColor }}>약 35-45만동</span>
+                  <span className="font-medium" style={{ color: primaryColor }}>약 35-45만동 | 50분-1시간</span>
                 </div>
               </div>
             </div>
