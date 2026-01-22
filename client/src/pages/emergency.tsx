@@ -27,7 +27,7 @@ import {
 import "@/styles/emergency.css";
 
 import emergencyCallImage from "@assets/generated_images/emergency_phone_simple_image.png";
-import passportImage from "@assets/generated_images/lost_passport_image.png";
+import passportImage from "@assets/download_1769045484245.jpg";
 import theftImage from "@assets/generated_images/theft_prevention_image.png";
 import accidentImage from "@assets/generated_images/ambulance_with_red_cross.png";
 import hospitalImage from "@assets/generated_images/hospital_with_green_sign.png";
