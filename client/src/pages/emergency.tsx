@@ -439,67 +439,64 @@ export default function Emergency() {
       case "theft":
         return (
           <div className="p-4 space-y-3">
-            {/* 요약 체크리스트 */}
+            {/* 핵심 요약 */}
             <div className="bg-[#E8F4FD] dark:bg-[#2A3A4A] rounded-xl p-3">
-              <p className="text-xs font-semibold text-[#1976D2] dark:text-[#90CAF9] mb-2">📋 요약 체크리스트</p>
+              <p className="text-base font-bold text-[#1976D2] dark:text-[#90CAF9] mb-2">핵심 요약</p>
               {THEFT_STEPS.map((step, index) => (
-                <p key={index} className="text-xs text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{step}</p>
+                <p key={index} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">• {step}</p>
               ))}
             </div>
 
             {/* 1단계: 디지털/금융 보안 */}
             <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
-              <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{THEFT_DETAILS.step1.title}</p>
-              <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-2">{THEFT_DETAILS.step1.content}</p>
+              <p className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{THEFT_DETAILS.step1.title}</p>
+              <p className="text-sm text-[#666666] dark:text-[#AAAAAA] mb-2">{THEFT_DETAILS.step1.content}</p>
               {THEFT_DETAILS.step1.items.map((item, index) => (
-                <p key={index} className="text-xs text-[#666666] dark:text-[#AAAAAA]">• {item}</p>
+                <p key={index} className="text-sm text-[#666666] dark:text-[#AAAAAA]">• {item}</p>
               ))}
             </div>
 
             {/* 2단계: 공안 신고 */}
             <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
-              <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{THEFT_DETAILS.step2.title}</p>
-              <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-2">{THEFT_DETAILS.step2.content}</p>
+              <p className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{THEFT_DETAILS.step2.title}</p>
+              <p className="text-sm text-[#666666] dark:text-[#AAAAAA] mb-2">{THEFT_DETAILS.step2.content}</p>
               {THEFT_DETAILS.step2.tips.map((tip, index) => (
-                <p key={index} className="text-xs text-[#666666] dark:text-[#AAAAAA]">• {tip}</p>
+                <p key={index} className="text-sm text-[#666666] dark:text-[#AAAAAA]">• {tip}</p>
               ))}
             </div>
 
             {/* 3단계: 보험 청구 */}
             <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
-              <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{THEFT_DETAILS.step3.title}</p>
-              <p className="text-xs text-[#666666] dark:text-[#AAAAAA] mb-2">{THEFT_DETAILS.step3.content}</p>
+              <p className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{THEFT_DETAILS.step3.title}</p>
+              <p className="text-sm text-[#666666] dark:text-[#AAAAAA] mb-2">{THEFT_DETAILS.step3.content}</p>
               {THEFT_DETAILS.step3.documents.map((doc, index) => (
-                <p key={index} className="text-xs text-[#666666] dark:text-[#AAAAAA]">• {doc}</p>
+                <p key={index} className="text-sm text-[#666666] dark:text-[#AAAAAA]">• {doc}</p>
               ))}
             </div>
 
             {/* 주의: 여권 도난 시 */}
-            <div className="bg-[#FFEBEE] dark:bg-[#4A2A2A] rounded-xl p-3 border-l-3" style={{ borderLeftColor: '#D32F2F', borderLeftWidth: 3 }}>
-              <p className="text-xs font-semibold text-[#D32F2F] mb-1">⚠️ 중요</p>
-              <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">{THEFT_DETAILS.warning}</p>
+            <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
+              <p className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">4. 여권도 도난당했다면</p>
+              <p className="text-sm text-[#D32F2F]">{THEFT_DETAILS.warning}</p>
             </div>
 
             {/* 다낭 도난 유형 */}
-            <div className="bg-[#FFF3E0] dark:bg-[#3D3525] rounded-xl p-3">
-              <p className="text-xs font-semibold text-[#E65100] dark:text-[#FFB74D] mb-2">🔍 다낭에서 주의할 도난 유형</p>
+            <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
+              <p className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">5. 다낭에서 주의할 도난 유형</p>
               {THEFT_TYPES.map((type, index) => (
                 <div key={index} className="mb-2 last:mb-0">
-                  <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{type.title}</p>
-                  <p className="text-xs text-[#666666] dark:text-[#AAAAAA]">→ {type.tip}</p>
+                  <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{type.title}</p>
+                  <p className="text-sm text-[#666666] dark:text-[#AAAAAA]">→ {type.tip}</p>
                 </div>
               ))}
             </div>
 
             {/* 예방 팁 */}
-            <div className="bg-[#FFF9E6] dark:bg-[#3D3A2E] rounded-xl p-3 border-l-3" style={{ borderLeftColor: '#FFB800', borderLeftWidth: 3 }}>
-              <div className="flex items-center gap-1 mb-1">
-                <Lightbulb className="w-4 h-4 text-[#FFB800]" />
-                <span className="text-sm font-semibold text-[#CC9400]">예방 팁</span>
-              </div>
+            <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
+              <p className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">6. 예방 팁</p>
               <div className="space-y-1">
                 {THEFT_TIPS.map((tip, index) => (
-                  <p key={index} className="text-xs text-[#666666] dark:text-[#AAAAAA]">• {tip}</p>
+                  <p key={index} className="text-sm text-[#666666] dark:text-[#AAAAAA]">• {tip}</p>
                 ))}
               </div>
             </div>
