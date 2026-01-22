@@ -203,7 +203,6 @@ export default function Checklist() {
         subtitle="출발 전 꼭 확인하세요"
         icon={ClipboardCheck}
       />
-
       <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
         <div className="bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm mb-4 p-4" data-testid="progress-card">
           <div className="flex items-center justify-between mb-3">
@@ -231,11 +230,7 @@ export default function Checklist() {
           {INITIAL_CHECKLIST.map((item, idx) => (
             <div key={item.id} data-testid={`checklist-item-${item.id}`}>
               <div
-                className={`flex items-center gap-3 px-4 py-4 cursor-pointer ${
-                  idx < INITIAL_CHECKLIST.length - 1 && expandedId !== item.id
-                    ? "border-b border-[#E8E8E8] dark:border-[#404244]" 
-                    : ""
-                }`}
+                className="flex items-center gap-3 px-4 py-4 cursor-pointer border-b border-[#E8E8E8] dark:border-[#404244] pt-[12px] pb-[12px]"
                 onClick={() => toggleCheck(item.id)}
               >
                 <div
