@@ -95,12 +95,12 @@ interface CategoryConfig {
 
 const CATEGORY_CONFIG: Record<ItemType, CategoryConfig> = {
   spot: { label: "관광지", icon: MapPin, color: "#4CAF50" },
-  restaurant: { label: "추천업소", icon: Utensils, color: "#FF9800" },
+  restaurant: { label: "저장한 업소", icon: Utensils, color: "#FF9800" },
   hotel: { label: "숙박", icon: Hotel, color: "#2196F3" },
   exchange: { label: "환전소", icon: Landmark, color: "#9C27B0" },
   card: { label: "트래블카드", icon: CreditCard, color: "#E91E63" },
   atm: { label: "ATM", icon: Building2, color: "#00BCD4" },
-  place: { label: "추천업소", icon: Building2, color: "#795548" },
+  place: { label: "저장한 업소", icon: Building2, color: "#795548" },
   tip: { label: "여행팁", icon: Lightbulb, color: "#FFC107" },
   premium: { label: "프리미엄정보", icon: Crown, color: "#9C27B0" },
   custom: { label: "내가 추가한 장소", icon: Plus, color: "#5DBDBD" },
