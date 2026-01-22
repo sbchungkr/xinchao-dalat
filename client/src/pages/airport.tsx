@@ -314,23 +314,29 @@ export default function Airport() {
                 <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">요금/소요시간 안내</span>
               </div>
               <div className="space-y-1 text-sm text-[#666666] dark:text-[#BBBBBB]">
-                <div className="flex items-center">
-                  <span className="w-16">미케비치</span>
-                  <span className="font-medium w-24 text-right" style={{ color: primaryColor }}>약 10-15만동</span>
-                  <span className="mx-2 text-[#999999]">|</span>
-                  <span className="font-medium" style={{ color: primaryColor }}>25분-30분</span>
+                <div className="flex items-center justify-between">
+                  <span>미케비치</span>
+                  <div className="flex items-center">
+                    <span className="font-medium w-24 text-right" style={{ color: primaryColor }}>약 10-15만동</span>
+                    <span className="mx-2 text-[#999999]">|</span>
+                    <span className="font-medium w-20 text-right" style={{ color: primaryColor }}>25분-30분</span>
+                  </div>
                 </div>
-                <div className="flex items-center">
-                  <span className="w-16">한시장</span>
-                  <span className="font-medium w-24 text-right" style={{ color: primaryColor }}>약 8-10만동</span>
-                  <span className="mx-2 text-[#999999]">|</span>
-                  <span className="font-medium" style={{ color: primaryColor }}>15분-20분</span>
+                <div className="flex items-center justify-between">
+                  <span>한시장</span>
+                  <div className="flex items-center">
+                    <span className="font-medium w-24 text-right" style={{ color: primaryColor }}>약 8-10만동</span>
+                    <span className="mx-2 text-[#999999]">|</span>
+                    <span className="font-medium w-20 text-right" style={{ color: primaryColor }}>15분-20분</span>
+                  </div>
                 </div>
-                <div className="flex items-center">
-                  <span className="w-16">호이안</span>
-                  <span className="font-medium w-24 text-right" style={{ color: primaryColor }}>약 35-45만동</span>
-                  <span className="mx-2 text-[#999999]">|</span>
-                  <span className="font-medium" style={{ color: primaryColor }}>50분-1시간</span>
+                <div className="flex items-center justify-between">
+                  <span>호이안</span>
+                  <div className="flex items-center">
+                    <span className="font-medium w-24 text-right" style={{ color: primaryColor }}>약 35-45만동</span>
+                    <span className="mx-2 text-[#999999]">|</span>
+                    <span className="font-medium w-20 text-right" style={{ color: primaryColor }}>50분-1시간</span>
+                  </div>
                 </div>
               </div>
               <p className="text-xs text-[#999999] mt-2">
