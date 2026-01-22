@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
@@ -191,6 +191,20 @@ export default function Premium() {
 
   const { data: newsData } = useQuery<NewsArticle[]>({
     queryKey: ["/api/news"],
+    enabled: isAuthenticated && canAccessPremium,
+  });
+
+  interface EmbassyNotice {
+    id: string;
+    title: string;
+    source: string;
+    originalUrl: string;
+    publishedAt: string;
+    isPinned: boolean;
+  }
+
+  const { data: embassyNotices } = useQuery<EmbassyNotice[]>({
+    queryKey: ["/api/embassy-notices"],
     enabled: isAuthenticated && canAccessPremium,
   });
 
@@ -412,6 +426,74 @@ export default function Premium() {
                 <p className="text-xs text-muted-foreground text-center">
                   출처: insidevina.com
                 </p>
+              </div>
+            </Card>
+          </div>
+        )}
+
+        {embassyNotices && embassyNotices.length > 0 && (
+          <div className="mb-6">
+            <div className="flex items-center gap-2 mb-4">
+              <Landmark className="w-5 h-5" style={{ color: primaryColor }} />
+              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-embassy-section-title">
+                대사관/영사관 공지
+              </h2>
+            </div>
+            <Card className="overflow-hidden">
+              <div className="divide-y divide-border">
+                {embassyNotices.map((notice) => (
+                  <a
+                    key={notice.id}
+                    href={notice.originalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-3 px-4 py-3 hover:bg-muted/50 transition-colors"
+                    data-testid={`embassy-notice-${notice.id}`}
+                  >
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        {notice.isPinned && (
+                          <Pin className="w-3 h-3 text-amber-500 flex-shrink-0" />
+                        )}
+                        <Badge 
+                          variant="outline" 
+                          className={`text-xs flex-shrink-0 ${
+                            notice.source === "embassy" 
+                              ? "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-700" 
+                              : "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700"
+                          }`}
+                        >
+                          {notice.source === "embassy" ? (
+                            <><Landmark className="w-3 h-3 mr-1" />대사관</>
+                          ) : (
+                            <><Building2 className="w-3 h-3 mr-1" />총영사관</>
+                          )}
+                        </Badge>
+                      </div>
+                      <p className="text-base font-medium text-[#1A1A1A] dark:text-white line-clamp-2">
+                        {notice.title}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {new Date(notice.publishedAt).toLocaleDateString("ko-KR", {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                        })}
+                      </p>
+                    </div>
+                    <ExternalLink className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1" />
+                  </a>
+                ))}
+              </div>
+              <div className="px-4 py-2 bg-muted/30 border-t">
+                <a 
+                  href="https://overseas.mofa.go.kr/vn-danang-ko/brd/m_27026/list.do"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-muted-foreground text-center block hover:underline"
+                >
+                  외교부 해외안전여행 사이트 바로가기
+                </a>
               </div>
             </Card>
           </div>
