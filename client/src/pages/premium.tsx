@@ -399,11 +399,8 @@ export default function Premium() {
             <div className="flex items-center gap-2 mb-4">
               <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
               <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-news-section-title">
-                베트남 뉴스
+                많이 본 베트남 뉴스
               </h2>
-              <Badge variant="secondary" className="text-xs">
-                많이 본 뉴스 TOP 5
-              </Badge>
             </div>
             <Card className="overflow-hidden">
               <div className="divide-y divide-border">
