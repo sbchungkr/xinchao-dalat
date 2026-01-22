@@ -278,7 +278,6 @@ export default function Airport() {
                 </li>
               </ol>
             </div>
-
             <div 
               className="rounded-xl p-3"
               style={{ backgroundColor: '#FEF2F2' }}
@@ -306,7 +305,6 @@ export default function Airport() {
                 </li>
               </ul>
             </div>
-
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
               <div className="flex items-center gap-2 mb-2">
                 <Wallet className="w-4 h-4" style={{ color: primaryColor }} />
@@ -338,11 +336,10 @@ export default function Airport() {
                   </div>
                 </div>
               </div>
-              <p className="text-xs text-[#999999] mt-2">
+              <p className="text-[#999999] mt-2 text-[13px]">
                 그랩요금은 탑승시간, 날씨, 공휴일에 따라 달라질 수 있음
               </p>
             </div>
-
             <div 
               className="rounded-xl p-3"
               style={{ backgroundColor: `${primaryColor}10` }}
