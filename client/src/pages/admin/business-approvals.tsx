@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
   Store, Search, ArrowUpDown, Plus, Pencil, CheckCircle, XCircle, Clock, AlertCircle,
   Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart,
-  Building, Hotel, Flag, Gift, Car, Briefcase, Coins, Trash2, LayoutGrid
+  Building, Hotel, Flag, Gift, Car, Briefcase, Coins, Trash2, LayoutGrid, Eye
 } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import AdminLayout from "./admin-layout";
@@ -605,8 +605,9 @@ export default function BusinessApprovals() {
             </Button>
           </div>
           <div className="flex items-center gap-1 -mt-0.5">
-            <p className="text-xs text-[#64748B] truncate">{getCategoryName(business.categoryId)}</p>
-            <Badge variant="secondary" className="h-4 px-1 text-[10px] shrink-0">
+            <p className="text-xs text-[#64748B] truncate flex-1">{getCategoryName(business.categoryId)}</p>
+            <Badge variant="secondary" className="h-4 px-1 text-[10px] shrink-0 flex items-center gap-0.5">
+              <Eye className="w-2.5 h-2.5" />
               {business.viewCount || 0}
             </Badge>
           </div>
@@ -746,96 +747,78 @@ export default function BusinessApprovals() {
           </button>
         </div>
 
-        {/* Exchange button + Category icon filter */}
-        <div className="mt-1 flex items-center gap-2">
+        {/* Filter buttons */}
+        <div className="flex flex-wrap gap-1 mt-1">
           <Button
             size="sm"
             variant="ghost"
-            onClick={() => setBusinessTab("exchange")}
-            className="h-6 text-xs border-0 px-2 shrink-0"
+            onClick={() => setBusinessTab("all")}
+            className="h-6 text-xs border-0 px-2"
             style={{ 
-              backgroundColor: businessTab === "exchange" ? "#1E3A5F" : "transparent",
-              color: businessTab === "exchange" ? "white" : undefined
+              backgroundColor: businessTab === "all" ? "#1E3A5F" : "transparent",
+              color: businessTab === "all" ? "white" : undefined
             }}
-            data-testid="tab-exchange"
+            data-testid="tab-all-businesses"
           >
-            <Coins className="w-3.5 h-3.5 mr-0.5" />
-            환전소 ({exchangeBusinesses.length})
+            전체 ({approvedBusinesses.length})
           </Button>
-          <div className="flex-1">
-            <CategoryIconFilter />
-          </div>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => setBusinessTab("featured")}
+            className="h-6 text-xs border-0 px-2"
+            style={{ 
+              backgroundColor: businessTab === "featured" ? "#1E3A5F" : "transparent",
+              color: businessTab === "featured" ? "white" : undefined
+            }}
+            data-testid="tab-featured"
+          >
+            메인 ({featuredBusinesses.length})
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => setBusinessTab("premium")}
+            className="h-6 text-xs border-0 px-2"
+            style={{ 
+              backgroundColor: businessTab === "premium" ? "#1E3A5F" : "transparent",
+              color: businessTab === "premium" ? "white" : undefined
+            }}
+            data-testid="tab-premium"
+          >
+            프리미엄 ({premiumBusinesses.length})
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => setBusinessTab("free")}
+            className="h-6 text-xs border-0 px-2"
+            style={{ 
+              backgroundColor: businessTab === "free" ? "#1E3A5F" : "transparent",
+              color: businessTab === "free" ? "white" : undefined
+            }}
+            data-testid="tab-free"
+          >
+            무료 ({freeBusinesses.length})
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => setBusinessTab("paid")}
+            className="h-6 text-xs border-0 px-2"
+            style={{ 
+              backgroundColor: businessTab === "paid" ? "#1E3A5F" : "transparent",
+              color: businessTab === "paid" ? "white" : undefined
+            }}
+            data-testid="tab-paid"
+          >
+            유료 ({paidBusinesses.length})
+          </Button>
         </div>
 
-        {/* Divider and filter buttons */}
+        {/* Divider and Category icon filter */}
         <div className="border-t border-gray-200 dark:border-gray-700 pt-2 mt-1">
-          <div className="flex flex-wrap gap-1">
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setBusinessTab("all")}
-              className="h-6 text-xs border-0 px-2"
-              style={{ 
-                backgroundColor: businessTab === "all" ? "#1E3A5F" : "transparent",
-                color: businessTab === "all" ? "white" : undefined
-              }}
-              data-testid="tab-all-businesses"
-            >
-              전체 ({approvedBusinesses.length})
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setBusinessTab("featured")}
-              className="h-6 text-xs border-0 px-2"
-              style={{ 
-                backgroundColor: businessTab === "featured" ? "#1E3A5F" : "transparent",
-                color: businessTab === "featured" ? "white" : undefined
-              }}
-              data-testid="tab-featured"
-            >
-              메인 ({featuredBusinesses.length})
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setBusinessTab("premium")}
-              className="h-6 text-xs border-0 px-2"
-              style={{ 
-                backgroundColor: businessTab === "premium" ? "#1E3A5F" : "transparent",
-                color: businessTab === "premium" ? "white" : undefined
-              }}
-              data-testid="tab-premium"
-            >
-              프리미엄 ({premiumBusinesses.length})
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setBusinessTab("free")}
-              className="h-6 text-xs border-0 px-2"
-              style={{ 
-                backgroundColor: businessTab === "free" ? "#1E3A5F" : "transparent",
-                color: businessTab === "free" ? "white" : undefined
-              }}
-              data-testid="tab-free"
-            >
-              무료 ({freeBusinesses.length})
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setBusinessTab("paid")}
-              className="h-6 text-xs border-0 px-2"
-              style={{ 
-                backgroundColor: businessTab === "paid" ? "#1E3A5F" : "transparent",
-                color: businessTab === "paid" ? "white" : undefined
-              }}
-              data-testid="tab-paid"
-            >
-              유료 ({paidBusinesses.length})
-            </Button>
-          </div>
+          <CategoryIconFilter />
         </div>
 
         <div className="space-y-3 mt-2">
