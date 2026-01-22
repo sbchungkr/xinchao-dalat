@@ -590,37 +590,37 @@ export default function BusinessApprovals() {
           </div>
         </div>
         
-        <div className="p-3">
+        <div className="p-2">
           <div className="flex items-center justify-between gap-1">
-            <h3 className="font-semibold text-sm text-[#0F172A] dark:text-white truncate flex-1">{getDisplayName(business.name)}</h3>
+            <h3 className="font-semibold text-xs text-[#0F172A] dark:text-white truncate flex-1">{getDisplayName(business.name)}</h3>
             <Button
               size="sm"
               variant="ghost"
-              className="h-6 w-6 p-0 border-0 text-red-500 hover:text-red-700 hover:bg-red-100 shrink-0"
+              className="h-5 w-5 p-0 border-0 text-red-500 hover:text-red-700 hover:bg-red-100 shrink-0"
               onClick={() => handleDeleteClick(business)}
               title="업소 삭제"
               data-testid={`button-delete-${business.id}`}
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <Trash2 className="w-3 h-3" />
             </Button>
           </div>
-          <p className="text-xs text-[#64748B] truncate">{getCategoryName(business.categoryId)}</p>
+          <p className="text-[10px] text-[#64748B] truncate">{getCategoryName(business.categoryId)}</p>
           
-          <div className="flex items-center gap-1.5 mt-2">
+          <div className="flex items-center gap-1 mt-1">
             <Button
               size="sm"
               variant="ghost"
-              className={`h-6 w-6 p-0 border-0 toggle-elevate ${business.isPremium ? "toggle-elevated bg-amber-500 text-white" : ""}`}
+              className={`h-5 w-5 p-0 border-0 toggle-elevate ${business.isPremium ? "toggle-elevated bg-amber-500 text-white" : ""}`}
               onClick={() => togglePremiumMutation.mutate({ id: business.id, isPremium: !business.isPremium })}
               title={business.isPremium ? "프리미엄 해제" : "프리미엄 설정"}
               data-testid={`button-premium-${business.id}`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="w-3 h-3" />
             </Button>
             <Button
               size="sm"
               variant="ghost"
-              className={`px-2 h-6 text-xs border-0 ${business.isPaid ? "bg-red-500 hover:bg-red-600 text-white" : ""}`}
+              className={`px-1.5 h-5 text-[10px] border-0 ${business.isPaid ? "bg-red-500 hover:bg-red-600 text-white" : ""}`}
               onClick={() => togglePaidMutation.mutate({ id: business.id, isPaid: !business.isPaid })}
               data-testid={`button-paid-${business.id}`}
             >
