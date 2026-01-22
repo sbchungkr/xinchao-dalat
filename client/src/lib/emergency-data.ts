@@ -82,7 +82,7 @@ export const PASSPORT_LOSS_DETAILS = {
         content: "호텔 직원은 베트남어/현지 절차를 잘 알고, 경찰 신고나 영사관 연락을 같이 해줄 수 있어서 빠르게 진행돼요. CCTV 확인이나 식당·상점 연락도 도움 됩니다.",
       },
       {
-        subtitle: "② 경찰 분실신고서 (Police Report) 받기",
+        subtitle: "경찰 분실신고서 (Police Report) 받기",
         content: "여권 재발급 및 출국 절차에서 필수 서류. 호텔 직원이 같이 가주는 게 훨씬 수월해요.",
         phone: "베트남 경찰: 113 (긴급)",
       },
