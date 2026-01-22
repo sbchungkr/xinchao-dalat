@@ -111,14 +111,20 @@ export default function AdminAnnouncements() {
     queryKey: ["/api/admin/announcements"],
   });
 
-  const { data: notifications, isLoading: isNotificationsLoading } = useQuery<Notification[]>({
+  // Grouped notification type from API
+  type GroupedNotification = {
+    batchId: string;
+    title: string;
+    message: string;
+    target: string;
+    totalCount: number;
+    readCount: number;
+    createdAt: string;
+  };
+
+  const { data: adminNotifications, isLoading: isNotificationsLoading } = useQuery<GroupedNotification[]>({
     queryKey: ["/api/admin/notifications"],
   });
-
-  // Filter only admin notifications (exclude business reservation notifications)
-  const adminNotifications = notifications?.filter(n => 
-    n.type === "admin" || n.type === "system" || !n.type
-  );
 
   const createMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
@@ -276,10 +282,15 @@ export default function AdminAnnouncements() {
     sendNotificationMutation.mutate(notificationFormData);
   };
 
-  const handleNotificationDelete = (id: string) => {
-    if (confirm("정말 삭제하시겠습니까?")) {
-      deleteNotificationMutation.mutate(id);
+  const handleNotificationDelete = (batchId: string) => {
+    if (confirm("이 알림을 삭제하시겠습니까? 모든 수신자의 알림이 삭제됩니다.")) {
+      deleteNotificationMutation.mutate(batchId);
     }
+  };
+
+  const getTargetLabelForNotification = (target: string) => {
+    const option = notificationTargetOptions.find(o => o.value === target);
+    return option?.label || target;
   };
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -525,37 +536,41 @@ export default function AdminAnnouncements() {
             ) : (
               <div className="space-y-3">
                 {adminNotifications?.map((notification) => (
-                  <Card key={notification.id}>
+                  <Card key={notification.batchId}>
                     <CardContent className="p-4">
-                      <div className="flex items-start gap-4">
-                        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                          <Bell className="w-5 h-5 text-primary" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-1">
-                            <Badge variant={notification.isRead ? "secondary" : "default"}>
-                              {notification.isRead ? "읽음" : "안읽음"}
-                            </Badge>
-                            <span className="text-xs text-muted-foreground">
+                      <div className="flex flex-col gap-2">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 mb-1 flex-wrap">
+                              <Badge variant="outline">
+                                {getTargetLabelForNotification(notification.target)}
+                              </Badge>
+                              <Badge variant="secondary">
+                                읽음 {notification.readCount}/{notification.totalCount}
+                              </Badge>
+                            </div>
+                            <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                              {notification.title}
+                            </h3>
+                            <p className="text-xs text-muted-foreground mt-1">
                               {formatDate(notification.createdAt)}
-                            </span>
+                            </p>
+                            <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-2 mt-2">
+                              {notification.message}
+                            </p>
                           </div>
-                          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                            {notification.title}
-                          </h3>
-                          <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-2 mt-1">
-                            {notification.message}
-                          </p>
                         </div>
-                        <Button 
-                          size="sm"
-                          className="border-0 bg-red-500 hover:bg-red-600 text-white flex-shrink-0"
-                          onClick={() => handleNotificationDelete(notification.id)}
-                          data-testid={`button-delete-notification-${notification.id}`}
-                        >
-                          <Trash2 className="w-3 h-3 mr-1" />
-                          삭제
-                        </Button>
+                        <div className="flex justify-end">
+                          <Button 
+                            size="sm"
+                            className="border-0 bg-red-500 hover:bg-red-600 text-white"
+                            onClick={() => handleNotificationDelete(notification.batchId)}
+                            data-testid={`button-delete-notification-${notification.batchId}`}
+                          >
+                            <Trash2 className="w-3 h-3 mr-1" />
+                            삭제
+                          </Button>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>

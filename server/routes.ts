@@ -4647,14 +4647,62 @@ export async function registerRoutes(
         return res.status(403).json({ error: "Admin access required" });
       }
 
-      // Only get admin-created notifications (exclude system/auto-generated notifications)
+      // Only get admin-created notifications with batch IDs (grouped by batch)
       const allNotifications = await db.select()
         .from(notifications)
-        .where(eq(notifications.type, "admin"))
+        .where(
+          and(
+            eq(notifications.type, "admin"),
+            eq(notifications.relatedType, sql`notifications.related_type`),
+            sql`notifications.related_type LIKE 'admin_batch:%'`
+          )
+        )
         .orderBy(desc(notifications.createdAt))
-        .limit(100);
+        .limit(500);
 
-      res.json(allNotifications);
+      // Group notifications by batchId (relatedId)
+      const batchMap = new Map<string, {
+        batchId: string;
+        title: string;
+        message: string;
+        target: string;
+        totalCount: number;
+        readCount: number;
+        createdAt: Date | null;
+      }>();
+
+      for (const notification of allNotifications) {
+        const batchId = notification.relatedId;
+        if (!batchId) continue;
+
+        if (!batchMap.has(batchId)) {
+          const target = notification.relatedType?.replace('admin_batch:', '') || 'all';
+          batchMap.set(batchId, {
+            batchId,
+            title: notification.title,
+            message: notification.message,
+            target,
+            totalCount: 0,
+            readCount: 0,
+            createdAt: notification.createdAt,
+          });
+        }
+
+        const batch = batchMap.get(batchId)!;
+        batch.totalCount++;
+        if (notification.isRead) {
+          batch.readCount++;
+        }
+      }
+
+      // Convert to array and sort by createdAt desc
+      const groupedNotifications = Array.from(batchMap.values())
+        .sort((a, b) => {
+          if (!a.createdAt || !b.createdAt) return 0;
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        });
+
+      res.json(groupedNotifications);
     } catch (error) {
       console.error("Failed to get admin notifications:", error);
       res.status(500).json({ error: "Failed to get notifications" });
@@ -4675,6 +4723,9 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Title and message are required" });
       }
 
+      // Generate unique batch ID for this notification send
+      const batchId = crypto.randomUUID();
+
       // Get target users based on target type
       let targetUsers: { id: string }[] = [];
       
@@ -4690,7 +4741,7 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Invalid target" });
       }
 
-      // Create notifications for all target users
+      // Create notifications for all target users with batch ID and target info
       const createdNotifications = [];
       for (const targetUser of targetUsers) {
         const [notification] = await db.insert(notifications).values({
@@ -4698,6 +4749,8 @@ export async function registerRoutes(
           type,
           title,
           message,
+          relatedId: batchId,
+          relatedType: `admin_batch:${target}`,
         }).returning();
         createdNotifications.push(notification);
       }
@@ -4713,17 +4766,18 @@ export async function registerRoutes(
     }
   });
 
-  // Admin: Delete notification
-  app.delete("/api/admin/notifications/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  // Admin: Delete notification batch (by batchId)
+  app.delete("/api/admin/notifications/:batchId", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
     try {
       const user = req.user;
       if (!user || (user.role !== "admin" && user.role !== "subadmin")) {
         return res.status(403).json({ error: "Admin access required" });
       }
 
-      const { id } = req.params;
+      const { batchId } = req.params;
       
-      await db.delete(notifications).where(eq(notifications.id, id));
+      // Delete all notifications with this batch ID
+      await db.delete(notifications).where(eq(notifications.relatedId, batchId));
       
       res.json({ success: true });
     } catch (error) {
