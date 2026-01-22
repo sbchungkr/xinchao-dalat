@@ -5,7 +5,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice } from "@shared/schema";
 import { eq, asc, desc, ne, and, or, isNull, sql, like } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -5111,6 +5111,134 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Failed to delete announcement:", error);
       res.status(500).json({ error: "Failed to delete announcement" });
+    }
+  });
+
+  // ==================== Embassy Notices API ====================
+  
+  // Public: Get active embassy notices
+  app.get("/api/embassy-notices", async (req: Request, res: Response) => {
+    try {
+      const limit = parseInt(req.query.limit as string) || 10;
+      
+      const notices = await db.select()
+        .from(embassyNotices)
+        .where(eq(embassyNotices.isActive, true))
+        .orderBy(desc(embassyNotices.isPinned), desc(embassyNotices.publishedAt))
+        .limit(limit);
+      
+      res.json(notices);
+    } catch (error) {
+      console.error("Failed to fetch embassy notices:", error);
+      res.status(500).json({ error: "Failed to fetch embassy notices" });
+    }
+  });
+  
+  // Admin: Get all embassy notices
+  app.get("/api/admin/embassy-notices", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const notices = await db.select()
+        .from(embassyNotices)
+        .orderBy(desc(embassyNotices.isPinned), desc(embassyNotices.publishedAt));
+      
+      res.json(notices);
+    } catch (error) {
+      console.error("Failed to fetch embassy notices:", error);
+      res.status(500).json({ error: "Failed to fetch embassy notices" });
+    }
+  });
+  
+  // Admin: Create embassy notice
+  app.post("/api/admin/embassy-notices", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { title, source, originalUrl, publishedAt, isPinned } = req.body;
+      
+      if (!title || !source || !originalUrl || !publishedAt) {
+        return res.status(400).json({ error: "Missing required fields" });
+      }
+      
+      const [notice] = await db.insert(embassyNotices)
+        .values({
+          title,
+          source,
+          originalUrl,
+          publishedAt: new Date(publishedAt),
+          isPinned: isPinned || false,
+          isActive: true,
+          createdBy: req.user?.id,
+        })
+        .returning();
+      
+      res.json(notice);
+    } catch (error) {
+      console.error("Failed to create embassy notice:", error);
+      res.status(500).json({ error: "Failed to create embassy notice" });
+    }
+  });
+  
+  // Admin: Update embassy notice
+  app.patch("/api/admin/embassy-notices/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { id } = req.params;
+      const { title, source, originalUrl, publishedAt, isPinned, isActive } = req.body;
+      
+      const updateData: any = { updatedAt: new Date() };
+      if (title !== undefined) updateData.title = title;
+      if (source !== undefined) updateData.source = source;
+      if (originalUrl !== undefined) updateData.originalUrl = originalUrl;
+      if (publishedAt !== undefined) updateData.publishedAt = new Date(publishedAt);
+      if (isPinned !== undefined) updateData.isPinned = isPinned;
+      if (isActive !== undefined) updateData.isActive = isActive;
+      
+      const [updated] = await db.update(embassyNotices)
+        .set(updateData)
+        .where(eq(embassyNotices.id, id))
+        .returning();
+      
+      if (!updated) {
+        return res.status(404).json({ error: "Embassy notice not found" });
+      }
+      
+      res.json(updated);
+    } catch (error) {
+      console.error("Failed to update embassy notice:", error);
+      res.status(500).json({ error: "Failed to update embassy notice" });
+    }
+  });
+  
+  // Admin: Delete embassy notice
+  app.delete("/api/admin/embassy-notices/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { id } = req.params;
+      
+      const [deleted] = await db.delete(embassyNotices)
+        .where(eq(embassyNotices.id, id))
+        .returning();
+      
+      if (!deleted) {
+        return res.status(404).json({ error: "Embassy notice not found" });
+      }
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete embassy notice:", error);
+      res.status(500).json({ error: "Failed to delete embassy notice" });
     }
   });
 

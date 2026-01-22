@@ -828,3 +828,35 @@ export const insertAnnouncementSchema = createInsertSchema(announcements).omit({
 
 export type InsertAnnouncement = z.infer<typeof insertAnnouncementSchema>;
 export type Announcement = typeof announcements.$inferSelect;
+
+// Embassy Notice Sources
+export const embassyNoticeSources = ["embassy", "consulate"] as const;
+export type EmbassyNoticeSource = typeof embassyNoticeSources[number];
+
+// Embassy Notices - 대사관/영사관 공지
+export const embassyNotices = pgTable("embassy_notices", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  source: text("source").notNull(), // embassy (주 베트남 대사관), consulate (주다낭총영사관)
+  originalUrl: text("original_url").notNull(), // 외교부 원본 링크
+  publishedAt: timestamp("published_at").notNull(), // 원본 공지 게시일
+  isPinned: boolean("is_pinned").notNull().default(false), // 상단 고정 여부
+  isActive: boolean("is_active").notNull().default(true),
+  createdBy: varchar("created_by"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  sourceIdx: index("embassy_notices_source_idx").on(table.source),
+  isActiveIdx: index("embassy_notices_is_active_idx").on(table.isActive),
+  publishedAtIdx: index("embassy_notices_published_at_idx").on(table.publishedAt),
+  isPinnedIdx: index("embassy_notices_is_pinned_idx").on(table.isPinned),
+}));
+
+export const insertEmbassyNoticeSchema = createInsertSchema(embassyNotices).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertEmbassyNotice = z.infer<typeof insertEmbassyNoticeSchema>;
+export type EmbassyNotice = typeof embassyNotices.$inferSelect;
