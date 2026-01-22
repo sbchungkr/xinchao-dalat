@@ -41,7 +41,14 @@ import {
   Send,
   Bell,
   Users,
-  Undo2
+  Undo2,
+  Landmark,
+  Building2,
+  Pin,
+  PinOff,
+  EyeOff,
+  ExternalLink,
+  Calendar
 } from "lucide-react";
 import type { Announcement, Notification } from "@shared/schema";
 
@@ -126,6 +133,33 @@ export default function AdminAnnouncements() {
 
   const { data: adminNotifications, isLoading: isNotificationsLoading } = useQuery<GroupedNotification[]>({
     queryKey: ["/api/admin/notifications"],
+  });
+
+  // Embassy notices
+  interface EmbassyNotice {
+    id: string;
+    title: string;
+    source: string;
+    originalUrl: string;
+    publishedAt: string;
+    isPinned: boolean;
+    isActive: boolean;
+    createdAt: string;
+    updatedAt: string;
+  }
+
+  const { data: embassyNotices, isLoading: isEmbassyLoading } = useQuery<EmbassyNotice[]>({
+    queryKey: ["/api/admin/embassy-notices"],
+  });
+
+  const [isEmbassyDialogOpen, setIsEmbassyDialogOpen] = useState(false);
+  const [editingEmbassy, setEditingEmbassy] = useState<EmbassyNotice | null>(null);
+  const [embassyFormData, setEmbassyFormData] = useState({
+    title: "",
+    source: "consulate",
+    originalUrl: "",
+    publishedAt: "",
+    isPinned: false,
   });
 
   const createMutation = useMutation({
@@ -221,6 +255,108 @@ export default function AdminAnnouncements() {
       toast({ title: "알림 회수에 실패했습니다.", variant: "destructive" });
     },
   });
+
+  // Embassy mutations
+  const createEmbassyMutation = useMutation({
+    mutationFn: async (data: typeof embassyFormData) => {
+      return apiRequest("POST", "/api/admin/embassy-notices", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/embassy-notices"] });
+      setIsEmbassyDialogOpen(false);
+      resetEmbassyForm();
+      toast({ title: "공지가 등록되었습니다." });
+    },
+    onError: () => {
+      toast({ title: "공지 등록에 실패했습니다.", variant: "destructive" });
+    },
+  });
+
+  const updateEmbassyMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: string; data: Partial<typeof embassyFormData> }) => {
+      return apiRequest("PATCH", `/api/admin/embassy-notices/${id}`, data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/embassy-notices"] });
+      setIsEmbassyDialogOpen(false);
+      resetEmbassyForm();
+      toast({ title: "공지가 수정되었습니다." });
+    },
+    onError: () => {
+      toast({ title: "공지 수정에 실패했습니다.", variant: "destructive" });
+    },
+  });
+
+  const deleteEmbassyMutation = useMutation({
+    mutationFn: async (id: string) => {
+      return apiRequest("DELETE", `/api/admin/embassy-notices/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/embassy-notices"] });
+      toast({ title: "공지가 삭제되었습니다." });
+    },
+    onError: () => {
+      toast({ title: "공지 삭제에 실패했습니다.", variant: "destructive" });
+    },
+  });
+
+  const toggleEmbassyPinMutation = useMutation({
+    mutationFn: async ({ id, isPinned }: { id: string; isPinned: boolean }) => {
+      return apiRequest("PATCH", `/api/admin/embassy-notices/${id}`, { isPinned });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/embassy-notices"] });
+    },
+  });
+
+  const toggleEmbassyActiveMutation = useMutation({
+    mutationFn: async ({ id, isActive }: { id: string; isActive: boolean }) => {
+      return apiRequest("PATCH", `/api/admin/embassy-notices/${id}`, { isActive });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/embassy-notices"] });
+    },
+  });
+
+  const resetEmbassyForm = () => {
+    setEmbassyFormData({
+      title: "",
+      source: "consulate",
+      originalUrl: "",
+      publishedAt: "",
+      isPinned: false,
+    });
+    setEditingEmbassy(null);
+  };
+
+  const openEmbassyCreate = () => {
+    resetEmbassyForm();
+    setIsEmbassyDialogOpen(true);
+  };
+
+  const openEmbassyEdit = (notice: EmbassyNotice) => {
+    setEditingEmbassy(notice);
+    setEmbassyFormData({
+      title: notice.title,
+      source: notice.source,
+      originalUrl: notice.originalUrl,
+      publishedAt: notice.publishedAt.split("T")[0],
+      isPinned: notice.isPinned,
+    });
+    setIsEmbassyDialogOpen(true);
+  };
+
+  const handleEmbassySubmit = () => {
+    if (!embassyFormData.title || !embassyFormData.originalUrl || !embassyFormData.publishedAt) {
+      toast({ title: "모든 필수 항목을 입력해주세요.", variant: "destructive" });
+      return;
+    }
+    if (editingEmbassy) {
+      updateEmbassyMutation.mutate({ id: editingEmbassy.id, data: embassyFormData });
+    } else {
+      createEmbassyMutation.mutate(embassyFormData);
+    }
+  };
 
   const resetForm = () => {
     setFormData({
@@ -382,7 +518,7 @@ export default function AdminAnnouncements() {
     <AdminLayout>
       <div className="p-4 lg:p-6 space-y-4">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="announcements" className="flex items-center gap-2" data-testid="tab-announcements">
               <Megaphone className="w-4 h-4" />
               공지 관리
@@ -390,6 +526,10 @@ export default function AdminAnnouncements() {
             <TabsTrigger value="notifications" className="flex items-center gap-2" data-testid="tab-notifications">
               <Bell className="w-4 h-4" />
               알림 관리
+            </TabsTrigger>
+            <TabsTrigger value="embassy" className="flex items-center gap-2" data-testid="tab-embassy">
+              <Landmark className="w-4 h-4" />
+              재외공관
             </TabsTrigger>
           </TabsList>
 
@@ -629,7 +769,237 @@ export default function AdminAnnouncements() {
               </div>
             )}
           </TabsContent>
+
+          <TabsContent value="embassy" className="mt-4 space-y-4">
+            <Card className="p-4 bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800">
+              <div className="flex items-start gap-3">
+                <Landmark className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5" />
+                <div>
+                  <p className="text-sm font-medium text-blue-900 dark:text-blue-100">외교부 해외안전여행정보</p>
+                  <p className="text-xs text-blue-700 dark:text-blue-300 mt-1">
+                    아래 링크에서 대사관/영사관 공지를 확인하고 필요한 내용을 등록하세요.
+                  </p>
+                  <a 
+                    href="https://overseas.mofa.go.kr/vn-danang-ko/brd/m_27026/list.do" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:underline mt-2"
+                  >
+                    외교부 사이트 열기
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              </div>
+            </Card>
+
+            <div className="flex justify-end">
+              <Button className="border-0" onClick={openEmbassyCreate} data-testid="button-create-embassy">
+                <Plus className="w-4 h-4 mr-2" />
+                공지 등록
+              </Button>
+            </div>
+
+            {isEmbassyLoading ? (
+              <div className="text-center py-10">로딩 중...</div>
+            ) : (
+              <div className="space-y-3">
+                {embassyNotices?.map((notice) => (
+                  <Card 
+                    key={notice.id} 
+                    className={`${!notice.isActive ? 'opacity-50' : ''} ${notice.isPinned ? 'border-amber-300 dark:border-amber-600 bg-amber-50/50 dark:bg-amber-900/10' : ''}`}
+                    data-testid={`card-embassy-${notice.id}`}
+                  >
+                    <CardContent className="p-4">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1 flex-wrap">
+                            {notice.isPinned && (
+                              <Pin className="w-4 h-4 text-amber-500" />
+                            )}
+                            <Badge 
+                              variant="outline" 
+                              className={notice.source === "embassy" 
+                                ? "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-700" 
+                                : "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700"
+                              }
+                            >
+                              {notice.source === "embassy" ? (
+                                <><Landmark className="w-3 h-3 mr-1" />대사관</>
+                              ) : (
+                                <><Building2 className="w-3 h-3 mr-1" />총영사관</>
+                              )}
+                            </Badge>
+                            {!notice.isActive && (
+                              <Badge variant="secondary" className="text-xs">비활성</Badge>
+                            )}
+                          </div>
+                          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                            {notice.title}
+                          </h3>
+                          <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
+                            <Calendar className="w-3 h-3" />
+                            <span>{formatDate(notice.publishedAt)}</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            onClick={() => toggleEmbassyPinMutation.mutate({ id: notice.id, isPinned: !notice.isPinned })}
+                            title={notice.isPinned ? "고정 해제" : "상단 고정"}
+                            className="border-0"
+                            data-testid={`button-pin-embassy-${notice.id}`}
+                          >
+                            {notice.isPinned ? (
+                              <PinOff className="w-4 h-4 text-amber-500" />
+                            ) : (
+                              <Pin className="w-4 h-4" />
+                            )}
+                          </Button>
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            onClick={() => toggleEmbassyActiveMutation.mutate({ id: notice.id, isActive: !notice.isActive })}
+                            title={notice.isActive ? "비활성화" : "활성화"}
+                            className="border-0"
+                            data-testid={`button-toggle-embassy-${notice.id}`}
+                          >
+                            {notice.isActive ? (
+                              <Eye className="w-4 h-4 text-green-500" />
+                            ) : (
+                              <EyeOff className="w-4 h-4" />
+                            )}
+                          </Button>
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            onClick={() => window.open(notice.originalUrl, "_blank")}
+                            title="원본 보기"
+                            className="border-0"
+                            data-testid={`button-view-embassy-${notice.id}`}
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                          </Button>
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            onClick={() => openEmbassyEdit(notice)}
+                            className="border-0"
+                            data-testid={`button-edit-embassy-${notice.id}`}
+                          >
+                            <Pencil className="w-4 h-4" />
+                          </Button>
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            onClick={() => deleteEmbassyMutation.mutate(notice.id)}
+                            className="border-0 text-red-500 hover:text-red-600"
+                            data-testid={`button-delete-embassy-${notice.id}`}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+                
+                {(!embassyNotices || embassyNotices.length === 0) && (
+                  <Card>
+                    <CardContent className="py-10 text-center text-[#999999]">
+                      <Landmark className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                      <p>등록된 공지가 없습니다</p>
+                      <p className="text-sm mt-1">위 링크에서 공지를 확인하고 등록해주세요</p>
+                    </CardContent>
+                  </Card>
+                )}
+              </div>
+            )}
+          </TabsContent>
         </Tabs>
+
+        {/* Embassy Notice Dialog */}
+        <Dialog open={isEmbassyDialogOpen} onOpenChange={setIsEmbassyDialogOpen}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>{editingEmbassy ? "공지 수정" : "공지 등록"}</DialogTitle>
+              <DialogDescription>
+                외교부 사이트에서 확인한 공지 정보를 입력하세요
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label>출처 *</Label>
+                <Select 
+                  value={embassyFormData.source} 
+                  onValueChange={(value) => setEmbassyFormData(prev => ({ ...prev, source: value }))}
+                >
+                  <SelectTrigger data-testid="select-embassy-source">
+                    <SelectValue placeholder="출처 선택" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="embassy">주 베트남 대사관</SelectItem>
+                    <SelectItem value="consulate">주다낭총영사관</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-2">
+                <Label>제목 *</Label>
+                <Input
+                  value={embassyFormData.title}
+                  onChange={(e) => setEmbassyFormData(prev => ({ ...prev, title: e.target.value }))}
+                  placeholder="공지 제목"
+                  data-testid="input-embassy-title"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label>원본 링크 *</Label>
+                <Input
+                  value={embassyFormData.originalUrl}
+                  onChange={(e) => setEmbassyFormData(prev => ({ ...prev, originalUrl: e.target.value }))}
+                  placeholder="https://overseas.mofa.go.kr/..."
+                  data-testid="input-embassy-url"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label>게시일 *</Label>
+                <Input
+                  type="date"
+                  value={embassyFormData.publishedAt}
+                  onChange={(e) => setEmbassyFormData(prev => ({ ...prev, publishedAt: e.target.value }))}
+                  data-testid="input-embassy-date"
+                />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <Label>상단 고정</Label>
+                <Switch
+                  checked={embassyFormData.isPinned}
+                  onCheckedChange={(checked) => setEmbassyFormData(prev => ({ ...prev, isPinned: checked }))}
+                  data-testid="switch-embassy-pinned"
+                />
+              </div>
+            </div>
+
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setIsEmbassyDialogOpen(false)} className="border-0">
+                취소
+              </Button>
+              <Button 
+                onClick={handleEmbassySubmit} 
+                disabled={createEmbassyMutation.isPending || updateEmbassyMutation.isPending}
+                className="border-0"
+                data-testid="button-submit-embassy"
+              >
+                {createEmbassyMutation.isPending || updateEmbassyMutation.isPending ? "저장 중..." : "저장"}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
 
         {/* Announcement Dialog */}
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>

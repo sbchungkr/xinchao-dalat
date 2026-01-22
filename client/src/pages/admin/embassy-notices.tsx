@@ -217,7 +217,7 @@ export default function AdminEmbassyNotices() {
       <div className="p-4 lg:p-6 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold text-[#0F172A] dark:text-white">대사관/영사관 공지</h1>
+            <h1 className="text-xl font-bold text-[#0F172A] dark:text-white">재외공관 공지</h1>
             <p className="text-sm text-[#64748B]">외교부 공지사항을 관리합니다</p>
           </div>
           <Button onClick={handleCreate} className="border-0" data-testid="button-create-notice">

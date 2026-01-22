@@ -436,7 +436,7 @@ export default function Premium() {
             <div className="flex items-center gap-2 mb-4">
               <Landmark className="w-5 h-5" style={{ color: primaryColor }} />
               <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-embassy-section-title">
-                대사관/영사관 공지
+                재외공관 공지
               </h2>
             </div>
             <Card className="overflow-hidden">
