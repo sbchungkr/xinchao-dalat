@@ -408,7 +408,7 @@ export default function Emergency() {
             </div>
 
             {/* 5단계: 출국 시 필수 체크 */}
-            <div className="bg-[#FFEBEE] dark:bg-[#4A2A2A] rounded-xl p-3 border-l-3" style={{ borderLeftColor: '#D32F2F', borderLeftWidth: 3 }}>
+            <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
               <p className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">{PASSPORT_LOSS_DETAILS.step5.title}</p>
               {PASSPORT_LOSS_DETAILS.step5.items.map((item: string, index: number) => (
                 <p key={index} className="text-sm text-[#666666] dark:text-[#AAAAAA]">✔ {item}</p>
@@ -417,8 +417,8 @@ export default function Emergency() {
             </div>
 
             {/* 돈·교통 상황 팁 */}
-            <div className="bg-[#FFF3E0] dark:bg-[#3D3525] rounded-xl p-3">
-              <p className="text-sm font-semibold text-[#E65100] dark:text-[#FFB74D] mb-2">6. 돈·교통 상황 관련 팁</p>
+            <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
+              <p className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">6. 돈·교통 상황 관련 팁</p>
               {PASSPORT_MONEY_TIPS.map((item, index) => (
                 <div key={index} className="mb-2 last:mb-0">
                   <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{item.title}</p>
