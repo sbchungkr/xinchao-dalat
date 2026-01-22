@@ -78,7 +78,7 @@ export const PASSPORT_LOSS_DETAILS = {
     title: "2. 가장 중요한 순서",
     items: [
       {
-        subtitle: "① 호텔 프론트 및 주변 직원에게 즉시 알리기",
+        subtitle: "호텔 프론트 및 주변 직원에게 즉시 알리기",
         content: "호텔 직원은 베트남어/현지 절차를 잘 알고, 경찰 신고나 영사관 연락을 같이 해줄 수 있어서 빠르게 진행돼요. CCTV 확인이나 식당·상점 연락도 도움 됩니다.",
       },
       {
