@@ -937,18 +937,134 @@ export default function Places() {
     const placeId = urlParams.get('id');
     const businessId = urlParams.get('business');
     
+    const fetchAndSetBusiness = async (id: string) => {
+      try {
+        const response = await fetch(`/api/businesses/${id}`);
+        if (response.ok) {
+          const business = await response.json();
+          
+          // Parse business data to Place format
+          let hoursStr = "";
+          if (business.businessHours) {
+            try {
+              const bh = typeof business.businessHours === "string" ? JSON.parse(business.businessHours) : business.businessHours;
+              if (typeof bh === "object" && bh !== null) {
+                const parts: string[] = [];
+                if (bh.weekday && typeof bh.weekday === "string") parts.push(`평일: ${bh.weekday}`);
+                if (bh.weekend && typeof bh.weekend === "string") parts.push(`주말: ${bh.weekend}`);
+                if (bh.breakTime && typeof bh.breakTime === "string") parts.push(`브레이크: ${bh.breakTime}`);
+                if (bh.holiday && typeof bh.holiday === "string") parts.push(`휴무: ${bh.holiday}`);
+                hoursStr = parts.join(" | ");
+              }
+            } catch { hoursStr = ""; }
+          }
+          
+          let menuItems: { name: string; price: string }[] = [];
+          if (business.menuItems) {
+            try {
+              const mi = typeof business.menuItems === "string" ? JSON.parse(business.menuItems) : business.menuItems;
+              if (Array.isArray(mi)) {
+                menuItems = mi.map((item: any) => ({
+                  name: String(item?.name || ""),
+                  price: String(item?.price || ""),
+                })).filter(item => item.name);
+              }
+            } catch { menuItems = []; }
+          }
+          
+          let servicesArr: string[] = [];
+          if (business.services) {
+            try {
+              const svc = typeof business.services === "string" ? JSON.parse(business.services) : business.services;
+              if (Array.isArray(svc)) {
+                servicesArr = svc.filter((s: any) => typeof s === "string" && s.trim());
+              }
+            } catch { servicesArr = []; }
+          }
+          
+          let galleryArr: string[] = [];
+          if (business.galleryImages) {
+            try {
+              const gi = typeof business.galleryImages === "string" ? JSON.parse(business.galleryImages) : business.galleryImages;
+              if (Array.isArray(gi)) galleryArr = gi.filter((g: any) => typeof g === "string" && g.trim());
+            } catch { galleryArr = []; }
+          }
+          
+          let alertsArr: PlaceAlert[] = [];
+          if (business.alerts) {
+            try {
+              const al = typeof business.alerts === "string" ? JSON.parse(business.alerts) : business.alerts;
+              if (Array.isArray(al)) {
+                alertsArr = al.map((alert: any) => ({
+                  id: String(alert?.id || `alert-${Date.now()}`),
+                  type: ["notice", "event", "discount", "coupon"].includes(alert?.type) ? alert.type : "notice",
+                  title: String(alert?.title || ""),
+                  message: alert?.message ? String(alert.message) : undefined,
+                  details: alert?.details ? String(alert.details) : undefined,
+                  linkLabel: alert?.linkLabel ? String(alert.linkLabel) : undefined,
+                  linkUrl: alert?.linkUrl ? String(alert.linkUrl) : undefined,
+                  isActive: Boolean(alert?.isActive ?? true),
+                  discountRate: alert?.discountRate ? String(alert.discountRate) : undefined,
+                })).filter((a: PlaceAlert) => a.title);
+              }
+            } catch { alertsArr = []; }
+          }
+          
+          const categoryId = business.categoryId || "";
+          const fallbackImage = SAMPLE_IMAGES[categoryId] || SAMPLE_IMAGES["massage"];
+          const mainImage = business.mainImage || fallbackImage;
+          
+          const place: Place = {
+            id: business.id,
+            name: business.name || "",
+            category: categoryId,
+            subcategory: business.subcategoryId || "",
+            rating: 0,
+            reviews: "신규",
+            description: business.description || "",
+            address: business.address || "",
+            mapUrl: business.mapUrl || "",
+            phone: business.phone || undefined,
+            website: business.website || undefined,
+            hours: hoursStr || undefined,
+            menu: menuItems.length > 0 ? menuItems : undefined,
+            kakaoUrl: business.kakaoUrl || undefined,
+            mainImage: business.mainImage || undefined,
+            images: [mainImage],
+            galleryImages: galleryArr.length > 0 ? galleryArr : undefined,
+            services: servicesArr.length > 0 ? servicesArr : undefined,
+            alerts: alertsArr.length > 0 ? alertsArr : undefined,
+            menuTitle: business.menuTitle || undefined,
+            latitude: business.latitude || undefined,
+            longitude: business.longitude || undefined,
+            userId: business.userId || undefined,
+            businessHours: business.businessHours ? (typeof business.businessHours === "string" ? JSON.parse(business.businessHours) : business.businessHours) : undefined,
+          };
+          
+          setSelectedPlace(place);
+          window.history.replaceState({}, '', '/places');
+        }
+      } catch (error) {
+        console.error("Failed to fetch business:", error);
+      }
+    };
+    
     if (placeId) {
       const foundPlace = places.find(p => p.id === placeId);
       if (foundPlace) {
         setSelectedPlace(foundPlace);
         window.history.replaceState({}, '', '/places');
+      } else if (places.length > 0) {
+        // If not found in current places, fetch directly from API
+        fetchAndSetBusiness(placeId);
       }
     } else if (businessId) {
-      // Handle navigation from search results (business-{id} format)
-      const foundPlace = places.find(p => p.id === `business-${businessId}`);
+      const foundPlace = places.find(p => p.id === businessId);
       if (foundPlace) {
         setSelectedPlace(foundPlace);
         window.history.replaceState({}, '', '/places');
+      } else if (places.length > 0) {
+        fetchAndSetBusiness(businessId);
       }
     }
   }, [places]);
