@@ -413,38 +413,36 @@ export default function AdminAnnouncements() {
                       <CardContent className="p-4">
                         {/* Desktop Layout */}
                         <div className="hidden md:flex flex-col gap-3">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <Badge className={`${typeInfo.color} text-white border-0`}>
+                              <TypeIcon className="w-3 h-3 mr-1" />
+                              {typeInfo.label}
+                            </Badge>
+                            <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                              {announcement.title}
+                            </h3>
+                            <Badge variant="outline" className="border-0">{getTargetLabel(announcement.target)}</Badge>
+                            {announcement.priority > 0 && (
+                              <Badge variant="secondary" className="border-0">우선순위 {announcement.priority}</Badge>
+                            )}
+                          </div>
+                          <div className="text-xs text-[#999999]">
+                            <span>{formatDate(announcement.startAt)} ~ {formatDate(announcement.endAt)}</span>
+                            <span className="ml-3">조회: {announcement.viewCount}</span>
+                          </div>
                           <div className="flex items-start gap-4">
                             {announcement.imageUrl && (
                               <img 
                                 src={announcement.imageUrl} 
                                 alt={announcement.title}
-                                className="w-24 h-24 rounded-lg object-cover flex-shrink-0"
+                                className="w-16 h-16 rounded-lg object-cover flex-shrink-0"
                               />
                             )}
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2 mb-1 flex-wrap">
-                                <Badge className={`${typeInfo.color} text-white border-0`}>
-                                  <TypeIcon className="w-3 h-3 mr-1" />
-                                  {typeInfo.label}
-                                </Badge>
-                                <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
-                                  {announcement.title}
-                                </h3>
-                                <Badge variant="outline" className="border-0">{getTargetLabel(announcement.target)}</Badge>
-                                {announcement.priority > 0 && (
-                                  <Badge variant="secondary" className="border-0">우선순위 {announcement.priority}</Badge>
-                                )}
-                              </div>
-                              <div className="text-xs text-[#999999] mt-1">
-                                <span>{formatDate(announcement.startAt)} ~ {formatDate(announcement.endAt)}</span>
-                                <span className="ml-3">조회: {announcement.viewCount}</span>
-                              </div>
-                              {announcement.content && (
-                                <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-2 mt-2">
-                                  {announcement.content}
-                                </p>
-                              )}
-                            </div>
+                            {announcement.content && (
+                              <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-3 flex-1">
+                                {announcement.content}
+                              </p>
+                            )}
                           </div>
                           <div className="flex items-center gap-2 justify-end">
                             <Button 
@@ -477,34 +475,32 @@ export default function AdminAnnouncements() {
                         </div>
 
                         {/* Mobile Layout */}
-                        <div className="md:hidden space-y-3">
+                        <div className="md:hidden space-y-2">
+                          <div className="flex items-center gap-1 flex-wrap">
+                            <Badge className={`${typeInfo.color} text-white text-xs border-0`}>
+                              <TypeIcon className="w-3 h-3 mr-1" />
+                              {typeInfo.label}
+                            </Badge>
+                            <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                              {announcement.title}
+                            </h3>
+                          </div>
+                          <div className="text-xs text-[#999999]">
+                            {formatDate(announcement.startAt)} ~ {formatDate(announcement.endAt)}
+                          </div>
                           <div className="flex items-start gap-3">
                             {announcement.imageUrl && (
                               <img 
                                 src={announcement.imageUrl} 
                                 alt={announcement.title}
-                                className="w-20 h-20 rounded-lg object-cover flex-shrink-0"
+                                className="w-14 h-14 rounded-lg object-cover flex-shrink-0"
                               />
                             )}
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-1 mb-1 flex-wrap">
-                                <Badge className={`${typeInfo.color} text-white text-xs border-0`}>
-                                  <TypeIcon className="w-3 h-3 mr-1" />
-                                  {typeInfo.label}
-                                </Badge>
-                                <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
-                                  {announcement.title}
-                                </h3>
-                              </div>
-                              <div className="text-xs text-[#999999] mt-1">
-                                {formatDate(announcement.startAt)} ~ {formatDate(announcement.endAt)}
-                              </div>
-                              {announcement.content && (
-                                <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-2 mt-1">
-                                  {announcement.content}
-                                </p>
-                              )}
-                            </div>
+                            {announcement.content && (
+                              <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-2 flex-1">
+                                {announcement.content}
+                              </p>
+                            )}
                           </div>
                           <div className="flex items-center gap-2 justify-end">
                             <Button 
