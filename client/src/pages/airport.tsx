@@ -294,6 +294,9 @@ export default function Airport() {
                   <span className="font-medium" style={{ color: primaryColor }}>약 35-45만동 | 50분-1시간</span>
                 </div>
               </div>
+              <p className="text-xs text-[#999999] mt-2">
+                그랩요금은 탑승시간, 날씨, 공휴일에 따라 달라질 수 있음
+              </p>
             </div>
 
             <div 
