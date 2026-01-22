@@ -104,7 +104,6 @@ export default function Airport() {
                 <p>유료 서비스로 입국심사 대기줄을 건너뛰고 VIP 전용 통로로 빠르게 통과 가능</p>
                 <p>성수기·가족 여행 시 대기 시간 대폭 단축(사전 예약 필수)</p>
                 <p>패스트 트랙으로 입국심사는 빠르게 통과해도 위탁수하물 수령시까지 시간이 꽤 걸릴 수 있음</p>
-                <div className="h-4"></div>
                 <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">패스트트랙 비용</p>
                 <p>입국 패스트트랙: 1인당 11,000~13,000원선</p>
                 <p>출국 패스트트랙: 1인당 22,000~23,000원선</p>
