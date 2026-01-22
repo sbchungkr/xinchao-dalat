@@ -4785,6 +4785,31 @@ export async function registerRoutes(
     }
   });
 
+  // Admin: Recall notification batch (delete only unread notifications)
+  app.post("/api/admin/notifications/:batchId/recall", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user || (user.role !== "admin" && user.role !== "subadmin")) {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+
+      const { batchId } = req.params;
+      
+      // Delete only unread notifications with this batch ID
+      const result = await db.delete(notifications).where(
+        and(
+          eq(notifications.relatedId, batchId),
+          eq(notifications.isRead, false)
+        )
+      );
+      
+      res.json({ success: true, message: "읽지 않은 알림이 회수되었습니다." });
+    } catch (error) {
+      console.error("Failed to recall notification:", error);
+      res.status(500).json({ error: "Failed to recall notification" });
+    }
+  });
+
   // Get user's notifications
   app.get("/api/notifications", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
     try {

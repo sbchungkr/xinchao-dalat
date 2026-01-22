@@ -40,7 +40,8 @@ import {
   Megaphone,
   Send,
   Bell,
-  Users
+  Users,
+  Undo2
 } from "lucide-react";
 import type { Announcement, Notification } from "@shared/schema";
 
@@ -60,10 +61,10 @@ const targetOptions = [
 ];
 
 const notificationTargetOptions = [
-  { value: "all", label: "전체 회원", icon: Users },
-  { value: "general", label: "일반회원" },
-  { value: "premium", label: "프리미엄회원" },
-  { value: "business", label: "사업자회원" },
+  { value: "all", label: "전체 회원", icon: Users, color: "bg-blue-500 text-white" },
+  { value: "general", label: "일반회원", color: "bg-gray-500 text-white" },
+  { value: "premium", label: "프리미엄회원", color: "bg-purple-500 text-white" },
+  { value: "business", label: "사업자회원", color: "bg-green-500 text-white" },
 ];
 
 function getDefaultDateTime() {
@@ -207,6 +208,19 @@ export default function AdminAnnouncements() {
     },
   });
 
+  const recallNotificationMutation = useMutation({
+    mutationFn: async (batchId: string) => {
+      return apiRequest("POST", `/api/admin/notifications/${batchId}/recall`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/notifications"] });
+      toast({ title: "알림이 회수되었습니다. 읽지 않은 알림이 삭제되었습니다." });
+    },
+    onError: () => {
+      toast({ title: "알림 회수에 실패했습니다.", variant: "destructive" });
+    },
+  });
+
   const resetForm = () => {
     setFormData({
       title: "",
@@ -288,9 +302,18 @@ export default function AdminAnnouncements() {
     }
   };
 
-  const getTargetLabelForNotification = (target: string) => {
+  const handleNotificationRecall = (batchId: string) => {
+    if (confirm("이 알림을 회수하시겠습니까? 아직 읽지 않은 알림만 삭제됩니다.")) {
+      recallNotificationMutation.mutate(batchId);
+    }
+  };
+
+  const getTargetInfoForNotification = (target: string) => {
     const option = notificationTargetOptions.find(o => o.value === target);
-    return option?.label || target;
+    return {
+      label: option?.label || target,
+      color: option?.color || "bg-gray-500 text-white"
+    };
   };
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -542,10 +565,11 @@ export default function AdminAnnouncements() {
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-1 flex-wrap">
-                              <Badge variant="outline">
-                                {getTargetLabelForNotification(notification.target)}
+                              <Badge className={`border-0 ${getTargetInfoForNotification(notification.target).color}`}>
+                                {getTargetInfoForNotification(notification.target).label}
                               </Badge>
-                              <Badge variant="secondary">
+                              <Badge variant="secondary" className="border-0">
+                                <Eye className="w-3 h-3 mr-1" />
                                 읽음 {notification.readCount}/{notification.totalCount}
                               </Badge>
                             </div>
@@ -560,7 +584,18 @@ export default function AdminAnnouncements() {
                             </p>
                           </div>
                         </div>
-                        <div className="flex justify-end">
+                        <div className="flex justify-end gap-2">
+                          <Button 
+                            size="sm"
+                            variant="outline"
+                            className="border-0"
+                            onClick={() => handleNotificationRecall(notification.batchId)}
+                            disabled={recallNotificationMutation.isPending}
+                            data-testid={`button-recall-notification-${notification.batchId}`}
+                          >
+                            <Undo2 className="w-3 h-3 mr-1" />
+                            회수
+                          </Button>
                           <Button 
                             size="sm"
                             className="border-0 bg-red-500 hover:bg-red-600 text-white"
