@@ -70,31 +70,31 @@ export const PASSPORT_LOSS_STEPS: string[] = [
 // 여권 분실 상세 정보
 export const PASSPORT_LOSS_DETAILS = {
   step1: {
-    title: "🧠 1️⃣ 침착하게 먼저 확인",
+    title: "1. 침착하게 먼저 확인",
     content: "여권은 잃어버린 것처럼 느껴도 호텔, 짐가방, 택시/그랩 좌석 아래 등에 두고 온 경우가 많아요.",
     tip: "최종으로 여권을 본 장소부터 다시 확인해보세요.",
   },
   step2: {
-    title: "🚓 2️⃣ 가장 중요한 순서",
+    title: "2. 가장 중요한 순서",
     items: [
       {
-        subtitle: "✅ ① 호텔 프론트 및 주변 직원에게 즉시 알리기",
+        subtitle: "① 호텔 프론트 및 주변 직원에게 즉시 알리기",
         content: "호텔 직원은 베트남어/현지 절차를 잘 알고, 경찰 신고나 영사관 연락을 같이 해줄 수 있어서 빠르게 진행돼요. CCTV 확인이나 식당·상점 연락도 도움 됩니다.",
       },
       {
-        subtitle: "📍 ② 경찰 분실신고서 (Police Report) 받기",
+        subtitle: "② 경찰 분실신고서 (Police Report) 받기",
         content: "여권 재발급 및 출국 절차에서 필수 서류. 호텔 직원이 같이 가주는 게 훨씬 수월해요.",
         phone: "베트남 경찰: 113 (긴급)",
       },
     ],
   },
   step3: {
-    title: "🏢 3️⃣ 주 다낭 대한민국 총영사관에 신고",
+    title: "3. 주 다낭 대한민국 총영사관에 신고",
     content: "현지 다낭에서도 한국 여권 발급·긴급 증명서 발급 등 전부 도와줍니다.",
   },
   step4: {
-    title: "🪪 4️⃣ 귀국용 문서 발급 받기",
-    subtitle: "✅ 긴급여행증명서 (Emergency Travel Document)",
+    title: "4. 귀국용 문서 발급 받기",
+    subtitle: "긴급여행증명서 (Emergency Travel Document)",
     content: "여권 대신 귀국용으로만 사용하는 문서. 1~2일 내 발급되는 경우가 많아요.",
     documents: [
       "경찰 분실확인서",
@@ -105,7 +105,7 @@ export const PASSPORT_LOSS_DETAILS = {
     note: "총영사관에서 발급부터 설명·도움까지 전 과정 지원합니다.",
   },
   step5: {
-    title: "✈️ 5️⃣ 출국 시 필수 체크",
+    title: "5. 출국 시 필수 체크",
     items: [
       "경찰 분실확인서",
       "총영사관에서 발급한 긴급여행증명서",
