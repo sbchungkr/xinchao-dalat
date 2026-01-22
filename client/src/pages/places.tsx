@@ -12,9 +12,6 @@ import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
-import karaokeImage from "@assets/karaoke_1768330394110.webp";
-import motorbikeImage from "@assets/bike_1768330406250.jpg";
-import rentcarImage from "@assets/generated_images/white_suv_driving_in_city.png";
 
 const koreanIcon = new L.Icon({
   iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png",
@@ -497,23 +494,24 @@ const CATEGORY_ICONS: Record<string, any> = {
 };
 
 const SAMPLE_IMAGES: Record<string, string> = {
-  "massage": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&h=300&fit=crop",
-  "restaurant": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop",
-  "barbershop": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&h=300&fit=crop",
-  "cafe": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400&h=300&fit=crop",
-  "sauna": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&h=300&fit=crop",
-  "mart": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=400&h=300&fit=crop",
-  "realestate": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&h=300&fit=crop",
-  "hotel": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=400&h=300&fit=crop",
-  "golf": "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=400&h=300&fit=crop",
-  "souvenir": "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&h=300&fit=crop",
-  "imitation": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=400&h=300&fit=crop",
-  "bar": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=400&h=300&fit=crop",
-  "talkingbar": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?w=400&h=300&fit=crop",
-  "karaoke": karaokeImage,
-  "poolvilla": "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=400&h=300&fit=crop",
-  "rentcar": rentcarImage,
-  "motorbike": motorbikeImage,
+  "massage": "/category-images/massage.jpg",
+  "restaurant": "/category-images/restaurant.jpg",
+  "barbershop": "/category-images/barbershop.jpg",
+  "cafe": "/category-images/cafe.jpeg",
+  "sauna": "/category-images/sauna.jpeg",
+  "mart": "/category-images/mart.webp",
+  "realestate": "/category-images/realestate.jpeg",
+  "hotel": "/category-images/hotel.jpg",
+  "golf": "/category-images/golf.webp",
+  "souvenir": "/category-images/souvenir.jpg",
+  "imitation": "/category-images/luxury.jpg",
+  "bar": "/category-images/bar.jpg",
+  "talkingbar": "/category-images/talkingbar.jpg",
+  "karaoke": "/category-images/karaoke.jpeg",
+  "poolvilla": "/category-images/poolvilla.jpeg",
+  "rentcar": "/category-images/rentcar.jpg",
+  "motorbike": "/category-images/motorbike.jpg",
+  "exchange": "/category-images/exchange.webp",
   "club": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
 };
 
@@ -521,24 +519,25 @@ const FLAG_KOREAN = "https://flagcdn.com/w40/kr.png";
 const FLAG_VIETNAM = "https://flagcdn.com/w40/vn.png";
 
 const SAMPLE_IMAGES_VN: Record<string, string> = {
-  "vn-massage": "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=400&h=300&fit=crop",
-  "vn-restaurant": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=400&h=300&fit=crop",
-  "vn-barbershop": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&h=300&fit=crop",
-  "vn-cafe": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop",
-  "vn-sauna": "https://images.unsplash.com/photo-1554244933-d876deb6b2ff?w=400&h=300&fit=crop",
-  "vn-mart": "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=400&h=300&fit=crop",
-  "vn-realestate": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=300&fit=crop",
-  "vn-hotel": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&h=300&fit=crop",
-  "vn-golf": "https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?w=400&h=300&fit=crop",
-  "vn-souvenir": "https://images.unsplash.com/photo-1528127269322-539801943592?w=400&h=300&fit=crop",
-  "vn-imitation": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop",
-  "vn-bar": "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?w=400&h=300&fit=crop",
-  "vn-talkingbar": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=400&h=300&fit=crop",
-  "vn-karaoke": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
-  "vn-poolvilla": "https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=400&h=300&fit=crop",
-  "vn-rentcar": "https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=400&h=300&fit=crop",
-  "vn-motorbike": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop",
-  "vn-club": "https://images.unsplash.com/photo-1571204829887-3b8d69e4094d?w=400&h=300&fit=crop",
+  "vn-massage": "/category-images/massage.jpg",
+  "vn-restaurant": "/category-images/restaurant.jpg",
+  "vn-barbershop": "/category-images/barbershop.jpg",
+  "vn-cafe": "/category-images/cafe.jpeg",
+  "vn-sauna": "/category-images/sauna.jpeg",
+  "vn-mart": "/category-images/mart.webp",
+  "vn-realestate": "/category-images/realestate.jpeg",
+  "vn-hotel": "/category-images/hotel.jpg",
+  "vn-golf": "/category-images/golf.webp",
+  "vn-souvenir": "/category-images/souvenir.jpg",
+  "vn-imitation": "/category-images/luxury.jpg",
+  "vn-bar": "/category-images/bar.jpg",
+  "vn-talkingbar": "/category-images/talkingbar.jpg",
+  "vn-karaoke": "/category-images/karaoke.jpeg",
+  "vn-poolvilla": "/category-images/poolvilla.jpeg",
+  "vn-rentcar": "/category-images/rentcar.jpg",
+  "vn-motorbike": "/category-images/motorbike.jpg",
+  "vn-exchange": "/category-images/exchange.webp",
+  "vn-club": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
 };
 
 export default function Places() {
