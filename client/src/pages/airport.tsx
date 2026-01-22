@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Plane, Car, ClipboardCheck, Smartphone, Banknote, Lightbulb, AlertTriangle, Wallet, X, Heart, Zap, FileCheck, Luggage, AlertCircle, Shield, CreditCard, MapPin } from "lucide-react";
+import { Plane, Car, ClipboardCheck, Smartphone, Banknote, Lightbulb, AlertTriangle, Wallet, X, Heart, Zap, FileCheck, Luggage, AlertCircle, Shield, CreditCard, MapPin, ShoppingBag, Info, Settings } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
@@ -157,15 +157,21 @@ export default function Airport() {
       case 'usim':
         return (
           <div className="space-y-4">
-            <p className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed">
-              공항 로비에서 유심 구입 가능하지만 약간 비싸므로 사전준비 하거나 시내에서 구입 추천
-            </p>
+            <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+              <div className="flex items-center gap-2 mb-2">
+                <Info className="w-4 h-4" style={{ color: primaryColor }} />
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">유심 구입 안내</p>
+              </div>
+              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed">
+                공항 로비에서 유심 구입 가능하지만 약간 비싸므로 사전준비 하거나 시내에서 구입 추천
+              </p>
+            </div>
             
-            <div 
-              className="rounded-xl p-3"
-              style={{ backgroundColor: `${primaryColor}10` }}
-            >
-              <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">유심 구입 및 교체 Tip!</h3>
+            <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+              <div className="flex items-center gap-2 mb-2">
+                <ShoppingBag className="w-4 h-4" style={{ color: primaryColor }} />
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">유심 구입 및 교체 Tip</p>
+              </div>
               <ul className="space-y-2">
                 {usimTips.map((tip, idx) => (
                   <li key={idx} className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
@@ -177,7 +183,10 @@ export default function Airport() {
             </div>
 
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-              <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">유심 선택 팁</h3>
+              <div className="flex items-center gap-2 mb-2">
+                <Settings className="w-4 h-4" style={{ color: primaryColor }} />
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">유심 선택 팁</p>
+              </div>
               <div className="space-y-3">
                 {usimSelectionTips.map((tip, idx) => (
                   <div key={idx} className="text-sm" data-testid={`usim-tip-${idx}`}>
