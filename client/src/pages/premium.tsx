@@ -10,6 +10,8 @@ import PremiumRequired from "./premium-required";
 import * as LucideIcons from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
+import itineraryCardImage from "@assets/여행일정표_1769176122980.jpg";
+import communicationCardImage from "@assets/소통카드_1769176138073.jpg";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -527,20 +529,22 @@ export default function Premium() {
                         className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left border-0"
                         data-testid="card-itinerary"
                       >
-                        <div className="relative aspect-[4/3] bg-gradient-to-br from-purple-100 to-blue-100 dark:from-purple-900/30 dark:to-blue-900/30">
-                          <div className="absolute inset-0 flex items-center justify-center">
-                            <Calendar className="w-12 h-12" style={{ color: primaryColor, opacity: 0.6 }} />
-                          </div>
+                        <div className="relative aspect-[4/3]">
+                          <img 
+                            src={itineraryCardImage} 
+                            alt="나만의 일정표 만들기" 
+                            className="w-full h-full object-cover"
+                          />
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
                               toggleFavorite("itinerary", "나만의 일정표 만들기", undefined);
                             }}
-                            className="absolute bottom-2 right-2 w-8 h-8 bg-white/80 dark:bg-black/50 rounded-full flex items-center justify-center border-0"
+                            className="absolute top-2 right-2 w-7 h-7 bg-black/40 rounded-full flex items-center justify-center border-0"
                             data-testid="button-favorite-itinerary"
                           >
                             <Heart 
-                              className={`w-4 h-4 ${favorites.includes("itinerary") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
+                              className={`w-4 h-4 ${favorites.includes("itinerary") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
                               strokeWidth={1.5}
                             />
                           </button>
@@ -552,7 +556,7 @@ export default function Premium() {
                       </button>
                     )}
                     
-                    {/* 한국어-베트남어 소통카드 */}
+                    {/* 베트남어 소통카드 */}
                     {communicationCategory && (
                       <button
                         onClick={() => {
@@ -564,27 +568,29 @@ export default function Premium() {
                         className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left border-0"
                         data-testid="card-communication"
                       >
-                        <div className="relative aspect-[4/3] bg-gradient-to-br from-green-100 to-teal-100 dark:from-green-900/30 dark:to-teal-900/30">
-                          <div className="absolute inset-0 flex items-center justify-center">
-                            <MessageCircle className="w-12 h-12" style={{ color: primaryColor, opacity: 0.6 }} />
-                          </div>
+                        <div className="relative aspect-[4/3]">
+                          <img 
+                            src={communicationCardImage} 
+                            alt="베트남어 소통카드" 
+                            className="w-full h-full object-cover"
+                          />
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
-                              toggleFavorite("communication-cards", "한국어-베트남어 소통카드", undefined);
+                              toggleFavorite("communication-cards", "베트남어 소통카드", undefined);
                             }}
-                            className="absolute bottom-2 right-2 w-8 h-8 bg-white/80 dark:bg-black/50 rounded-full flex items-center justify-center border-0"
+                            className="absolute top-2 right-2 w-7 h-7 bg-black/40 rounded-full flex items-center justify-center border-0"
                             data-testid="button-favorite-communication"
                           >
                             <Heart 
-                              className={`w-4 h-4 ${favorites.includes("communication-cards") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
+                              className={`w-4 h-4 ${favorites.includes("communication-cards") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
                               strokeWidth={1.5}
                             />
                           </button>
                         </div>
                         <div className="p-2.5 flex items-center gap-2">
                           <MessageCircle className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-                          <span className="text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-1">한국어-베트남어 소통카드</span>
+                          <span className="text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-1">베트남어 소통카드</span>
                         </div>
                       </button>
                     )}
@@ -615,13 +621,13 @@ export default function Premium() {
                     </div>
                   )}
                   
-                  {/* 한국어-베트남어 소통카드 확장 내용 */}
+                  {/* 베트남어 소통카드 확장 내용 */}
                   {expandedCommunication && communicationCategory && (
                     <div className="bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden mb-3">
                       <div className="px-4 py-3 border-b border-[#E0E0E0] dark:border-[#404244] flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <MessageCircle className="w-4 h-4" style={{ color: primaryColor }} />
-                          <span className="font-semibold text-sm">한국어-베트남어 소통카드</span>
+                          <span className="font-semibold text-sm">베트남어 소통카드</span>
                         </div>
                         <button onClick={() => setExpandedCommunication(false)} className="border-0 p-0.5">
                           <X className="w-4 h-4 text-muted-foreground" />
