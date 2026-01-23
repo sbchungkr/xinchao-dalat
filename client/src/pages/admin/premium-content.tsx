@@ -1,4 +1,4 @@
-import { useState, useRef, useMemo } from "react";
+import { useState, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import AdminLayout from "./admin-layout";
 import { 
@@ -62,8 +62,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
+import { TipTapEditor } from "@/components/tiptap-editor";
 
 interface PremiumGuide {
   id: string;
@@ -135,30 +134,6 @@ export default function AdminPremiumContent() {
 
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<{ id: string; title: string } | null>(null);
-
-  const quillModules = useMemo(() => ({
-    toolbar: {
-      container: [
-        [{ 'header': [1, 2, 3, false] }],
-        [{ 'size': ['small', false, 'large', 'huge'] }],
-        ['bold', 'italic', 'underline', 'strike'],
-        [{ 'color': [] }, { 'background': [] }],
-        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-        [{ 'align': [] }],
-        ['link', 'image'],
-        ['clean']
-      ],
-    },
-  }), []);
-
-  const quillFormats = [
-    'header', 'size',
-    'bold', 'italic', 'underline', 'strike',
-    'color', 'background',
-    'list', 'bullet',
-    'align',
-    'link', 'image'
-  ];
 
   const { data: guidesData, isLoading } = useQuery<{ guides: PremiumGuide[]; total: number }>({
     queryKey: ["/api/admin/premium-guides"],
@@ -402,7 +377,7 @@ export default function AdminPremiumContent() {
   if (viewMode === "edit" || viewMode === "create") {
     return (
       <AdminLayout>
-        <div className="space-y-4">
+        <div className="space-y-3">
           <div className="flex items-center gap-3">
             <Button
               variant="ghost"
@@ -420,19 +395,19 @@ export default function AdminPremiumContent() {
             </div>
           </div>
 
-          <Card className="p-4">
-            <div className="space-y-3">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <Card className="p-3">
+            <div className="space-y-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                 <div className="space-y-1">
-                  <Label className="text-xs font-medium flex items-center gap-1.5">
-                    <FolderOpen className="w-3.5 h-3.5" />
+                  <Label className="text-xs font-medium flex items-center gap-1">
+                    <FolderOpen className="w-3 h-3" />
                     카테고리
                   </Label>
                   <Select
                     value={formData.categoryId || ""}
                     onValueChange={(value) => setFormData({ ...formData, categoryId: value })}
                   >
-                    <SelectTrigger className="h-9" data-testid="select-category">
+                    <SelectTrigger className="h-8" data-testid="select-category">
                       <SelectValue placeholder="카테고리 선택" />
                     </SelectTrigger>
                     <SelectContent>
@@ -445,18 +420,18 @@ export default function AdminPremiumContent() {
                   </Select>
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-xs font-medium flex items-center gap-1.5">
-                    <Pin className="w-3.5 h-3.5" />
+                  <Label className="text-xs font-medium flex items-center gap-1">
+                    <Pin className="w-3 h-3" />
                     표시 옵션
                   </Label>
-                  <div className="flex items-center gap-2 h-9 px-3 bg-muted/50 rounded-md">
+                  <div className="flex items-center gap-2 h-8 px-2 bg-muted/50 rounded-md">
                     <Checkbox
                       id="isPinned"
                       checked={isPinned}
                       onCheckedChange={(checked) => setIsPinned(checked === true)}
                       data-testid="checkbox-pinned"
                     />
-                    <Label htmlFor="isPinned" className="text-sm cursor-pointer">
+                    <Label htmlFor="isPinned" className="text-xs cursor-pointer">
                       상단고정
                     </Label>
                   </div>
@@ -464,37 +439,37 @@ export default function AdminPremiumContent() {
               </div>
 
               <div className="space-y-1">
-                <Label className="text-xs font-medium flex items-center gap-1.5">
-                  <Type className="w-3.5 h-3.5" />
+                <Label className="text-xs font-medium flex items-center gap-1">
+                  <Type className="w-3 h-3" />
                   제목 *
                 </Label>
                 <Input
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="제목을 입력하세요"
-                  className="h-9"
+                  className="h-8"
                   data-testid="input-title"
                 />
               </div>
 
               <div className="space-y-1">
-                <Label className="text-xs font-medium flex items-center gap-1.5">
-                  <ImagePlus className="w-3.5 h-3.5" />
+                <Label className="text-xs font-medium flex items-center gap-1">
+                  <ImagePlus className="w-3 h-3" />
                   이미지
                 </Label>
                 
                 <Tabs defaultValue="upload" className="w-full">
-                  <TabsList className="grid w-full grid-cols-2 h-8">
-                    <TabsTrigger value="upload" className="text-xs flex items-center gap-1.5">
-                      <Upload className="w-3.5 h-3.5" />
+                  <TabsList className="grid w-full grid-cols-2 h-7">
+                    <TabsTrigger value="upload" className="text-xs flex items-center gap-1 h-6">
+                      <Upload className="w-3 h-3" />
                       직접 업로드
                     </TabsTrigger>
-                    <TabsTrigger value="url" className="text-xs flex items-center gap-1.5">
-                      <Link className="w-3.5 h-3.5" />
+                    <TabsTrigger value="url" className="text-xs flex items-center gap-1 h-6">
+                      <Link className="w-3 h-3" />
                       URL 입력
                     </TabsTrigger>
                   </TabsList>
-                  <TabsContent value="upload" className="mt-2">
+                  <TabsContent value="upload" className="mt-1">
                     <input
                       ref={fileInputRef}
                       type="file"
@@ -509,7 +484,7 @@ export default function AdminPremiumContent() {
                       variant="outline"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={isUploading}
-                      className="w-full border-dashed border-2 h-14"
+                      className="w-full border-dashed border-2 h-12"
                       data-testid="button-upload-image"
                     >
                       {isUploading ? (
@@ -525,20 +500,20 @@ export default function AdminPremiumContent() {
                       )}
                     </Button>
                   </TabsContent>
-                  <TabsContent value="url" className="mt-2">
+                  <TabsContent value="url" className="mt-1">
                     <div className="flex gap-2">
                       <Input
                         value={imageUrl}
                         onChange={(e) => setImageUrl(e.target.value)}
                         placeholder="이미지 URL을 입력하세요"
-                        className="flex-1 h-9"
+                        className="flex-1 h-8"
                         data-testid="input-image-url"
                       />
                       <Button
                         type="button"
                         variant="outline"
                         onClick={handleAddImageUrl}
-                        className="border-0 shrink-0 h-9"
+                        className="border-0 shrink-0 h-8"
                         data-testid="button-add-image"
                       >
                         <Plus className="w-4 h-4 mr-1" />
@@ -549,13 +524,13 @@ export default function AdminPremiumContent() {
                 </Tabs>
 
                 {formData.images.length > 0 && (
-                  <div className="grid grid-cols-3 md:grid-cols-5 gap-2 mt-2">
+                  <div className="grid grid-cols-4 md:grid-cols-6 gap-1.5 mt-1">
                     {formData.images.map((img, index) => (
                       <div key={index} className="relative group">
                         <img 
                           src={img} 
                           alt={`이미지 ${index + 1}`}
-                          className="w-full h-16 object-cover rounded"
+                          className="w-full h-14 object-cover rounded"
                           onError={(e) => (e.currentTarget.src = 'https://via.placeholder.com/150?text=Error')}
                         />
                         <button
@@ -564,10 +539,10 @@ export default function AdminPremiumContent() {
                           className="absolute top-0.5 right-0.5 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
                           data-testid={`button-remove-image-${index}`}
                         >
-                          <X className="w-3 h-3" />
+                          <X className="w-2.5 h-2.5" />
                         </button>
                         {index === 0 && (
-                          <span className="absolute bottom-0.5 left-0.5 bg-black/60 text-white text-[10px] px-1 rounded">
+                          <span className="absolute bottom-0.5 left-0.5 bg-black/60 text-white text-[9px] px-1 rounded">
                             대표
                           </span>
                         )}
@@ -578,22 +553,15 @@ export default function AdminPremiumContent() {
               </div>
 
               <div className="space-y-1">
-                <Label className="text-xs font-medium flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5" />
+                <Label className="text-xs font-medium flex items-center gap-1">
+                  <FileText className="w-3 h-3" />
                   내용
                 </Label>
-                <div className="quill-wrapper">
-                  <ReactQuill
-                    theme="snow"
-                    value={formData.content}
-                    onChange={(value) => setFormData({ ...formData, content: value })}
-                    modules={quillModules}
-                    formats={quillFormats}
-                    placeholder="상세 내용을 입력하세요..."
-                    className="bg-background"
-                    data-testid="editor-content"
-                  />
-                </div>
+                <TipTapEditor
+                  content={formData.content}
+                  onChange={(value) => setFormData({ ...formData, content: value })}
+                  placeholder="상세 내용을 입력하세요..."
+                />
               </div>
             </div>
           </Card>
@@ -622,47 +590,6 @@ export default function AdminPremiumContent() {
             </Button>
           </div>
         </div>
-
-        <style>{`
-          .quill-wrapper .ql-container {
-            min-height: 250px;
-            font-size: 14px;
-          }
-          .quill-wrapper .ql-editor {
-            min-height: 250px;
-          }
-          .quill-wrapper .ql-toolbar {
-            border-top-left-radius: 0.375rem;
-            border-top-right-radius: 0.375rem;
-          }
-          .quill-wrapper .ql-container {
-            border-bottom-left-radius: 0.375rem;
-            border-bottom-right-radius: 0.375rem;
-          }
-          .dark .quill-wrapper .ql-toolbar {
-            border-color: hsl(var(--border));
-            background: hsl(var(--muted));
-          }
-          .dark .quill-wrapper .ql-container {
-            border-color: hsl(var(--border));
-          }
-          .dark .quill-wrapper .ql-stroke {
-            stroke: hsl(var(--foreground));
-          }
-          .dark .quill-wrapper .ql-fill {
-            fill: hsl(var(--foreground));
-          }
-          .dark .quill-wrapper .ql-picker-label {
-            color: hsl(var(--foreground));
-          }
-          .dark .quill-wrapper .ql-picker-options {
-            background: hsl(var(--background));
-            border-color: hsl(var(--border));
-          }
-          .dark .quill-wrapper .ql-editor.ql-blank::before {
-            color: hsl(var(--muted-foreground));
-          }
-        `}</style>
       </AdminLayout>
     );
   }
