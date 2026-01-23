@@ -499,9 +499,12 @@ export default function Premium() {
 
         {communitySummary && (
           <div className="mb-6 -mt-3">
-            {/* 커뮤니티 게시판 카테고리 탭 */}
-            <div className="mb-4">
-              <div className="flex flex-wrap gap-1.5 max-h-[100px] overflow-x-auto overflow-y-hidden pb-1">
+            {/* 유용한 정보 타이틀 */}
+            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3">유용한 정보</h2>
+            
+            {/* 커뮤니티 게시판 카테고리 탭 - 밑줄 스타일 */}
+            <div className="mb-4 border-b border-[#E0E0E0] dark:border-[#404244]">
+              <div className="flex overflow-x-auto gap-0 pb-0 scrollbar-hide">
                 {[{ id: "all", name: "전체" }, ...Object.entries(communityLabels).map(([id, name]) => ({ id, name }))].map((category) => {
                   const categoryIcons: Record<string, typeof MessageSquare> = {
                     all: Crown,
@@ -526,12 +529,11 @@ export default function Premium() {
                     <button
                       key={category.id}
                       onClick={() => setSelectedCommunityTab(category.id)}
-                      className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors border-0 ${
+                      className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors border-0 border-b-2 -mb-[1px] ${
                         isSelected 
-                          ? "text-white" 
-                          : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
+                          ? "border-b-[#8B5CF6] text-[#8B5CF6]" 
+                          : "border-b-transparent text-[#666666] dark:text-[#BBBBBB] hover:text-[#1A1A1A] dark:hover:text-white"
                       }`}
-                      style={isSelected ? { backgroundColor: primaryColor } : {}}
                       data-testid={`tab-community-${category.id}`}
                     >
                       <Icon className="w-4 h-4" />
@@ -568,31 +570,69 @@ export default function Premium() {
                   return icons[cat] || MessageSquare;
                 };
                 
-                // "전체" 탭일 경우 모든 게시글 수집
+                // "전체" 탭일 경우 각 카테고리별 섹션으로 표시
+                if (category === "all") {
+                  const categoryOrder = Object.keys(communityLabels);
+                  return (
+                    <div className="space-y-4">
+                      {categoryOrder.map((catId) => {
+                        const catData = communitySummary.summary[catId];
+                        if (!catData || catData.total === 0) return null;
+                        
+                        const CatIcon = getCategoryIcon(catId);
+                        const catPosts = [...catData.pinned, ...catData.recent].slice(0, 5);
+                        
+                        return (
+                          <Card key={catId} className="p-4">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center gap-2">
+                                <CatIcon className="w-4 h-4" style={{ color: primaryColor }} />
+                                <h3 className="font-semibold text-[#1A1A1A] dark:text-white">
+                                  {communityLabels[catId]}
+                                </h3>
+                                <span className="text-xs text-muted-foreground">({catData.total})</span>
+                              </div>
+                              <Link href={`/community/${catId}`}>
+                                <Button variant="ghost" size="sm" className="border-0 text-xs gap-1" data-testid={`button-community-more-${catId}`}>
+                                  더보기 <ArrowRight className="w-3 h-3" />
+                                </Button>
+                              </Link>
+                            </div>
+                            <div className="space-y-1">
+                              {catPosts.map((post) => (
+                                <Link key={post.id} href={`/community/post/${post.id}`}>
+                                  <div 
+                                    className="flex items-center justify-between py-1.5 hover-elevate cursor-pointer rounded px-1"
+                                    data-testid={`link-community-post-${post.id}`}
+                                  >
+                                    <div className="flex items-center gap-1.5 flex-1 min-w-0">
+                                      {post.isPinned && <Pin className="w-3 h-3 text-yellow-500 shrink-0" />}
+                                      <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
+                                        {post.title}
+                                      </span>
+                                    </div>
+                                    <span className="text-xs text-muted-foreground ml-2 shrink-0 flex items-center gap-1">
+                                      <Eye className="w-3 h-3" /> {post.viewCount}
+                                    </span>
+                                  </div>
+                                </Link>
+                              ))}
+                            </div>
+                          </Card>
+                        );
+                      })}
+                    </div>
+                  );
+                }
+                
+                // 특정 카테고리 선택 시
+                const categoryData = communitySummary.summary[category];
                 let allPosts: any[] = [];
                 let totalCount = 0;
                 
-                if (category === "all") {
-                  // 모든 카테고리에서 게시글 수집
-                  Object.entries(communitySummary.summary).forEach(([_, catData]) => {
-                    if (catData) {
-                      allPosts = [...allPosts, ...catData.pinned, ...catData.recent];
-                      totalCount += catData.total;
-                    }
-                  });
-                  // 중복 제거 및 정렬
-                  const uniquePosts = Array.from(new Map(allPosts.map(p => [p.id, p])).values());
-                  allPosts = uniquePosts.sort((a, b) => {
-                    if (a.isPinned && !b.isPinned) return -1;
-                    if (!a.isPinned && b.isPinned) return 1;
-                    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-                  });
-                } else {
-                  const categoryData = communitySummary.summary[category];
-                  if (categoryData) {
-                    allPosts = [...categoryData.pinned, ...categoryData.recent];
-                    totalCount = categoryData.total;
-                  }
+                if (categoryData) {
+                  allPosts = [...categoryData.pinned, ...categoryData.recent];
+                  totalCount = categoryData.total;
                 }
                 
                 const CategoryIcon = getCategoryIcon(category);
@@ -605,17 +645,15 @@ export default function Premium() {
                       <div className="flex items-center gap-2">
                         <CategoryIcon className="w-4 h-4" style={{ color: primaryColor }} />
                         <h3 className="font-semibold text-[#1A1A1A] dark:text-white">
-                          {category === "all" ? "전체" : (communityLabels[category] || category)}
+                          {communityLabels[category] || category}
                         </h3>
                         <span className="text-xs text-muted-foreground">({totalCount})</span>
                       </div>
-                      {category !== "all" && (
-                        <Link href={`/community/${category}`}>
-                          <Button variant="ghost" size="sm" className="border-0 text-xs gap-1" data-testid={`button-community-more-${category}`}>
-                            더보기 <ArrowRight className="w-3 h-3" />
-                          </Button>
-                        </Link>
-                      )}
+                      <Link href={`/community/${category}`}>
+                        <Button variant="ghost" size="sm" className="border-0 text-xs gap-1" data-testid={`button-community-more-${category}`}>
+                          더보기 <ArrowRight className="w-3 h-3" />
+                        </Button>
+                      </Link>
                     </div>
                     
                     {/* 고정 카드 (2개) */}
