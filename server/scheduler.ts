@@ -2,62 +2,40 @@ import { updateNewsArticles } from "./news-scraper";
 
 let schedulerInterval: NodeJS.Timeout | null = null;
 
-function getNextSixAM(): Date {
-  const now = new Date();
-  const vietnamOffset = 7 * 60;
-  const utcTime = now.getTime() + (now.getTimezoneOffset() * 60000);
-  const vietnamTime = new Date(utcTime + (vietnamOffset * 60000));
-  
-  const nextSixAM = new Date(vietnamTime);
-  nextSixAM.setHours(6, 0, 0, 0);
-  
-  if (vietnamTime.getHours() >= 6) {
-    nextSixAM.setDate(nextSixAM.getDate() + 1);
-  }
-  
-  const utcNextSixAM = new Date(nextSixAM.getTime() - (vietnamOffset * 60000));
-  return utcNextSixAM;
-}
-
-function getMillisecondsUntilSixAM(): number {
-  const nextSixAM = getNextSixAM();
-  const now = new Date();
-  return nextSixAM.getTime() - now.getTime();
-}
+// Update news every hour (1 hour = 3600000 ms)
+const NEWS_UPDATE_INTERVAL = 60 * 60 * 1000; // 1 hour in milliseconds
 
 async function scheduledNewsUpdate() {
   console.log(`[Scheduler] Running scheduled news update at ${new Date().toISOString()}`);
-  await updateNewsArticles();
-  scheduleNextUpdate();
-}
-
-function scheduleNextUpdate() {
-  if (schedulerInterval) {
-    clearTimeout(schedulerInterval);
+  try {
+    const result = await updateNewsArticles();
+    if (result.success) {
+      console.log(`[Scheduler] Successfully updated ${result.count} news articles`);
+    } else {
+      console.log(`[Scheduler] News update returned no new articles, keeping existing data`);
+    }
+  } catch (error) {
+    console.error("[Scheduler] Error during news update:", error);
   }
-  
-  const msUntilNextRun = getMillisecondsUntilSixAM();
-  const hoursUntil = Math.round(msUntilNextRun / (1000 * 60 * 60) * 10) / 10;
-  
-  console.log(`[Scheduler] Next news update scheduled in ${hoursUntil} hours (at ${getNextSixAM().toISOString()})`);
-  
-  schedulerInterval = setTimeout(scheduledNewsUpdate, msUntilNextRun);
 }
 
 export async function startScheduler() {
   console.log("[Scheduler] Starting news update scheduler...");
   
+  // Run initial news fetch
   console.log("[Scheduler] Running initial news fetch...");
-  await updateNewsArticles();
+  await scheduledNewsUpdate();
   
-  scheduleNextUpdate();
+  // Schedule hourly updates
+  console.log(`[Scheduler] Scheduling news updates every ${NEWS_UPDATE_INTERVAL / 60000} minutes`);
+  schedulerInterval = setInterval(scheduledNewsUpdate, NEWS_UPDATE_INTERVAL);
   
   console.log("[Scheduler] Scheduler started successfully");
 }
 
 export function stopScheduler() {
   if (schedulerInterval) {
-    clearTimeout(schedulerInterval);
+    clearInterval(schedulerInterval);
     schedulerInterval = null;
     console.log("[Scheduler] Scheduler stopped");
   }
