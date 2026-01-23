@@ -4933,11 +4933,30 @@ export async function registerRoutes(
 
   // ==================== News Articles API ====================
   
-  // Get latest news articles (public)
+  // Get latest news articles (public) - auto-refresh if data is stale (>30 min)
   app.get("/api/news", async (req: Request, res: Response) => {
     try {
-      const { getLatestNews } = await import("./news-scraper");
-      const articles = await getLatestNews();
+      const { getLatestNews, updateNewsArticles } = await import("./news-scraper");
+      let articles = await getLatestNews();
+      
+      // Check if data is stale (older than 30 minutes)
+      if (articles.length > 0 && articles[0].fetchedAt) {
+        const fetchedAt = new Date(articles[0].fetchedAt);
+        const now = new Date();
+        const ageInMinutes = (now.getTime() - fetchedAt.getTime()) / (1000 * 60);
+        
+        if (ageInMinutes > 30) {
+          console.log(`[News API] Data is ${Math.round(ageInMinutes)} minutes old, refreshing...`);
+          await updateNewsArticles();
+          articles = await getLatestNews();
+        }
+      } else if (articles.length === 0) {
+        // No articles in DB, fetch fresh
+        console.log("[News API] No articles in database, fetching...");
+        await updateNewsArticles();
+        articles = await getLatestNews();
+      }
+      
       res.json(articles);
     } catch (error) {
       console.error("Failed to fetch news:", error);

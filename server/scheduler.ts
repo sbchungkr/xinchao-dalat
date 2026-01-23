@@ -2,8 +2,8 @@ import { updateNewsArticles } from "./news-scraper";
 
 let schedulerInterval: NodeJS.Timeout | null = null;
 
-// Update news every hour (1 hour = 3600000 ms)
-const NEWS_UPDATE_INTERVAL = 60 * 60 * 1000; // 1 hour in milliseconds
+// Update news every 30 minutes (30 min = 1800000 ms)
+const NEWS_UPDATE_INTERVAL = 30 * 60 * 1000; // 30 minutes in milliseconds
 
 async function scheduledNewsUpdate() {
   console.log(`[Scheduler] Running scheduled news update at ${new Date().toISOString()}`);
