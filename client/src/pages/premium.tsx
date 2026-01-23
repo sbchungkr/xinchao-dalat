@@ -529,7 +529,7 @@ export default function Premium() {
                         className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left border-0"
                         data-testid="card-itinerary"
                       >
-                        <div className="relative aspect-[4/3]">
+                        <div className="relative aspect-[16/10]">
                           <img 
                             src={itineraryCardImage} 
                             alt="나만의 일정표 만들기" 
@@ -568,7 +568,7 @@ export default function Premium() {
                         className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left border-0"
                         data-testid="card-communication"
                       >
-                        <div className="relative aspect-[4/3]">
+                        <div className="relative aspect-[16/10]">
                           <img 
                             src={communicationCardImage} 
                             alt="베트남어 소통카드" 
