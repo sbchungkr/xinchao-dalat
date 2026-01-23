@@ -23,7 +23,10 @@ import {
   Grid,
   ArrowLeft,
   Save,
-  X
+  X,
+  ImagePlus,
+  Link,
+  Pin
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -42,6 +45,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { useTheme } from "@/components/theme-provider";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
   SelectContent,
@@ -102,17 +106,16 @@ export default function AdminPremiumContent() {
   const [activeTab, setActiveTab] = useState("all");
   const [search, setSearch] = useState("");
   const [selectedGuide, setSelectedGuide] = useState<PremiumGuide | null>(null);
+  const [isPinned, setIsPinned] = useState(false);
+  const [imageUrl, setImageUrl] = useState("");
   
   const [formData, setFormData] = useState({
     categoryId: "",
     guideType: "monthly",
     title: "",
-    subtitle: "",
     content: "",
-    summary: "",
     coverImage: "",
-    duration: "",
-    difficulty: "",
+    images: [] as string[],
     order: 0,
     isActive: true,
     isPremiumOnly: false,
@@ -202,17 +205,16 @@ export default function AdminPremiumContent() {
       categoryId: "",
       guideType: "monthly",
       title: "",
-      subtitle: "",
       content: "",
-      summary: "",
       coverImage: "",
-      duration: "",
-      difficulty: "",
+      images: [],
       order: 0,
       isActive: true,
       isPremiumOnly: false,
     });
     setSelectedGuide(null);
+    setIsPinned(false);
+    setImageUrl("");
   };
 
   const handleBackToList = () => {
@@ -231,17 +233,16 @@ export default function AdminPremiumContent() {
 
   const handleEdit = (guide: PremiumGuide) => {
     setSelectedGuide(guide);
+    const isPinnedGuide = (guide.order || 0) >= 1000;
+    setIsPinned(isPinnedGuide);
     setFormData({
       categoryId: guide.categoryId || "",
       guideType: guide.guideType || "monthly",
       title: guide.title || "",
-      subtitle: guide.subtitle || "",
       content: guide.content || "",
-      summary: guide.summary || "",
       coverImage: guide.coverImage || "",
-      duration: guide.duration || "",
-      difficulty: guide.difficulty || "",
-      order: guide.order || 0,
+      images: guide.images || [],
+      order: isPinnedGuide ? (guide.order - 1000) : (guide.order || 0),
       isActive: guide.isActive,
       isPremiumOnly: guide.isPremiumOnly,
     });
@@ -253,10 +254,16 @@ export default function AdminPremiumContent() {
       toast({ title: "제목을 입력해주세요.", variant: "destructive" });
       return;
     }
+    
+    const saveData = {
+      ...formData,
+      order: isPinned ? formData.order + 1000 : formData.order,
+    };
+    
     if (viewMode === "create") {
-      createMutation.mutate(formData);
+      createMutation.mutate(saveData);
     } else if (selectedGuide) {
-      updateMutation.mutate({ id: selectedGuide.id, data: formData });
+      updateMutation.mutate({ id: selectedGuide.id, data: saveData });
     }
   };
 
@@ -271,11 +278,27 @@ export default function AdminPremiumContent() {
     }
   };
 
+  const handleAddImageUrl = () => {
+    if (imageUrl.trim()) {
+      setFormData(prev => ({
+        ...prev,
+        images: [...prev.images, imageUrl.trim()],
+      }));
+      setImageUrl("");
+    }
+  };
+
+  const handleRemoveImage = (index: number) => {
+    setFormData(prev => ({
+      ...prev,
+      images: prev.images.filter((_, i) => i !== index),
+    }));
+  };
+
   const filteredGuides = guides.filter((guide) => {
     const matchesCategory = activeTab === "all" || guide.categoryId === activeTab;
     const matchesSearch = !search || 
       guide.title?.toLowerCase().includes(search.toLowerCase()) ||
-      guide.subtitle?.toLowerCase().includes(search.toLowerCase()) ||
       guide.content?.toLowerCase().includes(search.toLowerCase());
     return matchesCategory && matchesSearch;
   });
@@ -290,46 +313,23 @@ export default function AdminPremiumContent() {
     return (
       <AdminLayout>
         <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={handleBackToList}
-                className="border-0"
-                data-testid="button-back"
-              >
-                <ArrowLeft className="w-5 h-5" />
-              </Button>
-              <div>
-                <h1 className="text-2xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-page-title">
-                  {viewMode === "create" ? "새 정보 추가" : "정보 수정"}
-                </h1>
-                <p className="text-muted-foreground">
-                  {viewMode === "create" ? "새로운 프리미엄 정보를 추가합니다." : "기존 정보를 수정합니다."}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                onClick={handleBackToList}
-                className="border-0"
-                data-testid="button-cancel"
-              >
-                <X className="w-4 h-4 mr-2" />
-                취소
-              </Button>
-              <Button
-                onClick={handleSave}
-                disabled={createMutation.isPending || updateMutation.isPending}
-                className="border-0"
-                style={{ backgroundColor: primaryColor }}
-                data-testid="button-save"
-              >
-                <Save className="w-4 h-4 mr-2" />
-                {createMutation.isPending || updateMutation.isPending ? "저장중..." : "저장"}
-              </Button>
+          <div className="flex items-center gap-4">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={handleBackToList}
+              className="border-0"
+              data-testid="button-back"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </Button>
+            <div>
+              <h1 className="text-2xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-page-title">
+                {viewMode === "create" ? "새 정보 추가" : "정보 수정"}
+              </h1>
+              <p className="text-muted-foreground">
+                {viewMode === "create" ? "새로운 프리미엄 정보를 추가합니다." : "기존 정보를 수정합니다."}
+              </p>
             </div>
           </div>
 
@@ -356,12 +356,27 @@ export default function AdminPremiumContent() {
                 </div>
                 <div className="space-y-2">
                   <Label className="text-sm font-medium">정렬 순서</Label>
-                  <Input
-                    type="number"
-                    value={formData.order}
-                    onChange={(e) => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })}
-                    data-testid="input-order"
-                  />
+                  <div className="flex items-center gap-4">
+                    <Input
+                      type="number"
+                      value={formData.order}
+                      onChange={(e) => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })}
+                      className="flex-1"
+                      data-testid="input-order"
+                    />
+                    <div className="flex items-center gap-2">
+                      <Checkbox
+                        id="isPinned"
+                        checked={isPinned}
+                        onCheckedChange={(checked) => setIsPinned(checked === true)}
+                        data-testid="checkbox-pinned"
+                      />
+                      <Label htmlFor="isPinned" className="flex items-center gap-1 text-sm cursor-pointer">
+                        <Pin className="w-4 h-4" />
+                        상단고정
+                      </Label>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -376,25 +391,76 @@ export default function AdminPremiumContent() {
                 />
               </div>
 
-              <div className="space-y-2">
-                <Label className="text-sm font-medium">부제목</Label>
-                <Input
-                  value={formData.subtitle}
-                  onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })}
-                  placeholder="부제목을 입력하세요 (선택)"
-                  data-testid="input-subtitle"
-                />
-              </div>
+              <div className="space-y-3">
+                <Label className="text-sm font-medium flex items-center gap-2">
+                  <ImagePlus className="w-4 h-4" />
+                  이미지
+                </Label>
+                
+                <div className="space-y-3">
+                  <div className="flex gap-2">
+                    <Input
+                      value={imageUrl}
+                      onChange={(e) => setImageUrl(e.target.value)}
+                      placeholder="이미지 URL을 입력하세요"
+                      className="flex-1"
+                      data-testid="input-image-url"
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={handleAddImageUrl}
+                      className="border-0 shrink-0"
+                      data-testid="button-add-image"
+                    >
+                      <Link className="w-4 h-4 mr-2" />
+                      추가
+                    </Button>
+                  </div>
 
-              <div className="space-y-2">
-                <Label className="text-sm font-medium">요약</Label>
-                <Textarea
-                  value={formData.summary}
-                  onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
-                  placeholder="간단한 요약을 입력하세요"
-                  rows={3}
-                  data-testid="input-summary"
-                />
+                  {formData.images.length > 0 && (
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                      {formData.images.map((img, index) => (
+                        <div key={index} className="relative group">
+                          <img 
+                            src={img} 
+                            alt={`이미지 ${index + 1}`}
+                            className="w-full h-24 object-cover rounded-lg"
+                            onError={(e) => (e.currentTarget.src = 'https://via.placeholder.com/150?text=Error')}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveImage(index)}
+                            className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                            data-testid={`button-remove-image-${index}`}
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="space-y-2">
+                    <Label className="text-xs text-muted-foreground">대표 이미지 URL (선택)</Label>
+                    <Input
+                      value={formData.coverImage}
+                      onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
+                      placeholder="대표 이미지 URL을 입력하세요"
+                      data-testid="input-cover-image"
+                    />
+                    {formData.coverImage && (
+                      <div className="mt-2">
+                        <img 
+                          src={formData.coverImage} 
+                          alt="대표 이미지" 
+                          className="max-w-full h-32 object-cover rounded-lg"
+                          onError={(e) => (e.currentTarget.style.display = 'none')}
+                        />
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
 
               <div className="space-y-2">
@@ -408,85 +474,29 @@ export default function AdminPremiumContent() {
                   data-testid="input-content"
                 />
               </div>
-
-              <div className="space-y-2">
-                <Label className="text-sm font-medium">커버 이미지 URL</Label>
-                <Input
-                  value={formData.coverImage}
-                  onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
-                  placeholder="이미지 URL을 입력하세요"
-                  data-testid="input-cover-image"
-                />
-                {formData.coverImage && (
-                  <div className="mt-2">
-                    <img 
-                      src={formData.coverImage} 
-                      alt="미리보기" 
-                      className="max-w-full h-48 object-cover rounded-lg"
-                      onError={(e) => (e.currentTarget.style.display = 'none')}
-                    />
-                  </div>
-                )}
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <Label className="text-sm font-medium">소요 시간</Label>
-                  <Input
-                    value={formData.duration}
-                    onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
-                    placeholder="예: 2시간"
-                    data-testid="input-duration"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label className="text-sm font-medium">난이도</Label>
-                  <Input
-                    value={formData.difficulty}
-                    onChange={(e) => setFormData({ ...formData, difficulty: e.target.value })}
-                    placeholder="예: 쉬움, 보통, 어려움"
-                    data-testid="input-difficulty"
-                  />
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-6 pt-4 border-t">
-                <div className="flex items-center gap-3">
-                  <Switch
-                    checked={formData.isActive}
-                    onCheckedChange={(checked) => setFormData({ ...formData, isActive: checked })}
-                    data-testid="switch-active"
-                  />
-                  <Label className="text-sm font-medium">활성화</Label>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Switch
-                    checked={formData.isPremiumOnly}
-                    onCheckedChange={(checked) => setFormData({ ...formData, isPremiumOnly: checked })}
-                    data-testid="switch-premium"
-                  />
-                  <Label className="text-sm font-medium">프리미엄 전용</Label>
-                </div>
-              </div>
             </div>
           </Card>
 
-          <div className="flex justify-end gap-2">
+          <div className="flex justify-end gap-3">
             <Button
               variant="outline"
+              size="lg"
               onClick={handleBackToList}
-              className="border-0"
+              className="border-0 px-6"
               data-testid="button-cancel-bottom"
             >
+              <X className="w-5 h-5 mr-2" />
               취소
             </Button>
             <Button
+              size="lg"
               onClick={handleSave}
               disabled={createMutation.isPending || updateMutation.isPending}
-              className="border-0"
+              className="border-0 px-6"
               style={{ backgroundColor: primaryColor }}
               data-testid="button-save-bottom"
             >
+              <Save className="w-5 h-5 mr-2" />
               {createMutation.isPending || updateMutation.isPending ? "저장중..." : "저장"}
             </Button>
           </div>
@@ -566,7 +576,7 @@ export default function AdminPremiumContent() {
                   <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">카테고리</th>
                   <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">제목</th>
                   <th className="px-4 py-3 text-center text-sm font-medium text-muted-foreground">조회수</th>
-                  <th className="px-4 py-3 text-center text-sm font-medium text-muted-foreground">상태</th>
+                  <th className="px-4 py-3 text-center text-sm font-medium text-muted-foreground">고정</th>
                   <th className="px-4 py-3 text-center text-sm font-medium text-muted-foreground">등록일</th>
                   <th className="px-4 py-3 text-center text-sm font-medium text-muted-foreground">관리</th>
                 </tr>
@@ -585,85 +595,83 @@ export default function AdminPremiumContent() {
                     </td>
                   </tr>
                 ) : (
-                  filteredGuides.map((guide, index) => (
-                    <tr 
-                      key={guide.id} 
-                      className="hover:bg-muted/30 transition-colors cursor-pointer" 
-                      onClick={() => handleEdit(guide)}
-                      data-testid={`row-guide-${guide.id}`}
-                    >
-                      <td className="px-4 py-3 text-sm text-muted-foreground">
-                        {filteredGuides.length - index}
-                      </td>
-                      <td className="px-4 py-3">
-                        <Badge variant="secondary" className="text-xs">
-                          {getCategoryName(guide.categoryId)}
-                        </Badge>
-                      </td>
-                      <td className="px-4 py-3">
-                        <div className="flex items-center gap-3">
-                          {guide.coverImage && (
-                            <img 
-                              src={guide.coverImage} 
-                              alt={guide.title}
-                              className="w-10 h-10 rounded object-cover"
-                            />
-                          )}
-                          <div className="min-w-0">
-                            <p className="font-medium text-sm text-[#1A1A1A] dark:text-white truncate max-w-[300px]">
-                              {guide.title}
-                            </p>
-                            {guide.subtitle && (
-                              <p className="text-xs text-muted-foreground truncate max-w-[300px]">
-                                {guide.subtitle}
-                              </p>
+                  filteredGuides.map((guide, index) => {
+                    const isPinnedGuide = (guide.order || 0) >= 1000;
+                    return (
+                      <tr 
+                        key={guide.id} 
+                        className="hover:bg-muted/30 transition-colors cursor-pointer" 
+                        onClick={() => handleEdit(guide)}
+                        data-testid={`row-guide-${guide.id}`}
+                      >
+                        <td className="px-4 py-3 text-sm text-muted-foreground">
+                          {filteredGuides.length - index}
+                        </td>
+                        <td className="px-4 py-3">
+                          <Badge variant="secondary" className="text-xs">
+                            {getCategoryName(guide.categoryId)}
+                          </Badge>
+                        </td>
+                        <td className="px-4 py-3">
+                          <div className="flex items-center gap-3">
+                            {guide.coverImage && (
+                              <img 
+                                src={guide.coverImage} 
+                                alt={guide.title}
+                                className="w-10 h-10 rounded object-cover"
+                              />
                             )}
+                            <div className="min-w-0">
+                              <p className="font-medium text-sm text-[#1A1A1A] dark:text-white truncate max-w-[300px]">
+                                {guide.title}
+                              </p>
+                            </div>
                           </div>
-                        </div>
-                      </td>
-                      <td className="px-4 py-3 text-center">
-                        <div className="flex items-center justify-center gap-1 text-sm text-muted-foreground">
-                          <Eye className="w-3 h-3" />
-                          {guide.viewCount || 0}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3 text-center">
-                        <Badge variant={guide.isActive ? "default" : "secondary"}>
-                          {guide.isActive ? "활성" : "비활성"}
-                        </Badge>
-                      </td>
-                      <td className="px-4 py-3 text-center text-sm text-muted-foreground">
-                        {guide.createdAt ? new Date(guide.createdAt).toLocaleDateString("ko-KR") : "-"}
-                      </td>
-                      <td className="px-4 py-3 text-center" onClick={(e) => e.stopPropagation()}>
-                        <div className="flex items-center justify-center gap-1">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleEdit(guide);
-                            }}
-                            data-testid={`button-edit-${guide.id}`}
-                          >
-                            <Pencil className="w-4 h-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleDelete(guide);
-                            }}
-                            className="text-destructive hover:text-destructive"
-                            data-testid={`button-delete-${guide.id}`}
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))
+                        </td>
+                        <td className="px-4 py-3 text-center">
+                          <div className="flex items-center justify-center gap-1 text-sm text-muted-foreground">
+                            <Eye className="w-3 h-3" />
+                            {guide.viewCount || 0}
+                          </div>
+                        </td>
+                        <td className="px-4 py-3 text-center">
+                          {isPinnedGuide && (
+                            <Pin className="w-4 h-4 mx-auto" style={{ color: primaryColor }} />
+                          )}
+                        </td>
+                        <td className="px-4 py-3 text-center text-sm text-muted-foreground">
+                          {guide.createdAt ? new Date(guide.createdAt).toLocaleDateString("ko-KR") : "-"}
+                        </td>
+                        <td className="px-4 py-3 text-center" onClick={(e) => e.stopPropagation()}>
+                          <div className="flex items-center justify-center gap-1">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleEdit(guide);
+                              }}
+                              data-testid={`button-edit-${guide.id}`}
+                            >
+                              <Pencil className="w-4 h-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleDelete(guide);
+                              }}
+                              className="text-destructive hover:text-destructive"
+                              data-testid={`button-delete-${guide.id}`}
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })
                 )}
               </tbody>
             </table>
