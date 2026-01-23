@@ -571,6 +571,14 @@ export default function Places() {
   // Check if we're loading a specific place from URL
   const urlPlaceId = new URLSearchParams(window.location.search).get('id') || new URLSearchParams(window.location.search).get('business');
   const [isLoadingDirectPlace, setIsLoadingDirectPlace] = useState(!!urlPlaceId);
+  const [initialUrlPlaceId] = useState(urlPlaceId);
+  
+  // Set loading state when URL changes to a place ID
+  useEffect(() => {
+    if (urlPlaceId && !selectedPlace) {
+      setIsLoadingDirectPlace(true);
+    }
+  }, [urlPlaceId]);
 
   // Fetch nearby businesses when in nearby mode
   const { data: nearbyData, isLoading: nearbyLoading, refetch: refetchNearby } = useQuery<{
