@@ -1,0 +1,249 @@
+import { useState } from "react";
+import { useParams, Link, useLocation } from "wouter";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { PageHeader } from "@/components/page-header";
+import { useAuth } from "@/hooks/use-auth";
+import { queryClient, apiRequest } from "@/lib/queryClient";
+import { 
+  ArrowLeft, Pin, Eye, Clock, Search, PenSquare, 
+  MessageSquare, Palmtree, ShoppingBag, Home, Store, 
+  Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
+  Wallet, Scale, Building, UsersRound, Wine, ChevronLeft, ChevronRight
+} from "lucide-react";
+
+const communityLabels: Record<string, string> = {
+  free: "자유게시판",
+  travel: "여행정보",
+  shopping: "쇼핑정보",
+  living: "생활정보",
+  recommend: "추천업소",
+  sports: "스포츠/취미",
+  health: "건강",
+  learning: "학습",
+  festival: "축제/이벤트",
+  finance: "금융/보험",
+  legal: "법률/행정",
+  realestate: "부동산",
+  community: "커뮤니티",
+  nightlife: "유흥정보",
+};
+
+const categoryIcons: Record<string, typeof MessageSquare> = {
+  free: MessageSquare,
+  travel: Palmtree,
+  shopping: ShoppingBag,
+  living: Home,
+  recommend: Store,
+  sports: Dumbbell,
+  health: HeartPulse,
+  learning: GraduationCap,
+  festival: PartyPopper,
+  finance: Wallet,
+  legal: Scale,
+  realestate: Building,
+  community: UsersRound,
+  nightlife: Wine,
+};
+
+interface CommunityPost {
+  id: string;
+  category: string;
+  title: string;
+  content?: string;
+  coverImage?: string;
+  authorName: string;
+  isPinned: boolean;
+  viewCount: number;
+  createdAt: string;
+}
+
+interface PostsResponse {
+  posts: CommunityPost[];
+  total: number;
+  categories: string[];
+}
+
+export default function CommunityBoard() {
+  const { category } = useParams<{ category: string }>();
+  const [, navigate] = useLocation();
+  const { user, isAuthenticated } = useAuth();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const postsPerPage = 20;
+
+  const categoryLabel = communityLabels[category || ""] || "게시판";
+  const CategoryIcon = categoryIcons[category || ""] || MessageSquare;
+
+  const { data: postsData, isLoading } = useQuery<PostsResponse>({
+    queryKey: ["/api/community/posts", category, currentPage],
+    queryFn: async () => {
+      const params = new URLSearchParams({
+        category: category || "all",
+        limit: postsPerPage.toString(),
+        offset: ((currentPage - 1) * postsPerPage).toString(),
+      });
+      const res = await fetch(`/api/community/posts?${params}`);
+      return res.json();
+    },
+    enabled: !!category,
+  });
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffMs = now.getTime() - date.getTime();
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
+    
+    if (diffMins < 60) return `${diffMins}분 전`;
+    if (diffHours < 24) return `${diffHours}시간 전`;
+    if (diffDays < 7) return `${diffDays}일 전`;
+    return date.toLocaleDateString("ko-KR", { month: "short", day: "numeric" });
+  };
+
+  const filteredPosts = postsData?.posts.filter((post) => {
+    if (!searchQuery) return true;
+    const query = searchQuery.toLowerCase();
+    return post.title.toLowerCase().includes(query) || 
+           post.authorName.toLowerCase().includes(query);
+  }) || [];
+
+  const totalPages = Math.ceil((postsData?.total || 0) / postsPerPage);
+
+  return (
+    <div className="min-h-screen bg-[#F7F7F7] dark:bg-[#1A1A1A]">
+      <PageHeader 
+        title={categoryLabel}
+        showBack
+      />
+      
+      <main className="container mx-auto px-4 py-4 max-w-4xl">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <CategoryIcon className="w-5 h-5 text-[#10B981]" />
+            <h1 className="text-xl font-bold text-[#1A1A1A] dark:text-white">{categoryLabel}</h1>
+            <span className="text-sm text-muted-foreground">({postsData?.total || 0})</span>
+          </div>
+          {isAuthenticated && (
+            <Link href={`/community/${category}/write`}>
+              <Button size="sm" className="border-0 gap-1" data-testid="button-write-post">
+                <PenSquare className="w-4 h-4" />
+                글쓰기
+              </Button>
+            </Link>
+          )}
+        </div>
+
+        <div className="mb-4">
+          <div className="relative">
+            <Input
+              type="text"
+              placeholder="게시글 검색..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pr-10 rounded-full"
+              data-testid="input-search-posts"
+            />
+            <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          </div>
+        </div>
+
+        {isLoading ? (
+          <div className="flex items-center justify-center py-12">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+          </div>
+        ) : filteredPosts.length === 0 ? (
+          <Card className="p-8 text-center">
+            <MessageSquare className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+            <p className="text-muted-foreground">아직 게시글이 없습니다</p>
+            {isAuthenticated && (
+              <Link href={`/community/${category}/write`}>
+                <Button variant="outline" className="border-0 mt-4" data-testid="button-first-post">
+                  첫 번째 글 작성하기
+                </Button>
+              </Link>
+            )}
+          </Card>
+        ) : (
+          <div className="space-y-2">
+            {filteredPosts.map((post) => (
+              <Link key={post.id} href={`/community/post/${post.id}`}>
+                <Card 
+                  className="p-4 hover-elevate cursor-pointer"
+                  data-testid={`card-post-${post.id}`}
+                >
+                  <div className="flex gap-3">
+                    {post.coverImage && (
+                      <img 
+                        src={post.coverImage} 
+                        alt={post.title}
+                        className="w-16 h-16 rounded-lg object-cover shrink-0"
+                      />
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        {post.isPinned && (
+                          <Badge variant="secondary" className="bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400">
+                            <Pin className="w-3 h-3 mr-1" />
+                            고정
+                          </Badge>
+                        )}
+                        <h3 className="font-semibold text-[#1A1A1A] dark:text-white line-clamp-1 flex-1">
+                          {post.title}
+                        </h3>
+                      </div>
+                      <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                        <span>{post.authorName}</span>
+                        <span className="flex items-center gap-1">
+                          <Clock className="w-3 h-3" />
+                          {formatDate(post.createdAt)}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Eye className="w-3 h-3" />
+                          {post.viewCount}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {totalPages > 1 && (
+          <div className="flex items-center justify-center gap-2 mt-6">
+            <Button
+              variant="outline"
+              size="icon"
+              className="border-0"
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage(p => p - 1)}
+              data-testid="button-prev-page"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </Button>
+            <span className="text-sm text-muted-foreground px-3">
+              {currentPage} / {totalPages}
+            </span>
+            <Button
+              variant="outline"
+              size="icon"
+              className="border-0"
+              disabled={currentPage === totalPages}
+              onClick={() => setCurrentPage(p => p + 1)}
+              data-testid="button-next-page"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </Button>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}

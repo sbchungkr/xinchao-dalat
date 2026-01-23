@@ -49,6 +49,9 @@ const Currency = lazy(() => import("@/pages/currency"));
 const Airport = lazy(() => import("@/pages/airport"));
 const Emergency = lazy(() => import("@/pages/emergency"));
 const Community = lazy(() => import("@/pages/community"));
+const CommunityBoard = lazy(() => import("@/pages/community-board"));
+const CommunityPostDetail = lazy(() => import("@/pages/community-post-detail"));
+const CommunityWrite = lazy(() => import("@/pages/community-write"));
 const BusinessInquiry = lazy(() => import("@/pages/business-inquiry"));
 const Itinerary = lazy(() => import("@/pages/itinerary"));
 const Login = lazy(() => import("@/pages/login"));
@@ -99,6 +102,10 @@ function Routes() {
         <Route path="/airport" component={Airport} />
         <Route path="/emergency" component={Emergency} />
         <Route path="/community" component={Community} />
+        <Route path="/community/:category" component={CommunityBoard} />
+        <Route path="/community/:category/write" component={CommunityWrite} />
+        <Route path="/community/:category/edit/:postId" component={CommunityWrite} />
+        <Route path="/community/post/:id" component={CommunityPostDetail} />
         <Route path="/business-inquiry" component={BusinessInquiry} />
         <Route path="/itinerary" component={Itinerary} />
         <Route path="/login" component={Login} />
