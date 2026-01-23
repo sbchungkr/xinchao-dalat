@@ -505,28 +505,44 @@ export default function Premium() {
               유용한 정보
             </h2>
             
-            {/* 커뮤니티 게시판 카테고리 탭 - 밑줄 스타일 */}
+            {/* 커뮤니티 게시판 카테고리 탭 - 색상 구분 스타일 */}
             <div className="mb-1">
-              <div className="flex items-center overflow-x-auto pb-0 scrollbar-hide">
-                {[{ id: "all", name: "전체" }, ...Object.entries(communityLabels).map(([id, name]) => ({ id, name }))].map((category, index) => {
+              <div className="flex flex-wrap gap-1.5">
+                {[{ id: "all", name: "전체" }, ...Object.entries(communityLabels).map(([id, name]) => ({ id, name }))].map((category) => {
+                  const categoryIcons: Record<string, typeof MessageSquare> = {
+                    all: Crown,
+                    free: MessageSquare,
+                    travel: Palmtree,
+                    shopping: ShoppingBag,
+                    living: Store,
+                    recommend: Heart,
+                    sports: Dumbbell,
+                    health: HeartPulse,
+                    learning: GraduationCap,
+                    festival: PartyPopper,
+                    finance: Wallet,
+                    legal: Scale,
+                    realestate: Building,
+                    community: UsersRound,
+                    nightlife: Wine,
+                  };
+                  const Icon = categoryIcons[category.id] || MessageSquare;
                   const isSelected = selectedCommunityTab === category.id;
                   return (
-                    <div key={category.id} className="flex items-center">
-                      {index > 0 && (
-                        <span className="text-[#CCCCCC] dark:text-[#555555] mx-1.5 text-xs">•</span>
-                      )}
-                      <button
-                        onClick={() => setSelectedCommunityTab(category.id)}
-                        className={`text-sm whitespace-nowrap transition-colors border-0 py-1 ${
-                          isSelected 
-                            ? "font-bold text-[#1A1A1A] dark:text-white" 
-                            : "text-[#888888] dark:text-[#888888]"
-                        }`}
-                        data-testid={`tab-community-${category.id}`}
-                      >
-                        {category.name}
-                      </button>
-                    </div>
+                    <button
+                      key={category.id}
+                      onClick={() => setSelectedCommunityTab(category.id)}
+                      className={`flex items-center gap-1 text-sm whitespace-nowrap transition-colors border-0 py-1 px-2 rounded-md ${
+                        isSelected 
+                          ? "font-bold text-white" 
+                          : "text-[#666666] dark:text-[#BBBBBB] bg-[#F5F5F5] dark:bg-[#353739]"
+                      }`}
+                      style={isSelected ? { backgroundColor: primaryColor } : {}}
+                      data-testid={`tab-community-${category.id}`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      {category.name}
+                    </button>
                   );
                 })}
               </div>
@@ -615,8 +631,8 @@ export default function Premium() {
                                           {post.title}
                                         </span>
                                       </div>
-                                      {/* 날짜/시간 + 조회수 같은 줄 */}
-                                      <div className="flex items-center gap-2 mt-0.5">
+                                      {/* 날짜/시간 + 조회수 같은 줄 (조회수 우측 정렬) */}
+                                      <div className="flex items-center justify-between mt-0.5">
                                         <span className="text-[10px] text-muted-foreground">
                                           {new Date(post.createdAt).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}
                                         </span>
@@ -725,8 +741,8 @@ export default function Premium() {
                               <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 font-medium">
                                 {post.title}
                               </span>
-                              {/* 날짜/시간 + 조회수 같은 줄 */}
-                              <div className="flex items-center gap-2 mt-0.5">
+                              {/* 날짜/시간 + 조회수 같은 줄 (조회수 우측 정렬) */}
+                              <div className="flex items-center justify-between mt-0.5">
                                 <span className="text-[10px] text-muted-foreground">
                                   {new Date(post.createdAt).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}
                                 </span>
