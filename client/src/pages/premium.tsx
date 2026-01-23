@@ -144,6 +144,9 @@ export default function Premium() {
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const [guideSearchQuery, setGuideSearchQuery] = useState("");
   const [selectedCommunityTab, setSelectedCommunityTab] = useState<string>("free");
+  const [expandedItinerary, setExpandedItinerary] = useState(false);
+  const [expandedCommunication, setExpandedCommunication] = useState(false);
+  const [communicationFilter, setCommunicationFilter] = useState<string>("");
 
   const minSwipeDistance = 50;
 
@@ -397,9 +400,10 @@ export default function Premium() {
     return cat;
   });
 
-  const filteredCategories = selectedFilter === "all" 
+  const filteredCategories = (selectedFilter === "all" 
     ? (categoriesWithData || [])
-    : (categoriesWithData || []).filter(cat => cat.section === selectedFilter);
+    : (categoriesWithData || []).filter(cat => cat.section === selectedFilter)
+  ).filter(cat => cat.id !== "itinerary" && cat.id !== "communication-cards");
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20 protected-content">
@@ -508,57 +512,150 @@ export default function Premium() {
             {/* 일정표 만들기 & 소통카드 카드 */}
             {(() => {
               const itineraryCategory = categoriesWithData?.find(cat => cat.id === "itinerary");
-              const communicationCategory = categoriesWithData?.find(cat => cat.id === "communication-cards");
+              const communicationCategory = categoriesWithData?.find(cat => cat.id === "communication-cards") as any;
               
               if (!itineraryCategory && !communicationCategory) return null;
               
               return (
-                <div className="grid grid-cols-2 gap-3 mb-4">
+                <div className="space-y-3 mb-4">
+                  {/* 나만의 일정표 만들기 */}
                   {itineraryCategory && (
-                    <button
-                      onClick={() => {
-                        const element = document.getElementById(`category-${itineraryCategory.id}`);
-                        if (element) {
-                          element.scrollIntoView({ behavior: "smooth", block: "center" });
-                          if (!expandedCategories.includes(itineraryCategory.id)) {
-                            toggleCategory(itineraryCategory.id, itineraryCategory);
-                          }
-                        }
-                      }}
-                      className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm hover-elevate text-left"
-                      data-testid="card-itinerary"
-                    >
-                      <div className="h-20 flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
-                        <Calendar className="w-10 h-10" style={{ color: primaryColor }} />
-                      </div>
-                      <div className="p-3">
-                        <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-white line-clamp-1">나만의 일정표 만들기</h3>
-                        <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">여행 일정을 계획하세요</p>
-                      </div>
-                    </button>
+                    <div className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm">
+                      <button
+                        onClick={() => setExpandedItinerary(!expandedItinerary)}
+                        className="w-full flex items-center gap-3 p-3 text-left"
+                        data-testid="card-itinerary"
+                      >
+                        <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
+                          <Calendar className="w-6 h-6" style={{ color: primaryColor }} />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-white">나만의 일정표 만들기</h3>
+                          <p className="text-xs text-muted-foreground mt-0.5">여행 일정을 계획하세요</p>
+                        </div>
+                        {expandedItinerary ? (
+                          <ChevronUp className="w-4 h-4 text-[#999999]" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4 text-[#999999]" />
+                        )}
+                      </button>
+                      {expandedItinerary && itineraryCategory.items && itineraryCategory.items.length > 0 && (
+                        <div className="border-t border-[#E0E0E0] dark:border-[#404244] px-3 pb-3">
+                          {itineraryCategory.items.map((item: any, idx: number) => (
+                            <div key={idx} className="py-2 border-b border-[#E0E0E0] dark:border-[#404244] last:border-b-0">
+                              <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.title}</p>
+                              {item.content && (
+                                <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mt-1 whitespace-pre-line">{item.content}</p>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   )}
+                  
+                  {/* 한국어-베트남어 소통카드 */}
                   {communicationCategory && (
-                    <button
-                      onClick={() => {
-                        const element = document.getElementById(`category-${communicationCategory.id}`);
-                        if (element) {
-                          element.scrollIntoView({ behavior: "smooth", block: "center" });
-                          if (!expandedCategories.includes(communicationCategory.id)) {
-                            toggleCategory(communicationCategory.id, communicationCategory);
+                    <div className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm">
+                      <button
+                        onClick={() => {
+                          setExpandedCommunication(!expandedCommunication);
+                          if (!communicationFilter && communicationCategory.cardCategories?.length > 0) {
+                            setCommunicationFilter(communicationCategory.cardCategories[0]);
                           }
-                        }
-                      }}
-                      className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm hover-elevate text-left"
-                      data-testid="card-communication"
-                    >
-                      <div className="h-20 flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
-                        <MessageCircle className="w-10 h-10" style={{ color: primaryColor }} />
-                      </div>
-                      <div className="p-3">
-                        <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-white line-clamp-1">한국어-베트남어 소통카드</h3>
-                        <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">간편한 의사소통</p>
-                      </div>
-                    </button>
+                        }}
+                        className="w-full flex items-center gap-3 p-3 text-left"
+                        data-testid="card-communication"
+                      >
+                        <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
+                          <MessageCircle className="w-6 h-6" style={{ color: primaryColor }} />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-white">한국어-베트남어 소통카드</h3>
+                          <p className="text-xs text-muted-foreground mt-0.5">간편한 의사소통</p>
+                        </div>
+                        {expandedCommunication ? (
+                          <ChevronUp className="w-4 h-4 text-[#999999]" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4 text-[#999999]" />
+                        )}
+                      </button>
+                      {expandedCommunication && (
+                        <div className="border-t border-[#E0E0E0] dark:border-[#404244]">
+                          {/* 카테고리 필터 */}
+                          <div className="px-3 py-3 overflow-x-auto">
+                            <div className="flex gap-2 w-max">
+                              {(communicationCategory.cardCategories as string[] || []).map((cat: string) => {
+                                const cards = communicationCategory.cards?.[cat] || [];
+                                const isActive = communicationFilter === cat;
+                                const hasCards = cards.length > 0;
+                                return (
+                                  <button
+                                    key={cat}
+                                    onClick={() => setCommunicationFilter(cat)}
+                                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
+                                      isActive 
+                                        ? "text-white" 
+                                        : hasCards
+                                          ? "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
+                                          : "bg-[#F0F0F0] dark:bg-[#353739] text-[#AAAAAA] dark:text-[#666666]"
+                                    }`}
+                                    style={isActive ? { backgroundColor: primaryColor } : {}}
+                                    data-testid={`filter-comm-${cat}`}
+                                  >
+                                    {cat}
+                                    <span className={`text-xs ${isActive ? "text-white/80" : "text-[#999999]"}`}>
+                                      {cards.length}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                          
+                          {/* 소통카드 그리드 */}
+                          <div className="px-3 pb-3">
+                            {(() => {
+                              const cards = communicationCategory.cards?.[communicationFilter] || [];
+                              
+                              if (cards.length === 0) {
+                                return (
+                                  <div className="text-center py-8 text-[#999999]">
+                                    <MessageCircle className="w-10 h-10 mx-auto mb-2 opacity-50" />
+                                    <p className="text-sm">준비중입니다</p>
+                                  </div>
+                                );
+                              }
+                              
+                              return (
+                                <div className="grid grid-cols-2 gap-2">
+                                  {cards.map((card: any, idx: number) => (
+                                    <button
+                                      key={idx}
+                                      onClick={() => setSelectedCardImage({ cards, index: idx })}
+                                      className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl overflow-hidden text-left hover-elevate border-0"
+                                      data-testid={`comm-card-${card.korean}`}
+                                    >
+                                      {card.image && communicationCardImages[card.image] ? (
+                                        <img
+                                          src={communicationCardImages[card.image]}
+                                          alt={card.korean}
+                                          className="w-full aspect-[3/4] object-cover"
+                                        />
+                                      ) : (
+                                        <div className="w-full aspect-[3/4] bg-[#E0E0E0] dark:bg-[#404244] flex items-center justify-center">
+                                          <MessageCircle className="w-8 h-8 text-[#999999]" />
+                                        </div>
+                                      )}
+                                    </button>
+                                  ))}
+                                </div>
+                              );
+                            })()}
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   )}
                 </div>
               );
