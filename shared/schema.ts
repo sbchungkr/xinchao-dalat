@@ -860,3 +860,55 @@ export const insertEmbassyNoticeSchema = createInsertSchema(embassyNotices).omit
 
 export type InsertEmbassyNotice = z.infer<typeof insertEmbassyNoticeSchema>;
 export type EmbassyNotice = typeof embassyNotices.$inferSelect;
+
+// Community Board Categories
+export const communityCategories = [
+  "free",      // 자유게시판
+  "travel",    // 여행정보
+  "shopping",  // 쇼핑정보
+  "living",    // 생활정보
+  "recommend", // 추천업소
+  "sports",    // 스포츠/취미
+  "health",    // 건강
+  "learning",  // 학습
+  "festival",  // 축제/이벤트
+  "finance",   // 금융/보험
+  "legal",     // 법률/행정
+  "realestate",// 부동산
+  "community", // 커뮤니티
+  "nightlife", // 유흥정보
+] as const;
+export type CommunityCategory = typeof communityCategories[number];
+
+// Community Posts - 자유게시판/커뮤니티 글
+export const communityPosts = pgTable("community_posts", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  category: text("category").notNull().default("free"),
+  title: text("title").notNull(),
+  content: text("content"),
+  coverImage: text("cover_image"),
+  images: text("images").array(),
+  authorId: varchar("author_id").notNull(),
+  authorName: text("author_name").notNull(),
+  isPinned: boolean("is_pinned").notNull().default(false),
+  isActive: boolean("is_active").notNull().default(true),
+  viewCount: integer("view_count").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  categoryIdx: index("community_posts_category_idx").on(table.category),
+  authorIdIdx: index("community_posts_author_id_idx").on(table.authorId),
+  isPinnedIdx: index("community_posts_is_pinned_idx").on(table.isPinned),
+  isActiveIdx: index("community_posts_is_active_idx").on(table.isActive),
+  createdAtIdx: index("community_posts_created_at_idx").on(table.createdAt),
+}));
+
+export const insertCommunityPostSchema = createInsertSchema(communityPosts).omit({
+  id: true,
+  viewCount: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertCommunityPost = z.infer<typeof insertCommunityPostSchema>;
+export type CommunityPost = typeof communityPosts.$inferSelect;

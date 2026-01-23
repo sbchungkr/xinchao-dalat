@@ -5,7 +5,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories } from "@shared/schema";
 import { eq, asc, desc, ne, and, or, isNull, sql, like } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -5258,6 +5258,326 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Failed to delete embassy notice:", error);
       res.status(500).json({ error: "Failed to delete embassy notice" });
+    }
+  });
+
+  // ============================================
+  // Community Posts (자유게시판) API
+  // ============================================
+
+  // Get community posts with optional category filter
+  app.get("/api/community/posts", async (req: Request, res: Response) => {
+    try {
+      const { category, limit = "20", offset = "0" } = req.query;
+      const limitNum = Math.min(parseInt(limit as string) || 20, 100);
+      const offsetNum = parseInt(offset as string) || 0;
+      
+      let query = db.select()
+        .from(communityPosts)
+        .where(eq(communityPosts.isActive, true))
+        .orderBy(desc(communityPosts.isPinned), desc(communityPosts.createdAt))
+        .limit(limitNum)
+        .offset(offsetNum);
+      
+      if (category && category !== "all") {
+        query = db.select()
+          .from(communityPosts)
+          .where(and(
+            eq(communityPosts.isActive, true),
+            eq(communityPosts.category, category as string)
+          ))
+          .orderBy(desc(communityPosts.isPinned), desc(communityPosts.createdAt))
+          .limit(limitNum)
+          .offset(offsetNum);
+      }
+      
+      const posts = await query;
+      
+      // Get total count
+      const countResult = category && category !== "all"
+        ? await db.select({ count: sql<number>`count(*)` })
+            .from(communityPosts)
+            .where(and(
+              eq(communityPosts.isActive, true),
+              eq(communityPosts.category, category as string)
+            ))
+        : await db.select({ count: sql<number>`count(*)` })
+            .from(communityPosts)
+            .where(eq(communityPosts.isActive, true));
+      
+      res.json({ 
+        posts, 
+        total: Number(countResult[0]?.count || 0),
+        categories: communityCategories
+      });
+    } catch (error) {
+      console.error("Failed to fetch community posts:", error);
+      res.status(500).json({ error: "Failed to fetch community posts" });
+    }
+  });
+
+  // Get posts summary by category (for main page display)
+  app.get("/api/community/posts/summary", async (req: Request, res: Response) => {
+    try {
+      const summary: Record<string, { pinned: any[]; recent: any[]; total: number }> = {};
+      
+      for (const category of communityCategories) {
+        // Get pinned posts (up to 2)
+        const pinnedPosts = await db.select()
+          .from(communityPosts)
+          .where(and(
+            eq(communityPosts.isActive, true),
+            eq(communityPosts.category, category),
+            eq(communityPosts.isPinned, true)
+          ))
+          .orderBy(desc(communityPosts.createdAt))
+          .limit(2);
+        
+        // Get recent posts (up to 5, excluding pinned)
+        const recentPosts = await db.select()
+          .from(communityPosts)
+          .where(and(
+            eq(communityPosts.isActive, true),
+            eq(communityPosts.category, category),
+            eq(communityPosts.isPinned, false)
+          ))
+          .orderBy(desc(communityPosts.createdAt))
+          .limit(5);
+        
+        // Get total count
+        const countResult = await db.select({ count: sql<number>`count(*)` })
+          .from(communityPosts)
+          .where(and(
+            eq(communityPosts.isActive, true),
+            eq(communityPosts.category, category)
+          ));
+        
+        summary[category] = {
+          pinned: pinnedPosts,
+          recent: recentPosts,
+          total: Number(countResult[0]?.count || 0)
+        };
+      }
+      
+      res.json({ summary, categories: communityCategories });
+    } catch (error) {
+      console.error("Failed to fetch community posts summary:", error);
+      res.status(500).json({ error: "Failed to fetch posts summary" });
+    }
+  });
+
+  // Get single community post
+  app.get("/api/community/posts/:id", async (req: Request, res: Response) => {
+    try {
+      const { id } = req.params;
+      
+      const [post] = await db.select()
+        .from(communityPosts)
+        .where(eq(communityPosts.id, id));
+      
+      if (!post) {
+        return res.status(404).json({ error: "Post not found" });
+      }
+      
+      // Increment view count
+      await db.update(communityPosts)
+        .set({ viewCount: sql`${communityPosts.viewCount} + 1` })
+        .where(eq(communityPosts.id, id));
+      
+      res.json({ ...post, viewCount: post.viewCount + 1 });
+    } catch (error) {
+      console.error("Failed to fetch community post:", error);
+      res.status(500).json({ error: "Failed to fetch post" });
+    }
+  });
+
+  // Create community post (authenticated users only)
+  app.post("/api/community/posts", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { category, title, content, coverImage, images } = req.body;
+      
+      if (!title?.trim()) {
+        return res.status(400).json({ error: "Title is required" });
+      }
+      
+      if (!communityCategories.includes(category)) {
+        return res.status(400).json({ error: "Invalid category" });
+      }
+      
+      const [post] = await db.insert(communityPosts)
+        .values({
+          category,
+          title: title.trim(),
+          content,
+          coverImage,
+          images: images || [],
+          authorId: req.user!.id,
+          authorName: req.user!.displayName || req.user!.email?.split('@')[0] || "익명",
+          isPinned: false,
+          isActive: true,
+        })
+        .returning();
+      
+      res.status(201).json(post);
+    } catch (error) {
+      console.error("Failed to create community post:", error);
+      res.status(500).json({ error: "Failed to create post" });
+    }
+  });
+
+  // Update own community post
+  app.patch("/api/community/posts/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { id } = req.params;
+      const { title, content, coverImage, images } = req.body;
+      
+      // Check ownership
+      const [existing] = await db.select()
+        .from(communityPosts)
+        .where(eq(communityPosts.id, id));
+      
+      if (!existing) {
+        return res.status(404).json({ error: "Post not found" });
+      }
+      
+      if (existing.authorId !== req.user!.id && req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Not authorized to edit this post" });
+      }
+      
+      const updateData: any = { updatedAt: new Date() };
+      if (title !== undefined) updateData.title = title;
+      if (content !== undefined) updateData.content = content;
+      if (coverImage !== undefined) updateData.coverImage = coverImage;
+      if (images !== undefined) updateData.images = images;
+      
+      const [updated] = await db.update(communityPosts)
+        .set(updateData)
+        .where(eq(communityPosts.id, id))
+        .returning();
+      
+      res.json(updated);
+    } catch (error) {
+      console.error("Failed to update community post:", error);
+      res.status(500).json({ error: "Failed to update post" });
+    }
+  });
+
+  // Delete own community post
+  app.delete("/api/community/posts/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { id } = req.params;
+      
+      const [existing] = await db.select()
+        .from(communityPosts)
+        .where(eq(communityPosts.id, id));
+      
+      if (!existing) {
+        return res.status(404).json({ error: "Post not found" });
+      }
+      
+      if (existing.authorId !== req.user!.id && req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Not authorized to delete this post" });
+      }
+      
+      await db.delete(communityPosts)
+        .where(eq(communityPosts.id, id));
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete community post:", error);
+      res.status(500).json({ error: "Failed to delete post" });
+    }
+  });
+
+  // Admin: Toggle pin status
+  app.patch("/api/admin/community/posts/:id/pin", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { id } = req.params;
+      const { isPinned } = req.body;
+      
+      const [updated] = await db.update(communityPosts)
+        .set({ isPinned, updatedAt: new Date() })
+        .where(eq(communityPosts.id, id))
+        .returning();
+      
+      if (!updated) {
+        return res.status(404).json({ error: "Post not found" });
+      }
+      
+      res.json(updated);
+    } catch (error) {
+      console.error("Failed to update pin status:", error);
+      res.status(500).json({ error: "Failed to update pin status" });
+    }
+  });
+
+  // Admin: Get all community posts
+  app.get("/api/admin/community/posts", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { category, limit = "50", offset = "0" } = req.query;
+      const limitNum = Math.min(parseInt(limit as string) || 50, 200);
+      const offsetNum = parseInt(offset as string) || 0;
+      
+      let posts;
+      let countResult;
+      
+      if (category && category !== "all") {
+        posts = await db.select()
+          .from(communityPosts)
+          .where(eq(communityPosts.category, category as string))
+          .orderBy(desc(communityPosts.createdAt))
+          .limit(limitNum)
+          .offset(offsetNum);
+        
+        countResult = await db.select({ count: sql<number>`count(*)` })
+          .from(communityPosts)
+          .where(eq(communityPosts.category, category as string));
+      } else {
+        posts = await db.select()
+          .from(communityPosts)
+          .orderBy(desc(communityPosts.createdAt))
+          .limit(limitNum)
+          .offset(offsetNum);
+        
+        countResult = await db.select({ count: sql<number>`count(*)` })
+          .from(communityPosts);
+      }
+      
+      res.json({ 
+        posts, 
+        total: Number(countResult[0]?.count || 0),
+        categories: communityCategories
+      });
+    } catch (error) {
+      console.error("Failed to fetch admin community posts:", error);
+      res.status(500).json({ error: "Failed to fetch posts" });
+    }
+  });
+
+  // Admin: Delete community post
+  app.delete("/api/admin/community/posts/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { id } = req.params;
+      
+      await db.delete(communityPosts)
+        .where(eq(communityPosts.id, id));
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete community post:", error);
+      res.status(500).json({ error: "Failed to delete post" });
     }
   });
 
