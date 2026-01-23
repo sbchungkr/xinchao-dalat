@@ -500,49 +500,33 @@ export default function Premium() {
         {communitySummary && (
           <div className="mb-6 -mt-3">
             {/* 유용한 정보 타이틀 */}
-            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
               <BookOpen className="w-5 h-5" style={{ color: primaryColor }} />
               유용한 정보
             </h2>
             
-            {/* 커뮤니티 게시판 카테고리 탭 - 버튼 스타일, 2줄까지 표시 후 스크롤 */}
-            <div className="mb-4">
-              <div className="flex flex-wrap gap-1.5 max-h-[72px] overflow-x-auto overflow-y-hidden pb-1">
-                {[{ id: "all", name: "전체" }, ...Object.entries(communityLabels).map(([id, name]) => ({ id, name }))].map((category) => {
-                  const categoryIcons: Record<string, typeof MessageSquare> = {
-                    all: Crown,
-                    free: MessageSquare,
-                    travel: Palmtree,
-                    shopping: ShoppingBag,
-                    living: Store,
-                    recommend: Heart,
-                    sports: Dumbbell,
-                    health: HeartPulse,
-                    learning: GraduationCap,
-                    festival: PartyPopper,
-                    finance: Wallet,
-                    legal: Scale,
-                    realestate: Building,
-                    community: UsersRound,
-                    nightlife: Wine,
-                  };
-                  const Icon = categoryIcons[category.id] || MessageSquare;
+            {/* 커뮤니티 게시판 카테고리 탭 - 밑줄 스타일 */}
+            <div className="mb-1">
+              <div className="flex items-center overflow-x-auto pb-0 scrollbar-hide">
+                {[{ id: "all", name: "전체" }, ...Object.entries(communityLabels).map(([id, name]) => ({ id, name }))].map((category, index) => {
                   const isSelected = selectedCommunityTab === category.id;
                   return (
-                    <button
-                      key={category.id}
-                      onClick={() => setSelectedCommunityTab(category.id)}
-                      className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
-                        isSelected 
-                          ? "text-white" 
-                          : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
-                      }`}
-                      style={isSelected ? { backgroundColor: primaryColor } : {}}
-                      data-testid={`tab-community-${category.id}`}
-                    >
-                      <Icon className="w-3.5 h-3.5" />
-                      {category.name}
-                    </button>
+                    <div key={category.id} className="flex items-center">
+                      {index > 0 && (
+                        <span className="text-[#CCCCCC] dark:text-[#555555] mx-1.5 text-xs">•</span>
+                      )}
+                      <button
+                        onClick={() => setSelectedCommunityTab(category.id)}
+                        className={`text-sm whitespace-nowrap transition-colors border-0 py-1 ${
+                          isSelected 
+                            ? "font-bold text-[#1A1A1A] dark:text-white" 
+                            : "text-[#888888] dark:text-[#888888]"
+                        }`}
+                        data-testid={`tab-community-${category.id}`}
+                      >
+                        {category.name}
+                      </button>
+                    </div>
                   );
                 })}
               </div>
@@ -623,7 +607,7 @@ export default function Premium() {
                                         </div>
                                       )}
                                     </div>
-                                    {/* 제목 */}
+                                    {/* 제목 및 메타 정보 */}
                                     <div className="flex-1 min-w-0">
                                       <div className="flex items-center gap-1">
                                         {post.isPinned && <Pin className="w-3 h-3 text-yellow-500 shrink-0" />}
@@ -631,15 +615,16 @@ export default function Premium() {
                                           {post.title}
                                         </span>
                                       </div>
-                                      {/* 날짜 */}
-                                      <span className="text-[10px] text-muted-foreground">
-                                        {new Date(post.createdAt).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })}
-                                      </span>
+                                      {/* 날짜/시간 + 조회수 같은 줄 */}
+                                      <div className="flex items-center gap-2 mt-0.5">
+                                        <span className="text-[10px] text-muted-foreground">
+                                          {new Date(post.createdAt).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}
+                                        </span>
+                                        <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4">
+                                          <Eye className="w-2.5 h-2.5 mr-0.5" /> {post.viewCount}
+                                        </Badge>
+                                      </div>
                                     </div>
-                                    {/* 조회수 배지 */}
-                                    <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">
-                                      <Eye className="w-2.5 h-2.5 mr-0.5" /> {post.viewCount}
-                                    </Badge>
                                   </div>
                                 </Link>
                               ))}
@@ -735,20 +720,21 @@ export default function Premium() {
                                 </div>
                               )}
                             </div>
-                            {/* 제목 */}
+                            {/* 제목 및 메타 정보 */}
                             <div className="flex-1 min-w-0">
                               <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 font-medium">
                                 {post.title}
                               </span>
-                              {/* 날짜 */}
-                              <span className="text-[10px] text-muted-foreground block">
-                                {new Date(post.createdAt).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })}
-                              </span>
+                              {/* 날짜/시간 + 조회수 같은 줄 */}
+                              <div className="flex items-center gap-2 mt-0.5">
+                                <span className="text-[10px] text-muted-foreground">
+                                  {new Date(post.createdAt).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}
+                                </span>
+                                <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4">
+                                  <Eye className="w-2.5 h-2.5 mr-0.5" /> {post.viewCount}
+                                </Badge>
+                              </div>
                             </div>
-                            {/* 조회수 배지 */}
-                            <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">
-                              <Eye className="w-2.5 h-2.5 mr-0.5" /> {post.viewCount}
-                            </Badge>
                           </div>
                         </Link>
                       ))}
