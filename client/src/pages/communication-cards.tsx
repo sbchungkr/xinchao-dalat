@@ -76,14 +76,9 @@ export default function CommunicationCards() {
   const [selectedCardImage, setSelectedCardImage] = useState<{ cards: CommunicationCard[]; index: number } | null>(null);
   const [favorites, setFavorites] = useState<string[]>([]);
   
-  const communicationCategoryBase = (premiumData as any)?.categories?.find(
+  const communicationCategory = (premiumData as any)?.categories?.find(
     (cat: any) => cat.id === "communication-cards"
-  );
-  
-  const communicationCategory: CommunicationCategory | undefined = communicationCategoryBase ? {
-    ...communicationCategoryBase,
-    cards: (premiumData as any).communicationCards || {}
-  } : undefined;
+  ) as CommunicationCategory | undefined;
   
   useEffect(() => {
     if (communicationCategory?.cardCategories?.length && !selectedFilter) {
