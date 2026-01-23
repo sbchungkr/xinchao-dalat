@@ -143,6 +143,7 @@ export default function Premium() {
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const [guideSearchQuery, setGuideSearchQuery] = useState("");
+  const [selectedCommunityTab, setSelectedCommunityTab] = useState<string>("free");
 
   const minSwipeDistance = 50;
 
@@ -505,40 +506,8 @@ export default function Premium() {
               </h2>
             </div>
             
-            {/* 카테고리 탭 - 모바일 2줄, 초과시 스크롤 */}
-            {premiumData?.sectionFilters && premiumData.sectionFilters.length > 0 && (
-              <div className="mb-2">
-                <div className="flex flex-wrap gap-1.5 max-h-[76px] overflow-x-auto overflow-y-hidden pb-1">
-                  {premiumData.sectionFilters.map((filter) => {
-                    const Icon = getIcon(filter.icon);
-                    const isSelected = selectedFilter === filter.id;
-                    return (
-                      <button
-                        key={filter.id}
-                        onClick={() => setSelectedFilter(filter.id)}
-                        className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
-                          isSelected 
-                            ? "text-white" 
-                            : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
-                        }`}
-                        style={isSelected ? { backgroundColor: primaryColor } : {}}
-                        data-testid={`tab-filter-${filter.id}`}
-                      >
-                        <Icon className="w-3.5 h-3.5" />
-                        {filter.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-            
-            {/* 자유게시판 카테고리 탭 */}
+            {/* 커뮤니티 게시판 카테고리 탭 */}
             <div className="mb-4">
-              <div className="flex items-center gap-2 mb-2">
-                <MessageSquare className="w-4 h-4" style={{ color: primaryColor }} />
-                <span className="text-sm font-semibold text-[#1A1A1A] dark:text-white">자유게시판</span>
-              </div>
               <div className="flex flex-wrap gap-1.5 max-h-[100px] overflow-x-auto overflow-y-hidden pb-1">
                 {Object.entries(communityLabels).map(([categoryId, categoryName]) => {
                   const categoryIcons: Record<string, typeof MessageSquare> = {
@@ -558,16 +527,22 @@ export default function Premium() {
                     nightlife: Wine,
                   };
                   const Icon = categoryIcons[categoryId] || MessageSquare;
+                  const isSelected = selectedCommunityTab === categoryId;
                   return (
-                    <Link
+                    <button
                       key={categoryId}
-                      href={`/community/${categoryId}`}
-                      className="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB] hover:opacity-80"
+                      onClick={() => setSelectedCommunityTab(categoryId)}
+                      className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
+                        isSelected 
+                          ? "text-white" 
+                          : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
+                      }`}
+                      style={isSelected ? { backgroundColor: primaryColor } : {}}
                       data-testid={`tab-community-${categoryId}`}
                     >
                       <Icon className="w-3.5 h-3.5" />
                       {categoryName}
-                    </Link>
+                    </button>
                   );
                 })}
               </div>
@@ -704,120 +679,114 @@ export default function Premium() {
           </div>
         )}
 
-        {/* 커뮤니티 게시판 섹션 */}
-        {communitySummary && Object.keys(communitySummary.summary || {}).length > 0 && (
-          <div className="mt-8 mb-6">
-            <div className="flex items-center gap-2 mb-4">
-              <MessageSquare className="w-5 h-5" style={{ color: "#10B981" }} />
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white">커뮤니티 게시판</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {communitySummary.categories.map((category) => {
-                const categoryData = communitySummary.summary[category];
-                if (!categoryData) return null;
-                
-                const getCategoryIcon = (cat: string) => {
-                  const icons: Record<string, typeof MessageSquare> = {
-                    free: MessageSquare,
-                    travel: Palmtree,
-                    shopping: ShoppingBag,
-                    living: Home,
-                    recommend: Store,
-                    sports: Dumbbell,
-                    health: HeartPulse,
-                    learning: GraduationCap,
-                    festival: PartyPopper,
-                    finance: Wallet,
-                    legal: Scale,
-                    realestate: Building,
-                    community: UsersRound,
-                    nightlife: Wine,
-                  };
-                  return icons[cat] || MessageSquare;
+        {/* 선택된 카테고리의 커뮤니티 게시판 */}
+        {communitySummary && (
+          <div className="mb-6">
+            {(() => {
+              const category = selectedCommunityTab;
+              const categoryData = communitySummary.summary[category];
+              
+              const getCategoryIcon = (cat: string) => {
+                const icons: Record<string, typeof MessageSquare> = {
+                  free: MessageSquare,
+                  travel: Palmtree,
+                  shopping: ShoppingBag,
+                  living: Home,
+                  recommend: Store,
+                  sports: Dumbbell,
+                  health: HeartPulse,
+                  learning: GraduationCap,
+                  festival: PartyPopper,
+                  finance: Wallet,
+                  legal: Scale,
+                  realestate: Building,
+                  community: UsersRound,
+                  nightlife: Wine,
                 };
-                
-                const CategoryIcon = getCategoryIcon(category);
-                const allPosts = [...categoryData.pinned, ...categoryData.recent];
-                const pinnedCards = categoryData.pinned.slice(0, 2);
-                const listPosts = allPosts.filter(p => !pinnedCards.includes(p)).slice(0, 5);
-                
-                return (
-                  <Card key={category} className="p-4">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2">
-                        <CategoryIcon className="w-4 h-4 text-[#10B981]" />
-                        <h3 className="font-semibold text-[#1A1A1A] dark:text-white">
-                          {communityLabels[category] || category}
-                        </h3>
-                        <span className="text-xs text-muted-foreground">({categoryData.total})</span>
-                      </div>
-                      <Link href={`/community/${category}`}>
-                        <Button variant="ghost" size="sm" className="border-0 text-xs gap-1" data-testid={`button-community-more-${category}`}>
-                          더보기 <ArrowRight className="w-3 h-3" />
-                        </Button>
-                      </Link>
+                return icons[cat] || MessageSquare;
+              };
+              
+              const CategoryIcon = getCategoryIcon(category);
+              const allPosts = categoryData ? [...categoryData.pinned, ...categoryData.recent] : [];
+              const pinnedCards = categoryData?.pinned.slice(0, 2) || [];
+              const listPosts = allPosts.filter(p => !pinnedCards.includes(p)).slice(0, 10);
+              
+              return (
+                <Card className="p-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <CategoryIcon className="w-4 h-4" style={{ color: primaryColor }} />
+                      <h3 className="font-semibold text-[#1A1A1A] dark:text-white">
+                        {communityLabels[category] || category}
+                      </h3>
+                      <span className="text-xs text-muted-foreground">({categoryData?.total || 0})</span>
                     </div>
-                    
-                    {/* 고정 카드 (2개) */}
-                    {pinnedCards.length > 0 && (
-                      <div className="grid grid-cols-2 gap-2 mb-3">
-                        {pinnedCards.map((post) => (
-                          <Link key={post.id} href={`/community/post/${post.id}`}>
-                            <div className="relative rounded-lg overflow-hidden h-20 bg-muted hover-elevate cursor-pointer">
-                              {post.coverImage ? (
-                                <img 
-                                  src={post.coverImage} 
-                                  alt={post.title}
-                                  className="w-full h-full object-cover"
-                                />
-                              ) : (
-                                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#10B981]/20 to-[#059669]/20">
-                                  <CategoryIcon className="w-8 h-8 text-[#10B981]/50" />
-                                </div>
-                              )}
-                              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                              <div className="absolute bottom-1 left-2 right-2">
-                                <div className="flex items-center gap-1 mb-0.5">
-                                  <Pin className="w-2.5 h-2.5 text-yellow-400" />
-                                </div>
-                                <p className="text-white text-xs font-medium line-clamp-1">{post.title}</p>
+                    <Link href={`/community/${category}`}>
+                      <Button variant="ghost" size="sm" className="border-0 text-xs gap-1" data-testid={`button-community-more-${category}`}>
+                        더보기 <ArrowRight className="w-3 h-3" />
+                      </Button>
+                    </Link>
+                  </div>
+                  
+                  {/* 고정 카드 (2개) */}
+                  {pinnedCards.length > 0 && (
+                    <div className="grid grid-cols-2 gap-2 mb-3">
+                      {pinnedCards.map((post) => (
+                        <Link key={post.id} href={`/community/post/${post.id}`}>
+                          <div className="relative rounded-lg overflow-hidden h-24 bg-muted hover-elevate cursor-pointer">
+                            {post.coverImage ? (
+                              <img 
+                                src={post.coverImage} 
+                                alt={post.title}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
+                                <CategoryIcon className="w-8 h-8" style={{ color: `${primaryColor}50` }} />
                               </div>
+                            )}
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                            <div className="absolute bottom-1 left-2 right-2">
+                              <div className="flex items-center gap-1 mb-0.5">
+                                <Pin className="w-2.5 h-2.5 text-yellow-400" />
+                              </div>
+                              <p className="text-white text-xs font-medium line-clamp-1">{post.title}</p>
                             </div>
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                    
-                    {/* 일반 글 목록 (5개) */}
-                    {listPosts.length > 0 && (
-                      <div className="space-y-1">
-                        {listPosts.map((post) => (
-                          <Link key={post.id} href={`/community/post/${post.id}`}>
-                            <div 
-                              className="flex items-center justify-between py-1.5 hover-elevate cursor-pointer rounded px-1"
-                              data-testid={`link-community-post-${post.id}`}
-                            >
-                              <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 flex-1">
-                                {post.title}
-                              </span>
-                              <span className="text-xs text-muted-foreground ml-2 shrink-0 flex items-center gap-1">
-                                <Eye className="w-3 h-3" /> {post.viewCount}
-                              </span>
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                    
-                    {allPosts.length === 0 && (
-                      <p className="text-sm text-muted-foreground text-center py-4">
-                        아직 게시글이 없습니다
-                      </p>
-                    )}
-                  </Card>
-                );
-              })}
-            </div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                  
+                  {/* 일반 글 목록 */}
+                  {listPosts.length > 0 && (
+                    <div className="space-y-1">
+                      {listPosts.map((post) => (
+                        <Link key={post.id} href={`/community/post/${post.id}`}>
+                          <div 
+                            className="flex items-center justify-between py-1.5 hover-elevate cursor-pointer rounded px-1"
+                            data-testid={`link-community-post-${post.id}`}
+                          >
+                            <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 flex-1">
+                              {post.title}
+                            </span>
+                            <span className="text-xs text-muted-foreground ml-2 shrink-0 flex items-center gap-1">
+                              <Eye className="w-3 h-3" /> {post.viewCount}
+                            </span>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                  
+                  {allPosts.length === 0 && (
+                    <p className="text-sm text-muted-foreground text-center py-8">
+                      아직 게시글이 없습니다
+                    </p>
+                  )}
+                </Card>
+              );
+            })()}
           </div>
         )}
 
