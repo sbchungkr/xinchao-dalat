@@ -533,6 +533,46 @@ export default function Premium() {
               </div>
             )}
             
+            {/* 자유게시판 카테고리 탭 */}
+            <div className="mb-4">
+              <div className="flex items-center gap-2 mb-2">
+                <MessageSquare className="w-4 h-4" style={{ color: primaryColor }} />
+                <span className="text-sm font-semibold text-[#1A1A1A] dark:text-white">자유게시판</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5 max-h-[100px] overflow-x-auto overflow-y-hidden pb-1">
+                {Object.entries(communityLabels).map(([categoryId, categoryName]) => {
+                  const categoryIcons: Record<string, typeof MessageSquare> = {
+                    free: MessageSquare,
+                    travel: Palmtree,
+                    shopping: ShoppingBag,
+                    living: Store,
+                    recommend: Heart,
+                    sports: Dumbbell,
+                    health: HeartPulse,
+                    learning: GraduationCap,
+                    festival: PartyPopper,
+                    finance: Wallet,
+                    legal: Scale,
+                    realestate: Building,
+                    community: UsersRound,
+                    nightlife: Wine,
+                  };
+                  const Icon = categoryIcons[categoryId] || MessageSquare;
+                  return (
+                    <Link
+                      key={categoryId}
+                      href={`/community/${categoryId}`}
+                      className="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB] hover:opacity-80"
+                      data-testid={`tab-community-${categoryId}`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      {categoryName}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+            
             {/* 검색창 - 카테고리 탭 아래 */}
             <div className="mb-4">
               <div className="relative">
