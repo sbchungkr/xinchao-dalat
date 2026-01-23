@@ -567,6 +567,10 @@ export default function Places() {
   const [isSearching, setIsSearching] = useState(false);
   const [parsedSearchInfo, setParsedSearchInfo] = useState<string>("");
   const [cameFromSearchModal, setCameFromSearchModal] = useState(false);
+  
+  // Check if we're loading a specific place from URL
+  const urlPlaceId = new URLSearchParams(window.location.search).get('id') || new URLSearchParams(window.location.search).get('business');
+  const [isLoadingDirectPlace, setIsLoadingDirectPlace] = useState(!!urlPlaceId);
 
   // Fetch nearby businesses when in nearby mode
   const { data: nearbyData, isLoading: nearbyLoading, refetch: refetchNearby } = useQuery<{
@@ -1041,10 +1045,11 @@ export default function Places() {
           };
           
           setSelectedPlace(place);
-          window.history.replaceState({}, '', '/places');
+          setIsLoadingDirectPlace(false);
         }
       } catch (error) {
         console.error("Failed to fetch business:", error);
+        setIsLoadingDirectPlace(false);
       }
     };
     
@@ -1052,7 +1057,7 @@ export default function Places() {
       const foundPlace = places.find(p => p.id === placeId);
       if (foundPlace) {
         setSelectedPlace(foundPlace);
-        window.history.replaceState({}, '', '/places');
+        setIsLoadingDirectPlace(false);
       } else if (places.length > 0) {
         // If not found in current places, fetch directly from API
         fetchAndSetBusiness(placeId);
@@ -1061,10 +1066,12 @@ export default function Places() {
       const foundPlace = places.find(p => p.id === businessId);
       if (foundPlace) {
         setSelectedPlace(foundPlace);
-        window.history.replaceState({}, '', '/places');
+        setIsLoadingDirectPlace(false);
       } else if (places.length > 0) {
         fetchAndSetBusiness(businessId);
       }
+    } else {
+      setIsLoadingDirectPlace(false);
     }
   }, [places]);
 
@@ -1533,6 +1540,18 @@ export default function Places() {
   };
 
   const CategoryIcon = currentCategory ? CATEGORY_ICONS[currentCategory.icon] || Building2 : Building2;
+
+  // Show loading when navigating directly to a place via URL
+  if (isLoadingDirectPlace) {
+    return (
+      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin mx-auto mb-2" style={{ borderColor: primaryColor, borderTopColor: 'transparent' }} />
+          <p className="text-sm text-[#666666] dark:text-[#999999]">로딩 중...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
