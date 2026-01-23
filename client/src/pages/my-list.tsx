@@ -1149,7 +1149,7 @@ export default function MyList() {
                         if (item.id === 'itinerary') {
                           setLocation('/itinerary');
                         } else if (item.id === 'communication-cards') {
-                          setLocation('/premium?expand=communication-cards');
+                          setLocation('/communication-cards');
                         } else {
                           setLocation(`/premium?category=${item.id}`);
                         }

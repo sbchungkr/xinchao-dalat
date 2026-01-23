@@ -54,6 +54,7 @@ const CommunityPostDetail = lazy(() => import("@/pages/community-post-detail"));
 const CommunityWrite = lazy(() => import("@/pages/community-write"));
 const BusinessInquiry = lazy(() => import("@/pages/business-inquiry"));
 const Itinerary = lazy(() => import("@/pages/itinerary"));
+const CommunicationCards = lazy(() => import("@/pages/communication-cards"));
 const Login = lazy(() => import("@/pages/login"));
 const ResetPassword = lazy(() => import("@/pages/reset-password"));
 const Terms = lazy(() => import("@/pages/terms"));
@@ -108,6 +109,7 @@ function Routes() {
         <Route path="/community/post/:id" component={CommunityPostDetail} />
         <Route path="/business-inquiry" component={BusinessInquiry} />
         <Route path="/itinerary" component={Itinerary} />
+        <Route path="/communication-cards" component={CommunicationCards} />
         <Route path="/login" component={Login} />
         <Route path="/reset-password" component={ResetPassword} />
         <Route path="/terms" component={Terms} />

@@ -560,13 +560,8 @@ export default function Premium() {
                     
                     {/* 베트남어 소통카드 */}
                     {communicationCategory && (
-                      <button
-                        onClick={() => {
-                          setExpandedCommunication(!expandedCommunication);
-                          if (!communicationFilter && communicationCategory.cardCategories?.length > 0) {
-                            setCommunicationFilter(communicationCategory.cardCategories[0]);
-                          }
-                        }}
+                      <Link
+                        href="/communication-cards"
                         className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left border-0"
                         data-testid="card-communication"
                       >
@@ -576,111 +571,28 @@ export default function Premium() {
                             alt="베트남어 소통카드" 
                             className="w-full h-full object-cover"
                           />
-                          <button
+                          <div
                             onClick={(e) => {
                               e.stopPropagation();
+                              e.preventDefault();
                               toggleFavorite("communication-cards", "베트남어 소통카드", undefined);
                             }}
-                            className="absolute top-2 right-2 w-7 h-7 bg-black/40 rounded-full flex items-center justify-center border-0"
+                            className="absolute top-2 right-2 w-7 h-7 bg-black/40 rounded-full flex items-center justify-center border-0 cursor-pointer"
                             data-testid="button-favorite-communication"
                           >
                             <Heart 
                               className={`w-4 h-4 ${favorites.includes("communication-cards") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
                               strokeWidth={1.5}
                             />
-                          </button>
+                          </div>
                         </div>
                         <div className="p-2.5 flex items-center gap-2">
                           <MessageCircle className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                           <span className="text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-1">베트남어 소통카드</span>
                         </div>
-                      </button>
+                      </Link>
                     )}
                   </div>
-                  
-                  {/* 베트남어 소통카드 확장 내용 */}
-                  {expandedCommunication && communicationCategory && (
-                    <div className="bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden mb-3">
-                      <div className="px-4 py-3 border-b border-[#E0E0E0] dark:border-[#404244] flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <MessageCircle className="w-4 h-4" style={{ color: primaryColor }} />
-                          <span className="font-semibold text-sm">베트남어 소통카드</span>
-                        </div>
-                        <button onClick={() => setExpandedCommunication(false)} className="border-0 p-0.5">
-                          <X className="w-4 h-4 text-muted-foreground" />
-                        </button>
-                      </div>
-                      <div className="px-3 py-3 overflow-x-auto">
-                        <div className="flex gap-2 w-max">
-                          {(communicationCategory.cardCategories as string[] || []).map((cat: string) => {
-                            const cards = communicationCategory.cards?.[cat] || [];
-                            const isActive = communicationFilter === cat;
-                            const hasCards = cards.length > 0;
-                            return (
-                              <button
-                                key={cat}
-                                onClick={() => setCommunicationFilter(cat)}
-                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
-                                  isActive 
-                                    ? "text-white" 
-                                    : hasCards
-                                      ? "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
-                                      : "bg-[#F0F0F0] dark:bg-[#353739] text-[#AAAAAA] dark:text-[#666666]"
-                                }`}
-                                style={isActive ? { backgroundColor: primaryColor } : {}}
-                                data-testid={`filter-comm-${cat}`}
-                              >
-                                {cat}
-                                <span className={`text-xs ${isActive ? "text-white/80" : "text-[#999999]"}`}>
-                                  {cards.length}
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                      
-                      <div className="px-3 pb-3">
-                        {(() => {
-                          const cards = communicationCategory.cards?.[communicationFilter] || [];
-                          
-                          if (cards.length === 0) {
-                            return (
-                              <div className="text-center py-8 text-[#999999]">
-                                <MessageCircle className="w-10 h-10 mx-auto mb-2 opacity-50" />
-                                <p className="text-sm">준비중입니다</p>
-                              </div>
-                            );
-                          }
-                          
-                          return (
-                            <div className="grid grid-cols-2 gap-2">
-                              {cards.map((card: any, idx: number) => (
-                                <button
-                                  key={idx}
-                                  onClick={() => setSelectedCardImage({ cards, index: idx })}
-                                  className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl overflow-hidden text-left hover-elevate border-0"
-                                  data-testid={`comm-card-${card.korean}`}
-                                >
-                                  {card.image && communicationCardImages[card.image] ? (
-                                    <img
-                                      src={communicationCardImages[card.image]}
-                                      alt={card.korean}
-                                      className="w-full aspect-[3/4] object-cover"
-                                    />
-                                  ) : (
-                                    <div className="w-full aspect-[3/4] bg-[#E0E0E0] dark:bg-[#404244] flex items-center justify-center">
-                                      <MessageCircle className="w-8 h-8 text-[#999999]" />
-                                    </div>
-                                  )}
-                                </button>
-                              ))}
-                            </div>
-                          );
-                        })()}
-                      </div>
-                    </div>
-                  )}
                 </div>
               );
             })()}
