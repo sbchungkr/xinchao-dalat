@@ -505,6 +505,65 @@ export default function Premium() {
               유용한 정보
             </h2>
             
+            {/* 일정표 만들기 & 소통카드 카드 */}
+            {(() => {
+              const itineraryCategory = categoriesWithData?.find(cat => cat.id === "itinerary");
+              const communicationCategory = categoriesWithData?.find(cat => cat.id === "communication-cards");
+              
+              if (!itineraryCategory && !communicationCategory) return null;
+              
+              return (
+                <div className="grid grid-cols-2 gap-3 mb-4">
+                  {itineraryCategory && (
+                    <button
+                      onClick={() => {
+                        const element = document.getElementById(`category-${itineraryCategory.id}`);
+                        if (element) {
+                          element.scrollIntoView({ behavior: "smooth", block: "center" });
+                          if (!expandedCategories.includes(itineraryCategory.id)) {
+                            toggleCategory(itineraryCategory.id, itineraryCategory);
+                          }
+                        }
+                      }}
+                      className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm hover-elevate text-left"
+                      data-testid="card-itinerary"
+                    >
+                      <div className="h-20 flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
+                        <Calendar className="w-10 h-10" style={{ color: primaryColor }} />
+                      </div>
+                      <div className="p-3">
+                        <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-white line-clamp-1">나만의 일정표 만들기</h3>
+                        <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">여행 일정을 계획하세요</p>
+                      </div>
+                    </button>
+                  )}
+                  {communicationCategory && (
+                    <button
+                      onClick={() => {
+                        const element = document.getElementById(`category-${communicationCategory.id}`);
+                        if (element) {
+                          element.scrollIntoView({ behavior: "smooth", block: "center" });
+                          if (!expandedCategories.includes(communicationCategory.id)) {
+                            toggleCategory(communicationCategory.id, communicationCategory);
+                          }
+                        }
+                      }}
+                      className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm hover-elevate text-left"
+                      data-testid="card-communication"
+                    >
+                      <div className="h-20 flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
+                        <MessageCircle className="w-10 h-10" style={{ color: primaryColor }} />
+                      </div>
+                      <div className="p-3">
+                        <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-white line-clamp-1">한국어-베트남어 소통카드</h3>
+                        <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">간편한 의사소통</p>
+                      </div>
+                    </button>
+                  )}
+                </div>
+              );
+            })()}
+            
             {/* 커뮤니티 게시판 카테고리 탭 - 색상 구분 스타일 */}
             <div className="mb-1">
               <div className="flex flex-wrap gap-1.5">
