@@ -21,9 +21,9 @@ import {
   Users,
   Wine,
   Grid,
-  ChevronDown,
-  ChevronUp,
-  Calendar
+  ArrowLeft,
+  Save,
+  X
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -91,16 +91,18 @@ const categoryTabs = [
   { id: "nightlife", name: "유흥정보", icon: Wine },
 ];
 
+type ViewMode = "list" | "edit" | "create";
+
 export default function AdminPremiumContent() {
   const { toast } = useToast();
   const { primaryColor } = useTheme();
   const queryClient = useQueryClient();
+  
+  const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [activeTab, setActiveTab] = useState("all");
   const [search, setSearch] = useState("");
-  
-  const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [selectedGuide, setSelectedGuide] = useState<PremiumGuide | null>(null);
-  const [isCreating, setIsCreating] = useState(false);
+  
   const [formData, setFormData] = useState({
     categoryId: "",
     guideType: "monthly",
@@ -145,8 +147,7 @@ export default function AdminPremiumContent() {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/premium-guides"] });
       queryClient.invalidateQueries({ queryKey: ["/api/premium/guides"] });
       toast({ title: "정보가 추가되었습니다." });
-      setEditDialogOpen(false);
-      resetForm();
+      handleBackToList();
     },
     onError: () => {
       toast({ title: "추가 실패", variant: "destructive" });
@@ -168,8 +169,7 @@ export default function AdminPremiumContent() {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/premium-guides"] });
       queryClient.invalidateQueries({ queryKey: ["/api/premium/guides"] });
       toast({ title: "정보가 수정되었습니다." });
-      setEditDialogOpen(false);
-      resetForm();
+      handleBackToList();
     },
     onError: () => {
       toast({ title: "수정 실패", variant: "destructive" });
@@ -213,16 +213,20 @@ export default function AdminPremiumContent() {
       isPremiumOnly: false,
     });
     setSelectedGuide(null);
-    setIsCreating(false);
+  };
+
+  const handleBackToList = () => {
+    resetForm();
+    setViewMode("list");
   };
 
   const handleCreate = () => {
-    setIsCreating(true);
-    setFormData({
-      ...formData,
+    resetForm();
+    setFormData(prev => ({
+      ...prev,
       categoryId: activeTab === "all" ? "" : activeTab,
-    });
-    setEditDialogOpen(true);
+    }));
+    setViewMode("create");
   };
 
   const handleEdit = (guide: PremiumGuide) => {
@@ -241,8 +245,7 @@ export default function AdminPremiumContent() {
       isActive: guide.isActive,
       isPremiumOnly: guide.isPremiumOnly,
     });
-    setIsCreating(false);
-    setEditDialogOpen(true);
+    setViewMode("edit");
   };
 
   const handleSave = () => {
@@ -250,7 +253,7 @@ export default function AdminPremiumContent() {
       toast({ title: "제목을 입력해주세요.", variant: "destructive" });
       return;
     }
-    if (isCreating) {
+    if (viewMode === "create") {
       createMutation.mutate(formData);
     } else if (selectedGuide) {
       updateMutation.mutate({ id: selectedGuide.id, data: formData });
@@ -283,6 +286,215 @@ export default function AdminPremiumContent() {
     return category?.name || categoryId;
   };
 
+  if (viewMode === "edit" || viewMode === "create") {
+    return (
+      <AdminLayout>
+        <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleBackToList}
+                className="border-0"
+                data-testid="button-back"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </Button>
+              <div>
+                <h1 className="text-2xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-page-title">
+                  {viewMode === "create" ? "새 정보 추가" : "정보 수정"}
+                </h1>
+                <p className="text-muted-foreground">
+                  {viewMode === "create" ? "새로운 프리미엄 정보를 추가합니다." : "기존 정보를 수정합니다."}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                onClick={handleBackToList}
+                className="border-0"
+                data-testid="button-cancel"
+              >
+                <X className="w-4 h-4 mr-2" />
+                취소
+              </Button>
+              <Button
+                onClick={handleSave}
+                disabled={createMutation.isPending || updateMutation.isPending}
+                className="border-0"
+                style={{ backgroundColor: primaryColor }}
+                data-testid="button-save"
+              >
+                <Save className="w-4 h-4 mr-2" />
+                {createMutation.isPending || updateMutation.isPending ? "저장중..." : "저장"}
+              </Button>
+            </div>
+          </div>
+
+          <Card className="p-6">
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <Label className="text-sm font-medium">카테고리</Label>
+                  <Select
+                    value={formData.categoryId || ""}
+                    onValueChange={(value) => setFormData({ ...formData, categoryId: value })}
+                  >
+                    <SelectTrigger data-testid="select-category">
+                      <SelectValue placeholder="카테고리 선택" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {categoryTabs.filter(t => t.id !== "all").map((tab) => (
+                        <SelectItem key={tab.id} value={tab.id}>
+                          {tab.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-sm font-medium">정렬 순서</Label>
+                  <Input
+                    type="number"
+                    value={formData.order}
+                    onChange={(e) => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })}
+                    data-testid="input-order"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label className="text-sm font-medium">제목 *</Label>
+                <Input
+                  value={formData.title}
+                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                  placeholder="제목을 입력하세요"
+                  className="text-lg"
+                  data-testid="input-title"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label className="text-sm font-medium">부제목</Label>
+                <Input
+                  value={formData.subtitle}
+                  onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })}
+                  placeholder="부제목을 입력하세요 (선택)"
+                  data-testid="input-subtitle"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label className="text-sm font-medium">요약</Label>
+                <Textarea
+                  value={formData.summary}
+                  onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
+                  placeholder="간단한 요약을 입력하세요"
+                  rows={3}
+                  data-testid="input-summary"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label className="text-sm font-medium">내용</Label>
+                <Textarea
+                  value={formData.content}
+                  onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+                  placeholder="상세 내용을 입력하세요"
+                  rows={12}
+                  className="min-h-[300px]"
+                  data-testid="input-content"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label className="text-sm font-medium">커버 이미지 URL</Label>
+                <Input
+                  value={formData.coverImage}
+                  onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
+                  placeholder="이미지 URL을 입력하세요"
+                  data-testid="input-cover-image"
+                />
+                {formData.coverImage && (
+                  <div className="mt-2">
+                    <img 
+                      src={formData.coverImage} 
+                      alt="미리보기" 
+                      className="max-w-full h-48 object-cover rounded-lg"
+                      onError={(e) => (e.currentTarget.style.display = 'none')}
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <Label className="text-sm font-medium">소요 시간</Label>
+                  <Input
+                    value={formData.duration}
+                    onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
+                    placeholder="예: 2시간"
+                    data-testid="input-duration"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-sm font-medium">난이도</Label>
+                  <Input
+                    value={formData.difficulty}
+                    onChange={(e) => setFormData({ ...formData, difficulty: e.target.value })}
+                    placeholder="예: 쉬움, 보통, 어려움"
+                    data-testid="input-difficulty"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-6 pt-4 border-t">
+                <div className="flex items-center gap-3">
+                  <Switch
+                    checked={formData.isActive}
+                    onCheckedChange={(checked) => setFormData({ ...formData, isActive: checked })}
+                    data-testid="switch-active"
+                  />
+                  <Label className="text-sm font-medium">활성화</Label>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Switch
+                    checked={formData.isPremiumOnly}
+                    onCheckedChange={(checked) => setFormData({ ...formData, isPremiumOnly: checked })}
+                    data-testid="switch-premium"
+                  />
+                  <Label className="text-sm font-medium">프리미엄 전용</Label>
+                </div>
+              </div>
+            </div>
+          </Card>
+
+          <div className="flex justify-end gap-2">
+            <Button
+              variant="outline"
+              onClick={handleBackToList}
+              className="border-0"
+              data-testid="button-cancel-bottom"
+            >
+              취소
+            </Button>
+            <Button
+              onClick={handleSave}
+              disabled={createMutation.isPending || updateMutation.isPending}
+              className="border-0"
+              style={{ backgroundColor: primaryColor }}
+              data-testid="button-save-bottom"
+            >
+              {createMutation.isPending || updateMutation.isPending ? "저장중..." : "저장"}
+            </Button>
+          </div>
+        </div>
+      </AdminLayout>
+    );
+  }
+
   return (
     <AdminLayout>
       <div className="space-y-6">
@@ -304,7 +516,6 @@ export default function AdminPremiumContent() {
           </Button>
         </div>
 
-        {/* 카테고리 탭 */}
         <div className="overflow-x-auto">
           <div className="flex flex-wrap gap-1.5 max-h-[80px] overflow-y-hidden pb-2">
             {categoryTabs.map((tab) => {
@@ -334,7 +545,6 @@ export default function AdminPremiumContent() {
           </div>
         </div>
 
-        {/* 검색 */}
         <div className="relative">
           <Input
             type="text"
@@ -347,7 +557,6 @@ export default function AdminPremiumContent() {
           <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         </div>
 
-        {/* 게시판 목록 */}
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
@@ -377,7 +586,12 @@ export default function AdminPremiumContent() {
                   </tr>
                 ) : (
                   filteredGuides.map((guide, index) => (
-                    <tr key={guide.id} className="hover:bg-muted/30 transition-colors" data-testid={`row-guide-${guide.id}`}>
+                    <tr 
+                      key={guide.id} 
+                      className="hover:bg-muted/30 transition-colors cursor-pointer" 
+                      onClick={() => handleEdit(guide)}
+                      data-testid={`row-guide-${guide.id}`}
+                    >
                       <td className="px-4 py-3 text-sm text-muted-foreground">
                         {filteredGuides.length - index}
                       </td>
@@ -421,12 +635,15 @@ export default function AdminPremiumContent() {
                       <td className="px-4 py-3 text-center text-sm text-muted-foreground">
                         {guide.createdAt ? new Date(guide.createdAt).toLocaleDateString("ko-KR") : "-"}
                       </td>
-                      <td className="px-4 py-3 text-center">
+                      <td className="px-4 py-3 text-center" onClick={(e) => e.stopPropagation()}>
                         <div className="flex items-center justify-center gap-1">
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => handleEdit(guide)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleEdit(guide);
+                            }}
                             data-testid={`button-edit-${guide.id}`}
                           >
                             <Pencil className="w-4 h-4" />
@@ -434,7 +651,10 @@ export default function AdminPremiumContent() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => handleDelete(guide)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleDelete(guide);
+                            }}
                             className="text-destructive hover:text-destructive"
                             data-testid={`button-delete-${guide.id}`}
                           >
@@ -450,162 +670,19 @@ export default function AdminPremiumContent() {
           </div>
         </Card>
 
-        {/* 편집/생성 다이얼로그 */}
-        <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-            <DialogHeader>
-              <DialogTitle>{isCreating ? "새 정보 추가" : "정보 수정"}</DialogTitle>
-              <DialogDescription>
-                {isCreating ? "새로운 프리미엄 정보를 추가합니다." : "기존 정보를 수정합니다."}
-              </DialogDescription>
-            </DialogHeader>
-            <div className="space-y-4 py-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>카테고리</Label>
-                  <Select
-                    value={formData.categoryId || ""}
-                    onValueChange={(value) => setFormData({ ...formData, categoryId: value })}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="카테고리 선택" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {categoryTabs.filter(t => t.id !== "all").map((tab) => (
-                        <SelectItem key={tab.id} value={tab.id}>
-                          {tab.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-2">
-                  <Label>정렬 순서</Label>
-                  <Input
-                    type="number"
-                    value={formData.order}
-                    onChange={(e) => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })}
-                    data-testid="input-order"
-                  />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label>제목 *</Label>
-                <Input
-                  value={formData.title}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  placeholder="제목을 입력하세요"
-                  data-testid="input-title"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label>부제목</Label>
-                <Input
-                  value={formData.subtitle}
-                  onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })}
-                  placeholder="부제목을 입력하세요 (선택)"
-                  data-testid="input-subtitle"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label>요약</Label>
-                <Textarea
-                  value={formData.summary}
-                  onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
-                  placeholder="간단한 요약을 입력하세요"
-                  rows={2}
-                  data-testid="input-summary"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label>내용</Label>
-                <Textarea
-                  value={formData.content}
-                  onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                  placeholder="상세 내용을 입력하세요"
-                  rows={6}
-                  data-testid="input-content"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label>커버 이미지 URL</Label>
-                <Input
-                  value={formData.coverImage}
-                  onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
-                  placeholder="이미지 URL을 입력하세요"
-                  data-testid="input-cover-image"
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>소요 시간</Label>
-                  <Input
-                    value={formData.duration}
-                    onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
-                    placeholder="예: 2시간"
-                    data-testid="input-duration"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label>난이도</Label>
-                  <Input
-                    value={formData.difficulty}
-                    onChange={(e) => setFormData({ ...formData, difficulty: e.target.value })}
-                    placeholder="예: 쉬움, 보통, 어려움"
-                    data-testid="input-difficulty"
-                  />
-                </div>
-              </div>
-              <div className="flex items-center gap-6">
-                <div className="flex items-center gap-2">
-                  <Switch
-                    checked={formData.isActive}
-                    onCheckedChange={(checked) => setFormData({ ...formData, isActive: checked })}
-                    data-testid="switch-active"
-                  />
-                  <Label>활성화</Label>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Switch
-                    checked={formData.isPremiumOnly}
-                    onCheckedChange={(checked) => setFormData({ ...formData, isPremiumOnly: checked })}
-                    data-testid="switch-premium"
-                  />
-                  <Label>프리미엄 전용</Label>
-                </div>
-              </div>
-            </div>
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setEditDialogOpen(false)} className="border-0">
-                취소
-              </Button>
-              <Button 
-                onClick={handleSave}
-                disabled={createMutation.isPending || updateMutation.isPending}
-                className="border-0"
-                style={{ backgroundColor: primaryColor }}
-                data-testid="button-save"
-              >
-                {createMutation.isPending || updateMutation.isPending ? "저장중..." : "저장"}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-
-        {/* 삭제 확인 다이얼로그 */}
         <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>정보 삭제</DialogTitle>
+              <DialogTitle>삭제 확인</DialogTitle>
               <DialogDescription>
-                "{deleteTarget?.title}"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.
+                "{deleteTarget?.title}" 정보를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
               <Button variant="outline" onClick={() => setDeleteDialogOpen(false)} className="border-0">
                 취소
               </Button>
-              <Button 
+              <Button
                 variant="destructive"
                 onClick={confirmDelete}
                 disabled={deleteMutation.isPending}
