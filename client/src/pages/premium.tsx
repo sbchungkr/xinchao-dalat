@@ -500,11 +500,14 @@ export default function Premium() {
         {communitySummary && (
           <div className="mb-6 -mt-3">
             {/* 유용한 정보 타이틀 */}
-            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3">유용한 정보</h2>
+            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
+              <BookOpen className="w-5 h-5" style={{ color: primaryColor }} />
+              유용한 정보
+            </h2>
             
-            {/* 커뮤니티 게시판 카테고리 탭 - 밑줄 스타일 */}
-            <div className="mb-4 border-b border-[#E0E0E0] dark:border-[#404244]">
-              <div className="flex overflow-x-auto gap-0 pb-0 scrollbar-hide">
+            {/* 커뮤니티 게시판 카테고리 탭 - 버튼 스타일, 2줄까지 표시 후 스크롤 */}
+            <div className="mb-4">
+              <div className="flex flex-wrap gap-1.5 max-h-[72px] overflow-x-auto overflow-y-hidden pb-1">
                 {[{ id: "all", name: "전체" }, ...Object.entries(communityLabels).map(([id, name]) => ({ id, name }))].map((category) => {
                   const categoryIcons: Record<string, typeof MessageSquare> = {
                     all: Crown,
@@ -529,14 +532,15 @@ export default function Premium() {
                     <button
                       key={category.id}
                       onClick={() => setSelectedCommunityTab(category.id)}
-                      className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors border-0 border-b-2 -mb-[1px] ${
+                      className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
                         isSelected 
-                          ? "border-b-[#8B5CF6] text-[#8B5CF6]" 
-                          : "border-b-transparent text-[#666666] dark:text-[#BBBBBB] hover:text-[#1A1A1A] dark:hover:text-white"
+                          ? "text-white" 
+                          : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
                       }`}
+                      style={isSelected ? { backgroundColor: primaryColor } : {}}
                       data-testid={`tab-community-${category.id}`}
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className="w-3.5 h-3.5" />
                       {category.name}
                     </button>
                   );
@@ -598,22 +602,44 @@ export default function Premium() {
                                 </Button>
                               </Link>
                             </div>
-                            <div className="space-y-1">
+                            <div className="space-y-1.5">
                               {catPosts.map((post) => (
                                 <Link key={post.id} href={`/community/post/${post.id}`}>
                                   <div 
-                                    className="flex items-center justify-between py-1.5 hover-elevate cursor-pointer rounded px-1"
+                                    className="flex items-center gap-2 py-1.5 hover-elevate cursor-pointer rounded px-1"
                                     data-testid={`link-community-post-${post.id}`}
                                   >
-                                    <div className="flex items-center gap-1.5 flex-1 min-w-0">
-                                      {post.isPinned && <Pin className="w-3 h-3 text-yellow-500 shrink-0" />}
-                                      <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
-                                        {post.title}
+                                    {/* 게시글 이미지 썸네일 */}
+                                    <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
+                                      {post.coverImage ? (
+                                        <img 
+                                          src={post.coverImage} 
+                                          alt={post.title}
+                                          className="w-full h-full object-cover"
+                                        />
+                                      ) : (
+                                        <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
+                                          <MessageSquare className="w-4 h-4" style={{ color: `${primaryColor}60` }} />
+                                        </div>
+                                      )}
+                                    </div>
+                                    {/* 제목 */}
+                                    <div className="flex-1 min-w-0">
+                                      <div className="flex items-center gap-1">
+                                        {post.isPinned && <Pin className="w-3 h-3 text-yellow-500 shrink-0" />}
+                                        <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 font-medium">
+                                          {post.title}
+                                        </span>
+                                      </div>
+                                      {/* 날짜 */}
+                                      <span className="text-[10px] text-muted-foreground">
+                                        {new Date(post.createdAt).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })}
                                       </span>
                                     </div>
-                                    <span className="text-xs text-muted-foreground ml-2 shrink-0 flex items-center gap-1">
-                                      <Eye className="w-3 h-3" /> {post.viewCount}
-                                    </span>
+                                    {/* 조회수 배지 */}
+                                    <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">
+                                      <Eye className="w-2.5 h-2.5 mr-0.5" /> {post.viewCount}
+                                    </Badge>
                                   </div>
                                 </Link>
                               ))}
@@ -688,19 +714,41 @@ export default function Premium() {
                   
                   {/* 일반 글 목록 */}
                   {listPosts.length > 0 && (
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       {listPosts.map((post) => (
                         <Link key={post.id} href={`/community/post/${post.id}`}>
                           <div 
-                            className="flex items-center justify-between py-1.5 hover-elevate cursor-pointer rounded px-1"
+                            className="flex items-center gap-2 py-1.5 hover-elevate cursor-pointer rounded px-1"
                             data-testid={`link-community-post-${post.id}`}
                           >
-                            <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 flex-1">
-                              {post.title}
-                            </span>
-                            <span className="text-xs text-muted-foreground ml-2 shrink-0 flex items-center gap-1">
-                              <Eye className="w-3 h-3" /> {post.viewCount}
-                            </span>
+                            {/* 게시글 이미지 썸네일 */}
+                            <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
+                              {post.coverImage ? (
+                                <img 
+                                  src={post.coverImage} 
+                                  alt={post.title}
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
+                                  <CategoryIcon className="w-4 h-4" style={{ color: `${primaryColor}60` }} />
+                                </div>
+                              )}
+                            </div>
+                            {/* 제목 */}
+                            <div className="flex-1 min-w-0">
+                              <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 font-medium">
+                                {post.title}
+                              </span>
+                              {/* 날짜 */}
+                              <span className="text-[10px] text-muted-foreground block">
+                                {new Date(post.createdAt).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })}
+                              </span>
+                            </div>
+                            {/* 조회수 배지 */}
+                            <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">
+                              <Eye className="w-2.5 h-2.5 mr-0.5" /> {post.viewCount}
+                            </Badge>
                           </div>
                         </Link>
                       ))}
