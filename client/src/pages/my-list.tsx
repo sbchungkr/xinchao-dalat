@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save, AlertTriangle, Plane, Upload, Loader2, ImageIcon } from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
+import itineraryCardImage from "@assets/여행일정표_1769176122980.jpg";
+import communicationCardImage from "@assets/소통카드_1769176138073.jpg";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -1101,7 +1103,11 @@ export default function MyList() {
                   const renderItemCard = (item: SavedItem) => {
                     let imageUrl = item.image;
                     
-                    if (item.type === 'exchange' && EXCHANGE_IMAGES[item.id]) {
+                    if (item.type === 'premium' && item.id === 'itinerary') {
+                      imageUrl = itineraryCardImage;
+                    } else if (item.type === 'premium' && item.id === 'communication-cards') {
+                      imageUrl = communicationCardImage;
+                    } else if (item.type === 'exchange' && EXCHANGE_IMAGES[item.id]) {
                       imageUrl = EXCHANGE_IMAGES[item.id];
                     } else if (item.type === 'emergency' && EMERGENCY_IMAGES[item.id]) {
                       imageUrl = EMERGENCY_IMAGES[item.id];
@@ -1140,7 +1146,13 @@ export default function MyList() {
                       } else if (item.type === 'tip') {
                         setLocation(`/travel-tips?section=${item.id}`);
                       } else if (item.type === 'premium') {
-                        setLocation(`/premium?category=${item.id}`);
+                        if (item.id === 'itinerary') {
+                          setLocation('/itinerary');
+                        } else if (item.id === 'communication-cards') {
+                          setLocation('/premium?expand=communication-cards');
+                        } else {
+                          setLocation(`/premium?category=${item.id}`);
+                        }
                       } else if (item.type === 'emergency') {
                         setLocation(`/emergency?section=${item.id}`);
                       } else if (item.type === 'airport') {

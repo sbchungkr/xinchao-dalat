@@ -522,38 +522,40 @@ export default function Premium() {
                 <div className="mb-4">
                   {/* 2열 그리드 카드 */}
                   <div className="grid grid-cols-2 gap-3 mb-3">
-                    {/* 나만의 일정표 만들기 */}
+                    {/* 나만의 여행 일정표 */}
                     {itineraryCategory && (
-                      <button
-                        onClick={() => setExpandedItinerary(!expandedItinerary)}
-                        className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left border-0"
-                        data-testid="card-itinerary"
-                      >
-                        <div className="relative aspect-[16/10]">
-                          <img 
-                            src={itineraryCardImage} 
-                            alt="나만의 일정표 만들기" 
-                            className="w-full h-full object-cover"
-                          />
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              toggleFavorite("itinerary", "나만의 일정표 만들기", undefined);
-                            }}
-                            className="absolute top-2 right-2 w-7 h-7 bg-black/40 rounded-full flex items-center justify-center border-0"
-                            data-testid="button-favorite-itinerary"
-                          >
-                            <Heart 
-                              className={`w-4 h-4 ${favorites.includes("itinerary") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
-                              strokeWidth={1.5}
+                      <Link href="/itinerary">
+                        <div
+                          className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left cursor-pointer"
+                          data-testid="card-itinerary"
+                        >
+                          <div className="relative aspect-[16/10]">
+                            <img 
+                              src={itineraryCardImage} 
+                              alt="나만의 여행 일정표" 
+                              className="w-full h-full object-cover"
                             />
-                          </button>
+                            <button
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                toggleFavorite("itinerary", "나만의 여행 일정표", undefined);
+                              }}
+                              className="absolute top-2 right-2 w-7 h-7 bg-black/40 rounded-full flex items-center justify-center border-0"
+                              data-testid="button-favorite-itinerary"
+                            >
+                              <Heart 
+                                className={`w-4 h-4 ${favorites.includes("itinerary") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
+                                strokeWidth={1.5}
+                              />
+                            </button>
+                          </div>
+                          <div className="p-2.5 flex items-center gap-2">
+                            <Calendar className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                            <span className="text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-1">나만의 여행 일정표</span>
+                          </div>
                         </div>
-                        <div className="p-2.5 flex items-center gap-2">
-                          <Calendar className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-                          <span className="text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-1">나만의 일정표 만들기</span>
-                        </div>
-                      </button>
+                      </Link>
                     )}
                     
                     {/* 베트남어 소통카드 */}
@@ -595,31 +597,6 @@ export default function Premium() {
                       </button>
                     )}
                   </div>
-                  
-                  {/* 나만의 일정표 확장 내용 */}
-                  {expandedItinerary && itineraryCategory && itineraryCategory.items && itineraryCategory.items.length > 0 && (
-                    <div className="bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden mb-3">
-                      <div className="px-4 py-3 border-b border-[#E0E0E0] dark:border-[#404244] flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <Calendar className="w-4 h-4" style={{ color: primaryColor }} />
-                          <span className="font-semibold text-sm">나만의 일정표 만들기</span>
-                        </div>
-                        <button onClick={() => setExpandedItinerary(false)} className="border-0 p-0.5">
-                          <X className="w-4 h-4 text-muted-foreground" />
-                        </button>
-                      </div>
-                      <div className="px-4 pb-3">
-                        {itineraryCategory.items.map((item: any, idx: number) => (
-                          <div key={idx} className="py-3 border-b border-[#E0E0E0] dark:border-[#404244] last:border-b-0">
-                            <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.title}</p>
-                            {item.content && (
-                              <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mt-1 whitespace-pre-line">{item.content}</p>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
                   
                   {/* 베트남어 소통카드 확장 내용 */}
                   {expandedCommunication && communicationCategory && (
