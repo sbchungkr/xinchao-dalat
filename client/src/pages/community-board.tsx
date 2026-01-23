@@ -120,6 +120,7 @@ export default function CommunityBoard() {
       <PageHeader 
         title={categoryLabel}
         showBack
+        onBack={() => navigate("/premium")}
       />
       
       <main className="container mx-auto px-4 py-4 max-w-4xl">

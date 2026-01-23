@@ -179,7 +179,7 @@ export default function CommunityWrite() {
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-[#F7F7F7] dark:bg-[#1A1A1A]">
-        <PageHeader title="글쓰기" showBack />
+        <PageHeader title="글쓰기" showBack onBack={() => navigate("/login")} />
         <main className="container mx-auto px-4 py-8 text-center">
           <p className="text-muted-foreground mb-4">로그인이 필요합니다</p>
           <Button onClick={() => navigate("/login")}>로그인</Button>
@@ -193,6 +193,7 @@ export default function CommunityWrite() {
       <PageHeader 
         title={isEditMode ? "글 수정" : `${categoryLabel} 글쓰기`}
         showBack
+        onBack={() => navigate(`/community/${category}`)}
       />
       
       <main className="container mx-auto px-4 py-4 max-w-4xl">

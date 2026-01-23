@@ -128,7 +128,7 @@ export default function CommunityPostDetail() {
   if (!post) {
     return (
       <div className="min-h-screen bg-[#F7F7F7] dark:bg-[#1A1A1A]">
-        <PageHeader title="게시글" showBack />
+        <PageHeader title="게시글" showBack onBack={() => navigate("/premium")} />
         <main className="container mx-auto px-4 py-8 text-center">
           <MessageSquare className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
           <p className="text-muted-foreground">게시글을 찾을 수 없습니다</p>
@@ -145,6 +145,7 @@ export default function CommunityPostDetail() {
       <PageHeader 
         title={categoryLabel}
         showBack
+        onBack={() => navigate(`/community/${post.category}`)}
       />
       
       <main className="container mx-auto px-4 py-4 max-w-4xl">
@@ -217,7 +218,12 @@ export default function CommunityPostDetail() {
           {post.content && (
             <div 
               className="prose prose-sm dark:prose-invert max-w-none"
-              dangerouslySetInnerHTML={{ __html: post.content }}
+              dangerouslySetInnerHTML={{ 
+                __html: post.content
+                  .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+                  .replace(/on\w+="[^"]*"/gi, '')
+                  .replace(/javascript:/gi, '')
+              }}
             />
           )}
 
