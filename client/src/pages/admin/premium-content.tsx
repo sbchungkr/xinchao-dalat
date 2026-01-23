@@ -119,14 +119,16 @@ export default function AdminPremiumContent() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<{ id: string; title: string } | null>(null);
 
-  const { data: guides, isLoading } = useQuery<PremiumGuide[]>({
+  const { data: guidesData, isLoading } = useQuery<{ guides: PremiumGuide[]; total: number }>({
     queryKey: ["/api/admin/premium-guides"],
     queryFn: async () => {
-      const response = await fetch("/api/admin/premium-guides", { credentials: "include" });
-      if (!response.ok) return [];
+      const response = await fetch("/api/admin/premium-guides?limit=1000", { credentials: "include" });
+      if (!response.ok) return { guides: [], total: 0 };
       return response.json();
     },
   });
+  
+  const guides = guidesData?.guides || [];
 
   const createMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
@@ -266,14 +268,14 @@ export default function AdminPremiumContent() {
     }
   };
 
-  const filteredGuides = guides?.filter((guide) => {
+  const filteredGuides = guides.filter((guide) => {
     const matchesCategory = activeTab === "all" || guide.categoryId === activeTab;
     const matchesSearch = !search || 
       guide.title?.toLowerCase().includes(search.toLowerCase()) ||
       guide.subtitle?.toLowerCase().includes(search.toLowerCase()) ||
       guide.content?.toLowerCase().includes(search.toLowerCase());
     return matchesCategory && matchesSearch;
-  }) || [];
+  });
 
   const getCategoryName = (categoryId: string | null) => {
     if (!categoryId) return "미분류";
