@@ -84,7 +84,7 @@ interface NewsArticle {
 }
 
 const guideTypeInfo: Record<string, { label: string; icon: typeof BookOpen; color: string }> = {
-  monthly: { label: "월간 다낭", icon: Calendar, color: "#8B5CF6" },
+  monthly: { label: "유용한 정보", icon: Calendar, color: "#8B5CF6" },
   travel_course: { label: "여행 코스", icon: BookOpen, color: "#3B82F6" },
   drive_route: { label: "드라이브 루트", icon: Car, color: "#10B981" },
   living_guide: { label: "생활 가이드", icon: Home, color: "#F59E0B" },
@@ -645,39 +645,6 @@ export default function PremiumGuideDetail() {
           </Button>
         </div>
 
-        {isAdmin && (
-          <div className="absolute top-4 right-4 flex gap-2">
-            <Button 
-              variant="ghost" 
-              className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white"
-              onClick={startEditing}
-              data-testid="button-edit"
-            >
-              <Pencil className="w-4 h-4" />
-            </Button>
-            <Button 
-              variant="ghost" 
-              className="bg-red-500/80 backdrop-blur-sm hover:bg-red-600 text-white"
-              onClick={() => setDeleteDialogOpen(true)}
-              data-testid="button-delete"
-            >
-              <Trash2 className="w-4 h-4" />
-            </Button>
-          </div>
-        )}
-
-        <div className="absolute bottom-4 left-4 right-4">
-          <Badge style={{ backgroundColor: typeInfo.color }} className="text-white mb-2">
-            <TypeIcon className="w-3 h-3 mr-1" />
-            {typeInfo.label}
-          </Badge>
-          {guide.isPremiumOnly && (
-            <Badge className="ml-2 bg-yellow-500 text-white">
-              <Crown className="w-3 h-3 mr-1" />
-              Premium
-            </Badge>
-          )}
-        </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
@@ -790,64 +757,6 @@ export default function PremiumGuideDetail() {
           </div>
         )}
 
-        {/* Vietnam News Section */}
-        <Card className="p-4">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-semibold flex items-center gap-2">
-              <Newspaper className="w-4 h-4 text-red-500" />
-              오늘의 베트남 뉴스
-            </h3>
-            {isAdmin && (
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => refreshNewsMutation.mutate()}
-                disabled={refreshNewsMutation.isPending}
-                className="h-8 w-8"
-                data-testid="button-refresh-news"
-              >
-                <RefreshCw className={`w-4 h-4 ${refreshNewsMutation.isPending ? 'animate-spin' : ''}`} />
-              </Button>
-            )}
-          </div>
-          
-          {newsLoading ? (
-            <div className="flex items-center justify-center py-8">
-              <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-            </div>
-          ) : newsArticles.length > 0 ? (
-            <div className="space-y-3">
-              {newsArticles.map((article) => (
-                <a
-                  key={article.id}
-                  href={article.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-3 p-2 rounded-lg hover-elevate transition-colors group"
-                  data-testid={`news-article-${article.rank}`}
-                >
-                  <span className="w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
-                    {article.rank}
-                  </span>
-                  <span className="flex-1 text-sm leading-relaxed group-hover:text-primary transition-colors">
-                    {article.title}
-                  </span>
-                  <ExternalLink className="w-4 h-4 text-muted-foreground flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </a>
-              ))}
-            </div>
-          ) : (
-            <p className="text-center text-muted-foreground py-4 text-sm">
-              뉴스를 불러오는 중입니다...
-            </p>
-          )}
-          
-          <div className="mt-4 pt-3 border-t border-border">
-            <p className="text-xs text-muted-foreground text-center">
-              출처: insidevina.com · 매일 오전 6시 자동 업데이트
-            </p>
-          </div>
-        </Card>
       </div>
 
       {selectedImage && (
