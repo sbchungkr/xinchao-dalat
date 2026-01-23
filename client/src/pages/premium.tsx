@@ -517,193 +517,185 @@ export default function Premium() {
               if (!itineraryCategory && !communicationCategory) return null;
               
               return (
-                <div className="space-y-2 mb-4">
-                  {/* 나만의 일정표 만들기 */}
-                  {itineraryCategory && (
-                    <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
-                      <div className="flex items-center gap-3 px-4 py-3">
-                        <button
-                          onClick={() => setExpandedItinerary(!expandedItinerary)}
-                          className="flex items-center gap-3 flex-1 text-left border-0"
-                          data-testid="card-itinerary"
-                        >
-                          <div 
-                            className="w-10 h-10 rounded-xl flex items-center justify-center"
-                            style={{ backgroundColor: "#8B5CF615" }}
+                <div className="mb-4">
+                  {/* 2열 그리드 카드 */}
+                  <div className="grid grid-cols-2 gap-3 mb-3">
+                    {/* 나만의 일정표 만들기 */}
+                    {itineraryCategory && (
+                      <button
+                        onClick={() => setExpandedItinerary(!expandedItinerary)}
+                        className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left border-0"
+                        data-testid="card-itinerary"
+                      >
+                        <div className="relative aspect-[4/3] bg-gradient-to-br from-purple-100 to-blue-100 dark:from-purple-900/30 dark:to-blue-900/30">
+                          <div className="absolute inset-0 flex items-center justify-center">
+                            <Calendar className="w-12 h-12" style={{ color: primaryColor, opacity: 0.6 }} />
+                          </div>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleFavorite("itinerary", "나만의 일정표 만들기", undefined);
+                            }}
+                            className="absolute bottom-2 right-2 w-8 h-8 bg-white/80 dark:bg-black/50 rounded-full flex items-center justify-center border-0"
+                            data-testid="button-favorite-itinerary"
                           >
-                            <Calendar className="w-5 h-5" style={{ color: "#8B5CF6" }} />
+                            <Heart 
+                              className={`w-4 h-4 ${favorites.includes("itinerary") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
+                              strokeWidth={1.5}
+                            />
+                          </button>
+                        </div>
+                        <div className="p-2.5 flex items-center gap-2">
+                          <Calendar className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                          <span className="text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-1">나만의 일정표 만들기</span>
+                        </div>
+                      </button>
+                    )}
+                    
+                    {/* 한국어-베트남어 소통카드 */}
+                    {communicationCategory && (
+                      <button
+                        onClick={() => {
+                          setExpandedCommunication(!expandedCommunication);
+                          if (!communicationFilter && communicationCategory.cardCategories?.length > 0) {
+                            setCommunicationFilter(communicationCategory.cardCategories[0]);
+                          }
+                        }}
+                        className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left border-0"
+                        data-testid="card-communication"
+                      >
+                        <div className="relative aspect-[4/3] bg-gradient-to-br from-green-100 to-teal-100 dark:from-green-900/30 dark:to-teal-900/30">
+                          <div className="absolute inset-0 flex items-center justify-center">
+                            <MessageCircle className="w-12 h-12" style={{ color: primaryColor, opacity: 0.6 }} />
                           </div>
-                          <div className="flex-1">
-                            <h3 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                              나만의 일정표 만들기
-                            </h3>
-                          </div>
-                        </button>
-                        <button
-                          onClick={() => toggleFavorite("itinerary", "나만의 일정표 만들기", undefined)}
-                          className="p-0.5 border-0"
-                          data-testid="button-favorite-itinerary"
-                        >
-                          <Heart 
-                            className={`w-4 h-4 ${favorites.includes("itinerary") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
-                            strokeWidth={1.5}
-                          />
-                        </button>
-                        <button
-                          onClick={() => setExpandedItinerary(!expandedItinerary)}
-                          className="p-0.5 border-0"
-                          data-testid="button-chevron-itinerary"
-                        >
-                          {expandedItinerary ? (
-                            <ChevronUp className="w-4 h-4 text-[#999999]" />
-                          ) : (
-                            <ChevronDown className="w-4 h-4 text-[#999999]" />
-                          )}
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleFavorite("communication-cards", "한국어-베트남어 소통카드", undefined);
+                            }}
+                            className="absolute bottom-2 right-2 w-8 h-8 bg-white/80 dark:bg-black/50 rounded-full flex items-center justify-center border-0"
+                            data-testid="button-favorite-communication"
+                          >
+                            <Heart 
+                              className={`w-4 h-4 ${favorites.includes("communication-cards") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
+                              strokeWidth={1.5}
+                            />
+                          </button>
+                        </div>
+                        <div className="p-2.5 flex items-center gap-2">
+                          <MessageCircle className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                          <span className="text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-1">한국어-베트남어 소통카드</span>
+                        </div>
+                      </button>
+                    )}
+                  </div>
+                  
+                  {/* 나만의 일정표 확장 내용 */}
+                  {expandedItinerary && itineraryCategory && itineraryCategory.items && itineraryCategory.items.length > 0 && (
+                    <div className="bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden mb-3">
+                      <div className="px-4 py-3 border-b border-[#E0E0E0] dark:border-[#404244] flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Calendar className="w-4 h-4" style={{ color: primaryColor }} />
+                          <span className="font-semibold text-sm">나만의 일정표 만들기</span>
+                        </div>
+                        <button onClick={() => setExpandedItinerary(false)} className="border-0 p-0.5">
+                          <X className="w-4 h-4 text-muted-foreground" />
                         </button>
                       </div>
-                      {expandedItinerary && itineraryCategory.items && itineraryCategory.items.length > 0 && (
-                        <div className="border-t border-[#E0E0E0] dark:border-[#404244] px-4 pb-3">
-                          {itineraryCategory.items.map((item: any, idx: number) => (
-                            <div key={idx} className="py-3 border-b border-[#E0E0E0] dark:border-[#404244] last:border-b-0">
-                              <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.title}</p>
-                              {item.content && (
-                                <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mt-1 whitespace-pre-line">{item.content}</p>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      )}
+                      <div className="px-4 pb-3">
+                        {itineraryCategory.items.map((item: any, idx: number) => (
+                          <div key={idx} className="py-3 border-b border-[#E0E0E0] dark:border-[#404244] last:border-b-0">
+                            <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.title}</p>
+                            {item.content && (
+                              <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mt-1 whitespace-pre-line">{item.content}</p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   )}
                   
-                  {/* 한국어-베트남어 소통카드 */}
-                  {communicationCategory && (
-                    <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
-                      <div className="flex items-center gap-3 px-4 py-3">
-                        <button
-                          onClick={() => {
-                            setExpandedCommunication(!expandedCommunication);
-                            if (!communicationFilter && communicationCategory.cardCategories?.length > 0) {
-                              setCommunicationFilter(communicationCategory.cardCategories[0]);
-                            }
-                          }}
-                          className="flex items-center gap-3 flex-1 text-left border-0"
-                          data-testid="card-communication"
-                        >
-                          <div 
-                            className="w-10 h-10 rounded-xl flex items-center justify-center"
-                            style={{ backgroundColor: "#8B5CF615" }}
-                          >
-                            <MessageCircle className="w-5 h-5" style={{ color: "#8B5CF6" }} />
-                          </div>
-                          <div className="flex-1">
-                            <h3 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                              한국어-베트남어 소통카드
-                            </h3>
-                          </div>
-                        </button>
-                        <button
-                          onClick={() => toggleFavorite("communication-cards", "한국어-베트남어 소통카드", undefined)}
-                          className="p-0.5 border-0"
-                          data-testid="button-favorite-communication"
-                        >
-                          <Heart 
-                            className={`w-4 h-4 ${favorites.includes("communication-cards") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
-                            strokeWidth={1.5}
-                          />
-                        </button>
-                        <button
-                          onClick={() => {
-                            setExpandedCommunication(!expandedCommunication);
-                            if (!communicationFilter && communicationCategory.cardCategories?.length > 0) {
-                              setCommunicationFilter(communicationCategory.cardCategories[0]);
-                            }
-                          }}
-                          className="p-0.5 border-0"
-                          data-testid="button-chevron-communication"
-                        >
-                          {expandedCommunication ? (
-                            <ChevronUp className="w-4 h-4 text-[#999999]" />
-                          ) : (
-                            <ChevronDown className="w-4 h-4 text-[#999999]" />
-                          )}
+                  {/* 한국어-베트남어 소통카드 확장 내용 */}
+                  {expandedCommunication && communicationCategory && (
+                    <div className="bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden mb-3">
+                      <div className="px-4 py-3 border-b border-[#E0E0E0] dark:border-[#404244] flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <MessageCircle className="w-4 h-4" style={{ color: primaryColor }} />
+                          <span className="font-semibold text-sm">한국어-베트남어 소통카드</span>
+                        </div>
+                        <button onClick={() => setExpandedCommunication(false)} className="border-0 p-0.5">
+                          <X className="w-4 h-4 text-muted-foreground" />
                         </button>
                       </div>
-                      {expandedCommunication && (
-                        <div className="border-t border-[#E0E0E0] dark:border-[#404244]">
-                          {/* 카테고리 필터 */}
-                          <div className="px-3 py-3 overflow-x-auto">
-                            <div className="flex gap-2 w-max">
-                              {(communicationCategory.cardCategories as string[] || []).map((cat: string) => {
-                                const cards = communicationCategory.cards?.[cat] || [];
-                                const isActive = communicationFilter === cat;
-                                const hasCards = cards.length > 0;
-                                return (
-                                  <button
-                                    key={cat}
-                                    onClick={() => setCommunicationFilter(cat)}
-                                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
-                                      isActive 
-                                        ? "text-white" 
-                                        : hasCards
-                                          ? "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
-                                          : "bg-[#F0F0F0] dark:bg-[#353739] text-[#AAAAAA] dark:text-[#666666]"
-                                    }`}
-                                    style={isActive ? { backgroundColor: primaryColor } : {}}
-                                    data-testid={`filter-comm-${cat}`}
-                                  >
-                                    {cat}
-                                    <span className={`text-xs ${isActive ? "text-white/80" : "text-[#999999]"}`}>
-                                      {cards.length}
-                                    </span>
-                                  </button>
-                                );
-                              })}
-                            </div>
-                          </div>
-                          
-                          {/* 소통카드 그리드 */}
-                          <div className="px-3 pb-3">
-                            {(() => {
-                              const cards = communicationCategory.cards?.[communicationFilter] || [];
-                              
-                              if (cards.length === 0) {
-                                return (
-                                  <div className="text-center py-8 text-[#999999]">
-                                    <MessageCircle className="w-10 h-10 mx-auto mb-2 opacity-50" />
-                                    <p className="text-sm">준비중입니다</p>
-                                  </div>
-                                );
-                              }
-                              
-                              return (
-                                <div className="grid grid-cols-2 gap-2">
-                                  {cards.map((card: any, idx: number) => (
-                                    <button
-                                      key={idx}
-                                      onClick={() => setSelectedCardImage({ cards, index: idx })}
-                                      className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl overflow-hidden text-left hover-elevate border-0"
-                                      data-testid={`comm-card-${card.korean}`}
-                                    >
-                                      {card.image && communicationCardImages[card.image] ? (
-                                        <img
-                                          src={communicationCardImages[card.image]}
-                                          alt={card.korean}
-                                          className="w-full aspect-[3/4] object-cover"
-                                        />
-                                      ) : (
-                                        <div className="w-full aspect-[3/4] bg-[#E0E0E0] dark:bg-[#404244] flex items-center justify-center">
-                                          <MessageCircle className="w-8 h-8 text-[#999999]" />
-                                        </div>
-                                      )}
-                                    </button>
-                                  ))}
-                                </div>
-                              );
-                            })()}
-                          </div>
+                      <div className="px-3 py-3 overflow-x-auto">
+                        <div className="flex gap-2 w-max">
+                          {(communicationCategory.cardCategories as string[] || []).map((cat: string) => {
+                            const cards = communicationCategory.cards?.[cat] || [];
+                            const isActive = communicationFilter === cat;
+                            const hasCards = cards.length > 0;
+                            return (
+                              <button
+                                key={cat}
+                                onClick={() => setCommunicationFilter(cat)}
+                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
+                                  isActive 
+                                    ? "text-white" 
+                                    : hasCards
+                                      ? "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
+                                      : "bg-[#F0F0F0] dark:bg-[#353739] text-[#AAAAAA] dark:text-[#666666]"
+                                }`}
+                                style={isActive ? { backgroundColor: primaryColor } : {}}
+                                data-testid={`filter-comm-${cat}`}
+                              >
+                                {cat}
+                                <span className={`text-xs ${isActive ? "text-white/80" : "text-[#999999]"}`}>
+                                  {cards.length}
+                                </span>
+                              </button>
+                            );
+                          })}
                         </div>
-                      )}
+                      </div>
+                      
+                      <div className="px-3 pb-3">
+                        {(() => {
+                          const cards = communicationCategory.cards?.[communicationFilter] || [];
+                          
+                          if (cards.length === 0) {
+                            return (
+                              <div className="text-center py-8 text-[#999999]">
+                                <MessageCircle className="w-10 h-10 mx-auto mb-2 opacity-50" />
+                                <p className="text-sm">준비중입니다</p>
+                              </div>
+                            );
+                          }
+                          
+                          return (
+                            <div className="grid grid-cols-2 gap-2">
+                              {cards.map((card: any, idx: number) => (
+                                <button
+                                  key={idx}
+                                  onClick={() => setSelectedCardImage({ cards, index: idx })}
+                                  className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl overflow-hidden text-left hover-elevate border-0"
+                                  data-testid={`comm-card-${card.korean}`}
+                                >
+                                  {card.image && communicationCardImages[card.image] ? (
+                                    <img
+                                      src={communicationCardImages[card.image]}
+                                      alt={card.korean}
+                                      className="w-full aspect-[3/4] object-cover"
+                                    />
+                                  ) : (
+                                    <div className="w-full aspect-[3/4] bg-[#E0E0E0] dark:bg-[#404244] flex items-center justify-center">
+                                      <MessageCircle className="w-8 h-8 text-[#999999]" />
+                                    </div>
+                                  )}
+                                </button>
+                              ))}
+                            </div>
+                          );
+                        })()}
+                      </div>
                     </div>
                   )}
                 </div>
