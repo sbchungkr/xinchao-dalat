@@ -497,20 +497,14 @@ export default function Premium() {
           </div>
         )}
 
-        {guidesData && guidesData.guides && guidesData.guides.length > 0 && (
+        {communitySummary && (
           <div className="mb-6 -mt-3">
-            <div className="flex items-center gap-2 mb-3">
-              <BookOpen className="w-5 h-5" style={{ color: primaryColor }} />
-              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-guides-section-title">
-                유용한 정보
-              </h2>
-            </div>
-            
             {/* 커뮤니티 게시판 카테고리 탭 */}
             <div className="mb-4">
               <div className="flex flex-wrap gap-1.5 max-h-[100px] overflow-x-auto overflow-y-hidden pb-1">
-                {Object.entries(communityLabels).map(([categoryId, categoryName]) => {
+                {[{ id: "all", name: "전체" }, ...Object.entries(communityLabels).map(([id, name]) => ({ id, name }))].map((category) => {
                   const categoryIcons: Record<string, typeof MessageSquare> = {
+                    all: Crown,
                     free: MessageSquare,
                     travel: Palmtree,
                     shopping: ShoppingBag,
@@ -526,234 +520,130 @@ export default function Premium() {
                     community: UsersRound,
                     nightlife: Wine,
                   };
-                  const Icon = categoryIcons[categoryId] || MessageSquare;
-                  const isSelected = selectedCommunityTab === categoryId;
+                  const Icon = categoryIcons[category.id] || MessageSquare;
+                  const isSelected = selectedCommunityTab === category.id;
                   return (
                     <button
-                      key={categoryId}
-                      onClick={() => setSelectedCommunityTab(categoryId)}
-                      className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
+                      key={category.id}
+                      onClick={() => setSelectedCommunityTab(category.id)}
+                      className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors border-0 ${
                         isSelected 
                           ? "text-white" 
                           : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
                       }`}
                       style={isSelected ? { backgroundColor: primaryColor } : {}}
-                      data-testid={`tab-community-${categoryId}`}
+                      data-testid={`tab-community-${category.id}`}
                     >
-                      <Icon className="w-3.5 h-3.5" />
-                      {categoryName}
+                      <Icon className="w-4 h-4" />
+                      {category.name}
                     </button>
                   );
                 })}
               </div>
             </div>
-            
-            {/* 검색창 - 카테고리 탭 아래 */}
-            <div className="mb-4">
-              <div className="relative">
-                <Input
-                  type="text"
-                  placeholder="유용한 정보 검색..."
-                  value={guideSearchQuery}
-                  onChange={(e) => setGuideSearchQuery(e.target.value)}
-                  className="pr-10 rounded-full"
-                  data-testid="input-guide-search"
-                />
-                <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              </div>
-            </div>
-            
-            {/* 카테고리별 섹션 */}
-            {(() => {
-              const filteredGuides = guidesData.guides.filter((guide) => {
-                // 검색 필터
-                if (guideSearchQuery) {
-                  const query = guideSearchQuery.toLowerCase();
-                  const matchesSearch = 
-                    guide.title?.toLowerCase().includes(query) ||
-                    guide.subtitle?.toLowerCase().includes(query) ||
-                    guide.content?.toLowerCase().includes(query) ||
-                    guide.summary?.toLowerCase().includes(query);
-                  if (!matchesSearch) return false;
-                }
-                // 카테고리 필터
-                if (selectedFilter !== "all") {
-                  const filterToGuideType: Record<string, string> = {
-                    "living": "living_guide",
-                    "travel": "travel_course",
-                    "drive": "drive_route",
-                    "monthly": "monthly"
-                  };
-                  const targetType = filterToGuideType[selectedFilter];
-                  if (targetType && guide.guideType !== targetType) return false;
-                }
-                return true;
-              });
 
-              // 카테고리별로 그룹화
-              const groupedGuides: Record<string, typeof filteredGuides> = {};
-              filteredGuides.forEach((guide) => {
-                const type = guide.guideType || 'monthly';
-                if (!groupedGuides[type]) {
-                  groupedGuides[type] = [];
-                }
-                groupedGuides[type].push(guide);
-              });
-
-              const categoryOrder = ['monthly', 'living_guide', 'travel_course', 'drive_route'];
-              
-              return categoryOrder.map((categoryType) => {
-                const guides = groupedGuides[categoryType];
-                if (!guides || guides.length === 0) return null;
+            {/* 선택된 카테고리의 커뮤니티 게시판 */}
+            <div className="mb-6">
+              {(() => {
+                const category = selectedCommunityTab;
                 
-                const typeInfo = guideTypeInfo[categoryType] || guideTypeInfo.travel_course;
-                const CategoryIcon = typeInfo.icon;
+                const getCategoryIcon = (cat: string) => {
+                  const icons: Record<string, typeof MessageSquare> = {
+                    all: Crown,
+                    free: MessageSquare,
+                    travel: Palmtree,
+                    shopping: ShoppingBag,
+                    living: Home,
+                    recommend: Store,
+                    sports: Dumbbell,
+                    health: HeartPulse,
+                    learning: GraduationCap,
+                    festival: PartyPopper,
+                    finance: Wallet,
+                    legal: Scale,
+                    realestate: Building,
+                    community: UsersRound,
+                    nightlife: Wine,
+                  };
+                  return icons[cat] || MessageSquare;
+                };
+                
+                // "전체" 탭일 경우 모든 게시글 수집
+                let allPosts: any[] = [];
+                let totalCount = 0;
+                
+                if (category === "all") {
+                  // 모든 카테고리에서 게시글 수집
+                  Object.entries(communitySummary.summary).forEach(([_, catData]) => {
+                    if (catData) {
+                      allPosts = [...allPosts, ...catData.pinned, ...catData.recent];
+                      totalCount += catData.total;
+                    }
+                  });
+                  // 중복 제거 및 정렬
+                  const uniquePosts = Array.from(new Map(allPosts.map(p => [p.id, p])).values());
+                  allPosts = uniquePosts.sort((a, b) => {
+                    if (a.isPinned && !b.isPinned) return -1;
+                    if (!a.isPinned && b.isPinned) return 1;
+                    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+                  });
+                } else {
+                  const categoryData = communitySummary.summary[category];
+                  if (categoryData) {
+                    allPosts = [...categoryData.pinned, ...categoryData.recent];
+                    totalCount = categoryData.total;
+                  }
+                }
+                
+                const CategoryIcon = getCategoryIcon(category);
+                const pinnedCards = allPosts.filter(p => p.isPinned).slice(0, 2);
+                const listPosts = allPosts.filter(p => !pinnedCards.includes(p)).slice(0, 10);
                 
                 return (
-                  <div key={categoryType} className="mb-6">
-                    {/* 섹션 타이틀 */}
-                    <div className="flex items-center gap-2 mb-3">
-                      <CategoryIcon className="w-4 h-4" style={{ color: typeInfo.color }} />
-                      <h3 className="text-base font-semibold text-[#1A1A1A] dark:text-white">
-                        {typeInfo.label}
-                      </h3>
-                      <span className="text-xs text-muted-foreground">({guides.length})</span>
+                  <Card className="p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <CategoryIcon className="w-4 h-4" style={{ color: primaryColor }} />
+                        <h3 className="font-semibold text-[#1A1A1A] dark:text-white">
+                          {category === "all" ? "전체" : (communityLabels[category] || category)}
+                        </h3>
+                        <span className="text-xs text-muted-foreground">({totalCount})</span>
+                      </div>
+                      {category !== "all" && (
+                        <Link href={`/community/${category}`}>
+                          <Button variant="ghost" size="sm" className="border-0 text-xs gap-1" data-testid={`button-community-more-${category}`}>
+                            더보기 <ArrowRight className="w-3 h-3" />
+                          </Button>
+                        </Link>
+                      )}
                     </div>
                     
-                    {/* 가이드 카드 그리드 */}
-                    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-                      {guides.slice(0, 10).map((guide) => {
-                        const TypeIcon = typeInfo.icon;
-                        const isMonthlyOrLiving = guide.guideType === 'monthly' || guide.guideType === 'living_guide';
-                        return (
-                          <Link key={guide.id} href={`/premium-guide/${guide.id}`}>
-                            <Card 
-                              className="overflow-hidden hover-elevate cursor-pointer"
-                              data-testid={`card-guide-${guide.id}`}
-                            >
-                              <div className="relative h-24 bg-muted">
-                                {guide.coverImage ? (
-                                  <img 
-                                    src={guide.coverImage}
-                                    alt={guide.title}
-                                    className="w-full h-full object-cover"
-                                  />
-                                ) : (
-                                  <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: `${typeInfo.color}15` }}>
-                                    <TypeIcon className="w-12 h-12" style={{ color: typeInfo.color }} />
-                                  </div>
-                                )}
-                              </div>
-                              <div className="p-3">
-                                {!isMonthlyOrLiving && (
-                                  <div className="flex items-center gap-2 mb-1">
-                                    <Badge variant="secondary" className="text-xs" style={{ backgroundColor: `${typeInfo.color}20`, color: typeInfo.color }}>
-                                      {typeInfo.label}
-                                    </Badge>
-                                  </div>
-                                )}
-                                <h3 className="font-semibold text-sm line-clamp-2 mb-1 text-[#1A1A1A] dark:text-white">
-                                  {guide.title}
-                                </h3>
-                                {guide.subtitle && !isMonthlyOrLiving && (
-                                  <p className="text-xs text-muted-foreground line-clamp-1 mb-2">
-                                    {guide.subtitle}
-                                  </p>
-                                )}
-                                <div className="flex items-center justify-end text-xs text-muted-foreground">
-                                  <span className="flex items-center gap-1">
-                                    <Eye className="w-3 h-3" />
-                                    {guide.viewCount || 0}
-                                  </span>
+                    {/* 고정 카드 (2개) */}
+                    {pinnedCards.length > 0 && (
+                      <div className="grid grid-cols-2 gap-2 mb-3">
+                        {pinnedCards.map((post) => (
+                          <Link key={post.id} href={`/community/post/${post.id}`}>
+                            <div className="relative rounded-lg overflow-hidden h-24 bg-muted hover-elevate cursor-pointer">
+                              {post.coverImage ? (
+                                <img 
+                                  src={post.coverImage} 
+                                  alt={post.title}
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
+                                  <CategoryIcon className="w-8 h-8" style={{ color: `${primaryColor}50` }} />
                                 </div>
+                              )}
+                              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                              <div className="absolute bottom-1 left-2 right-2">
+                                <div className="flex items-center gap-1 mb-0.5">
+                                  <Pin className="w-2.5 h-2.5 text-yellow-400" />
+                                </div>
+                                <p className="text-white text-xs font-medium line-clamp-1">{post.title}</p>
                               </div>
-                            </Card>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              });
-            })()}
-          </div>
-        )}
-
-        {/* 선택된 카테고리의 커뮤니티 게시판 */}
-        {communitySummary && (
-          <div className="mb-6">
-            {(() => {
-              const category = selectedCommunityTab;
-              const categoryData = communitySummary.summary[category];
-              
-              const getCategoryIcon = (cat: string) => {
-                const icons: Record<string, typeof MessageSquare> = {
-                  free: MessageSquare,
-                  travel: Palmtree,
-                  shopping: ShoppingBag,
-                  living: Home,
-                  recommend: Store,
-                  sports: Dumbbell,
-                  health: HeartPulse,
-                  learning: GraduationCap,
-                  festival: PartyPopper,
-                  finance: Wallet,
-                  legal: Scale,
-                  realestate: Building,
-                  community: UsersRound,
-                  nightlife: Wine,
-                };
-                return icons[cat] || MessageSquare;
-              };
-              
-              const CategoryIcon = getCategoryIcon(category);
-              const allPosts = categoryData ? [...categoryData.pinned, ...categoryData.recent] : [];
-              const pinnedCards = categoryData?.pinned.slice(0, 2) || [];
-              const listPosts = allPosts.filter(p => !pinnedCards.includes(p)).slice(0, 10);
-              
-              return (
-                <Card className="p-4">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      <CategoryIcon className="w-4 h-4" style={{ color: primaryColor }} />
-                      <h3 className="font-semibold text-[#1A1A1A] dark:text-white">
-                        {communityLabels[category] || category}
-                      </h3>
-                      <span className="text-xs text-muted-foreground">({categoryData?.total || 0})</span>
-                    </div>
-                    <Link href={`/community/${category}`}>
-                      <Button variant="ghost" size="sm" className="border-0 text-xs gap-1" data-testid={`button-community-more-${category}`}>
-                        더보기 <ArrowRight className="w-3 h-3" />
-                      </Button>
-                    </Link>
-                  </div>
-                  
-                  {/* 고정 카드 (2개) */}
-                  {pinnedCards.length > 0 && (
-                    <div className="grid grid-cols-2 gap-2 mb-3">
-                      {pinnedCards.map((post) => (
-                        <Link key={post.id} href={`/community/post/${post.id}`}>
-                          <div className="relative rounded-lg overflow-hidden h-24 bg-muted hover-elevate cursor-pointer">
-                            {post.coverImage ? (
-                              <img 
-                                src={post.coverImage} 
-                                alt={post.title}
-                                className="w-full h-full object-cover"
-                              />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
-                                <CategoryIcon className="w-8 h-8" style={{ color: `${primaryColor}50` }} />
-                              </div>
-                            )}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                            <div className="absolute bottom-1 left-2 right-2">
-                              <div className="flex items-center gap-1 mb-0.5">
-                                <Pin className="w-2.5 h-2.5 text-yellow-400" />
-                              </div>
-                              <p className="text-white text-xs font-medium line-clamp-1">{post.title}</p>
                             </div>
-                          </div>
-                        </Link>
+                          </Link>
                       ))}
                     </div>
                   )}
@@ -787,6 +677,7 @@ export default function Premium() {
                 </Card>
               );
             })()}
+          </div>
           </div>
         )}
 
