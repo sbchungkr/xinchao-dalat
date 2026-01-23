@@ -457,8 +457,8 @@ export default function Premium() {
         )}
 
         {guidesData && guidesData.guides && guidesData.guides.length > 0 && (
-          <div className="mb-6 mt-2">
-            <div className="flex items-center gap-2 mb-4">
+          <div className="mb-6 -mt-3">
+            <div className="flex items-center gap-2 mb-3">
               <BookOpen className="w-5 h-5" style={{ color: primaryColor }} />
               <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-guides-section-title">
                 유용한 정보
@@ -467,8 +467,8 @@ export default function Premium() {
             
             {/* 카테고리 탭 - 모바일 2줄, 초과시 스크롤 */}
             {premiumData?.sectionFilters && premiumData.sectionFilters.length > 0 && (
-              <div className="mb-4">
-                <div className="flex flex-wrap gap-1.5 max-h-[76px] overflow-x-auto overflow-y-hidden pb-2">
+              <div className="mb-2">
+                <div className="flex flex-wrap gap-1.5 max-h-[76px] overflow-x-auto overflow-y-hidden pb-1">
                   {premiumData.sectionFilters.map((filter) => {
                     const Icon = getIcon(filter.icon);
                     const isSelected = selectedFilter === filter.id;
@@ -494,7 +494,7 @@ export default function Premium() {
             )}
             
             {/* 검색창 - 카테고리 탭 아래 */}
-            <div className="mb-4 -mt-2">
+            <div className="mb-4">
               <div className="relative">
                 <Input
                   type="text"
