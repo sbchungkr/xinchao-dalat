@@ -618,63 +618,64 @@ export default function PremiumGuideDetail() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <div className="relative">
-        {guide.coverImage ? (
-          <div className="h-56 sm:h-72">
-            <img 
-              src={guide.coverImage}
-              alt={guide.title}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-          </div>
-        ) : (
-          <div className="h-56 sm:h-72 flex items-center justify-center" style={{ backgroundColor: `${typeInfo.color}15` }}>
-            <TypeIcon className="w-24 h-24" style={{ color: typeInfo.color }} />
-          </div>
-        )}
-        
-        <div className="absolute top-4 left-4">
+      {/* 게시판 형태 헤더 */}
+      <div className="sticky top-0 z-10 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3">
+        <div className="flex items-center gap-3 max-w-4xl mx-auto">
           <Button 
             variant="ghost" 
-            className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white"
+            size="icon"
             onClick={() => navigate("/premium")}
             data-testid="button-back"
           >
             <ChevronLeft className="w-5 h-5" />
           </Button>
+          <h1 className="font-semibold text-[#1A1A1A] dark:text-white truncate flex-1">
+            유용한 정보
+          </h1>
         </div>
-
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold text-[#1A1A1A] dark:text-white mb-2" data-testid="text-guide-title">
+        {/* 게시글 제목 및 메타 정보 */}
+        <div className="border-b border-[#E0E0E0] dark:border-[#404244] pb-4">
+          <h1 className="text-xl font-bold text-[#1A1A1A] dark:text-white mb-2" data-testid="text-guide-title">
             {guide.title}
           </h1>
           {guide.subtitle && (
-            <p className="text-muted-foreground">{guide.subtitle}</p>
+            <p className="text-muted-foreground mb-3">{guide.subtitle}</p>
           )}
+          <div className="flex flex-wrap items-center justify-between text-sm text-muted-foreground">
+            <div className="flex items-center gap-4">
+              {guide.duration && (
+                <span className="flex items-center gap-1">
+                  <Clock className="w-4 h-4" />
+                  {guide.duration}
+                </span>
+              )}
+              {guide.difficulty && (
+                <span className="flex items-center gap-1">
+                  <Star className="w-4 h-4" />
+                  {guide.difficulty}
+                </span>
+              )}
+            </div>
+            <span className="flex items-center gap-1">
+              <Eye className="w-4 h-4" />
+              조회 {guide.viewCount || 0}
+            </span>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-          {guide.duration && (
-            <span className="flex items-center gap-1">
-              <Clock className="w-4 h-4" />
-              {guide.duration}
-            </span>
-          )}
-          {guide.difficulty && (
-            <span className="flex items-center gap-1">
-              <Star className="w-4 h-4" />
-              {guide.difficulty}
-            </span>
-          )}
-          <span className="flex items-center gap-1">
-            <Eye className="w-4 h-4" />
-            조회 {guide.viewCount || 0}
-          </span>
-        </div>
+        {/* 커버 이미지 - 전체 보이도록 */}
+        {guide.coverImage && (
+          <div className="rounded-lg overflow-hidden bg-muted">
+            <img 
+              src={guide.coverImage}
+              alt={guide.title}
+              className="w-full h-auto object-contain"
+            />
+          </div>
+        )}
 
         {guide.highlights && guide.highlights.length > 0 && (
           <Card className="p-4">
