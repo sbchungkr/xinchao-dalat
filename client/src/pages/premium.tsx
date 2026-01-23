@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
@@ -141,6 +142,7 @@ export default function Premium() {
   const [selectedCardImage, setSelectedCardImage] = useState<{ cards: any[], index: number } | null>(null);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
+  const [guideSearchQuery, setGuideSearchQuery] = useState("");
 
   const minSwipeDistance = 50;
 
@@ -366,34 +368,22 @@ export default function Premium() {
         icon={Crown}
       />
 
-      {premiumData?.sectionFilters && premiumData.sectionFilters.length > 0 && (
-        <div className="px-4 py-3 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] overflow-x-auto">
-          <div className="flex flex-wrap gap-2 max-h-[76px] overflow-x-auto">
-            {premiumData.sectionFilters.map((filter) => {
-            const Icon = getIcon(filter.icon);
-            const isSelected = selectedFilter === filter.id;
-            return (
-              <button
-                key={filter.id}
-                onClick={() => setSelectedFilter(filter.id)}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
-                  isSelected 
-                    ? "text-white" 
-                    : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
-                }`}
-                style={isSelected ? { backgroundColor: primaryColor } : {}}
-                data-testid={`filter-${filter.id}`}
-              >
-                <Icon className="w-4 h-4" />
-                {filter.name}
-              </button>
-            );
-            })}
+      <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
+        {/* 검색창 */}
+        <div className="mb-6">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input
+              type="text"
+              placeholder="유용한 정보 검색..."
+              value={guideSearchQuery}
+              onChange={(e) => setGuideSearchQuery(e.target.value)}
+              className="pl-10"
+              data-testid="input-guide-search"
+            />
           </div>
         </div>
-      )}
 
-      <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
         {embassyNotices && embassyNotices.length > 0 && (
           <div className="mb-6">
             <div className="flex items-center gap-2 mb-2">
@@ -489,8 +479,50 @@ export default function Premium() {
                 유용한 정보
               </h2>
             </div>
+            
+            {/* 카테고리 탭 */}
+            {premiumData?.sectionFilters && premiumData.sectionFilters.length > 0 && (
+              <div className="mb-4 overflow-x-auto">
+                <div className="flex gap-1 border-b border-[#E0E0E0] dark:border-[#404244]">
+                  {premiumData.sectionFilters.map((filter) => {
+                    const Icon = getIcon(filter.icon);
+                    const isSelected = selectedFilter === filter.id;
+                    return (
+                      <button
+                        key={filter.id}
+                        onClick={() => setSelectedFilter(filter.id)}
+                        className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors border-b-2 ${
+                          isSelected 
+                            ? "border-current" 
+                            : "border-transparent text-[#666666] dark:text-[#BBBBBB] hover:text-[#1A1A1A] dark:hover:text-white"
+                        }`}
+                        style={isSelected ? { color: primaryColor, borderColor: primaryColor } : {}}
+                        data-testid={`tab-filter-${filter.id}`}
+                      >
+                        <Icon className="w-4 h-4" />
+                        {filter.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+            
             <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-              {guidesData.guides.slice(0, 10).map((guide) => {
+              {guidesData.guides
+                .filter((guide) => {
+                  if (guideSearchQuery) {
+                    const query = guideSearchQuery.toLowerCase();
+                    return (
+                      guide.title?.toLowerCase().includes(query) ||
+                      guide.subtitle?.toLowerCase().includes(query) ||
+                      guide.content?.toLowerCase().includes(query) ||
+                      guide.summary?.toLowerCase().includes(query)
+                    );
+                  }
+                  return true;
+                })
+                .slice(0, 10).map((guide) => {
                 const typeInfo = guideTypeInfo[guide.guideType] || guideTypeInfo.travel_course;
                 const TypeIcon = typeInfo.icon;
                 const isMonthlyOrLiving = guide.guideType === 'monthly' || guide.guideType === 'living_guide';
@@ -529,15 +561,7 @@ export default function Premium() {
                             {guide.subtitle}
                           </p>
                         )}
-                        <div className="flex items-center justify-between text-xs text-muted-foreground">
-                          <div className="flex items-center gap-3">
-                            {guide.duration && (
-                              <span className="flex items-center gap-1">
-                                <Clock className="w-3 h-3" />
-                                {guide.duration}
-                              </span>
-                            )}
-                          </div>
+                        <div className="flex items-center justify-end text-xs text-muted-foreground">
                           <span className="flex items-center gap-1">
                             <Eye className="w-3 h-3" />
                             {guide.viewCount || 0}
