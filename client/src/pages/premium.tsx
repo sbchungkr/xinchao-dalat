@@ -472,7 +472,7 @@ export default function Premium() {
         )}
 
         {guidesData && guidesData.guides && guidesData.guides.length > 0 && (
-          <div className="mb-6">
+          <div className="mb-6 mt-2">
             <div className="flex items-center gap-2 mb-4">
               <BookOpen className="w-5 h-5" style={{ color: primaryColor }} />
               <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-guides-section-title">
@@ -480,10 +480,10 @@ export default function Premium() {
               </h2>
             </div>
             
-            {/* 카테고리 탭 */}
+            {/* 카테고리 탭 - 모바일 2줄, 초과시 스크롤 */}
             {premiumData?.sectionFilters && premiumData.sectionFilters.length > 0 && (
-              <div className="mb-4 overflow-x-auto">
-                <div className="flex gap-1 border-b border-[#E0E0E0] dark:border-[#404244]">
+              <div className="mb-4">
+                <div className="flex flex-wrap gap-1.5 max-h-[76px] overflow-x-auto overflow-y-hidden pb-2">
                   {premiumData.sectionFilters.map((filter) => {
                     const Icon = getIcon(filter.icon);
                     const isSelected = selectedFilter === filter.id;
@@ -491,15 +491,15 @@ export default function Premium() {
                       <button
                         key={filter.id}
                         onClick={() => setSelectedFilter(filter.id)}
-                        className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors border-b-2 ${
+                        className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
                           isSelected 
-                            ? "border-current" 
-                            : "border-transparent text-[#666666] dark:text-[#BBBBBB] hover:text-[#1A1A1A] dark:hover:text-white"
+                            ? "text-white" 
+                            : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
                         }`}
-                        style={isSelected ? { color: primaryColor, borderColor: primaryColor } : {}}
+                        style={isSelected ? { backgroundColor: primaryColor } : {}}
                         data-testid={`tab-filter-${filter.id}`}
                       >
-                        <Icon className="w-4 h-4" />
+                        <Icon className="w-3.5 h-3.5" />
                         {filter.name}
                       </button>
                     );
@@ -508,71 +508,119 @@ export default function Premium() {
               </div>
             )}
             
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-              {guidesData.guides
-                .filter((guide) => {
-                  if (guideSearchQuery) {
-                    const query = guideSearchQuery.toLowerCase();
-                    return (
-                      guide.title?.toLowerCase().includes(query) ||
-                      guide.subtitle?.toLowerCase().includes(query) ||
-                      guide.content?.toLowerCase().includes(query) ||
-                      guide.summary?.toLowerCase().includes(query)
-                    );
-                  }
-                  return true;
-                })
-                .slice(0, 10).map((guide) => {
-                const typeInfo = guideTypeInfo[guide.guideType] || guideTypeInfo.travel_course;
-                const TypeIcon = typeInfo.icon;
-                const isMonthlyOrLiving = guide.guideType === 'monthly' || guide.guideType === 'living_guide';
+            {/* 카테고리별 섹션 */}
+            {(() => {
+              const filteredGuides = guidesData.guides.filter((guide) => {
+                // 검색 필터
+                if (guideSearchQuery) {
+                  const query = guideSearchQuery.toLowerCase();
+                  const matchesSearch = 
+                    guide.title?.toLowerCase().includes(query) ||
+                    guide.subtitle?.toLowerCase().includes(query) ||
+                    guide.content?.toLowerCase().includes(query) ||
+                    guide.summary?.toLowerCase().includes(query);
+                  if (!matchesSearch) return false;
+                }
+                // 카테고리 필터
+                if (selectedFilter !== "all") {
+                  const filterToGuideType: Record<string, string> = {
+                    "living": "living_guide",
+                    "travel": "travel_course",
+                    "drive": "drive_route",
+                    "monthly": "monthly"
+                  };
+                  const targetType = filterToGuideType[selectedFilter];
+                  if (targetType && guide.guideType !== targetType) return false;
+                }
+                return true;
+              });
+
+              // 카테고리별로 그룹화
+              const groupedGuides: Record<string, typeof filteredGuides> = {};
+              filteredGuides.forEach((guide) => {
+                const type = guide.guideType || 'monthly';
+                if (!groupedGuides[type]) {
+                  groupedGuides[type] = [];
+                }
+                groupedGuides[type].push(guide);
+              });
+
+              const categoryOrder = ['monthly', 'living_guide', 'travel_course', 'drive_route'];
+              
+              return categoryOrder.map((categoryType) => {
+                const guides = groupedGuides[categoryType];
+                if (!guides || guides.length === 0) return null;
+                
+                const typeInfo = guideTypeInfo[categoryType] || guideTypeInfo.travel_course;
+                const CategoryIcon = typeInfo.icon;
+                
                 return (
-                  <Link key={guide.id} href={`/premium-guide/${guide.id}`}>
-                    <Card 
-                      className="overflow-hidden hover-elevate cursor-pointer"
-                      data-testid={`card-guide-${guide.id}`}
-                    >
-                      <div className="relative h-24 bg-muted">
-                        {guide.coverImage ? (
-                          <img 
-                            src={guide.coverImage}
-                            alt={guide.title}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: `${typeInfo.color}15` }}>
-                            <TypeIcon className="w-12 h-12" style={{ color: typeInfo.color }} />
-                          </div>
-                        )}
-                      </div>
-                      <div className="p-3">
-                        {!isMonthlyOrLiving && (
-                          <div className="flex items-center gap-2 mb-1">
-                            <Badge variant="secondary" className="text-xs" style={{ backgroundColor: `${typeInfo.color}20`, color: typeInfo.color }}>
-                              {typeInfo.label}
-                            </Badge>
-                          </div>
-                        )}
-                        <h3 className="font-semibold text-sm line-clamp-2 mb-1 text-[#1A1A1A] dark:text-white">
-                          {guide.title}
-                        </h3>
-                        {guide.subtitle && !isMonthlyOrLiving && (
-                          <p className="text-xs text-muted-foreground line-clamp-1 mb-2">
-                            {guide.subtitle}
-                          </p>
-                        )}
-                        <div className="flex items-center justify-end text-xs text-muted-foreground">
-                          <span className="flex items-center gap-1">
-                            <Eye className="w-3 h-3" />
-                            {guide.viewCount || 0}
-                          </span>
-                        </div>
-                      </div>
-                    </Card>
-                  </Link>
+                  <div key={categoryType} className="mb-6">
+                    {/* 섹션 타이틀 */}
+                    <div className="flex items-center gap-2 mb-3">
+                      <CategoryIcon className="w-4 h-4" style={{ color: typeInfo.color }} />
+                      <h3 className="text-base font-semibold text-[#1A1A1A] dark:text-white">
+                        {typeInfo.label}
+                      </h3>
+                      <span className="text-xs text-muted-foreground">({guides.length})</span>
+                    </div>
+                    
+                    {/* 가이드 카드 그리드 */}
+                    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+                      {guides.slice(0, 10).map((guide) => {
+                        const TypeIcon = typeInfo.icon;
+                        const isMonthlyOrLiving = guide.guideType === 'monthly' || guide.guideType === 'living_guide';
+                        return (
+                          <Link key={guide.id} href={`/premium-guide/${guide.id}`}>
+                            <Card 
+                              className="overflow-hidden hover-elevate cursor-pointer"
+                              data-testid={`card-guide-${guide.id}`}
+                            >
+                              <div className="relative h-24 bg-muted">
+                                {guide.coverImage ? (
+                                  <img 
+                                    src={guide.coverImage}
+                                    alt={guide.title}
+                                    className="w-full h-full object-cover"
+                                  />
+                                ) : (
+                                  <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: `${typeInfo.color}15` }}>
+                                    <TypeIcon className="w-12 h-12" style={{ color: typeInfo.color }} />
+                                  </div>
+                                )}
+                              </div>
+                              <div className="p-3">
+                                {!isMonthlyOrLiving && (
+                                  <div className="flex items-center gap-2 mb-1">
+                                    <Badge variant="secondary" className="text-xs" style={{ backgroundColor: `${typeInfo.color}20`, color: typeInfo.color }}>
+                                      {typeInfo.label}
+                                    </Badge>
+                                  </div>
+                                )}
+                                <h3 className="font-semibold text-sm line-clamp-2 mb-1 text-[#1A1A1A] dark:text-white">
+                                  {guide.title}
+                                </h3>
+                                {guide.subtitle && !isMonthlyOrLiving && (
+                                  <p className="text-xs text-muted-foreground line-clamp-1 mb-2">
+                                    {guide.subtitle}
+                                  </p>
+                                )}
+                                <div className="flex items-center justify-end text-xs text-muted-foreground">
+                                  <span className="flex items-center gap-1">
+                                    <Eye className="w-3 h-3" />
+                                    {guide.viewCount || 0}
+                                  </span>
+                                </div>
+                              </div>
+                            </Card>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
                 );
-              })}
-            </div>
+              });
+            })()}
           </div>
         )}
 
