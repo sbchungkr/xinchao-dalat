@@ -369,21 +369,6 @@ export default function Premium() {
       />
 
       <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
-        {/* 검색창 */}
-        <div className="mb-6">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
-              type="text"
-              placeholder="유용한 정보 검색..."
-              value={guideSearchQuery}
-              onChange={(e) => setGuideSearchQuery(e.target.value)}
-              className="pl-10"
-              data-testid="input-guide-search"
-            />
-          </div>
-        </div>
-
         {embassyNotices && embassyNotices.length > 0 && (
           <div className="mb-6">
             <div className="flex items-center gap-2 mb-2">
@@ -507,6 +492,21 @@ export default function Premium() {
                 </div>
               </div>
             )}
+            
+            {/* 검색창 - 카테고리 탭 아래 */}
+            <div className="mb-4">
+              <div className="relative">
+                <Input
+                  type="text"
+                  placeholder="유용한 정보 검색..."
+                  value={guideSearchQuery}
+                  onChange={(e) => setGuideSearchQuery(e.target.value)}
+                  className="pr-10 rounded-full"
+                  data-testid="input-guide-search"
+                />
+                <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              </div>
+            </div>
             
             {/* 카테고리별 섹션 */}
             {(() => {
