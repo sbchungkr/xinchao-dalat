@@ -74,7 +74,7 @@ interface GuidesResponse {
 type GuideType = "monthly" | "travel_course" | "drive_route" | "living_guide";
 
 const guideTypeLabels: Record<GuideType, { label: string; icon: typeof BookOpen }> = {
-  monthly: { label: "월간 다낭", icon: Calendar },
+  monthly: { label: "유용한 정보", icon: Calendar },
   travel_course: { label: "여행 코스", icon: BookOpen },
   drive_route: { label: "드라이브 루트", icon: Car },
   living_guide: { label: "생활 가이드", icon: Home },

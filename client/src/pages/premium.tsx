@@ -95,7 +95,7 @@ interface GuidesResponse {
 }
 
 const guideTypeInfo: Record<string, { label: string; icon: typeof BookOpen; color: string }> = {
-  monthly: { label: "월간 다낭", icon: Calendar, color: "#8B5CF6" },
+  monthly: { label: "유용한 정보", icon: Calendar, color: "#8B5CF6" },
   travel_course: { label: "여행 코스", icon: BookOpen, color: "#3B82F6" },
   drive_route: { label: "드라이브 루트", icon: Car, color: "#10B981" },
   living_guide: { label: "생활 가이드", icon: Home, color: "#F59E0B" },
@@ -488,10 +488,11 @@ export default function Premium() {
                 추천 가이드
               </h2>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {guidesData.guides.slice(0, 8).map((guide) => {
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+              {guidesData.guides.slice(0, 10).map((guide) => {
                 const typeInfo = guideTypeInfo[guide.guideType] || guideTypeInfo.travel_course;
                 const TypeIcon = typeInfo.icon;
+                const isMonthlyOrLiving = guide.guideType === 'monthly' || guide.guideType === 'living_guide';
                 return (
                   <Link key={guide.id} href={`/premium-guide/${guide.id}`}>
                     <Card 
@@ -510,7 +511,7 @@ export default function Premium() {
                             <TypeIcon className="w-12 h-12" style={{ color: typeInfo.color }} />
                           </div>
                         )}
-                        {guide.isPremiumOnly && (
+                        {guide.isPremiumOnly && !isMonthlyOrLiving && (
                           <Badge className="absolute top-2 right-2 bg-yellow-500 text-white">
                             <Crown className="w-3 h-3 mr-1" />
                             Premium
@@ -518,11 +519,13 @@ export default function Premium() {
                         )}
                       </div>
                       <div className="p-3">
-                        <div className="flex items-center gap-2 mb-1">
-                          <Badge variant="secondary" className="text-xs" style={{ backgroundColor: `${typeInfo.color}20`, color: typeInfo.color }}>
-                            {typeInfo.label}
-                          </Badge>
-                        </div>
+                        {!isMonthlyOrLiving && (
+                          <div className="flex items-center gap-2 mb-1">
+                            <Badge variant="secondary" className="text-xs" style={{ backgroundColor: `${typeInfo.color}20`, color: typeInfo.color }}>
+                              {typeInfo.label}
+                            </Badge>
+                          </div>
+                        )}
                         <h3 className="font-semibold text-sm line-clamp-2 mb-1 text-[#1A1A1A] dark:text-white">
                           {guide.title}
                         </h3>
