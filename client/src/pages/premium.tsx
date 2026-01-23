@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, Building, UsersRound, Wine } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -209,6 +209,46 @@ export default function Premium() {
     queryKey: ["/api/embassy-notices"],
     enabled: isAuthenticated && canAccessPremium,
   });
+
+  // Community board data
+  interface CommunityPost {
+    id: string;
+    category: string;
+    title: string;
+    content?: string;
+    coverImage?: string;
+    authorName: string;
+    isPinned: boolean;
+    viewCount: number;
+    createdAt: string;
+  }
+  
+  interface CommunitySummary {
+    summary: Record<string, { pinned: CommunityPost[]; recent: CommunityPost[]; total: number }>;
+    categories: string[];
+  }
+  
+  const { data: communitySummary } = useQuery<CommunitySummary>({
+    queryKey: ["/api/community/posts/summary"],
+    enabled: isAuthenticated && canAccessPremium,
+  });
+
+  const communityLabels: Record<string, string> = {
+    free: "자유게시판",
+    travel: "여행정보",
+    shopping: "쇼핑정보",
+    living: "생활정보",
+    recommend: "추천업소",
+    sports: "스포츠/취미",
+    health: "건강",
+    learning: "학습",
+    festival: "축제/이벤트",
+    finance: "금융/보험",
+    legal: "법률/행정",
+    realestate: "부동산",
+    community: "커뮤니티",
+    nightlife: "유흥정보",
+  };
 
   useEffect(() => {
     const handleContextMenu = (e: MouseEvent) => {
@@ -621,6 +661,123 @@ export default function Premium() {
                 );
               });
             })()}
+          </div>
+        )}
+
+        {/* 커뮤니티 게시판 섹션 */}
+        {communitySummary && Object.keys(communitySummary.summary || {}).length > 0 && (
+          <div className="mt-8 mb-6">
+            <div className="flex items-center gap-2 mb-4">
+              <MessageSquare className="w-5 h-5" style={{ color: "#10B981" }} />
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white">커뮤니티 게시판</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {communitySummary.categories.map((category) => {
+                const categoryData = communitySummary.summary[category];
+                if (!categoryData) return null;
+                
+                const getCategoryIcon = (cat: string) => {
+                  const icons: Record<string, typeof MessageSquare> = {
+                    free: MessageSquare,
+                    travel: Palmtree,
+                    shopping: ShoppingBag,
+                    living: Home,
+                    recommend: Store,
+                    sports: Dumbbell,
+                    health: HeartPulse,
+                    learning: GraduationCap,
+                    festival: PartyPopper,
+                    finance: Wallet,
+                    legal: Scale,
+                    realestate: Building,
+                    community: UsersRound,
+                    nightlife: Wine,
+                  };
+                  return icons[cat] || MessageSquare;
+                };
+                
+                const CategoryIcon = getCategoryIcon(category);
+                const allPosts = [...categoryData.pinned, ...categoryData.recent];
+                const pinnedCards = categoryData.pinned.slice(0, 2);
+                const listPosts = allPosts.filter(p => !pinnedCards.includes(p)).slice(0, 5);
+                
+                return (
+                  <Card key={category} className="p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <CategoryIcon className="w-4 h-4 text-[#10B981]" />
+                        <h3 className="font-semibold text-[#1A1A1A] dark:text-white">
+                          {communityLabels[category] || category}
+                        </h3>
+                        <span className="text-xs text-muted-foreground">({categoryData.total})</span>
+                      </div>
+                      <Link href={`/community/${category}`}>
+                        <Button variant="ghost" size="sm" className="border-0 text-xs gap-1" data-testid={`button-community-more-${category}`}>
+                          더보기 <ArrowRight className="w-3 h-3" />
+                        </Button>
+                      </Link>
+                    </div>
+                    
+                    {/* 고정 카드 (2개) */}
+                    {pinnedCards.length > 0 && (
+                      <div className="grid grid-cols-2 gap-2 mb-3">
+                        {pinnedCards.map((post) => (
+                          <Link key={post.id} href={`/community/post/${post.id}`}>
+                            <div className="relative rounded-lg overflow-hidden h-20 bg-muted hover-elevate cursor-pointer">
+                              {post.coverImage ? (
+                                <img 
+                                  src={post.coverImage} 
+                                  alt={post.title}
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#10B981]/20 to-[#059669]/20">
+                                  <CategoryIcon className="w-8 h-8 text-[#10B981]/50" />
+                                </div>
+                              )}
+                              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                              <div className="absolute bottom-1 left-2 right-2">
+                                <div className="flex items-center gap-1 mb-0.5">
+                                  <Pin className="w-2.5 h-2.5 text-yellow-400" />
+                                </div>
+                                <p className="text-white text-xs font-medium line-clamp-1">{post.title}</p>
+                              </div>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                    
+                    {/* 일반 글 목록 (5개) */}
+                    {listPosts.length > 0 && (
+                      <div className="space-y-1">
+                        {listPosts.map((post) => (
+                          <Link key={post.id} href={`/community/post/${post.id}`}>
+                            <div 
+                              className="flex items-center justify-between py-1.5 hover-elevate cursor-pointer rounded px-1"
+                              data-testid={`link-community-post-${post.id}`}
+                            >
+                              <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 flex-1">
+                                {post.title}
+                              </span>
+                              <span className="text-xs text-muted-foreground ml-2 shrink-0 flex items-center gap-1">
+                                <Eye className="w-3 h-3" /> {post.viewCount}
+                              </span>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                    
+                    {allPosts.length === 0 && (
+                      <p className="text-sm text-muted-foreground text-center py-4">
+                        아직 게시글이 없습니다
+                      </p>
+                    )}
+                  </Card>
+                );
+              })}
+            </div>
           </div>
         )}
 
