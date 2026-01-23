@@ -31,14 +31,16 @@ export function PageHeader({
   const handleBack = () => {
     if (onBack) {
       onBack();
+    } else if (showBack && window.history.length > 1) {
+      window.history.back();
     }
   };
 
   const BackButton = (
     <button 
-      className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center transition-opacity hover:bg-white/30"
+      className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center transition-opacity hover:bg-white/30 border-0"
       data-testid="button-back"
-      onClick={onBack ? handleBack : undefined}
+      onClick={handleBack}
     >
       <ArrowLeft className="w-5 h-5 text-white" />
     </button>
@@ -51,7 +53,7 @@ export function PageHeader({
     >
       <div className="max-w-lg mx-auto">
         <div className="grid grid-cols-[40px_1fr_40px] items-center gap-2">
-          {onBack ? (
+          {(onBack || showBack) ? (
             BackButton
           ) : (
             <Link href="/">
