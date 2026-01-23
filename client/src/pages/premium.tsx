@@ -494,7 +494,7 @@ export default function Premium() {
             )}
             
             {/* 검색창 - 카테고리 탭 아래 */}
-            <div className="mb-4">
+            <div className="mb-4 -mt-2">
               <div className="relative">
                 <Input
                   type="text"
