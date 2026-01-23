@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import AdminLayout from "./admin-layout";
 import { 
@@ -26,7 +26,9 @@ import {
   X,
   ImagePlus,
   Link,
-  Pin
+  Pin,
+  Upload,
+  Loader2
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -43,7 +45,6 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { useTheme } from "@/components/theme-provider";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -53,6 +54,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
 
 interface PremiumGuide {
   id: string;
@@ -101,6 +108,7 @@ export default function AdminPremiumContent() {
   const { toast } = useToast();
   const { primaryColor } = useTheme();
   const queryClient = useQueryClient();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   
   const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [activeTab, setActiveTab] = useState("all");
@@ -108,13 +116,13 @@ export default function AdminPremiumContent() {
   const [selectedGuide, setSelectedGuide] = useState<PremiumGuide | null>(null);
   const [isPinned, setIsPinned] = useState(false);
   const [imageUrl, setImageUrl] = useState("");
+  const [isUploading, setIsUploading] = useState(false);
   
   const [formData, setFormData] = useState({
     categoryId: "",
     guideType: "monthly",
     title: "",
     content: "",
-    coverImage: "",
     images: [] as string[],
     order: 0,
     isActive: true,
@@ -136,7 +144,7 @@ export default function AdminPremiumContent() {
   const guides = guidesData?.guides || [];
 
   const createMutation = useMutation({
-    mutationFn: async (data: typeof formData) => {
+    mutationFn: async (data: typeof formData & { coverImage?: string }) => {
       const response = await fetch("/api/admin/premium-guides", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -158,7 +166,7 @@ export default function AdminPremiumContent() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: async ({ id, data }: { id: string; data: typeof formData }) => {
+    mutationFn: async ({ id, data }: { id: string; data: typeof formData & { coverImage?: string } }) => {
       const response = await fetch(`/api/admin/premium-guides/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -206,7 +214,6 @@ export default function AdminPremiumContent() {
       guideType: "monthly",
       title: "",
       content: "",
-      coverImage: "",
       images: [],
       order: 0,
       isActive: true,
@@ -240,7 +247,6 @@ export default function AdminPremiumContent() {
       guideType: guide.guideType || "monthly",
       title: guide.title || "",
       content: guide.content || "",
-      coverImage: guide.coverImage || "",
       images: guide.images || [],
       order: isPinnedGuide ? (guide.order - 1000) : (guide.order || 0),
       isActive: guide.isActive,
@@ -257,7 +263,8 @@ export default function AdminPremiumContent() {
     
     const saveData = {
       ...formData,
-      order: isPinned ? formData.order + 1000 : formData.order,
+      order: isPinned ? 1000 : 0,
+      coverImage: formData.images.length > 0 ? formData.images[0] : undefined,
     };
     
     if (viewMode === "create") {
@@ -293,6 +300,61 @@ export default function AdminPremiumContent() {
       ...prev,
       images: prev.images.filter((_, i) => i !== index),
     }));
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    setIsUploading(true);
+    
+    try {
+      for (const file of Array.from(files)) {
+        const requestRes = await fetch("/api/uploads/request-url", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({
+            name: file.name,
+            size: file.size,
+            contentType: file.type,
+          }),
+        });
+
+        if (!requestRes.ok) {
+          throw new Error("Failed to get upload URL");
+        }
+
+        const { uploadURL, objectPath } = await requestRes.json();
+
+        const uploadRes = await fetch(uploadURL, {
+          method: "PUT",
+          body: file,
+          headers: {
+            "Content-Type": file.type,
+          },
+        });
+
+        if (!uploadRes.ok) {
+          throw new Error("Failed to upload file");
+        }
+
+        setFormData(prev => ({
+          ...prev,
+          images: [...prev.images, objectPath],
+        }));
+      }
+      
+      toast({ title: "이미지가 업로드되었습니다." });
+    } catch (error) {
+      console.error("Upload error:", error);
+      toast({ title: "이미지 업로드 실패", variant: "destructive" });
+    } finally {
+      setIsUploading(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+    }
   };
 
   const filteredGuides = guides.filter((guide) => {
@@ -355,27 +417,18 @@ export default function AdminPremiumContent() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium">정렬 순서</Label>
-                  <div className="flex items-center gap-4">
-                    <Input
-                      type="number"
-                      value={formData.order}
-                      onChange={(e) => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })}
-                      className="flex-1"
-                      data-testid="input-order"
+                  <Label className="text-sm font-medium">표시 옵션</Label>
+                  <div className="flex items-center gap-2 h-10">
+                    <Checkbox
+                      id="isPinned"
+                      checked={isPinned}
+                      onCheckedChange={(checked) => setIsPinned(checked === true)}
+                      data-testid="checkbox-pinned"
                     />
-                    <div className="flex items-center gap-2">
-                      <Checkbox
-                        id="isPinned"
-                        checked={isPinned}
-                        onCheckedChange={(checked) => setIsPinned(checked === true)}
-                        data-testid="checkbox-pinned"
-                      />
-                      <Label htmlFor="isPinned" className="flex items-center gap-1 text-sm cursor-pointer">
-                        <Pin className="w-4 h-4" />
-                        상단고정
-                      </Label>
-                    </div>
+                    <Label htmlFor="isPinned" className="flex items-center gap-1 text-sm cursor-pointer">
+                      <Pin className="w-4 h-4" />
+                      상단고정
+                    </Label>
                   </div>
                 </div>
               </div>
@@ -397,70 +450,98 @@ export default function AdminPremiumContent() {
                   이미지
                 </Label>
                 
-                <div className="space-y-3">
-                  <div className="flex gap-2">
-                    <Input
-                      value={imageUrl}
-                      onChange={(e) => setImageUrl(e.target.value)}
-                      placeholder="이미지 URL을 입력하세요"
-                      className="flex-1"
-                      data-testid="input-image-url"
+                <Tabs defaultValue="upload" className="w-full">
+                  <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="upload" className="flex items-center gap-2">
+                      <Upload className="w-4 h-4" />
+                      직접 업로드
+                    </TabsTrigger>
+                    <TabsTrigger value="url" className="flex items-center gap-2">
+                      <Link className="w-4 h-4" />
+                      URL 입력
+                    </TabsTrigger>
+                  </TabsList>
+                  <TabsContent value="upload" className="space-y-3 mt-3">
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      onChange={handleFileUpload}
+                      className="hidden"
+                      data-testid="input-file-upload"
                     />
                     <Button
                       type="button"
                       variant="outline"
-                      onClick={handleAddImageUrl}
-                      className="border-0 shrink-0"
-                      data-testid="button-add-image"
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={isUploading}
+                      className="w-full border-dashed border-2 h-20"
+                      data-testid="button-upload-image"
                     >
-                      <Link className="w-4 h-4 mr-2" />
-                      추가
+                      {isUploading ? (
+                        <>
+                          <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                          업로드 중...
+                        </>
+                      ) : (
+                        <>
+                          <Upload className="w-5 h-5 mr-2" />
+                          클릭하여 이미지 선택
+                        </>
+                      )}
                     </Button>
-                  </div>
-
-                  {formData.images.length > 0 && (
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                      {formData.images.map((img, index) => (
-                        <div key={index} className="relative group">
-                          <img 
-                            src={img} 
-                            alt={`이미지 ${index + 1}`}
-                            className="w-full h-24 object-cover rounded-lg"
-                            onError={(e) => (e.currentTarget.src = 'https://via.placeholder.com/150?text=Error')}
-                          />
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveImage(index)}
-                            className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                            data-testid={`button-remove-image-${index}`}
-                          >
-                            <X className="w-3 h-3" />
-                          </button>
-                        </div>
-                      ))}
+                  </TabsContent>
+                  <TabsContent value="url" className="space-y-3 mt-3">
+                    <div className="flex gap-2">
+                      <Input
+                        value={imageUrl}
+                        onChange={(e) => setImageUrl(e.target.value)}
+                        placeholder="이미지 URL을 입력하세요"
+                        className="flex-1"
+                        data-testid="input-image-url"
+                      />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={handleAddImageUrl}
+                        className="border-0 shrink-0"
+                        data-testid="button-add-image"
+                      >
+                        <Plus className="w-4 h-4 mr-2" />
+                        추가
+                      </Button>
                     </div>
-                  )}
+                  </TabsContent>
+                </Tabs>
 
-                  <div className="space-y-2">
-                    <Label className="text-xs text-muted-foreground">대표 이미지 URL (선택)</Label>
-                    <Input
-                      value={formData.coverImage}
-                      onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
-                      placeholder="대표 이미지 URL을 입력하세요"
-                      data-testid="input-cover-image"
-                    />
-                    {formData.coverImage && (
-                      <div className="mt-2">
+                {formData.images.length > 0 && (
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
+                    {formData.images.map((img, index) => (
+                      <div key={index} className="relative group">
                         <img 
-                          src={formData.coverImage} 
-                          alt="대표 이미지" 
-                          className="max-w-full h-32 object-cover rounded-lg"
-                          onError={(e) => (e.currentTarget.style.display = 'none')}
+                          src={img} 
+                          alt={`이미지 ${index + 1}`}
+                          className="w-full h-24 object-cover rounded-lg"
+                          onError={(e) => (e.currentTarget.src = 'https://via.placeholder.com/150?text=Error')}
                         />
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveImage(index)}
+                          className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                          data-testid={`button-remove-image-${index}`}
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                        {index === 0 && (
+                          <span className="absolute bottom-1 left-1 bg-black/60 text-white text-xs px-1.5 py-0.5 rounded">
+                            대표
+                          </span>
+                        )}
                       </div>
-                    )}
+                    ))}
                   </div>
-                </div>
+                )}
               </div>
 
               <div className="space-y-2">
@@ -482,7 +563,7 @@ export default function AdminPremiumContent() {
               variant="outline"
               size="lg"
               onClick={handleBackToList}
-              className="border-0 px-6"
+              className="border-0 px-8"
               data-testid="button-cancel-bottom"
             >
               <X className="w-5 h-5 mr-2" />
@@ -492,7 +573,7 @@ export default function AdminPremiumContent() {
               size="lg"
               onClick={handleSave}
               disabled={createMutation.isPending || updateMutation.isPending}
-              className="border-0 px-6"
+              className="border-0 px-8"
               style={{ backgroundColor: primaryColor }}
               data-testid="button-save-bottom"
             >
