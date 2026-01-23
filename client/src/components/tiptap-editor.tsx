@@ -25,7 +25,8 @@ import {
   Redo,
   Palette,
   Upload,
-  Loader2
+  Loader2,
+  Link
 } from 'lucide-react';
 import {
   Popover,
@@ -333,7 +334,7 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
           {isUploading ? (
             <Loader2 className="w-4 h-4 animate-spin" />
           ) : (
-            <Upload className="w-4 h-4" />
+            <ImageIcon className="w-4 h-4" />
           )}
         </Button>
 
@@ -346,7 +347,7 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
               className="h-7 w-7"
               data-testid="button-image-url"
             >
-              <ImageIcon className="w-4 h-4" />
+              <Link className="w-4 h-4" />
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-72 p-2">
