@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save, AlertTriangle, Plane, Upload, Loader2, ImageIcon } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save, AlertTriangle, Plane, Upload, Loader2, ImageIcon, Scissors, Sparkles, Dumbbell, Home as HomeIcon, type LucideIcon } from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import itineraryCardImage from "@assets/여행일정표_1769176122980.jpg";
@@ -1441,15 +1441,30 @@ export default function MyList() {
                         <div className="space-y-4">
                           {sortedSubCategories.map(subCat => {
                             const subItems = groupedBySubCategory[subCat];
+                            const subCategoryIcons: Record<string, LucideIcon> = {
+                              "호텔": Hotel,
+                              "카페": Coffee,
+                              "쇼핑": ShoppingBag,
+                              "식당": Utensils,
+                              "마사지": Sparkles,
+                              "약국": Stethoscope,
+                              "바이크렌탈": Bike,
+                              "클럽": Music,
+                              "주점": Beer,
+                              "마트": ShoppingCart,
+                              "이발관": Scissors,
+                              "부동산": HomeIcon,
+                              "골프": Dumbbell,
+                              "엔터테인먼트": Music,
+                              "사우나": Sparkles,
+                              "스파": Sparkles,
+                              "노래방": Music,
+                            };
+                            const SubCatIcon = subCategoryIcons[subCat] || Building2;
                             return (
                               <div key={subCat}>
                                 <div className="flex items-center gap-2 mb-2">
-                                  <div 
-                                    className="w-6 h-6 rounded-full flex items-center justify-center"
-                                    style={{ backgroundColor: `${config.color}20` }}
-                                  >
-                                    <IconComponent className="w-3 h-3" style={{ color: config.color }} />
-                                  </div>
+                                  <SubCatIcon className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
                                   <span className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB]">{subCat}</span>
                                   <span className="text-xs text-[#999999]">({subItems.length})</span>
                                 </div>
