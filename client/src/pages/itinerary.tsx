@@ -51,6 +51,7 @@ import {
   X,
   Grid3X3,
   Pencil,
+  Edit2,
   CalendarRange,
   Building2,
   Download,
@@ -943,19 +944,39 @@ export default function ItineraryPage() {
                             />
                           </div>
                           <div className="flex gap-2">
-                            <Select
-                              value={editingItem.category}
-                              onValueChange={(v) => setEditingItem({ ...editingItem, category: v })}
-                            >
-                              <SelectTrigger className="w-20 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8">
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {CATEGORIES.map(cat => (
-                                  <SelectItem key={cat} value={cat}>{cat}</SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
+                            {editingItem.category === "직접입력" || !CATEGORIES.includes(editingItem.category) ? (
+                              <div className="flex gap-1">
+                                <Input
+                                  value={editingItem.category === "직접입력" ? "" : editingItem.category}
+                                  onChange={(e) => setEditingItem({ ...editingItem, category: e.target.value })}
+                                  placeholder="카테고리 입력"
+                                  className="w-20 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
+                                />
+                                <Button 
+                                  size="icon" 
+                                  variant="ghost" 
+                                  className="h-8 w-8"
+                                  onClick={() => setEditingItem({ ...editingItem, category: CATEGORIES[0] })}
+                                >
+                                  <X className="w-3 h-3" />
+                                </Button>
+                              </div>
+                            ) : (
+                              <Select
+                                value={editingItem.category}
+                                onValueChange={(v) => setEditingItem({ ...editingItem, category: v })}
+                              >
+                                <SelectTrigger className="w-20 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {CATEGORIES.map(cat => (
+                                    <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                                  ))}
+                                  <SelectItem value="직접입력">직접입력</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            )}
                             <Input
                               value={editingItem.title}
                               onChange={(e) => setEditingItem({ ...editingItem, title: e.target.value })}
@@ -1189,27 +1210,52 @@ export default function ItineraryPage() {
               </div>
               <div>
                 <label className="text-sm font-medium text-[#666666] mb-1 block">카테고리</label>
-                <Select
-                  value={newItem.category}
-                  onValueChange={(v) => setNewItem({ ...newItem, category: v })}
-                >
-                  <SelectTrigger className="bg-[#F8F9FA] dark:bg-[#353739] border-none">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {CATEGORIES.map(cat => {
-                      const CatIcon = getCategoryIcon(cat);
-                      return (
-                        <SelectItem key={cat} value={cat}>
-                          <div className="flex items-center gap-2">
-                            <CatIcon className="w-4 h-4" style={{ color: getCategoryColor(cat) }} />
-                            {cat}
-                          </div>
-                        </SelectItem>
-                      );
-                    })}
-                  </SelectContent>
-                </Select>
+                {newItem.category === "직접입력" || (!CATEGORIES.includes(newItem.category) && newItem.category !== "") ? (
+                  <div className="flex gap-2">
+                    <Input
+                      value={newItem.category === "직접입력" ? "" : newItem.category}
+                      onChange={(e) => setNewItem({ ...newItem, category: e.target.value })}
+                      placeholder="카테고리 직접 입력"
+                      className="flex-1 bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                    />
+                    <Button 
+                      size="icon" 
+                      variant="ghost" 
+                      className="h-9 w-9"
+                      onClick={() => setNewItem({ ...newItem, category: CATEGORIES[0] })}
+                    >
+                      <X className="w-4 h-4" />
+                    </Button>
+                  </div>
+                ) : (
+                  <Select
+                    value={newItem.category}
+                    onValueChange={(v) => setNewItem({ ...newItem, category: v })}
+                  >
+                    <SelectTrigger className="bg-[#F8F9FA] dark:bg-[#353739] border-none">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {CATEGORIES.map(cat => {
+                        const CatIcon = getCategoryIcon(cat);
+                        return (
+                          <SelectItem key={cat} value={cat}>
+                            <div className="flex items-center gap-2">
+                              <CatIcon className="w-4 h-4" style={{ color: getCategoryColor(cat) }} />
+                              {cat}
+                            </div>
+                          </SelectItem>
+                        );
+                      })}
+                      <SelectItem value="직접입력">
+                        <div className="flex items-center gap-2">
+                          <Edit2 className="w-4 h-4 text-[#666666]" />
+                          직접입력
+                        </div>
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                )}
               </div>
               <div>
                 <label className="text-sm font-medium text-[#666666] mb-1 block">메모 (선택)</label>
