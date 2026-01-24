@@ -805,8 +805,8 @@ export default function AdminAnnouncements() {
                     className={`${!notice.isActive ? 'opacity-50' : ''} ${notice.isPinned ? 'border-amber-300 dark:border-amber-600 bg-amber-50/50 dark:bg-amber-900/10' : ''}`}
                     data-testid={`card-embassy-${notice.id}`}
                   >
-                    <CardContent className="p-3">
-                      <div className="space-y-2">
+                    <CardContent className="pt-3 px-3 pb-1">
+                      <div className="space-y-1">
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1 flex-wrap">
                             {notice.isPinned && (
@@ -829,7 +829,7 @@ export default function AdminAnnouncements() {
                               <Badge variant="secondary" className="text-xs">비활성</Badge>
                             )}
                           </div>
-                          <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
                             {notice.title}
                           </h3>
                           <div className="flex items-center gap-2 text-xs text-muted-foreground">
