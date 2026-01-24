@@ -266,7 +266,7 @@ export default function CommunicationCards() {
                   <button
                     key={idx}
                     onClick={() => setSelectedCardImage({ cards, index: idx })}
-                    className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl overflow-hidden text-left hover-elevate border border-[#E0E0E0] dark:border-[#4A4A4A]"
+                    className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl overflow-hidden text-left hover-elevate border border-[#BDBDBD] dark:border-[#5A5A5A]"
                     data-testid={`comm-card-${card.korean}`}
                   >
                     {card.image && communicationCardThumbnails[card.image] ? (
