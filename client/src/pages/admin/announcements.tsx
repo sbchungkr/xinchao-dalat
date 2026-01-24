@@ -527,9 +527,9 @@ export default function AdminAnnouncements() {
               <Bell className="w-4 h-4" />
               알림 관리
             </TabsTrigger>
-            <TabsTrigger value="embassy" className="flex items-center gap-2" data-testid="tab-embassy">
-              <Landmark className="w-4 h-4" />
-              재외공관 공지
+            <TabsTrigger value="embassy" className="flex items-center gap-1" data-testid="tab-embassy">
+              <Landmark className="w-4 h-4 flex-shrink-0" />
+              <span className="truncate">재외공관 공지</span>
             </TabsTrigger>
           </TabsList>
 
@@ -805,19 +805,19 @@ export default function AdminAnnouncements() {
                     className={`${!notice.isActive ? 'opacity-50' : ''} ${notice.isPinned ? 'border-amber-300 dark:border-amber-600 bg-amber-50/50 dark:bg-amber-900/10' : ''}`}
                     data-testid={`card-embassy-${notice.id}`}
                   >
-                    <CardContent className="p-4">
-                      <div className="space-y-3">
+                    <CardContent className="p-3">
+                      <div className="space-y-2">
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1 flex-wrap">
                             {notice.isPinned && (
-                              <Pin className="w-4 h-4 text-amber-500" />
+                              <Pin className="w-3 h-3 text-amber-500" />
                             )}
                             <Badge 
                               variant="outline" 
-                              className={notice.source === "embassy" 
+                              className={`text-xs ${notice.source === "embassy" 
                                 ? "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-700" 
                                 : "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700"
-                              }
+                              }`}
                             >
                               {notice.source === "embassy" ? (
                                 <><Landmark className="w-3 h-3 mr-1" />대사관</>
@@ -829,10 +829,10 @@ export default function AdminAnnouncements() {
                               <Badge variant="secondary" className="text-xs">비활성</Badge>
                             )}
                           </div>
-                          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                          <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
                             {notice.title}
                           </h3>
-                          <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
+                          <div className="flex items-center gap-2 text-xs text-muted-foreground">
                             <Calendar className="w-3 h-3" />
                             <span>{formatDate(notice.publishedAt)}</span>
                           </div>
