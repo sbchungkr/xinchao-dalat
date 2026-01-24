@@ -40,6 +40,50 @@ const userLocationIcon = new L.Icon({
   shadowSize: [41, 41],
 });
 
+// 썸네일 URL 생성 헬퍼 함수
+function getThumbnailUrl(imageUrl: string | undefined): string {
+  if (!imageUrl) return "";
+  if (!imageUrl.includes("/objects/uploads/")) return imageUrl;
+  // 원본 URL에서 썸네일 URL 생성 (파일명_thumb 형태)
+  return imageUrl.replace(/(\.[^.]+)$/, "_thumb$1");
+}
+
+// 썸네일이 없으면 원본으로 폴백하는 이미지 컴포넌트
+function OptimizedImage({ 
+  src, 
+  alt, 
+  className,
+  fallbackSrc,
+  onClick
+}: { 
+  src: string; 
+  alt: string; 
+  className?: string;
+  fallbackSrc?: string;
+  onClick?: () => void;
+}) {
+  const thumbnailUrl = getThumbnailUrl(src);
+  const handleError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const target = e.currentTarget;
+    // 썸네일 로드 실패 시 원본으로 폴백
+    if (target.src !== src) {
+      target.src = src;
+    } else if (fallbackSrc && target.src !== fallbackSrc) {
+      target.src = fallbackSrc;
+    }
+  };
+  
+  return (
+    <img 
+      src={thumbnailUrl || src}
+      alt={alt}
+      className={className}
+      onError={handleError}
+      onClick={onClick}
+    />
+  );
+}
+
 interface SearchModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -279,7 +323,7 @@ function SearchModal({
                 >
                   <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-gray-200 dark:bg-gray-700">
                     {(place.mainImage || place.images?.[0]) && (
-                      <img
+                      <OptimizedImage
                         src={place.mainImage || place.images?.[0]}
                         alt={place.name}
                         className="w-full h-full object-cover"
@@ -1731,7 +1775,7 @@ export default function Places() {
                             <div className="flex gap-3">
                               <div className="relative flex-shrink-0">
                                 {business.mainImage ? (
-                                  <img
+                                  <OptimizedImage
                                     src={business.mainImage}
                                     alt={business.name}
                                     className="w-20 h-20 rounded-lg object-cover"
@@ -1877,10 +1921,11 @@ export default function Places() {
                       className="aspect-[3/2] relative cursor-pointer"
                       onClick={() => setSelectedPlace(place)}
                     >
-                      <img 
+                      <OptimizedImage 
                         src={place.images?.[0] || SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
                         alt={place.name}
                         className="w-full h-full object-cover"
+                        fallbackSrc={SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
                       />
                       <button
                         onClick={(e) => toggleFavorite(e, place.id, place.name, place.category, place.mainImage || place.galleryImages?.[0] || place.images?.[0])}
