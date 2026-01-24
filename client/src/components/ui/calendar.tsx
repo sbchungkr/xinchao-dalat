@@ -49,7 +49,7 @@ function Calendar({
         day_range_end: "day-range-end",
         day_selected:
           "bg-red-500 text-white rounded-full hover:bg-red-600 hover:text-white focus:bg-red-500 focus:text-white",
-        day_today: "bg-red-500 text-white rounded-full",
+        day_today: "border border-red-500 text-red-500 rounded-full",
         day_outside:
           "day-outside text-muted-foreground opacity-50",
         day_disabled: "text-muted-foreground opacity-50",

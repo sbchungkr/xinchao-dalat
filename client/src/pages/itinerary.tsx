@@ -1393,7 +1393,6 @@ export default function ItineraryPage() {
               여행 날짜를 선택하면 자동으로 샘플일정이 생성되니 수정해서 사용하세요
             </p>
           </div>
-          <ChevronRight className="w-5 h-5 text-[#999999]" />
         </button>
 
         {itineraries.length > 0 && (
