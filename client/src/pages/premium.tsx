@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, Building, UsersRound, Wine } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, Building, UsersRound, Wine, Compass } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -98,7 +98,7 @@ interface GuidesResponse {
 }
 
 const guideTypeInfo: Record<string, { label: string; icon: typeof BookOpen; color: string }> = {
-  monthly: { label: "유용한 정보", icon: Calendar, color: "#8B5CF6" },
+  monthly: { label: "여행 도우미", icon: Compass, color: "#8B5CF6" },
   travel_course: { label: "여행 코스", icon: BookOpen, color: "#3B82F6" },
   drive_route: { label: "드라이브 루트", icon: Car, color: "#10B981" },
   living_guide: { label: "생활 가이드", icon: Home, color: "#F59E0B" },
@@ -505,10 +505,10 @@ export default function Premium() {
 
         {communitySummary && (
           <div className="mb-6 -mt-3">
-            {/* 유용한 정보 타이틀 */}
+            {/* 여행 도우미 타이틀 */}
             <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
-              <BookOpen className="w-5 h-5" style={{ color: primaryColor }} />
-              유용한 정보
+              <Compass className="w-5 h-5" style={{ color: primaryColor }} />
+              여행 도우미
             </h2>
             
             {/* 일정표 만들기 & 소통카드 카드 */}
@@ -596,6 +596,12 @@ export default function Premium() {
                 </div>
               );
             })()}
+            
+            {/* 다낭정보 게시판 타이틀 */}
+            <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white mb-3 mt-4 flex items-center gap-2">
+              <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
+              다낭정보 게시판
+            </h2>
             
             {/* 커뮤니티 게시판 카테고리 탭 - 색상 구분 스타일 */}
             <div className="mb-1">
