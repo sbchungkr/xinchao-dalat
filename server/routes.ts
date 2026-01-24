@@ -5,7 +5,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment } from "@shared/schema";
 import { eq, asc, desc, ne, and, or, isNull, sql, like } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -5729,6 +5729,174 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Failed to delete community post:", error);
       res.status(500).json({ error: "Failed to delete post" });
+    }
+  });
+
+  // ==================== COMMUNITY COMMENTS API ====================
+  
+  // Get comments for a post (with nested replies)
+  app.get("/api/community/posts/:postId/comments", async (req: Request, res: Response) => {
+    try {
+      const { postId } = req.params;
+      
+      const comments = await db.select()
+        .from(communityComments)
+        .where(and(
+          eq(communityComments.postId, postId),
+          eq(communityComments.isDeleted, false)
+        ))
+        .orderBy(asc(communityComments.createdAt));
+      
+      res.json(comments);
+    } catch (error) {
+      console.error("Failed to get comments:", error);
+      res.status(500).json({ error: "Failed to get comments" });
+    }
+  });
+
+  // Get comment count for a post
+  app.get("/api/community/posts/:postId/comments/count", async (req: Request, res: Response) => {
+    try {
+      const { postId } = req.params;
+      
+      const result = await db.select({ count: sql<number>`count(*)::int` })
+        .from(communityComments)
+        .where(and(
+          eq(communityComments.postId, postId),
+          eq(communityComments.isDeleted, false)
+        ));
+      
+      res.json({ count: result[0]?.count || 0 });
+    } catch (error) {
+      console.error("Failed to get comment count:", error);
+      res.status(500).json({ error: "Failed to get comment count" });
+    }
+  });
+
+  // Get comment counts for multiple posts (for list view)
+  app.post("/api/community/comments/counts", async (req: Request, res: Response) => {
+    try {
+      const { postIds } = req.body as { postIds: string[] };
+      
+      if (!postIds || !Array.isArray(postIds) || postIds.length === 0) {
+        return res.json({});
+      }
+      
+      const result = await db.select({
+        postId: communityComments.postId,
+        count: sql<number>`count(*)::int`
+      })
+        .from(communityComments)
+        .where(and(
+          sql`${communityComments.postId} = ANY(${postIds})`,
+          eq(communityComments.isDeleted, false)
+        ))
+        .groupBy(communityComments.postId);
+      
+      const counts: Record<string, number> = {};
+      result.forEach(r => {
+        counts[r.postId] = r.count;
+      });
+      
+      res.json(counts);
+    } catch (error) {
+      console.error("Failed to get comment counts:", error);
+      res.status(500).json({ error: "Failed to get comment counts" });
+    }
+  });
+
+  // Create a comment
+  app.post("/api/community/posts/:postId/comments", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { postId } = req.params;
+      const { content, parentId } = req.body;
+      
+      if (!content || !content.trim()) {
+        return res.status(400).json({ error: "Content is required" });
+      }
+      
+      const comment: InsertCommunityComment = {
+        postId,
+        parentId: parentId || null,
+        content: content.trim(),
+        authorId: req.user!.id,
+        authorName: req.user!.displayName || req.user!.email || "익명",
+      };
+      
+      const [newComment] = await db.insert(communityComments)
+        .values(comment)
+        .returning();
+      
+      res.json(newComment);
+    } catch (error) {
+      console.error("Failed to create comment:", error);
+      res.status(500).json({ error: "Failed to create comment" });
+    }
+  });
+
+  // Update a comment
+  app.patch("/api/community/comments/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { id } = req.params;
+      const { content } = req.body;
+      
+      const [existing] = await db.select()
+        .from(communityComments)
+        .where(eq(communityComments.id, id));
+      
+      if (!existing) {
+        return res.status(404).json({ error: "Comment not found" });
+      }
+      
+      const isAdmin = req.user?.role === "admin" || req.user?.role === "subadmin";
+      if (existing.authorId !== req.user?.id && !isAdmin) {
+        return res.status(403).json({ error: "Not authorized" });
+      }
+      
+      const [updated] = await db.update(communityComments)
+        .set({ 
+          content: content.trim(),
+          updatedAt: new Date()
+        })
+        .where(eq(communityComments.id, id))
+        .returning();
+      
+      res.json(updated);
+    } catch (error) {
+      console.error("Failed to update comment:", error);
+      res.status(500).json({ error: "Failed to update comment" });
+    }
+  });
+
+  // Delete a comment (soft delete)
+  app.delete("/api/community/comments/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { id } = req.params;
+      
+      const [existing] = await db.select()
+        .from(communityComments)
+        .where(eq(communityComments.id, id));
+      
+      if (!existing) {
+        return res.status(404).json({ error: "Comment not found" });
+      }
+      
+      const isAdmin = req.user?.role === "admin" || req.user?.role === "subadmin";
+      if (existing.authorId !== req.user?.id && !isAdmin) {
+        return res.status(403).json({ error: "Not authorized" });
+      }
+      
+      await db.update(communityComments)
+        .set({ 
+          isDeleted: true,
+          updatedAt: new Date()
+        })
+        .where(eq(communityComments.id, id));
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete comment:", error);
+      res.status(500).json({ error: "Failed to delete comment" });
     }
   });
 
