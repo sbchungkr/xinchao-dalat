@@ -1218,7 +1218,7 @@ export default function ItineraryPage() {
               <DialogTitle>내 리스트에서 장소 선택</DialogTitle>
             </DialogHeader>
             <div className="overflow-y-auto max-h-[60vh]">
-              {savedItems.filter((item) => item.type === 'business').length === 0 ? (
+              {savedItems.filter((item) => ['restaurant', 'place', 'spot', 'hotel'].includes(item.type)).length === 0 ? (
                 <div className="text-center py-8">
                   <Heart className="w-12 h-12 mx-auto mb-3" style={{ color: `${primaryColor}40` }} />
                   <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
@@ -1231,7 +1231,7 @@ export default function ItineraryPage() {
               ) : (
                 <div className="space-y-2">
                   {savedItems
-                    .filter((item) => item.type === 'business')
+                    .filter((item) => ['restaurant', 'place', 'spot', 'hotel'].includes(item.type))
                     .map((item) => (
                     <button
                       key={`${item.type}-${item.id}`}
