@@ -264,13 +264,10 @@ export default function CommunityPostDetail() {
       
       <main className="container mx-auto px-4 py-4 max-w-4xl">
         <Card className="pt-3 px-4 pb-4 md:pt-4 md:px-6 md:pb-6">
-          <div className="flex items-center gap-2 mb-2">
-            <Link href={`/community/${post.category}`}>
-              <Badge variant="secondary" className="cursor-pointer hover-elevate">
-                <CategoryIcon className="w-3 h-3 mr-1" />
-                {categoryLabel}
-              </Badge>
-            </Link>
+          <div className="flex items-center gap-2 mb-1">
+            <h1 className="text-xl md:text-2xl font-bold text-[#1A1A1A] dark:text-white flex-1">
+              {post.title}
+            </h1>
             {post.isPinned && (
               <Badge variant="secondary" className="bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400">
                 <Pin className="w-3 h-3 mr-1" />
@@ -278,10 +275,6 @@ export default function CommunityPostDetail() {
               </Badge>
             )}
           </div>
-
-          <h1 className="text-xl md:text-2xl font-bold text-[#1A1A1A] dark:text-white mb-2">
-            {post.title}
-          </h1>
 
           <div className="border-b pb-2 mb-3">
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
