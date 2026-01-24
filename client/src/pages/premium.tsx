@@ -10,6 +10,8 @@ import PremiumRequired from "./premium-required";
 import * as LucideIcons from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
+import itineraryCardThumb from "@assets/itinerary-card-thumb.jpg";
+import communicationCardThumb from "@assets/communication-card-thumb.jpg";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -531,16 +533,12 @@ export default function Premium() {
                           className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left cursor-pointer"
                           data-testid="card-itinerary"
                         >
-                          <div className="relative aspect-[16/8] bg-gradient-to-br from-[#8B5CF6] to-[#A78BFA] flex items-center justify-center">
-                            <div className="flex items-center gap-3">
-                              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
-                                <Calendar className="w-6 h-6 text-white" />
-                              </div>
-                              <div className="text-white">
-                                <p className="text-lg font-bold">여행 일정표</p>
-                                <p className="text-xs opacity-80">나만의 맞춤 일정 만들기</p>
-                              </div>
-                            </div>
+                          <div className="relative aspect-[16/8]">
+                            <img 
+                              src={itineraryCardThumb} 
+                              alt="나만의 여행 일정표" 
+                              className="w-full h-full object-cover"
+                            />
                             <button
                               onClick={(e) => {
                                 e.preventDefault();
@@ -571,16 +569,12 @@ export default function Premium() {
                         className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left border-0"
                         data-testid="card-communication"
                       >
-                        <div className="relative aspect-[16/8] bg-gradient-to-br from-[#D4A574] to-[#C4956A] flex items-center justify-center">
-                          <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
-                              <MessageCircle className="w-6 h-6 text-white" />
-                            </div>
-                            <div className="text-white">
-                              <p className="text-lg font-bold">소통 카드</p>
-                              <p className="text-xs opacity-80">식당 · 카페 · 마사지</p>
-                            </div>
-                          </div>
+                        <div className="relative aspect-[16/8]">
+                          <img 
+                            src={communicationCardThumb} 
+                            alt="베트남어 소통카드" 
+                            className="w-full h-full object-cover"
+                          />
                           <div
                             onClick={(e) => {
                               e.stopPropagation();
