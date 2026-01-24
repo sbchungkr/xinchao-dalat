@@ -348,7 +348,6 @@ export default function ItineraryPage() {
     if (placeSelectionTarget === 'new') {
       setNewItem({
         ...newItem,
-        title: place.name,
         placeId: place.id,
         placeName: place.name,
         placeImage: place.image || "",
@@ -357,7 +356,6 @@ export default function ItineraryPage() {
     } else if (editingItem) {
       setEditingItem({
         ...editingItem,
-        title: place.name,
         placeId: place.id,
         placeName: place.name,
         placeImage: place.image || "",
@@ -1032,6 +1030,11 @@ export default function ItineraryPage() {
                             <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
                               {item.title}
                             </p>
+                            {item.placeName && (
+                              <p className="text-xs text-[#888888] dark:text-[#AAAAAA] truncate mt-0.5">
+                                {item.placeName}
+                              </p>
+                            )}
                             {item.memo && (
                               <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate mt-0.5">
                                 {item.memo}
