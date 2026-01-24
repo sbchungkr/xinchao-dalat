@@ -1218,19 +1218,21 @@ export default function ItineraryPage() {
               <DialogTitle>내 리스트에서 장소 선택</DialogTitle>
             </DialogHeader>
             <div className="overflow-y-auto max-h-[60vh]">
-              {savedItems.length === 0 ? (
+              {savedItems.filter((item) => item.type === 'business').length === 0 ? (
                 <div className="text-center py-8">
                   <Heart className="w-12 h-12 mx-auto mb-3" style={{ color: `${primaryColor}40` }} />
                   <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
                     저장된 장소가 없습니다
                   </p>
                   <p className="text-xs text-[#999999] mt-1">
-                    내 리스트에서 장소를 먼저 저장해주세요
+                    내 리스트에서 업소를 먼저 저장해주세요
                   </p>
                 </div>
               ) : (
                 <div className="space-y-2">
-                  {savedItems.map((item) => (
+                  {savedItems
+                    .filter((item) => item.type === 'business')
+                    .map((item) => (
                     <button
                       key={`${item.type}-${item.id}`}
                       onClick={() => handleSelectPlace(item)}
