@@ -5788,7 +5788,7 @@ export async function registerRoutes(
       })
         .from(communityComments)
         .where(and(
-          sql`${communityComments.postId} = ANY(${postIds})`,
+          inArray(communityComments.postId, postIds),
           eq(communityComments.isDeleted, false)
         ))
         .groupBy(communityComments.postId);

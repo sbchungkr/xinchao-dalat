@@ -283,33 +283,36 @@ export default function CommunityPostDetail() {
             {post.title}
           </h1>
 
-          <div className="flex items-center justify-between border-b pb-3 mb-4">
-            <div className="flex items-center gap-3 text-sm text-muted-foreground">
+          <div className="border-b pb-3 mb-4">
+            <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               <span>{post.authorName}</span>
+              <span>·</span>
               <span>{formatDate(post.createdAt)}</span>
+              <span>·</span>
               <span>조회 {post.viewCount}</span>
+              <span>·</span>
               <span className="flex items-center gap-1">
-                <MessageSquare className="w-4 h-4" />
+                <MessageSquare className="w-3.5 h-3.5" />
                 댓글 {comments.length}
               </span>
             </div>
             {canEdit && (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center justify-end gap-1 mt-2">
                 <Link href={`/community/${post.category}/edit/${post.id}`}>
-                  <Button variant="ghost" size="sm" className="border-0 gap-1" data-testid="button-edit-post">
-                    <Edit className="w-4 h-4" />
+                  <Button variant="ghost" size="sm" className="border-0 gap-1 h-7 px-2" data-testid="button-edit-post">
+                    <Edit className="w-3.5 h-3.5" />
                     수정
                   </Button>
                 </Link>
                 <Button 
                   variant="ghost" 
                   size="sm" 
-                  className="border-0 gap-1 text-red-500 hover:text-red-600"
+                  className="border-0 gap-1 h-7 px-2 text-red-500 hover:text-red-600"
                   onClick={handleDelete}
                   disabled={deleteMutation.isPending}
                   data-testid="button-delete-post"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-3.5 h-3.5" />
                   삭제
                 </Button>
               </div>
