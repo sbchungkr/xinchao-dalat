@@ -19,9 +19,6 @@ import {
   List,
   ListOrdered,
   ImageIcon,
-  Heading1,
-  Heading2,
-  Heading3,
   Undo,
   Redo,
   Palette,
@@ -144,7 +141,7 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
     },
     editorProps: {
       attributes: {
-        class: 'prose prose-sm dark:prose-invert max-w-none min-h-[200px] p-3 focus:outline-none',
+        class: 'prose prose-sm dark:prose-invert max-w-none min-h-[200px] p-3 focus:outline-none [&>p]:my-1 [&>ul]:my-1 [&>ol]:my-1 text-[14px]',
       },
     },
   });
@@ -268,39 +265,6 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
 
         <div className="w-px h-7 bg-border mx-0.5" />
 
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className={`h-7 w-7 ${editor.isActive('heading', { level: 1 }) ? 'bg-accent' : ''}`}
-          onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
-          data-testid="button-h1"
-        >
-          <Heading1 className="w-4 h-4" />
-        </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className={`h-7 w-7 ${editor.isActive('heading', { level: 2 }) ? 'bg-accent' : ''}`}
-          onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-          data-testid="button-h2"
-        >
-          <Heading2 className="w-4 h-4" />
-        </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className={`h-7 w-7 ${editor.isActive('heading', { level: 3 }) ? 'bg-accent' : ''}`}
-          onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
-          data-testid="button-h3"
-        >
-          <Heading3 className="w-4 h-4" />
-        </Button>
-        
-        <div className="w-px h-7 bg-border mx-0.5" />
-        
         <Button
           type="button"
           variant="ghost"

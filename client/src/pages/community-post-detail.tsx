@@ -312,7 +312,7 @@ export default function CommunityPostDetail() {
 
             {post.content && (
             <div 
-              className="prose prose-sm dark:prose-invert max-w-none"
+              className="prose prose-sm dark:prose-invert max-w-none [&>p]:my-1 [&>ul]:my-1 [&>ol]:my-1 text-[14px]"
               dangerouslySetInnerHTML={{ 
                 __html: post.content
                   .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')

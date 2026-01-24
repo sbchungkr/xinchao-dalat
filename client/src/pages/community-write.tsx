@@ -10,12 +10,7 @@ import { TipTapEditor } from "@/components/tiptap-editor";
 import { useAuth } from "@/hooks/use-auth";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { 
-  Save, Loader2, X,
-  MessageSquare, Palmtree, ShoppingBag, Home, Store, 
-  Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
-  Wallet, Scale, Building, UsersRound, Wine
-} from "lucide-react";
+import { Save, Loader2, X, MessageSquare } from "lucide-react";
 
 const communityLabels: Record<string, string> = {
   free: "자유게시판",
@@ -32,40 +27,6 @@ const communityLabels: Record<string, string> = {
   realestate: "부동산",
   community: "커뮤니티",
   nightlife: "유흥정보",
-};
-
-const communityDescriptions: Record<string, string> = {
-  free: "다낭에서의 일상, 생각, 이야기를 자유롭게 나눠보세요",
-  travel: "다낭 여행 팁, 추천 코스, 숨은 명소를 공유해주세요",
-  shopping: "쇼핑 정보, 할인 소식, 구매 후기를 나눠주세요",
-  living: "다낭 생활에 필요한 정보를 공유해주세요",
-  recommend: "믿을 수 있는 업소를 추천해주세요",
-  sports: "스포츠, 취미 활동 정보를 공유해주세요",
-  health: "건강 관리, 의료 정보를 나눠주세요",
-  learning: "학습, 교육 관련 정보를 공유해주세요",
-  festival: "축제, 이벤트 소식을 알려주세요",
-  finance: "금융, 보험 관련 정보를 공유해주세요",
-  legal: "법률, 행정 관련 정보를 나눠주세요",
-  realestate: "부동산 정보, 매물을 공유해주세요",
-  community: "커뮤니티 소식을 나눠주세요",
-  nightlife: "유흥 정보를 공유해주세요",
-};
-
-const categoryIcons: Record<string, typeof MessageSquare> = {
-  free: MessageSquare,
-  travel: Palmtree,
-  shopping: ShoppingBag,
-  living: Home,
-  recommend: Store,
-  sports: Dumbbell,
-  health: HeartPulse,
-  learning: GraduationCap,
-  festival: PartyPopper,
-  finance: Wallet,
-  legal: Scale,
-  realestate: Building,
-  community: UsersRound,
-  nightlife: Wine,
 };
 
 interface CommunityPost {
@@ -87,7 +48,6 @@ export default function CommunityWrite() {
   
   const isEditMode = !!postId;
   const categoryLabel = communityLabels[category || ""] || "게시판";
-  const CategoryIcon = categoryIcons[category || ""] || MessageSquare;
 
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
@@ -198,16 +158,6 @@ export default function CommunityWrite() {
       <main className="container mx-auto px-4 py-4 pb-24 max-w-4xl">
         <form onSubmit={handleSubmit}>
           <Card className="p-4 md:p-6 space-y-4">
-            <div className="-mt-1">
-              <div className="flex items-center gap-2">
-                <CategoryIcon className="w-5 h-5 text-[#10B981]" />
-                <span className="text-lg font-bold text-foreground">{categoryLabel}</span>
-              </div>
-              <p className="text-sm text-muted-foreground mt-1 ml-7">
-                {communityDescriptions[category || ""] || "자유롭게 글을 작성해주세요"}
-              </p>
-            </div>
-
             <div className="space-y-2">
               <Label htmlFor="title" className="flex items-center gap-1">
                 <MessageSquare className="w-4 h-4" />
