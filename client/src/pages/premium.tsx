@@ -405,7 +405,12 @@ export default function Premium() {
   const filteredCategories = (selectedFilter === "all" 
     ? (categoriesWithData || [])
     : (categoriesWithData || []).filter(cat => cat.section === selectedFilter)
-  ).filter(cat => cat.id !== "itinerary" && cat.id !== "communication-cards");
+  ).filter(cat => cat.id !== "itinerary" && cat.id !== "communication-cards" && cat.id !== "danang-youtubers" && cat.id !== "naver-cafe" && cat.id !== "kakao-chat");
+  
+  // 커뮤니티 탭에서 표시할 외부 커뮤니티 카드들
+  const communityExternalCards = (categoriesWithData || []).filter(cat => 
+    cat.id === "danang-youtubers" || cat.id === "naver-cafe" || cat.id === "kakao-chat"
+  );
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20 protected-content">
@@ -764,6 +769,7 @@ export default function Premium() {
                 const listPosts = allPosts.filter(p => !pinnedCards.includes(p)).slice(0, 10);
                 
                 return (
+                  <>
                   <Card className="p-4">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
@@ -860,6 +866,68 @@ export default function Premium() {
                     </p>
                   )}
                 </Card>
+                
+                {/* 커뮤니티 탭일 때 외부 커뮤니티 카드 표시 */}
+                {selectedCommunityTab === "community" && communityExternalCards.length > 0 && (
+                  <div className="mt-4 space-y-2">
+                    {communityExternalCards.map((card) => {
+                      const CardIcon = getIcon(card.icon);
+                      const isCardExpanded = expandedCategories.includes(card.id);
+                      return (
+                        <Card key={card.id} className="overflow-hidden">
+                          <button
+                            onClick={() => toggleCategory(card.id)}
+                            className="w-full px-4 py-3 flex items-center justify-between border-0 hover-elevate"
+                            data-testid={`button-toggle-${card.id}`}
+                          >
+                            <div className="flex items-center gap-3">
+                              <div 
+                                className="w-8 h-8 rounded-full flex items-center justify-center"
+                                style={{ backgroundColor: `${primaryColor}15` }}
+                              >
+                                <CardIcon className="w-4 h-4" style={{ color: primaryColor }} />
+                              </div>
+                              <span className="font-medium text-sm text-[#1A1A1A] dark:text-white">{card.title}</span>
+                            </div>
+                            {isCardExpanded ? (
+                              <ChevronUp className="w-4 h-4 text-muted-foreground" />
+                            ) : (
+                              <ChevronDown className="w-4 h-4 text-muted-foreground" />
+                            )}
+                          </button>
+                          {isCardExpanded && card.items && (
+                            <div className="px-4 pb-3 space-y-2">
+                              {card.items.map((item: any, idx: number) => {
+                                const description = item.description || "";
+                                const urlMatch = description.match(/(https?:\/\/[^\s]+)/);
+                                const url = urlMatch ? urlMatch[1] : null;
+                                const cleanDescription = description.replace(/(https?:\/\/[^\s]+)/g, '').trim();
+                                return (
+                                  <div key={idx} className="py-2 border-b border-border/50 last:border-0">
+                                    <div className="flex items-center justify-between">
+                                      <span className="font-medium text-sm">{item.title}</span>
+                                      {url && (
+                                        <a href={url} target="_blank" rel="noopener noreferrer">
+                                          <Button variant="ghost" size="sm" className="border-0 h-6 px-2 text-xs gap-1" data-testid={`button-external-${card.id}-${idx}`}>
+                                            바로가기 <ExternalLink className="w-3 h-3" />
+                                          </Button>
+                                        </a>
+                                      )}
+                                    </div>
+                                    {cleanDescription && (
+                                      <p className="text-xs text-muted-foreground mt-1 whitespace-pre-line">{cleanDescription}</p>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </Card>
+                      );
+                    })}
+                  </div>
+                )}
+                </>
               );
             })()}
           </div>
