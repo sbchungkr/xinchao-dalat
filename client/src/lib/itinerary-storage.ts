@@ -8,6 +8,11 @@ export interface ItineraryItem {
   title: string;
   category: string;
   memo: string;
+  // 장소 선택 정보
+  placeId?: string;
+  placeName?: string;
+  placeImage?: string;
+  placeType?: string; // 'spot' | 'restaurant' | 'place' | 'custom' | 'tip' | 'premium'
 }
 
 export interface ItineraryDay {
