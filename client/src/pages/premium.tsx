@@ -538,6 +538,8 @@ export default function Premium() {
                               src={itineraryCardThumb} 
                               alt="나만의 여행 일정표" 
                               className="w-full h-full object-cover"
+                              loading="lazy"
+                              decoding="async"
                             />
                             <button
                               onClick={(e) => {
@@ -574,6 +576,8 @@ export default function Premium() {
                             src={communicationCardThumb} 
                             alt="베트남어 소통카드" 
                             className="w-full h-full object-cover"
+                            loading="lazy"
+                            decoding="async"
                           />
                           <div
                             onClick={(e) => {
@@ -718,6 +722,8 @@ export default function Premium() {
                                           src={post.coverImage} 
                                           alt={post.title}
                                           className="w-full h-full object-cover"
+                                          loading="lazy"
+                                          decoding="async"
                                         />
                                       ) : (
                                         <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
@@ -797,6 +803,8 @@ export default function Premium() {
                                   src={post.coverImage} 
                                   alt={post.title}
                                   className="w-full h-full object-cover"
+                                  loading="lazy"
+                                  decoding="async"
                                 />
                               ) : (
                                 <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
@@ -832,6 +840,8 @@ export default function Premium() {
                                   src={post.coverImage} 
                                   alt={post.title}
                                   className="w-full h-full object-cover"
+                                  loading="lazy"
+                                  decoding="async"
                                 />
                               ) : (
                                 <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
@@ -1173,6 +1183,8 @@ export default function Premium() {
                                     src={communicationCardImages[card.image]}
                                     alt={card.korean}
                                     className="w-full aspect-[3/4] object-cover"
+                                    loading="lazy"
+                                    decoding="async"
                                   />
                                 ) : (
                                   <div className="w-full aspect-[3/4] bg-[#E0E0E0] dark:bg-[#404244] flex items-center justify-center">

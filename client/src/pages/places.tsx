@@ -80,6 +80,8 @@ function OptimizedImage({
       className={className}
       onError={handleError}
       onClick={onClick}
+      loading="lazy"
+      decoding="async"
     />
   );
 }

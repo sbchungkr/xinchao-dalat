@@ -69,6 +69,8 @@ function OptimizedImage({
       alt={alt}
       className={className}
       onError={handleError}
+      loading="lazy"
+      decoding="async"
     />
   );
 }
@@ -232,7 +234,7 @@ export default function Emergency() {
                 onClick={() => handleCall(EMERGENCY_NUMBERS.police)} 
                 data-testid="button-call-police"
               >
-                <img src={policeBgImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                <img src={policeBgImage} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-black/40" />
                 <div className="relative z-10 flex flex-col items-center">
                   <Shield className="w-6 h-6 text-white" />
@@ -245,7 +247,7 @@ export default function Emergency() {
                 onClick={() => handleCall(EMERGENCY_NUMBERS.ambulance)} 
                 data-testid="button-call-ambulance"
               >
-                <img src={ambulanceBgImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                <img src={ambulanceBgImage} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-black/40" />
                 <div className="relative z-10 flex flex-col items-center">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
@@ -260,7 +262,7 @@ export default function Emergency() {
                 onClick={() => handleCall(EMERGENCY_NUMBERS.fire)} 
                 data-testid="button-call-fire"
               >
-                <img src={firetruckBgImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                <img src={firetruckBgImage} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-black/40" />
                 <div className="relative z-10 flex flex-col items-center">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
