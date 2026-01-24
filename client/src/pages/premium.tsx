@@ -854,14 +854,14 @@ export default function Premium() {
                               <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 font-medium">
                                 {post.title}
                               </span>
-                              {/* 날짜/시간 + 조회수 같은 줄 (조회수 우측 정렬) */}
+                              {/* 작성자 날짜.시간 + 조회수/댓글수 */}
                               <div className="flex items-center justify-between mt-0.5">
                                 <span className="text-[10px] text-muted-foreground">
-                                  {new Date(post.createdAt).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}
+                                  {post.authorName} {new Date(post.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')}. {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false })}
                                 </span>
-                                <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4">
-                                  <Eye className="w-2.5 h-2.5 mr-0.5" /> {post.viewCount}
-                                </Badge>
+                                <span className="text-[10px] text-muted-foreground">
+                                  조회 {post.viewCount} 댓글 {post.commentCount || 0}
+                                </span>
                               </div>
                             </div>
                           </div>
