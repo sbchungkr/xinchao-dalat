@@ -806,7 +806,7 @@ export default function AdminAnnouncements() {
                     data-testid={`card-embassy-${notice.id}`}
                   >
                     <CardContent className="p-4">
-                      <div className="flex items-start justify-between gap-3">
+                      <div className="space-y-3">
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1 flex-wrap">
                             {notice.isPinned && (
@@ -829,7 +829,7 @@ export default function AdminAnnouncements() {
                               <Badge variant="secondary" className="text-xs">비활성</Badge>
                             )}
                           </div>
-                          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
                             {notice.title}
                           </h3>
                           <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
@@ -837,7 +837,7 @@ export default function AdminAnnouncements() {
                             <span>{formatDate(notice.publishedAt)}</span>
                           </div>
                         </div>
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-1 justify-end">
                           <Button
                             size="icon"
                             variant="ghost"
