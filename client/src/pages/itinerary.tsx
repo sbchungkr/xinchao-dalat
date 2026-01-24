@@ -230,6 +230,8 @@ export default function ItineraryPage() {
   });
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
+  const [startDateOpen, setStartDateOpen] = useState(false);
+  const [endDateOpen, setEndDateOpen] = useState(false);
   const [editingName, setEditingName] = useState(false);
   const [tempName, setTempName] = useState("");
   const [editingHotel, setEditingHotel] = useState(false);
@@ -481,7 +483,7 @@ export default function ItineraryPage() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-xs text-[#666666] dark:text-[#BBBBBB] mb-1 block">시작 날짜</label>
-                <Popover>
+                <Popover open={startDateOpen} onOpenChange={setStartDateOpen}>
                   <PopoverTrigger asChild>
                     <Button
                       variant="outline"
@@ -495,8 +497,17 @@ export default function ItineraryPage() {
                   <PopoverContent className="w-auto p-0" align="start">
                     <CalendarComponent
                       mode="single"
-                      selected={startDate ? new Date(startDate) : undefined}
-                      onSelect={(date) => date && setStartDate(date.toISOString().split('T')[0])}
+                      selected={startDate ? new Date(startDate + "T00:00:00") : undefined}
+                      onSelect={(date) => {
+                        if (date) {
+                          const year = date.getFullYear();
+                          const month = String(date.getMonth() + 1).padStart(2, '0');
+                          const day = String(date.getDate()).padStart(2, '0');
+                          setStartDate(`${year}-${month}-${day}`);
+                          setStartDateOpen(false);
+                          setTimeout(() => setEndDateOpen(true), 100);
+                        }
+                      }}
                       initialFocus
                     />
                   </PopoverContent>
@@ -504,7 +515,7 @@ export default function ItineraryPage() {
               </div>
               <div>
                 <label className="text-xs text-[#666666] dark:text-[#BBBBBB] mb-1 block">종료 날짜</label>
-                <Popover>
+                <Popover open={endDateOpen} onOpenChange={setEndDateOpen}>
                   <PopoverTrigger asChild>
                     <Button
                       variant="outline"
@@ -518,9 +529,21 @@ export default function ItineraryPage() {
                   <PopoverContent className="w-auto p-0" align="start">
                     <CalendarComponent
                       mode="single"
-                      selected={endDate ? new Date(endDate) : undefined}
-                      onSelect={(date) => date && setEndDate(date.toISOString().split('T')[0])}
-                      disabled={(date) => startDate ? date < new Date(startDate) : false}
+                      selected={endDate ? new Date(endDate + "T00:00:00") : undefined}
+                      onSelect={(date) => {
+                        if (date) {
+                          const year = date.getFullYear();
+                          const month = String(date.getMonth() + 1).padStart(2, '0');
+                          const day = String(date.getDate()).padStart(2, '0');
+                          setEndDate(`${year}-${month}-${day}`);
+                          setEndDateOpen(false);
+                        }
+                      }}
+                      disabled={(date) => {
+                        if (!startDate) return false;
+                        const start = new Date(startDate + "T00:00:00");
+                        return date < start;
+                      }}
                       initialFocus
                     />
                   </PopoverContent>
