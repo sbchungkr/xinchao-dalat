@@ -612,10 +612,6 @@ export default function ItineraryPage() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={handleExportPdf} data-testid="button-export-pdf">
-                <FileText className="w-4 h-4 mr-2" />
-                PDF로 저장
-              </DropdownMenuItem>
               <DropdownMenuItem onClick={handleExportImage} data-testid="button-export-image">
                 <Image className="w-4 h-4 mr-2" />
                 이미지로 저장 (PNG)
@@ -685,10 +681,25 @@ export default function ItineraryPage() {
                                 className="p-1.5 rounded-md flex items-start gap-1 absolute left-1 right-1 z-10"
                                 style={{ backgroundColor: `${color}30`, top: 0, height: `${span * SLOT_HEIGHT - 8}px` }}
                               >
-                                <Icon className="w-3 h-3 flex-shrink-0 mt-0.5" style={{ color }} />
-                                <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-2">
-                                  {item.title}
-                                </p>
+                                {item.placeImage ? (
+                                  <img 
+                                    src={item.placeImage} 
+                                    alt={item.placeName || item.title}
+                                    className="w-5 h-5 rounded object-cover flex-shrink-0"
+                                  />
+                                ) : (
+                                  <Icon className="w-3 h-3 flex-shrink-0 mt-0.5" style={{ color }} />
+                                )}
+                                <div className="flex-1 min-w-0">
+                                  <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
+                                    {item.title}
+                                  </p>
+                                  {item.placeName && (
+                                    <p className="text-[10px] text-[#666666] dark:text-[#AAAAAA] truncate">
+                                      {item.placeName}
+                                    </p>
+                                  )}
+                                </div>
                               </div>
                             </div>
                           );

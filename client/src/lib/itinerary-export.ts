@@ -77,21 +77,24 @@ export async function exportToImage(
   
   ctx.fillStyle = "#1E3A5F";
   ctx.font = "bold 22px 'Noto Sans KR', Arial, sans-serif";
-  ctx.fillText(itinerary.name, padding, padding + 28);
+  const titleText = itinerary.name;
+  ctx.fillText(titleText, padding, padding + 28);
   
-  ctx.fillStyle = "#666666";
-  ctx.font = "14px 'Noto Sans KR', Arial, sans-serif";
-  ctx.fillText(`${itinerary.nights}박 ${itinerary.days}일 다낭 여행`, padding, padding + 50);
+  const titleWidth = ctx.measureText(titleText).width;
   
   if (itinerary.startDate && itinerary.endDate) {
-    ctx.fillStyle = "#333333";
+    ctx.fillStyle = "#666666";
     ctx.font = "13px 'Noto Sans KR', Arial, sans-serif";
     ctx.fillText(
       `${formatFullDate(itinerary.startDate)} ~ ${formatFullDate(itinerary.endDate)}`,
-      padding,
-      padding + 70
+      padding + titleWidth + 16,
+      padding + 28
     );
   }
+  
+  ctx.fillStyle = "#666666";
+  ctx.font = "14px 'Noto Sans KR', Arial, sans-serif";
+  ctx.fillText(`${itinerary.nights}박 ${itinerary.days}일 다낭 여행`, padding, padding + 55);
   
   ctx.strokeStyle = "#1E3A5F";
   ctx.lineWidth = 2;
@@ -99,6 +102,12 @@ export async function exportToImage(
   ctx.moveTo(padding, headerHeight);
   ctx.lineTo(totalWidth - padding, headerHeight);
   ctx.stroke();
+  
+  ctx.fillStyle = "#999999";
+  ctx.font = "11px 'Noto Sans KR', Arial, sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText("다낭여행의 모든것 씬짜오 다낭(xinchao.co.kr)", totalWidth - padding, headerHeight - 5);
+  ctx.textAlign = "left";
   
   try {
     const dataUrl = await htmlToImage.toPng(targetElement, {
