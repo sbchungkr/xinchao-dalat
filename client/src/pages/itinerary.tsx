@@ -579,7 +579,7 @@ export default function ItineraryPage() {
           </div>
 
           <Button
-            className="w-full h-12 text-white font-semibold"
+            className="w-full h-12 text-white font-semibold text-lg"
             style={{ backgroundColor: primaryColor }}
             disabled={!durationInfo}
             onClick={handleCreateItinerary}

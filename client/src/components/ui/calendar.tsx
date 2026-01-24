@@ -44,12 +44,12 @@ function Calendar({
         cell: "h-8 w-8 text-center text-sm p-0 relative focus-within:relative focus-within:z-20",
         day: cn(
           buttonVariants({ variant: "ghost" }),
-          "h-8 w-8 p-0 font-normal aria-selected:opacity-100"
+          "h-8 w-8 p-0 font-normal aria-selected:opacity-100 rounded-full"
         ),
         day_range_end: "day-range-end",
         day_selected:
-          "bg-red-500 text-white rounded-full hover:bg-red-600 hover:text-white focus:bg-red-500 focus:text-white",
-        day_today: "border-2 border-red-500 rounded-full",
+          "!bg-red-500 !text-white !rounded-full hover:!bg-red-600 focus:!bg-red-500",
+        day_today: "!border-2 !border-red-500 !rounded-full bg-transparent",
         day_outside:
           "day-outside text-muted-foreground opacity-50",
         day_disabled: "text-muted-foreground opacity-50",
