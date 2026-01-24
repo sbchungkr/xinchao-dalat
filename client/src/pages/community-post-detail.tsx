@@ -276,15 +276,20 @@ export default function CommunityPostDetail() {
             )}
           </div>
 
-          <div className="border-b pb-2 mb-3">
-            <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground mb-2">
+            <div className="flex items-center gap-2">
               <span>{post.authorName}</span>
               <span>{formatDate(post.createdAt)}</span>
+            </div>
+            <div className="flex items-center gap-2">
               <span>조회 {post.viewCount}</span>
               <span>댓글 {comments.length}</span>
             </div>
+          </div>
+
+          <div className="border-t pt-3 mb-3">
             {canEdit && (
-              <div className="flex items-center justify-end gap-1 mt-2">
+              <div className="flex items-center justify-end gap-1 mb-3">
                 <Link href={`/community/${post.category}/edit/${post.id}`}>
                   <Button variant="ghost" size="sm" className="border-0 gap-1 h-7 px-2" data-testid="button-edit-post">
                     <Edit className="w-3.5 h-3.5" />
@@ -304,9 +309,8 @@ export default function CommunityPostDetail() {
                 </Button>
               </div>
             )}
-          </div>
 
-          {post.content && (
+            {post.content && (
             <div 
               className="prose prose-sm dark:prose-invert max-w-none"
               dangerouslySetInnerHTML={{ 
@@ -319,17 +323,18 @@ export default function CommunityPostDetail() {
           )}
 
           {post.images && post.images.length > 0 && (
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-2 mt-4">
-              {post.images.map((img, idx) => (
-                <img 
-                  key={idx}
-                  src={img}
-                  alt={`이미지 ${idx + 1}`}
-                  className="w-full h-32 object-cover rounded-lg"
-                />
-              ))}
-            </div>
-          )}
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-2 mt-4">
+                {post.images.map((img, idx) => (
+                  <img 
+                    key={idx}
+                    src={img}
+                    alt={`이미지 ${idx + 1}`}
+                    className="w-full h-32 object-cover rounded-lg"
+                  />
+                ))}
+              </div>
+            )}
+          </div>
         </Card>
 
         {/* Comments Section */}
