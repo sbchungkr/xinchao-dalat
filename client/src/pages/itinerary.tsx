@@ -90,6 +90,7 @@ const CATEGORY_ICONS: Record<string, typeof Clock> = {
   "마사지": Sparkles,
   "카페": Coffee,
   "휴양": Heart,
+  "유흥": Sparkles,
 };
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -101,9 +102,10 @@ const CATEGORY_COLORS: Record<string, string> = {
   "마사지": "#14B8A6",
   "카페": "#6366F1",
   "휴양": "#10B981",
+  "유흥": "#D946EF",
 };
 
-const CATEGORIES = ["이동", "숙박", "관광", "식사", "쇼핑", "마사지", "카페", "휴양"];
+const CATEGORIES = ["이동", "숙박", "관광", "식사", "쇼핑", "마사지", "카페", "휴양", "유흥"];
 
 // 내 리스트 저장 아이템 타입
 interface SavedItem {
@@ -1283,7 +1285,7 @@ export default function ItineraryPage() {
               <DialogTitle>내 리스트에서 장소 선택</DialogTitle>
             </DialogHeader>
             <div className="overflow-y-auto max-h-[60vh]">
-              {savedItems.filter((item) => ['restaurant', 'place', 'spot', 'hotel'].includes(item.type)).length === 0 ? (
+              {savedItems.filter((item) => ['restaurant', 'place', 'spot', 'hotel', 'custom'].includes(item.type)).length === 0 ? (
                 <div className="text-center py-8">
                   <Heart className="w-12 h-12 mx-auto mb-3" style={{ color: `${primaryColor}40` }} />
                   <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
@@ -1296,7 +1298,7 @@ export default function ItineraryPage() {
               ) : (
                 <div className="space-y-2">
                   {savedItems
-                    .filter((item) => ['restaurant', 'place', 'spot', 'hotel'].includes(item.type))
+                    .filter((item) => ['restaurant', 'place', 'spot', 'hotel', 'custom'].includes(item.type))
                     .map((item) => (
                     <button
                       key={`${item.type}-${item.id}`}
