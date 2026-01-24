@@ -5472,6 +5472,19 @@ export async function registerRoutes(
     try {
       const summary: Record<string, { pinned: any[]; recent: any[]; total: number }> = {};
       
+      // Get comment counts for all posts
+      const commentCounts = await db.select({
+        postId: communityComments.postId,
+        count: sql<number>`count(*)`
+      })
+        .from(communityComments)
+        .groupBy(communityComments.postId);
+      
+      const commentCountMap: Record<string, number> = {};
+      for (const cc of commentCounts) {
+        commentCountMap[cc.postId] = Number(cc.count);
+      }
+      
       for (const category of communityCategories) {
         // Get pinned posts (up to 2)
         const pinnedPosts = await db.select()
@@ -5503,9 +5516,19 @@ export async function registerRoutes(
             eq(communityPosts.category, category)
           ));
         
+        // Add comment counts to posts
+        const pinnedWithComments = pinnedPosts.map(p => ({
+          ...p,
+          commentCount: commentCountMap[p.id] || 0
+        }));
+        const recentWithComments = recentPosts.map(p => ({
+          ...p,
+          commentCount: commentCountMap[p.id] || 0
+        }));
+        
         summary[category] = {
-          pinned: pinnedPosts,
-          recent: recentPosts,
+          pinned: pinnedWithComments,
+          recent: recentWithComments,
           total: Number(countResult[0]?.count || 0)
         };
       }
