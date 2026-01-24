@@ -216,13 +216,13 @@ export default function CommunityPostDetail() {
   const getReplies = (parentId: string) => comments.filter(c => c.parentId === parentId);
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("ko-KR", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    const date = new Date(dateString);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const hour = String(date.getHours()).padStart(2, '0');
+    const minute = String(date.getMinutes()).padStart(2, '0');
+    return `${year}.${month}.${day}. ${hour}:${minute}`;
   };
 
   const categoryLabel = communityLabels[post?.category || ""] || "게시판";
@@ -283,18 +283,12 @@ export default function CommunityPostDetail() {
             {post.title}
           </h1>
 
-          <div className="border-b pb-3 mb-4">
+          <div className="border-b pb-2 mb-3">
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               <span>{post.authorName}</span>
-              <span>·</span>
               <span>{formatDate(post.createdAt)}</span>
-              <span>·</span>
               <span>조회 {post.viewCount}</span>
-              <span>·</span>
-              <span className="flex items-center gap-1">
-                <MessageSquare className="w-3.5 h-3.5" />
-                댓글 {comments.length}
-              </span>
+              <span>댓글 {comments.length}</span>
             </div>
             {canEdit && (
               <div className="flex items-center justify-end gap-1 mt-2">
@@ -346,15 +340,15 @@ export default function CommunityPostDetail() {
         </Card>
 
         {/* Comments Section */}
-        <Card className="p-4 md:p-6 mt-4">
-          <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
-            <MessageSquare className="w-5 h-5" />
+        <Card className="p-3 md:p-4 mt-3">
+          <h3 className="font-semibold text-base mb-2 flex items-center gap-2">
+            <MessageSquare className="w-4 h-4" />
             댓글 ({comments.length})
           </h3>
 
           {/* Comment Input */}
           {isAuthenticated ? (
-            <div className="mb-6">
+            <div className="mb-3">
               <Textarea
                 placeholder="댓글을 입력하세요..."
                 value={commentText}
@@ -395,16 +389,16 @@ export default function CommunityPostDetail() {
               첫 번째 댓글을 작성해보세요
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-2">
               {topLevelComments.map((comment) => (
-                <div key={comment.id} className="border-b pb-4 last:border-0 last:pb-0">
+                <div key={comment.id} className="border-b pb-2 last:border-0 last:pb-0">
                   {/* Comment */}
-                  <div className="flex gap-3">
-                    <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center shrink-0">
-                      <User className="w-4 h-4 text-muted-foreground" />
+                  <div className="flex gap-2">
+                    <div className="w-7 h-7 rounded-full bg-muted flex items-center justify-center shrink-0">
+                      <User className="w-3.5 h-3.5 text-muted-foreground" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
+                      <div className="flex items-center gap-2 mb-0.5">
                         <span className="font-medium text-sm">{comment.authorName}</span>
                         <span className="text-xs text-muted-foreground">
                           {formatRelativeTime(comment.createdAt)}
@@ -440,19 +434,19 @@ export default function CommunityPostDetail() {
                       ) : (
                         <>
                           <p className="text-sm whitespace-pre-wrap">{comment.content}</p>
-                          <div className="flex items-center gap-2 mt-2">
+                          <div className="flex items-center gap-1 mt-1">
                             {isAuthenticated && (
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="h-6 px-2 text-xs border-0"
+                                className="h-5 px-1.5 text-xs border-0"
                                 onClick={() => {
                                   setReplyingTo(comment.id);
                                   setReplyText("");
                                 }}
                                 data-testid={`button-reply-${comment.id}`}
                               >
-                                <Reply className="w-3 h-3 mr-1" />
+                                <Reply className="w-3 h-3 mr-0.5" />
                                 답글
                               </Button>
                             )}
@@ -461,19 +455,19 @@ export default function CommunityPostDetail() {
                                 <Button
                                   variant="ghost"
                                   size="sm"
-                                  className="h-6 px-2 text-xs border-0"
+                                  className="h-5 px-1.5 text-xs border-0"
                                   onClick={() => handleEditComment(comment)}
                                 >
-                                  <Edit className="w-3 h-3 mr-1" />
+                                  <Edit className="w-3 h-3 mr-0.5" />
                                   수정
                                 </Button>
                                 <Button
                                   variant="ghost"
                                   size="sm"
-                                  className="h-6 px-2 text-xs text-red-500 border-0"
+                                  className="h-5 px-1.5 text-xs text-red-500 border-0"
                                   onClick={() => handleDeleteComment(comment.id)}
                                 >
-                                  <Trash2 className="w-3 h-3 mr-1" />
+                                  <Trash2 className="w-3 h-3 mr-0.5" />
                                   삭제
                                 </Button>
                               </>
@@ -486,7 +480,7 @@ export default function CommunityPostDetail() {
 
                   {/* Reply Form */}
                   {replyingTo === comment.id && (
-                    <div className="ml-11 mt-3">
+                    <div className="ml-9 mt-2">
                       <Textarea
                         placeholder="답글을 입력하세요..."
                         value={replyText}
@@ -524,27 +518,27 @@ export default function CommunityPostDetail() {
 
                   {/* Replies */}
                   {getReplies(comment.id).map((reply) => (
-                    <div key={reply.id} className="ml-11 mt-3 flex gap-3">
-                      <CornerDownRight className="w-4 h-4 text-muted-foreground shrink-0 mt-1" />
+                    <div key={reply.id} className="ml-9 mt-1.5 flex gap-2">
+                      <CornerDownRight className="w-3.5 h-3.5 text-muted-foreground shrink-0 mt-0.5" />
                       <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center shrink-0">
                         <User className="w-3 h-3 text-muted-foreground" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
+                        <div className="flex items-center gap-2 mb-0.5">
                           <span className="font-medium text-sm">{reply.authorName}</span>
                           <span className="text-xs text-muted-foreground">
                             {formatRelativeTime(reply.createdAt)}
                           </span>
                         </div>
                         {editingCommentId === reply.id ? (
-                          <div className="mt-2">
+                          <div className="mt-1">
                             <Textarea
                               value={editingText}
                               onChange={(e) => setEditingText(e.target.value)}
-                              className="mb-2 resize-none"
+                              className="mb-1.5 resize-none"
                               rows={2}
                             />
-                            <div className="flex gap-2">
+                            <div className="flex gap-1">
                               <Button
                                 size="sm"
                                 onClick={() => handleSaveEdit(reply.id)}
@@ -567,23 +561,23 @@ export default function CommunityPostDetail() {
                           <>
                             <p className="text-sm whitespace-pre-wrap">{reply.content}</p>
                             {user?.id === reply.authorId && (
-                              <div className="flex items-center gap-2 mt-2">
+                              <div className="flex items-center gap-1 mt-1">
                                 <Button
                                   variant="ghost"
                                   size="sm"
-                                  className="h-6 px-2 text-xs border-0"
+                                  className="h-5 px-1.5 text-xs border-0"
                                   onClick={() => handleEditComment(reply)}
                                 >
-                                  <Edit className="w-3 h-3 mr-1" />
+                                  <Edit className="w-3 h-3 mr-0.5" />
                                   수정
                                 </Button>
                                 <Button
                                   variant="ghost"
                                   size="sm"
-                                  className="h-6 px-2 text-xs text-red-500 border-0"
+                                  className="h-5 px-1.5 text-xs text-red-500 border-0"
                                   onClick={() => handleDeleteComment(reply.id)}
                                 >
-                                  <Trash2 className="w-3 h-3 mr-1" />
+                                  <Trash2 className="w-3 h-3 mr-0.5" />
                                   삭제
                                 </Button>
                               </div>

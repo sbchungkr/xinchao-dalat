@@ -192,19 +192,19 @@ export default function CommunityBoard() {
             )}
           </Card>
         ) : (
-          <div className="space-y-2">
+          <div className="space-y-1">
             {filteredPosts.map((post, index) => {
               const postNumber = (postsData?.total || 0) - ((currentPage - 1) * postsPerPage + index);
               return (
                 <Link key={post.id} href={`/community/post/${post.id}`}>
                   <Card 
-                    className="p-3 hover-elevate cursor-pointer"
+                    className="p-2.5 hover-elevate cursor-pointer"
                     data-testid={`card-post-${post.id}`}
                   >
-                    <div className="flex gap-3">
-                      <div className="w-8 shrink-0 text-center text-sm text-muted-foreground font-medium">
+                    <div className="flex gap-3 items-center">
+                      <div className="w-8 shrink-0 text-center text-sm text-muted-foreground font-medium flex items-center justify-center">
                         {post.isPinned ? (
-                          <Pin className="w-4 h-4 mx-auto text-yellow-600" />
+                          <Pin className="w-4 h-4 text-yellow-600" />
                         ) : (
                           postNumber
                         )}
