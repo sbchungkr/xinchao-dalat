@@ -529,7 +529,7 @@ export default function Premium() {
                           className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left cursor-pointer"
                           data-testid="card-itinerary"
                         >
-                          <div className="relative aspect-[16/10]">
+                          <div className="relative aspect-[16/8]">
                             <img 
                               src={itineraryCardImage} 
                               alt="나만의 여행 일정표" 
@@ -541,16 +541,16 @@ export default function Premium() {
                                 e.stopPropagation();
                                 toggleFavorite("itinerary", "나만의 여행 일정표", undefined);
                               }}
-                              className="absolute top-2 right-2 w-7 h-7 bg-black/40 rounded-full flex items-center justify-center border-0"
+                              className="absolute top-1.5 right-1.5 w-6 h-6 bg-black/40 rounded-full flex items-center justify-center border-0"
                               data-testid="button-favorite-itinerary"
                             >
                               <Heart 
-                                className={`w-4 h-4 ${favorites.includes("itinerary") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
+                                className={`w-3.5 h-3.5 ${favorites.includes("itinerary") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
                                 strokeWidth={1.5}
                               />
                             </button>
                           </div>
-                          <div className="p-2.5 flex items-center gap-2">
+                          <div className="py-1.5 px-2 flex items-center gap-1.5">
                             <Calendar className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                             <span className="text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-1">나만의 여행 일정표</span>
                           </div>
@@ -565,7 +565,7 @@ export default function Premium() {
                         className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left border-0"
                         data-testid="card-communication"
                       >
-                        <div className="relative aspect-[16/10]">
+                        <div className="relative aspect-[16/8]">
                           <img 
                             src={communicationCardImage} 
                             alt="베트남어 소통카드" 
@@ -577,16 +577,16 @@ export default function Premium() {
                               e.preventDefault();
                               toggleFavorite("communication-cards", "베트남어 소통카드", undefined);
                             }}
-                            className="absolute top-2 right-2 w-7 h-7 bg-black/40 rounded-full flex items-center justify-center border-0 cursor-pointer"
+                            className="absolute top-1.5 right-1.5 w-6 h-6 bg-black/40 rounded-full flex items-center justify-center border-0 cursor-pointer"
                             data-testid="button-favorite-communication"
                           >
                             <Heart 
-                              className={`w-4 h-4 ${favorites.includes("communication-cards") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
+                              className={`w-3.5 h-3.5 ${favorites.includes("communication-cards") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
                               strokeWidth={1.5}
                             />
                           </div>
                         </div>
-                        <div className="p-2.5 flex items-center gap-2">
+                        <div className="py-1.5 px-2 flex items-center gap-1.5">
                           <MessageCircle className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                           <span className="text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-1">베트남어 소통카드</span>
                         </div>
