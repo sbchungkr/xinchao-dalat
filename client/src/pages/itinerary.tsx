@@ -544,6 +544,9 @@ export default function ItineraryPage() {
                         const start = new Date(startDate + "T00:00:00");
                         return date < start;
                       }}
+                      modifiers={startDate ? { startDay: new Date(startDate + "T00:00:00") } : {}}
+                      modifiersClassNames={{ startDay: "bg-blue-500 text-white rounded-full" }}
+                      defaultMonth={startDate ? new Date(startDate + "T00:00:00") : undefined}
                       initialFocus
                     />
                   </PopoverContent>
