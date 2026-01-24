@@ -776,9 +776,6 @@ export default function AdminAnnouncements() {
                 <Landmark className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5" />
                 <div>
                   <p className="text-sm font-medium text-blue-900 dark:text-blue-100">외교부 해외안전여행정보</p>
-                  <p className="text-xs text-blue-700 dark:text-blue-300 mt-1">
-                    아래 링크에서 대사관/영사관 공지를 확인하고 필요한 내용을 등록하세요.
-                  </p>
                   <a 
                     href="https://overseas.mofa.go.kr/vn-danang-ko/brd/m_27026/list.do" 
                     target="_blank" 
