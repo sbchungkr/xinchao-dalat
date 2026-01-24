@@ -197,6 +197,12 @@ export default function Login() {
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const errorParam = urlParams.get("error");
+    const modeParam = urlParams.get("mode");
+    
+    if (modeParam === "register") {
+      setMode("register");
+    }
+    
     if (errorParam) {
       switch (errorParam) {
         case "not_configured":
