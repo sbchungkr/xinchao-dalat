@@ -1,10 +1,11 @@
-import { useEditor, EditorContent } from '@tiptap/react';
+import { useEditor, EditorContent, Extension } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Underline from '@tiptap/extension-underline';
 import { TextStyle } from '@tiptap/extension-text-style';
 import { Color } from '@tiptap/extension-color';
 import TextAlign from '@tiptap/extension-text-align';
 import Image from '@tiptap/extension-image';
+import FontFamily from '@tiptap/extension-font-family';
 import { useEffect, useCallback, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -24,18 +25,84 @@ import {
   Undo,
   Redo,
   Palette,
-  Upload,
   Loader2,
-  Link
+  Link,
+  Type,
+  ALargeSmall
 } from 'lucide-react';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+
+// Custom FontSize extension
+const FontSize = Extension.create({
+  name: 'fontSize',
+  addOptions() {
+    return {
+      types: ['textStyle'],
+    };
+  },
+  addGlobalAttributes() {
+    return [
+      {
+        types: this.options.types,
+        attributes: {
+          fontSize: {
+            default: null,
+            parseHTML: element => element.style.fontSize?.replace(/['"]+/g, ''),
+            renderHTML: attributes => {
+              if (!attributes.fontSize) {
+                return {};
+              }
+              return {
+                style: `font-size: ${attributes.fontSize}`,
+              };
+            },
+          },
+        },
+      },
+    ];
+  },
+  addCommands() {
+    return {
+      setFontSize: (fontSize: string) => ({ chain }: any) => {
+        return chain().setMark('textStyle', { fontSize }).run();
+      },
+      unsetFontSize: () => ({ chain }: any) => {
+        return chain().setMark('textStyle', { fontSize: null }).removeEmptyTextStyle().run();
+      },
+    };
+  },
+});
+
+const fontFamilies = [
+  { name: '기본', value: '' },
+  { name: 'Noto Sans KR', value: 'Noto Sans KR' },
+  { name: '나눔고딕', value: 'Nanum Gothic' },
+  { name: '맑은 고딕', value: 'Malgun Gothic' },
+  { name: 'Arial', value: 'Arial' },
+  { name: 'Georgia', value: 'Georgia' },
+];
+
+const fontSizes = [
+  { name: '작게', value: '12px' },
+  { name: '보통', value: '14px' },
+  { name: '크게', value: '18px' },
+  { name: '매우 크게', value: '24px' },
+  { name: '특대', value: '32px' },
+];
 
 interface TipTapEditorProps {
   content: string;
@@ -61,6 +128,8 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
       Underline,
       TextStyle,
       Color,
+      FontFamily,
+      FontSize,
       TextAlign.configure({
         types: ['heading', 'paragraph'],
       }),
@@ -152,6 +221,53 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
   return (
     <div className="border rounded-md overflow-hidden bg-background">
       <div className="flex flex-wrap gap-0.5 p-1 border-b bg-muted/50">
+        {/* 폰트 선택 */}
+        <Select
+          value={editor.getAttributes('textStyle').fontFamily || ''}
+          onValueChange={(value) => {
+            if (value) {
+              editor.chain().focus().setFontFamily(value).run();
+            } else {
+              editor.chain().focus().unsetFontFamily().run();
+            }
+          }}
+        >
+          <SelectTrigger className="h-7 w-24 text-xs border-0" data-testid="select-font-family">
+            <Type className="w-3 h-3 mr-1" />
+            <SelectValue placeholder="폰트" />
+          </SelectTrigger>
+          <SelectContent>
+            {fontFamilies.map((font) => (
+              <SelectItem key={font.value || 'default'} value={font.value || 'default'}>
+                <span style={{ fontFamily: font.value || 'inherit' }}>{font.name}</span>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        {/* 글자크기 선택 */}
+        <Select
+          onValueChange={(value) => {
+            if (value && value !== 'default') {
+              (editor.commands as any).setFontSize(value);
+            }
+          }}
+        >
+          <SelectTrigger className="h-7 w-20 text-xs border-0" data-testid="select-font-size">
+            <ALargeSmall className="w-3 h-3 mr-1" />
+            <SelectValue placeholder="크기" />
+          </SelectTrigger>
+          <SelectContent>
+            {fontSizes.map((size) => (
+              <SelectItem key={size.value} value={size.value}>
+                {size.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <div className="w-px h-7 bg-border mx-0.5" />
+
         <Button
           type="button"
           variant="ghost"
