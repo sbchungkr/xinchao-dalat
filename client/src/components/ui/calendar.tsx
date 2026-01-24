@@ -41,10 +41,10 @@ function Calendar({
         head_cell:
           "text-muted-foreground rounded-md w-8 font-normal text-[0.75rem]",
         row: "flex w-full mt-1",
-        cell: "h-8 w-8 text-center text-sm p-0 relative focus-within:relative focus-within:z-20",
+        cell: "h-8 w-8 text-center text-sm p-0 relative focus-within:relative focus-within:z-20 flex items-center justify-center",
         day: cn(
           buttonVariants({ variant: "ghost" }),
-          "h-8 w-8 p-0 font-normal aria-selected:opacity-100 rounded-full"
+          "h-7 w-7 p-0 font-normal aria-selected:opacity-100 rounded-full"
         ),
         day_range_end: "day-range-end",
         day_selected:
