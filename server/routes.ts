@@ -133,12 +133,14 @@ export async function registerRoutes(
         ["image/jpeg", "image/png", "image/webp", "image/jpg"].includes(req.file.mimetype);
       
       let optimizedBuffer = req.file.buffer;
+      let thumbnailBuffer: Buffer | null = null;
       let finalMimetype = req.file.mimetype;
       let ext = path.extname(req.file.originalname) || ".jpg";
       
-      // Optimize images automatically
+      // Optimize images automatically and create thumbnail
       if (isImage) {
         try {
+          // Create optimized main image (800px)
           optimizedBuffer = await sharp(req.file.buffer)
             .resize(800, 800, { 
               fit: "inside", 
@@ -147,9 +149,17 @@ export async function registerRoutes(
             .jpeg({ quality: 80 })
             .toBuffer();
           
+          // Create thumbnail (200px) for gallery preview
+          thumbnailBuffer = await sharp(req.file.buffer)
+            .resize(200, 200, { 
+              fit: "cover"
+            })
+            .jpeg({ quality: 75 })
+            .toBuffer();
+          
           finalMimetype = "image/jpeg";
           ext = ".jpg";
-          console.log(`[Image Optimizer] Optimized image: ${req.file.originalname} (${req.file.size} bytes -> ${optimizedBuffer.length} bytes)`);
+          console.log(`[Image Optimizer] Optimized image: ${req.file.originalname} (${req.file.size} bytes -> ${optimizedBuffer.length} bytes, thumb: ${thumbnailBuffer.length} bytes)`);
         } catch (sharpError) {
           console.error("[Image Optimizer] Failed to optimize, using original:", sharpError);
           // Fall back to original if optimization fails
@@ -157,12 +167,14 @@ export async function registerRoutes(
       }
       
       const objectName = `uploads/${objectId}${ext}`;
+      const thumbObjectName = `uploads/${objectId}_thumb${ext}`;
       
       // Parse the private dir to get bucket name
       const privateDirParts = privateDir.split("/").filter(Boolean);
       const bucketName = privateDirParts[0];
       const prefix = privateDirParts.slice(1).join("/");
       const fullObjectName = prefix ? `${prefix}/${objectName}` : objectName;
+      const fullThumbObjectName = prefix ? `${prefix}/${thumbObjectName}` : thumbObjectName;
 
       const bucket = objectStorageClient.bucket(bucketName);
       const file = bucket.file(fullObjectName);
@@ -176,12 +188,121 @@ export async function registerRoutes(
         },
       });
 
+      // Save thumbnail if created
+      if (thumbnailBuffer) {
+        const thumbFile = bucket.file(fullThumbObjectName);
+        await thumbFile.save(thumbnailBuffer, {
+          contentType: finalMimetype,
+          metadata: {
+            originalName: req.file.originalname,
+            uploadedBy: req.user?.id,
+            isThumbnail: "true",
+          },
+        });
+      }
+
       // Return the URL to access the file
       const url = `/objects/${objectName}`;
-      res.json({ url, objectPath: url });
+      const thumbUrl = thumbnailBuffer ? `/objects/${thumbObjectName}` : null;
+      res.json({ url, objectPath: url, thumbUrl });
     } catch (error) {
       console.error("Error uploading file:", error);
       res.status(500).json({ error: "Failed to upload file" });
+    }
+  });
+
+  // ============ ADMIN: Generate thumbnails for existing gallery images ============
+  app.post("/api/admin/generate-thumbnails", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      // Check if user is admin
+      if (req.user?.role !== 'admin') {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+
+      const objectStorageService = new ObjectStorageService();
+      const privateDir = objectStorageService.getPrivateObjectDir();
+      const privateDirParts = privateDir.split("/").filter(Boolean);
+      const bucketName = privateDirParts[0];
+      const prefix = privateDirParts.slice(1).join("/");
+      
+      const bucket = objectStorageClient.bucket(bucketName);
+      
+      // Get all business registrations with gallery images
+      const businesses = await db.select().from(businessRegistrations);
+      
+      let processed = 0;
+      let skipped = 0;
+      let errors = 0;
+      const details: string[] = [];
+      
+      for (const biz of businesses) {
+        const galleryImages = biz.galleryImages as string[] | null;
+        if (!galleryImages || galleryImages.length === 0) continue;
+        
+        for (const imageUrl of galleryImages) {
+          // Only process images from object storage
+          if (!imageUrl.includes('/objects/uploads/')) {
+            skipped++;
+            continue;
+          }
+          
+          // Extract the object name from URL
+          const match = imageUrl.match(/\/objects\/(.+)$/);
+          if (!match) {
+            skipped++;
+            continue;
+          }
+          
+          const objectName = match[1];
+          const thumbObjectName = objectName.replace(/(\.[^.]+)$/, '_thumb$1');
+          
+          const fullObjectName = prefix ? `${prefix}/${objectName}` : objectName;
+          const fullThumbObjectName = prefix ? `${prefix}/${thumbObjectName}` : thumbObjectName;
+          
+          // Check if thumbnail already exists
+          const [thumbExists] = await bucket.file(fullThumbObjectName).exists();
+          if (thumbExists) {
+            skipped++;
+            continue;
+          }
+          
+          try {
+            // Download original image
+            const [originalBuffer] = await bucket.file(fullObjectName).download();
+            
+            // Create thumbnail
+            const thumbnailBuffer = await sharp(originalBuffer)
+              .resize(200, 200, { fit: "cover" })
+              .jpeg({ quality: 75 })
+              .toBuffer();
+            
+            // Save thumbnail
+            const thumbFile = bucket.file(fullThumbObjectName);
+            await thumbFile.save(thumbnailBuffer, {
+              contentType: "image/jpeg",
+              metadata: { isThumbnail: "true" },
+            });
+            
+            processed++;
+            details.push(`Created: ${thumbObjectName}`);
+          } catch (err) {
+            errors++;
+            details.push(`Error: ${objectName} - ${err}`);
+          }
+        }
+      }
+      
+      console.log(`[Thumbnail Generator] Processed: ${processed}, Skipped: ${skipped}, Errors: ${errors}`);
+      res.json({ 
+        success: true, 
+        processed, 
+        skipped, 
+        errors,
+        details: details.slice(0, 50) // Limit details to first 50
+      });
+    } catch (error) {
+      console.error("Error generating thumbnails:", error);
+      res.status(500).json({ error: "Failed to generate thumbnails" });
     }
   });
 

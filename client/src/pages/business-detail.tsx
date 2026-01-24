@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, useLocation } from "wouter";
-import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign, CalendarPlus } from "lucide-react";
+import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign, CalendarPlus, X } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
@@ -103,6 +103,7 @@ export default function BusinessDetail() {
     return saved ? JSON.parse(saved) : [];
   });
   const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
+  const [selectedGalleryImage, setSelectedGalleryImage] = useState<string | null>(null);
   const [, setLocation] = useLocation();
   
   const businessStatus = useBusinessStatus(business?.businessHours || EMPTY_BUSINESS_HOURS);
@@ -414,15 +415,31 @@ export default function BusinessDetail() {
             <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
               <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3">갤러리</h2>
               <div className="grid grid-cols-3 gap-2">
-                {business.galleryImages.map((image, index) => (
-                  <div key={index} className="aspect-square rounded-lg overflow-hidden">
-                    <img
-                      src={image}
-                      alt={`Gallery ${index + 1}`}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                ))}
+                {business.galleryImages.map((image, index) => {
+                  const getThumbUrl = (url: string) => {
+                    if (url.includes('/objects/uploads/')) {
+                      return url.replace(/(\.[^.]+)$/, '_thumb$1');
+                    }
+                    return url;
+                  };
+                  return (
+                    <div 
+                      key={index} 
+                      className="aspect-square rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity"
+                      onClick={() => setSelectedGalleryImage(image)}
+                      data-testid={`gallery-image-${index}`}
+                    >
+                      <img
+                        src={getThumbUrl(image)}
+                        alt={`Gallery ${index + 1}`}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = image;
+                        }}
+                      />
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -481,6 +498,28 @@ export default function BusinessDetail() {
         businessOwnerId={business?.userId || ""}
         businessName={business?.name || ""}
       />
+
+      {selectedGalleryImage && (
+        <div 
+          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+          onClick={() => setSelectedGalleryImage(null)}
+          data-testid="gallery-modal"
+        >
+          <button
+            className="absolute top-4 right-4 text-white p-2 hover:bg-white/20 rounded-full transition-colors"
+            onClick={() => setSelectedGalleryImage(null)}
+            data-testid="button-close-gallery"
+          >
+            <X className="w-8 h-8" />
+          </button>
+          <img
+            src={selectedGalleryImage}
+            alt="Gallery full view"
+            className="max-w-full max-h-full object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
 
       <BottomTabNav />
     </div>
