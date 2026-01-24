@@ -292,7 +292,7 @@ export default function CommunityBoard() {
       {isAuthenticated && (
         <Link href={`/community/${category}/write`}>
           <button
-            className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-[#10B981] hover:bg-[#059669] text-white shadow-lg flex items-center justify-center transition-colors z-50"
+            className="fixed bottom-20 right-6 w-14 h-14 rounded-full bg-cyan-500 hover:bg-cyan-600 text-white shadow-lg flex items-center justify-center transition-colors z-50"
             data-testid="button-write-post-floating"
           >
             <PenSquare className="w-6 h-6" />
