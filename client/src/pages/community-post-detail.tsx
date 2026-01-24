@@ -276,15 +276,9 @@ export default function CommunityPostDetail() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground mb-2">
-            <div className="flex items-center gap-2">
-              <span>{post.authorName}</span>
-              <span>{formatDate(post.createdAt)}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span>조회 {post.viewCount}</span>
-              <span>댓글 {comments.length}</span>
-            </div>
+          <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
+            <span>{post.authorName} {formatDate(post.createdAt)}</span>
+            <span>조회 {post.viewCount} 댓글 {comments.length}</span>
           </div>
 
           <div className="border-t pt-3 mb-3">
