@@ -1071,7 +1071,11 @@ export default function ItineraryPage() {
                         {slot}
                       </span>
                     </button>
-                    <div className="flex-1" />
+                    <button 
+                      onClick={() => handleSlotClick(slot)}
+                      className="flex-1 hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors cursor-pointer"
+                      data-testid={`empty-slot-${slot}`}
+                    />
                   </div>
                 );
               }
@@ -1090,7 +1094,11 @@ export default function ItineraryPage() {
                       {slot}
                     </span>
                   </button>
-                  <div className="flex-1" />
+                  <button 
+                    onClick={() => handleSlotClick(slot)}
+                    className="flex-1 hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors cursor-pointer"
+                    data-testid={`empty-slot-${slot}`}
+                  />
                 </div>
               );
             })}
