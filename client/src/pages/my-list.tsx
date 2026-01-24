@@ -313,7 +313,26 @@ export default function MyList() {
 
   useEffect(() => {
     if (!user?.id) return;
-    const saved = localStorage.getItem(`savedItems_${user.id}`);
+    
+    // 기존 savedItems 키에서 새로운 savedItems_${user.id} 키로 마이그레이션
+    const legacySaved = localStorage.getItem("savedItems");
+    const legacyMemos = localStorage.getItem("categoryMemos");
+    let saved = localStorage.getItem(`savedItems_${user.id}`);
+    
+    // 기존 데이터가 있고, 새 키에 데이터가 없으면 마이그레이션
+    if (legacySaved && !saved) {
+      localStorage.setItem(`savedItems_${user.id}`, legacySaved);
+      saved = legacySaved;
+      // 마이그레이션 완료 후 기존 키 삭제 (선택적)
+      // localStorage.removeItem("savedItems");
+    }
+    
+    // 기존 메모도 마이그레이션
+    if (legacyMemos && !localStorage.getItem(`categoryMemos_${user.id}`)) {
+      localStorage.setItem(`categoryMemos_${user.id}`, legacyMemos);
+      setMemos(JSON.parse(legacyMemos));
+    }
+    
     if (saved) {
       let items: SavedItem[] = JSON.parse(saved);
       
