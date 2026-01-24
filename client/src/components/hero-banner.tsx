@@ -2,9 +2,9 @@ import { useState, useEffect, useCallback } from "react";
 
 import heroImage1 from "@assets/Banahills_1766758965097.jpg";
 import heroImage2 from "@assets/2_142084_02_1766758965096.jpg";
-import heroImage3 from "@assets/2_24360_1766758965095.png";
-import heroImage4 from "@assets/2_142798_02_1766758965097.png";
-import heroImage5 from "@assets/Sealion_1766758965098.png";
+import heroImage3 from "@assets/2_24360_1766758965095_optimized.jpg";
+import heroImage4 from "@assets/2_142798_02_1766758965097_optimized.jpg";
+import heroImage5 from "@assets/Sealion_1766758965098_optimized.jpg";
 
 const bannerImages = [
   { src: heroImage1, alt: "바나힐 골든 브릿지" },
