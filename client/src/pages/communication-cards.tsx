@@ -261,7 +261,7 @@ export default function CommunicationCards() {
                 <p className="text-sm">준비중입니다</p>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-2 gap-y-4">
                 {cards.map((card: CommunicationCard, idx: number) => (
                   <button
                     key={idx}
