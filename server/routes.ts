@@ -25,6 +25,7 @@ import cookieParser from "cookie-parser";
 import { registerObjectStorageRoutes } from "./replit_integrations/object_storage";
 import { sendPasswordResetEmail, sendPasswordSetNotification } from "./email";
 import multer from "multer";
+import sharp from "sharp";
 import { ObjectStorageService, objectStorageClient } from "./replit_integrations/object_storage/objectStorage";
 
 // Cache for exchange rate history
@@ -126,7 +127,35 @@ export async function registerRoutes(
       const objectStorageService = new ObjectStorageService();
       const privateDir = objectStorageService.getPrivateObjectDir();
       const objectId = crypto.randomUUID();
-      const ext = path.extname(req.file.originalname) || ".jpg";
+      
+      // Check if the file is an image that can be optimized
+      const isImage = req.file.mimetype.startsWith("image/") && 
+        ["image/jpeg", "image/png", "image/webp", "image/jpg"].includes(req.file.mimetype);
+      
+      let optimizedBuffer = req.file.buffer;
+      let finalMimetype = req.file.mimetype;
+      let ext = path.extname(req.file.originalname) || ".jpg";
+      
+      // Optimize images automatically
+      if (isImage) {
+        try {
+          optimizedBuffer = await sharp(req.file.buffer)
+            .resize(800, 800, { 
+              fit: "inside", 
+              withoutEnlargement: true 
+            })
+            .jpeg({ quality: 80 })
+            .toBuffer();
+          
+          finalMimetype = "image/jpeg";
+          ext = ".jpg";
+          console.log(`[Image Optimizer] Optimized image: ${req.file.originalname} (${req.file.size} bytes -> ${optimizedBuffer.length} bytes)`);
+        } catch (sharpError) {
+          console.error("[Image Optimizer] Failed to optimize, using original:", sharpError);
+          // Fall back to original if optimization fails
+        }
+      }
+      
       const objectName = `uploads/${objectId}${ext}`;
       
       // Parse the private dir to get bucket name
@@ -138,11 +167,12 @@ export async function registerRoutes(
       const bucket = objectStorageClient.bucket(bucketName);
       const file = bucket.file(fullObjectName);
 
-      await file.save(req.file.buffer, {
-        contentType: req.file.mimetype,
+      await file.save(optimizedBuffer, {
+        contentType: finalMimetype,
         metadata: {
           originalName: req.file.originalname,
           uploadedBy: req.user?.id,
+          optimized: isImage ? "true" : "false",
         },
       });
 
