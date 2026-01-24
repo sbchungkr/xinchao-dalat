@@ -545,7 +545,7 @@ export default function ItineraryPage() {
                         return date < start;
                       }}
                       modifiers={startDate ? { startDay: new Date(startDate + "T00:00:00") } : {}}
-                      modifiersClassNames={{ startDay: "bg-blue-500 text-white rounded-full" }}
+                      modifiersClassNames={{ startDay: "bg-red-500 text-white rounded-full" }}
                       defaultMonth={startDate ? new Date(startDate + "T00:00:00") : undefined}
                       initialFocus
                     />
