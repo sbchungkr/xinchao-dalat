@@ -1443,7 +1443,13 @@ export default function MyList() {
                             const subItems = groupedBySubCategory[subCat];
                             return (
                               <div key={subCat}>
-                                <div className="flex items-center gap-1 mb-2">
+                                <div className="flex items-center gap-2 mb-2">
+                                  <div 
+                                    className="w-6 h-6 rounded-full flex items-center justify-center"
+                                    style={{ backgroundColor: `${config.color}20` }}
+                                  >
+                                    <IconComponent className="w-3 h-3" style={{ color: config.color }} />
+                                  </div>
                                   <span className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB]">{subCat}</span>
                                   <span className="text-xs text-[#999999]">({subItems.length})</span>
                                 </div>
