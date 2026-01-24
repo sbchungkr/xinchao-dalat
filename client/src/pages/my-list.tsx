@@ -258,6 +258,24 @@ const translateCategory = (category: string | undefined): string => {
   return CATEGORY_TRANSLATIONS[category] || category;
 };
 
+// 베트남업소 여부 확인 (vn- prefix로 시작하는 카테고리)
+const isVietnameseBusiness = (category: string | undefined): boolean => {
+  if (!category) return false;
+  return category.startsWith('vn-');
+};
+
+// 카테고리 통합 - vn- prefix 제거하고 기본 카테고리 이름으로 번역
+const getUnifiedCategory = (category: string | undefined): string => {
+  if (!category) return "기타";
+  // vn- prefix 제거
+  const baseCategory = category.startsWith('vn-') ? category.substring(3) : category;
+  return CATEGORY_TRANSLATIONS[baseCategory] || baseCategory;
+};
+
+// 국기 이미지 URL (CDN)
+const KOREAN_FLAG_URL = "https://flagcdn.com/w40/kr.png";
+const VIETNAMESE_FLAG_URL = "https://flagcdn.com/w40/vn.png";
+
 const getPremiumItemInfo = (id: string): { title: string; linkType?: string } | null => {
   const category = premiumData.categories.find((cat: any) => cat.id === id);
   if (category) {
@@ -1154,7 +1172,7 @@ export default function MyList() {
                   
                   const groupedBySubCategory = isRestaurantType 
                     ? items.reduce((acc, item) => {
-                        const subCat = translateCategory(item.category);
+                        const subCat = getUnifiedCategory(item.category);
                         if (!acc[subCat]) acc[subCat] = [];
                         acc[subCat].push(item);
                         return acc;
@@ -1357,6 +1375,16 @@ export default function MyList() {
                                 (e.target as HTMLImageElement).style.display = 'none';
                               }}
                             />
+                            {/* 업소 카드에 국기 표시 */}
+                            {(item.type === 'restaurant' || item.type === 'place') && item.category && (
+                              <div className="absolute bottom-1 right-1 w-5 h-4 rounded-sm overflow-hidden shadow-sm border border-white/30">
+                                <img 
+                                  src={isVietnameseBusiness(item.category) ? VIETNAMESE_FLAG_URL : KOREAN_FLAG_URL}
+                                  alt={isVietnameseBusiness(item.category) ? "베트남" : "한국"}
+                                  className="w-full h-full object-cover"
+                                />
+                              </div>
+                            )}
                           </div>
                         )}
                         <div className="p-2">
