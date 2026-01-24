@@ -3,15 +3,18 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/page-header";
 import { useAuth } from "@/hooks/use-auth";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
 import { 
   ArrowLeft, Pin, Eye, Clock, Edit, Trash2, User,
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
   Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
-  Wallet, Scale, Building, UsersRound, Wine
+  Wallet, Scale, Building, UsersRound, Wine,
+  Reply, Send, CornerDownRight, Loader2
 } from "lucide-react";
 
 const communityLabels: Record<string, string> = {
@@ -63,11 +66,28 @@ interface CommunityPost {
   updatedAt: string;
 }
 
+interface Comment {
+  id: string;
+  postId: string;
+  parentId: string | null;
+  content: string;
+  authorId: string;
+  authorName: string;
+  isDeleted: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export default function CommunityPostDetail() {
   const { id } = useParams<{ id: string }>();
   const [, navigate] = useLocation();
   const { user, isAuthenticated } = useAuth();
   const { toast } = useToast();
+  const [commentText, setCommentText] = useState("");
+  const [replyingTo, setReplyingTo] = useState<string | null>(null);
+  const [replyText, setReplyText] = useState("");
+  const [editingCommentId, setEditingCommentId] = useState<string | null>(null);
+  const [editingText, setEditingText] = useState("");
 
   const { data: post, isLoading } = useQuery<CommunityPost>({
     queryKey: ["/api/community/posts", id],
@@ -95,11 +115,105 @@ export default function CommunityPostDetail() {
     },
   });
 
+  // Comments query
+  const { data: comments = [], isLoading: commentsLoading } = useQuery<Comment[]>({
+    queryKey: ["/api/community/posts", id, "comments"],
+    queryFn: async () => {
+      const res = await fetch(`/api/community/posts/${id}/comments`);
+      if (!res.ok) throw new Error("Failed to load comments");
+      return res.json();
+    },
+    enabled: !!id,
+  });
+
+  // Create comment mutation
+  const createCommentMutation = useMutation({
+    mutationFn: async ({ content, parentId }: { content: string; parentId?: string }) => {
+      const res = await apiRequest("POST", `/api/community/posts/${id}/comments`, { content, parentId });
+      if (!res.ok) throw new Error("Failed to create comment");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/community/posts", id, "comments"] });
+      setCommentText("");
+      setReplyingTo(null);
+      setReplyText("");
+      toast({ title: "댓글이 등록되었습니다" });
+    },
+    onError: () => {
+      toast({ title: "댓글 등록 실패", variant: "destructive" });
+    },
+  });
+
+  // Update comment mutation
+  const updateCommentMutation = useMutation({
+    mutationFn: async ({ commentId, content }: { commentId: string; content: string }) => {
+      const res = await apiRequest("PATCH", `/api/community/comments/${commentId}`, { content });
+      if (!res.ok) throw new Error("Failed to update comment");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/community/posts", id, "comments"] });
+      setEditingCommentId(null);
+      setEditingText("");
+      toast({ title: "댓글이 수정되었습니다" });
+    },
+    onError: () => {
+      toast({ title: "댓글 수정 실패", variant: "destructive" });
+    },
+  });
+
+  // Delete comment mutation
+  const deleteCommentMutation = useMutation({
+    mutationFn: async (commentId: string) => {
+      const res = await apiRequest("DELETE", `/api/community/comments/${commentId}`);
+      if (!res.ok) throw new Error("Failed to delete comment");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/community/posts", id, "comments"] });
+      toast({ title: "댓글이 삭제되었습니다" });
+    },
+    onError: () => {
+      toast({ title: "댓글 삭제 실패", variant: "destructive" });
+    },
+  });
+
   const handleDelete = () => {
     if (window.confirm("정말 삭제하시겠습니까?")) {
       deleteMutation.mutate();
     }
   };
+
+  const handleSubmitComment = () => {
+    if (!commentText.trim()) return;
+    createCommentMutation.mutate({ content: commentText.trim() });
+  };
+
+  const handleSubmitReply = (parentId: string) => {
+    if (!replyText.trim()) return;
+    createCommentMutation.mutate({ content: replyText.trim(), parentId });
+  };
+
+  const handleEditComment = (comment: Comment) => {
+    setEditingCommentId(comment.id);
+    setEditingText(comment.content);
+  };
+
+  const handleSaveEdit = (commentId: string) => {
+    if (!editingText.trim()) return;
+    updateCommentMutation.mutate({ commentId, content: editingText.trim() });
+  };
+
+  const handleDeleteComment = (commentId: string) => {
+    if (window.confirm("댓글을 삭제하시겠습니까?")) {
+      deleteCommentMutation.mutate(commentId);
+    }
+  };
+
+  // Organize comments into tree structure
+  const topLevelComments = comments.filter(c => !c.parentId);
+  const getReplies = (parentId: string) => comments.filter(c => c.parentId === parentId);
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString("ko-KR", {
@@ -241,6 +355,260 @@ export default function CommunityPostDetail() {
           )}
         </Card>
 
+        {/* Comments Section */}
+        <Card className="p-4 md:p-6 mt-4">
+          <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
+            <MessageSquare className="w-5 h-5" />
+            댓글 ({comments.length})
+          </h3>
+
+          {/* Comment Input */}
+          {isAuthenticated ? (
+            <div className="mb-6">
+              <Textarea
+                placeholder="댓글을 입력하세요..."
+                value={commentText}
+                onChange={(e) => setCommentText(e.target.value)}
+                className="mb-2 resize-none"
+                rows={3}
+                data-testid="input-comment"
+              />
+              <div className="flex justify-end">
+                <Button
+                  onClick={handleSubmitComment}
+                  disabled={!commentText.trim() || createCommentMutation.isPending}
+                  className="border-0 gap-1 bg-[#1E3A5F] hover:bg-[#2C4A6F] text-white"
+                  data-testid="button-submit-comment"
+                >
+                  {createCommentMutation.isPending ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Send className="w-4 h-4" />
+                  )}
+                  댓글 작성
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div className="mb-6 p-4 bg-muted rounded-lg text-center text-sm text-muted-foreground">
+              댓글을 작성하려면 로그인이 필요합니다
+            </div>
+          )}
+
+          {/* Comments List */}
+          {commentsLoading ? (
+            <div className="flex justify-center py-8">
+              <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+            </div>
+          ) : comments.length === 0 ? (
+            <div className="text-center py-8 text-muted-foreground">
+              첫 번째 댓글을 작성해보세요
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {topLevelComments.map((comment) => (
+                <div key={comment.id} className="border-b pb-4 last:border-0 last:pb-0">
+                  {/* Comment */}
+                  <div className="flex gap-3">
+                    <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center shrink-0">
+                      <User className="w-4 h-4 text-muted-foreground" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="font-medium text-sm">{comment.authorName}</span>
+                        <span className="text-xs text-muted-foreground">
+                          {formatRelativeTime(comment.createdAt)}
+                        </span>
+                      </div>
+                      {editingCommentId === comment.id ? (
+                        <div className="mt-2">
+                          <Textarea
+                            value={editingText}
+                            onChange={(e) => setEditingText(e.target.value)}
+                            className="mb-2 resize-none"
+                            rows={2}
+                          />
+                          <div className="flex gap-2">
+                            <Button
+                              size="sm"
+                              onClick={() => handleSaveEdit(comment.id)}
+                              disabled={updateCommentMutation.isPending}
+                              className="border-0"
+                            >
+                              저장
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => setEditingCommentId(null)}
+                              className="border-0"
+                            >
+                              취소
+                            </Button>
+                          </div>
+                        </div>
+                      ) : (
+                        <>
+                          <p className="text-sm whitespace-pre-wrap">{comment.content}</p>
+                          <div className="flex items-center gap-2 mt-2">
+                            {isAuthenticated && (
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="h-6 px-2 text-xs border-0"
+                                onClick={() => {
+                                  setReplyingTo(comment.id);
+                                  setReplyText("");
+                                }}
+                                data-testid={`button-reply-${comment.id}`}
+                              >
+                                <Reply className="w-3 h-3 mr-1" />
+                                답글
+                              </Button>
+                            )}
+                            {(user?.id === comment.authorId || user?.role === "admin" || user?.role === "subadmin") && (
+                              <>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  className="h-6 px-2 text-xs border-0"
+                                  onClick={() => handleEditComment(comment)}
+                                >
+                                  <Edit className="w-3 h-3 mr-1" />
+                                  수정
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  className="h-6 px-2 text-xs text-red-500 border-0"
+                                  onClick={() => handleDeleteComment(comment.id)}
+                                >
+                                  <Trash2 className="w-3 h-3 mr-1" />
+                                  삭제
+                                </Button>
+                              </>
+                            )}
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Reply Form */}
+                  {replyingTo === comment.id && (
+                    <div className="ml-11 mt-3">
+                      <Textarea
+                        placeholder="답글을 입력하세요..."
+                        value={replyText}
+                        onChange={(e) => setReplyText(e.target.value)}
+                        className="mb-2 resize-none"
+                        rows={2}
+                        data-testid="input-reply"
+                      />
+                      <div className="flex gap-2">
+                        <Button
+                          size="sm"
+                          onClick={() => handleSubmitReply(comment.id)}
+                          disabled={!replyText.trim() || createCommentMutation.isPending}
+                          className="border-0 gap-1 bg-[#1E3A5F] hover:bg-[#2C4A6F] text-white"
+                          data-testid="button-submit-reply"
+                        >
+                          {createCommentMutation.isPending ? (
+                            <Loader2 className="w-3 h-3 animate-spin" />
+                          ) : (
+                            <Send className="w-3 h-3" />
+                          )}
+                          답글 작성
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => setReplyingTo(null)}
+                          className="border-0"
+                        >
+                          취소
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Replies */}
+                  {getReplies(comment.id).map((reply) => (
+                    <div key={reply.id} className="ml-11 mt-3 flex gap-3">
+                      <CornerDownRight className="w-4 h-4 text-muted-foreground shrink-0 mt-1" />
+                      <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center shrink-0">
+                        <User className="w-3 h-3 text-muted-foreground" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="font-medium text-sm">{reply.authorName}</span>
+                          <span className="text-xs text-muted-foreground">
+                            {formatRelativeTime(reply.createdAt)}
+                          </span>
+                        </div>
+                        {editingCommentId === reply.id ? (
+                          <div className="mt-2">
+                            <Textarea
+                              value={editingText}
+                              onChange={(e) => setEditingText(e.target.value)}
+                              className="mb-2 resize-none"
+                              rows={2}
+                            />
+                            <div className="flex gap-2">
+                              <Button
+                                size="sm"
+                                onClick={() => handleSaveEdit(reply.id)}
+                                disabled={updateCommentMutation.isPending}
+                                className="border-0"
+                              >
+                                저장
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                onClick={() => setEditingCommentId(null)}
+                                className="border-0"
+                              >
+                                취소
+                              </Button>
+                            </div>
+                          </div>
+                        ) : (
+                          <>
+                            <p className="text-sm whitespace-pre-wrap">{reply.content}</p>
+                            {(user?.id === reply.authorId || user?.role === "admin" || user?.role === "subadmin") && (
+                              <div className="flex items-center gap-2 mt-2">
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  className="h-6 px-2 text-xs border-0"
+                                  onClick={() => handleEditComment(reply)}
+                                >
+                                  <Edit className="w-3 h-3 mr-1" />
+                                  수정
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  className="h-6 px-2 text-xs text-red-500 border-0"
+                                  onClick={() => handleDeleteComment(reply.id)}
+                                >
+                                  <Trash2 className="w-3 h-3 mr-1" />
+                                  삭제
+                                </Button>
+                              </div>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
+        </Card>
+
         <div className="flex justify-center mt-6">
           <Link href={`/community/${post.category}`}>
             <Button variant="outline" className="border-0" data-testid="button-back-to-list">
@@ -252,4 +620,20 @@ export default function CommunityPostDetail() {
       </main>
     </div>
   );
+}
+
+function formatRelativeTime(dateString: string): string {
+  const now = new Date();
+  const date = new Date(dateString);
+  const diffMs = now.getTime() - date.getTime();
+  const diffMin = Math.floor(diffMs / 60000);
+  const diffHour = Math.floor(diffMs / 3600000);
+  const diffDay = Math.floor(diffMs / 86400000);
+
+  if (diffMin < 1) return "방금 전";
+  if (diffMin < 60) return `${diffMin}분 전`;
+  if (diffHour < 24) return `${diffHour}시간 전`;
+  if (diffDay < 7) return `${diffDay}일 전`;
+  
+  return date.toLocaleDateString("ko-KR", { month: "short", day: "numeric" });
 }
