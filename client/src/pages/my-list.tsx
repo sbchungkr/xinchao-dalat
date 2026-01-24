@@ -1459,6 +1459,23 @@ export default function MyList() {
                               "사우나": Sparkles,
                               "스파": Sparkles,
                               "노래방": Music,
+                              "베트남 마사지": Sparkles,
+                              "베트남 식당": Utensils,
+                              "베트남 호텔": Hotel,
+                              "베트남 카페": Coffee,
+                              "베트남 노래방": Music,
+                              "베트남 마트": ShoppingCart,
+                              "베트남 사우나": Sparkles,
+                              "베트남 골프": Dumbbell,
+                              "베트남 엔터테인먼트": Music,
+                              "베트남 부동산": HomeIcon,
+                              "베트남 바이크렌탈": Bike,
+                              "베트남 이발관": Scissors,
+                              "베트남 클럽": Music,
+                              "베트남 주점": Beer,
+                              "베트남 스파": Sparkles,
+                              "베트남 약국": Stethoscope,
+                              "베트남 쇼핑": ShoppingBag,
                             };
                             const SubCatIcon = subCategoryIcons[subCat] || Building2;
                             return (
