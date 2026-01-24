@@ -610,6 +610,7 @@ export default function AdminAnnouncements() {
                               onCheckedChange={(checked) => 
                                 toggleActiveMutation.mutate({ id: announcement.id, isActive: checked })
                               }
+                              className="data-[state=checked]:bg-green-500"
                               data-testid={`switch-active-${announcement.id}`}
                             />
                           </div>
@@ -617,18 +618,6 @@ export default function AdminAnnouncements() {
 
                         {/* Mobile Layout */}
                         <div className="md:hidden space-y-2">
-                          <div className="flex items-center gap-1 flex-wrap">
-                            <Badge className={`${typeInfo.color} text-white text-xs border-0`}>
-                              <TypeIcon className="w-3 h-3 mr-1" />
-                              {typeInfo.label}
-                            </Badge>
-                            <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
-                              {announcement.title}
-                            </h3>
-                          </div>
-                          <div className="text-xs text-[#999999]">
-                            {formatDate(announcement.startAt)} ~ {formatDate(announcement.endAt)}
-                          </div>
                           <div className="flex items-start gap-3">
                             {announcement.imageUrl && (
                               <img 
@@ -637,11 +626,25 @@ export default function AdminAnnouncements() {
                                 className="w-14 h-14 rounded-lg object-cover flex-shrink-0"
                               />
                             )}
-                            {announcement.content && (
-                              <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-2 flex-1">
-                                {announcement.content}
-                              </p>
-                            )}
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-1 flex-wrap">
+                                <Badge className={`${typeInfo.color} text-white text-xs border-0`}>
+                                  <TypeIcon className="w-3 h-3 mr-1" />
+                                  {typeInfo.label}
+                                </Badge>
+                                <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                                  {announcement.title}
+                                </h3>
+                              </div>
+                              <div className="text-xs text-[#999999] mt-1">
+                                {formatDate(announcement.startAt)} ~ {formatDate(announcement.endAt)}
+                              </div>
+                              {announcement.content && (
+                                <p className="text-sm text-[#666666] dark:text-[#999999] line-clamp-1 mt-1">
+                                  {announcement.content}
+                                </p>
+                              )}
+                            </div>
                           </div>
                           <div className="flex items-center gap-2 justify-end">
                             <Button 
@@ -666,6 +669,7 @@ export default function AdminAnnouncements() {
                               onCheckedChange={(checked) => 
                                 toggleActiveMutation.mutate({ id: announcement.id, isActive: checked })
                               }
+                              className="data-[state=checked]:bg-green-500"
                               data-testid={`switch-active-mobile-${announcement.id}`}
                             />
                           </div>
@@ -772,21 +776,16 @@ export default function AdminAnnouncements() {
 
           <TabsContent value="embassy" className="mt-4 space-y-4">
             <Card className="p-4 bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800">
-              <div className="flex items-start gap-3">
-                <Landmark className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5" />
-                <div>
-                  <p className="text-sm font-medium text-blue-900 dark:text-blue-100">외교부 해외안전여행정보</p>
-                  <a 
-                    href="https://overseas.mofa.go.kr/vn-danang-ko/brd/m_27026/list.do" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:underline mt-2"
-                  >
-                    외교부 사이트 열기
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-              </div>
+              <a 
+                href="https://overseas.mofa.go.kr/vn-danang-ko/brd/m_27026/list.do" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+              >
+                <Landmark className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <span className="text-sm font-medium text-blue-900 dark:text-blue-100">외교부 해외안전여행정보 사이트 열기</span>
+                <ExternalLink className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              </a>
             </Card>
 
             <div className="flex justify-end">
