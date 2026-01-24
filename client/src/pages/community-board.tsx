@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, Link, useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -92,6 +92,27 @@ export default function CommunityBoard() {
     enabled: !!category,
   });
 
+  // Fetch comment counts for all posts
+  const postIds = postsData?.posts.map(p => p.id) || [];
+  const { data: commentCounts = {} } = useQuery<Record<string, number>>({
+    queryKey: ["/api/community/comments/counts", postIds],
+    queryFn: async () => {
+      if (postIds.length === 0) return {};
+      try {
+        const res = await fetch("/api/community/comments/counts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ postIds }),
+        });
+        if (!res.ok) return {};
+        return res.json();
+      } catch {
+        return {};
+      }
+    },
+    enabled: postIds.length > 0,
+  });
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const now = new Date();
@@ -175,7 +196,7 @@ export default function CommunityBoard() {
             {filteredPosts.map((post) => (
               <Link key={post.id} href={`/community/post/${post.id}`}>
                 <Card 
-                  className="p-4 hover-elevate cursor-pointer"
+                  className="p-3 hover-elevate cursor-pointer"
                   data-testid={`card-post-${post.id}`}
                 >
                   <div className="flex gap-3">
@@ -183,7 +204,7 @@ export default function CommunityBoard() {
                       <img 
                         src={post.coverImage} 
                         alt={post.title}
-                        className="w-16 h-16 rounded-lg object-cover shrink-0"
+                        className="w-12 h-12 rounded-lg object-cover shrink-0"
                       />
                     )}
                     <div className="flex-1 min-w-0">
@@ -200,13 +221,11 @@ export default function CommunityBoard() {
                       </div>
                       <div className="flex items-center gap-3 text-xs text-muted-foreground">
                         <span>{post.authorName}</span>
+                        <span>{formatDate(post.createdAt)}</span>
+                        <span>조회 {post.viewCount}</span>
                         <span className="flex items-center gap-1">
-                          <Clock className="w-3 h-3" />
-                          {formatDate(post.createdAt)}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Eye className="w-3 h-3" />
-                          {post.viewCount}
+                          <MessageSquare className="w-3 h-3" />
+                          댓글 {commentCounts[post.id] || 0}
                         </span>
                       </div>
                     </div>
