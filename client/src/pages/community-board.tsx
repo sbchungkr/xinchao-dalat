@@ -157,30 +157,31 @@ export default function CommunityBoard() {
     <div className="min-h-screen bg-[#F7F7F7] dark:bg-[#1A1A1A]">
       <PageHeader 
         title={categoryLabel}
+        icon={CategoryIcon}
         showBack
         onBack={() => navigate("/premium")}
       />
       
-      <main className="container mx-auto px-4 py-4 max-w-4xl">
-        <Card className="p-4 mb-4">
-          <div className="flex items-start justify-between">
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#10B981]/10">
-                <CategoryIcon className="w-5 h-5 text-[#10B981]" />
+      <main className="container mx-auto px-4 py-2 max-w-4xl">
+        <Card className="p-3 mb-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#10B981]/10">
+                <CategoryIcon className="w-4 h-4 text-[#10B981]" />
               </div>
-              <div>
+              <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
-                  <h1 className="text-lg font-bold text-[#1A1A1A] dark:text-white">{categoryLabel}</h1>
-                  <span className="text-sm text-muted-foreground">({postsData?.total || 0})</span>
+                  <h1 className="text-base font-bold text-[#1A1A1A] dark:text-white">{categoryLabel}</h1>
+                  <span className="text-xs text-muted-foreground">({postsData?.total || 0})</span>
                 </div>
-                <p className="text-sm text-muted-foreground mt-0.5">
+                <p className="text-xs text-muted-foreground truncate">
                   {communityDescriptions[category || ""] || "자유롭게 글을 작성해주세요"}
                 </p>
               </div>
             </div>
             {isAuthenticated && (
               <Link href={`/community/${category}/write`}>
-                <Button size="sm" className="border-0 gap-1" data-testid="button-write-post">
+                <Button size="sm" className="border-0 gap-1 shrink-0" data-testid="button-write-post">
                   <PenSquare className="w-4 h-4" />
                   글쓰기
                 </Button>
@@ -255,14 +256,9 @@ export default function CommunityBoard() {
                             {post.title}
                           </h3>
                         </div>
-                        <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                          <span>{post.authorName}</span>
-                          <span>{formatDate(post.createdAt)}</span>
-                          <span>조회 {post.viewCount}</span>
-                          <span className="flex items-center gap-1">
-                            <MessageSquare className="w-3 h-3" />
-                            댓글 {commentCounts[post.id] || 0}
-                          </span>
+                        <div className="flex items-center justify-between text-xs text-muted-foreground">
+                          <span>{post.authorName} {formatDate(post.createdAt)}</span>
+                          <span>조회 {post.viewCount} 댓글 {commentCounts[post.id] || 0}</span>
                         </div>
                       </div>
                     </div>
