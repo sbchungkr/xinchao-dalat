@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react";
+import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle, CalendarPlus } from "lucide-react";
 import { ReservationModal } from "@/components/reservation-modal";
@@ -616,8 +617,11 @@ export default function Places() {
   
   // Check if we're loading a specific place from URL
   const urlPlaceId = new URLSearchParams(window.location.search).get('id') || new URLSearchParams(window.location.search).get('business');
+  const urlFromParam = new URLSearchParams(window.location.search).get('from');
   const [isLoadingDirectPlace, setIsLoadingDirectPlace] = useState(!!urlPlaceId);
   const [initialUrlPlaceId] = useState(urlPlaceId);
+  const [cameFromMyList] = useState(urlFromParam === 'my-list');
+  const [, setLocation] = useLocation();
   
   // Set loading state when URL changes to a place ID
   useEffect(() => {
@@ -1965,7 +1969,9 @@ export default function Places() {
       {selectedPlace && (
         <PlaceDetailView place={selectedPlace} onClose={() => {
           setSelectedPlace(null);
-          if (cameFromSearchModal) {
+          if (cameFromMyList) {
+            setLocation('/my-list');
+          } else if (cameFromSearchModal) {
             setShowSearchModal(true);
             setCameFromSearchModal(false);
           }

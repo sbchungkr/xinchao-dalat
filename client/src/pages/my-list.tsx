@@ -1231,7 +1231,7 @@ export default function MyList() {
                         setLocation(`/airport?section=${item.id}`);
                       } else if (isNavigable) {
                         if (item.type === 'restaurant' || item.type === 'place') {
-                          setLocation(`/business/${item.id}`);
+                          setLocation(`/places?id=${item.id}&from=my-list`);
                         } else if (item.type === 'hotel') {
                           setLocation('/accommodations');
                         }
