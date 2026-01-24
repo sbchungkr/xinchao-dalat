@@ -201,6 +201,47 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "transport": "교통",
   "activity": "액티비티",
   "other": "기타",
+  "vn-club": "베트남 클럽",
+  "vn-bar": "베트남 주점",
+  "vn-spa": "베트남 스파",
+  "vn-beauty": "베트남 뷰티",
+  "vn-pharmacy": "베트남 약국",
+  "vn-shopping": "베트남 쇼핑",
+  "restaurants": "식당",
+  "barbershops": "이발관",
+  "cafeworking": "카페",
+  "korean-restaurants": "한국식당",
+  "koreanfood": "한국음식",
+  "medical": "의료",
+  "fitness": "피트니스",
+  "education": "교육",
+  "legal": "법률",
+  "finance": "금융",
+  "insurance": "보험",
+  "telecom": "통신",
+  "visa": "비자",
+  "living": "생활정보",
+  "longstay": "장기체류",
+  "homeservice": "홈서비스",
+  "pets": "반려동물",
+  "dating": "만남",
+  "social": "소셜",
+  "hobby": "취미",
+  "leisure": "레저",
+  "events": "이벤트",
+  "weather": "날씨",
+  "essential": "필수정보",
+  "guide": "가이드",
+  "monthly": "월간정보",
+  "rentcar": "렌터카",
+  "drive": "드라이브",
+  "courses": "코스",
+  "banahill": "바나힐",
+  "hoian": "호이안",
+  "danang-youtubers": "다낭 유튜버",
+  "vietnamese": "베트남어",
+  "business": "비즈니스",
+  "community": "커뮤니티",
 };
 
 const translateCategory = (category: string | undefined): string => {
@@ -890,15 +931,7 @@ export default function MyList() {
             {/* 내가 추가한 정보 섹션 */}
             <div className="mt-4">
               <div className="flex items-center justify-between gap-2 mb-3">
-                <div className="flex items-center gap-2">
-                  <div 
-                    className="w-8 h-8 rounded-full flex items-center justify-center"
-                    style={{ backgroundColor: `${CATEGORY_CONFIG.info.color}20` }}
-                  >
-                    <StickyNote className="w-4 h-4" style={{ color: CATEGORY_CONFIG.info.color }} />
-                  </div>
-                  <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 정보를 추가해 보세요</span>
-                </div>
+                <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">나만의 정보를 추가해 보세요</span>
                 <Dialog open={isAddInfoDialogOpen} onOpenChange={(open) => {
                   setIsAddInfoDialogOpen(open);
                   if (!open) {
@@ -1256,9 +1289,6 @@ export default function MyList() {
                                 <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
                                   {item.name}
                                 </h3>
-                                <Badge variant="secondary" className="text-[9px] mt-1">
-                                  {translateCategory(item.category)}
-                                </Badge>
                               </div>
                               <Button
                                 variant="ghost"
@@ -1311,7 +1341,7 @@ export default function MyList() {
                                   {displayName}
                                 </h3>
                               )}
-                              {item.category && !isRestaurantType && !isPremiumCommunity && (
+                              {item.category && !isRestaurantType && !isPremiumCommunity && item.type !== 'spot' && (
                                 <Badge variant="secondary" className={`mt-1 ${item.type === 'tip' ? 'text-[10px]' : 'text-[9px]'}`}>
                                   {translateCategory(item.category)}
                                 </Badge>
