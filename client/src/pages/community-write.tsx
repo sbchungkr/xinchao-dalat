@@ -11,7 +11,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { 
-  Save, ImageIcon, Loader2, 
+  Save, Loader2, 
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
   Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
   Wallet, Scale, Building, UsersRound, Wine
@@ -74,8 +74,6 @@ export default function CommunityWrite() {
 
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
-  const [coverImage, setCoverImage] = useState("");
-  const [uploading, setUploading] = useState(false);
 
   const { data: existingPost } = useQuery<CommunityPost>({
     queryKey: ["/api/community/posts", postId],
@@ -91,7 +89,6 @@ export default function CommunityWrite() {
     if (existingPost) {
       setTitle(existingPost.title);
       setContent(existingPost.content || "");
-      setCoverImage(existingPost.coverImage || "");
     }
   }, [existingPost]);
 
@@ -129,28 +126,10 @@ export default function CommunityWrite() {
     },
   });
 
-  const handleCoverImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setUploading(true);
-    try {
-      const formData = new FormData();
-      formData.append("file", file);
-
-      const res = await fetch("/api/object-storage/upload", {
-        method: "POST",
-        body: formData,
-      });
-
-      if (!res.ok) throw new Error("Upload failed");
-      const data = await res.json();
-      setCoverImage(data.url);
-    } catch (error) {
-      toast({ title: "이미지 업로드 실패", variant: "destructive" });
-    } finally {
-      setUploading(false);
-    }
+  // 콘텐츠에서 첫 번째 이미지를 추출하는 함수
+  const extractFirstImage = (htmlContent: string): string | undefined => {
+    const imgMatch = htmlContent.match(/<img[^>]+src="([^"]+)"/);
+    return imgMatch ? imgMatch[1] : undefined;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -160,11 +139,14 @@ export default function CommunityWrite() {
       return;
     }
 
+    // 콘텐츠에서 첫 번째 이미지를 대표 이미지로 사용
+    const firstImage = extractFirstImage(content);
+
     const data = {
       category: category || "free",
       title: title.trim(),
       content,
-      coverImage: coverImage || undefined,
+      coverImage: firstImage,
     };
 
     if (isEditMode) {
@@ -196,12 +178,12 @@ export default function CommunityWrite() {
         onBack={() => navigate(`/community/${category}`)}
       />
       
-      <main className="container mx-auto px-4 py-4 max-w-4xl">
+      <main className="container mx-auto px-4 py-4 pb-24 max-w-4xl">
         <form onSubmit={handleSubmit}>
           <Card className="p-4 md:p-6 space-y-4">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
-              <CategoryIcon className="w-4 h-4 text-[#10B981]" />
-              <span>{categoryLabel}</span>
+            <div className="flex items-center gap-2 mb-2">
+              <CategoryIcon className="w-5 h-5 text-[#10B981]" />
+              <span className="text-lg font-bold text-foreground">{categoryLabel}</span>
             </div>
 
             <div className="space-y-2">
@@ -217,44 +199,6 @@ export default function CommunityWrite() {
                 required
                 data-testid="input-post-title"
               />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="coverImage" className="flex items-center gap-1">
-                <ImageIcon className="w-4 h-4" />
-                커버 이미지 (선택)
-              </Label>
-              <div className="flex items-center gap-2">
-                <Input
-                  id="coverImage"
-                  type="file"
-                  accept="image/*"
-                  onChange={handleCoverImageUpload}
-                  disabled={uploading}
-                  className="flex-1"
-                  data-testid="input-cover-image"
-                />
-                {uploading && <Loader2 className="w-4 h-4 animate-spin" />}
-              </div>
-              {coverImage && (
-                <div className="relative">
-                  <img 
-                    src={coverImage} 
-                    alt="커버 미리보기"
-                    className="w-full max-h-48 object-cover rounded-lg"
-                  />
-                  <Button
-                    type="button"
-                    variant="destructive"
-                    size="sm"
-                    className="absolute top-2 right-2 border-0"
-                    onClick={() => setCoverImage("")}
-                    data-testid="button-remove-cover"
-                  >
-                    삭제
-                  </Button>
-                </div>
-              )}
             </div>
 
             <div className="space-y-2">
