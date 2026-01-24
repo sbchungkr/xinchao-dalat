@@ -414,7 +414,6 @@ export default function Premium() {
         subtitle="다낭 여행 상세 정보"
         icon={Crown}
       />
-
       <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
         {embassyNotices && embassyNotices.length > 0 && (
           <div className="mb-6">
@@ -494,7 +493,7 @@ export default function Premium() {
                   </a>
                 ))}
               </div>
-              <div className="px-4 py-2 bg-muted/30 border-t">
+              <div className="px-4 py-2 bg-muted/30 border-t pt-[0px] pb-[0px]">
                 <p className="text-xs text-muted-foreground text-center">
                   출처: insidevina.com
                 </p>
@@ -930,7 +929,6 @@ export default function Premium() {
                     )}
                   </button>
                 </div>
-
                 {isExpanded && (category as any).isRestaurantList && (
                   <div className="border-t border-[#E0E0E0] dark:border-[#404244]">
                     <div className="px-3 py-3 overflow-x-auto">
@@ -1046,7 +1044,6 @@ export default function Premium() {
                     </div>
                   </div>
                 )}
-
                 {isExpanded && (category as any).isCommunicationCard && (
                   <div className="border-t border-[#E0E0E0] dark:border-[#404244]">
                     <div className="px-3 py-3 overflow-x-auto">
@@ -1122,7 +1119,6 @@ export default function Premium() {
                     </div>
                   </div>
                 )}
-
                 {isExpanded && category.items && category.items.length > 0 && !(category as any).isRestaurantList && !(category as any).isCommunicationCard && (
                   <div className="border-t border-[#E0E0E0] dark:border-[#404244]">
                     {category.items.map((item: any, idx: number) => {
@@ -1214,7 +1210,6 @@ export default function Premium() {
           })}
         </div>
       </main>
-
       {selectedCardImage && (
         <div 
           className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center"
