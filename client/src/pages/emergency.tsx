@@ -33,6 +33,45 @@ import {
 import "@/styles/emergency.css";
 
 import emergencyCallImage from "@assets/911_1769089240835.jpg";
+
+// 썸네일 URL 생성 헬퍼 함수
+function getThumbnailUrl(imageUrl: string | undefined): string {
+  if (!imageUrl) return "";
+  if (!imageUrl.includes("/objects/uploads/")) return imageUrl;
+  return imageUrl.replace(/(\.[^.]+)$/, "_thumb$1");
+}
+
+// 썸네일이 없으면 원본으로 폴백하는 이미지 컴포넌트
+function OptimizedImage({ 
+  src, 
+  alt, 
+  className,
+  fallbackSrc
+}: { 
+  src: string; 
+  alt: string; 
+  className?: string;
+  fallbackSrc?: string;
+}) {
+  const thumbnailUrl = getThumbnailUrl(src);
+  const handleError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const target = e.currentTarget;
+    if (target.src !== src) {
+      target.src = src;
+    } else if (fallbackSrc && target.src !== fallbackSrc) {
+      target.src = fallbackSrc;
+    }
+  };
+  
+  return (
+    <img 
+      src={thumbnailUrl || src}
+      alt={alt}
+      className={className}
+      onError={handleError}
+    />
+  );
+}
 import passportImage from "@assets/download_1769045484245.jpg";
 import theftImage from "@assets/generated_images/theft_prevention_image.png";
 import accidentImage from "@assets/generated_images/ambulance_with_red_cross.png";
@@ -722,7 +761,7 @@ export default function Emergency() {
                 data-testid={`section-card-${section.id}`}
               >
                 <div className="relative aspect-[21/9]">
-                  <img 
+                  <OptimizedImage 
                     src={section.image}
                     alt={section.title}
                     className="w-full h-full object-cover"
