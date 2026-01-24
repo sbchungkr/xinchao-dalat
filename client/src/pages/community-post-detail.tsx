@@ -229,7 +229,7 @@ export default function CommunityPostDetail() {
   const CategoryIcon = categoryIcons[post?.category || ""] || MessageSquare;
   const isOwner = user?.id === post?.authorId;
   const isAdmin = user?.role === "admin" || user?.role === "subadmin";
-  const canEdit = isOwner || isAdmin;
+  const canEdit = isOwner;
 
   if (isLoading) {
     return (
@@ -263,8 +263,8 @@ export default function CommunityPostDetail() {
       />
       
       <main className="container mx-auto px-4 py-4 max-w-4xl">
-        <Card className="p-4 md:p-6">
-          <div className="flex items-center gap-2 mb-3">
+        <Card className="pt-3 px-4 pb-4 md:pt-4 md:px-6 md:pb-6">
+          <div className="flex items-center gap-2 mb-2">
             <Link href={`/community/${post.category}`}>
               <Badge variant="secondary" className="cursor-pointer hover-elevate">
                 <CategoryIcon className="w-3 h-3 mr-1" />
@@ -279,23 +279,18 @@ export default function CommunityPostDetail() {
             )}
           </div>
 
-          <h1 className="text-xl md:text-2xl font-bold text-[#1A1A1A] dark:text-white mb-3">
+          <h1 className="text-xl md:text-2xl font-bold text-[#1A1A1A] dark:text-white mb-2">
             {post.title}
           </h1>
 
           <div className="flex items-center justify-between border-b pb-3 mb-4">
             <div className="flex items-center gap-3 text-sm text-muted-foreground">
+              <span>{post.authorName}</span>
+              <span>{formatDate(post.createdAt)}</span>
+              <span>조회 {post.viewCount}</span>
               <span className="flex items-center gap-1">
-                <User className="w-4 h-4" />
-                {post.authorName}
-              </span>
-              <span className="flex items-center gap-1">
-                <Clock className="w-4 h-4" />
-                {formatDate(post.createdAt)}
-              </span>
-              <span className="flex items-center gap-1">
-                <Eye className="w-4 h-4" />
-                {post.viewCount}
+                <MessageSquare className="w-4 h-4" />
+                댓글 {comments.length}
               </span>
             </div>
             {canEdit && (
@@ -320,14 +315,6 @@ export default function CommunityPostDetail() {
               </div>
             )}
           </div>
-
-          {post.coverImage && (
-            <img 
-              src={post.coverImage} 
-              alt={post.title}
-              className="w-full max-h-96 object-cover rounded-lg mb-4"
-            />
-          )}
 
           {post.content && (
             <div 
@@ -466,7 +453,7 @@ export default function CommunityPostDetail() {
                                 답글
                               </Button>
                             )}
-                            {(user?.id === comment.authorId || user?.role === "admin" || user?.role === "subadmin") && (
+                            {user?.id === comment.authorId && (
                               <>
                                 <Button
                                   variant="ghost"
@@ -576,7 +563,7 @@ export default function CommunityPostDetail() {
                         ) : (
                           <>
                             <p className="text-sm whitespace-pre-wrap">{reply.content}</p>
-                            {(user?.id === reply.authorId || user?.role === "admin" || user?.role === "subadmin") && (
+                            {user?.id === reply.authorId && (
                               <div className="flex items-center gap-2 mt-2">
                                 <Button
                                   variant="ghost"
