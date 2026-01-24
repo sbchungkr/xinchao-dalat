@@ -30,6 +30,7 @@ import {
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { useToast } from "@/hooks/use-toast";
 import { useTheme } from "@/components/theme-provider";
+import { useAuth } from "@/hooks/use-auth";
 import {
   Calendar,
   Plus,
@@ -102,6 +103,18 @@ const CATEGORY_COLORS: Record<string, string> = {
 };
 
 const CATEGORIES = ["이동", "숙박", "관광", "식사", "쇼핑", "마사지", "카페", "휴양"];
+
+// 내 리스트 저장 아이템 타입
+interface SavedItem {
+  id: string;
+  name: string;
+  type: string;
+  category?: string;
+  image?: string;
+  mapUrl?: string;
+  address?: string;
+  memo?: string;
+}
 
 const HOURS = [...Array.from({ length: 18 }, (_, i) => String(i + 6).padStart(2, "0")), "24", "01"];
 const MINUTES = ["00", "30"];
@@ -200,6 +213,7 @@ function getSlotSpan(startTime: string, endTime?: string): number {
 export default function ItineraryPage() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
+  const { user } = useAuth();
   const [view, setView] = useState<"list" | "detail" | "create" | "overview">("list");
   const [itineraries, setItineraries] = useState<UserItinerary[]>([]);
   const [selectedItinerary, setSelectedItinerary] = useState<UserItinerary | null>(null);
@@ -207,7 +221,10 @@ export default function ItineraryPage() {
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [editingItem, setEditingItem] = useState<ItineraryItem | null>(null);
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
-  const [newItem, setNewItem] = useState({ time: "09:00", endTime: "10:00", title: "", category: "관광", memo: "" });
+  const [newItem, setNewItem] = useState({ 
+    time: "09:00", endTime: "10:00", title: "", category: "관광", memo: "",
+    placeId: "", placeName: "", placeImage: "", placeType: ""
+  });
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [editingName, setEditingName] = useState(false);
@@ -218,10 +235,24 @@ export default function ItineraryPage() {
   const [tempDayTitle, setTempDayTitle] = useState("");
   const [isExporting, setIsExporting] = useState(false);
   const overviewRef = useRef<HTMLDivElement>(null);
+  
+  // 장소 선택 모달 상태
+  const [showPlaceSelector, setShowPlaceSelector] = useState(false);
+  const [placeSelectionTarget, setPlaceSelectionTarget] = useState<'new' | 'edit'>('new');
+  const [savedItems, setSavedItems] = useState<any[]>([]);
 
   useEffect(() => {
     setItineraries(getAllItineraries());
   }, []);
+
+  // 내 리스트에서 저장된 장소 로드
+  useEffect(() => {
+    if (!user?.id) return;
+    const saved = localStorage.getItem(`savedItems_${user.id}`);
+    if (saved) {
+      setSavedItems(JSON.parse(saved));
+    }
+  }, [user?.id]);
 
   const refreshItineraries = () => {
     setItineraries(getAllItineraries());
@@ -305,8 +336,50 @@ export default function ItineraryPage() {
     const nextHour = parseInt(slot.split(":")[0]) + 1;
     const endTimeStr = `${nextHour.toString().padStart(2, "0")}:00`;
     setSelectedSlot(slot);
-    setNewItem({ time: slot, endTime: endTimeStr, title: "", category: "관광", memo: "" });
+    setNewItem({ 
+      time: slot, endTime: endTimeStr, title: "", category: "관광", memo: "",
+      placeId: "", placeName: "", placeImage: "", placeType: ""
+    });
     setShowAddDialog(true);
+  };
+
+  // 장소 선택 핸들러
+  const handleSelectPlace = (place: SavedItem) => {
+    if (placeSelectionTarget === 'new') {
+      setNewItem({
+        ...newItem,
+        title: place.name,
+        placeId: place.id,
+        placeName: place.name,
+        placeImage: place.image || "",
+        placeType: place.type
+      });
+    } else if (editingItem) {
+      setEditingItem({
+        ...editingItem,
+        title: place.name,
+        placeId: place.id,
+        placeName: place.name,
+        placeImage: place.image || "",
+        placeType: place.type
+      });
+    }
+    setShowPlaceSelector(false);
+  };
+
+  // 장소 선택 초기화
+  const handleClearPlace = (target: 'new' | 'edit') => {
+    if (target === 'new') {
+      setNewItem({
+        ...newItem,
+        placeId: "", placeName: "", placeImage: "", placeType: ""
+      });
+    } else if (editingItem) {
+      setEditingItem({
+        ...editingItem,
+        placeId: undefined, placeName: undefined, placeImage: undefined, placeType: undefined
+      });
+    }
   };
 
   const handleAddItem = () => {
@@ -320,8 +393,15 @@ export default function ItineraryPage() {
       title: newItem.title,
       category: newItem.category,
       memo: newItem.memo,
+      placeId: newItem.placeId || undefined,
+      placeName: newItem.placeName || undefined,
+      placeImage: newItem.placeImage || undefined,
+      placeType: newItem.placeType || undefined,
     });
-    setNewItem({ time: "09:00", endTime: "10:00", title: "", category: "관광", memo: "" });
+    setNewItem({ 
+      time: "09:00", endTime: "10:00", title: "", category: "관광", memo: "",
+      placeId: "", placeName: "", placeImage: "", placeType: ""
+    });
     setSelectedSlot(null);
     setShowAddDialog(false);
     refreshItineraries();
@@ -874,6 +954,42 @@ export default function ItineraryPage() {
                               className="flex-1 bg-white dark:bg-[#2A2C2E] border-none text-sm h-8"
                             />
                           </div>
+                          {/* 장소 선택 버튼 */}
+                          {editingItem.placeId ? (
+                            <div className="flex items-center gap-2 p-1.5 bg-white dark:bg-[#2A2C2E] rounded-md">
+                              {editingItem.placeImage && (
+                                <img 
+                                  src={editingItem.placeImage} 
+                                  alt={editingItem.placeName}
+                                  className="w-8 h-8 rounded object-cover"
+                                />
+                              )}
+                              <span className="flex-1 text-xs text-[#666666] truncate">
+                                {editingItem.placeName}
+                              </span>
+                              <Button 
+                                size="icon" 
+                                variant="ghost" 
+                                className="h-5 w-5"
+                                onClick={() => handleClearPlace('edit')}
+                              >
+                                <X className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          ) : (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="w-full h-7 text-xs border-0 bg-white dark:bg-[#2A2C2E]"
+                              onClick={() => {
+                                setPlaceSelectionTarget('edit');
+                                setShowPlaceSelector(true);
+                              }}
+                            >
+                              <MapPin className="w-3 h-3 mr-1" />
+                              내 리스트에서 장소 선택
+                            </Button>
+                          )}
                           <textarea
                             value={editingItem.memo}
                             onChange={(e) => setEditingItem({ ...editingItem, memo: e.target.value })}
@@ -897,12 +1013,21 @@ export default function ItineraryPage() {
                           style={{ backgroundColor: `${color}30`, top: 0, height: `${span * SLOT_HEIGHT - 8}px` }}
                           data-testid={`item-${item.id}`}
                         >
-                          <div 
-                            className="w-7 h-7 rounded flex items-center justify-center flex-shrink-0"
-                            style={{ backgroundColor: `${color}50` }}
-                          >
-                            <Icon className="w-4 h-4" style={{ color }} />
-                          </div>
+                          {/* 장소 이미지가 있으면 아이콘 대신 이미지 표시 */}
+                          {item.placeImage ? (
+                            <img 
+                              src={item.placeImage} 
+                              alt={item.placeName || item.title}
+                              className="w-7 h-7 rounded object-cover flex-shrink-0"
+                            />
+                          ) : (
+                            <div 
+                              className="w-7 h-7 rounded flex items-center justify-center flex-shrink-0"
+                              style={{ backgroundColor: `${color}50` }}
+                            >
+                              <Icon className="w-4 h-4" style={{ color }} />
+                            </div>
+                          )}
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">
                               {item.title}
@@ -993,6 +1118,44 @@ export default function ItineraryPage() {
                 </div>
               </div>
               <div>
+                <label className="text-sm font-medium text-[#666666] mb-1 block">장소 선택 (내 리스트)</label>
+                {newItem.placeId ? (
+                  <div className="flex items-center gap-2 p-2 bg-[#F8F9FA] dark:bg-[#353739] rounded-lg">
+                    {newItem.placeImage && (
+                      <img 
+                        src={newItem.placeImage} 
+                        alt={newItem.placeName}
+                        className="w-10 h-10 rounded-md object-cover"
+                      />
+                    )}
+                    <span className="flex-1 text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                      {newItem.placeName}
+                    </span>
+                    <Button 
+                      size="icon" 
+                      variant="ghost" 
+                      className="h-6 w-6"
+                      onClick={() => handleClearPlace('new')}
+                    >
+                      <X className="w-4 h-4" />
+                    </Button>
+                  </div>
+                ) : (
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start text-[#666666] bg-[#F8F9FA] dark:bg-[#353739] border-0"
+                    onClick={() => {
+                      setPlaceSelectionTarget('new');
+                      setShowPlaceSelector(true);
+                    }}
+                    data-testid="button-select-place"
+                  >
+                    <MapPin className="w-4 h-4 mr-2" />
+                    내 리스트에서 장소 선택
+                  </Button>
+                )}
+              </div>
+              <div>
                 <label className="text-sm font-medium text-[#666666] mb-1 block">일정 제목</label>
                 <Input
                   value={newItem.title}
@@ -1041,6 +1204,65 @@ export default function ItineraryPage() {
                   추가
                 </Button>
               </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* 장소 선택 모달 */}
+        <Dialog open={showPlaceSelector} onOpenChange={setShowPlaceSelector}>
+          <DialogContent className="max-w-sm max-h-[80vh]">
+            <DialogHeader>
+              <DialogTitle>내 리스트에서 장소 선택</DialogTitle>
+            </DialogHeader>
+            <div className="overflow-y-auto max-h-[60vh]">
+              {savedItems.length === 0 ? (
+                <div className="text-center py-8">
+                  <Heart className="w-12 h-12 mx-auto mb-3" style={{ color: `${primaryColor}40` }} />
+                  <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">
+                    저장된 장소가 없습니다
+                  </p>
+                  <p className="text-xs text-[#999999] mt-1">
+                    내 리스트에서 장소를 먼저 저장해주세요
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {savedItems.map((item) => (
+                    <button
+                      key={`${item.type}-${item.id}`}
+                      onClick={() => handleSelectPlace(item)}
+                      className="w-full flex items-center gap-3 p-3 rounded-lg bg-[#F8F9FA] dark:bg-[#353739] hover:bg-[#EEEEEE] dark:hover:bg-[#454749] transition-colors text-left"
+                      data-testid={`place-${item.id}`}
+                    >
+                      {item.image ? (
+                        <img 
+                          src={item.image} 
+                          alt={item.name}
+                          className="w-12 h-12 rounded-lg object-cover flex-shrink-0"
+                        />
+                      ) : (
+                        <div 
+                          className="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0"
+                          style={{ backgroundColor: `${primaryColor}15` }}
+                        >
+                          <MapPin className="w-5 h-5" style={{ color: primaryColor }} />
+                        </div>
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                          {item.name}
+                        </p>
+                        {item.category && (
+                          <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">
+                            {item.category}
+                          </p>
+                        )}
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-[#999999] flex-shrink-0" />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </DialogContent>
         </Dialog>
