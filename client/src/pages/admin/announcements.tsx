@@ -829,7 +829,7 @@ export default function AdminAnnouncements() {
                               <Badge variant="secondary" className="text-xs">비활성</Badge>
                             )}
                           </div>
-                          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
+                          <h3 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
                             {notice.title}
                           </h3>
                           <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
