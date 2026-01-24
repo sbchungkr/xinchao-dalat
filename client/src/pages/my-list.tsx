@@ -138,6 +138,19 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "golf": "골프",
   "entertainment": "엔터테인먼트",
   "motorbike": "바이크렌탈",
+  "karaoke": "노래방",
+  "vn-massage": "베트남 마사지",
+  "vn-restaurant": "베트남 식당",
+  "vn-hotel": "베트남 호텔",
+  "vn-cafe": "베트남 카페",
+  "vn-karaoke": "베트남 노래방",
+  "vn-mart": "베트남 마트",
+  "vn-sauna": "베트남 사우나",
+  "vn-golf": "베트남 골프",
+  "vn-entertainment": "베트남 엔터테인먼트",
+  "vn-realestate": "베트남 부동산",
+  "vn-motorbike": "베트남 바이크렌탈",
+  "vn-barbershop": "베트남 이발관",
   "korean": "한식",
   "seafood": "씨푸드",
   "japanese": "일식",
@@ -846,10 +859,10 @@ export default function MyList() {
                         />
                       </div>
                       <div className="p-2">
-                        <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                        <h3 className="font-medium text-base text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
                           {item.name}
                         </h3>
-                        <p className="text-xs text-[#999999] truncate">{item.category}</p>
+                        <p className="text-xs text-[#999999] truncate">{translateCategory(item.category)}</p>
                       </div>
                     </div>
                   ))}
@@ -1233,18 +1246,18 @@ export default function MyList() {
                           ) : (
                             <div className="relative w-full h-20 flex items-center justify-center" style={{ backgroundColor: `${CATEGORY_CONFIG.info.color}15` }}>
                               <span className="text-lg font-bold" style={{ color: CATEGORY_CONFIG.info.color }}>
-                                {item.category || '정보'}
+                                {translateCategory(item.category) || '정보'}
                               </span>
                             </div>
                           )}
                           <div className="p-2">
                             <div className="flex items-start justify-between gap-1">
                               <div className="flex-1 min-w-0">
-                                <h3 className="font-medium text-xs text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
+                                <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
                                   {item.name}
                                 </h3>
                                 <Badge variant="secondary" className="text-[9px] mt-1">
-                                  {item.category}
+                                  {translateCategory(item.category)}
                                 </Badge>
                               </div>
                               <Button
@@ -1294,7 +1307,7 @@ export default function MyList() {
                           <div className="flex items-start justify-between gap-1">
                             <div className="flex-1 min-w-0">
                               {item.type !== 'custom' && (
-                                <h3 className={`font-medium text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 ${item.type === 'tip' ? 'text-sm' : 'text-xs'}`}>
+                                <h3 className={`font-medium text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 ${item.type === 'tip' ? 'text-base' : 'text-sm'}`}>
                                   {displayName}
                                 </h3>
                               )}
