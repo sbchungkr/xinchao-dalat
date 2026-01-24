@@ -912,3 +912,31 @@ export const insertCommunityPostSchema = createInsertSchema(communityPosts).omit
 
 export type InsertCommunityPost = z.infer<typeof insertCommunityPostSchema>;
 export type CommunityPost = typeof communityPosts.$inferSelect;
+
+// Community Comments Table (supports nested replies)
+export const communityComments = pgTable("community_comments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  postId: varchar("post_id").notNull(),
+  parentId: varchar("parent_id"), // null for top-level comments, comment id for replies
+  content: text("content").notNull(),
+  authorId: varchar("author_id").notNull(),
+  authorName: text("author_name").notNull(),
+  isDeleted: boolean("is_deleted").notNull().default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  postIdIdx: index("community_comments_post_id_idx").on(table.postId),
+  parentIdIdx: index("community_comments_parent_id_idx").on(table.parentId),
+  authorIdIdx: index("community_comments_author_id_idx").on(table.authorId),
+  createdAtIdx: index("community_comments_created_at_idx").on(table.createdAt),
+}));
+
+export const insertCommunityCommentSchema = createInsertSchema(communityComments).omit({
+  id: true,
+  isDeleted: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertCommunityComment = z.infer<typeof insertCommunityCommentSchema>;
+export type CommunityComment = typeof communityComments.$inferSelect;
