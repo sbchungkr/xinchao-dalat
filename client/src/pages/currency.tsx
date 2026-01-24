@@ -9,7 +9,7 @@ import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import type { ExchangeRate } from "@shared/schema";
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { LineChart, Line, AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useLocation } from "wouter";
@@ -331,7 +331,13 @@ export default function Currency() {
               </div>
             ) : historyData?.chartData && historyData.chartData.length > 0 ? (
               <ResponsiveContainer width="100%" height={200}>
-                <LineChart data={historyData.chartData}>
+                <AreaChart data={historyData.chartData}>
+                  <defs>
+                    <linearGradient id="rateGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor={primaryColor} stopOpacity={0.4}/>
+                      <stop offset="95%" stopColor={primaryColor} stopOpacity={0.05}/>
+                    </linearGradient>
+                  </defs>
                   <XAxis 
                     dataKey="displayDate" 
                     tick={{ fontSize: 10, fill: '#999' }}
@@ -357,15 +363,15 @@ export default function Currency() {
                     formatter={(value: number) => [`${value.toLocaleString()}원`, 'USD/KRW']}
                     labelFormatter={(label) => label}
                   />
-                  <Line 
+                  <Area 
                     type="monotone" 
                     dataKey="rate" 
                     stroke={primaryColor} 
                     strokeWidth={2}
-                    dot={false}
+                    fill="url(#rateGradient)"
                     activeDot={{ r: 4, fill: primaryColor }}
                   />
-                </LineChart>
+                </AreaChart>
               </ResponsiveContainer>
             ) : (
               <div className="h-[200px] flex items-center justify-center text-[#999999]">
