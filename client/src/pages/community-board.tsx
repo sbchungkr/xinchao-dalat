@@ -164,33 +164,23 @@ export default function CommunityBoard() {
       
       <main className="container mx-auto px-4 py-2 max-w-4xl">
         <Card className="p-3 mb-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#10B981]/10">
-                <CategoryIcon className="w-4 h-4 text-[#10B981]" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <h1 className="text-base font-bold text-[#1A1A1A] dark:text-white">{categoryLabel}</h1>
-                  <span className="text-xs text-muted-foreground">({postsData?.total || 0})</span>
-                </div>
-                <p className="text-xs text-muted-foreground truncate">
-                  {communityDescriptions[category || ""] || "자유롭게 글을 작성해주세요"}
-                </p>
-              </div>
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#10B981]/10">
+              <CategoryIcon className="w-4 h-4 text-[#10B981]" />
             </div>
-            {isAuthenticated && (
-              <Link href={`/community/${category}/write`}>
-                <Button size="sm" className="border-0 gap-1 shrink-0" data-testid="button-write-post">
-                  <PenSquare className="w-4 h-4" />
-                  글쓰기
-                </Button>
-              </Link>
-            )}
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2">
+                <h1 className="text-base font-bold text-[#1A1A1A] dark:text-white">{categoryLabel}</h1>
+                <span className="text-xs text-muted-foreground">({postsData?.total || 0})</span>
+              </div>
+              <p className="text-xs text-muted-foreground truncate">
+                {communityDescriptions[category || ""] || "자유롭게 글을 작성해주세요"}
+              </p>
+            </div>
           </div>
         </Card>
 
-        <div className="mb-4">
+        <div className="mb-3">
           <div className="relative">
             <Input
               type="text"
@@ -202,6 +192,16 @@ export default function CommunityBoard() {
             />
             <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           </div>
+          {isAuthenticated && (
+            <div className="flex justify-end mt-2">
+              <Link href={`/community/${category}/write`}>
+                <Button size="sm" className="border-0 gap-1" data-testid="button-write-post">
+                  <PenSquare className="w-4 h-4" />
+                  글쓰기
+                </Button>
+              </Link>
+            </div>
+          )}
         </div>
 
         {isLoading ? (
