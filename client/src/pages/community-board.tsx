@@ -49,6 +49,23 @@ const categoryIcons: Record<string, typeof MessageSquare> = {
   nightlife: Wine,
 };
 
+const communityDescriptions: Record<string, string> = {
+  free: "다낭에서의 일상, 생각, 이야기를 자유롭게 나눠보세요",
+  travel: "다낭 여행 팁, 추천 코스, 숨은 명소를 공유해주세요",
+  shopping: "쇼핑 정보, 할인 소식, 구매 후기를 나눠주세요",
+  living: "다낭 생활에 필요한 정보를 공유해주세요",
+  recommend: "믿을 수 있는 업소를 추천해주세요",
+  sports: "스포츠, 취미 활동 정보를 공유해주세요",
+  health: "건강 관리, 의료 정보를 나눠주세요",
+  learning: "학습, 교육 관련 정보를 공유해주세요",
+  festival: "축제, 이벤트 소식을 알려주세요",
+  finance: "금융, 보험 관련 정보를 공유해주세요",
+  legal: "법률, 행정 관련 정보를 나눠주세요",
+  realestate: "부동산 정보, 매물을 공유해주세요",
+  community: "커뮤니티 소식을 나눠주세요",
+  nightlife: "유흥 정보를 공유해주세요",
+};
+
 interface CommunityPost {
   id: string;
   category: string;
@@ -145,21 +162,32 @@ export default function CommunityBoard() {
       />
       
       <main className="container mx-auto px-4 py-4 max-w-4xl">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <CategoryIcon className="w-5 h-5 text-[#10B981]" />
-            <h1 className="text-xl font-bold text-[#1A1A1A] dark:text-white">{categoryLabel}</h1>
-            <span className="text-sm text-muted-foreground">({postsData?.total || 0})</span>
+        <Card className="p-4 mb-4">
+          <div className="flex items-start justify-between">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#10B981]/10">
+                <CategoryIcon className="w-5 h-5 text-[#10B981]" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h1 className="text-lg font-bold text-[#1A1A1A] dark:text-white">{categoryLabel}</h1>
+                  <span className="text-sm text-muted-foreground">({postsData?.total || 0})</span>
+                </div>
+                <p className="text-sm text-muted-foreground mt-0.5">
+                  {communityDescriptions[category || ""] || "자유롭게 글을 작성해주세요"}
+                </p>
+              </div>
+            </div>
+            {isAuthenticated && (
+              <Link href={`/community/${category}/write`}>
+                <Button size="sm" className="border-0 gap-1" data-testid="button-write-post">
+                  <PenSquare className="w-4 h-4" />
+                  글쓰기
+                </Button>
+              </Link>
+            )}
           </div>
-          {isAuthenticated && (
-            <Link href={`/community/${category}/write`}>
-              <Button size="sm" className="border-0 gap-1" data-testid="button-write-post">
-                <PenSquare className="w-4 h-4" />
-                글쓰기
-              </Button>
-            </Link>
-          )}
-        </div>
+        </Card>
 
         <div className="mb-4">
           <div className="relative">
