@@ -273,16 +273,16 @@ export default function CommunicationCards() {
                       <img
                         src={communicationCardThumbnails[card.image]}
                         alt={card.korean}
-                        className="w-full aspect-[4/3] object-contain bg-[#F8F9FA] dark:bg-[#353739]"
+                        className="w-full aspect-[8/3] object-contain bg-[#F8F9FA] dark:bg-[#353739]"
                       />
                     ) : card.image && communicationCardImages[card.image] ? (
                       <img
                         src={communicationCardImages[card.image]}
                         alt={card.korean}
-                        className="w-full aspect-[4/3] object-contain object-top bg-[#F8F9FA] dark:bg-[#353739]"
+                        className="w-full aspect-[8/3] object-contain object-top bg-[#F8F9FA] dark:bg-[#353739]"
                       />
                     ) : (
-                      <div className="w-full aspect-[4/3] bg-[#E0E0E0] dark:bg-[#404244] flex items-center justify-center">
+                      <div className="w-full aspect-[8/3] bg-[#E0E0E0] dark:bg-[#404244] flex items-center justify-center">
                         <MessageCircle className="w-8 h-8 text-[#999999]" />
                       </div>
                     )}
