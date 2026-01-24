@@ -192,16 +192,6 @@ export default function CommunityBoard() {
             />
             <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           </div>
-          {isAuthenticated && (
-            <div className="flex justify-end mt-2">
-              <Link href={`/community/${category}/write`}>
-                <Button size="sm" className="border-0 gap-1" data-testid="button-write-post">
-                  <PenSquare className="w-4 h-4" />
-                  글쓰기
-                </Button>
-              </Link>
-            </div>
-          )}
         </div>
 
         {isLoading ? (
@@ -297,6 +287,18 @@ export default function CommunityBoard() {
           </div>
         )}
       </main>
+
+      {/* 플로팅 글쓰기 버튼 */}
+      {isAuthenticated && (
+        <Link href={`/community/${category}/write`}>
+          <button
+            className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-[#10B981] hover:bg-[#059669] text-white shadow-lg flex items-center justify-center transition-colors z-50"
+            data-testid="button-write-post-floating"
+          >
+            <PenSquare className="w-6 h-6" />
+          </button>
+        </Link>
+      )}
     </div>
   );
 }
