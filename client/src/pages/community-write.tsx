@@ -11,7 +11,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { 
-  Save, Loader2, 
+  Save, Loader2, X,
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
   Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
   Wallet, Scale, Building, UsersRound, Wine
@@ -217,16 +217,17 @@ export default function CommunityWrite() {
               <Button
                 type="button"
                 variant="outline"
-                className="border-0"
+                className="border-0 gap-1"
                 onClick={() => navigate(`/community/${category}`)}
                 data-testid="button-cancel"
               >
+                <X className="w-4 h-4" />
                 취소
               </Button>
               <Button
                 type="submit"
                 disabled={isPending || !title.trim()}
-                className="border-0 gap-1"
+                className="border-0 gap-1 bg-[#1E3A5F] hover:bg-[#2C4A6F] text-white"
                 data-testid="button-submit-post"
               >
                 {isPending ? (
