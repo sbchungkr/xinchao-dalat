@@ -598,7 +598,7 @@ export default function Premium() {
             })()}
             
             {/* 다낭정보 게시판 타이틀 */}
-            <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white mb-3 mt-4 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white mb-3 mt-8 flex items-center gap-2">
               <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
               다낭정보 게시판
             </h2>
