@@ -193,46 +193,55 @@ export default function CommunityBoard() {
           </Card>
         ) : (
           <div className="space-y-2">
-            {filteredPosts.map((post) => (
-              <Link key={post.id} href={`/community/post/${post.id}`}>
-                <Card 
-                  className="p-3 hover-elevate cursor-pointer"
-                  data-testid={`card-post-${post.id}`}
-                >
-                  <div className="flex gap-3">
-                    {post.coverImage && (
-                      <img 
-                        src={post.coverImage} 
-                        alt={post.title}
-                        className="w-12 h-12 rounded-lg object-cover shrink-0"
-                      />
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        {post.isPinned && (
-                          <Badge variant="secondary" className="bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400">
-                            <Pin className="w-3 h-3 mr-1" />
-                            고정
-                          </Badge>
+            {filteredPosts.map((post, index) => {
+              const postNumber = (postsData?.total || 0) - ((currentPage - 1) * postsPerPage + index);
+              return (
+                <Link key={post.id} href={`/community/post/${post.id}`}>
+                  <Card 
+                    className="p-3 hover-elevate cursor-pointer"
+                    data-testid={`card-post-${post.id}`}
+                  >
+                    <div className="flex gap-3">
+                      <div className="w-8 shrink-0 text-center text-sm text-muted-foreground font-medium">
+                        {post.isPinned ? (
+                          <Pin className="w-4 h-4 mx-auto text-yellow-600" />
+                        ) : (
+                          postNumber
                         )}
-                        <h3 className="font-semibold text-[#1A1A1A] dark:text-white line-clamp-1 flex-1">
-                          {post.title}
-                        </h3>
                       </div>
-                      <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                        <span>{post.authorName}</span>
-                        <span>{formatDate(post.createdAt)}</span>
-                        <span>조회 {post.viewCount}</span>
-                        <span className="flex items-center gap-1">
-                          <MessageSquare className="w-3 h-3" />
-                          댓글 {commentCounts[post.id] || 0}
-                        </span>
+                      {post.coverImage && (
+                        <img 
+                          src={post.coverImage} 
+                          alt={post.title}
+                          className="w-12 h-12 rounded-lg object-cover shrink-0"
+                        />
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          {post.isPinned && (
+                            <Badge variant="secondary" className="bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400">
+                              고정
+                            </Badge>
+                          )}
+                          <h3 className="font-semibold text-[#1A1A1A] dark:text-white line-clamp-1 flex-1">
+                            {post.title}
+                          </h3>
+                        </div>
+                        <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                          <span>{post.authorName}</span>
+                          <span>{formatDate(post.createdAt)}</span>
+                          <span>조회 {post.viewCount}</span>
+                          <span className="flex items-center gap-1">
+                            <MessageSquare className="w-3 h-3" />
+                            댓글 {commentCounts[post.id] || 0}
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </Card>
-              </Link>
-            ))}
+                  </Card>
+                </Link>
+              );
+            })}
           </div>
         )}
 
