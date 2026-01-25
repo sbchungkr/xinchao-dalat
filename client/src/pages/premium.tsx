@@ -826,7 +826,7 @@ export default function Premium() {
                                 <div className="flex items-center gap-1 mb-0.5">
                                   <Pin className="w-2.5 h-2.5 text-yellow-400" />
                                 </div>
-                                <p className="text-white text-xs font-medium line-clamp-1">{post.title}</p>
+                                <p className="text-white text-xs font-medium line-clamp-1" style={{ textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>{post.title}</p>
                               </div>
                             </div>
                           </Link>
