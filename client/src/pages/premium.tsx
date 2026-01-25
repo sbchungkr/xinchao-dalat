@@ -690,7 +690,7 @@ export default function Premium() {
                 if (category === "all") {
                   const categoryOrder = Object.keys(communityLabels);
                   return (
-                    <div className="space-y-4">
+                    <div className="space-y-2">
                       {categoryOrder.map((catId) => {
                         const catData = communitySummary.summary[catId];
                         if (!catData || catData.total === 0) return null;
@@ -699,7 +699,7 @@ export default function Premium() {
                         const catPosts = [...catData.pinned, ...catData.recent].slice(0, 5);
                         
                         return (
-                          <Card key={catId} className="p-4">
+                          <Card key={catId} className="p-2.5">
                             <div className="flex items-center justify-between mb-2">
                               <div className="flex items-center gap-2">
                                 <CatIcon className="w-4 h-4" style={{ color: primaryColor }} />
@@ -782,8 +782,8 @@ export default function Premium() {
                 
                 return (
                   <>
-                  <Card className="p-4">
-                    <div className="flex items-center justify-between mb-3">
+                  <Card className="p-2.5">
+                    <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <CategoryIcon className="w-4 h-4" style={{ color: primaryColor }} />
                         <h3 className="font-semibold text-[#1A1A1A] dark:text-white">
