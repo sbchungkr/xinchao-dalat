@@ -935,25 +935,12 @@ export default function AdminPremiumContent() {
 
   return (
     <AdminLayout>
-      <div className="space-y-6">
-        <div className="flex justify-end">
-          <Button
-            onClick={handleCreatePost}
-            className="border-0"
-            style={{ backgroundColor: primaryColor }}
-            data-testid="button-create"
-          >
-            <Plus className="w-4 h-4 mr-1.5" />
-            새 게시글 추가
-          </Button>
-        </div>
-
+      <div className="space-y-4">
         <div className="overflow-x-auto">
           <div className="flex flex-wrap gap-1 pb-1">
             {communityTabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = communityActiveTab === tab.id;
-              const count = posts?.filter(p => tab.id === "all" || p.category === tab.id).length || 0;
               return (
                 <button
                   key={tab.id}
@@ -968,13 +955,22 @@ export default function AdminPremiumContent() {
                 >
                   <Icon className="w-3.5 h-3.5" />
                   {tab.name}
-                  <span className={`text-xs ${isActive ? "text-white/70" : "text-muted-foreground"}`}>
-                    ({count})
-                  </span>
                 </button>
               );
             })}
           </div>
+        </div>
+
+        <div className="flex justify-end">
+          <Button
+            onClick={handleCreatePost}
+            className="border-0"
+            style={{ backgroundColor: primaryColor }}
+            data-testid="button-create"
+          >
+            <Plus className="w-4 h-4 mr-1.5" />
+            새 게시글 추가
+          </Button>
         </div>
 
         <div className="relative">
