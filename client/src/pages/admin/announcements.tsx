@@ -518,7 +518,7 @@ export default function AdminAnnouncements() {
     <AdminLayout>
       <div className="p-4 lg:p-6 space-y-4">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-3 gap-0.5 p-0.5 pt-0 pb-0 pl-1 pr-1">
+          <TabsList className="grid w-full grid-cols-3 gap-0.5 p-0.5">
             <TabsTrigger value="announcements" className="flex items-center gap-1 px-1.5" data-testid="tab-announcements">
               <Megaphone className="w-3.5 h-3.5 flex-shrink-0" />
               <span>공지 관리</span>
