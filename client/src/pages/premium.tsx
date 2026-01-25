@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, Building, UsersRound, Wine, Compass, HelpCircle } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, Building, UsersRound, Wine, Compass, HelpCircle, LayoutGrid } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -145,7 +145,7 @@ export default function Premium() {
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const [guideSearchQuery, setGuideSearchQuery] = useState("");
-  const [selectedCommunityTab, setSelectedCommunityTab] = useState<string>("free");
+  const [selectedCommunityTab, setSelectedCommunityTab] = useState<string>("all");
   const [expandedItinerary, setExpandedItinerary] = useState(false);
   const [expandedCommunication, setExpandedCommunication] = useState(false);
   const [communicationFilter, setCommunicationFilter] = useState<string>("");
@@ -620,7 +620,7 @@ export default function Premium() {
               <div className="flex flex-wrap gap-1.5">
                 {[{ id: "all", name: "전체" }, ...Object.entries(communityLabels).map(([id, name]) => ({ id, name }))].map((category) => {
                   const categoryIcons: Record<string, typeof MessageSquare> = {
-                    all: Crown,
+                    all: LayoutGrid,
                     free: MessageSquare,
                     travel: Palmtree,
                     shopping: ShoppingBag,
@@ -666,7 +666,7 @@ export default function Premium() {
                 
                 const getCategoryIcon = (cat: string) => {
                   const icons: Record<string, typeof MessageSquare> = {
-                    all: Crown,
+                    all: LayoutGrid,
                     free: MessageSquare,
                     travel: Palmtree,
                     shopping: ShoppingBag,
