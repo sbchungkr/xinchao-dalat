@@ -748,7 +748,7 @@ export default function AdminPremiumContent() {
 
     return (
       <AdminLayout>
-        <div className="space-y-3 px-4 lg:px-0">
+        <div className="space-y-3 px-6 lg:px-0">
           <div className="flex items-center gap-3">
             <Button
               variant="ghost"
