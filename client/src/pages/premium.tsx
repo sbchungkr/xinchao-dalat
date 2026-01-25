@@ -11,7 +11,8 @@ import * as LucideIcons from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import itineraryCardThumb from "@assets/itinerary-card-thumb.jpg";
-import communicationCardThumb from "@assets/communication-card-thumb.jpg";
+
+const communicationCardThumb = "/images/communication-card.jpg";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
