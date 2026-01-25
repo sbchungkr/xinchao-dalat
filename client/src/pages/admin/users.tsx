@@ -324,8 +324,8 @@ export default function AdminUsers() {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <Card className="p-4 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
-          <div className="flex flex-col sm:flex-row gap-4">
+        <Card className="p-2 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
+          <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" />
               <Input
@@ -336,7 +336,7 @@ export default function AdminUsers() {
                 data-testid="input-user-search"
               />
             </div>
-            <div className="flex gap-2 w-full">
+            <div className="flex gap-1 w-full">
               <Select value={roleFilter} onValueChange={setRoleFilter}>
                 <SelectTrigger className="flex-1 min-w-0 bg-[#F8FAFC] dark:bg-[#0F172A]" data-testid="select-role-filter">
                   <Filter className="w-3.5 h-3.5 mr-0.5 flex-shrink-0" />
