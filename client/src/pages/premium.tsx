@@ -748,10 +748,10 @@ export default function Premium() {
                                       {/* 작성자 날짜.시간 + 조회수/댓글수 */}
                                       <div className="flex items-center justify-between mt-0.5">
                                         <span className="text-[10px] text-muted-foreground">
-                                          {post.authorName} {new Date(post.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })}
+                                          {((post as any).authorRole === 'admin' || (post as any).authorRole === 'sub_admin') ? '관리자' : post.authorName} {new Date(post.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false })}
                                         </span>
                                         <span className="text-[10px] text-muted-foreground">
-                                          조회 {post.viewCount} 댓글 {post.commentCount || 0}
+                                          조회 {post.viewCount} 댓글 {(post as any).commentCount || 0}
                                         </span>
                                       </div>
                                     </div>
@@ -863,10 +863,10 @@ export default function Premium() {
                               {/* 작성자 날짜.시간 + 조회수/댓글수 */}
                               <div className="flex items-center justify-between mt-0.5">
                                 <span className="text-[10px] text-muted-foreground">
-                                  {post.authorName} {new Date(post.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })}
+                                  {((post as any).authorRole === 'admin' || (post as any).authorRole === 'sub_admin') ? '관리자' : post.authorName} {new Date(post.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false })}
                                 </span>
                                 <span className="text-[10px] text-muted-foreground">
-                                  조회 {post.viewCount} 댓글 {post.commentCount || 0}
+                                  조회 {post.viewCount} 댓글 {(post as any).commentCount || 0}
                                 </span>
                               </div>
                             </div>

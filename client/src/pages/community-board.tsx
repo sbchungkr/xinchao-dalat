@@ -141,8 +141,14 @@ export default function CommunityBoard() {
     const day = String(date.getDate()).padStart(2, '0');
     const hour = String(date.getHours()).padStart(2, '0');
     const minute = String(date.getMinutes()).padStart(2, '0');
-    const second = String(date.getSeconds()).padStart(2, '0');
-    return `${year}.${month}.${day} ${hour}:${minute}:${second}`;
+    return `${year}.${month}.${day} ${hour}:${minute}`;
+  };
+
+  const getDisplayAuthorName = (post: any) => {
+    if (post.authorRole === 'admin' || post.authorRole === 'sub_admin') {
+      return '관리자';
+    }
+    return post.authorName;
   };
 
   const filteredPosts = postsData?.posts.filter((post) => {
@@ -248,7 +254,7 @@ export default function CommunityBoard() {
                           </h3>
                         </div>
                         <div className="flex items-center justify-between text-xs text-muted-foreground">
-                          <span>{post.authorName} {formatDate(post.createdAt)}</span>
+                          <span>{getDisplayAuthorName(post)} {formatDate(post.createdAt)}</span>
                           <span>조회 {post.viewCount} 댓글 {commentCounts[post.id] || 0}</span>
                         </div>
                       </div>

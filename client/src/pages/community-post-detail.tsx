@@ -226,8 +226,14 @@ export default function CommunityPostDetail() {
     const day = String(date.getDate()).padStart(2, '0');
     const hour = String(date.getHours()).padStart(2, '0');
     const minute = String(date.getMinutes()).padStart(2, '0');
-    const second = String(date.getSeconds()).padStart(2, '0');
-    return `${year}.${month}.${day} ${hour}:${minute}:${second}`;
+    return `${year}.${month}.${day} ${hour}:${minute}`;
+  };
+
+  const getDisplayAuthorName = (authorRole?: string, authorName?: string) => {
+    if (authorRole === 'admin' || authorRole === 'sub_admin') {
+      return '관리자';
+    }
+    return authorName || '';
   };
 
   const categoryLabel = communityLabels[post?.category || ""] || "게시판";
@@ -282,7 +288,7 @@ export default function CommunityPostDetail() {
           </div>
 
           <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
-            <span>{post.authorName} {formatDate(post.createdAt)}</span>
+            <span>{getDisplayAuthorName((post as any).authorRole, post.authorName)} {formatDate(post.createdAt)}</span>
             <span>조회 {post.viewCount} 댓글 {comments.length}</span>
           </div>
 
