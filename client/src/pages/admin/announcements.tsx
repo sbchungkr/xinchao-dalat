@@ -518,18 +518,18 @@ export default function AdminAnnouncements() {
     <AdminLayout>
       <div className="p-4 lg:p-6 space-y-4">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="announcements" className="flex items-center gap-2" data-testid="tab-announcements">
-              <Megaphone className="w-4 h-4" />
-              공지 관리
+          <TabsList className="grid w-full grid-cols-3 gap-0.5 p-0.5">
+            <TabsTrigger value="announcements" className="flex items-center gap-1 px-1.5 text-xs" data-testid="tab-announcements">
+              <Megaphone className="w-3.5 h-3.5 flex-shrink-0" />
+              <span>공지 관리</span>
             </TabsTrigger>
-            <TabsTrigger value="notifications" className="flex items-center gap-2" data-testid="tab-notifications">
-              <Bell className="w-4 h-4" />
-              알림 관리
+            <TabsTrigger value="notifications" className="flex items-center gap-1 px-1.5 text-xs" data-testid="tab-notifications">
+              <Bell className="w-3.5 h-3.5 flex-shrink-0" />
+              <span>알림 관리</span>
             </TabsTrigger>
-            <TabsTrigger value="embassy" className="flex items-center gap-1" data-testid="tab-embassy">
-              <Landmark className="w-4 h-4 flex-shrink-0" />
-              <span className="truncate">재외공관 공지</span>
+            <TabsTrigger value="embassy" className="flex items-center gap-1 px-1.5 text-xs" data-testid="tab-embassy">
+              <Landmark className="w-3.5 h-3.5 flex-shrink-0" />
+              <span>재외공관 공지</span>
             </TabsTrigger>
           </TabsList>
 
