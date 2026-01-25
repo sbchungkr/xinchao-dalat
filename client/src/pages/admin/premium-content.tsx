@@ -114,7 +114,7 @@ const categoryTabs = [
 
 const communityTabs = [
   { id: "all", name: "전체", icon: Grid },
-  { id: "free", name: "자유게시판", icon: MessageSquare },
+  { id: "free", name: "다낭정보 게시판", icon: MessageSquare },
   { id: "travel", name: "여행정보", icon: Palmtree },
   { id: "shopping", name: "쇼핑정보", icon: ShoppingBag },
   { id: "living", name: "생활정보", icon: Store },
@@ -154,7 +154,7 @@ export default function AdminPremiumContent() {
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
   
-  const [mainTab, setMainTab] = useState<"guides" | "community">("guides");
+  const [mainTab, setMainTab] = useState<"community">("community");
   const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [activeTab, setActiveTab] = useState("all");
   const [communityActiveTab, setCommunityActiveTab] = useState("all");
@@ -942,246 +942,69 @@ export default function AdminPremiumContent() {
             <p className="text-muted-foreground">카테고리별 정보 및 커뮤니티 게시판을 관리합니다.</p>
           </div>
           <Button
-            onClick={mainTab === "guides" ? handleCreate : handleCreatePost}
+            onClick={handleCreatePost}
             className="border-0"
             style={{ backgroundColor: primaryColor }}
             data-testid="button-create"
           >
             <Plus className="w-4 h-4 mr-2" />
-            {mainTab === "guides" ? "새 정보 추가" : "새 게시글 추가"}
+            새 게시글 추가
           </Button>
         </div>
 
         <div className="flex gap-2 border-b pb-2">
           <button
-            onClick={() => setMainTab("guides")}
-            className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-t transition-colors border-0 ${
-              mainTab === "guides" 
-                ? "text-white" 
-                : "bg-transparent text-muted-foreground hover:text-foreground"
-            }`}
-            style={mainTab === "guides" ? { backgroundColor: primaryColor } : {}}
-            data-testid="main-tab-guides"
-          >
-            <BookOpen className="w-4 h-4" />
-            프리미엄 가이드
-          </button>
-          <button
-            onClick={() => setMainTab("community")}
-            className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-t transition-colors border-0 ${
-              mainTab === "community" 
-                ? "text-white" 
-                : "bg-transparent text-muted-foreground hover:text-foreground"
-            }`}
-            style={mainTab === "community" ? { backgroundColor: primaryColor } : {}}
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-t transition-colors border-0 text-white"
+            style={{ backgroundColor: primaryColor }}
             data-testid="main-tab-community"
           >
             <MessageSquare className="w-4 h-4" />
-            자유게시판
+            다낭정보 게시판 관리
           </button>
         </div>
 
-        {mainTab === "guides" ? (
-          <>
-            <div className="overflow-x-auto">
-              <div className="flex flex-wrap gap-1.5 max-h-[80px] overflow-y-hidden pb-2">
-                {categoryTabs.map((tab) => {
-                  const Icon = tab.icon;
-                  const isActive = activeTab === tab.id;
-                  const count = guides?.filter(g => tab.id === "all" || g.categoryId === tab.id).length || 0;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
-                        isActive 
-                          ? "text-white" 
-                          : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
-                      }`}
-                      style={isActive ? { backgroundColor: primaryColor } : {}}
-                      data-testid={`tab-${tab.id}`}
-                    >
-                      <Icon className="w-3.5 h-3.5" />
-                      {tab.name}
-                      <span className={`text-[10px] ${isActive ? "text-white/70" : "text-muted-foreground"}`}>
-                        ({count})
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+        <div className="overflow-x-auto">
+          <div className="flex flex-wrap gap-1.5 max-h-[80px] overflow-y-hidden pb-2">
+            {communityTabs.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = communityActiveTab === tab.id;
+              const count = posts?.filter(p => tab.id === "all" || p.category === tab.id).length || 0;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setCommunityActiveTab(tab.id)}
+                  className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
+                    isActive 
+                      ? "text-white" 
+                      : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
+                  }`}
+                  style={isActive ? { backgroundColor: primaryColor } : {}}
+                  data-testid={`community-tab-${tab.id}`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  {tab.name}
+                  <span className={`text-[10px] ${isActive ? "text-white/70" : "text-muted-foreground"}`}>
+                    ({count})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-            <div className="relative">
-              <Input
-                type="text"
-                placeholder="제목, 내용으로 검색..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="pr-10 rounded-full"
-                data-testid="input-search"
-              />
-              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="overflow-x-auto">
-              <div className="flex flex-wrap gap-1.5 max-h-[80px] overflow-y-hidden pb-2">
-                {communityTabs.map((tab) => {
-                  const Icon = tab.icon;
-                  const isActive = communityActiveTab === tab.id;
-                  const count = posts?.filter(p => tab.id === "all" || p.category === tab.id).length || 0;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => setCommunityActiveTab(tab.id)}
-                      className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
-                        isActive 
-                          ? "text-white" 
-                          : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
-                      }`}
-                      style={isActive ? { backgroundColor: primaryColor } : {}}
-                      data-testid={`community-tab-${tab.id}`}
-                    >
-                      <Icon className="w-3.5 h-3.5" />
-                      {tab.name}
-                      <span className={`text-[10px] ${isActive ? "text-white/70" : "text-muted-foreground"}`}>
-                        ({count})
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+        <div className="relative">
+          <Input
+            type="text"
+            placeholder="제목, 작성자, 내용으로 검색..."
+            value={communitySearch}
+            onChange={(e) => setCommunitySearch(e.target.value)}
+            className="pr-10 rounded-full"
+            data-testid="input-community-search"
+          />
+          <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        </div>
 
-            <div className="relative">
-              <Input
-                type="text"
-                placeholder="제목, 작성자, 내용으로 검색..."
-                value={communitySearch}
-                onChange={(e) => setCommunitySearch(e.target.value)}
-                className="pr-10 rounded-full"
-                data-testid="input-community-search"
-              />
-              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            </div>
-          </>
-        )}
-
-        {mainTab === "guides" ? (
-          <Card className="overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead className="bg-muted/50">
-                  <tr>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">번호</th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">카테고리</th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">제목</th>
-                    <th className="px-4 py-3 text-center text-sm font-medium text-muted-foreground">조회수</th>
-                    <th className="px-4 py-3 text-center text-sm font-medium text-muted-foreground">고정</th>
-                    <th className="px-4 py-3 text-center text-sm font-medium text-muted-foreground">등록일</th>
-                    <th className="px-4 py-3 text-center text-sm font-medium text-muted-foreground">관리</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {isLoading ? (
-                    <tr>
-                      <td colSpan={7} className="px-4 py-8 text-center text-muted-foreground">
-                        로딩중...
-                      </td>
-                    </tr>
-                  ) : filteredGuides.length === 0 ? (
-                    <tr>
-                      <td colSpan={7} className="px-4 py-8 text-center text-muted-foreground">
-                        등록된 정보가 없습니다.
-                      </td>
-                    </tr>
-                  ) : (
-                    filteredGuides.map((guide, index) => {
-                      const isPinnedGuide = (guide.order || 0) >= 1000;
-                      return (
-                        <tr 
-                          key={guide.id} 
-                          className="hover:bg-muted/30 transition-colors cursor-pointer" 
-                          onClick={() => handleEdit(guide)}
-                          data-testid={`row-guide-${guide.id}`}
-                        >
-                          <td className="px-4 py-3 text-sm text-muted-foreground">
-                            {filteredGuides.length - index}
-                          </td>
-                          <td className="px-4 py-3">
-                            <Badge variant="secondary" className="text-xs">
-                              {getCategoryName(guide.categoryId)}
-                            </Badge>
-                          </td>
-                          <td className="px-4 py-3">
-                            <div className="flex items-center gap-3">
-                              {guide.coverImage && (
-                                <img 
-                                  src={guide.coverImage} 
-                                  alt={guide.title}
-                                  className="w-10 h-10 rounded object-cover"
-                                />
-                              )}
-                              <div className="min-w-0">
-                                <p className="font-medium text-sm text-[#1A1A1A] dark:text-white truncate max-w-[300px]">
-                                  {guide.title}
-                                </p>
-                              </div>
-                            </div>
-                          </td>
-                          <td className="px-4 py-3 text-center">
-                            <div className="flex items-center justify-center gap-1 text-sm text-muted-foreground">
-                              <Eye className="w-3 h-3" />
-                              {guide.viewCount || 0}
-                            </div>
-                          </td>
-                          <td className="px-4 py-3 text-center">
-                            {isPinnedGuide && (
-                              <Pin className="w-4 h-4 mx-auto" style={{ color: primaryColor }} />
-                            )}
-                          </td>
-                          <td className="px-4 py-3 text-center text-sm text-muted-foreground">
-                            {guide.createdAt ? new Date(guide.createdAt).toLocaleDateString("ko-KR") : "-"}
-                          </td>
-                          <td className="px-4 py-3 text-center" onClick={(e) => e.stopPropagation()}>
-                            <div className="flex items-center justify-center gap-1">
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleEdit(guide);
-                                }}
-                                data-testid={`button-edit-${guide.id}`}
-                              >
-                                <Pencil className="w-4 h-4" />
-                              </Button>
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleDelete(guide);
-                                }}
-                                className="text-destructive hover:text-destructive"
-                                data-testid={`button-delete-${guide.id}`}
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </Button>
-                            </div>
-                          </td>
-                        </tr>
-                      );
-                    })
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </Card>
-        ) : (
-          <Card className="overflow-hidden">
+        <Card className="overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-muted/50">
@@ -1307,7 +1130,6 @@ export default function AdminPremiumContent() {
               </table>
             </div>
           </Card>
-        )}
 
         <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
           <DialogContent>
