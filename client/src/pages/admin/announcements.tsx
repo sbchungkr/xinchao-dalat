@@ -519,21 +519,21 @@ export default function AdminAnnouncements() {
       <div className="p-4 lg:p-6 space-y-4">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-3 gap-0.5 p-0.5">
-            <TabsTrigger value="announcements" className="flex items-center gap-1 px-1.5 text-xs" data-testid="tab-announcements">
+            <TabsTrigger value="announcements" className="flex items-center gap-1 px-1.5" data-testid="tab-announcements">
               <Megaphone className="w-3.5 h-3.5 flex-shrink-0" />
               <span>공지 관리</span>
             </TabsTrigger>
-            <TabsTrigger value="notifications" className="flex items-center gap-1 px-1.5 text-xs" data-testid="tab-notifications">
+            <TabsTrigger value="notifications" className="flex items-center gap-1 px-1.5" data-testid="tab-notifications">
               <Bell className="w-3.5 h-3.5 flex-shrink-0" />
               <span>알림 관리</span>
             </TabsTrigger>
-            <TabsTrigger value="embassy" className="flex items-center gap-1 px-1.5 text-xs" data-testid="tab-embassy">
+            <TabsTrigger value="embassy" className="flex items-center gap-1 px-1.5" data-testid="tab-embassy">
               <Landmark className="w-3.5 h-3.5 flex-shrink-0" />
               <span>재외공관 공지</span>
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="announcements" className="mt-4 space-y-4">
+          <TabsContent value="announcements" className="mt-2 space-y-4">
             <div className="flex justify-end">
               <Button className="border-0" onClick={openCreateDialog} data-testid="button-create-announcement">
                 <Plus className="w-4 h-4 mr-2" />
@@ -690,7 +690,7 @@ export default function AdminAnnouncements() {
             )}
           </TabsContent>
 
-          <TabsContent value="notifications" className="mt-4 space-y-4">
+          <TabsContent value="notifications" className="mt-2 space-y-4">
             <div className="flex justify-end">
               <Button className="border-0" onClick={() => setIsNotificationDialogOpen(true)} data-testid="button-send-notification">
                 <Plus className="w-4 h-4 mr-2" />
@@ -774,7 +774,7 @@ export default function AdminAnnouncements() {
             )}
           </TabsContent>
 
-          <TabsContent value="embassy" className="mt-4 space-y-4">
+          <TabsContent value="embassy" className="mt-2 space-y-4">
             <Card className="p-4 bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800">
               <a 
                 href="https://overseas.mofa.go.kr/vn-danang-ko/brd/m_27026/list.do" 
