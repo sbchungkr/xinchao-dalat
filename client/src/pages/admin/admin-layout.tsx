@@ -86,7 +86,6 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           </p>
         </div>
       </header>
-
       <aside 
         className={`
           fixed lg:static inset-y-0 left-0 z-50
@@ -178,16 +177,14 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           </div>
         </div>
       </aside>
-
       {sidebarOpen && (
         <div 
           className="fixed inset-0 bg-black/50 z-40 lg:hidden"
           onClick={closeSidebar}
         />
       )}
-
       <main className="flex-1 min-h-screen overflow-auto pt-14 lg:pt-0">
-        <div className="p-4 lg:p-8">
+        <div className="p-4 lg:p-8 pl-[4px] pr-[4px] pt-[8px] pb-[8px]">
           {children}
         </div>
       </main>
