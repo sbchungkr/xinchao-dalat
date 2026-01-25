@@ -3,7 +3,6 @@ import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import itineraryCardImage from "@assets/itinerary-card-thumb.jpg";
-import communicationCardImage from "@assets/communication-card-thumb.jpg";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -1196,7 +1195,7 @@ export default function MyList() {
                     if (item.type === 'premium' && item.id === 'itinerary') {
                       imageUrl = itineraryCardImage;
                     } else if (item.type === 'premium' && item.id === 'communication-cards') {
-                      imageUrl = communicationCardImage;
+                      imageUrl = undefined;
                     } else if (item.type === 'exchange' && EXCHANGE_IMAGES[item.id]) {
                       imageUrl = EXCHANGE_IMAGES[item.id];
                     } else if (item.type === 'emergency' && EMERGENCY_IMAGES[item.id]) {

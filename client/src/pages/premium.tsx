@@ -11,7 +11,6 @@ import * as LucideIcons from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import itineraryCardThumb from "@assets/itinerary-card-thumb.jpg";
-import communicationCardThumb from "@assets/communication-card-thumb.jpg";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -576,13 +575,12 @@ export default function Premium() {
                         data-testid="card-communication"
                       >
                         <div className="relative aspect-[16/8]">
-                          <img 
-                            src={communicationCardThumb} 
-                            alt="베트남어 소통카드" 
-                            className="w-full h-full object-cover"
-                            loading="lazy"
-                            decoding="async"
-                          />
+                          <div 
+                            className="w-full h-full flex items-center justify-center"
+                            style={{ background: `linear-gradient(135deg, ${primaryColor}30, ${primaryColor}15)` }}
+                          >
+                            <MessageCircle className="w-12 h-12" style={{ color: primaryColor }} />
+                          </div>
                           <div
                             onClick={(e) => {
                               e.stopPropagation();
