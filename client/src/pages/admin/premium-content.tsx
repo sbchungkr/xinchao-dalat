@@ -961,28 +961,27 @@ export default function AdminPremiumContent() {
           </div>
         </div>
 
-        <div className="flex justify-end">
+        <div className="flex gap-2 items-center">
+          <div className="relative flex-1">
+            <Input
+              type="text"
+              placeholder="제목, 작성자, 내용으로 검색..."
+              value={communitySearch}
+              onChange={(e) => setCommunitySearch(e.target.value)}
+              className="pr-10 rounded-full"
+              data-testid="input-community-search"
+            />
+            <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          </div>
           <Button
             onClick={handleCreatePost}
-            className="border-0"
+            className="border-0 flex-shrink-0"
             style={{ backgroundColor: primaryColor }}
             data-testid="button-create"
           >
             <Plus className="w-4 h-4 mr-1.5" />
             새 게시글 추가
           </Button>
-        </div>
-
-        <div className="relative">
-          <Input
-            type="text"
-            placeholder="제목, 작성자, 내용으로 검색..."
-            value={communitySearch}
-            onChange={(e) => setCommunitySearch(e.target.value)}
-            className="pr-10 rounded-full"
-            data-testid="input-community-search"
-          />
-          <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         </div>
 
         <Card className="overflow-hidden">
