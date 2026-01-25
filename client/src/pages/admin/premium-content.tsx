@@ -967,7 +967,7 @@ export default function AdminPremiumContent() {
 
   return (
     <AdminLayout>
-      <div className="space-y-4">
+      <div className="space-y-4 px-4 lg:px-0">
         <div className="overflow-x-auto">
           <div className="flex flex-wrap gap-1 pb-1">
             {communityTabs.map((tab) => {
