@@ -4,7 +4,6 @@ import AdminLayout from "./admin-layout";
 import { 
   Search, 
   Filter, 
-  Shield,
   Crown,
   User as UserIcon,
   Calendar,
@@ -14,7 +13,10 @@ import {
   Eye,
   EyeOff,
   Trash2,
-  AlertTriangle
+  AlertTriangle,
+  Star,
+  Briefcase,
+  ShieldCheck
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -431,13 +433,15 @@ export default function AdminUsers() {
                           </td>
                           <td className="px-2 py-2 hidden md:table-cell">
                             <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium whitespace-nowrap ${roleBadge.color}`}>
-                              <Shield className="w-3 h-3" />
                               {roleBadge.label}
                             </span>
                           </td>
                           <td className="px-2 py-2">
                             <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium whitespace-nowrap ${tierBadge.color}`}>
-                              <Crown className="w-3 h-3" />
+                              {tierBadge.value === "free" && <UserIcon className="w-3 h-3" />}
+                              {tierBadge.value === "premium" && <Star className="w-3 h-3" />}
+                              {tierBadge.value === "business" && <Briefcase className="w-3 h-3" />}
+                              {tierBadge.value === "admin" && <ShieldCheck className="w-3 h-3" />}
                               {tierBadge.label}
                             </span>
                           </td>
@@ -487,7 +491,7 @@ export default function AdminUsers() {
                                   });
                                 }}
                                 disabled={updatingUserId === user.id}
-                                className="data-[state=checked]:bg-[#5B7A9D] data-[state=unchecked]:bg-red-500 scale-90"
+                                className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-red-500 scale-90"
                                 data-testid={`switch-user-status-${user.id}`}
                               />
                             </div>
