@@ -23,13 +23,13 @@ const communityLabels: Record<string, string> = {
   living: "생활정보",
   recommend: "추천업소",
   sports: "스포츠/취미",
-  health: "건강",
-  learning: "학습",
+  health: "병원/건강",
+  learning: "어학/학습",
   festival: "축제/이벤트",
   finance: "금융/보험",
   legal: "법률/행정",
   realestate: "부동산",
-  community: "커뮤니티",
+  community: "SNS",
   nightlife: "유흥정보",
   qna: "묻고답하기",
 };
@@ -59,13 +59,13 @@ const communityDescriptions: Record<string, string> = {
   living: "다낭 생활에 필요한 정보를 공유해주세요",
   recommend: "믿을 수 있는 업소를 추천해주세요",
   sports: "스포츠, 취미 활동 정보를 공유해주세요",
-  health: "건강 관리, 의료 정보를 나눠주세요",
-  learning: "학습, 교육 관련 정보를 공유해주세요",
+  health: "병원, 건강 관리, 의료 정보를 나눠주세요",
+  learning: "어학원, 교육, 학습 관련 정보를 공유해주세요",
   festival: "축제, 이벤트 소식을 알려주세요",
   finance: "금융, 보험 관련 정보를 공유해주세요",
   legal: "법률, 행정 관련 정보를 나눠주세요",
   realestate: "부동산 정보, 매물을 공유해주세요",
-  community: "커뮤니티 소식을 나눠주세요",
+  community: "SNS 커뮤니티 소식을 나눠주세요",
   nightlife: "유흥 정보를 공유해주세요",
   qna: "다낭 생활에 대해 궁금한 점을 질문하고 답변해주세요",
 };
@@ -172,15 +172,15 @@ export default function CommunityBoard() {
       <main className="container mx-auto px-4 py-2 max-w-4xl">
         <Card className="p-3 mb-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#10B981]/10">
-              <CategoryIcon className="w-4 h-4 text-[#10B981]" />
+            <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-[#00BCD4]/10">
+              <CategoryIcon className="w-5 h-5 text-[#00BCD4]" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-bold text-[#1A1A1A] dark:text-white">{categoryLabel}</h1>
-                <span className="text-xs text-muted-foreground">({postsData?.total || 0})</span>
+                <h1 className="text-lg font-bold text-[#1A1A1A] dark:text-white">{categoryLabel}</h1>
+                <span className="text-sm text-muted-foreground">({postsData?.total || 0})</span>
               </div>
-              <p className="text-xs text-muted-foreground truncate">
+              <p className="text-sm text-muted-foreground truncate">
                 {communityDescriptions[category || ""] || "자유롭게 글을 작성해주세요"}
               </p>
             </div>
