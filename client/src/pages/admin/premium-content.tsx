@@ -955,7 +955,7 @@ export default function AdminPremiumContent() {
         </div>
 
         <div className="overflow-x-auto">
-          <div className="flex flex-wrap gap-1.5 max-h-[80px] overflow-y-hidden pb-2">
+          <div className="flex flex-wrap gap-1 pb-1">
             {communityTabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = communityActiveTab === tab.id;
@@ -964,7 +964,7 @@ export default function AdminPremiumContent() {
                 <button
                   key={tab.id}
                   onClick={() => setCommunityActiveTab(tab.id)}
-                  className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
+                  className={`flex items-center gap-0.5 px-1.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition-colors border-0 ${
                     isActive 
                       ? "text-white" 
                       : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
@@ -972,9 +972,9 @@ export default function AdminPremiumContent() {
                   style={isActive ? { backgroundColor: primaryColor } : {}}
                   data-testid={`community-tab-${tab.id}`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="w-3 h-3" />
                   {tab.name}
-                  <span className={`text-[10px] ${isActive ? "text-white/70" : "text-muted-foreground"}`}>
+                  <span className={`text-[9px] ${isActive ? "text-white/70" : "text-muted-foreground"}`}>
                     ({count})
                   </span>
                 </button>
@@ -1000,26 +1000,26 @@ export default function AdminPremiumContent() {
               <table className="w-full">
                 <thead className="bg-muted/50">
                   <tr>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">번호</th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">카테고리</th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">제목</th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">작성자</th>
-                    <th className="px-4 py-3 text-center text-sm font-medium text-muted-foreground">조회수</th>
-                    <th className="px-4 py-3 text-center text-sm font-medium text-muted-foreground">고정</th>
-                    <th className="px-4 py-3 text-center text-sm font-medium text-muted-foreground">등록일</th>
-                    <th className="px-4 py-3 text-center text-sm font-medium text-muted-foreground">관리</th>
+                    <th className="px-1.5 py-1.5 text-left text-xs font-medium text-muted-foreground whitespace-nowrap">번호</th>
+                    <th className="px-1.5 py-1.5 text-left text-xs font-medium text-muted-foreground whitespace-nowrap">카테고리</th>
+                    <th className="px-1.5 py-1.5 text-left text-xs font-medium text-muted-foreground whitespace-nowrap">제목</th>
+                    <th className="px-1.5 py-1.5 text-left text-xs font-medium text-muted-foreground whitespace-nowrap">작성자</th>
+                    <th className="px-1.5 py-1.5 text-center text-xs font-medium text-muted-foreground whitespace-nowrap">조회</th>
+                    <th className="px-1.5 py-1.5 text-center text-xs font-medium text-muted-foreground whitespace-nowrap">고정</th>
+                    <th className="px-1.5 py-1.5 text-center text-xs font-medium text-muted-foreground whitespace-nowrap">등록일</th>
+                    <th className="px-1.5 py-1.5 text-center text-xs font-medium text-muted-foreground whitespace-nowrap">관리</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
                   {isLoadingPosts ? (
                     <tr>
-                      <td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">
+                      <td colSpan={8} className="px-2 py-4 text-center text-muted-foreground">
                         로딩중...
                       </td>
                     </tr>
                   ) : filteredPosts.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">
+                      <td colSpan={8} className="px-2 py-4 text-center text-muted-foreground">
                         등록된 게시글이 없습니다.
                       </td>
                     </tr>
@@ -1031,45 +1031,45 @@ export default function AdminPremiumContent() {
                         onClick={() => handleEditPost(post)}
                         data-testid={`row-post-${post.id}`}
                       >
-                        <td className="px-4 py-3 text-sm text-muted-foreground">
+                        <td className="px-1.5 py-1.5 text-xs text-muted-foreground">
                           {filteredPosts.length - index}
                         </td>
-                        <td className="px-4 py-3">
-                          <Badge variant="secondary" className="text-xs">
+                        <td className="px-1.5 py-1.5">
+                          <Badge variant="secondary" className="text-[10px] px-1 py-0">
                             {getCommunityCategory(post.category)}
                           </Badge>
                         </td>
-                        <td className="px-4 py-3">
-                          <div className="flex items-center gap-3">
+                        <td className="px-1.5 py-1.5">
+                          <div className="flex items-center gap-1.5">
                             {post.coverImage && (
                               <img 
                                 src={post.coverImage} 
                                 alt={post.title}
-                                className="w-10 h-10 rounded object-cover"
+                                className="w-8 h-8 rounded object-cover flex-shrink-0"
                               />
                             )}
                             <div className="min-w-0">
-                              <p className="font-medium text-sm text-[#1A1A1A] dark:text-white truncate max-w-[300px]">
+                              <p className="font-medium text-xs text-[#1A1A1A] dark:text-white truncate max-w-[150px] sm:max-w-[300px]">
                                 {post.title}
                               </p>
                             </div>
                           </div>
                         </td>
-                        <td className="px-4 py-3">
-                          <div className="flex items-center gap-1">
-                            <span className="text-sm text-[#1A1A1A] dark:text-white">{post.authorName}</span>
+                        <td className="px-1.5 py-1.5">
+                          <div className="flex items-center gap-0.5">
+                            <span className="text-xs text-[#1A1A1A] dark:text-white">{post.authorName}</span>
                             {post.authorRole === "admin" && (
-                              <Badge variant="outline" className="text-[10px] px-1 py-0">관리자</Badge>
+                              <Badge variant="outline" className="text-[9px] px-0.5 py-0">관리자</Badge>
                             )}
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-center">
-                          <div className="flex items-center justify-center gap-1 text-sm text-muted-foreground">
+                        <td className="px-1.5 py-1.5 text-center">
+                          <div className="flex items-center justify-center gap-0.5 text-xs text-muted-foreground">
                             <Eye className="w-3 h-3" />
                             {post.viewCount || 0}
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-center">
+                        <td className="px-1.5 py-1.5 text-center">
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
@@ -1079,38 +1079,39 @@ export default function AdminPremiumContent() {
                             data-testid={`button-pin-${post.id}`}
                           >
                             <Pin 
-                              className={`w-4 h-4 mx-auto ${post.isPinned ? "" : "opacity-30"}`} 
+                              className={`w-3.5 h-3.5 mx-auto ${post.isPinned ? "" : "opacity-30"}`} 
                               style={{ color: post.isPinned ? primaryColor : undefined }} 
                             />
                           </button>
                         </td>
-                        <td className="px-4 py-3 text-center text-sm text-muted-foreground">
+                        <td className="px-1.5 py-1.5 text-center text-xs text-muted-foreground whitespace-nowrap">
                           {post.createdAt ? new Date(post.createdAt).toLocaleDateString("ko-KR") : "-"}
                         </td>
-                        <td className="px-4 py-3 text-center" onClick={(e) => e.stopPropagation()}>
-                          <div className="flex items-center justify-center gap-1">
+                        <td className="px-1.5 py-1.5 text-center" onClick={(e) => e.stopPropagation()}>
+                          <div className="flex items-center justify-center gap-0">
                             <Button
                               variant="ghost"
                               size="icon"
+                              className="h-7 w-7"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 handleEditPost(post);
                               }}
                               data-testid={`button-edit-post-${post.id}`}
                             >
-                              <Pencil className="w-4 h-4" />
+                              <Pencil className="w-3.5 h-3.5" />
                             </Button>
                             <Button
                               variant="ghost"
                               size="icon"
+                              className="h-7 w-7 text-destructive hover:text-destructive"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 handleDeletePost(post);
                               }}
-                              className="text-destructive hover:text-destructive"
                               data-testid={`button-delete-post-${post.id}`}
                             >
-                              <Trash2 className="w-4 h-4" />
+                              <Trash2 className="w-3.5 h-3.5" />
                             </Button>
                           </div>
                         </td>
