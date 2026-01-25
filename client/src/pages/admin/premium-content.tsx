@@ -271,9 +271,9 @@ export default function AdminPremiumContent() {
   });
 
   const { data: postsData, isLoading: isLoadingPosts } = useQuery<{ posts: CommunityPost[]; total: number }>({
-    queryKey: ["/api/community/posts", { limit: 1000 }],
+    queryKey: ["/api/admin/community/posts", { limit: 1000 }],
     queryFn: async () => {
-      const response = await fetch("/api/community/posts?limit=1000", { credentials: "include" });
+      const response = await fetch("/api/admin/community/posts?limit=1000", { credentials: "include" });
       if (!response.ok) return { posts: [], total: 0 };
       return response.json();
     },
@@ -293,7 +293,7 @@ export default function AdminPremiumContent() {
       return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/community/posts"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/community/posts"] });
       toast({ title: "게시글이 추가되었습니다." });
       handleBackToList();
     },
@@ -314,7 +314,7 @@ export default function AdminPremiumContent() {
       return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/community/posts"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/community/posts"] });
       toast({ title: "게시글이 수정되었습니다." });
       handleBackToList();
     },
@@ -333,7 +333,7 @@ export default function AdminPremiumContent() {
       return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/community/posts"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/community/posts"] });
       toast({ title: "게시글이 삭제되었습니다." });
       setPostDeleteDialogOpen(false);
       setPostDeleteTarget(null);
@@ -355,7 +355,7 @@ export default function AdminPremiumContent() {
       return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/community/posts"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/community/posts"] });
       toast({ title: "고정 상태가 변경되었습니다." });
     },
     onError: () => {
