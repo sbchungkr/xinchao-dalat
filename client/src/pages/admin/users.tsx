@@ -394,11 +394,11 @@ export default function AdminUsers() {
                   <thead className="bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#334155]">
                     <tr>
                       <th className="text-left px-3 py-3 text-xs font-medium text-[#64748B]">사용자</th>
-                      <th className="text-left px-2 py-3 text-xs font-medium text-[#64748B]">역할</th>
+                      <th className="text-left px-2 py-3 text-xs font-medium text-[#64748B] hidden md:table-cell">역할</th>
                       <th className="text-left px-2 py-3 text-xs font-medium text-[#64748B]">등급</th>
-                      <th className="text-left px-2 py-3 text-xs font-medium text-[#64748B]">구독플랜</th>
-                      <th className="text-left px-2 py-3 text-xs font-medium text-[#64748B]">가입일</th>
-                      <th className="text-left px-2 py-3 text-xs font-medium text-[#64748B]">마지막 로그인</th>
+                      <th className="text-left px-2 py-3 text-xs font-medium text-[#64748B] hidden md:table-cell">구독플랜</th>
+                      <th className="text-left px-2 py-3 text-xs font-medium text-[#64748B] hidden md:table-cell">가입일</th>
+                      <th className="text-left px-2 py-3 text-xs font-medium text-[#64748B] hidden md:table-cell">마지막 로그인</th>
                       <th className="text-center px-2 py-3 text-xs font-medium text-[#64748B]">작업</th>
                     </tr>
                   </thead>
@@ -429,7 +429,7 @@ export default function AdminUsers() {
                               </div>
                             </div>
                           </td>
-                          <td className="px-2 py-2">
+                          <td className="px-2 py-2 hidden md:table-cell">
                             <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium whitespace-nowrap ${roleBadge.color}`}>
                               <Shield className="w-3 h-3" />
                               {roleBadge.label}
@@ -441,7 +441,7 @@ export default function AdminUsers() {
                               {tierBadge.label}
                             </span>
                           </td>
-                          <td className="px-2 py-2 text-xs text-[#64748B] whitespace-nowrap">
+                          <td className="px-2 py-2 text-xs text-[#64748B] whitespace-nowrap hidden md:table-cell">
                             {user.subscriptionPlan ? (
                               <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-medium">
                                 {subscriptionPlanLabels[user.subscriptionPlan] || user.subscriptionPlan}
@@ -450,13 +450,13 @@ export default function AdminUsers() {
                               <span className="text-[#94A3B8]">-</span>
                             )}
                           </td>
-                          <td className="px-2 py-2 text-xs text-[#64748B] whitespace-nowrap">
+                          <td className="px-2 py-2 text-xs text-[#64748B] whitespace-nowrap hidden md:table-cell">
                             <div className="flex items-center gap-1">
                               <Calendar className="w-3 h-3" />
                               {formatDate(user.createdAt)}
                             </div>
                           </td>
-                          <td className="px-2 py-2 text-xs text-[#64748B] whitespace-nowrap">
+                          <td className="px-2 py-2 text-xs text-[#64748B] whitespace-nowrap hidden md:table-cell">
                             {formatDate(user.lastLoginAt)}
                           </td>
                           <td className="px-1 py-2">
