@@ -1007,12 +1007,12 @@ export default function AdminPremiumContent() {
           </div>
           <Button
             onClick={handleCreatePost}
-            className="border-0 flex-shrink-0 px-3"
+            className="border-0 flex-shrink-0 px-2"
             style={{ backgroundColor: "#1E3A5F" }}
             data-testid="button-create"
           >
-            <Plus className="w-4 h-4 mr-1" />
-            새 게시글 추가
+            <Plus className="w-4 h-4 mr-0.5" />
+            새 게시글 작성
           </Button>
         </div>
 
