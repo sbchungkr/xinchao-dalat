@@ -877,6 +877,7 @@ export const communityCategories = [
   "realestate",// 부동산
   "community", // 커뮤니티
   "nightlife", // 유흥정보
+  "qna",       // 묻고답하기
 ] as const;
 export type CommunityCategory = typeof communityCategories[number];
 

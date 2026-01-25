@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, Building, UsersRound, Wine, Compass } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, Building, UsersRound, Wine, Compass, HelpCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -257,6 +257,7 @@ export default function Premium() {
     realestate: "부동산",
     community: "커뮤니티",
     nightlife: "유흥정보",
+    qna: "묻고답하기",
   };
 
   useEffect(() => {
@@ -634,6 +635,7 @@ export default function Premium() {
                     realestate: Building,
                     community: UsersRound,
                     nightlife: Wine,
+                    qna: HelpCircle,
                   };
                   const Icon = categoryIcons[category.id] || MessageSquare;
                   const isSelected = selectedCommunityTab === category.id;
@@ -679,6 +681,7 @@ export default function Premium() {
                     realestate: Building,
                     community: UsersRound,
                     nightlife: Wine,
+                    qna: HelpCircle,
                   };
                   return icons[cat] || MessageSquare;
                 };

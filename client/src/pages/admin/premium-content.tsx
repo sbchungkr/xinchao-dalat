@@ -38,7 +38,8 @@ import {
   Heart,
   GraduationCap,
   Wallet,
-  UsersRound
+  UsersRound,
+  HelpCircle
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -114,7 +115,7 @@ const categoryTabs = [
 
 const communityTabs = [
   { id: "all", name: "전체", icon: Grid },
-  { id: "free", name: "다낭정보 게시판", icon: MessageSquare },
+  { id: "free", name: "자유게시판", icon: MessageSquare },
   { id: "travel", name: "여행정보", icon: Palmtree },
   { id: "shopping", name: "쇼핑정보", icon: ShoppingBag },
   { id: "living", name: "생활정보", icon: Store },
@@ -128,6 +129,7 @@ const communityTabs = [
   { id: "realestate", name: "부동산", icon: Building },
   { id: "community", name: "커뮤니티", icon: UsersRound },
   { id: "nightlife", name: "유흥정보", icon: Wine },
+  { id: "qna", name: "묻고답하기", icon: HelpCircle },
 ];
 
 interface CommunityPost {
@@ -937,9 +939,9 @@ export default function AdminPremiumContent() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-page-title">
-              프리미엄정보 관리
+              다낭정보 게시판 관리
             </h1>
-            <p className="text-muted-foreground">카테고리별 정보 및 커뮤니티 게시판을 관리합니다.</p>
+            <p className="text-muted-foreground">커뮤니티 게시판을 관리합니다.</p>
           </div>
           <Button
             onClick={handleCreatePost}
@@ -950,17 +952,6 @@ export default function AdminPremiumContent() {
             <Plus className="w-4 h-4 mr-2" />
             새 게시글 추가
           </Button>
-        </div>
-
-        <div className="flex gap-2 border-b pb-2">
-          <button
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-t transition-colors border-0 text-white"
-            style={{ backgroundColor: primaryColor }}
-            data-testid="main-tab-community"
-          >
-            <MessageSquare className="w-4 h-4" />
-            다낭정보 게시판 관리
-          </button>
         </div>
 
         <div className="overflow-x-auto">

@@ -12,7 +12,8 @@ import {
   ArrowLeft, Pin, Eye, Clock, Search, PenSquare, 
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
   Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
-  Wallet, Scale, Building, UsersRound, Wine, ChevronLeft, ChevronRight
+  Wallet, Scale, Building, UsersRound, Wine, ChevronLeft, ChevronRight,
+  HelpCircle
 } from "lucide-react";
 
 const communityLabels: Record<string, string> = {
@@ -30,6 +31,7 @@ const communityLabels: Record<string, string> = {
   realestate: "부동산",
   community: "커뮤니티",
   nightlife: "유흥정보",
+  qna: "묻고답하기",
 };
 
 const categoryIcons: Record<string, typeof MessageSquare> = {
@@ -47,6 +49,7 @@ const categoryIcons: Record<string, typeof MessageSquare> = {
   realestate: Building,
   community: UsersRound,
   nightlife: Wine,
+  qna: HelpCircle,
 };
 
 const communityDescriptions: Record<string, string> = {
@@ -64,6 +67,7 @@ const communityDescriptions: Record<string, string> = {
   realestate: "부동산 정보, 매물을 공유해주세요",
   community: "커뮤니티 소식을 나눠주세요",
   nightlife: "유흥 정보를 공유해주세요",
+  qna: "다낭 생활에 대해 궁금한 점을 질문하고 답변해주세요",
 };
 
 interface CommunityPost {

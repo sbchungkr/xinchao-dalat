@@ -6,7 +6,6 @@ import {
   Users, 
   CreditCard, 
   BarChart3,
-  BookOpen,
   FolderOpen,
   LogOut,
   Menu,
@@ -32,8 +31,7 @@ const menuItems = [
   { path: "/admin/business-registrations", icon: ClipboardList, label: "입점 관리", subtitle: "입점 신청 처리" },
   { path: "/admin/inquiries", icon: MessageSquare, label: "문의 관리", subtitle: "고객 문의 응대" },
   { path: "/admin/announcements", icon: Megaphone, label: "공지/알림 관리", subtitle: "공지사항 및 알림 전송" },
-  { path: "/admin/premium-guides", icon: BookOpen, label: "프리미엄 가이드", subtitle: "가이드 콘텐츠 관리" },
-  { path: "/admin/premium-content", icon: FolderOpen, label: "프리미엄정보 관리", subtitle: "카테고리별 정보 관리" },
+  { path: "/admin/premium-content", icon: FolderOpen, label: "게시판정보 관리", subtitle: "커뮤니티 게시판 관리" },
   { path: "/admin/payments", icon: CreditCard, label: "결제/구독", subtitle: "결제 및 구독 관리" },
   { path: "/admin/analytics", icon: BarChart3, label: "분석 리포트", subtitle: "데이터 분석 및 리포트" },
 ];
