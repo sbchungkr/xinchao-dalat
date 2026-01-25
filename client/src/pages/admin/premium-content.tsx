@@ -982,7 +982,7 @@ export default function AdminPremiumContent() {
                       ? "text-white" 
                       : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
                   }`}
-                  style={isActive ? { backgroundColor: primaryColor } : {}}
+                  style={isActive ? { backgroundColor: "#1E3A5F" } : {}}
                   data-testid={`community-tab-${tab.id}`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -1007,11 +1007,11 @@ export default function AdminPremiumContent() {
           </div>
           <Button
             onClick={handleCreatePost}
-            className="border-0 flex-shrink-0"
-            style={{ backgroundColor: primaryColor }}
+            className="border-0 flex-shrink-0 px-3"
+            style={{ backgroundColor: "#1E3A5F" }}
             data-testid="button-create"
           >
-            <Plus className="w-4 h-4 mr-1.5" />
+            <Plus className="w-4 h-4 mr-1" />
             새 게시글 추가
           </Button>
         </div>
