@@ -135,6 +135,8 @@ export default function CommunityPostDetail() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/community/posts", id, "comments"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/community/posts/summary"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/community/comments/counts"] });
       setCommentText("");
       setReplyingTo(null);
       setReplyText("");
@@ -172,6 +174,8 @@ export default function CommunityPostDetail() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/community/posts", id, "comments"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/community/posts/summary"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/community/comments/counts"] });
       toast({ title: "댓글이 삭제되었습니다" });
     },
     onError: () => {

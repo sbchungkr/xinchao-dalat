@@ -237,6 +237,9 @@ export default function Premium() {
   const { data: communitySummary } = useQuery<CommunitySummary>({
     queryKey: ["/api/community/posts/summary"],
     enabled: isAuthenticated && canAccessPremium,
+    refetchInterval: 30000,
+    refetchOnWindowFocus: true,
+    staleTime: 10000,
   });
 
   const communityLabels: Record<string, string> = {
