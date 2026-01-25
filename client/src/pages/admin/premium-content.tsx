@@ -184,6 +184,7 @@ export default function AdminPremiumContent() {
     title: "",
     content: "",
     isPinned: false,
+    isActive: true,
     coverImage: "",
     images: [] as string[],
   });
@@ -445,6 +446,7 @@ export default function AdminPremiumContent() {
       title: "",
       content: "",
       isPinned: false,
+      isActive: true,
       coverImage: "",
       images: [],
     });
@@ -463,6 +465,7 @@ export default function AdminPremiumContent() {
       title: post.title,
       content: post.content || "",
       isPinned: post.isPinned,
+      isActive: (post as any).isActive !== false,
       coverImage: post.coverImage || "",
       images: post.images || [],
     });
@@ -644,16 +647,29 @@ export default function AdminPremiumContent() {
                       <Pin className="w-3 h-3" />
                       표시 옵션
                     </Label>
-                    <div className="flex items-center gap-2 h-8 px-2 bg-muted/50 rounded-md">
-                      <Checkbox
-                        id="postIsPinned"
-                        checked={postFormData.isPinned}
-                        onCheckedChange={(checked) => setPostFormData({ ...postFormData, isPinned: checked === true })}
-                        data-testid="checkbox-post-pinned"
-                      />
-                      <Label htmlFor="postIsPinned" className="text-xs cursor-pointer">
-                        상단고정
-                      </Label>
+                    <div className="flex items-center gap-4 h-8 px-2 bg-muted/50 rounded-md">
+                      <div className="flex items-center gap-2">
+                        <Checkbox
+                          id="postIsPinned"
+                          checked={postFormData.isPinned}
+                          onCheckedChange={(checked) => setPostFormData({ ...postFormData, isPinned: checked === true })}
+                          data-testid="checkbox-post-pinned"
+                        />
+                        <Label htmlFor="postIsPinned" className="text-xs cursor-pointer">
+                          상단고정
+                        </Label>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Checkbox
+                          id="postIsActive"
+                          checked={postFormData.isActive}
+                          onCheckedChange={(checked) => setPostFormData({ ...postFormData, isActive: checked === true })}
+                          data-testid="checkbox-post-active"
+                        />
+                        <Label htmlFor="postIsActive" className="text-xs cursor-pointer">
+                          공개
+                        </Label>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1016,7 +1032,7 @@ export default function AdminPremiumContent() {
                     filteredPosts.map((post, index) => (
                       <tr 
                         key={post.id} 
-                        className="hover:bg-muted/30 transition-colors cursor-pointer" 
+                        className={`hover:bg-muted/30 transition-colors cursor-pointer ${(post as any).isActive === false ? 'opacity-50' : ''}`} 
                         onClick={() => handleEditPost(post)}
                         data-testid={`row-post-${post.id}`}
                       >
@@ -1038,9 +1054,14 @@ export default function AdminPremiumContent() {
                               />
                             )}
                             <div className="min-w-0">
-                              <p className="font-medium text-xs text-[#1A1A1A] dark:text-white truncate max-w-[150px] sm:max-w-[300px]">
-                                {post.title}
-                              </p>
+                              <div className="flex items-center gap-1">
+                                <p className="font-medium text-xs text-[#1A1A1A] dark:text-white truncate max-w-[150px] sm:max-w-[300px]">
+                                  {post.title}
+                                </p>
+                                {(post as any).isActive === false && (
+                                  <Badge variant="outline" className="text-[9px] px-1 py-0 text-red-500 border-red-500">비공개</Badge>
+                                )}
+                              </div>
                             </div>
                           </div>
                         </td>

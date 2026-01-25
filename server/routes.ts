@@ -5603,7 +5603,7 @@ export async function registerRoutes(
   app.patch("/api/community/posts/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
     try {
       const { id } = req.params;
-      const { title, content, coverImage, images } = req.body;
+      const { title, content, coverImage, images, category, isPinned, isActive } = req.body;
       
       // Check ownership
       const [existing] = await db.select()
@@ -5614,7 +5614,9 @@ export async function registerRoutes(
         return res.status(404).json({ error: "Post not found" });
       }
       
-      if (existing.authorId !== req.user!.id && req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+      const isAdmin = req.user?.role === "admin" || req.user?.role === "subadmin";
+      
+      if (existing.authorId !== req.user!.id && !isAdmin) {
         return res.status(403).json({ error: "Not authorized to edit this post" });
       }
       
@@ -5623,6 +5625,13 @@ export async function registerRoutes(
       if (content !== undefined) updateData.content = content;
       if (coverImage !== undefined) updateData.coverImage = coverImage;
       if (images !== undefined) updateData.images = images;
+      
+      // Admin-only fields: category, isPinned, isActive
+      if (isAdmin) {
+        if (category !== undefined) updateData.category = category;
+        if (isPinned !== undefined) updateData.isPinned = isPinned;
+        if (isActive !== undefined) updateData.isActive = isActive;
+      }
       
       const [updated] = await db.update(communityPosts)
         .set(updateData)
