@@ -409,7 +409,7 @@ export default function Premium() {
   const filteredCategories = (selectedFilter === "all" 
     ? (categoriesWithData || [])
     : (categoriesWithData || []).filter(cat => cat.section === selectedFilter)
-  ).filter(cat => cat.id !== "itinerary" && cat.id !== "communication-cards" && cat.id !== "danang-youtubers" && cat.id !== "naver-cafe" && cat.id !== "kakao-chat");
+  ).filter(cat => cat.id !== "itinerary" && cat.id !== "communication-cards" && cat.id !== "danang-youtubers" && cat.id !== "naver-cafe" && cat.id !== "kakao-chat" && cat.id !== "korean-restaurants" && cat.id !== "barbershops");
   
   // 커뮤니티 탭에서 표시할 외부 커뮤니티 카드들
   const communityExternalCards = (categoriesWithData || []).filter(cat => 

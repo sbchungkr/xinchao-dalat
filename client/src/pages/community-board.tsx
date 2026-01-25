@@ -7,13 +7,14 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useAuth } from "@/hooks/use-auth";
+import { useTheme } from "@/components/theme-provider";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { 
   ArrowLeft, Pin, Eye, Clock, Search, PenSquare, 
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
   Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
   Wallet, Scale, Building, UsersRound, Wine, ChevronLeft, ChevronRight,
-  HelpCircle
+  HelpCircle, Utensils, Scissors, MapPin
 } from "lucide-react";
 
 const communityLabels: Record<string, string> = {
@@ -92,9 +93,14 @@ export default function CommunityBoard() {
   const { category } = useParams<{ category: string }>();
   const [, navigate] = useLocation();
   const { user, isAuthenticated } = useAuth();
+  const { primaryColor } = useTheme();
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const postsPerPage = 20;
+  
+  // Restaurant filter states for recommend category
+  const [restaurantFilters, setRestaurantFilters] = useState<Record<string, string>>({});
+  const [showAllRestaurants, setShowAllRestaurants] = useState<Record<string, boolean>>({});
 
   const categoryLabel = communityLabels[category || ""] || "게시판";
   const CategoryIcon = categoryIcons[category || ""] || MessageSquare;
@@ -133,6 +139,25 @@ export default function CommunityBoard() {
     },
     enabled: postIds.length > 0,
   });
+
+  // Fetch premium data for recommend category (restaurants & barbershops)
+  const { data: premiumData } = useQuery<any>({
+    queryKey: ["/api/premium/data"],
+    enabled: category === "recommend",
+  });
+
+  // Restaurant categories data
+  const restaurantCategories = premiumData?.categories?.filter(
+    (cat: any) => cat.id === "korean-restaurants" || cat.id === "barbershops"
+  ).map((cat: any) => {
+    if (cat.id === "barbershops") {
+      return { ...cat, restaurants: premiumData.barbershops || [] };
+    }
+    if (cat.id === "korean-restaurants") {
+      return { ...cat, restaurants: premiumData.koreanRestaurants || [] };
+    }
+    return cat;
+  }) || [];
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -200,6 +225,144 @@ export default function CommunityBoard() {
             <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           </div>
         </div>
+
+        {/* Restaurant Cards for recommend category */}
+        {category === "recommend" && restaurantCategories.length > 0 && (
+          <div className="space-y-3 mb-4">
+            {restaurantCategories.map((restCat: any) => {
+              const isExpanded = true; // Always show expanded
+              const currentFilter = restaurantFilters[restCat.id] || "전체";
+              const allRestaurants = restCat.restaurants || [];
+              const filtered = currentFilter === "전체" 
+                ? allRestaurants 
+                : allRestaurants.filter((r: any) => r.category === currentFilter);
+              const showAll = showAllRestaurants[restCat.id] || false;
+              const displayList = showAll ? filtered : filtered.slice(0, 5);
+              const hasMore = filtered.length > 5;
+              
+              return (
+                <Card key={restCat.id} className="overflow-hidden">
+                  <div className="px-4 py-3 flex items-center gap-3">
+                    <div 
+                      className="w-10 h-10 rounded-lg flex items-center justify-center"
+                      style={{ backgroundColor: `${primaryColor}15` }}
+                    >
+                      {restCat.id === "barbershops" ? (
+                        <Scissors className="w-5 h-5" style={{ color: primaryColor }} />
+                      ) : (
+                        <Utensils className="w-5 h-5" style={{ color: primaryColor }} />
+                      )}
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-bold text-[#1A1A1A] dark:text-white">{restCat.title}</h3>
+                      <p className="text-xs text-muted-foreground">{restCat.description}</p>
+                    </div>
+                  </div>
+                  
+                  {/* Restaurant category filters */}
+                  {restCat.restaurantCategories && (
+                    <div className="px-3 py-3 overflow-x-auto border-t border-[#E0E0E0] dark:border-[#404244]">
+                      <div className="flex gap-2 w-max">
+                        {(restCat.restaurantCategories as string[]).map((cat: string) => {
+                          const count = cat === "전체" 
+                            ? allRestaurants.length 
+                            : allRestaurants.filter((r: any) => r.category === cat).length;
+                          const isActive = currentFilter === cat;
+                          return (
+                            <button
+                              key={cat}
+                              onClick={() => setRestaurantFilters(prev => ({ ...prev, [restCat.id]: cat }))}
+                              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
+                                isActive 
+                                  ? "text-white" 
+                                  : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
+                              }`}
+                              style={isActive ? { backgroundColor: primaryColor } : {}}
+                              data-testid={`filter-restaurant-${cat}`}
+                            >
+                              {cat}
+                              <span className={`text-xs ${isActive ? "text-white/80" : "text-[#999999]"}`}>
+                                {count}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                  
+                  {/* Restaurant list */}
+                  <div className="px-3 pb-3 space-y-2">
+                    {displayList.map((restaurant: any, idx: number) => (
+                      <div
+                        key={idx}
+                        className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3 flex items-center gap-3"
+                        data-testid={`restaurant-${restaurant.name}`}
+                      >
+                        <div 
+                          className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                          style={{ backgroundColor: `${primaryColor}15` }}
+                        >
+                          {restCat.id === "barbershops" ? (
+                            <Scissors className="w-5 h-5" style={{ color: primaryColor }} />
+                          ) : (
+                            <Utensils className="w-5 h-5" style={{ color: primaryColor }} />
+                          )}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2">
+                            <p className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                              {restaurant.name}
+                            </p>
+                            {restaurant.badge && (
+                              <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
+                                {restaurant.badge}
+                              </Badge>
+                            )}
+                          </div>
+                          <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate">
+                            {restaurant.menu}
+                          </p>
+                        </div>
+                        <a
+                          href={restaurant.mapUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-shrink-0"
+                          data-testid={`button-map-${restaurant.name}`}
+                        >
+                          <Button size="icon" variant="outline" className="border-0">
+                            <MapPin className="w-4 h-4" style={{ color: primaryColor }} />
+                          </Button>
+                        </a>
+                      </div>
+                    ))}
+                    {hasMore && !showAll && (
+                      <button
+                        onClick={() => setShowAllRestaurants(prev => ({ ...prev, [restCat.id]: true }))}
+                        className="w-full py-2 text-sm font-medium text-center rounded-lg hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors border-0"
+                        style={{ color: primaryColor }}
+                        data-testid="button-show-more-restaurants"
+                      >
+                        +{filtered.length - 5}개 더보기
+                      </button>
+                    )}
+                    {showAll && hasMore && (
+                      <button
+                        onClick={() => setShowAllRestaurants(prev => ({ ...prev, [restCat.id]: false }))}
+                        className="w-full py-2 text-sm font-medium text-center rounded-lg hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors border-0"
+                        style={{ color: primaryColor }}
+                        data-testid="button-show-less-restaurants"
+                      >
+                        접기
+                      </button>
+                    )}
+                  </div>
+                </Card>
+              );
+            })}
+          </div>
+        )}
 
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
