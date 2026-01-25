@@ -336,10 +336,10 @@ export default function AdminUsers() {
                 data-testid="input-user-search"
               />
             </div>
-            <div className="flex flex-nowrap gap-2 overflow-x-auto">
+            <div className="flex gap-2 w-full">
               <Select value={roleFilter} onValueChange={setRoleFilter}>
-                <SelectTrigger className="w-[100px] flex-shrink-0 bg-[#F8FAFC] dark:bg-[#0F172A]" data-testid="select-role-filter">
-                  <Filter className="w-3.5 h-3.5 mr-0.5" />
+                <SelectTrigger className="flex-1 min-w-0 bg-[#F8FAFC] dark:bg-[#0F172A]" data-testid="select-role-filter">
+                  <Filter className="w-3.5 h-3.5 mr-0.5 flex-shrink-0" />
                   <SelectValue placeholder="역할" />
                 </SelectTrigger>
                 <SelectContent>
@@ -350,8 +350,8 @@ export default function AdminUsers() {
                 </SelectContent>
               </Select>
               <Select value={tierFilter} onValueChange={setTierFilter}>
-                <SelectTrigger className="w-[100px] flex-shrink-0 bg-[#F8FAFC] dark:bg-[#0F172A]" data-testid="select-tier-filter">
-                  <Crown className="w-3.5 h-3.5 mr-0.5" />
+                <SelectTrigger className="flex-1 min-w-0 bg-[#F8FAFC] dark:bg-[#0F172A]" data-testid="select-tier-filter">
+                  <Crown className="w-3.5 h-3.5 mr-0.5 flex-shrink-0" />
                   <SelectValue placeholder="등급" />
                 </SelectTrigger>
                 <SelectContent>
@@ -362,8 +362,8 @@ export default function AdminUsers() {
                 </SelectContent>
               </Select>
               <Select value={planFilter} onValueChange={setPlanFilter}>
-                <SelectTrigger className="w-[100px] flex-shrink-0 bg-[#F8FAFC] dark:bg-[#0F172A]" data-testid="select-plan-filter">
-                  <Calendar className="w-3.5 h-3.5 mr-0.5" />
+                <SelectTrigger className="flex-1 min-w-0 bg-[#F8FAFC] dark:bg-[#0F172A]" data-testid="select-plan-filter">
+                  <Calendar className="w-3.5 h-3.5 mr-0.5 flex-shrink-0" />
                   <SelectValue placeholder="플랜" />
                 </SelectTrigger>
                 <SelectContent>
