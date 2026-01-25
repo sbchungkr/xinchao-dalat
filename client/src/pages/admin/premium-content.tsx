@@ -936,7 +936,7 @@ export default function AdminPremiumContent() {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h1 className="text-2xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-page-title">
               다낭정보 게시판 관리
@@ -945,11 +945,12 @@ export default function AdminPremiumContent() {
           </div>
           <Button
             onClick={handleCreatePost}
-            className="border-0"
+            size="sm"
+            className="border-0 self-end sm:self-auto"
             style={{ backgroundColor: primaryColor }}
             data-testid="button-create"
           >
-            <Plus className="w-4 h-4 mr-2" />
+            <Plus className="w-3.5 h-3.5 mr-1" />
             새 게시글 추가
           </Button>
         </div>
@@ -964,7 +965,7 @@ export default function AdminPremiumContent() {
                 <button
                   key={tab.id}
                   onClick={() => setCommunityActiveTab(tab.id)}
-                  className={`flex items-center gap-0.5 px-1.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition-colors border-0 ${
+                  className={`flex items-center gap-0.5 px-1.5 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-colors border-0 ${
                     isActive 
                       ? "text-white" 
                       : "bg-[#F0F0F0] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
@@ -974,7 +975,7 @@ export default function AdminPremiumContent() {
                 >
                   <Icon className="w-3 h-3" />
                   {tab.name}
-                  <span className={`text-[9px] ${isActive ? "text-white/70" : "text-muted-foreground"}`}>
+                  <span className={`text-[10px] ${isActive ? "text-white/70" : "text-muted-foreground"}`}>
                     ({count})
                   </span>
                 </button>
