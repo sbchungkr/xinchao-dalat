@@ -57,6 +57,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Label } from "@/components/ui/label";
 import { useTheme } from "@/components/theme-provider";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
 import {
   Select,
   SelectContent,
@@ -597,10 +598,12 @@ export default function AdminPremiumContent() {
   };
 
   if (viewMode === "edit" || viewMode === "create") {
+    const isAdminPost = selectedPost && (selectedPost.authorRole === "admin" || selectedPost.authorRole === "subadmin");
+    
     if (mainTab === "community") {
       return (
         <AdminLayout>
-          <div className="space-y-3">
+          <div className="space-y-3 px-6">
             <div className="flex items-center gap-3">
               <Button
                 variant="ghost"
@@ -613,7 +616,7 @@ export default function AdminPremiumContent() {
               </Button>
               <div>
                 <h1 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-page-title">
-                  {viewMode === "create" ? "새 게시글 추가" : "게시글 수정"}
+                  {viewMode === "create" ? "새 게시글 추가" : "게시글 관리"}
                 </h1>
               </div>
             </div>
@@ -660,14 +663,14 @@ export default function AdminPremiumContent() {
                         </Label>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Checkbox
+                        <Switch
                           id="postIsActive"
                           checked={postFormData.isActive}
-                          onCheckedChange={(checked) => setPostFormData({ ...postFormData, isActive: checked === true })}
-                          data-testid="checkbox-post-active"
+                          onCheckedChange={(checked) => setPostFormData({ ...postFormData, isActive: checked })}
+                          data-testid="switch-post-active"
                         />
                         <Label htmlFor="postIsActive" className="text-xs cursor-pointer">
-                          공개
+                          {postFormData.isActive ? "공개" : "비공개"}
                         </Label>
                       </div>
                     </div>
@@ -677,15 +680,21 @@ export default function AdminPremiumContent() {
                 <div className="space-y-1">
                   <Label className="text-xs font-medium flex items-center gap-1">
                     <Type className="w-3 h-3" />
-                    제목 *
+                    제목 {(viewMode === "create" || isAdminPost) && "*"}
                   </Label>
-                  <Input
-                    value={postFormData.title}
-                    onChange={(e) => setPostFormData({ ...postFormData, title: e.target.value })}
-                    placeholder="제목을 입력하세요"
-                    className="h-8"
-                    data-testid="input-post-title"
-                  />
+                  {viewMode === "create" || isAdminPost ? (
+                    <Input
+                      value={postFormData.title}
+                      onChange={(e) => setPostFormData({ ...postFormData, title: e.target.value })}
+                      placeholder="제목을 입력하세요"
+                      className="h-8"
+                      data-testid="input-post-title"
+                    />
+                  ) : (
+                    <div className="p-2 bg-muted/30 rounded-md text-sm">
+                      {postFormData.title}
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-1">
@@ -693,11 +702,18 @@ export default function AdminPremiumContent() {
                     <FileText className="w-3 h-3" />
                     내용
                   </Label>
-                  <TipTapEditor
-                    content={postFormData.content}
-                    onChange={(value) => setPostFormData({ ...postFormData, content: value })}
-                    placeholder="내용을 입력하세요..."
-                  />
+                  {viewMode === "create" || isAdminPost ? (
+                    <TipTapEditor
+                      content={postFormData.content}
+                      onChange={(value) => setPostFormData({ ...postFormData, content: value })}
+                      placeholder="내용을 입력하세요..."
+                    />
+                  ) : (
+                    <div 
+                      className="p-3 bg-muted/30 rounded-md prose prose-sm max-w-none dark:prose-invert"
+                      dangerouslySetInnerHTML={{ __html: postFormData.content || "" }}
+                    />
+                  )}
                 </div>
               </div>
             </Card>
@@ -732,7 +748,7 @@ export default function AdminPremiumContent() {
 
     return (
       <AdminLayout>
-        <div className="space-y-3">
+        <div className="space-y-3 px-6">
           <div className="flex items-center gap-3">
             <Button
               variant="ghost"
