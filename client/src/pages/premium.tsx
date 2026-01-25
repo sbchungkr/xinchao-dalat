@@ -646,7 +646,13 @@ export default function Premium() {
                   return (
                     <button
                       key={category.id}
-                      onClick={() => setSelectedCommunityTab(category.id)}
+                      onClick={() => {
+                        if (category.id === "all") {
+                          setSelectedCommunityTab(category.id);
+                        } else {
+                          navigate(`/community/${category.id}`);
+                        }
+                      }}
                       className={`flex items-center gap-1 text-sm whitespace-nowrap transition-colors border-0 py-1 px-2 rounded-md ${
                         isSelected 
                           ? "font-bold text-white" 
