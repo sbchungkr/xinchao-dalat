@@ -14,8 +14,10 @@ import {
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
   Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
   Wallet, Scale, Building, UsersRound, Wine, ChevronLeft, ChevronRight,
-  HelpCircle, Utensils, Scissors, MapPin, Loader2
+  HelpCircle, Utensils, Scissors, MapPin, Loader2, Play, ExternalLink
 } from "lucide-react";
+import naverCafeIcon from "@assets/image_1767018577026.png";
+import kakaoTalkIcon from "@assets/image_1767018483597.png";
 
 // 썸네일 URL 생성 헬퍼 함수
 function getThumbnailUrl(imageUrl: string | undefined): string {
@@ -246,6 +248,24 @@ export default function CommunityBoard() {
       return res.json();
     },
     enabled: category === "recommend" && selectedSubcategory !== "all",
+  });
+
+  // SNS 카테고리 (유튜버, 네이버카페, 카카오톡) 데이터 조회
+  interface SNSCategory {
+    id: string;
+    title: string;
+    linkType: string;
+    items: Array<{ title: string; description: string }>;
+  }
+  
+  const { data: snsCategories = [], isLoading: isLoadingSNS } = useQuery<SNSCategory[]>({
+    queryKey: ["/api/premium/sns-categories"],
+    queryFn: async () => {
+      const res = await fetch("/api/premium/sns-categories");
+      if (!res.ok) return [];
+      return res.json();
+    },
+    enabled: category === "community",
   });
 
   const formatDate = (dateString: string) => {
@@ -570,6 +590,83 @@ export default function CommunityBoard() {
                         접기
                       </button>
                     )}
+                  </div>
+                </Card>
+              );
+            })}
+          </div>
+        )}
+
+        {/* SNS Cards for community category */}
+        {category === "community" && snsCategories.length > 0 && (
+          <div className="space-y-3 mb-4">
+            {snsCategories.map((snsCat) => {
+              const extractUrl = (desc: string) => {
+                if (!desc) return null;
+                const urlMatch = desc.match(/https?:\/\/[^\s]+/);
+                return urlMatch ? urlMatch[0] : null;
+              };
+              
+              return (
+                <Card key={snsCat.id} className="overflow-hidden">
+                  <div className="px-4 py-3 flex items-center gap-3 border-b border-[#E0E0E0] dark:border-[#404244]">
+                    {snsCat.linkType === "youtube" ? (
+                      <div className="w-10 h-10 bg-[#FF0000] rounded-lg flex items-center justify-center">
+                        <Play className="w-5 h-5 text-white fill-white" />
+                      </div>
+                    ) : snsCat.linkType === "naver" ? (
+                      <img src={naverCafeIcon} alt="Naver Cafe" className="w-10 h-10 rounded-lg object-cover" />
+                    ) : snsCat.linkType === "kakao" ? (
+                      <img src={kakaoTalkIcon} alt="KakaoTalk" className="w-10 h-10 rounded-lg object-cover" />
+                    ) : (
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-[#00BCD4]/10">
+                        <UsersRound className="w-5 h-5 text-[#00BCD4]" />
+                      </div>
+                    )}
+                    <div className="flex-1">
+                      <h3 className="font-bold text-[#1A1A1A] dark:text-white">{snsCat.title}</h3>
+                      <p className="text-xs text-muted-foreground">{snsCat.items.length}개의 채널</p>
+                    </div>
+                  </div>
+                  <div className="divide-y divide-[#E0E0E0] dark:divide-[#404244]">
+                    {snsCat.items.map((item, idx) => {
+                      const itemUrl = extractUrl(item.description);
+                      const descWithoutUrl = item.description.replace(/\nhttps?:\/\/[^\s]+/, '');
+                      
+                      return (
+                        <a
+                          key={idx}
+                          href={itemUrl || undefined}
+                          target={itemUrl ? "_blank" : undefined}
+                          rel={itemUrl ? "noopener noreferrer" : undefined}
+                          className="flex items-center gap-3 px-4 py-3 hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
+                          data-testid={`sns-item-${snsCat.id}-${idx}`}
+                        >
+                          {snsCat.linkType === "youtube" && (
+                            <div className="w-8 h-8 bg-[#FF0000] rounded-lg flex items-center justify-center flex-shrink-0">
+                              <Play className="w-4 h-4 text-white fill-white" />
+                            </div>
+                          )}
+                          {snsCat.linkType === "naver" && (
+                            <img src={naverCafeIcon} alt="Naver Cafe" className="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
+                          )}
+                          {snsCat.linkType === "kakao" && (
+                            <img src={kakaoTalkIcon} alt="KakaoTalk" className="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
+                          )}
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                              {item.title}
+                            </p>
+                            <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate">
+                              {descWithoutUrl.split('\n')[0]}
+                            </p>
+                          </div>
+                          {itemUrl && (
+                            <ExternalLink className="w-4 h-4 text-[#999999] flex-shrink-0" />
+                          )}
+                        </a>
+                      );
+                    })}
                   </div>
                 </Card>
               );

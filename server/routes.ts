@@ -1451,6 +1451,37 @@ export async function registerRoutes(
     }
   });
 
+  // Get SNS categories (YouTube, Naver Cafe, Kakao Chat) for community board
+  app.get("/api/premium/sns-categories", async (req, res) => {
+    try {
+      const snsIds = ['danang-youtubers', 'naver-cafe', 'kakao-chat'];
+      const categories = await db.select().from(premiumCategories)
+        .where(inArray(premiumCategories.id, snsIds))
+        .orderBy(asc(premiumCategories.order));
+      
+      // Get items for each category
+      const result = await Promise.all(categories.map(async (cat) => {
+        const items = await db.select().from(premiumItems)
+          .where(eq(premiumItems.categoryId, cat.id))
+          .orderBy(asc(premiumItems.sortOrder));
+        return {
+          id: cat.id,
+          title: cat.title,
+          linkType: cat.linkType,
+          items: items.map(item => ({
+            title: item.title,
+            description: item.description || item.content || ''
+          }))
+        };
+      }));
+      
+      res.json(result);
+    } catch (error) {
+      console.error("Failed to fetch SNS categories:", error);
+      res.status(500).json({ error: "Failed to fetch SNS categories" });
+    }
+  });
+
   // Get communication cards (optionally filtered by category)
   app.get("/api/premium/communication-cards", async (req, res) => {
     try {
