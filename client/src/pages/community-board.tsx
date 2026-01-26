@@ -101,6 +101,17 @@ export default function CommunityBoard() {
   const [restaurantFilters, setRestaurantFilters] = useState<Record<string, string>>({});
   const [showAllRestaurants, setShowAllRestaurants] = useState<Record<string, boolean>>({});
   
+  // Subcategory filter for recommend category (맛집, 카페, 마사지샵)
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>("all");
+  
+  // Subcategory labels for recommend
+  const recommendSubcategories = [
+    { id: "all", name: "전체" },
+    { id: "restaurant", name: "맛집" },
+    { id: "cafe", name: "카페" },
+    { id: "massage", name: "마사지샵" },
+  ];
+  
   // Infinite scroll ref
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
@@ -115,13 +126,17 @@ export default function CommunityBoard() {
     hasNextPage, 
     isFetchingNextPage 
   } = useInfiniteQuery<PostsResponse>({
-    queryKey: ["/api/community/posts", category],
+    queryKey: ["/api/community/posts", category, selectedSubcategory],
     queryFn: async ({ pageParam = 0 }) => {
       const params = new URLSearchParams({
         category: category || "all",
         limit: postsPerPage.toString(),
         offset: String(pageParam),
       });
+      // Add subcategory filter for recommend category
+      if (category === "recommend" && selectedSubcategory !== "all") {
+        params.append("subcategory", selectedSubcategory);
+      }
       const res = await fetch(`/api/community/posts?${params}`);
       return res.json();
     },
@@ -260,6 +275,32 @@ export default function CommunityBoard() {
             <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           </div>
         </div>
+
+        {/* Subcategory tabs for recommend category */}
+        {category === "recommend" && (
+          <div className="mb-3">
+            <div className="flex flex-wrap gap-x-0 gap-y-1.5">
+              {recommendSubcategories.map((subcat) => {
+                const isSelected = selectedSubcategory === subcat.id;
+                return (
+                  <button
+                    key={subcat.id}
+                    onClick={() => setSelectedSubcategory(subcat.id)}
+                    className={`flex items-center gap-1 text-sm whitespace-nowrap transition-colors border-0 py-1 px-2 rounded-md ${
+                      isSelected 
+                        ? "font-bold text-white" 
+                        : "text-[#666666] dark:text-[#BBBBBB] bg-[#F5F5F5] dark:bg-[#353739]"
+                    }`}
+                    style={isSelected ? { backgroundColor: primaryColor } : {}}
+                    data-testid={`tab-subcategory-${subcat.id}`}
+                  >
+                    {subcat.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Restaurant Cards for recommend category */}
         {category === "recommend" && restaurantCategories.length > 0 && (
