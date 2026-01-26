@@ -7,6 +7,19 @@ import {
 } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import AdminLayout from "./admin-layout";
+
+// 썸네일 URL 생성 헬퍼 함수
+function getThumbnailUrl(imageUrl: string | undefined): string {
+  if (!imageUrl) return "";
+  if (!imageUrl.includes("/objects/uploads/")) return imageUrl;
+  
+  const hasExtension = /\.[^./]+$/.test(imageUrl);
+  if (hasExtension) {
+    return imageUrl.replace(/(\.[^.]+)$/, "_thumb$1");
+  } else {
+    return `${imageUrl}_thumb`;
+  }
+}
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -557,10 +570,17 @@ export default function BusinessApprovals() {
         >
           {hasValidImage && business.mainImage ? (
             <img 
-              src={business.mainImage} 
+              src={getThumbnailUrl(business.mainImage)} 
               alt={getDisplayName(business.name)}
               className="w-full h-full object-cover"
-              onError={() => setImageError(true)}
+              onError={(e) => {
+                const target = e.currentTarget;
+                if (business.mainImage && target.src !== business.mainImage) {
+                  target.src = business.mainImage;
+                } else {
+                  setImageError(true);
+                }
+              }}
             />
           ) : (
             <img 

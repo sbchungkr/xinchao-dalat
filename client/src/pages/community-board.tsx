@@ -17,6 +17,19 @@ import {
   HelpCircle, Utensils, Scissors, MapPin, Loader2
 } from "lucide-react";
 
+// 썸네일 URL 생성 헬퍼 함수
+function getThumbnailUrl(imageUrl: string | undefined): string {
+  if (!imageUrl) return "";
+  if (!imageUrl.includes("/objects/uploads/")) return imageUrl;
+  
+  const hasExtension = /\.[^./]+$/.test(imageUrl);
+  if (hasExtension) {
+    return imageUrl.replace(/(\.[^.]+)$/, "_thumb$1");
+  } else {
+    return `${imageUrl}_thumb`;
+  }
+}
+
 const communityLabels: Record<string, string> = {
   free: "자유게시판",
   travel: "여행정보",
@@ -371,9 +384,15 @@ export default function CommunityBoard() {
                       <div className="w-14 h-14 rounded-lg overflow-hidden flex-shrink-0 bg-[#E0E0E0] dark:bg-[#404244]">
                         {business.mainImage ? (
                           <img 
-                            src={business.mainImage} 
+                            src={getThumbnailUrl(business.mainImage)} 
                             alt={business.name} 
                             className="w-full h-full object-cover"
+                            onError={(e) => {
+                              const target = e.currentTarget;
+                              if (business.mainImage && target.src !== business.mainImage) {
+                                target.src = business.mainImage;
+                              }
+                            }}
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center">

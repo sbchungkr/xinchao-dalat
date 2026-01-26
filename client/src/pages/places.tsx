@@ -1392,7 +1392,7 @@ export default function Places() {
                         className="flex-shrink-0 w-20 h-20 rounded-md overflow-hidden"
                         data-testid={`gallery-image-${idx}`}
                       >
-                        <img src={img} alt={`사진 ${idx + 1}`} className="w-full h-full object-cover" />
+                        <OptimizedImage src={img} alt={`사진 ${idx + 1}`} className="w-full h-full object-cover" />
                       </button>
                     ))}
                   </div>

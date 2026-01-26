@@ -6,6 +6,19 @@ import {
   Building, Hotel, Flag, Gift, Car, Briefcase, Coins, Pencil
 } from "lucide-react";
 import AdminLayout from "./admin-layout";
+
+// 썸네일 URL 생성 헬퍼 함수
+function getThumbnailUrl(imageUrl: string | undefined): string {
+  if (!imageUrl) return "";
+  if (!imageUrl.includes("/objects/uploads/")) return imageUrl;
+  
+  const hasExtension = /\.[^./]+$/.test(imageUrl);
+  if (hasExtension) {
+    return imageUrl.replace(/(\.[^.]+)$/, "_thumb$1");
+  } else {
+    return `${imageUrl}_thumb`;
+  }
+}
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -294,9 +307,15 @@ export default function BusinessRegistrations() {
         <div className="flex items-start gap-4">
           {business.mainImage ? (
             <img 
-              src={business.mainImage} 
+              src={getThumbnailUrl(business.mainImage)} 
               alt={business.name}
               className="w-20 h-20 rounded-lg object-cover bg-gray-100 dark:bg-gray-700"
+              onError={(e) => {
+                const target = e.currentTarget;
+                if (business.mainImage && target.src !== business.mainImage) {
+                  target.src = business.mainImage;
+                }
+              }}
             />
           ) : (
             <div className="w-20 h-20 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
