@@ -1136,8 +1136,13 @@ export default function Places() {
   // Handle browser back button for place detail view
   useEffect(() => {
     if (selectedPlace) {
-      // Push a state when place is selected
-      window.history.pushState({ placeDetailOpen: true, placeId: selectedPlace.id }, '');
+      // Push a state when place is selected, including origin info
+      window.history.pushState({ 
+        placeDetailOpen: true, 
+        placeId: selectedPlace.id,
+        fromMyList: cameFromMyList,
+        fromSearchModal: cameFromSearchModal
+      }, '');
     }
   }, [selectedPlace?.id]);
 
@@ -1147,13 +1152,21 @@ export default function Places() {
       if (selectedPlace) {
         event.preventDefault();
         setSelectedPlace(null);
-        // Don't navigate away - stay on current category
+        
+        // Navigate back to origin page
+        if (cameFromMyList) {
+          setLocation('/my-list');
+        } else if (cameFromSearchModal) {
+          setShowSearchModal(true);
+          setCameFromSearchModal(false);
+        }
+        // Otherwise stay on current category page
       }
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [selectedPlace]);
+  }, [selectedPlace, cameFromMyList, cameFromSearchModal, setLocation]);
 
   useEffect(() => {
     const loadFavorites = () => {
