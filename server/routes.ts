@@ -5413,6 +5413,58 @@ export async function registerRoutes(
   });
 
   // ============================================
+  // Community Recommend Businesses API
+  // ============================================
+
+  // Get recommended businesses by subcategory (restaurant, cafe, massage)
+  app.get("/api/community/recommend/businesses", async (req: Request, res: Response) => {
+    try {
+      const { subcategory } = req.query;
+      
+      // Map subcategory to category_id patterns
+      const categoryMappings: Record<string, string[]> = {
+        restaurant: ['restaurant', 'vn-restaurant'],
+        cafe: ['cafe', 'vn-cafe'],
+        massage: ['massage', 'vn-massage'],
+      };
+      
+      const categoryIds = categoryMappings[subcategory as string] || [];
+      
+      if (categoryIds.length === 0) {
+        return res.json([]);
+      }
+      
+      // Fetch businesses from database
+      const businesses = await db.select({
+        id: businessRegistrations.id,
+        name: businessRegistrations.name,
+        categoryId: businessRegistrations.categoryId,
+        subcategoryId: businessRegistrations.subcategoryId,
+        description: businessRegistrations.description,
+        mainImage: businessRegistrations.mainImage,
+        address: businessRegistrations.address,
+        phone: businessRegistrations.phone,
+        businessOrigin: businessRegistrations.businessOrigin,
+      })
+      .from(businessRegistrations)
+      .where(
+        and(
+          eq(businessRegistrations.status, 'approved'),
+          eq(businessRegistrations.isActive, true),
+          or(...categoryIds.map(catId => eq(businessRegistrations.categoryId, catId)))
+        )
+      )
+      .orderBy(desc(businessRegistrations.isFeatured), desc(businessRegistrations.createdAt))
+      .limit(50);
+      
+      res.json(businesses);
+    } catch (error) {
+      console.error("Failed to fetch recommend businesses:", error);
+      res.status(500).json({ error: "Failed to fetch businesses" });
+    }
+  });
+
+  // ============================================
   // Community Posts (자유게시판) API
   // ============================================
 
