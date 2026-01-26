@@ -1463,14 +1463,14 @@ export async function registerRoutes(
       const result = await Promise.all(categories.map(async (cat) => {
         const items = await db.select().from(premiumItems)
           .where(eq(premiumItems.categoryId, cat.id))
-          .orderBy(asc(premiumItems.sortOrder));
+          .orderBy(asc(premiumItems.order));
         return {
           id: cat.id,
           title: cat.title,
           linkType: cat.linkType,
           items: items.map(item => ({
             title: item.title,
-            description: item.description || item.content || ''
+            description: item.description || ''
           }))
         };
       }));
