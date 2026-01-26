@@ -1129,14 +1129,14 @@ export default function AdminPremiumContent() {
               <table className="w-full">
                 <thead className="bg-muted/50">
                   <tr>
-                    <th className="px-1.5 py-1.5 text-left text-xs font-medium text-muted-foreground whitespace-nowrap">번호</th>
-                    <th className="px-1.5 py-1.5 text-left text-xs font-medium text-muted-foreground whitespace-nowrap">카테고리</th>
-                    <th className="px-1.5 py-1.5 text-left text-xs font-medium text-muted-foreground whitespace-nowrap">제목</th>
-                    <th className="px-1.5 py-1.5 text-left text-xs font-medium text-muted-foreground whitespace-nowrap">작성자</th>
-                    <th className="px-1.5 py-1.5 text-center text-xs font-medium text-muted-foreground whitespace-nowrap">조회</th>
-                    <th className="px-1.5 py-1.5 text-center text-xs font-medium text-muted-foreground whitespace-nowrap">고정</th>
-                    <th className="px-1.5 py-1.5 text-center text-xs font-medium text-muted-foreground whitespace-nowrap">등록일</th>
-                    <th className="px-1.5 py-1.5 text-center text-xs font-medium text-muted-foreground whitespace-nowrap">관리</th>
+                    <th className="px-1.5 py-1.5 text-left text-sm font-medium text-muted-foreground whitespace-nowrap">번호</th>
+                    <th className="px-1.5 py-1.5 text-left text-sm font-medium text-muted-foreground whitespace-nowrap">카테고리</th>
+                    <th className="px-1.5 py-1.5 text-left text-sm font-medium text-muted-foreground whitespace-nowrap">제목</th>
+                    <th className="px-1.5 py-1.5 text-left text-sm font-medium text-muted-foreground whitespace-nowrap">작성자</th>
+                    <th className="px-1.5 py-1.5 text-center text-sm font-medium text-muted-foreground whitespace-nowrap">조회</th>
+                    <th className="px-1.5 py-1.5 text-center text-sm font-medium text-muted-foreground whitespace-nowrap">고정</th>
+                    <th className="px-1.5 py-1.5 text-center text-sm font-medium text-muted-foreground whitespace-nowrap">등록일</th>
+                    <th className="px-1.5 py-1.5 text-center text-sm font-medium text-muted-foreground whitespace-nowrap">관리</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
@@ -1160,11 +1160,11 @@ export default function AdminPremiumContent() {
                         onClick={() => handleEditPost(post)}
                         data-testid={`row-post-${post.id}`}
                       >
-                        <td className="px-1.5 py-1.5 text-xs text-muted-foreground">
+                        <td className="px-1.5 py-1.5 text-sm text-muted-foreground">
                           {filteredPosts.length - index}
                         </td>
                         <td className="px-1.5 py-1.5">
-                          <Badge variant="secondary" className="text-[10px] px-1 py-0">
+                          <Badge variant="secondary" className="text-xs px-1.5 py-0.5">
                             {getCommunityCategory(post.category)}
                           </Badge>
                         </td>
@@ -1179,11 +1179,11 @@ export default function AdminPremiumContent() {
                             )}
                             <div className="min-w-0">
                               <div className="flex items-center gap-1">
-                                <p className="font-medium text-xs text-[#1A1A1A] dark:text-white truncate max-w-[150px] sm:max-w-[300px]">
+                                <p className="font-medium text-sm text-[#1A1A1A] dark:text-white truncate max-w-[150px] sm:max-w-[300px]">
                                   {post.title}
                                 </p>
                                 {(post as any).isActive === false && (
-                                  <Badge variant="outline" className="text-[9px] px-1 py-0 text-red-500 border-red-500">비공개</Badge>
+                                  <Badge variant="outline" className="text-[10px] px-1 py-0 text-red-500 border-red-500">비공개</Badge>
                                 )}
                               </div>
                             </div>
@@ -1191,15 +1191,15 @@ export default function AdminPremiumContent() {
                         </td>
                         <td className="px-1.5 py-1.5">
                           <div className="flex items-center gap-0.5">
-                            <span className="text-xs text-[#1A1A1A] dark:text-white">{post.authorName}</span>
+                            <span className="text-sm text-[#1A1A1A] dark:text-white">{post.authorName}</span>
                             {post.authorRole === "admin" && (
-                              <Badge variant="outline" className="text-[9px] px-0.5 py-0">관리자</Badge>
+                              <Badge variant="outline" className="text-[10px] px-0.5 py-0">관리자</Badge>
                             )}
                           </div>
                         </td>
                         <td className="px-1.5 py-1.5 text-center">
-                          <div className="flex items-center justify-center gap-0.5 text-xs text-muted-foreground">
-                            <Eye className="w-3 h-3" />
+                          <div className="flex items-center justify-center gap-0.5 text-sm text-muted-foreground">
+                            <Eye className="w-3.5 h-3.5" />
                             {post.viewCount || 0}
                           </div>
                         </td>
@@ -1218,7 +1218,7 @@ export default function AdminPremiumContent() {
                             />
                           </button>
                         </td>
-                        <td className="px-1.5 py-1.5 text-center text-xs text-muted-foreground whitespace-nowrap">
+                        <td className="px-1.5 py-1.5 text-center text-sm text-muted-foreground whitespace-nowrap">
                           {post.createdAt ? new Date(post.createdAt).toLocaleDateString("ko-KR") : "-"}
                         </td>
                         <td className="px-1.5 py-1.5 text-center" onClick={(e) => e.stopPropagation()}>
