@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useParams, Link, useLocation } from "wouter";
-import { useQuery, useMutation } from "@tanstack/react-query";
+import { useQuery, useInfiniteQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +14,7 @@ import {
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
   Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
   Wallet, Scale, Building, UsersRound, Wine, ChevronLeft, ChevronRight,
-  HelpCircle, Utensils, Scissors, MapPin
+  HelpCircle, Utensils, Scissors, MapPin, Loader2
 } from "lucide-react";
 
 const communityLabels: Record<string, string> = {
@@ -95,32 +95,69 @@ export default function CommunityBoard() {
   const { user, isAuthenticated } = useAuth();
   const { primaryColor } = useTheme();
   const [searchQuery, setSearchQuery] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
   const postsPerPage = 20;
   
   // Restaurant filter states for recommend category
   const [restaurantFilters, setRestaurantFilters] = useState<Record<string, string>>({});
   const [showAllRestaurants, setShowAllRestaurants] = useState<Record<string, boolean>>({});
+  
+  // Infinite scroll ref
+  const loadMoreRef = useRef<HTMLDivElement>(null);
 
   const categoryLabel = communityLabels[category || ""] || "게시판";
   const CategoryIcon = categoryIcons[category || ""] || MessageSquare;
 
-  const { data: postsData, isLoading } = useQuery<PostsResponse>({
-    queryKey: ["/api/community/posts", category, currentPage],
-    queryFn: async () => {
+  // Infinite scroll query
+  const { 
+    data: postsData, 
+    isLoading, 
+    fetchNextPage, 
+    hasNextPage, 
+    isFetchingNextPage 
+  } = useInfiniteQuery<PostsResponse>({
+    queryKey: ["/api/community/posts", category],
+    queryFn: async ({ pageParam = 0 }) => {
       const params = new URLSearchParams({
         category: category || "all",
         limit: postsPerPage.toString(),
-        offset: ((currentPage - 1) * postsPerPage).toString(),
+        offset: String(pageParam),
       });
       const res = await fetch(`/api/community/posts?${params}`);
       return res.json();
     },
+    initialPageParam: 0,
+    getNextPageParam: (lastPage, allPages) => {
+      const loadedCount = allPages.reduce((acc, page) => acc + page.posts.length, 0);
+      if (loadedCount >= lastPage.total) return undefined;
+      return loadedCount;
+    },
     enabled: !!category,
   });
+  
+  // Intersection Observer for infinite scroll
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasNextPage && !isFetchingNextPage) {
+          fetchNextPage();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    
+    if (loadMoreRef.current) {
+      observer.observe(loadMoreRef.current);
+    }
+    
+    return () => observer.disconnect();
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+  
+  // Flatten all pages into single array
+  const allPosts = postsData?.pages.flatMap(page => page.posts) || [];
+  const totalPosts = postsData?.pages[0]?.total || 0;
 
   // Fetch comment counts for all posts
-  const postIds = postsData?.posts.map(p => p.id) || [];
+  const postIds = allPosts.map(p => p.id) || [];
   const { data: commentCounts = {} } = useQuery<Record<string, number>>({
     queryKey: ["/api/community/comments/counts", postIds],
     queryFn: async () => {
@@ -176,14 +213,12 @@ export default function CommunityBoard() {
     return post.authorName;
   };
 
-  const filteredPosts = postsData?.posts.filter((post) => {
+  const filteredPosts = allPosts.filter((post) => {
     if (!searchQuery) return true;
     const query = searchQuery.toLowerCase();
     return post.title.toLowerCase().includes(query) || 
            post.authorName.toLowerCase().includes(query);
-  }) || [];
-
-  const totalPages = Math.ceil((postsData?.total || 0) / postsPerPage);
+  });
 
   return (
     <div className="min-h-screen bg-[#F7F7F7] dark:bg-[#1A1A1A]">
@@ -203,7 +238,7 @@ export default function CommunityBoard() {
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="text-lg font-bold text-[#1A1A1A] dark:text-white">{categoryLabel}</h1>
-                <span className="text-sm text-muted-foreground">({postsData?.total || 0})</span>
+                <span className="text-sm text-muted-foreground">({totalPosts})</span>
               </div>
               <p className="text-sm text-muted-foreground truncate">
                 {communityDescriptions[category || ""] || "자유롭게 글을 작성해주세요"}
@@ -383,7 +418,7 @@ export default function CommunityBoard() {
         ) : (
           <div className="space-y-1">
             {filteredPosts.map((post, index) => {
-              const postNumber = (postsData?.total || 0) - ((currentPage - 1) * postsPerPage + index);
+              const postNumber = totalPosts - index;
               return (
                 <Link key={post.id} href={`/community/post/${post.id}`}>
                   <Card 
@@ -429,33 +464,18 @@ export default function CommunityBoard() {
           </div>
         )}
 
-        {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-2 mt-6">
-            <Button
-              variant="outline"
-              size="icon"
-              className="border-0"
-              disabled={currentPage === 1}
-              onClick={() => setCurrentPage(p => p - 1)}
-              data-testid="button-prev-page"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </Button>
-            <span className="text-sm text-muted-foreground px-3">
-              {currentPage} / {totalPages}
-            </span>
-            <Button
-              variant="outline"
-              size="icon"
-              className="border-0"
-              disabled={currentPage === totalPages}
-              onClick={() => setCurrentPage(p => p + 1)}
-              data-testid="button-next-page"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </Button>
-          </div>
-        )}
+        {/* Infinite scroll loading trigger */}
+        <div ref={loadMoreRef} className="h-10 flex items-center justify-center">
+          {isFetchingNextPage && (
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Loader2 className="w-5 h-5 animate-spin" />
+              <span className="text-sm">게시글 로딩 중...</span>
+            </div>
+          )}
+          {!hasNextPage && allPosts.length > 0 && (
+            <span className="text-sm text-muted-foreground">모든 게시글을 불러왔습니다</span>
+          )}
+        </div>
       </main>
 
       {/* 플로팅 글쓰기 버튼 */}
