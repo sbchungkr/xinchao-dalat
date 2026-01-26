@@ -367,7 +367,7 @@ export default function Currency() {
                     tickLine={false}
                     axisLine={{ stroke: '#E0E0E0' }}
                     tickFormatter={(value) => `${Math.round(value).toLocaleString()}`}
-                    width={50}
+                    width={38}
                   />
                   <Tooltip 
                     contentStyle={{ 
@@ -583,12 +583,12 @@ export default function Currency() {
                   >
                     <defs>
                       <linearGradient id="usdGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#4CAF50" stopOpacity={0.4}/>
-                        <stop offset="95%" stopColor="#4CAF50" stopOpacity={0.05}/>
+                        <stop offset="5%" stopColor="#FF6B35" stopOpacity={0.4}/>
+                        <stop offset="95%" stopColor="#FF6B35" stopOpacity={0.05}/>
                       </linearGradient>
                       <linearGradient id="krwGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#2196F3" stopOpacity={0.4}/>
-                        <stop offset="95%" stopColor="#2196F3" stopOpacity={0.05}/>
+                        <stop offset="5%" stopColor="#8B5CF6" stopOpacity={0.4}/>
+                        <stop offset="95%" stopColor="#8B5CF6" stopOpacity={0.05}/>
                       </linearGradient>
                     </defs>
                     <XAxis 
@@ -624,28 +624,28 @@ export default function Currency() {
                     <Area 
                       type="monotone" 
                       dataKey="scaledUsdToVnd" 
-                      stroke="#4CAF50" 
+                      stroke="#FF6B35" 
                       strokeWidth={2}
                       fill="url(#usdGradient)"
-                      activeDot={{ r: 4, fill: '#4CAF50' }}
+                      activeDot={{ r: 4, fill: '#FF6B35' }}
                     />
                     <Area 
                       type="monotone" 
                       dataKey="scaledKrwToVnd" 
-                      stroke="#2196F3" 
+                      stroke="#8B5CF6" 
                       strokeWidth={2}
                       fill="url(#krwGradient)"
-                      activeDot={{ r: 4, fill: '#2196F3' }}
+                      activeDot={{ r: 4, fill: '#8B5CF6' }}
                     />
                   </AreaChart>
                 </ResponsiveContainer>
                 <div className="flex items-center justify-center gap-4 -mt-1">
                   <div className="flex items-center gap-1.5">
-                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#4CAF50' }} />
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#FF6B35' }} />
                     <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">100달러</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#2196F3' }} />
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#8B5CF6' }} />
                     <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">5만원</span>
                   </div>
                 </div>
