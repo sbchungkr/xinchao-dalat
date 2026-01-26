@@ -5419,42 +5419,30 @@ export async function registerRoutes(
   // Get community posts with optional category filter
   app.get("/api/community/posts", async (req: Request, res: Response) => {
     try {
-      const { category, limit = "20", offset = "0" } = req.query;
+      const { category, subcategory, limit = "20", offset = "0" } = req.query;
       const limitNum = Math.min(parseInt(limit as string) || 20, 100);
       const offsetNum = parseInt(offset as string) || 0;
       
-      let query = db.select()
+      // Build where conditions
+      const conditions = [eq(communityPosts.isActive, true)];
+      if (category && category !== "all") {
+        conditions.push(eq(communityPosts.category, category as string));
+      }
+      if (subcategory && subcategory !== "all") {
+        conditions.push(eq(communityPosts.subcategory, subcategory as string));
+      }
+      
+      const posts = await db.select()
         .from(communityPosts)
-        .where(eq(communityPosts.isActive, true))
+        .where(and(...conditions))
         .orderBy(desc(communityPosts.isPinned), desc(communityPosts.createdAt))
         .limit(limitNum)
         .offset(offsetNum);
       
-      if (category && category !== "all") {
-        query = db.select()
-          .from(communityPosts)
-          .where(and(
-            eq(communityPosts.isActive, true),
-            eq(communityPosts.category, category as string)
-          ))
-          .orderBy(desc(communityPosts.isPinned), desc(communityPosts.createdAt))
-          .limit(limitNum)
-          .offset(offsetNum);
-      }
-      
-      const posts = await query;
-      
       // Get total count
-      const countResult = category && category !== "all"
-        ? await db.select({ count: sql<number>`count(*)` })
-            .from(communityPosts)
-            .where(and(
-              eq(communityPosts.isActive, true),
-              eq(communityPosts.category, category as string)
-            ))
-        : await db.select({ count: sql<number>`count(*)` })
-            .from(communityPosts)
-            .where(eq(communityPosts.isActive, true));
+      const countResult = await db.select({ count: sql<number>`count(*)` })
+        .from(communityPosts)
+        .where(and(...conditions));
       
       res.json({ 
         posts, 
@@ -5568,7 +5556,7 @@ export async function registerRoutes(
   // Create community post (authenticated users only)
   app.post("/api/community/posts", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
     try {
-      const { category, title, content, coverImage, images } = req.body;
+      const { category, subcategory, title, content, coverImage, images } = req.body;
       
       if (!title?.trim()) {
         return res.status(400).json({ error: "Title is required" });
@@ -5581,6 +5569,7 @@ export async function registerRoutes(
       const [post] = await db.insert(communityPosts)
         .values({
           category,
+          subcategory: subcategory || null,
           title: title.trim(),
           content,
           coverImage,
