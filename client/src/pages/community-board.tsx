@@ -325,8 +325,8 @@ export default function CommunityBoard() {
           </div>
         )}
 
-        {/* Recommended Business Cards for subcategory */}
-        {category === "recommend" && selectedSubcategory !== "all" && (
+        {/* Recommended Business Cards for subcategory (cafe, massage only - restaurant uses premium data) */}
+        {category === "recommend" && selectedSubcategory !== "all" && selectedSubcategory !== "restaurant" && (
           <div className="mb-4">
             <Card className="overflow-hidden">
               <div className="px-4 py-3 flex items-center gap-3 border-b border-[#E0E0E0] dark:border-[#404244]">
@@ -409,9 +409,16 @@ export default function CommunityBoard() {
         )}
 
         {/* Restaurant Cards for recommend category */}
-        {category === "recommend" && selectedSubcategory === "all" && restaurantCategories.length > 0 && (
+        {category === "recommend" && (selectedSubcategory === "all" || selectedSubcategory === "restaurant") && restaurantCategories.length > 0 && (
           <div className="space-y-3 mb-4">
-            {restaurantCategories.map((restCat: any) => {
+            {restaurantCategories.filter((restCat: any) => {
+              // When "맛집" is selected, only show korean-restaurants
+              if (selectedSubcategory === "restaurant") {
+                return restCat.id === "korean-restaurants";
+              }
+              // When "전체" is selected, show all
+              return true;
+            }).map((restCat: any) => {
               const isExpanded = true; // Always show expanded
               const currentFilter = restaurantFilters[restCat.id] || "전체";
               const allRestaurants = restCat.restaurants || [];
