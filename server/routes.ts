@@ -3557,10 +3557,20 @@ export async function registerRoutes(
         return res.status(404).json({ error: "Business not found" });
       }
       
-      // Update user role to 'business' if not already
+      // Update user role to 'business' and tier to 'premium' 
       const user = await storage.getUser(registration.userId);
-      if (user && user.role === "general") {
-        await storage.updateUser(registration.userId, { role: "business" });
+      if (user) {
+        const updates: any = {};
+        if (user.role === "general") {
+          updates.role = "business";
+        }
+        // 사업자회원은 자동으로 프리미엄 등급 부여
+        if (user.tier !== "premium") {
+          updates.tier = "premium";
+        }
+        if (Object.keys(updates).length > 0) {
+          await storage.updateUser(registration.userId, updates);
+        }
       }
       
       res.json({ success: true, registration });
