@@ -1256,18 +1256,6 @@ export async function registerRoutes(
         lastUpdated: dateStr,
       });
       
-      // Save to history (parse the VND values to integers)
-      const usdVndNum = parseInt(usdToVnd.replace(/[,.]/g, '')) || 0;
-      const krwVndNum = parseInt(krwToVnd.replace(/[,.]/g, '')) || 0;
-      
-      if (usdVndNum > 0 && krwVndNum > 0) {
-        await db.insert(exchangeRateHistory).values({
-          shopName: existingRate.shopName,
-          usdToVnd: usdVndNum,
-          krwToVnd: krwVndNum,
-        });
-      }
-      
       res.json(updatedRate);
     } catch (error) {
       console.error("Exchange rate update error:", error);
