@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, Building, UsersRound, Wine, Compass, HelpCircle, LayoutGrid, RefreshCw } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, Building, UsersRound, Wine, Compass, HelpCircle, LayoutGrid, RefreshCw, Copy } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -129,6 +130,7 @@ interface PremiumData {
 export default function Premium() {
   const { primaryColor } = useTheme();
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
+  const { toast } = useToast();
   const isPremium = user?.tier === "premium";
   const isAdmin = user?.role === "admin" || user?.role === "subadmin";
   const canAccessPremium = isPremium || isAdmin;
@@ -138,6 +140,23 @@ export default function Premium() {
   const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
+
+  const copyToClipboard = async (title: string, content: string) => {
+    try {
+      const textToCopy = `${title}\n${content}`;
+      await navigator.clipboard.writeText(textToCopy);
+      toast({
+        title: "복사 완료",
+        description: "텍스트가 클립보드에 복사되었습니다.",
+      });
+    } catch (err) {
+      toast({
+        title: "복사 실패",
+        description: "텍스트 복사에 실패했습니다.",
+        variant: "destructive",
+      });
+    }
+  };
   const [restaurantFilters, setRestaurantFilters] = useState<Record<string, string>>({});
   const [showAllRestaurants, setShowAllRestaurants] = useState<Record<string, boolean>>({});
   const [cardCategoryFilters, setCardCategoryFilters] = useState<Record<string, string>>({});
@@ -1271,9 +1290,8 @@ export default function Premium() {
                       }
 
                       return (
-                        <button
+                        <div
                           key={idx}
-                          onClick={() => toggleItem(itemId)}
                           className={`w-full text-left px-4 py-3 ${
                             idx < category.items!.length - 1 
                               ? "border-b border-[#E0E0E0] dark:border-[#404244]" 
@@ -1281,7 +1299,10 @@ export default function Premium() {
                           }`}
                           data-testid={`item-${itemId}`}
                         >
-                          <div className="flex items-center justify-between">
+                          <div 
+                            className="flex items-center justify-between cursor-pointer"
+                            onClick={() => toggleItem(itemId)}
+                          >
                             <span className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
                               {item.title}
                             </span>
@@ -1292,11 +1313,26 @@ export default function Premium() {
                             )}
                           </div>
                           {isItemExpanded && (
-                            <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-2 whitespace-pre-line">
-                              {itemContent}
-                            </p>
+                            <div className="mt-2">
+                              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] whitespace-pre-line select-text">
+                                {itemContent}
+                              </p>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="mt-2 text-xs text-[#999999] hover:text-[#666666] border-0"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  copyToClipboard(item.title, itemContent);
+                                }}
+                                data-testid={`button-copy-${itemId}`}
+                              >
+                                <Copy className="w-3 h-3 mr-1" />
+                                복사하기
+                              </Button>
+                            </div>
                           )}
-                        </button>
+                        </div>
                       );
                     })}
                   </div>
