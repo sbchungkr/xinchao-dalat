@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, useLocation } from "wouter";
 import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign, CalendarPlus, X } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
@@ -98,18 +98,31 @@ export default function BusinessDetail() {
     enabled: !!id,
   });
 
-  const [savedItems, setSavedItems] = useState<SavedItem[]>(() => {
-    const saved = localStorage.getItem(`savedItems_${user?.id}`);
-    return saved ? JSON.parse(saved) : [];
-  });
+  // 초기화 여부를 추적하는 ref - 데이터 손실 방지
+  const initializedRef = useRef(false);
+  
+  const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
   const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
   const [selectedGalleryImage, setSelectedGalleryImage] = useState<string | null>(null);
   const [, setLocation] = useLocation();
   
   const businessStatus = useBusinessStatus(business?.businessHours || EMPTY_BUSINESS_HOURS);
 
+  // user.id가 변경되면 localStorage에서 데이터 로드
   useEffect(() => {
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
+    if (!user?.id) return;
+    const saved = localStorage.getItem(`savedItems_${user.id}`);
+    if (saved) {
+      setSavedItems(JSON.parse(saved));
+    }
+    initializedRef.current = true;
+  }, [user?.id]);
+
+  // savedItems 변경시 localStorage에 저장 (초기화 후에만)
+  useEffect(() => {
+    if (user?.id && initializedRef.current) {
+      localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
+    }
   }, [savedItems, user?.id]);
 
   const isFavorite = savedItems.some(item => item.id === id && item.type === "business");

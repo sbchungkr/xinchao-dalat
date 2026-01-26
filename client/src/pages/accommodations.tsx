@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AccommodationCard } from "@/components/accommodation-card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -20,18 +20,31 @@ interface SavedItem {
 export default function Accommodations() {
   const { toast } = useToast();
   const { user } = useAuth();
+  
+  // 초기화 여부를 추적하는 ref - 데이터 손실 방지
+  const initializedRef = useRef(false);
 
   const { data: accommodations, isLoading } = useQuery<Accommodation[]>({
     queryKey: ["/api/accommodations"],
   });
 
-  const [savedItems, setSavedItems] = useState<SavedItem[]>(() => {
-    const saved = localStorage.getItem(`savedItems_${user?.id}`);
-    return saved ? JSON.parse(saved) : [];
-  });
-
+  const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
+  
+  // user.id가 변경되면 localStorage에서 데이터 로드
   useEffect(() => {
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
+    if (!user?.id) return;
+    const saved = localStorage.getItem(`savedItems_${user.id}`);
+    if (saved) {
+      setSavedItems(JSON.parse(saved));
+    }
+    initializedRef.current = true;
+  }, [user?.id]);
+
+  // savedItems 변경시 localStorage에 저장 (초기화 후에만)
+  useEffect(() => {
+    if (user?.id && initializedRef.current) {
+      localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
+    }
   }, [savedItems, user?.id]);
 
   const handleBookmark = (id: string) => {

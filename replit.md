@@ -146,3 +146,26 @@ npm run dev
 - **payments**: user_id, status, created_at
 - **business_inquiries**: user_id, status, created_at
 - **categories**: parent_id, business_origin, level
+
+## 내 리스트 저장 시스템 (2026-01-26 수정)
+
+### 문제 원인 분석
+기존 코드에서 `savedItems` 상태가 초기화되는 문제 발견:
+1. 컴포넌트 마운트 시 `user.id`가 아직 로드되지 않아 `undefined` 상태일 때
+2. useState lazy initializer가 `savedItems_undefined` 키로 localStorage를 조회
+3. 데이터가 없으므로 빈 배열 `[]`로 초기화
+4. 이후 `user.id`가 로드되면 useEffect가 빈 배열을 localStorage에 저장
+5. 사용자의 기존 데이터가 덮어씌워짐
+
+### 해결 방법
+모든 savedItems를 사용하는 페이지에 `useRef`를 사용한 초기화 추적 패턴 적용:
+- `initializedRef.current`가 `true`일 때만 localStorage에 저장
+- user.id가 변경될 때 localStorage에서 데이터 로드 후 `initializedRef.current = true` 설정
+
+### 수정된 파일
+- `client/src/pages/my-list.tsx`
+- `client/src/pages/attractions.tsx`
+- `client/src/pages/restaurants.tsx`
+- `client/src/pages/accommodations.tsx`
+- `client/src/pages/currency.tsx`
+- `client/src/pages/business-detail.tsx`

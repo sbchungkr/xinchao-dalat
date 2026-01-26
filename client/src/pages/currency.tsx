@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar, TrendingUp, Settings, Lock, X, Calculator, Landmark, ChevronRight } from "lucide-react";
 import { useCurrency } from "@/hooks/useCurrency";
 import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
@@ -74,10 +74,20 @@ export default function Currency() {
     queryKey: ['/api/exchange-rates'],
   });
 
-  const [savedItems, setSavedItems] = useState<SavedItem[]>(() => {
-    const saved = localStorage.getItem(`savedItems_${user?.id}`);
-    return saved ? JSON.parse(saved) : [];
-  });
+  // 초기화 여부를 추적하는 ref - 데이터 손실 방지
+  const initializedRef = useRef(false);
+  
+  const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
+  
+  // user.id가 변경되면 localStorage에서 데이터 로드
+  useEffect(() => {
+    if (!user?.id) return;
+    const saved = localStorage.getItem(`savedItems_${user.id}`);
+    if (saved) {
+      setSavedItems(JSON.parse(saved));
+    }
+    initializedRef.current = true;
+  }, [user?.id]);
 
   // Chart state
   const [chartRange, setChartRange] = useState<"day" | "week" | "month">("week");
@@ -129,8 +139,11 @@ export default function Currency() {
     }
   }, [liveRates]);
 
+  // savedItems 변경시 localStorage에 저장 (초기화 후에만)
   useEffect(() => {
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
+    if (user?.id && initializedRef.current) {
+      localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
+    }
   }, [savedItems, user?.id]);
 
   // Kim Gia exchange rate history state

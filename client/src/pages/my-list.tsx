@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save, AlertTriangle, Plane, Upload, Loader2, ImageIcon, Scissors, Sparkles, Dumbbell, Home as HomeIcon, type LucideIcon } from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
@@ -297,6 +297,10 @@ export default function MyList() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading: authLoading, user } = useAuth();
   const [, setLocation] = useLocation();
+  
+  // 초기화 여부를 추적하는 ref - HMR이나 리렌더링 시 데이터 손실 방지
+  const initializedUserIdRef = useRef<string | null>(null);
+  
   const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
   const [memos, setMemos] = useState<Record<string, string>>({});
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
@@ -340,6 +344,11 @@ export default function MyList() {
 
   useEffect(() => {
     if (!user?.id) return;
+    
+    // 이미 이 사용자에 대해 초기화되었으면 건너뛰기 (HMR/리렌더링 시 데이터 손실 방지)
+    if (initializedUserIdRef.current === user.id) {
+      return;
+    }
     
     // 기존 savedItems 키에서 새로운 savedItems_${user.id} 키로 마이그레이션
     const legacySaved = localStorage.getItem("savedItems");
@@ -387,6 +396,9 @@ export default function MyList() {
     } else {
       setSavedItems([]);
     }
+    
+    // 초기화 완료 표시
+    initializedUserIdRef.current = user.id;
   }, [user?.id]);
 
   if (authLoading) {
