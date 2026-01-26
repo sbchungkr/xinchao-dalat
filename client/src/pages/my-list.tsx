@@ -948,22 +948,17 @@ export default function MyList() {
                       onClick={() => setSelectedCustomItem(item)}
                       data-testid={`custom-place-${item.id}`}
                     >
-                      <div className="relative w-full h-20">
-                        <img 
-                          src={PLACE_IMAGES[item.category || ""] || PLACE_IMAGES["default"]}
-                          alt={item.name}
-                          className="w-full h-full object-cover"
-                        />
+                      <div className="relative w-full h-20 flex items-center justify-center" style={{ backgroundColor: `${CATEGORY_CONFIG.custom.color}15` }}>
+                        <span className="text-base font-bold text-center px-2 line-clamp-2" style={{ color: CATEGORY_CONFIG.custom.color }}>
+                          {item.name || '장소'}
+                        </span>
                       </div>
                       <div className="p-2">
                         <div className="flex items-start justify-between gap-1">
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-1">
-                              <Badge variant="secondary" className="text-[9px] flex-shrink-0">맛집</Badge>
-                              <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
-                                {item.name}
-                              </h3>
-                            </div>
+                            <Badge variant="secondary" className="text-[9px] flex-shrink-0">
+                              {translateCategory(item.category)}
+                            </Badge>
                           </div>
                           <Button
                             variant="ghost"
