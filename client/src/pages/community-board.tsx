@@ -119,6 +119,9 @@ export default function CommunityBoard() {
   // Subcategory filter for recommend category (맛집, 카페, 마사지샵)
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>("all");
   
+  // SNS accordion expanded state
+  const [expandedSNS, setExpandedSNS] = useState<Record<string, boolean>>({});
+  
   // Subcategory labels for recommend
   const recommendSubcategories = [
     { id: "all", name: "전체" },
@@ -597,19 +600,24 @@ export default function CommunityBoard() {
           </div>
         )}
 
-        {/* SNS Cards for community category */}
+        {/* SNS Cards for community category - Accordion style */}
         {category === "community" && snsCategories.length > 0 && (
-          <div className="space-y-3 mb-4">
+          <div className="space-y-2 mb-4">
             {snsCategories.map((snsCat) => {
               const extractUrl = (desc: string) => {
                 if (!desc) return null;
                 const urlMatch = desc.match(/https?:\/\/[^\s]+/);
                 return urlMatch ? urlMatch[0] : null;
               };
+              const isExpanded = expandedSNS[snsCat.id] || false;
               
               return (
                 <Card key={snsCat.id} className="overflow-hidden">
-                  <div className="px-4 py-3 flex items-center gap-3 border-b border-[#E0E0E0] dark:border-[#404244]">
+                  <button
+                    onClick={() => setExpandedSNS(prev => ({ ...prev, [snsCat.id]: !prev[snsCat.id] }))}
+                    className="w-full px-4 py-3 flex items-center gap-3 hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors border-0"
+                    data-testid={`sns-accordion-${snsCat.id}`}
+                  >
                     {snsCat.linkType === "youtube" ? (
                       <div className="w-10 h-10 bg-[#FF0000] rounded-lg flex items-center justify-center">
                         <Play className="w-5 h-5 text-white fill-white" />
@@ -623,51 +631,56 @@ export default function CommunityBoard() {
                         <UsersRound className="w-5 h-5 text-[#00BCD4]" />
                       </div>
                     )}
-                    <div className="flex-1">
+                    <div className="flex-1 text-left">
                       <h3 className="font-bold text-[#1A1A1A] dark:text-white">{snsCat.title}</h3>
                       <p className="text-xs text-muted-foreground">{snsCat.items.length}개의 채널</p>
                     </div>
-                  </div>
-                  <div className="divide-y divide-[#E0E0E0] dark:divide-[#404244]">
-                    {snsCat.items.map((item, idx) => {
-                      const itemUrl = extractUrl(item.description);
-                      const descWithoutUrl = item.description.replace(/\nhttps?:\/\/[^\s]+/, '');
-                      
-                      return (
-                        <a
-                          key={idx}
-                          href={itemUrl || undefined}
-                          target={itemUrl ? "_blank" : undefined}
-                          rel={itemUrl ? "noopener noreferrer" : undefined}
-                          className="flex items-center gap-3 px-4 py-3 hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
-                          data-testid={`sns-item-${snsCat.id}-${idx}`}
-                        >
-                          {snsCat.linkType === "youtube" && (
-                            <div className="w-8 h-8 bg-[#FF0000] rounded-lg flex items-center justify-center flex-shrink-0">
-                              <Play className="w-4 h-4 text-white fill-white" />
+                    <ChevronRight 
+                      className={`w-5 h-5 text-muted-foreground transition-transform duration-200 ${isExpanded ? 'rotate-90' : ''}`} 
+                    />
+                  </button>
+                  {isExpanded && (
+                    <div className="divide-y divide-[#E0E0E0] dark:divide-[#404244] border-t border-[#E0E0E0] dark:border-[#404244]">
+                      {snsCat.items.map((item, idx) => {
+                        const itemUrl = extractUrl(item.description);
+                        const descWithoutUrl = item.description.replace(/\nhttps?:\/\/[^\s]+/, '');
+                        
+                        return (
+                          <a
+                            key={idx}
+                            href={itemUrl || undefined}
+                            target={itemUrl ? "_blank" : undefined}
+                            rel={itemUrl ? "noopener noreferrer" : undefined}
+                            className="flex items-center gap-3 px-4 py-3 hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
+                            data-testid={`sns-item-${snsCat.id}-${idx}`}
+                          >
+                            {snsCat.linkType === "youtube" && (
+                              <div className="w-8 h-8 bg-[#FF0000] rounded-lg flex items-center justify-center flex-shrink-0">
+                                <Play className="w-4 h-4 text-white fill-white" />
+                              </div>
+                            )}
+                            {snsCat.linkType === "naver" && (
+                              <img src={naverCafeIcon} alt="Naver Cafe" className="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
+                            )}
+                            {snsCat.linkType === "kakao" && (
+                              <img src={kakaoTalkIcon} alt="KakaoTalk" className="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
+                            )}
+                            <div className="flex-1 min-w-0">
+                              <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                                {item.title}
+                              </p>
+                              <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate">
+                                {descWithoutUrl.split('\n')[0]}
+                              </p>
                             </div>
-                          )}
-                          {snsCat.linkType === "naver" && (
-                            <img src={naverCafeIcon} alt="Naver Cafe" className="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
-                          )}
-                          {snsCat.linkType === "kakao" && (
-                            <img src={kakaoTalkIcon} alt="KakaoTalk" className="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
-                          )}
-                          <div className="flex-1 min-w-0">
-                            <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
-                              {item.title}
-                            </p>
-                            <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate">
-                              {descWithoutUrl.split('\n')[0]}
-                            </p>
-                          </div>
-                          {itemUrl && (
-                            <ExternalLink className="w-4 h-4 text-[#999999] flex-shrink-0" />
-                          )}
-                        </a>
-                      );
-                    })}
-                  </div>
+                            {itemUrl && (
+                              <ExternalLink className="w-4 h-4 text-[#999999] flex-shrink-0" />
+                            )}
+                          </a>
+                        );
+                      })}
+                    </div>
+                  )}
                 </Card>
               );
             })}
