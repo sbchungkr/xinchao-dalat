@@ -227,7 +227,7 @@ export async function registerRoutes(
       
       const bucket = objectStorageClient.bucket(bucketName);
       
-      // Get all business registrations with gallery images
+      // Get all business registrations with gallery images or main image
       const businesses = await db.select().from(businessRegistrations);
       
       let processed = 0;
@@ -235,59 +235,94 @@ export async function registerRoutes(
       let errors = 0;
       const details: string[] = [];
       
-      for (const biz of businesses) {
-        const galleryImages = biz.galleryImages as string[] | null;
-        if (!galleryImages || galleryImages.length === 0) continue;
+      // Helper function to generate thumbnail for a single image
+      const processImage = async (imageUrl: string) => {
+        // Only process images from object storage
+        if (!imageUrl.includes('/objects/uploads/')) {
+          return { status: 'skipped', reason: 'not object storage' };
+        }
         
-        for (const imageUrl of galleryImages) {
-          // Only process images from object storage
-          if (!imageUrl.includes('/objects/uploads/')) {
-            skipped++;
-            continue;
-          }
+        // Extract the object name from URL
+        const match = imageUrl.match(/\/objects\/(.+)$/);
+        if (!match) {
+          return { status: 'skipped', reason: 'invalid url format' };
+        }
+        
+        const objectName = match[1];
+        
+        // Handle both cases: with extension and without extension (UUID only)
+        let thumbObjectName: string;
+        const hasExtension = /\.[^.]+$/.test(objectName);
+        
+        if (hasExtension) {
+          // Has extension: image.jpg -> image_thumb.jpg
+          thumbObjectName = objectName.replace(/(\.[^.]+)$/, '_thumb$1');
+        } else {
+          // No extension (UUID only): abc123 -> abc123_thumb
+          thumbObjectName = `${objectName}_thumb`;
+        }
+        
+        const fullObjectName = prefix ? `${prefix}/${objectName}` : objectName;
+        const fullThumbObjectName = prefix ? `${prefix}/${thumbObjectName}` : thumbObjectName;
+        
+        // Check if thumbnail already exists
+        const [thumbExists] = await bucket.file(fullThumbObjectName).exists();
+        if (thumbExists) {
+          return { status: 'skipped', reason: 'thumbnail exists' };
+        }
+        
+        try {
+          // Download original image
+          const [originalBuffer] = await bucket.file(fullObjectName).download();
           
-          // Extract the object name from URL
-          const match = imageUrl.match(/\/objects\/(.+)$/);
-          if (!match) {
-            skipped++;
-            continue;
-          }
+          // Create thumbnail
+          const thumbnailBuffer = await sharp(originalBuffer)
+            .resize(200, 200, { fit: "cover" })
+            .jpeg({ quality: 75 })
+            .toBuffer();
           
-          const objectName = match[1];
-          const thumbObjectName = objectName.replace(/(\.[^.]+)$/, '_thumb$1');
+          // Save thumbnail
+          const thumbFile = bucket.file(fullThumbObjectName);
+          await thumbFile.save(thumbnailBuffer, {
+            contentType: "image/jpeg",
+            metadata: { isThumbnail: "true" },
+          });
           
-          const fullObjectName = prefix ? `${prefix}/${objectName}` : objectName;
-          const fullThumbObjectName = prefix ? `${prefix}/${thumbObjectName}` : thumbObjectName;
-          
-          // Check if thumbnail already exists
-          const [thumbExists] = await bucket.file(fullThumbObjectName).exists();
-          if (thumbExists) {
-            skipped++;
-            continue;
-          }
-          
-          try {
-            // Download original image
-            const [originalBuffer] = await bucket.file(fullObjectName).download();
-            
-            // Create thumbnail
-            const thumbnailBuffer = await sharp(originalBuffer)
-              .resize(200, 200, { fit: "cover" })
-              .jpeg({ quality: 75 })
-              .toBuffer();
-            
-            // Save thumbnail
-            const thumbFile = bucket.file(fullThumbObjectName);
-            await thumbFile.save(thumbnailBuffer, {
-              contentType: "image/jpeg",
-              metadata: { isThumbnail: "true" },
-            });
-            
+          return { status: 'success', thumbName: thumbObjectName };
+        } catch (err) {
+          return { status: 'error', error: err };
+        }
+      };
+      
+      for (const biz of businesses) {
+        // Process main image
+        if (biz.mainImage && typeof biz.mainImage === 'string') {
+          const result = await processImage(biz.mainImage);
+          if (result.status === 'success') {
             processed++;
-            details.push(`Created: ${thumbObjectName}`);
-          } catch (err) {
+            details.push(`Created: ${result.thumbName}`);
+          } else if (result.status === 'error') {
             errors++;
-            details.push(`Error: ${objectName} - ${err}`);
+            details.push(`Error: ${biz.mainImage} - ${result.error}`);
+          } else {
+            skipped++;
+          }
+        }
+        
+        // Process gallery images
+        const galleryImages = biz.galleryImages as string[] | null;
+        if (galleryImages && galleryImages.length > 0) {
+          for (const imageUrl of galleryImages) {
+            const result = await processImage(imageUrl);
+            if (result.status === 'success') {
+              processed++;
+              details.push(`Created: ${result.thumbName}`);
+            } else if (result.status === 'error') {
+              errors++;
+              details.push(`Error: ${imageUrl} - ${result.error}`);
+            } else {
+              skipped++;
+            }
           }
         }
       }

@@ -45,8 +45,17 @@ const userLocationIcon = new L.Icon({
 function getThumbnailUrl(imageUrl: string | undefined): string {
   if (!imageUrl) return "";
   if (!imageUrl.includes("/objects/uploads/")) return imageUrl;
-  // 원본 URL에서 썸네일 URL 생성 (파일명_thumb 형태)
-  return imageUrl.replace(/(\.[^.]+)$/, "_thumb$1");
+  
+  // Check if URL has a file extension
+  const hasExtension = /\.[^./]+$/.test(imageUrl);
+  
+  if (hasExtension) {
+    // Has extension: image.jpg -> image_thumb.jpg
+    return imageUrl.replace(/(\.[^.]+)$/, "_thumb$1");
+  } else {
+    // No extension (UUID only): /objects/uploads/abc123 -> /objects/uploads/abc123_thumb
+    return `${imageUrl}_thumb`;
+  }
 }
 
 // 썸네일이 없으면 원본으로 폴백하는 이미지 컴포넌트
