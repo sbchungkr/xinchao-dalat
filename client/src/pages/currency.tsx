@@ -579,16 +579,16 @@ export default function Currency() {
                 <ResponsiveContainer width="100%" height={220}>
                   <AreaChart 
                     data={transformedChartData}
-                    margin={{ top: 5, right: 10, left: 0, bottom: 5 }}
+                    margin={{ top: 5, right: 10, left: 0, bottom: 0 }}
                   >
                     <defs>
                       <linearGradient id="usdGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#FF6B35" stopOpacity={0.4}/>
-                        <stop offset="95%" stopColor="#FF6B35" stopOpacity={0.05}/>
+                        <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.3}/>
+                        <stop offset="95%" stopColor="#3B82F6" stopOpacity={0}/>
                       </linearGradient>
                       <linearGradient id="krwGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#8B5CF6" stopOpacity={0.4}/>
-                        <stop offset="95%" stopColor="#8B5CF6" stopOpacity={0.05}/>
+                        <stop offset="5%" stopColor="#10B981" stopOpacity={0.3}/>
+                        <stop offset="95%" stopColor="#10B981" stopOpacity={0}/>
                       </linearGradient>
                     </defs>
                     <XAxis 
@@ -624,28 +624,26 @@ export default function Currency() {
                     <Area 
                       type="monotone" 
                       dataKey="scaledUsdToVnd" 
-                      stroke="#FF6B35" 
-                      strokeWidth={2}
+                      stroke="#3B82F6" 
+                      fillOpacity={1}
                       fill="url(#usdGradient)"
-                      activeDot={{ r: 4, fill: '#FF6B35' }}
                     />
                     <Area 
                       type="monotone" 
                       dataKey="scaledKrwToVnd" 
-                      stroke="#8B5CF6" 
-                      strokeWidth={2}
+                      stroke="#10B981" 
+                      fillOpacity={1}
                       fill="url(#krwGradient)"
-                      activeDot={{ r: 4, fill: '#8B5CF6' }}
                     />
                   </AreaChart>
                 </ResponsiveContainer>
                 <div className="flex items-center justify-center gap-4 -mt-1">
                   <div className="flex items-center gap-1.5">
-                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#FF6B35' }} />
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#3B82F6' }} />
                     <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">100달러</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#8B5CF6' }} />
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#10B981' }} />
                     <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">5만원</span>
                   </div>
                 </div>
