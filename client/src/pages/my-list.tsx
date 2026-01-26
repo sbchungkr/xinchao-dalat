@@ -258,6 +258,45 @@ const translateCategory = (category: string | undefined): string => {
   return CATEGORY_TRANSLATIONS[category] || category;
 };
 
+// 카테고리별 배지 색상
+const CATEGORY_BADGE_COLORS: Record<string, string> = {
+  "restaurant": "#FF6B35",
+  "vn-restaurant": "#FF6B35",
+  "cafe": "#8B4513",
+  "vn-cafe": "#8B4513",
+  "massage": "#9C27B0",
+  "vn-massage": "#9C27B0",
+  "hotel": "#2196F3",
+  "vn-hotel": "#2196F3",
+  "shopping": "#E91E63",
+  "vn-shopping": "#E91E63",
+  "pharmacy": "#4CAF50",
+  "vn-pharmacy": "#4CAF50",
+  "bike-rental": "#FF9800",
+  "vn-bike-rental": "#FF9800",
+  "club": "#673AB7",
+  "vn-club": "#673AB7",
+  "bar": "#795548",
+  "vn-bar": "#795548",
+  "mart": "#00BCD4",
+  "vn-mart": "#00BCD4",
+  "barbershop": "#607D8B",
+  "vn-barbershop": "#607D8B",
+  "realestate": "#3F51B5",
+  "vn-realestate": "#3F51B5",
+  "golf": "#4CAF50",
+  "vn-golf": "#4CAF50",
+  "entertainment": "#F44336",
+  "vn-entertainment": "#F44336",
+  "sauna": "#FF5722",
+  "vn-sauna": "#FF5722",
+};
+
+const getCategoryBadgeColor = (category: string | undefined): string => {
+  if (!category) return "#6B7280";
+  return CATEGORY_BADGE_COLORS[category] || "#6B7280";
+};
+
 // 베트남업소 여부 확인 (vn- prefix로 시작하는 카테고리)
 const isVietnameseBusiness = (category: string | undefined): boolean => {
   if (!category) return false;
@@ -949,14 +988,17 @@ export default function MyList() {
                       data-testid={`custom-place-${item.id}`}
                     >
                       <div className="relative w-full h-20 flex items-center justify-center" style={{ backgroundColor: `${CATEGORY_CONFIG.custom.color}15` }}>
-                        <span className="text-base font-bold text-center px-2 line-clamp-2" style={{ color: CATEGORY_CONFIG.custom.color }}>
+                        <span className="text-lg font-bold text-center px-2 line-clamp-2" style={{ color: CATEGORY_CONFIG.custom.color }}>
                           {item.name || '장소'}
                         </span>
                       </div>
                       <div className="p-2">
                         <div className="flex items-start justify-between gap-1">
                           <div className="flex-1 min-w-0">
-                            <Badge variant="secondary" className="text-[9px] flex-shrink-0">
+                            <Badge 
+                              className="text-[9px] flex-shrink-0 text-white border-0"
+                              style={{ backgroundColor: getCategoryBadgeColor(item.category) }}
+                            >
                               {translateCategory(item.category)}
                             </Badge>
                           </div>
