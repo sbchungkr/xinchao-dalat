@@ -422,6 +422,7 @@ export default function Currency() {
               <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">$</span>
             </div>
           </div>
+          <div className="mx-2 h-px bg-[#E0E0E0] dark:bg-[#404244] mb-3" />
           <div className="flex items-center justify-between mb-3" data-testid="currency-row-krw">
             <div className="flex items-center gap-2">
               <span className="text-xl">🇰🇷</span>
@@ -442,6 +443,7 @@ export default function Currency() {
               <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">₩</span>
             </div>
           </div>
+          <div className="mx-2 h-px bg-[#E0E0E0] dark:bg-[#404244] mb-3" />
           <div className="flex items-center justify-between" data-testid="currency-row-vnd">
             <div className="flex items-center gap-2">
               <span className="text-xl">🇻🇳</span>
@@ -505,6 +507,7 @@ export default function Currency() {
                       </div>
                     </div>
                   </div>
+                  <div className="mx-1 h-px bg-[#E0E0E0] dark:bg-[#404244] mb-2" />
                   <div className="space-y-1 pl-0">
                     <div className="flex items-center justify-between gap-1">
                       <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.usdAmount || 100}달러</span>
