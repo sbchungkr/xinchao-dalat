@@ -5,7 +5,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment } from "@shared/schema";
 import { eq, asc, desc, ne, and, or, isNull, sql, like, inArray } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -1256,6 +1256,18 @@ export async function registerRoutes(
         lastUpdated: dateStr,
       });
       
+      // Save to shop-specific history
+      const usdVndNum = parseInt(usdToVnd.replace(/[,.]/g, '')) || 0;
+      const krwVndNum = parseInt(krwToVnd.replace(/[,.]/g, '')) || 0;
+      
+      if (usdVndNum > 0 && krwVndNum > 0) {
+        await db.insert(shopExchangeRateHistory).values({
+          shopName: existingRate.shopName,
+          usdToVnd: usdVndNum,
+          krwToVnd: krwVndNum,
+        });
+      }
+      
       res.json(updatedRate);
     } catch (error) {
       console.error("Exchange rate update error:", error);
@@ -1288,9 +1300,9 @@ export async function registerRoutes(
       
       const history = await db
         .select()
-        .from(exchangeRateHistory)
-        .where(eq(exchangeRateHistory.shopName, "Kim Gia 환전소"))
-        .orderBy(asc(exchangeRateHistory.recordedAt));
+        .from(shopExchangeRateHistory)
+        .where(eq(shopExchangeRateHistory.shopName, "Kim Gia 환전소"))
+        .orderBy(asc(shopExchangeRateHistory.recordedAt));
       
       // Filter by date range
       const filteredHistory = history.filter((h) => {

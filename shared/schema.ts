@@ -366,6 +366,21 @@ export const exchangeRateHistory = pgTable("exchange_rate_history", {
 
 export type ExchangeRateHistoryEntry = typeof exchangeRateHistory.$inferSelect;
 
+// Shop-specific Exchange Rate History (for individual shops like Kim Gia)
+export const shopExchangeRateHistory = pgTable("shop_exchange_rate_history", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  shopName: text("shop_name").notNull(),
+  usdToVnd: integer("usd_to_vnd").notNull(),
+  krwToVnd: integer("krw_to_vnd").notNull(),
+  recordedAt: timestamp("recorded_at").defaultNow(),
+}, (table) => ({
+  shopNameIdx: index("shop_exchange_rate_history_shop_name_idx").on(table.shopName),
+  recordedAtIdx: index("shop_exchange_rate_history_recorded_at_idx").on(table.recordedAt),
+}));
+
+export type ShopExchangeRateHistoryEntry = typeof shopExchangeRateHistory.$inferSelect;
+export type InsertShopExchangeRateHistory = typeof shopExchangeRateHistory.$inferInsert;
+
 // Business Inquiries
 export const businessInquiries = pgTable("business_inquiries", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
