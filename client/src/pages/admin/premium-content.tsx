@@ -39,8 +39,13 @@ import {
   GraduationCap,
   Wallet,
   UsersRound,
-  HelpCircle
+  HelpCircle,
+  ChevronRight,
+  Play,
+  ExternalLink
 } from "lucide-react";
+import naverCafeIcon from "@assets/image_1767018577026.png";
+import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -194,6 +199,22 @@ export default function AdminPremiumContent() {
   const [deleteTarget, setDeleteTarget] = useState<{ id: string; title: string } | null>(null);
   const [postDeleteDialogOpen, setPostDeleteDialogOpen] = useState(false);
   const [postDeleteTarget, setPostDeleteTarget] = useState<{ id: number; title: string } | null>(null);
+  
+  // SNS accordion expanded state
+  const [expandedSNS, setExpandedSNS] = useState<Record<string, boolean>>({});
+
+  // SNS categories query for community tab
+  interface SNSCategory {
+    id: string;
+    title: string;
+    linkType: string;
+    items: Array<{ title: string; description: string }>;
+  }
+  
+  const { data: snsCategories = [] } = useQuery<SNSCategory[]>({
+    queryKey: ["/api/premium/sns-categories"],
+    enabled: communityActiveTab === "community",
+  });
 
   const { data: guidesData, isLoading } = useQuery<{ guides: PremiumGuide[]; total: number }>({
     queryKey: ["/api/admin/premium-guides"],
@@ -1015,6 +1036,93 @@ export default function AdminPremiumContent() {
             새 게시글 작성
           </Button>
         </div>
+
+        {/* SNS Cards for community tab - Accordion style */}
+        {communityActiveTab === "community" && snsCategories.length > 0 && (
+          <div className="space-y-2 mb-4">
+            {snsCategories.map((snsCat) => {
+              const extractUrl = (desc: string) => {
+                if (!desc) return null;
+                const urlMatch = desc.match(/https?:\/\/[^\s]+/);
+                return urlMatch ? urlMatch[0] : null;
+              };
+              const isExpanded = expandedSNS[snsCat.id] || false;
+              
+              return (
+                <Card key={snsCat.id} className="overflow-hidden">
+                  <button
+                    onClick={() => setExpandedSNS(prev => ({ ...prev, [snsCat.id]: !prev[snsCat.id] }))}
+                    className="w-full px-4 py-3 flex items-center gap-3 hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors border-0"
+                    data-testid={`admin-sns-accordion-${snsCat.id}`}
+                  >
+                    {snsCat.linkType === "youtube" ? (
+                      <div className="w-10 h-10 bg-[#FF0000] rounded-lg flex items-center justify-center">
+                        <Play className="w-5 h-5 text-white fill-white" />
+                      </div>
+                    ) : snsCat.linkType === "naver" ? (
+                      <img src={naverCafeIcon} alt="Naver Cafe" className="w-10 h-10 rounded-lg object-cover" />
+                    ) : snsCat.linkType === "kakao" ? (
+                      <img src={kakaoTalkIcon} alt="KakaoTalk" className="w-10 h-10 rounded-lg object-cover" />
+                    ) : (
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-[#00BCD4]/10">
+                        <UsersRound className="w-5 h-5 text-[#00BCD4]" />
+                      </div>
+                    )}
+                    <div className="flex-1 text-left">
+                      <h3 className="font-bold text-[#1A1A1A] dark:text-white">{snsCat.title}</h3>
+                      <p className="text-xs text-muted-foreground">{snsCat.items.length}개의 채널</p>
+                    </div>
+                    <ChevronRight 
+                      className={`w-5 h-5 text-muted-foreground transition-transform duration-200 ${isExpanded ? 'rotate-90' : ''}`} 
+                    />
+                  </button>
+                  {isExpanded && (
+                    <div className="divide-y divide-[#E0E0E0] dark:divide-[#404244] border-t border-[#E0E0E0] dark:border-[#404244]">
+                      {snsCat.items.map((item, idx) => {
+                        const itemUrl = extractUrl(item.description);
+                        const descWithoutUrl = item.description.replace(/\nhttps?:\/\/[^\s]+/, '');
+                        
+                        return (
+                          <a
+                            key={idx}
+                            href={itemUrl || undefined}
+                            target={itemUrl ? "_blank" : undefined}
+                            rel={itemUrl ? "noopener noreferrer" : undefined}
+                            className="flex items-center gap-3 px-4 py-3 hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
+                            data-testid={`admin-sns-item-${snsCat.id}-${idx}`}
+                          >
+                            {snsCat.linkType === "youtube" && (
+                              <div className="w-8 h-8 bg-[#FF0000] rounded-lg flex items-center justify-center flex-shrink-0">
+                                <Play className="w-4 h-4 text-white fill-white" />
+                              </div>
+                            )}
+                            {snsCat.linkType === "naver" && (
+                              <img src={naverCafeIcon} alt="Naver Cafe" className="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
+                            )}
+                            {snsCat.linkType === "kakao" && (
+                              <img src={kakaoTalkIcon} alt="KakaoTalk" className="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
+                            )}
+                            <div className="flex-1 min-w-0">
+                              <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                                {item.title}
+                              </p>
+                              <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate">
+                                {descWithoutUrl.split('\n')[0]}
+                              </p>
+                            </div>
+                            {itemUrl && (
+                              <ExternalLink className="w-4 h-4 text-[#999999] flex-shrink-0" />
+                            )}
+                          </a>
+                        );
+                      })}
+                    </div>
+                  )}
+                </Card>
+              );
+            })}
+          </div>
+        )}
 
         <Card className="overflow-hidden">
             <div className="overflow-x-auto">
