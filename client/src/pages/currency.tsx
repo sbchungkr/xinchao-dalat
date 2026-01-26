@@ -48,6 +48,12 @@ const EXCHANGE_BUSINESS_IDS: Record<string, string> = {
   "2": "kim-yen-exchange",
 };
 
+// Shop-specific passwords
+const SHOP_PASSWORDS: Record<string, string> = {
+  "kim-gia": "1111",
+  "kim-yen": "2222",
+};
+
 export default function Currency() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
@@ -90,6 +96,7 @@ export default function Currency() {
   const [showAdminModal, setShowAdminModal] = useState(false);
   const [adminPassword, setAdminPassword] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authenticatedShopId, setAuthenticatedShopId] = useState<string | null>(null);
   const [editingRates, setEditingRates] = useState<Record<string, { usdToVnd: string; krwToVnd: string }>>({});
 
   // Update mutation
@@ -205,9 +212,18 @@ export default function Currency() {
   const transformedChartData = processChartData();
 
   const handlePasswordSubmit = () => {
-    // Simple password check
-    if (adminPassword === "9595") {
+    // Check shop-specific passwords
+    let matchedShop: string | null = null;
+    for (const [shopId, password] of Object.entries(SHOP_PASSWORDS)) {
+      if (adminPassword === password) {
+        matchedShop = shopId;
+        break;
+      }
+    }
+    
+    if (matchedShop) {
       setIsAuthenticated(true);
+      setAuthenticatedShopId(matchedShop);
     } else {
       toast({ title: "비밀번호가 틀렸습니다", variant: "destructive" });
     }
@@ -899,6 +915,7 @@ export default function Currency() {
                 onClick={() => {
                   setShowAdminModal(false);
                   setIsAuthenticated(false);
+                  setAuthenticatedShopId(null);
                   setAdminPassword("");
                 }}
                 className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F0F0F0] dark:hover:bg-[#404244] transition-colors"
@@ -935,7 +952,11 @@ export default function Currency() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {liveRates.filter(r => r.shopName.includes("Kim Gia") || r.shopName.includes("Kim Yen")).map((rate) => (
+                  {liveRates.filter(r => {
+                    if (authenticatedShopId === "kim-gia") return r.shopName.includes("Kim Gia");
+                    if (authenticatedShopId === "kim-yen") return r.shopName.includes("Kim Yen");
+                    return false;
+                  }).map((rate) => (
                     <div key={rate.id} className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
                       <div className="flex items-center gap-2 mb-3">
                         <Store className="w-4 h-4" style={{ color: primaryColor }} />
