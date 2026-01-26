@@ -1225,9 +1225,15 @@ export async function registerRoutes(
     try {
       const { password, shopId, usdToVnd, krwToVnd } = req.body;
       
-      // Simple password check (in production, use proper auth)
-      const adminPassword = process.env.EXCHANGE_ADMIN_PASSWORD || "9595";
-      if (password !== adminPassword) {
+      // Shop-specific password check
+      const shopPasswords: Record<string, string> = {
+        "kim-gia": "1111",
+        "kim-yen": "2222",
+      };
+      
+      // Validate password matches the shop
+      const expectedPassword = shopPasswords[shopId];
+      if (!expectedPassword || password !== expectedPassword) {
         return res.status(401).json({ error: "Invalid password" });
       }
       
