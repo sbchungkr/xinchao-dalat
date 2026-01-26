@@ -1313,23 +1313,13 @@ export default function Premium() {
                             )}
                           </div>
                           {isItemExpanded && (
-                            <div className="mt-2">
-                              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] whitespace-pre-line select-text">
+                            <div 
+                              className="mt-2 select-text cursor-text"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] whitespace-pre-line">
                                 {itemContent}
                               </p>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="mt-2 text-xs text-[#999999] hover:text-[#666666] border-0"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  copyToClipboard(item.title, itemContent);
-                                }}
-                                data-testid={`button-copy-${itemId}`}
-                              >
-                                <Copy className="w-3 h-3 mr-1" />
-                                복사하기
-                              </Button>
                             </div>
                           )}
                         </div>
