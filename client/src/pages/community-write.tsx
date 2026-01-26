@@ -115,7 +115,8 @@ export default function CommunityWrite() {
 
   // 콘텐츠에서 첫 번째 이미지를 추출하는 함수
   const extractFirstImage = (htmlContent: string): string | undefined => {
-    const imgMatch = htmlContent.match(/<img[^>]+src="([^"]+)"/);
+    // 큰따옴표와 작은따옴표 모두 처리
+    const imgMatch = htmlContent.match(/<img[^>]+src=["']([^"']+)["']/);
     return imgMatch ? imgMatch[1] : undefined;
   };
 

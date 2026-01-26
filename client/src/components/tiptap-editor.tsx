@@ -6,7 +6,7 @@ import { Color } from '@tiptap/extension-color';
 import TextAlign from '@tiptap/extension-text-align';
 import Image from '@tiptap/extension-image';
 import FontFamily from '@tiptap/extension-font-family';
-import { useEffect, useCallback, useRef } from 'react';
+import { useEffect, useCallback, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Bold,
@@ -40,7 +40,6 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
-import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 // Custom FontSize extension
@@ -118,10 +117,16 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
   const [imageUrl, setImageUrl] = useState('');
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [, forceUpdate] = useState({});
+  const isInitialized = useRef(false);
   
   const editor = useEditor({
     extensions: [
-      StarterKit,
+      StarterKit.configure({
+        hardBreak: {
+          keepMarks: true,
+        },
+      }),
       Underline,
       TextStyle,
       Color,
@@ -131,20 +136,38 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
         types: ['heading', 'paragraph'],
       }),
       Image.configure({
-        inline: true,
+        inline: false,
         allowBase64: true,
+        HTMLAttributes: {
+          class: 'editor-image',
+        },
       }),
     ],
     content: content,
     onUpdate: ({ editor }) => {
       onChange(editor.getHTML());
     },
+    onSelectionUpdate: () => {
+      forceUpdate({});
+    },
+    onTransaction: () => {
+      forceUpdate({});
+    },
     editorProps: {
       attributes: {
-        class: 'prose prose-sm dark:prose-invert max-w-none min-h-[200px] p-3 focus:outline-none [&>p]:my-1 [&>ul]:my-1 [&>ol]:my-1 text-[14px]',
+        class: 'prose prose-sm dark:prose-invert max-w-none min-h-[200px] p-3 focus:outline-none [&>p]:my-1 [&>ul]:my-1 [&>ol]:my-1 text-[18px]',
+        style: 'font-family: "Noto Sans KR", sans-serif; font-size: 18px;',
       },
     },
   });
+
+  useEffect(() => {
+    if (editor && !isInitialized.current && !content) {
+      editor.chain().focus().setFontFamily('Noto Sans KR').run();
+      (editor.commands as any).setFontSize('18px');
+      isInitialized.current = true;
+    }
+  }, [editor, content]);
 
   useEffect(() => {
     if (editor && content !== editor.getHTML()) {
@@ -484,6 +507,8 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
         .ProseMirror {
           min-height: 200px;
           padding: 0.75rem;
+          font-family: 'Noto Sans KR', sans-serif;
+          font-size: 18px;
         }
         .ProseMirror:focus {
           outline: none;
@@ -495,11 +520,26 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
           height: 0;
           pointer-events: none;
         }
-        .ProseMirror img {
+        .ProseMirror p {
+          margin: 0.5em 0;
+          min-height: 1.5em;
+        }
+        .ProseMirror br {
+          display: block;
+          content: "";
+        }
+        .ProseMirror img,
+        .ProseMirror img.editor-image {
           max-width: 100%;
           height: auto;
           border-radius: 0.375rem;
           margin: 0.5rem 0;
+          display: block;
+          cursor: pointer;
+        }
+        .ProseMirror img.ProseMirror-selectednode {
+          outline: 2px solid #3b82f6;
+          outline-offset: 2px;
         }
         .ProseMirror h1 {
           font-size: 1.5rem;

@@ -318,7 +318,8 @@ export default function CommunityPostDetail() {
 
             {post.content && (
             <div 
-              className="prose prose-sm dark:prose-invert max-w-none [&>p]:my-1 [&>ul]:my-1 [&>ol]:my-1 text-[14px]"
+              className="prose prose-sm dark:prose-invert max-w-none text-[18px]"
+              style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
               dangerouslySetInnerHTML={{ 
                 __html: post.content
                   .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
@@ -327,6 +328,11 @@ export default function CommunityPostDetail() {
               }}
             />
           )}
+          <style>{`
+            .prose p { margin: 0.5em 0; min-height: 1.5em; }
+            .prose br { display: block; content: ""; }
+            .prose img { max-width: 100%; height: auto; border-radius: 0.375rem; margin: 0.5rem 0; }
+          `}</style>
 
           {post.images && post.images.length > 0 && (
               <div className="grid grid-cols-2 md:grid-cols-3 gap-2 mt-4">
