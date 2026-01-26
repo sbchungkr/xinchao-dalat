@@ -52,6 +52,14 @@ export default function CommunityWrite() {
 
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>("");
+  
+  // Subcategory labels for recommend category
+  const recommendSubcategories = [
+    { id: "restaurant", name: "맛집" },
+    { id: "cafe", name: "카페" },
+    { id: "massage", name: "마사지샵" },
+  ];
 
   const { data: existingPost } = useQuery<CommunityPost>({
     queryKey: ["/api/community/posts", postId],
@@ -71,7 +79,7 @@ export default function CommunityWrite() {
   }, [existingPost]);
 
   const createMutation = useMutation({
-    mutationFn: async (data: { category: string; title: string; content: string; coverImage?: string }) => {
+    mutationFn: async (data: { category: string; subcategory?: string; title: string; content: string; coverImage?: string }) => {
       const res = await apiRequest("POST", "/api/community/posts", data);
       if (!res.ok) throw new Error("Failed to create");
       return res.json();
@@ -122,6 +130,7 @@ export default function CommunityWrite() {
 
     const data = {
       category: category || "free",
+      subcategory: category === "recommend" ? selectedSubcategory || undefined : undefined,
       title: title.trim(),
       content,
       coverImage: firstImage,
@@ -173,6 +182,36 @@ export default function CommunityWrite() {
                 data-testid="input-post-title"
               />
             </div>
+
+            {/* Subcategory selection for recommend category */}
+            {category === "recommend" && !isEditMode && (
+              <div className="space-y-2">
+                <Label className="flex items-center gap-1">
+                  <MessageSquare className="w-4 h-4" />
+                  카테고리
+                </Label>
+                <div className="flex flex-wrap gap-2">
+                  {recommendSubcategories.map((subcat) => {
+                    const isSelected = selectedSubcategory === subcat.id;
+                    return (
+                      <button
+                        key={subcat.id}
+                        type="button"
+                        onClick={() => setSelectedSubcategory(subcat.id)}
+                        className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors border-0 ${
+                          isSelected 
+                            ? "bg-[#00BCD4] text-white" 
+                            : "bg-[#F5F5F5] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
+                        }`}
+                        data-testid={`button-subcategory-${subcat.id}`}
+                      >
+                        {subcat.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             <div className="space-y-2">
               <Label className="flex items-center gap-1">
