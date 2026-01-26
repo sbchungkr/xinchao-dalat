@@ -110,6 +110,7 @@ export default function CommunityBoard() {
     { id: "restaurant", name: "맛집" },
     { id: "cafe", name: "카페" },
     { id: "massage", name: "마사지샵" },
+    { id: "barbershop", name: "이발관" },
   ];
   
   // Infinite scroll ref
@@ -409,12 +410,16 @@ export default function CommunityBoard() {
         )}
 
         {/* Restaurant Cards for recommend category */}
-        {category === "recommend" && (selectedSubcategory === "all" || selectedSubcategory === "restaurant") && restaurantCategories.length > 0 && (
+        {category === "recommend" && (selectedSubcategory === "all" || selectedSubcategory === "restaurant" || selectedSubcategory === "barbershop") && restaurantCategories.length > 0 && (
           <div className="space-y-3 mb-4">
             {restaurantCategories.filter((restCat: any) => {
               // When "맛집" is selected, only show korean-restaurants
               if (selectedSubcategory === "restaurant") {
                 return restCat.id === "korean-restaurants";
+              }
+              // When "이발관" is selected, only show barbershops
+              if (selectedSubcategory === "barbershop") {
+                return restCat.id === "barbershops";
               }
               // When "전체" is selected, show all
               return true;
