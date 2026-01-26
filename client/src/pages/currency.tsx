@@ -566,7 +566,7 @@ export default function Currency() {
               ))}
             </div>
           </div>
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-2 shadow-sm">
             {kimGiaHistoryLoading ? (
               <div className="h-[300px] flex items-center justify-center">
                 <div className="w-6 h-6 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
