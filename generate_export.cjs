@@ -23,7 +23,13 @@ async function main() {
     
     for (const post of batchPosts) {
       const escapeStr = (s) => s ? s.replace(/'/g, "''") : '';
-      const imagesStr = Array.isArray(post.images) ? JSON.stringify(post.images) : (post.images || '{}');
+      
+      // Convert images array to proper PostgreSQL array format
+      let imagesArray = 'ARRAY[]::text[]';
+      if (post.images && Array.isArray(post.images) && post.images.length > 0) {
+        const escaped = post.images.map(img => "'" + escapeStr(img) + "'").join(', ');
+        imagesArray = 'ARRAY[' + escaped + ']::text[]';
+      }
       
       sql += 'INSERT INTO community_posts (id, category, title, content, cover_image, images, author_id, author_name, is_pinned, is_active, view_count, created_at, updated_at)\n';
       sql += 'VALUES (\n';
@@ -32,7 +38,7 @@ async function main() {
       sql += "  '" + escapeStr(post.title) + "',\n";
       sql += "  '" + escapeStr(post.content) + "',\n";
       sql += "  '" + escapeStr(post.cover_image || '') + "',\n";
-      sql += "  '" + escapeStr(imagesStr) + "',\n";
+      sql += '  ' + imagesArray + ',\n';
       sql += "  '" + escapeStr(post.author_id) + "',\n";
       sql += "  '" + escapeStr(post.author_name) + "',\n";
       sql += '  ' + post.is_pinned + ',\n';
