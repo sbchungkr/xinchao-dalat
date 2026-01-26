@@ -251,11 +251,11 @@ export default function Premium() {
     sports: "스포츠/취미",
     health: "병원/건강",
     learning: "어학/학습",
-    festival: "축제/이벤트",
+    community: "SNS",
     finance: "금융/보험",
     legal: "법률/행정",
     realestate: "부동산",
-    community: "SNS",
+    festival: "축제/이벤트",
     nightlife: "유흥정보",
     qna: "묻고답하기",
   };
