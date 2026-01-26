@@ -936,7 +936,7 @@ export default function MyList() {
                       onClick={() => setSelectedCustomItem(item)}
                       data-testid={`custom-place-${item.id}`}
                     >
-                      <div className="aspect-[4/3] overflow-hidden">
+                      <div className="relative w-full h-20">
                         <img 
                           src={PLACE_IMAGES[item.category || ""] || PLACE_IMAGES["default"]}
                           alt={item.name}
@@ -944,10 +944,28 @@ export default function MyList() {
                         />
                       </div>
                       <div className="p-2">
-                        <h3 className="font-medium text-base text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
-                          {item.name}
-                        </h3>
-                        <p className="text-xs text-[#999999] truncate">{translateCategory(item.category)}</p>
+                        <div className="flex items-start justify-between gap-1">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-1">
+                              <Badge variant="secondary" className="text-[9px] flex-shrink-0">맛집</Badge>
+                              <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                                {item.name}
+                              </h3>
+                            </div>
+                          </div>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-6 w-6 text-[#999999] hover:text-[#F44336] flex-shrink-0"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              removeItem(item.id, item.type);
+                            }}
+                            data-testid={`button-remove-custom-${item.id}`}
+                          >
+                            <Trash2 className="w-3 h-3" />
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   ))}
