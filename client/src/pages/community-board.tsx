@@ -644,6 +644,10 @@ export default function CommunityBoard() {
                       {snsCat.items.map((item, idx) => {
                         const itemUrl = extractUrl(item.description);
                         const descWithoutUrl = item.description.replace(/\nhttps?:\/\/[^\s]+/, '');
+                        const descLines = descWithoutUrl.split('\n');
+                        const subscriberLine = descLines[0] || '';
+                        const subscriberCount = subscriberLine.replace(/^구독자\s*/, '');
+                        const subtitle = descLines[1] || '';
                         
                         return (
                           <a
@@ -666,11 +670,18 @@ export default function CommunityBoard() {
                               <img src={kakaoTalkIcon} alt="KakaoTalk" className="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
                             )}
                             <div className="flex-1 min-w-0">
-                              <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
-                                {item.title}
-                              </p>
+                              <div className="flex items-center gap-2">
+                                <p className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                                  {item.title}
+                                </p>
+                                {snsCat.linkType === "youtube" && subscriberCount && (
+                                  <span className="px-2 py-0.5 text-xs font-medium bg-pink-100 text-pink-600 dark:bg-pink-900/30 dark:text-pink-400 rounded-full whitespace-nowrap">
+                                    {subscriberCount}
+                                  </span>
+                                )}
+                              </div>
                               <p className="text-xs text-[#666666] dark:text-[#BBBBBB] truncate">
-                                {descWithoutUrl.split('\n')[0]}
+                                {snsCat.linkType === "youtube" ? subtitle : descLines[0]}
                               </p>
                             </div>
                             {itemUrl && (
