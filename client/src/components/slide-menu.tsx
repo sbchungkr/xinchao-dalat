@@ -214,7 +214,7 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                       >
                         <div className="flex items-center gap-3">
                           <CalendarDays className="w-5 h-5 text-[#1E3A5F]" />
-                          <span className="font-medium text-[#1E3A5F]">예약 관리</span>
+                          <span className="font-medium text-[#1E3A5F]">내 업소 예약관리</span>
                         </div>
                         <ChevronRight className="w-5 h-5 text-[#1E3A5F]" />
                       </button>
