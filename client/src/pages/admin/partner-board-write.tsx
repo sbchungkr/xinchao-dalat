@@ -9,7 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import AdminLayout from "./admin-layout";
-import TiptapEditor from "@/components/tiptap-editor";
+import { TipTapEditor } from "@/components/tiptap-editor";
 
 interface PartnerBoardPost {
   id: string;
@@ -146,7 +146,7 @@ export default function PartnerBoardWrite() {
 
             <div>
               <label className="text-sm font-medium mb-2 block">내용</label>
-              <TiptapEditor
+              <TipTapEditor
                 content={content}
                 onChange={setContent}
                 placeholder="공지 내용을 입력하세요..."
