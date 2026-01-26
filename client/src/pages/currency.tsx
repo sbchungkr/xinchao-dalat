@@ -574,10 +574,20 @@ export default function Currency() {
             ) : transformedChartData.length > 0 ? (
               <div>
                 <ResponsiveContainer width="100%" height={220}>
-                  <LineChart 
+                  <AreaChart 
                     data={transformedChartData}
                     margin={{ top: 5, right: 10, left: 0, bottom: 5 }}
                   >
+                    <defs>
+                      <linearGradient id="usdGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#4CAF50" stopOpacity={0.4}/>
+                        <stop offset="95%" stopColor="#4CAF50" stopOpacity={0.05}/>
+                      </linearGradient>
+                      <linearGradient id="krwGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#2196F3" stopOpacity={0.4}/>
+                        <stop offset="95%" stopColor="#2196F3" stopOpacity={0.05}/>
+                      </linearGradient>
+                    </defs>
                     <XAxis 
                       dataKey="displayDate" 
                       tick={{ fontSize: 10, fill: '#666' }}
@@ -608,23 +618,23 @@ export default function Currency() {
                       }}
                       labelFormatter={(label) => label}
                     />
-                    <Line 
+                    <Area 
                       type="monotone" 
                       dataKey="scaledUsdToVnd" 
                       stroke="#4CAF50" 
                       strokeWidth={2}
-                      dot={true}
+                      fill="url(#usdGradient)"
                       activeDot={{ r: 4, fill: '#4CAF50' }}
                     />
-                    <Line 
+                    <Area 
                       type="monotone" 
                       dataKey="scaledKrwToVnd" 
                       stroke="#2196F3" 
                       strokeWidth={2}
-                      dot={true}
+                      fill="url(#krwGradient)"
                       activeDot={{ r: 4, fill: '#2196F3' }}
                     />
-                  </LineChart>
+                  </AreaChart>
                 </ResponsiveContainer>
                 <div className="flex items-center justify-center gap-4 -mt-1">
                   <div className="flex items-center gap-1.5">
