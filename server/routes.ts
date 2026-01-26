@@ -1270,6 +1270,7 @@ export async function registerRoutes(
       
       res.json(updatedRate);
     } catch (error) {
+      console.error("Exchange rate update error:", error);
       res.status(500).json({ error: "Failed to update exchange rate" });
     }
   });
