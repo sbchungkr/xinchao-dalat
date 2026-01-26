@@ -258,10 +258,10 @@ export default function Currency() {
 
       <div className="px-4 py-4 max-w-4xl mx-auto">
         <div 
-          className="rounded-[20px] p-5 mb-5 bg-white dark:bg-[#1A1A1A] shadow-sm"
+          className="rounded-[20px] p-3 mb-5 bg-white dark:bg-[#1A1A1A] shadow-sm"
           data-testid="rate-header-card"
         >
-          <div className="flex justify-between items-center mb-4">
+          <div className="flex justify-between items-center mb-3">
             <div style={{ width: 32 }} />
             <span className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] text-center flex-1">실시간 환율</span>
             <button
