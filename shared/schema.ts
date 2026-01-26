@@ -885,6 +885,7 @@ export type CommunityCategory = typeof communityCategories[number];
 export const communityPosts = pgTable("community_posts", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   category: text("category").notNull().default("free"),
+  subcategory: text("subcategory"), // 추천업소 하위 카테고리 (restaurant, cafe, massage)
   title: text("title").notNull(),
   content: text("content"),
   coverImage: text("cover_image"),
@@ -898,6 +899,7 @@ export const communityPosts = pgTable("community_posts", {
   updatedAt: timestamp("updated_at").defaultNow(),
 }, (table) => ({
   categoryIdx: index("community_posts_category_idx").on(table.category),
+  subcategoryIdx: index("community_posts_subcategory_idx").on(table.subcategory),
   authorIdIdx: index("community_posts_author_id_idx").on(table.authorId),
   isPinnedIdx: index("community_posts_is_pinned_idx").on(table.isPinned),
   isActiveIdx: index("community_posts_is_active_idx").on(table.isActive),
