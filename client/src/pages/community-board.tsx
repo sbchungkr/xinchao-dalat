@@ -211,6 +211,29 @@ export default function CommunityBoard() {
     return cat;
   }) || [];
 
+  // Fetch recommended businesses when subcategory is selected
+  interface RecommendBusiness {
+    id: string;
+    name: string;
+    categoryId: string;
+    subcategoryId: string | null;
+    description: string | null;
+    mainImage: string | null;
+    address: string | null;
+    phone: string | null;
+    businessOrigin: string | null;
+  }
+  
+  const { data: recommendBusinesses = [], isLoading: isLoadingBusinesses } = useQuery<RecommendBusiness[]>({
+    queryKey: ["/api/community/recommend/businesses", selectedSubcategory],
+    queryFn: async () => {
+      const res = await fetch(`/api/community/recommend/businesses?subcategory=${selectedSubcategory}`);
+      if (!res.ok) return [];
+      return res.json();
+    },
+    enabled: category === "recommend" && selectedSubcategory !== "all",
+  });
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const year = date.getFullYear();
@@ -302,8 +325,91 @@ export default function CommunityBoard() {
           </div>
         )}
 
+        {/* Recommended Business Cards for subcategory */}
+        {category === "recommend" && selectedSubcategory !== "all" && (
+          <div className="mb-4">
+            <Card className="overflow-hidden">
+              <div className="px-4 py-3 flex items-center gap-3 border-b border-[#E0E0E0] dark:border-[#404244]">
+                <div 
+                  className="w-10 h-10 rounded-lg flex items-center justify-center"
+                  style={{ backgroundColor: `${primaryColor}15` }}
+                >
+                  {selectedSubcategory === "restaurant" && <Utensils className="w-5 h-5" style={{ color: primaryColor }} />}
+                  {selectedSubcategory === "cafe" && <Store className="w-5 h-5" style={{ color: primaryColor }} />}
+                  {selectedSubcategory === "massage" && <HeartPulse className="w-5 h-5" style={{ color: primaryColor }} />}
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-bold text-[#1A1A1A] dark:text-white">
+                    {selectedSubcategory === "restaurant" && "다낭 한식 맛집리스트"}
+                    {selectedSubcategory === "cafe" && "다낭 카페리스트"}
+                    {selectedSubcategory === "massage" && "다낭 마사지샵리스트"}
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    {recommendBusinesses.length}개의 업소
+                  </p>
+                </div>
+              </div>
+              
+              {isLoadingBusinesses ? (
+                <div className="flex items-center justify-center py-8">
+                  <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+                </div>
+              ) : recommendBusinesses.length === 0 ? (
+                <div className="p-4 text-center text-muted-foreground text-sm">
+                  등록된 업소가 없습니다
+                </div>
+              ) : (
+                <div className="divide-y divide-[#E0E0E0] dark:divide-[#404244]">
+                  {recommendBusinesses.map((business) => (
+                    <Link 
+                      key={business.id} 
+                      href={`/places/${business.id}`}
+                      className="flex items-center gap-3 px-4 py-3 hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
+                      data-testid={`business-card-${business.id}`}
+                    >
+                      <div className="w-14 h-14 rounded-lg overflow-hidden flex-shrink-0 bg-[#E0E0E0] dark:bg-[#404244]">
+                        {business.mainImage ? (
+                          <img 
+                            src={business.mainImage} 
+                            alt={business.name} 
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center">
+                            <Store className="w-6 h-6 text-muted-foreground" />
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-medium text-[#1A1A1A] dark:text-white truncate">
+                          {business.name}
+                        </h4>
+                        {business.address && (
+                          <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5 truncate">
+                            <MapPin className="w-3 h-3 flex-shrink-0" />
+                            {business.address}
+                          </p>
+                        )}
+                        {business.businessOrigin && (
+                          <Badge 
+                            variant="secondary" 
+                            className="mt-1 text-[10px] px-1.5 py-0"
+                          >
+                            {business.businessOrigin === "korean" ? "한인업소" : "베트남업소"}
+                          </Badge>
+                        )}
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </Card>
+          </div>
+        )}
+
         {/* Restaurant Cards for recommend category */}
-        {category === "recommend" && restaurantCategories.length > 0 && (
+        {category === "recommend" && selectedSubcategory === "all" && restaurantCategories.length > 0 && (
           <div className="space-y-3 mb-4">
             {restaurantCategories.map((restCat: any) => {
               const isExpanded = true; // Always show expanded
