@@ -258,16 +258,30 @@ const translateCategory = (category: string | undefined): string => {
   return CATEGORY_TRANSLATIONS[category] || category;
 };
 
-// 카테고리별 배지 색상
+// 카테고리별 배지 색상 (한국어 + 영어 키 모두 지원)
 const CATEGORY_BADGE_COLORS: Record<string, string> = {
+  // 한국어 카테고리 (CUSTOM_CATEGORIES에서 사용)
+  "맛집": "#FF6B35",
+  "카페": "#8B4513",
+  "관광지": "#2196F3",
+  "숙소": "#3F51B5",
+  "쇼핑": "#E91E63",
+  "마사지": "#9C27B0",
+  "약국": "#4CAF50",
+  "바이크렌탈": "#FF9800",
+  "클럽": "#673AB7",
+  "주점": "#795548",
+  "마트": "#00BCD4",
+  "기타": "#6B7280",
+  // 영어 카테고리 (DB 비즈니스에서 사용)
   "restaurant": "#FF6B35",
   "vn-restaurant": "#FF6B35",
   "cafe": "#8B4513",
   "vn-cafe": "#8B4513",
   "massage": "#9C27B0",
   "vn-massage": "#9C27B0",
-  "hotel": "#2196F3",
-  "vn-hotel": "#2196F3",
+  "hotel": "#3F51B5",
+  "vn-hotel": "#3F51B5",
   "shopping": "#E91E63",
   "vn-shopping": "#E91E63",
   "pharmacy": "#4CAF50",
