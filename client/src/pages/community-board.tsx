@@ -14,7 +14,7 @@ import {
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
   Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
   Wallet, Scale, Building, UsersRound, Wine, ChevronLeft, ChevronRight,
-  HelpCircle, Utensils, Scissors, MapPin, Loader2, Play, ExternalLink
+  HelpCircle, Utensils, Scissors, MapPin, Loader2, Play, ExternalLink, Shield
 } from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
@@ -93,6 +93,7 @@ interface CommunityPost {
   content?: string;
   coverImage?: string;
   authorName: string;
+  authorRole?: string;
   isPinned: boolean;
   viewCount: number;
   createdAt: string;
@@ -751,7 +752,16 @@ export default function CommunityBoard() {
                           </h3>
                         </div>
                         <div className="flex items-center justify-between text-xs text-muted-foreground">
-                          <span>{getDisplayAuthorName(post)} {formatDate(post.createdAt)}</span>
+                          <span className="flex items-center gap-1">
+                            {(post.authorRole === 'admin' || post.authorRole === 'sub_admin') && (
+                              <Badge className="text-xs px-1 py-0 bg-red-500/10 text-red-600 dark:text-red-400 border-0">
+                                <Shield className="w-3 h-3 mr-0.5" />
+                                관리자
+                              </Badge>
+                            )}
+                            {post.authorRole !== 'admin' && post.authorRole !== 'sub_admin' && getDisplayAuthorName(post)}
+                            {' '}{formatDate(post.createdAt)}
+                          </span>
                           <span>조회 {post.viewCount} 댓글 {commentCounts[post.id] || 0}</span>
                         </div>
                       </div>

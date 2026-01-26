@@ -14,7 +14,7 @@ import {
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
   Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
   Wallet, Scale, Building, UsersRound, Wine,
-  Reply, Send, CornerDownRight, Loader2
+  Reply, Send, CornerDownRight, Loader2, Shield
 } from "lucide-react";
 
 const communityLabels: Record<string, string> = {
@@ -61,6 +61,7 @@ interface CommunityPost {
   images?: string[];
   authorId: string;
   authorName: string;
+  authorRole?: string;
   isPinned: boolean;
   viewCount: number;
   createdAt: string;
@@ -289,7 +290,16 @@ export default function CommunityPostDetail() {
           </div>
 
           <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
-            <span>{getDisplayAuthorName((post as any).authorRole, post.authorName)} {formatDate(post.createdAt)}</span>
+            <span className="flex items-center gap-1">
+              {(post.authorRole === 'admin' || post.authorRole === 'sub_admin') && (
+                <Badge className="text-xs px-1 py-0 bg-red-500/10 text-red-600 dark:text-red-400 border-0">
+                  <Shield className="w-3 h-3 mr-0.5" />
+                  관리자
+                </Badge>
+              )}
+              {post.authorRole !== 'admin' && post.authorRole !== 'sub_admin' && post.authorName}
+              {' '}{formatDate(post.createdAt)}
+            </span>
             <span>조회 {post.viewCount} 댓글 {comments.length}</span>
           </div>
 

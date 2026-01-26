@@ -907,6 +907,7 @@ export const communityPosts = pgTable("community_posts", {
   images: text("images").array(),
   authorId: varchar("author_id").notNull(),
   authorName: text("author_name").notNull(),
+  authorRole: text("author_role").default("general"), // admin, sub_admin, business, general
   isPinned: boolean("is_pinned").notNull().default(false),
   isActive: boolean("is_active").notNull().default(true),
   viewCount: integer("view_count").notNull().default(0),
@@ -958,3 +959,34 @@ export const insertCommunityCommentSchema = createInsertSchema(communityComments
 
 export type InsertCommunityComment = z.infer<typeof insertCommunityCommentSchema>;
 export type CommunityComment = typeof communityComments.$inferSelect;
+
+// Partner Board Posts Table (사업자 회원 전용 게시판)
+export const partnerBoardPosts = pgTable("partner_board_posts", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  content: text("content"),
+  coverImage: text("cover_image"),
+  authorId: varchar("author_id").notNull(),
+  authorName: text("author_name").notNull(),
+  authorRole: text("author_role").notNull().default("admin"), // admin, sub_admin
+  isPinned: boolean("is_pinned").notNull().default(false),
+  isActive: boolean("is_active").notNull().default(true),
+  viewCount: integer("view_count").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  authorIdIdx: index("partner_board_posts_author_id_idx").on(table.authorId),
+  isPinnedIdx: index("partner_board_posts_is_pinned_idx").on(table.isPinned),
+  isActiveIdx: index("partner_board_posts_is_active_idx").on(table.isActive),
+  createdAtIdx: index("partner_board_posts_created_at_idx").on(table.createdAt),
+}));
+
+export const insertPartnerBoardPostSchema = createInsertSchema(partnerBoardPosts).omit({
+  id: true,
+  viewCount: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertPartnerBoardPost = z.infer<typeof insertPartnerBoardPostSchema>;
+export type PartnerBoardPost = typeof partnerBoardPosts.$inferSelect;

@@ -64,6 +64,8 @@ const BusinessDetail = lazy(() => import("@/pages/business-detail"));
 const MyReservations = lazy(() => import("@/pages/my-reservations"));
 const BusinessReservations = lazy(() => import("@/pages/business-reservations"));
 const Notifications = lazy(() => import("@/pages/notifications"));
+const PartnerBoard = lazy(() => import("@/pages/partner-board"));
+const PartnerBoardDetail = lazy(() => import("@/pages/partner-board-detail"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 const AdminDashboard = lazy(() => import("@/pages/admin/dashboard"));
@@ -76,6 +78,7 @@ const AdminBusinessApprovals = lazy(() => import("@/pages/admin/business-approva
 const AdminBusinessRegistrations = lazy(() => import("@/pages/admin/business-registrations"));
 const AdminInquiries = lazy(() => import("@/pages/admin/inquiries"));
 const AdminAnnouncements = lazy(() => import("@/pages/admin/announcements"));
+const AdminPartnerBoardWrite = lazy(() => import("@/pages/admin/partner-board-write"));
 
 function Routes() {
   return (
@@ -116,6 +119,8 @@ function Routes() {
         <Route path="/privacy" component={Privacy} />
         <Route path="/my-business" component={MyBusiness} />
         <Route path="/business/:id" component={BusinessDetail} />
+        <Route path="/partner-board" component={PartnerBoard} />
+        <Route path="/partner-board/:id" component={PartnerBoardDetail} />
         <Route path="/admin">
           {() => (
             <AdminGuard>
@@ -183,6 +188,20 @@ function Routes() {
           {() => (
             <AdminGuard>
               <AdminAnnouncements />
+            </AdminGuard>
+          )}
+        </Route>
+        <Route path="/admin/partner-board/write">
+          {() => (
+            <AdminGuard>
+              <AdminPartnerBoardWrite />
+            </AdminGuard>
+          )}
+        </Route>
+        <Route path="/admin/partner-board/edit/:id">
+          {() => (
+            <AdminGuard>
+              <AdminPartnerBoardWrite />
             </AdminGuard>
           )}
         </Route>

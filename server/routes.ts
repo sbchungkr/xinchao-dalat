@@ -5,7 +5,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost } from "@shared/schema";
 import { eq, asc, desc, ne, and, or, isNull, sql, like, inArray } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -5701,6 +5701,7 @@ export async function registerRoutes(
           images: images || [],
           authorId: req.user!.id,
           authorName: req.user!.displayName || req.user!.email?.split('@')[0] || "익명",
+          authorRole: req.user!.role || "general",
           isPinned: false,
           isActive: true,
         })
@@ -6043,6 +6044,187 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Failed to delete comment:", error);
       res.status(500).json({ error: "Failed to delete comment" });
+    }
+  });
+
+  // ==================== PARTNER BOARD API (사업자 전용 게시판) ====================
+  
+  // Get partner board posts (for business users only)
+  app.get("/api/partner-board/posts", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      // Only business users, admins, and subadmins can access
+      const userRole = req.user?.role;
+      if (userRole !== "business" && userRole !== "admin" && userRole !== "subadmin") {
+        return res.status(403).json({ error: "Access denied. Business users only." });
+      }
+      
+      const { limit = "20", offset = "0" } = req.query;
+      const limitNum = Math.min(parseInt(limit as string) || 20, 100);
+      const offsetNum = parseInt(offset as string) || 0;
+      
+      const posts = await db.select()
+        .from(partnerBoardPosts)
+        .where(eq(partnerBoardPosts.isActive, true))
+        .orderBy(desc(partnerBoardPosts.isPinned), desc(partnerBoardPosts.createdAt))
+        .limit(limitNum)
+        .offset(offsetNum);
+      
+      const countResult = await db.select({ count: sql<number>`count(*)` })
+        .from(partnerBoardPosts)
+        .where(eq(partnerBoardPosts.isActive, true));
+      
+      res.json({ 
+        posts, 
+        total: Number(countResult[0]?.count || 0) 
+      });
+    } catch (error) {
+      console.error("Failed to fetch partner board posts:", error);
+      res.status(500).json({ error: "Failed to fetch posts" });
+    }
+  });
+
+  // Get single partner board post
+  app.get("/api/partner-board/posts/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userRole = req.user?.role;
+      if (userRole !== "business" && userRole !== "admin" && userRole !== "subadmin") {
+        return res.status(403).json({ error: "Access denied. Business users only." });
+      }
+      
+      const { id } = req.params;
+      
+      const [post] = await db.select()
+        .from(partnerBoardPosts)
+        .where(eq(partnerBoardPosts.id, id));
+      
+      if (!post) {
+        return res.status(404).json({ error: "Post not found" });
+      }
+      
+      // Increment view count
+      await db.update(partnerBoardPosts)
+        .set({ viewCount: sql`${partnerBoardPosts.viewCount} + 1` })
+        .where(eq(partnerBoardPosts.id, id));
+      
+      res.json(post);
+    } catch (error) {
+      console.error("Failed to fetch partner board post:", error);
+      res.status(500).json({ error: "Failed to fetch post" });
+    }
+  });
+
+  // Admin: Create partner board post
+  app.post("/api/admin/partner-board/posts", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { title, content, coverImage, isPinned } = req.body;
+      
+      if (!title?.trim()) {
+        return res.status(400).json({ error: "Title is required" });
+      }
+      
+      const [post] = await db.insert(partnerBoardPosts)
+        .values({
+          title: title.trim(),
+          content: content || "",
+          coverImage,
+          authorId: req.user.id,
+          authorName: req.user.displayName || req.user.email?.split("@")[0] || "관리자",
+          authorRole: req.user.role,
+          isPinned: isPinned || false,
+          isActive: true,
+        })
+        .returning();
+      
+      res.json(post);
+    } catch (error) {
+      console.error("Failed to create partner board post:", error);
+      res.status(500).json({ error: "Failed to create post" });
+    }
+  });
+
+  // Admin: Get all partner board posts
+  app.get("/api/admin/partner-board/posts", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { limit = "50", offset = "0" } = req.query;
+      const limitNum = Math.min(parseInt(limit as string) || 50, 200);
+      const offsetNum = parseInt(offset as string) || 0;
+      
+      const posts = await db.select()
+        .from(partnerBoardPosts)
+        .orderBy(desc(partnerBoardPosts.createdAt))
+        .limit(limitNum)
+        .offset(offsetNum);
+      
+      const countResult = await db.select({ count: sql<number>`count(*)` })
+        .from(partnerBoardPosts);
+      
+      res.json({ 
+        posts, 
+        total: Number(countResult[0]?.count || 0) 
+      });
+    } catch (error) {
+      console.error("Failed to fetch admin partner board posts:", error);
+      res.status(500).json({ error: "Failed to fetch posts" });
+    }
+  });
+
+  // Admin: Update partner board post
+  app.patch("/api/admin/partner-board/posts/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { id } = req.params;
+      const { title, content, coverImage, isPinned, isActive } = req.body;
+      
+      const updateData: any = { updatedAt: new Date() };
+      if (title !== undefined) updateData.title = title.trim();
+      if (content !== undefined) updateData.content = content;
+      if (coverImage !== undefined) updateData.coverImage = coverImage;
+      if (isPinned !== undefined) updateData.isPinned = isPinned;
+      if (isActive !== undefined) updateData.isActive = isActive;
+      
+      const [updated] = await db.update(partnerBoardPosts)
+        .set(updateData)
+        .where(eq(partnerBoardPosts.id, id))
+        .returning();
+      
+      if (!updated) {
+        return res.status(404).json({ error: "Post not found" });
+      }
+      
+      res.json(updated);
+    } catch (error) {
+      console.error("Failed to update partner board post:", error);
+      res.status(500).json({ error: "Failed to update post" });
+    }
+  });
+
+  // Admin: Delete partner board post
+  app.delete("/api/admin/partner-board/posts/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      if (req.user?.role !== "admin" && req.user?.role !== "subadmin") {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      
+      const { id } = req.params;
+      
+      await db.delete(partnerBoardPosts)
+        .where(eq(partnerBoardPosts.id, id));
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete partner board post:", error);
+      res.status(500).json({ error: "Failed to delete post" });
     }
   });
 

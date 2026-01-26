@@ -28,7 +28,7 @@ const menuItems = [
   { path: "/admin", icon: LayoutDashboard, label: "대시보드", subtitle: "주요 지표 및 통계", exact: true },
   { path: "/admin/users", icon: Users, label: "사용자 관리", subtitle: "회원 목록 및 권한 관리" },
   { path: "/admin/business-approvals", icon: Store, label: "업소 관리", subtitle: "업소 승인 및 관리" },
-  { path: "/admin/business-registrations", icon: ClipboardList, label: "입점 관리", subtitle: "입점 신청 처리" },
+  { path: "/admin/business-registrations", icon: ClipboardList, label: "사업자 관리", subtitle: "입점 신청 및 파트너 게시판" },
   { path: "/admin/inquiries", icon: MessageSquare, label: "문의 관리", subtitle: "고객 문의 응대" },
   { path: "/admin/announcements", icon: Megaphone, label: "공지/알림 관리", subtitle: "공지사항 및 알림 전송" },
   { path: "/admin/premium-content", icon: FolderOpen, label: "게시판정보 관리", subtitle: "커뮤니티 게시판 관리" },

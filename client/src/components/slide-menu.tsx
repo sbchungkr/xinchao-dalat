@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
-import { X, Settings, User, List, MessageSquare, LogOut, LogIn, ChevronRight, LayoutDashboard, Crown, Shield, ShieldCheck, Briefcase, UserCircle, Store, CalendarCheck, CalendarDays } from "lucide-react";
+import { X, Settings, User, List, MessageSquare, LogOut, LogIn, ChevronRight, LayoutDashboard, Crown, Shield, ShieldCheck, Briefcase, UserCircle, Store, CalendarCheck, CalendarDays, Megaphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import logoImage from "@assets/씬짜오다낭_-_복사본_1768820307425.jpg";
@@ -218,20 +218,19 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                         </div>
                         <ChevronRight className="w-5 h-5 text-[#1E3A5F]" />
                       </button>
+                      <button
+                        onClick={() => handleMenuItemClick('/partner-board')}
+                        className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors"
+                        data-testid="button-menu-partner-board"
+                      >
+                        <div className="flex items-center gap-3">
+                          <Megaphone className="w-5 h-5 text-[#1E3A5F]" />
+                          <span className="font-medium text-[#1E3A5F]">파트너 공지</span>
+                        </div>
+                        <ChevronRight className="w-5 h-5 text-[#1E3A5F]" />
+                      </button>
                     </>
                   )}
-
-                  <button
-                    onClick={() => handleMenuItemClick('/my-list')}
-                    className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors"
-                    data-testid="button-menu-my-list"
-                  >
-                    <div className="flex items-center gap-3">
-                      <List className="w-5 h-5 text-muted-foreground" />
-                      <span className="font-medium">나만의 리스트</span>
-                    </div>
-                    <ChevronRight className="w-5 h-5 text-muted-foreground" />
-                  </button>
 
                   <button
                     onClick={() => handleMenuItemClick('/my-reservations')}
