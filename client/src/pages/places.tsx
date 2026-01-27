@@ -1968,7 +1968,7 @@ export default function Places() {
                     data-testid={`place-card-${place.id}`}
                   >
                     <div 
-                      className="aspect-[4/3] relative cursor-pointer"
+                      className="aspect-[2/1] relative cursor-pointer"
                       onClick={() => setSelectedPlace(place)}
                     >
                       <OptimizedImage 
@@ -1979,19 +1979,19 @@ export default function Places() {
                       />
                       <button
                         onClick={(e) => toggleFavorite(e, place.id, place.name, place.category, place.mainImage || place.galleryImages?.[0] || place.images?.[0])}
-                        className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center bg-black/50"
+                        className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full flex items-center justify-center bg-black/50"
                         data-testid={`button-favorite-${place.id}`}
                       >
                         <Heart 
-                          className="w-5 h-5" 
+                          className="w-4 h-4" 
                           fill={favorites.includes(place.id) ? "#FF6B6B" : "none"}
                           stroke={favorites.includes(place.id) ? "#FF6B6B" : "white"}
                         />
                       </button>
                     </div>
-                    <div className="p-2">
-                      <h3 className="font-semibold text-base text-[#1A1A1A] dark:text-[#ECEDEE] truncate mb-0.5">{place.name}</h3>
-                      <p className="text-xs text-[#999999]">
+                    <div className="px-2 py-1.5">
+                      <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{place.name}</h3>
+                      <p className="text-[11px] text-[#999999] truncate">
                         {currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || place.subcategory}
                       </p>
                     </div>
