@@ -1311,8 +1311,16 @@ export async function registerRoutes(
         return recordDate >= startDate && recordDate <= endDate;
       });
       
-      // Transform data for chart
-      const chartData = filteredHistory.map((h) => ({
+      // Group by date and take the latest entry for each day
+      const dailyMap = new Map<string, typeof filteredHistory[0]>();
+      filteredHistory.forEach((h) => {
+        const dateKey = h.recordedAt?.toISOString().split('T')[0] || '';
+        // Always take the latest entry (since data is ordered by recordedAt asc, later entries overwrite)
+        dailyMap.set(dateKey, h);
+      });
+      
+      // Transform data for chart - one entry per day
+      const chartData = Array.from(dailyMap.values()).map((h) => ({
         date: h.recordedAt?.toISOString().split('T')[0] || '',
         usdToVnd: h.usdToVnd,
         krwToVnd: h.krwToVnd,
