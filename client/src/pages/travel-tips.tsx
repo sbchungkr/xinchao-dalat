@@ -150,7 +150,7 @@ export default function TravelTips() {
                 style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
                 data-testid={`section-card-${section.id}`}
               >
-                <div className="relative aspect-[2/1]">
+                <div className="relative aspect-[16/9]">
                   <img 
                     src={sectionImage}
                     alt={section.title}
@@ -158,19 +158,19 @@ export default function TravelTips() {
                   />
                   <button
                     onClick={(e) => toggleFavorite(e, section.id, section.title)}
-                    className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/50 flex items-center justify-center"
+                    className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/50 flex items-center justify-center"
                     data-testid={`button-favorite-${section.id}`}
                   >
                     <Heart 
-                      className="w-5 h-5" 
+                      className="w-4 h-4" 
                       fill={isFavorite ? "#FF6B6B" : "none"}
                       stroke={isFavorite ? "#FF6B6B" : "white"}
                     />
                   </button>
                 </div>
-                <div className="p-3">
-                  <div className="flex items-center gap-2">
-                    <Icon className="w-4 h-4" style={{ color: primaryColor }} />
+                <div className="px-2 py-1.5">
+                  <div className="flex items-center gap-1.5">
+                    <Icon className="w-3.5 h-3.5" style={{ color: primaryColor }} />
                     <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
                       {section.title}
                     </h3>
