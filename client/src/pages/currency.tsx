@@ -600,8 +600,8 @@ export default function Currency() {
                         <stop offset="95%" stopColor="#3B82F6" stopOpacity={0}/>
                       </linearGradient>
                       <linearGradient id="krwGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#10B981" stopOpacity={0.15}/>
-                        <stop offset="95%" stopColor="#10B981" stopOpacity={0}/>
+                        <stop offset="5%" stopColor="#EF4444" stopOpacity={0.15}/>
+                        <stop offset="95%" stopColor="#EF4444" stopOpacity={0}/>
                       </linearGradient>
                     </defs>
                     <XAxis 
@@ -640,13 +640,15 @@ export default function Currency() {
                       stroke="#3B82F6" 
                       fillOpacity={1}
                       fill="url(#usdGradient)"
+                      dot={kimGiaChartRange === 'week' ? { r: 3, fill: '#3B82F6' } : false}
                     />
                     <Area 
                       type="monotone" 
                       dataKey="scaledKrwToVnd" 
-                      stroke="#10B981" 
+                      stroke="#EF4444" 
                       fillOpacity={1}
                       fill="url(#krwGradient)"
+                      dot={kimGiaChartRange === 'week' ? { r: 3, fill: '#EF4444' } : false}
                     />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -656,7 +658,7 @@ export default function Currency() {
                     <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">100달러</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#10B981' }} />
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#EF4444' }} />
                     <span className="text-xs text-[#666666] dark:text-[#BBBBBB]">5만원</span>
                   </div>
                 </div>

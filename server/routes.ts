@@ -1325,7 +1325,7 @@ export async function registerRoutes(
         usdToVnd: h.usdToVnd,
         krwToVnd: h.krwToVnd,
         displayDate: h.recordedAt 
-          ? new Date(h.recordedAt).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })
+          ? `${h.recordedAt.getMonth() + 1}/${h.recordedAt.getDate()}`
           : ''
       }));
       
