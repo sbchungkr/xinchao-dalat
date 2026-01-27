@@ -1411,7 +1411,7 @@ export default function MyList() {
                           <div className="px-2 py-1">
                             <div className="flex items-start justify-between gap-1">
                               <div className="flex-1 min-w-0">
-                                <h3 className="font-medium text-xs text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 leading-tight">
+                                <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
                                   {item.name}
                                 </h3>
                               </div>
@@ -1472,7 +1472,7 @@ export default function MyList() {
                           <div className="flex items-start justify-between gap-1">
                             <div className="flex-1 min-w-0">
                               {item.type !== 'custom' && (
-                                <h3 className={`font-medium text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 leading-tight ${item.type === 'tip' ? 'text-sm' : 'text-xs'}`}>
+                                <h3 className={`font-medium text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 ${item.type === 'tip' ? 'text-base' : 'text-sm'}`}>
                                   {displayName}
                                 </h3>
                               )}
