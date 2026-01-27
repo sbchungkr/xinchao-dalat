@@ -150,7 +150,7 @@ export default function TravelTips() {
                 style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
                 data-testid={`section-card-${section.id}`}
               >
-                <div className="relative aspect-[3/2]">
+                <div className="relative aspect-[2/1]">
                   <img 
                     src={sectionImage}
                     alt={section.title}
