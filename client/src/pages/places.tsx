@@ -1960,15 +1960,15 @@ export default function Places() {
             )}
 
             {filteredPlaces.length > 0 && (
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
                 {filteredPlaces.map((place) => (
                   <div
                     key={place.id}
-                    className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
+                    className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
                     data-testid={`place-card-${place.id}`}
                   >
                     <div 
-                      className="aspect-[3/2] relative cursor-pointer"
+                      className="aspect-[4/3] relative cursor-pointer"
                       onClick={() => setSelectedPlace(place)}
                     >
                       <OptimizedImage 
@@ -1989,8 +1989,8 @@ export default function Places() {
                         />
                       </button>
                     </div>
-                    <div className="p-3">
-                      <h3 className="font-semibold text-base text-[#1A1A1A] dark:text-[#ECEDEE] truncate mb-1">{place.name}</h3>
+                    <div className="p-2">
+                      <h3 className="font-semibold text-base text-[#1A1A1A] dark:text-[#ECEDEE] truncate mb-0.5">{place.name}</h3>
                       <p className="text-xs text-[#999999]">
                         {currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || place.subcategory}
                       </p>

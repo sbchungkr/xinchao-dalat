@@ -390,7 +390,7 @@ export default function PlaceDetailPage() {
         </button>
       </div>
 
-      <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] -mt-5 mx-2 md:mx-3 p-3 md:p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] relative z-10">
+      <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] -mt-5 mx-4 md:mx-5 p-5 md:p-6 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] relative z-10">
         <div className="mb-4">
           <h1 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
             {place.name}
@@ -494,7 +494,7 @@ export default function PlaceDetailPage() {
 
       {/* Alert/Coupon/Discount Buttons */}
       {hasActiveAlerts && (
-        <div className="flex flex-wrap gap-2 mx-2 mt-4">
+        <div className="flex flex-wrap gap-2 mx-4 mt-4">
           {alerts.map((alert) => {
             const isCoupon = alert.type === "coupon";
             const isDiscount = alert.type === "discount";
@@ -528,7 +528,7 @@ export default function PlaceDetailPage() {
         </div>
       )}
 
-      <div className="flex gap-3 mx-2 mt-4 pb-5">
+      <div className="flex gap-3 mx-4 mt-4 pb-5">
         <button 
           onClick={openKakaoTalk}
           className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#FEE500] transition-opacity hover:opacity-80"
