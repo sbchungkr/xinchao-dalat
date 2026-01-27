@@ -14,7 +14,7 @@ import {
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
   Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
   Wallet, Scale, Building, UsersRound, Wine,
-  Reply, Send, CornerDownRight, Loader2, Shield
+  Reply, Send, CornerDownRight, Loader2, Shield, X
 } from "lucide-react";
 
 const communityLabels: Record<string, string> = {
@@ -90,6 +90,7 @@ export default function CommunityPostDetail() {
   const [replyText, setReplyText] = useState("");
   const [editingCommentId, setEditingCommentId] = useState<string | null>(null);
   const [editingText, setEditingText] = useState("");
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
   const { data: post, isLoading } = useQuery<CommunityPost>({
     queryKey: ["/api/community/posts", id],
@@ -351,7 +352,9 @@ export default function CommunityPostDetail() {
                     key={idx}
                     src={img}
                     alt={`이미지 ${idx + 1}`}
-                    className="w-full h-32 object-cover rounded-lg"
+                    className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                    onClick={() => setLightboxImage(img)}
+                    data-testid={`image-${idx}`}
                   />
                 ))}
               </div>
@@ -622,6 +625,28 @@ export default function CommunityPostDetail() {
           </Link>
         </div>
       </main>
+
+      {lightboxImage && (
+        <div 
+          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+          onClick={() => setLightboxImage(null)}
+          data-testid="lightbox-overlay"
+        >
+          <button
+            onClick={() => setLightboxImage(null)}
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+            data-testid="button-close-lightbox"
+          >
+            <X className="w-6 h-6 text-white" />
+          </button>
+          <img
+            src={lightboxImage}
+            alt="확대 이미지"
+            className="max-w-full max-h-[90vh] object-contain rounded-lg"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 }
