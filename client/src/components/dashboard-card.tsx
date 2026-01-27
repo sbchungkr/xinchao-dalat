@@ -42,7 +42,7 @@ export function DashboardCard({
         data-testid={`card-${title}`}
       >
         {image ? (
-          <div className="relative w-full h-28 overflow-hidden">
+          <div className="relative w-full h-24 overflow-hidden">
             <img 
               src={image} 
               alt={title} 
