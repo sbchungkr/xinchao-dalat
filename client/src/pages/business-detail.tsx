@@ -1,9 +1,9 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { useParams, useLocation } from "wouter";
 import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign, CalendarPlus, X } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
-import { useAuth } from "@/hooks/use-auth";
+import { useSavedItems } from "@/hooks/use-saved-items";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { useQuery } from "@tanstack/react-query";
 import { useBusinessStatus } from "@/hooks/use-business-status";
@@ -91,67 +91,27 @@ export default function BusinessDetail() {
   const { id } = useParams<{ id: string }>();
   const { primaryColor } = useTheme();
   const { toast } = useToast();
-  const { user } = useAuth();
+  const { isItemSaved, toggleItem } = useSavedItems();
 
   const { data: business, isLoading, error } = useQuery<BusinessData>({
     queryKey: ['/api/businesses', id],
     enabled: !!id,
   });
 
-  // 초기화 여부를 추적하는 ref - 데이터 손실 방지
-  const initializedRef = useRef(false);
-  
-  const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
   const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
   const [selectedGalleryImage, setSelectedGalleryImage] = useState<string | null>(null);
   const [, setLocation] = useLocation();
   
   const businessStatus = useBusinessStatus(business?.businessHours || EMPTY_BUSINESS_HOURS);
 
-  // user.id가 변경되면 localStorage에서 데이터 로드
-  useEffect(() => {
-    if (!user?.id) return;
-    const saved = localStorage.getItem(`savedItems_${user.id}`);
-    if (saved) {
-      setSavedItems(JSON.parse(saved));
-    }
-    initializedRef.current = true;
-  }, [user?.id]);
-
-  // savedItems 변경시 localStorage에 저장 (초기화 후에만)
-  useEffect(() => {
-    if (user?.id && initializedRef.current) {
-      localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
-    }
-  }, [savedItems, user?.id]);
-
-  const isFavorite = savedItems.some(item => item.id === id && item.type === "business");
+  const isFavorite = id ? isItemSaved(id, "business") : false;
 
   const toggleFavorite = () => {
-    if (!business) return;
-    
-    setSavedItems(prev => {
-      const existing = prev.find(item => item.id === id && item.type === "business");
-      if (existing) {
-        toast({
-          title: "찜 해제됨",
-          description: `${business.name}이(가) 찜 목록에서 제거되었습니다.`,
-        });
-        return prev.filter(item => !(item.id === id && item.type === "business"));
-      } else {
-        toast({
-          title: "찜 완료",
-          description: `${business.name}이(가) 찜 목록에 추가되었습니다.`,
-        });
-        return [...prev, {
-          id: business.id,
-          name: business.name,
-          type: "business" as ItemType,
-          category: business.categoryId,
-          image: business.mainImage || undefined,
-          mapUrl: business.mapUrl || undefined,
-        }];
-      }
+    if (!business || !id) return;
+    toggleItem(id, business.name, "business", {
+      category: business.categoryId,
+      image: business.mainImage || undefined,
+      mapUrl: business.mapUrl || undefined,
     });
   };
 

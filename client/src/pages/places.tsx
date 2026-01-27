@@ -6,6 +6,7 @@ import { ReservationModal } from "@/components/reservation-modal";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
+import { useSavedItems } from "@/hooks/use-saved-items";
 import { useBusinessStatus } from "@/hooks/use-business-status";
 import { getBusinessStatus } from "@/lib/business-hours";
 import { parseSearchQuery, EXAMPLE_QUERIES, type ParsedSearchQuery } from "@/lib/search-parser";
@@ -600,7 +601,7 @@ export default function Places() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
   const { user } = useAuth();
-  const [favorites, setFavorites] = useState<string[]>([]);
+  const { isItemSaved, toggleItem: savedToggleItem } = useSavedItems();
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>("전체");
   const [selectedSubSubcategory, setSelectedSubSubcategory] = useState<string>("전체");
@@ -1177,55 +1178,13 @@ export default function Places() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, [selectedPlace, cameFromMyList, cameFromSearchModal, setLocation]);
 
-  useEffect(() => {
-    const loadFavorites = () => {
-      if (!user?.id) {
-        setFavorites([]);
-        return;
-      }
-      const saved = localStorage.getItem(`savedItems_${user.id}`);
-      if (saved) {
-        const items = JSON.parse(saved);
-        const placeIds = items
-          .filter((item: any) => item.type === "restaurant" || item.type === "place")
-          .map((item: any) => item.id);
-        setFavorites(placeIds);
-      } else {
-        setFavorites([]);
-      }
-    };
-    loadFavorites();
-    window.addEventListener("storage", loadFavorites);
-    return () => window.removeEventListener("storage", loadFavorites);
-  }, [user?.id]);
-
   const toggleFavorite = (e: React.MouseEvent, id: string, name: string, category: string, image?: string) => {
     e.preventDefault();
     e.stopPropagation();
-    
-    if (!user?.id) {
-      toast({ title: "로그인이 필요합니다", variant: "destructive" });
-      return;
-    }
-    
-    const savedItems = JSON.parse(localStorage.getItem(`savedItems_${user.id}`) || "[]");
-    const exists = savedItems.some((item: any) => item.id === id && (item.type === "restaurant" || item.type === "place"));
-    
-    if (exists) {
-      const idx = savedItems.findIndex((item: any) => item.id === id && (item.type === "place" || item.type === "restaurant"));
-      if (idx > -1) savedItems.splice(idx, 1);
-      setFavorites(prev => prev.filter(f => f !== id));
-    } else {
-      savedItems.push({ 
-        id, 
-        name, 
-        type: "restaurant", 
-        category,
-        image: image || SAMPLE_IMAGES[category] || SAMPLE_IMAGES["massage"]
-      });
-      setFavorites(prev => [...prev, id]);
-    }
-    localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
+    savedToggleItem(id, name, "place", { 
+      category, 
+      image: image || SAMPLE_IMAGES[category] || SAMPLE_IMAGES["massage"] 
+    });
   };
 
   const toggleCategory = (categoryId: string) => {
@@ -1366,7 +1325,7 @@ export default function Places() {
                 data-testid="button-favorite-detail"
               >
                 <Heart 
-                  className={`w-5 h-5 ${favorites.includes(place.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
+                  className={`w-5 h-5 ${isItemSaved(place.id, "place") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
                 />
               </button>
             </div>
@@ -1984,8 +1943,8 @@ export default function Places() {
                       >
                         <Heart 
                           className="w-4 h-4" 
-                          fill={favorites.includes(place.id) ? "#FF6B6B" : "none"}
-                          stroke={favorites.includes(place.id) ? "#FF6B6B" : "white"}
+                          fill={isItemSaved(place.id, "place") ? "#FF6B6B" : "none"}
+                          stroke={isItemSaved(place.id, "place") ? "#FF6B6B" : "white"}
                         />
                       </button>
                     </div>

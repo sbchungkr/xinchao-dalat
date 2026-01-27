@@ -30,7 +30,7 @@ import {
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { useToast } from "@/hooks/use-toast";
 import { useTheme } from "@/components/theme-provider";
-import { useAuth } from "@/hooks/use-auth";
+import { useSavedItems } from "@/hooks/use-saved-items";
 import {
   Calendar,
   Plus,
@@ -216,7 +216,6 @@ function getSlotSpan(startTime: string, endTime?: string): number {
 export default function ItineraryPage() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
-  const { user } = useAuth();
   const [view, setView] = useState<"list" | "detail" | "create" | "overview">("list");
   const [itineraries, setItineraries] = useState<UserItinerary[]>([]);
   const [selectedItinerary, setSelectedItinerary] = useState<UserItinerary | null>(null);
@@ -244,20 +243,11 @@ export default function ItineraryPage() {
   // 장소 선택 모달 상태
   const [showPlaceSelector, setShowPlaceSelector] = useState(false);
   const [placeSelectionTarget, setPlaceSelectionTarget] = useState<'new' | 'edit'>('new');
-  const [savedItems, setSavedItems] = useState<any[]>([]);
+  const { savedItems } = useSavedItems();
 
   useEffect(() => {
     setItineraries(getAllItineraries());
   }, []);
-
-  // 내 리스트에서 저장된 장소 로드
-  useEffect(() => {
-    if (!user?.id) return;
-    const saved = localStorage.getItem(`savedItems_${user.id}`);
-    if (saved) {
-      setSavedItems(JSON.parse(saved));
-    }
-  }, [user?.id]);
 
   const refreshItineraries = () => {
     setItineraries(getAllItineraries());

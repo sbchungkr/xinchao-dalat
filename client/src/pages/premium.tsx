@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
+import { useSavedItems } from "@/hooks/use-saved-items";
 import { useSearch, useLocation, Link } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
@@ -140,7 +141,7 @@ export default function Premium() {
   const [selectedFilter, setSelectedFilter] = useState("all");
   const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
-  const [favorites, setFavorites] = useState<string[]>([]);
+  const { isItemSaved, toggleItem: savedToggleItem } = useSavedItems();
 
   const copyToClipboard = async (title: string, content: string) => {
     try {
@@ -360,16 +361,6 @@ export default function Premium() {
     }
   }, [searchString]);
 
-  useEffect(() => {
-    const saved = localStorage.getItem(`savedItems_${user?.id}`);
-    if (saved) {
-      const items: SavedItem[] = JSON.parse(saved);
-      const premiumIds = items
-        .filter(item => item.type === "premium")
-        .map(item => item.id);
-      setFavorites(premiumIds);
-    }
-  }, [user?.id]);
 
   if (authLoading) {
     return (
@@ -384,28 +375,7 @@ export default function Premium() {
   }
 
   const toggleFavorite = (categoryId: string, categoryTitle: string, linkType?: string) => {
-    const saved = localStorage.getItem(`savedItems_${user?.id}`);
-    let items: SavedItem[] = saved ? JSON.parse(saved) : [];
-    
-    const exists = items.some(item => item.id === categoryId && item.type === "premium");
-    
-    if (exists) {
-      items = items.filter(item => !(item.id === categoryId && item.type === "premium"));
-      setFavorites(prev => prev.filter(id => id !== categoryId));
-    } else {
-      const newItem: any = {
-        id: categoryId,
-        name: categoryTitle,
-        type: "premium"
-      };
-      if (linkType) {
-        newItem.category = linkType;
-      }
-      items.push(newItem);
-      setFavorites(prev => [...prev, categoryId]);
-    }
-    
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(items));
+    savedToggleItem(categoryId, categoryTitle, "premium", linkType ? { category: linkType } : undefined);
   };
 
   const toggleCategory = (id: string, category?: any) => {
@@ -599,7 +569,7 @@ export default function Premium() {
                               data-testid="button-favorite-itinerary"
                             >
                               <Heart 
-                                className={`w-3.5 h-3.5 ${favorites.includes("itinerary") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
+                                className={`w-3.5 h-3.5 ${isItemSaved("itinerary", "premium") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
                                 strokeWidth={1.5}
                               />
                             </button>
@@ -637,7 +607,7 @@ export default function Premium() {
                             data-testid="button-favorite-communication"
                           >
                             <Heart 
-                              className={`w-3.5 h-3.5 ${favorites.includes("communication-cards") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
+                              className={`w-3.5 h-3.5 ${isItemSaved("communication-cards", "premium") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
                               strokeWidth={1.5}
                             />
                           </div>
@@ -1033,7 +1003,7 @@ export default function Premium() {
           {filteredCategories.map((category) => {
             const Icon = getIcon(category.icon);
             const isExpanded = expandedCategories.includes(category.id);
-            const isFavorite = favorites.includes(category.id);
+            const isFavorite = isItemSaved(category.id, "premium");
 
             return (
               <div

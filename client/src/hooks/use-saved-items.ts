@@ -4,7 +4,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "./use-toast";
 import { useEffect, useRef } from "react";
 
-type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place" | "tip" | "premium" | "custom" | "info" | "emergency" | "airport";
+type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place" | "tip" | "premium" | "custom" | "info" | "emergency" | "airport" | "business";
 
 interface SavedItem {
   id: string;

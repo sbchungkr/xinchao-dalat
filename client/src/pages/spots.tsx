@@ -1,9 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "wouter";
 import { MapPin, Heart, LayoutGrid, Landmark, Store, type LucideIcon } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
-import { useAuth } from "@/hooks/use-auth";
+import { useSavedItems } from "@/hooks/use-saved-items";
 import spotsData from "@/data/spots.json";
 import { getSpotImage } from "@/lib/spot-images";
 
@@ -15,47 +15,15 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
 
 export default function Spots() {
   const { primaryColor } = useTheme();
-  const { user } = useAuth();
-  const [favorites, setFavorites] = useState<string[]>([]);
-
-  useEffect(() => {
-    const loadFavorites = () => {
-      const saved = localStorage.getItem(`savedItems_${user?.id}`);
-      if (saved) {
-        const items = JSON.parse(saved);
-        const spotIds = items
-          .filter((item: any) => item.type === "spot")
-          .map((item: any) => item.id);
-        setFavorites(spotIds);
-      }
-    };
-    loadFavorites();
-    
-    window.addEventListener("storage", loadFavorites);
-    return () => window.removeEventListener("storage", loadFavorites);
-  }, [user?.id]);
+  const { isItemSaved, toggleItem } = useSavedItems();
 
   const toggleFavorite = (id: string, name: string) => {
-    const savedItems = JSON.parse(localStorage.getItem(`savedItems_${user?.id}`) || "[]");
-    const exists = savedItems.some((item: any) => item.id === id && item.type === "spot");
-    
-    if (exists) {
-      const idx = savedItems.findIndex((item: any) => item.id === id && item.type === "spot");
-      if (idx > -1) savedItems.splice(idx, 1);
-      setFavorites(prev => prev.filter(f => f !== id));
-    } else {
-      const spot = spotsData.spots.find(s => s.id === id);
-      const imageUrl = getSpotImage(id);
-      savedItems.push({ 
-        id, 
-        name, 
-        type: "spot", 
-        category: spot?.category,
-        image: imageUrl
-      });
-      setFavorites(prev => [...prev, id]);
-    }
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
+    const spot = spotsData.spots.find(s => s.id === id);
+    const imageUrl = getSpotImage(id);
+    toggleItem(id, name, "spot", { 
+      category: spot?.category,
+      image: imageUrl
+    });
   };
 
   const categories = ["전체", ...Array.from(new Set(spotsData.spots.map(s => s.category)))];
@@ -136,7 +104,7 @@ export default function Spots() {
                   data-testid={`button-favorite-${spot.id}`}
                 >
                   <Heart 
-                    className={`w-4 h-4 ${favorites.includes(spot.id) ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white fill-transparent"}`}
+                    className={`w-4 h-4 ${isItemSaved(spot.id, "spot") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white fill-transparent"}`}
                     strokeWidth={1.5}
                   />
                 </button>

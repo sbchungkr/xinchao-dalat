@@ -3,6 +3,7 @@ import { AlertTriangle, Phone, Shield, Flag, MapPin, Clock, Info, Map, MessageCi
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
+import { useSavedItems } from "@/hooks/use-saved-items";
 import { useSearch } from "wouter";
 import {
   EMERGENCY_NUMBERS,
@@ -107,7 +108,7 @@ export default function Emergency() {
   const { user } = useAuth();
   const searchString = useSearch();
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
-  const [favorites, setFavorites] = useState<string[]>([]);
+  const { isItemSaved, toggleItem } = useSavedItems();
 
   useEffect(() => {
     const params = new URLSearchParams(searchString);
@@ -117,37 +118,9 @@ export default function Emergency() {
     }
   }, [searchString]);
 
-  useEffect(() => {
-    const saved = localStorage.getItem(`savedItems_${user?.id}`);
-    if (saved) {
-      const items = JSON.parse(saved);
-      const emergencyIds = items
-        .filter((item: any) => item.type === "emergency")
-        .map((item: any) => item.id);
-      setFavorites(emergencyIds);
-    }
-  }, [user?.id]);
-
   const toggleFavorite = (e: React.MouseEvent, sectionId: string, sectionTitle: string) => {
     e.stopPropagation();
-    const saved = localStorage.getItem(`savedItems_${user?.id}`);
-    let items = saved ? JSON.parse(saved) : [];
-    
-    const exists = items.some((item: any) => item.id === sectionId && item.type === "emergency");
-    
-    if (exists) {
-      items = items.filter((item: any) => !(item.id === sectionId && item.type === "emergency"));
-      setFavorites(prev => prev.filter(id => id !== sectionId));
-    } else {
-      items.push({
-        id: sectionId,
-        name: sectionTitle,
-        type: "emergency"
-      });
-      setFavorites(prev => [...prev, sectionId]);
-    }
-    
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(items));
+    toggleItem(sectionId, sectionTitle, "emergency");
   };
 
   const handleCall = (phoneNumber: string) => {
@@ -752,7 +725,7 @@ export default function Emergency() {
       <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
           {EMERGENCY_SECTIONS.map((section) => {
-            const isFavorite = favorites.includes(section.id);
+            const isFavorite = isItemSaved(section.id, "emergency");
 
             return (
               <div

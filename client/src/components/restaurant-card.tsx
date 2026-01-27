@@ -11,6 +11,8 @@ interface RestaurantCardProps {
 }
 
 export function RestaurantCard({ restaurant, onBookmark, isBookmarked }: RestaurantCardProps) {
+  const displayName = restaurant.koreanName || restaurant.name;
+  
   return (
     <Card
       className="group overflow-hidden hover-elevate cursor-pointer"
@@ -19,7 +21,7 @@ export function RestaurantCard({ restaurant, onBookmark, isBookmarked }: Restaur
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={restaurant.imageUrl}
-          alt={restaurant.nameKo}
+          alt={displayName}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
           loading="lazy"
           data-testid={`img-restaurant-${restaurant.id}`}
@@ -27,11 +29,6 @@ export function RestaurantCard({ restaurant, onBookmark, isBookmarked }: Restaur
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         
         <div className="absolute top-3 left-3 flex items-center gap-2">
-          {restaurant.featured && (
-            <Badge variant="default" data-testid={`badge-featured-${restaurant.id}`}>
-              인기
-            </Badge>
-          )}
           <Badge variant="secondary" data-testid={`badge-cuisine-${restaurant.id}`}>
             {restaurant.cuisine}
           </Badge>
@@ -43,7 +40,7 @@ export function RestaurantCard({ restaurant, onBookmark, isBookmarked }: Restaur
           className="absolute top-3 right-3 bg-white/20 backdrop-blur-sm text-white"
           onClick={(e) => {
             e.stopPropagation();
-            onBookmark?.(restaurant.id);
+            onBookmark?.(String(restaurant.id));
           }}
           aria-label="북마크 추가"
           data-testid={`button-bookmark-restaurant-${restaurant.id}`}
@@ -57,12 +54,12 @@ export function RestaurantCard({ restaurant, onBookmark, isBookmarked }: Restaur
 
         <div className="absolute bottom-3 left-3 right-3">
           <h3 className="text-lg font-semibold text-white mb-1" data-testid={`text-restaurant-name-${restaurant.id}`}>
-            {restaurant.nameKo}
+            {displayName}
           </h3>
           <div className="flex items-center gap-2 text-white/90 text-sm">
             <MapPin className="w-4 h-4" />
             <span className="line-clamp-1" data-testid={`text-restaurant-address-${restaurant.id}`}>
-              {restaurant.address}
+              {restaurant.location}
             </span>
           </div>
         </div>
@@ -80,7 +77,7 @@ export function RestaurantCard({ restaurant, onBookmark, isBookmarked }: Restaur
               {restaurant.rating.toFixed(1)}
             </span>
             <span className="text-muted-foreground text-sm">
-              ({restaurant.reviewCount.toLocaleString()})
+              ({restaurant.reviews.toLocaleString()})
             </span>
           </div>
           

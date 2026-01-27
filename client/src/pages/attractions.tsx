@@ -1,80 +1,29 @@
-import { useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { DestinationCard } from "@/components/destination-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
-import { useAuth } from "@/hooks/use-auth";
+import { useSavedItems } from "@/hooks/use-saved-items";
 import type { Destination } from "@shared/schema";
-
-type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm";
-
-interface SavedItem {
-  id: string;
-  name: string;
-  type: ItemType;
-  category?: string;
-  image?: string;
-  mapUrl?: string;
-}
 
 export default function Attractions() {
   const { toast } = useToast();
-  const { user } = useAuth();
-  
-  // 초기화 여부를 추적하는 ref - 데이터 손실 방지
-  const initializedRef = useRef(false);
+  const { isItemSaved, toggleItem } = useSavedItems();
 
   const { data: destinations, isLoading } = useQuery<Destination[]>({
     queryKey: ["/api/destinations"],
   });
 
-  const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
-  
-  // user.id가 변경되면 localStorage에서 데이터 로드
-  useEffect(() => {
-    if (!user?.id) return;
-    const saved = localStorage.getItem(`savedItems_${user.id}`);
-    if (saved) {
-      setSavedItems(JSON.parse(saved));
-    }
-    initializedRef.current = true;
-  }, [user?.id]);
-
-  // savedItems 변경시 localStorage에 저장 (초기화 후에만)
-  useEffect(() => {
-    if (user?.id && initializedRef.current) {
-      localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
-    }
-  }, [savedItems, user?.id]);
-
   const handleBookmark = (id: string) => {
-    const destination = destinations?.find(d => d.id === id);
+    const numId = Number(id);
+    const destination = destinations?.find(d => d.id === numId);
     if (!destination) return;
-
-    const exists = savedItems.some(item => item.id === id && item.type === 'spot');
-    
-    if (exists) {
-      setSavedItems(prev => prev.filter(item => !(item.id === id && item.type === 'spot')));
-      toast({
-        title: "북마크 삭제됨",
-        description: "내 리스트에서 삭제되었습니다.",
-      });
-    } else {
-      setSavedItems(prev => [...prev, {
-        id: destination.id,
-        name: destination.nameKo,
-        type: 'spot',
-        image: destination.imageUrl,
-        category: '관광지',
-      }]);
-      toast({
-        title: "북마크 추가됨",
-        description: "내 리스트에서 저장된 장소를 확인하세요.",
-      });
-    }
+    toggleItem(id, destination.nameKo, "spot", {
+      image: destination.imageUrl,
+      category: '관광지',
+    });
   };
 
-  const isBookmarked = (id: string) => savedItems.some(item => item.id === id && item.type === 'spot');
+  const isBookmarked = (id: number) => isItemSaved(String(id), "spot");
 
   return (
     <main className="min-h-screen">

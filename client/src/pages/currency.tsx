@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar, TrendingUp, Settings, Lock, X, Calculator, Landmark, ChevronRight } from "lucide-react";
 import { useCurrency } from "@/hooks/useCurrency";
 import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/page-header";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { useAuth } from "@/hooks/use-auth";
+import { useSavedItems } from "@/hooks/use-saved-items";
 import type { ExchangeRate } from "@shared/schema";
 import { LineChart, Line, AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { Button } from "@/components/ui/button";
@@ -25,17 +25,6 @@ const EXCHANGE_IMAGES: Record<string, string> = {
   "3": yongdariImage,
   "4": kimMyKimImage,
 };
-
-type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm";
-
-interface SavedItem {
-  id: string;
-  name: string;
-  type: ItemType;
-  category?: string;
-  image?: string;
-  mapUrl?: string;
-}
 
 interface ExchangeHistoryData {
   chartData: { date: string; rate: number; displayDate: string }[];
@@ -57,7 +46,7 @@ const SHOP_PASSWORDS: Record<string, string> = {
 export default function Currency() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
-  const { user } = useAuth();
+  const { isItemSaved, toggleItem } = useSavedItems();
   const [, navigate] = useLocation();
   const {
     rateDisplay,
@@ -73,21 +62,6 @@ export default function Currency() {
   const { data: liveRates = [], isLoading: ratesLoading } = useQuery<ExchangeRate[]>({
     queryKey: ['/api/exchange-rates'],
   });
-
-  // 초기화 여부를 추적하는 ref - 데이터 손실 방지
-  const initializedRef = useRef(false);
-  
-  const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
-  
-  // user.id가 변경되면 localStorage에서 데이터 로드
-  useEffect(() => {
-    if (!user?.id) return;
-    const saved = localStorage.getItem(`savedItems_${user.id}`);
-    if (saved) {
-      setSavedItems(JSON.parse(saved));
-    }
-    initializedRef.current = true;
-  }, [user?.id]);
 
   // Chart state
   const [chartRange, setChartRange] = useState<"day" | "week" | "month">("week");
@@ -138,13 +112,6 @@ export default function Currency() {
       setEditingRates(initialRates);
     }
   }, [liveRates]);
-
-  // savedItems 변경시 localStorage에 저장 (초기화 후에만)
-  useEffect(() => {
-    if (user?.id && initializedRef.current) {
-      localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
-    }
-  }, [savedItems, user?.id]);
 
   // Kim Gia exchange rate history state
   const [kimGiaChartRange, setKimGiaChartRange] = useState<"day" | "week" | "month">("week");
@@ -254,18 +221,11 @@ export default function Currency() {
   };
 
   const toggleFavorite = (itemType: 'exchange' | 'card', id: string, name: string, image?: string, mapUrl?: string) => {
-    setSavedItems(prev => {
-      const exists = prev.some(item => item.id === id && item.type === itemType);
-      if (exists) {
-        return prev.filter(item => !(item.id === id && item.type === itemType));
-      } else {
-        return [...prev, { id, name, type: itemType, image, mapUrl }];
-      }
-    });
+    toggleItem(id, name, itemType, { image, mapUrl });
   };
 
   const isFavorite = (id: string, itemType: 'exchange' | 'card') => {
-    return savedItems.some(item => item.id === id && item.type === itemType);
+    return isItemSaved(id, itemType);
   };
 
   const openMap = (url: string) => {

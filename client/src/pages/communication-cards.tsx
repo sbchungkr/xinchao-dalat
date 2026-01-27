@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { PageHeader } from "@/components/page-header";
 import { MessageCircle, X, ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
-import { useAuth } from "@/hooks/use-auth";
+import { useSavedItems } from "@/hooks/use-saved-items";
 import { useToast } from "@/hooks/use-toast";
 import premiumData from "@/data/premium-data.json";
 
@@ -117,13 +117,12 @@ interface CommunicationCategory {
 
 export default function CommunicationCards() {
   const { theme } = useTheme();
-  const { user } = useAuth();
   const { toast } = useToast();
+  const { isItemSaved, toggleItem } = useSavedItems();
   const primaryColor = "#5DBDBD";
   
   const [selectedFilter, setSelectedFilter] = useState<string>("");
   const [selectedCardImage, setSelectedCardImage] = useState<{ cards: CommunicationCard[]; index: number } | null>(null);
-  const [favorites, setFavorites] = useState<string[]>([]);
   
   const communicationCategory = (premiumData as any)?.categories?.find(
     (cat: any) => cat.id === "communication-cards"
@@ -135,44 +134,8 @@ export default function CommunicationCards() {
     }
   }, [communicationCategory]);
   
-  useEffect(() => {
-    const loadFavorites = () => {
-      try {
-        const saved = localStorage.getItem('savedItems');
-        if (saved) {
-          const items = JSON.parse(saved);
-          const ids = items
-            .filter((item: any) => item.type === 'premium')
-            .map((item: any) => item.id);
-          setFavorites(ids);
-        }
-      } catch (e) {
-        console.error('Error loading favorites:', e);
-      }
-    };
-    loadFavorites();
-  }, []);
-  
   const toggleFavorite = (id: string, name: string) => {
-    try {
-      const saved = localStorage.getItem('savedItems');
-      const items = saved ? JSON.parse(saved) : [];
-      const existingIndex = items.findIndex((item: any) => item.id === id && item.type === 'premium');
-      
-      if (existingIndex >= 0) {
-        items.splice(existingIndex, 1);
-        setFavorites(prev => prev.filter(f => f !== id));
-        toast({ title: "저장 목록에서 삭제되었습니다" });
-      } else {
-        items.push({ id, name, type: 'premium', savedAt: new Date().toISOString() });
-        setFavorites(prev => [...prev, id]);
-        toast({ title: "내 리스트에 저장되었습니다" });
-      }
-      
-      localStorage.setItem('savedItems', JSON.stringify(items));
-    } catch (e) {
-      console.error('Error toggling favorite:', e);
-    }
+    toggleItem(id, name, "premium");
   };
   
   const handlePrevCard = () => {
@@ -217,7 +180,7 @@ export default function CommunicationCards() {
             data-testid="button-favorite-communication"
           >
             <Heart 
-              className={`w-4 h-4 ${favorites.includes("communication-cards") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
+              className={`w-4 h-4 ${isItemSaved("communication-cards", "premium") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-[#999999]"}`}
               strokeWidth={1.5}
             />
           </button>

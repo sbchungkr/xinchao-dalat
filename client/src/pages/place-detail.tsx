@@ -4,6 +4,7 @@ import { ArrowLeft, Heart, Check, MapPin, Clock, Phone, Globe, MessageSquare, Ta
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
+import { useSavedItems } from "@/hooks/use-saved-items";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -148,8 +149,8 @@ export default function PlaceDetailPage() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
   const { user } = useAuth();
+  const { isItemSaved, toggleItem: savedToggleItem } = useSavedItems();
   
-  const [isFavorite, setIsFavorite] = useState(false);
   const [alertModalOpen, setAlertModalOpen] = useState(false);
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
   
@@ -240,39 +241,19 @@ export default function PlaceDetailPage() {
     }
   };
 
-  useEffect(() => {
-    if (id) {
-      const savedItems = JSON.parse(localStorage.getItem(`savedItems_${user?.id}`) || "[]");
-      const exists = savedItems.some((item: any) => item.id === id && (item.type === "place" || item.type === "restaurant"));
-      setIsFavorite(exists);
-    }
-  }, [id, user?.id]);
+  const isFavorite = id ? isItemSaved(id, "place") : false;
 
   const toggleFavorite = () => {
     if (!id || !place) return;
-    
-    const savedItems = JSON.parse(localStorage.getItem(`savedItems_${user?.id}`) || "[]");
-    
-    if (isFavorite) {
-      const idx = savedItems.findIndex((item: any) => item.id === id && (item.type === "place" || item.type === "restaurant"));
-      if (idx > -1) savedItems.splice(idx, 1);
-    } else {
-      const imageUrl = getPlaceImage(id, place.category);
-      savedItems.push({ 
-        id, 
-        name: place.name, 
-        type: "restaurant", 
-        category: place.category,
-        image: imageUrl,
-        address: place.address,
-        mapUrl: place.mapUrl,
-        latitude: place.latitude,
-        longitude: place.longitude
-      });
-    }
-    
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(savedItems));
-    setIsFavorite(!isFavorite);
+    const imageUrl = getPlaceImage(id, place.category);
+    savedToggleItem(id, place.name, "place", { 
+      category: place.category,
+      image: imageUrl,
+      address: place.address,
+      mapUrl: place.mapUrl,
+      latitude: place.latitude,
+      longitude: place.longitude
+    });
   };
 
   const openMaps = () => {
