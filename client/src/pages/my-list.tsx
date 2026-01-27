@@ -1391,7 +1391,7 @@ export default function MyList() {
                           data-testid={`saved-item-${item.type}-${item.id}`}
                         >
                           {item.image ? (
-                            <div className="relative w-full h-20">
+                            <div className="relative w-full h-24">
                               <img 
                                 src={item.image} 
                                 alt={item.name}
@@ -1402,13 +1402,13 @@ export default function MyList() {
                               />
                             </div>
                           ) : (
-                            <div className="relative w-full h-20 flex items-center justify-center" style={{ backgroundColor: `${CATEGORY_CONFIG.info.color}15` }}>
+                            <div className="relative w-full h-24 flex items-center justify-center" style={{ backgroundColor: `${CATEGORY_CONFIG.info.color}15` }}>
                               <span className="text-lg font-bold" style={{ color: CATEGORY_CONFIG.info.color }}>
                                 {translateCategory(item.category) || '정보'}
                               </span>
                             </div>
                           )}
-                          <div className="p-2">
+                          <div className="p-1.5">
                             <div className="flex items-start justify-between gap-1">
                               <div className="flex-1 min-w-0">
                                 <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
@@ -1441,13 +1441,13 @@ export default function MyList() {
                         data-testid={`saved-item-${item.type}-${item.id}`}
                       >
                         {item.type === 'custom' ? (
-                          <div className="relative w-full h-20 flex items-center justify-center" style={{ backgroundColor: `${CATEGORY_CONFIG.custom.color}15` }}>
+                          <div className="relative w-full h-24 flex items-center justify-center" style={{ backgroundColor: `${CATEGORY_CONFIG.custom.color}15` }}>
                             <span className="text-base font-bold text-center px-2 line-clamp-2" style={{ color: CATEGORY_CONFIG.custom.color }}>
                               {item.name || '장소'}
                             </span>
                           </div>
                         ) : imageUrl && (
-                          <div className="relative w-full h-20">
+                          <div className="relative w-full h-24">
                             <img 
                               src={imageUrl} 
                               alt={displayName}
@@ -1468,7 +1468,7 @@ export default function MyList() {
                             )}
                           </div>
                         )}
-                        <div className="p-2">
+                        <div className="p-1.5">
                           <div className="flex items-start justify-between gap-1">
                             <div className="flex-1 min-w-0">
                               {item.type !== 'custom' && (
@@ -1477,7 +1477,7 @@ export default function MyList() {
                                 </h3>
                               )}
                               {item.category && !isRestaurantType && !isPremiumCommunity && item.type !== 'spot' && (
-                                <Badge variant="secondary" className={`mt-1 ${item.type === 'tip' ? 'text-[10px]' : 'text-[9px]'}`}>
+                                <Badge variant="secondary" className={`mt-0.5 ${item.type === 'tip' ? 'text-[10px]' : 'text-[9px]'}`}>
                                   {translateCategory(item.category)}
                                 </Badge>
                               )}
