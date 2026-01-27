@@ -89,7 +89,8 @@ const dashboardCards = [
     subtitle: "교통/음식/쇼핑/문화 가이드",
     icon: Lightbulb,
     href: "/travel-tips",
-    image: tipsImage
+    image: tipsImage,
+    imageHeight: "h-20"
   },
   {
     title: "다낭 핫플레이스",

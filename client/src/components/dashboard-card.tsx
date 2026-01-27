@@ -15,6 +15,7 @@ interface DashboardCardProps {
   isEmergency?: boolean;
   titleStyle?: "default" | "themed";
   image?: string;
+  imageHeight?: string;
 }
 
 export function DashboardCard({ 
@@ -28,7 +29,8 @@ export function DashboardCard({
   badgeVariant = "default",
   isEmergency = false,
   titleStyle = "default",
-  image
+  image,
+  imageHeight = "h-24"
 }: DashboardCardProps) {
   const { primaryColor } = useTheme();
   
@@ -42,7 +44,7 @@ export function DashboardCard({
         data-testid={`card-${title}`}
       >
         {image ? (
-          <div className="relative w-full h-24 overflow-hidden">
+          <div className={`relative w-full ${imageHeight} overflow-hidden`}>
             <img 
               src={image} 
               alt={title} 
