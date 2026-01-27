@@ -6238,6 +6238,214 @@ export async function registerRoutes(
     }
   });
 
+  // ==================== BUSINESS INQUIRY API (사업자 문의) ====================
+
+  // Get business inquiries (for business users - their own inquiries)
+  app.get("/api/business-inquiries", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user!.id;
+      const userRole = req.user!.role;
+      
+      // Only business users can access their inquiries
+      if (userRole !== "business" && userRole !== "admin" && userRole !== "sub_admin") {
+        return res.status(403).json({ error: "Access denied" });
+      }
+      
+      const { limit = "20", offset = "0", status } = req.query;
+      const limitNum = Math.min(parseInt(limit as string) || 20, 100);
+      const offsetNum = parseInt(offset as string) || 0;
+      
+      const conditions = [eq(businessInquiries.userId, userId)];
+      if (status && status !== "all") {
+        conditions.push(eq(businessInquiries.status, status as string));
+      }
+      
+      const [inquiries, countResult] = await Promise.all([
+        db.select()
+          .from(businessInquiries)
+          .where(and(...conditions))
+          .orderBy(desc(businessInquiries.createdAt))
+          .limit(limitNum)
+          .offset(offsetNum),
+        db.select({ count: sql<number>`count(*)` })
+          .from(businessInquiries)
+          .where(and(...conditions))
+      ]);
+      
+      // Return as array for backwards compatibility
+      res.json(inquiries);
+    } catch (error) {
+      console.error("Failed to fetch business inquiries:", error);
+      res.status(500).json({ error: "Failed to fetch inquiries" });
+    }
+  });
+
+  // Get single business inquiry
+  app.get("/api/business-inquiries/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user!.id;
+      const userRole = req.user!.role;
+      const { id } = req.params;
+      
+      const [inquiry] = await db.select()
+        .from(businessInquiries)
+        .where(eq(businessInquiries.id, id));
+      
+      if (!inquiry) {
+        return res.status(404).json({ error: "Inquiry not found" });
+      }
+      
+      // Check access: owner or admin
+      if (inquiry.userId !== userId && userRole !== "admin" && userRole !== "sub_admin") {
+        return res.status(403).json({ error: "Access denied" });
+      }
+      
+      res.json(inquiry);
+    } catch (error) {
+      console.error("Failed to fetch inquiry:", error);
+      res.status(500).json({ error: "Failed to fetch inquiry" });
+    }
+  });
+
+  // Create business inquiry (business users only)
+  app.post("/api/business-inquiries", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user!.id;
+      const userRole = req.user!.role;
+      
+      if (userRole !== "business") {
+        return res.status(403).json({ error: "Only business users can create inquiries" });
+      }
+      
+      const { category, title, content, contactEmail, contactPhone } = req.body;
+      
+      if (!category || !title || !content) {
+        return res.status(400).json({ error: "Category, title and content are required" });
+      }
+      
+      const [inquiry] = await db.insert(businessInquiries)
+        .values({
+          userId,
+          category,
+          title: title.trim(),
+          content,
+          contactEmail: contactEmail || req.user!.email,
+          contactPhone,
+          status: "pending",
+        })
+        .returning();
+      
+      res.status(201).json(inquiry);
+    } catch (error) {
+      console.error("Failed to create inquiry:", error);
+      res.status(500).json({ error: "Failed to create inquiry" });
+    }
+  });
+
+  // Admin: Get all business inquiries
+  app.get("/api/admin/business-inquiries", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { limit = "20", offset = "0", status } = req.query;
+      const limitNum = Math.min(parseInt(limit as string) || 20, 100);
+      const offsetNum = parseInt(offset as string) || 0;
+      
+      const conditions = [];
+      if (status && status !== "all") {
+        conditions.push(eq(businessInquiries.status, status as string));
+      }
+      
+      const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+      
+      const [inquiries, countResult] = await Promise.all([
+        db.select({
+          inquiry: businessInquiries,
+          user: {
+            displayName: users.displayName,
+            email: users.email,
+          }
+        })
+          .from(businessInquiries)
+          .leftJoin(users, eq(businessInquiries.userId, users.id))
+          .where(whereClause)
+          .orderBy(desc(businessInquiries.createdAt))
+          .limit(limitNum)
+          .offset(offsetNum),
+        db.select({ count: sql<number>`count(*)` })
+          .from(businessInquiries)
+          .where(whereClause)
+      ]);
+      
+      const result = inquiries.map(row => ({
+        ...row.inquiry,
+        userName: row.user?.displayName || row.user?.email || "Unknown",
+      }));
+      
+      res.json({ inquiries: result, total: Number(countResult[0]?.count || 0) });
+    } catch (error) {
+      console.error("Failed to fetch admin inquiries:", error);
+      res.status(500).json({ error: "Failed to fetch inquiries" });
+    }
+  });
+
+  // Admin: Reply to inquiry
+  app.patch("/api/admin/business-inquiries/:id/reply", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { id } = req.params;
+      const { adminFeedback, status } = req.body;
+      
+      if (!adminFeedback) {
+        return res.status(400).json({ error: "Reply content is required" });
+      }
+      
+      const [updated] = await db.update(businessInquiries)
+        .set({
+          adminFeedback,
+          status: status || "answered",
+          updatedAt: new Date(),
+        })
+        .where(eq(businessInquiries.id, id))
+        .returning();
+      
+      if (!updated) {
+        return res.status(404).json({ error: "Inquiry not found" });
+      }
+      
+      res.json(updated);
+    } catch (error) {
+      console.error("Failed to reply to inquiry:", error);
+      res.status(500).json({ error: "Failed to reply" });
+    }
+  });
+
+  // Admin: Update inquiry status
+  app.patch("/api/admin/business-inquiries/:id/status", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { id } = req.params;
+      const { status } = req.body;
+      
+      if (!status) {
+        return res.status(400).json({ error: "Status is required" });
+      }
+      
+      const [updated] = await db.update(businessInquiries)
+        .set({
+          status,
+          updatedAt: new Date(),
+        })
+        .where(eq(businessInquiries.id, id))
+        .returning();
+      
+      if (!updated) {
+        return res.status(404).json({ error: "Inquiry not found" });
+      }
+      
+      res.json(updated);
+    } catch (error) {
+      console.error("Failed to update inquiry status:", error);
+      res.status(500).json({ error: "Failed to update status" });
+    }
+  });
+
   return httpServer;
 }
 

@@ -47,16 +47,18 @@ export default function AdminInquiries() {
   const [feedbackText, setFeedbackText] = useState<Record<string, string>>({});
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
 
-  const { data: inquiries = [], isLoading } = useQuery<BusinessInquiry[]>({
-    queryKey: ["/api/business-inquiries"],
+  const { data, isLoading } = useQuery<{ inquiries: (BusinessInquiry & { userName?: string })[], total: number }>({
+    queryKey: ["/api/admin/business-inquiries"],
   });
+  
+  const inquiries = data?.inquiries || [];
 
   const feedbackMutation = useMutation({
     mutationFn: async ({ id, feedback }: { id: string; feedback: string }) => {
-      return apiRequest("PATCH", `/api/business-inquiries/${id}/feedback`, { feedback });
+      return apiRequest("PATCH", `/api/admin/business-inquiries/${id}/reply`, { adminFeedback: feedback });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/business-inquiries"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-inquiries"] });
       toast({
         title: "답변이 등록되었습니다",
         description: "사용자에게 답변이 전달됩니다.",
