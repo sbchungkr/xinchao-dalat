@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
 import { useSearch } from "wouter";
+import { useSavedItems } from "@/hooks/use-saved-items";
 import grabImage from "@assets/Grab_1768319780437.webp";
 import usimImage from "@assets/stock_images/sim_card_usim_mobile_3cdf4356.jpg";
 import immigrationImage from "@assets/stock_images/passport_boarding_pa_4dc3b1ef.jpg";
@@ -13,7 +14,7 @@ export default function Airport() {
   const { user } = useAuth();
   const searchString = useSearch();
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
-  const [favorites, setFavorites] = useState<string[]>([]);
+  const { isItemSaved, toggleItem } = useSavedItems();
 
   useEffect(() => {
     const params = new URLSearchParams(searchString);
@@ -23,37 +24,9 @@ export default function Airport() {
     }
   }, [searchString]);
 
-  useEffect(() => {
-    const saved = localStorage.getItem(`savedItems_${user?.id}`);
-    if (saved) {
-      const items = JSON.parse(saved);
-      const airportIds = items
-        .filter((item: any) => item.type === "airport")
-        .map((item: any) => item.id);
-      setFavorites(airportIds);
-    }
-  }, [user?.id]);
-
   const toggleFavorite = (e: React.MouseEvent, sectionId: string, sectionName: string) => {
     e.stopPropagation();
-    const saved = localStorage.getItem(`savedItems_${user?.id}`);
-    let items = saved ? JSON.parse(saved) : [];
-    
-    const exists = items.some((item: any) => item.id === sectionId && item.type === "airport");
-    
-    if (exists) {
-      items = items.filter((item: any) => !(item.id === sectionId && item.type === "airport"));
-      setFavorites(prev => prev.filter(id => id !== sectionId));
-    } else {
-      items.push({
-        id: sectionId,
-        name: sectionName,
-        type: "airport"
-      });
-      setFavorites(prev => [...prev, sectionId]);
-    }
-    
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(items));
+    toggleItem(sectionId, sectionName, "airport");
   };
 
   const toggleSection = (sectionId: string) => {
@@ -384,7 +357,7 @@ export default function Airport() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
           {sections.map((section) => {
             const IconComponent = section.icon;
-            const isFavorite = favorites.includes(section.id);
+            const isFavorite = isItemSaved(section.id, "airport");
             return (
               <div
                 key={section.id}
