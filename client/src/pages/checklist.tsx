@@ -1,7 +1,11 @@
-import { useState, useEffect } from "react";
-import { ChevronDown, ExternalLink, ClipboardCheck, Edit3, Lightbulb } from "lucide-react";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { ChevronDown, ExternalLink, ClipboardCheck, Edit3, Lightbulb, Loader2 } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { PageHeader } from "@/components/page-header";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/use-auth";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 interface ChecklistLink {
   title: string;
@@ -156,28 +160,128 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
 
 export default function Checklist() {
   const { primaryColor } = useTheme();
-  
-  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>(() => {
-    const saved = localStorage.getItem("checklistChecked");
-    return saved ? JSON.parse(saved) : {};
-  });
+  const { isAuthenticated, user } = useAuth();
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
   
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  
-  const [memo, setMemo] = useState<string>(() => {
-    const saved = localStorage.getItem("checklistMemo");
-    return saved || "";
+  const [localCheckedItems, setLocalCheckedItems] = useState<Record<string, boolean>>({});
+  const [localMemo, setLocalMemo] = useState<string>("");
+  const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const migrationDoneRef = useRef<boolean>(false);
+
+  // Fetch checklist from server
+  const { data: serverData, isLoading, isError, isSuccess } = useQuery<{ checkedItems: Record<string, boolean>; memo: string }>({
+    queryKey: ['/api/checklist'],
+    enabled: isAuthenticated && !!user?.id,
+    staleTime: 1000 * 30,
+    retry: 2,
   });
 
+  // Update local state when server data arrives
   useEffect(() => {
-    localStorage.setItem("checklistChecked", JSON.stringify(checkedItems));
-  }, [checkedItems]);
+    if (serverData) {
+      setLocalCheckedItems(serverData.checkedItems || {});
+      setLocalMemo(serverData.memo || "");
+    }
+  }, [serverData]);
 
+  // Migrate localStorage to server on first load (only if server fetch succeeded and server has no data)
   useEffect(() => {
-    localStorage.setItem("checklistMemo", memo);
-  }, [memo]);
+    // Only run migration after successful fetch, not on errors
+    if (!isAuthenticated || !user?.id || migrationDoneRef.current || isLoading || isError || !isSuccess) return;
+    
+    const migrateFromLocalStorage = async () => {
+      try {
+        const savedChecked = localStorage.getItem("checklistChecked");
+        const savedMemo = localStorage.getItem("checklistMemo");
+        
+        // Only migrate if localStorage has data AND server has no data (empty checkedItems)
+        const serverIsEmpty = !serverData || (Object.keys(serverData.checkedItems || {}).length === 0 && !serverData.memo);
+        
+        if ((savedChecked || savedMemo) && serverIsEmpty) {
+          const checkedItems = savedChecked ? JSON.parse(savedChecked) : {};
+          const memo = savedMemo || "";
+          
+          await apiRequest('PUT', '/api/checklist', { checkedItems, memo });
+          
+          localStorage.removeItem("checklistChecked");
+          localStorage.removeItem("checklistMemo");
+          
+          queryClient.invalidateQueries({ queryKey: ['/api/checklist'] });
+        } else if (savedChecked || savedMemo) {
+          // Server has data, just clear localStorage to avoid confusion
+          localStorage.removeItem("checklistChecked");
+          localStorage.removeItem("checklistMemo");
+        }
+      } catch (error) {
+        console.error("Migration error:", error);
+      }
+      migrationDoneRef.current = true;
+    };
+    
+    migrateFromLocalStorage();
+  }, [isAuthenticated, user?.id, queryClient, isLoading, isError, isSuccess, serverData]);
+
+  // Mutation to update checklist on server
+  const updateMutation = useMutation({
+    mutationFn: async (data: { checkedItems?: Record<string, boolean>; memo?: string }) => {
+      await apiRequest('PUT', '/api/checklist', data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/checklist'] });
+    },
+    onError: () => {
+      toast({ title: "저장 실패", description: "다시 시도해주세요.", variant: "destructive" });
+    },
+  });
+
+  // Debounced save function
+  const debouncedSave = useCallback((checkedItems: Record<string, boolean>, memo: string) => {
+    if (!isAuthenticated || !user?.id) return;
+    
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+    }
+    
+    debounceTimerRef.current = setTimeout(() => {
+      updateMutation.mutate({ checkedItems, memo });
+    }, 500);
+  }, [isAuthenticated, user?.id, updateMutation]);
+
+  // If not authenticated, use localStorage as fallback
+  const checkedItems = isAuthenticated ? localCheckedItems : (() => {
+    const saved = localStorage.getItem("checklistChecked");
+    return saved ? JSON.parse(saved) : {};
+  })();
+  
+  const memo = isAuthenticated ? localMemo : (localStorage.getItem("checklistMemo") || "");
+
+  const setCheckedItems = (updater: Record<string, boolean> | ((prev: Record<string, boolean>) => Record<string, boolean>)) => {
+    const newValue = typeof updater === 'function' ? updater(localCheckedItems) : updater;
+    setLocalCheckedItems(newValue);
+    if (isAuthenticated) {
+      debouncedSave(newValue, localMemo);
+    } else {
+      localStorage.setItem("checklistChecked", JSON.stringify(newValue));
+    }
+  };
+
+  const handleSetMemo = (value: string) => {
+    if (isAuthenticated && isLoading) return;
+    setLocalMemo(value);
+    if (isAuthenticated) {
+      debouncedSave(localCheckedItems, value);
+    } else {
+      localStorage.setItem("checklistMemo", value);
+    }
+  };
+
+  // Prevent edits while loading server data
+  const isEditable = !isAuthenticated || (!isLoading && serverData !== undefined);
 
   const toggleCheck = (id: string) => {
+    if (!isEditable) return;
     setCheckedItems(prev => ({
       ...prev,
       [id]: !prev[id]
@@ -226,7 +330,14 @@ export default function Checklist() {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden" data-testid="checklist-card">
+        {isAuthenticated && isLoading && (
+          <div className="flex items-center justify-center py-8 text-[#999999]" data-testid="checklist-loading">
+            <Loader2 className="w-5 h-5 animate-spin mr-2" />
+            <span>불러오는 중...</span>
+          </div>
+        )}
+
+        <div className={`bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden ${isAuthenticated && isLoading ? 'opacity-50 pointer-events-none' : ''}`} data-testid="checklist-card">
           {INITIAL_CHECKLIST.map((item, idx) => (
             <div key={item.id} data-testid={`checklist-item-${item.id}`}>
               <div
@@ -331,11 +442,12 @@ export default function Checklist() {
             <span className="text-[#1A1A1A] dark:text-[#ECEDEE] font-medium">추가 준비물 메모</span>
           </div>
           <textarea
-            className="w-full min-h-[160px] p-3 rounded-lg border border-[#E8E8E8] dark:border-[#404244] bg-[#F9F9F9] dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#ECEDEE] text-sm resize-none focus:outline-none focus:ring-2 focus:ring-opacity-50"
+            className="w-full min-h-[160px] p-3 rounded-lg border border-[#E8E8E8] dark:border-[#404244] bg-[#F9F9F9] dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#ECEDEE] text-sm resize-none focus:outline-none focus:ring-2 focus:ring-opacity-50 disabled:opacity-50"
             style={{ focusRingColor: primaryColor } as any}
             placeholder="추가로 챙겨야 할 물품을 메모하세요..."
             value={memo}
-            onChange={(e) => setMemo(e.target.value)}
+            onChange={(e) => handleSetMemo(e.target.value)}
+            disabled={isAuthenticated && isLoading}
             data-testid="memo-input"
           />
         </div>

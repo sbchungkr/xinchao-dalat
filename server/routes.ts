@@ -5,7 +5,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo, userChecklist, type InsertUserChecklist, updateUserChecklistSchema } from "@shared/schema";
 import { eq, asc, desc, ne, and, or, isNull, sql, like, inArray } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -6314,12 +6314,13 @@ export async function registerRoutes(
         return res.status(400).json({ error: "itemId, name, and type are required" });
       }
       
-      // Check if item already exists for this user
+      // Check if item already exists for this user (must match both itemId AND type)
       const existing = await db.select()
         .from(userSavedItems)
         .where(and(
           eq(userSavedItems.userId, userId),
-          eq(userSavedItems.itemId, itemId)
+          eq(userSavedItems.itemId, itemId),
+          eq(userSavedItems.type, type)
         ))
         .limit(1);
       
@@ -6466,10 +6467,15 @@ export async function registerRoutes(
         .from(userSavedItems)
         .where(eq(userSavedItems.userId, userId));
       
-      const existingItemIds = new Set(existingItems.map(item => item.itemId));
+      // Create a Set with itemId+type combination for proper duplicate checking
+      const existingItemKeys = new Set(existingItems.map(item => `${item.itemId}:${item.type}`));
       
-      // Filter out items that already exist
-      const newItems = items.filter(item => !existingItemIds.has(item.id || item.itemId));
+      // Filter out items that already exist (matching both itemId AND type)
+      const newItems = items.filter(item => {
+        const itemId = item.id || item.itemId;
+        const key = `${itemId}:${item.type}`;
+        return !existingItemKeys.has(key);
+      });
       
       if (newItems.length > 0) {
         await db.insert(userSavedItems)
@@ -6625,6 +6631,88 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Failed to bulk sync memos:", error);
       res.status(500).json({ error: "Failed to sync memos" });
+    }
+  });
+
+  // =====================================================
+  // USER CHECKLIST API (for cross-device sync)
+  // =====================================================
+  
+  // GET: Fetch checklist for the current user
+  app.get("/api/checklist", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const [checklist] = await db.select()
+        .from(userChecklist)
+        .where(eq(userChecklist.userId, userId))
+        .limit(1);
+      
+      if (!checklist) {
+        return res.json({ checkedItems: {}, memo: "" });
+      }
+      
+      res.json({
+        checkedItems: checklist.checkedItems || {},
+        memo: checklist.memo || "",
+      });
+    } catch (error) {
+      console.error("Failed to fetch checklist:", error);
+      res.status(500).json({ error: "Failed to fetch checklist" });
+    }
+  });
+  
+  // PUT: Update checklist (checked items and memo)
+  app.put("/api/checklist", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      // Validate request body with Zod schema
+      const parseResult = updateUserChecklistSchema.safeParse(req.body);
+      if (!parseResult.success) {
+        return res.status(400).json({ 
+          error: "Invalid request body", 
+          details: parseResult.error.errors 
+        });
+      }
+      
+      const { checkedItems, memo } = parseResult.data;
+      
+      // Check if checklist exists
+      const [existing] = await db.select()
+        .from(userChecklist)
+        .where(eq(userChecklist.userId, userId))
+        .limit(1);
+      
+      if (existing) {
+        const [updated] = await db.update(userChecklist)
+          .set({
+            checkedItems: checkedItems !== undefined ? checkedItems : existing.checkedItems,
+            memo: memo !== undefined ? memo : existing.memo,
+            updatedAt: new Date(),
+          })
+          .where(eq(userChecklist.id, existing.id))
+          .returning();
+        return res.json(updated);
+      } else {
+        const [newChecklist] = await db.insert(userChecklist)
+          .values({
+            userId,
+            checkedItems: checkedItems || {},
+            memo: memo || "",
+          })
+          .returning();
+        return res.status(201).json(newChecklist);
+      }
+    } catch (error) {
+      console.error("Failed to update checklist:", error);
+      res.status(500).json({ error: "Failed to update checklist" });
     }
   });
 

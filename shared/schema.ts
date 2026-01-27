@@ -1047,3 +1047,31 @@ export const insertUserCategoryMemoSchema = createInsertSchema(userCategoryMemos
 
 export type InsertUserCategoryMemo = z.infer<typeof insertUserCategoryMemoSchema>;
 export type UserCategoryMemo = typeof userCategoryMemos.$inferSelect;
+
+// User Checklist Table (for cross-device sync)
+export const userChecklist = pgTable("user_checklist", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  checkedItems: jsonb("checked_items").default({}).notNull(), // { "1": true, "2": false, ... }
+  memo: text("memo"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  userIdIdx: index("user_checklist_user_id_idx").on(table.userId),
+}));
+
+export const insertUserChecklistSchema = createInsertSchema(userChecklist).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+// Schema for checklist update requests (partial, stricter boolean map validation)
+export const updateUserChecklistSchema = z.object({
+  checkedItems: z.record(z.string(), z.boolean()).optional(),
+  memo: z.string().optional(),
+}).strict();
+
+export type InsertUserChecklist = z.infer<typeof insertUserChecklistSchema>;
+export type UpdateUserChecklist = z.infer<typeof updateUserChecklistSchema>;
+export type UserChecklist = typeof userChecklist.$inferSelect;

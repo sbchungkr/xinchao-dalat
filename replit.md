@@ -176,8 +176,39 @@ npm run dev
 
 ### 마이그레이션 전략
 사용자 첫 로그인 시 localStorage의 기존 데이터를 서버로 자동 마이그레이션한 후 localStorage 데이터 삭제.
+- **충돌 방지**: 서버 fetch 성공 시에만 마이그레이션 실행 (isSuccess=true, isError=false)
+- **서버 우선**: 서버에 데이터가 있으면 localStorage 데이터 무시하고 삭제
 
 ### 수정된 파일
 - `client/src/pages/my-list.tsx` - 서버 API 사용
 - `client/src/pages/travel-tips.tsx` - isItemSaved 훅 사용
 - `client/src/hooks/use-saved-items.ts` - 신규 생성
+
+## 체크리스트 서버 동기화 (2026-01-27 구현)
+
+### 데이터베이스 테이블
+- **user_checklist**: 사용자별 체크리스트 상태 저장 (id, user_id, checked_items, memo, created_at, updated_at)
+- checked_items: JSONB 타입, { "1": true, "2": false, ... } 형식
+
+### API 엔드포인트
+- `GET /api/checklist` - 사용자 체크리스트 조회
+- `PUT /api/checklist` - 체크리스트 저장/수정 (Zod 검증 적용)
+
+### Zod 검증 (updateUserChecklistSchema)
+```typescript
+z.object({
+  checkedItems: z.record(z.string(), z.boolean()).optional(),
+  memo: z.string().optional(),
+}).strict(); // 알 수 없는 필드 거부
+```
+
+### 클라이언트 구현 (checklist.tsx)
+- TanStack Query로 서버 데이터 fetch
+- 디바운스된 저장 (500ms)
+- 로딩 상태에서 편집 비활성화
+- 네트워크 오류 시 마이그레이션 방지
+
+### 마이그레이션 전략
+- 서버 fetch 성공 후에만 localStorage 마이그레이션 실행
+- 서버에 데이터가 있으면 localStorage 무시하고 삭제
+- 비인증 사용자는 localStorage 사용 (폴백)
