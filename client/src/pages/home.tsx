@@ -34,7 +34,7 @@ import currencyImage from "@assets/thumbnails/Vietnamese-Currency-1_176868784324
 import airportImage from "@assets/thumbnails/airport_terminal_arr_0b7ece18_thumb.webp";
 import landmarksImage from "@assets/thumbnails/b4a12d1d608341cf8f3cfca61fd751a4_1768683413920_thumb.webp";
 import tipsImage from "@assets/thumbnails/travel_planning_map__f5f388b7_thumb.webp";
-import hotplacesImage from "@assets/thumbnails/da-nang-vietnam-nightlife-09_1686936400_1768687807822_thumb.webp";
+import hotplacesImage from "@/assets/images/danang-hotplace.jpg";
 import premiumImage from "@assets/thumbnails/premium_1768685864477_thumb.webp";
 import emergencyImage from "@assets/thumbnails/image_1768686255091_thumb.webp";
 import businessImage from "@assets/thumbnails/image_1768686537346_thumb.webp";
