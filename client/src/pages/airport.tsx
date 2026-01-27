@@ -24,9 +24,9 @@ export default function Airport() {
     }
   }, [searchString]);
 
-  const toggleFavorite = (e: React.MouseEvent, sectionId: string, sectionName: string) => {
+  const toggleFavorite = (e: React.MouseEvent, sectionId: string, sectionName: string, sectionImage?: string) => {
     e.stopPropagation();
-    toggleItem(sectionId, sectionName, "airport");
+    toggleItem(sectionId, sectionName, "airport", { image: sectionImage });
   };
 
   const toggleSection = (sectionId: string) => {
@@ -374,7 +374,7 @@ export default function Airport() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <button
-                    onClick={(e) => toggleFavorite(e, section.id, section.name)}
+                    onClick={(e) => toggleFavorite(e, section.id, section.name, section.image)}
                     className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/50 flex items-center justify-center z-10"
                     data-testid={`button-favorite-${section.id}`}
                   >

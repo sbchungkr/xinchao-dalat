@@ -832,7 +832,7 @@ export default function MyList() {
     return acc;
   }, {} as Record<ItemType, SavedItem[]>);
 
-  const categoryOrder: ItemType[] = ["custom", "info", "spot", "restaurant", "place", "hotel", "exchange", "card", "atm", "tip", "premium", "emergency", "airport"];
+  const categoryOrder: ItemType[] = ["custom", "info", "spot", "restaurant", "place", "hotel", "exchange", "card", "atm", "tip", "premium", "airport", "emergency"];
   const sortedCategories = categoryOrder.filter(cat => cat !== 'custom' && (cat === 'info' || groupedItems[cat]?.length > 0));
 
   const locationItems = savedItems.filter(item => 
@@ -1352,10 +1352,12 @@ export default function MyList() {
                       imageUrl = communicationCardImage;
                     } else if (item.type === 'exchange' && EXCHANGE_IMAGES[item.id]) {
                       imageUrl = EXCHANGE_IMAGES[item.id];
-                    } else if (item.type === 'emergency' && EMERGENCY_IMAGES[item.id]) {
-                      imageUrl = EMERGENCY_IMAGES[item.id];
-                    } else if (item.type === 'airport' && AIRPORT_IMAGES[item.id]) {
-                      imageUrl = AIRPORT_IMAGES[item.id];
+                    } else if (item.type === 'emergency') {
+                      imageUrl = item.image || EMERGENCY_IMAGES[item.id] || emergencyPhoneImage;
+                    } else if (item.type === 'airport') {
+                      imageUrl = item.image || AIRPORT_IMAGES[item.id] || "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400&h=300&fit=crop";
+                    } else if (item.type === 'card') {
+                      imageUrl = item.image || "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop";
                     } else if (item.type === 'spot') {
                       imageUrl = getSpotImage(item.id);
                     } else if (item.type === 'custom' && item.category) {

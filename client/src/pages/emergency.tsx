@@ -118,9 +118,9 @@ export default function Emergency() {
     }
   }, [searchString]);
 
-  const toggleFavorite = (e: React.MouseEvent, sectionId: string, sectionTitle: string) => {
+  const toggleFavorite = (e: React.MouseEvent, sectionId: string, sectionTitle: string, sectionImage?: string) => {
     e.stopPropagation();
-    toggleItem(sectionId, sectionTitle, "emergency");
+    toggleItem(sectionId, sectionTitle, "emergency", { image: sectionImage });
   };
 
   const handleCall = (phoneNumber: string) => {
@@ -742,7 +742,7 @@ export default function Emergency() {
                     className="w-full h-full object-cover"
                   />
                   <button
-                    onClick={(e) => toggleFavorite(e, section.id, section.title)}
+                    onClick={(e) => toggleFavorite(e, section.id, section.title, section.image)}
                     className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/50 flex items-center justify-center"
                     data-testid={`button-favorite-${section.id}`}
                   >
