@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, Building, UsersRound, Wine, Compass, HelpCircle, LayoutGrid, RefreshCw, Copy } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, Building, UsersRound, Wine, Compass, HelpCircle, LayoutGrid, RefreshCw, Copy, Plus, Pencil, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
 import { useSearch, useLocation, Link } from "wouter";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { queryClient, apiRequest } from "@/lib/queryClient";
 import PremiumRequired from "./premium-required";
 import * as LucideIcons from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
@@ -157,6 +158,26 @@ export default function Premium() {
       });
     }
   };
+
+  const deletePostMutation = useMutation({
+    mutationFn: async (postId: string) => {
+      await apiRequest("DELETE", `/api/community/posts/${postId}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/community/summary"] });
+      toast({ title: "게시글이 삭제되었습니다." });
+    },
+    onError: () => {
+      toast({ title: "삭제 실패", description: "게시글 삭제에 실패했습니다.", variant: "destructive" });
+    },
+  });
+
+  const handleDeletePost = (postId: string) => {
+    if (confirm("정말로 이 게시글을 삭제하시겠습니까?")) {
+      deletePostMutation.mutate(postId);
+    }
+  };
+
   const [restaurantFilters, setRestaurantFilters] = useState<Record<string, string>>({});
   const [showAllRestaurants, setShowAllRestaurants] = useState<Record<string, boolean>>({});
   const [cardCategoryFilters, setCardCategoryFilters] = useState<Record<string, string>>({});
@@ -633,10 +654,20 @@ export default function Premium() {
             })()}
             
             {/* 다낭정보 게시판 타이틀 */}
-            <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white mb-3 mt-8 flex items-center gap-2">
-              <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
-              다낭정보 게시판
-            </h2>
+            <div className="flex items-center justify-between mb-3 mt-8">
+              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white flex items-center gap-2">
+                <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
+                다낭정보 게시판
+              </h2>
+              {(user?.role === 'admin' || user?.role === 'sub_admin') && (
+                <Link href={`/community/${selectedCommunityTab === 'all' ? 'free' : selectedCommunityTab}/write`}>
+                  <Button size="sm" className="border-0 gap-1 bg-[#1E3A5F] hover:bg-[#2C4A6F] text-white" data-testid="button-admin-write-post">
+                    <Plus className="w-4 h-4" />
+                    글쓰기
+                  </Button>
+                </Link>
+              )}
+            </div>
             
             {/* 커뮤니티 게시판 카테고리 탭 - 색상 구분 스타일 */}
             <div className="mb-1">
@@ -745,47 +776,66 @@ export default function Premium() {
                             </div>
                             <div className="space-y-1.5">
                               {catPosts.map((post) => (
-                                <Link key={post.id} href={`/community/post/${post.id}`}>
-                                  <div 
-                                    className="flex items-center gap-2 py-1.5 hover-elevate cursor-pointer rounded px-1"
-                                    data-testid={`link-community-post-${post.id}`}
-                                  >
-                                    {/* 게시글 이미지 썸네일 */}
-                                    <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
-                                      {post.coverImage ? (
-                                        <img 
-                                          src={post.coverImage} 
-                                          alt={post.title}
-                                          className="w-full h-full object-cover"
-                                          loading="lazy"
-                                          decoding="async"
-                                        />
-                                      ) : (
-                                        <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
-                                          <MessageSquare className="w-4 h-4" style={{ color: `${primaryColor}60` }} />
-                                        </div>
-                                      )}
+                                <div 
+                                  key={post.id}
+                                  className="flex items-center gap-2 py-1.5 hover-elevate cursor-pointer rounded px-1"
+                                  data-testid={`link-community-post-${post.id}`}
+                                  onClick={() => navigate(`/community/post/${post.id}`)}
+                                >
+                                  {/* 게시글 이미지 썸네일 */}
+                                  <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
+                                    {post.coverImage ? (
+                                      <img 
+                                        src={post.coverImage} 
+                                        alt={post.title}
+                                        className="w-full h-full object-cover"
+                                        loading="lazy"
+                                        decoding="async"
+                                      />
+                                    ) : (
+                                      <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
+                                        <MessageSquare className="w-4 h-4" style={{ color: `${primaryColor}60` }} />
+                                      </div>
+                                    )}
+                                  </div>
+                                  {/* 제목 및 메타 정보 */}
+                                  <div className="flex-1 min-w-0">
+                                    <div className="flex items-center gap-1">
+                                      {post.isPinned && <Pin className="w-3 h-3 text-yellow-500 shrink-0" />}
+                                      <span className="text-base text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 font-medium">
+                                        {post.title}
+                                      </span>
                                     </div>
-                                    {/* 제목 및 메타 정보 */}
-                                    <div className="flex-1 min-w-0">
-                                      <div className="flex items-center gap-1">
-                                        {post.isPinned && <Pin className="w-3 h-3 text-yellow-500 shrink-0" />}
-                                        <span className="text-base text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 font-medium">
-                                          {post.title}
-                                        </span>
-                                      </div>
-                                      {/* 작성자 날짜.시간 + 조회수/댓글수 */}
-                                      <div className="flex items-center justify-between mt-0.5">
-                                        <span className="text-[10px] text-muted-foreground">
-                                          {((post as any).authorRole === 'admin' || (post as any).authorRole === 'sub_admin') ? '관리자' : post.authorName} {new Date(post.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false })}
-                                        </span>
-                                        <span className="text-[10px] text-muted-foreground">
-                                          조회 {post.viewCount} 댓글 {(post as any).commentCount || 0}
-                                        </span>
-                                      </div>
+                                    {/* 작성자 날짜.시간 + 조회수/댓글수 */}
+                                    <div className="flex items-center justify-between mt-0.5">
+                                      <span className="text-[10px] text-muted-foreground">
+                                        {((post as any).authorRole === 'admin' || (post as any).authorRole === 'sub_admin') ? '관리자' : post.authorName} {new Date(post.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false })}
+                                      </span>
+                                      <span className="text-[10px] text-muted-foreground">
+                                        조회 {post.viewCount} 댓글 {(post as any).commentCount || 0}
+                                      </span>
                                     </div>
                                   </div>
-                                </Link>
+                                  {/* 관리자 수정/삭제 버튼 */}
+                                  {(user?.role === 'admin' || user?.role === 'sub_admin') && (
+                                    <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+                                      <button
+                                        onClick={() => navigate(`/community/${catId}/write?edit=${post.id}`)}
+                                        className="w-7 h-7 rounded-md flex items-center justify-center bg-blue-100 dark:bg-blue-900/30 hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"
+                                        data-testid={`button-edit-post-${post.id}`}
+                                      >
+                                        <Pencil className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                                      </button>
+                                      <button
+                                        onClick={() => handleDeletePost(post.id)}
+                                        className="w-7 h-7 rounded-md flex items-center justify-center bg-red-100 dark:bg-red-900/30 hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors"
+                                        data-testid={`button-delete-post-${post.id}`}
+                                      >
+                                        <Trash2 className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
+                                      </button>
+                                    </div>
+                                  )}
+                                </div>
                               ))}
                             </div>
                           </Card>
@@ -863,44 +913,63 @@ export default function Premium() {
                   {listPosts.length > 0 && (
                     <div className="space-y-1.5">
                       {listPosts.map((post) => (
-                        <Link key={post.id} href={`/community/post/${post.id}`}>
-                          <div 
-                            className="flex items-center gap-2 py-1.5 hover-elevate cursor-pointer rounded px-1"
-                            data-testid={`link-community-post-${post.id}`}
-                          >
-                            {/* 게시글 이미지 썸네일 */}
-                            <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
-                              {post.coverImage ? (
-                                <img 
-                                  src={post.coverImage} 
-                                  alt={post.title}
-                                  className="w-full h-full object-cover"
-                                  loading="lazy"
-                                  decoding="async"
-                                />
-                              ) : (
-                                <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
-                                  <CategoryIcon className="w-4 h-4" style={{ color: `${primaryColor}60` }} />
-                                </div>
-                              )}
-                            </div>
-                            {/* 제목 및 메타 정보 */}
-                            <div className="flex-1 min-w-0">
-                              <span className="text-base text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 font-medium">
-                                {post.title}
-                              </span>
-                              {/* 작성자 날짜.시간 + 조회수/댓글수 */}
-                              <div className="flex items-center justify-between mt-0.5">
-                                <span className="text-[10px] text-muted-foreground">
-                                  {((post as any).authorRole === 'admin' || (post as any).authorRole === 'sub_admin') ? '관리자' : post.authorName} {new Date(post.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false })}
-                                </span>
-                                <span className="text-[10px] text-muted-foreground">
-                                  조회 {post.viewCount} 댓글 {(post as any).commentCount || 0}
-                                </span>
+                        <div 
+                          key={post.id}
+                          className="flex items-center gap-2 py-1.5 hover-elevate cursor-pointer rounded px-1"
+                          data-testid={`link-community-post-${post.id}`}
+                          onClick={() => navigate(`/community/post/${post.id}`)}
+                        >
+                          {/* 게시글 이미지 썸네일 */}
+                          <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
+                            {post.coverImage ? (
+                              <img 
+                                src={post.coverImage} 
+                                alt={post.title}
+                                className="w-full h-full object-cover"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
+                                <CategoryIcon className="w-4 h-4" style={{ color: `${primaryColor}60` }} />
                               </div>
+                            )}
+                          </div>
+                          {/* 제목 및 메타 정보 */}
+                          <div className="flex-1 min-w-0">
+                            <span className="text-base text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 font-medium">
+                              {post.title}
+                            </span>
+                            {/* 작성자 날짜.시간 + 조회수/댓글수 */}
+                            <div className="flex items-center justify-between mt-0.5">
+                              <span className="text-[10px] text-muted-foreground">
+                                {((post as any).authorRole === 'admin' || (post as any).authorRole === 'sub_admin') ? '관리자' : post.authorName} {new Date(post.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false })}
+                              </span>
+                              <span className="text-[10px] text-muted-foreground">
+                                조회 {post.viewCount} 댓글 {(post as any).commentCount || 0}
+                              </span>
                             </div>
                           </div>
-                        </Link>
+                          {/* 관리자 수정/삭제 버튼 */}
+                          {(user?.role === 'admin' || user?.role === 'sub_admin') && (
+                            <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+                              <button
+                                onClick={() => navigate(`/community/${category}/write?edit=${post.id}`)}
+                                className="w-7 h-7 rounded-md flex items-center justify-center bg-blue-100 dark:bg-blue-900/30 hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"
+                                data-testid={`button-edit-post-${post.id}`}
+                              >
+                                <Pencil className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                              </button>
+                              <button
+                                onClick={() => handleDeletePost(post.id)}
+                                className="w-7 h-7 rounded-md flex items-center justify-center bg-red-100 dark:bg-red-900/30 hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors"
+                                data-testid={`button-delete-post-${post.id}`}
+                              >
+                                <Trash2 className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
+                              </button>
+                            </div>
+                          )}
+                        </div>
                       ))}
                     </div>
                   )}
