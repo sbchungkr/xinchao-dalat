@@ -656,7 +656,7 @@ export default function BusinessApprovals() {
             <Switch
               checked={business.isActive}
               onCheckedChange={(checked) => toggleActiveMutation.mutate({ id: business.id, isActive: checked })}
-              className={`${business.isActive ? "data-[state=checked]:bg-green-500" : "data-[state=unchecked]:bg-red-500"}`}
+              className={`scale-75 ${business.isActive ? "data-[state=checked]:bg-green-500" : "data-[state=unchecked]:bg-red-500"}`}
               data-testid={`switch-active-${business.id}`}
             />
           </div>
