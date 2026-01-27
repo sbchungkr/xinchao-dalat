@@ -1356,8 +1356,6 @@ export default function MyList() {
                       imageUrl = item.image || EMERGENCY_IMAGES[item.id] || emergencyPhoneImage;
                     } else if (item.type === 'airport') {
                       imageUrl = item.image || AIRPORT_IMAGES[item.id] || "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400&h=300&fit=crop";
-                    } else if (item.type === 'card') {
-                      imageUrl = item.image || "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop";
                     } else if (item.type === 'spot') {
                       imageUrl = getSpotImage(item.id);
                     } else if (item.type === 'custom' && item.category) {
@@ -1438,6 +1436,58 @@ export default function MyList() {
                             </div>
                             <div className="flex items-center gap-1">
                               <ExternalLink className="w-4 h-4 text-[#999999]" />
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-6 w-6 text-[#999999] hover:text-[#F44336]"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  removeItem(item.id, item.type);
+                                }}
+                                data-testid={`button-remove-${item.type}-${item.id}`}
+                              >
+                                <Trash2 className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    }
+                    
+                    if (item.type === 'card') {
+                      return (
+                        <div 
+                          key={`${item.type}-${item.id}`}
+                          className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] cursor-pointer hover-elevate"
+                          onClick={handleClick}
+                          data-testid={`saved-item-${item.type}-${item.id}`}
+                        >
+                          <div className="p-3 flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <div 
+                                className="w-8 h-8 rounded-lg flex items-center justify-center"
+                                style={{ backgroundColor: `${CATEGORY_CONFIG.card.color}20` }}
+                              >
+                                <CreditCard className="w-4 h-4" style={{ color: CATEGORY_CONFIG.card.color }} />
+                              </div>
+                              <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-pre-line">
+                                {item.name}
+                              </h3>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              {item.mapUrl && (
+                                <div 
+                                  className="px-2 py-1 rounded-md flex items-center gap-1 cursor-pointer"
+                                  style={{ backgroundColor: `${CATEGORY_CONFIG.card.color}15` }}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    window.open(item.mapUrl!, '_blank');
+                                  }}
+                                >
+                                  <MapPin className="w-3 h-3" style={{ color: CATEGORY_CONFIG.card.color }} />
+                                  <span className="text-xs font-medium" style={{ color: CATEGORY_CONFIG.card.color }}>지도 보기</span>
+                                </div>
+                              )}
                               <Button
                                 variant="ghost"
                                 size="icon"
