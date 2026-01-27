@@ -1968,7 +1968,7 @@ export default function Places() {
                     data-testid={`place-card-${place.id}`}
                   >
                     <div 
-                      className="aspect-[2/1] relative cursor-pointer"
+                      className="aspect-[16/9] relative cursor-pointer"
                       onClick={() => setSelectedPlace(place)}
                     >
                       <OptimizedImage 
