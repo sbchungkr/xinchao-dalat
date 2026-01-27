@@ -212,10 +212,13 @@ function SearchModal({
           }
         }
         
+        const categoryId = b.categoryId || '';
+        const fallbackImage = getCategoryFallbackImage(categoryId, b.businessOrigin);
+        
         return {
           id: `business-${b.id}`,
           name: b.name,
-          category: b.categoryId?.replace('vn-', '') || '',
+          category: categoryId,
           subcategory: b.subcategoryId || '',
           rating: 0,
           reviews: '',
@@ -226,7 +229,7 @@ function SearchModal({
           website: b.website,
           hours: hoursStr,
           kakaoUrl: b.kakaoUrl,
-          images: b.mainImage ? [b.mainImage] : [],
+          images: b.mainImage ? [b.mainImage] : [fallbackImage],
           mainImage: b.mainImage,
           galleryImages: galleryArr.length > 0 ? galleryArr : undefined,
           services: servicesArr.length > 0 ? servicesArr : undefined,
@@ -597,6 +600,17 @@ const SAMPLE_IMAGES_VN: Record<string, string> = {
   "vn-club": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
 };
 
+// 카테고리 기반 fallback 이미지 가져오기 헬퍼 함수
+function getCategoryFallbackImage(categoryId: string, businessOrigin?: string): string {
+  const isVietnamese = businessOrigin === "vietnamese" || categoryId.startsWith("vn-");
+  if (isVietnamese) {
+    // vn- prefix가 없으면 붙여서 SAMPLE_IMAGES_VN에서 찾기
+    const vnCategoryId = categoryId.startsWith("vn-") ? categoryId : `vn-${categoryId}`;
+    return SAMPLE_IMAGES_VN[vnCategoryId] || SAMPLE_IMAGES[categoryId] || SAMPLE_IMAGES["massage"];
+  }
+  return SAMPLE_IMAGES[categoryId] || SAMPLE_IMAGES["massage"];
+}
+
 export default function Places() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
@@ -721,10 +735,13 @@ export default function Places() {
           } catch { hoursStr = ''; }
         }
         
+        const categoryId = b.categoryId || '';
+        const fallbackImage = getCategoryFallbackImage(categoryId, b.businessOrigin);
+        
         return {
           id: `business-${b.id}`,
           name: b.name,
-          category: b.categoryId?.replace('vn-', '') || '',
+          category: categoryId,
           subcategory: b.subcategoryId || '',
           rating: 0,
           reviews: '',
@@ -735,7 +752,7 @@ export default function Places() {
           website: b.website,
           hours: hoursStr,
           kakaoUrl: b.kakaoUrl,
-          images: b.mainImage ? [b.mainImage] : [],
+          images: b.mainImage ? [b.mainImage] : [fallbackImage],
           mainImage: b.mainImage,
           galleryImages: galleryArr.length > 0 ? galleryArr : undefined,
           services: servicesArr.length > 0 ? servicesArr : undefined,
@@ -957,9 +974,9 @@ export default function Places() {
         } catch { alertsArr = []; }
       }
       
-      // Get fallback image based on category
+      // Get fallback image based on category and business origin
       const categoryId = b.categoryId || "";
-      const fallbackImage = SAMPLE_IMAGES[categoryId] || SAMPLE_IMAGES["massage"];
+      const fallbackImage = getCategoryFallbackImage(categoryId, b.businessOrigin);
       const mainImage = b.mainImage || fallbackImage;
       
       return {
@@ -1082,7 +1099,7 @@ export default function Places() {
           }
           
           const categoryId = business.categoryId || "";
-          const fallbackImage = SAMPLE_IMAGES[categoryId] || SAMPLE_IMAGES["massage"];
+          const fallbackImage = getCategoryFallbackImage(categoryId, business.businessOrigin);
           const mainImage = business.mainImage || fallbackImage;
           
           const place: Place = {
@@ -1295,7 +1312,7 @@ export default function Places() {
           <div className="relative min-h-full">
             <div className="relative w-full" style={{ aspectRatio: '3 / 1.95' }}>
               <img 
-                src={place.images?.[0] || SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
+                src={place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
                 alt={place.name}
                 className="w-full h-full object-cover"
               />
@@ -1931,10 +1948,10 @@ export default function Places() {
                       onClick={() => setSelectedPlace(place)}
                     >
                       <OptimizedImage 
-                        src={place.images?.[0] || SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
+                        src={place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
                         alt={place.name}
                         className="w-full h-full object-cover"
-                        fallbackSrc={SAMPLE_IMAGES[place.category] || SAMPLE_IMAGES["massage"]}
+                        fallbackSrc={getCategoryFallbackImage(place.category, place.businessOrigin)}
                       />
                       <button
                         onClick={(e) => toggleFavorite(e, place.id, place.name, place.category, place.mainImage || place.galleryImages?.[0] || place.images?.[0])}
