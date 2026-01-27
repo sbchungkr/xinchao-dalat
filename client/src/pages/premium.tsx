@@ -816,25 +816,6 @@ export default function Premium() {
                                       </span>
                                     </div>
                                   </div>
-                                  {/* 관리자 수정/삭제 버튼 */}
-                                  {(user?.role === 'admin' || user?.role === 'sub_admin') && (
-                                    <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
-                                      <button
-                                        onClick={() => navigate(`/community/${catId}/write?edit=${post.id}`)}
-                                        className="w-7 h-7 rounded-md flex items-center justify-center bg-blue-100 dark:bg-blue-900/30 hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"
-                                        data-testid={`button-edit-post-${post.id}`}
-                                      >
-                                        <Pencil className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                                      </button>
-                                      <button
-                                        onClick={() => handleDeletePost(post.id)}
-                                        className="w-7 h-7 rounded-md flex items-center justify-center bg-red-100 dark:bg-red-900/30 hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors"
-                                        data-testid={`button-delete-post-${post.id}`}
-                                      >
-                                        <Trash2 className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
-                                      </button>
-                                    </div>
-                                  )}
                                 </div>
                               ))}
                             </div>
