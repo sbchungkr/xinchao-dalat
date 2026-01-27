@@ -1408,17 +1408,17 @@ export default function MyList() {
                               </span>
                             </div>
                           )}
-                          <div className="p-1.5">
+                          <div className="px-2 py-1">
                             <div className="flex items-start justify-between gap-1">
                               <div className="flex-1 min-w-0">
-                                <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
+                                <h3 className="font-medium text-xs text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 leading-tight">
                                   {item.name}
                                 </h3>
                               </div>
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-6 w-6 text-[#999999] hover:text-[#F44336] flex-shrink-0"
+                                className="h-5 w-5 text-[#999999] hover:text-[#F44336] flex-shrink-0"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   removeItem(item.id, item.type);
@@ -1468,11 +1468,11 @@ export default function MyList() {
                             )}
                           </div>
                         )}
-                        <div className="p-1.5">
+                        <div className="px-2 py-1">
                           <div className="flex items-start justify-between gap-1">
                             <div className="flex-1 min-w-0">
                               {item.type !== 'custom' && (
-                                <h3 className={`font-medium text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 ${item.type === 'tip' ? 'text-base' : 'text-sm'}`}>
+                                <h3 className={`font-medium text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 leading-tight ${item.type === 'tip' ? 'text-sm' : 'text-xs'}`}>
                                   {displayName}
                                 </h3>
                               )}
@@ -1485,7 +1485,7 @@ export default function MyList() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-6 w-6 text-[#999999] hover:text-[#F44336] flex-shrink-0"
+                              className="h-5 w-5 text-[#999999] hover:text-[#F44336] flex-shrink-0"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 removeItem(item.id, item.type);
