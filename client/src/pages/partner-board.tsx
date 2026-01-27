@@ -41,7 +41,7 @@ export default function PartnerBoard() {
   const limit = 20;
 
   const { data, isLoading, error } = useQuery<{ posts: PartnerBoardPost[], total: number }>({
-    queryKey: ['/api/partner-board/posts', { limit, offset }],
+    queryKey: [`/api/partner-board/posts?limit=${limit}&offset=${offset}`],
     enabled: !!user && (user.role === 'business' || user.role === 'admin' || user.role === 'subadmin'),
   });
 

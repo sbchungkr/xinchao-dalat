@@ -27,7 +27,7 @@ export default function PartnerBoardDetail() {
   const { user } = useAuth();
 
   const { data: post, isLoading, error } = useQuery<PartnerBoardPost>({
-    queryKey: ['/api/partner-board/posts', id],
+    queryKey: [`/api/partner-board/posts/${id}`],
     enabled: !!id && !!user && (user.role === 'business' || user.role === 'admin' || user.role === 'subadmin'),
   });
 
