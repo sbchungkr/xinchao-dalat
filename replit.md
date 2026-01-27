@@ -147,25 +147,37 @@ npm run dev
 - **business_inquiries**: user_id, status, created_at
 - **categories**: parent_id, business_origin, level
 
-## 내 리스트 저장 시스템 (2026-01-26 수정)
+## 내 리스트 저장 시스템 (2026-01-27 서버 동기화로 마이그레이션)
 
-### 문제 원인 분석
-기존 코드에서 `savedItems` 상태가 초기화되는 문제 발견:
-1. 컴포넌트 마운트 시 `user.id`가 아직 로드되지 않아 `undefined` 상태일 때
-2. useState lazy initializer가 `savedItems_undefined` 키로 localStorage를 조회
-3. 데이터가 없으므로 빈 배열 `[]`로 초기화
-4. 이후 `user.id`가 로드되면 useEffect가 빈 배열을 localStorage에 저장
-5. 사용자의 기존 데이터가 덮어씌워짐
+### 주요 변경사항
+기존 localStorage 기반 저장에서 **서버 데이터베이스 기반 저장**으로 전환하여 크로스 디바이스 동기화 문제를 근본적으로 해결함.
 
-### 해결 방법
-모든 savedItems를 사용하는 페이지에 `useRef`를 사용한 초기화 추적 패턴 적용:
-- `initializedRef.current`가 `true`일 때만 localStorage에 저장
-- user.id가 변경될 때 localStorage에서 데이터 로드 후 `initializedRef.current = true` 설정
+### 데이터베이스 테이블
+- **user_saved_items**: 사용자별 저장된 아이템 (id, user_id, item_id, item_type, item_name, item_data, created_at, updated_at)
+- **user_category_memos**: 카테고리별 메모 (id, user_id, category, memo, created_at, updated_at)
+
+### API 엔드포인트
+- `GET /api/saved-items` - 사용자 저장 아이템 조회
+- `POST /api/saved-items` - 아이템 저장
+- `PATCH /api/saved-items/:itemId` - 아이템 수정
+- `DELETE /api/saved-items/:itemId` - 아이템 삭제
+- `POST /api/saved-items/bulk-sync` - localStorage 데이터 일괄 마이그레이션
+- `GET /api/category-memos` - 카테고리 메모 조회
+- `POST /api/category-memos` - 카테고리 메모 저장
+
+### useSavedItems 훅 (`client/src/hooks/use-saved-items.ts`)
+재사용 가능한 훅으로 모든 저장 관련 기능 제공:
+- `savedItems`: 저장된 아이템 배열
+- `isItemSaved(itemId, type)`: 저장 여부 확인
+- `toggleItem(item)`: 저장/삭제 토글
+- `addItem(item)`: 아이템 추가
+- `deleteItem(itemId, type)`: 아이템 삭제
+- `updateItem(itemId, updates)`: 아이템 수정
+
+### 마이그레이션 전략
+사용자 첫 로그인 시 localStorage의 기존 데이터를 서버로 자동 마이그레이션한 후 localStorage 데이터 삭제.
 
 ### 수정된 파일
-- `client/src/pages/my-list.tsx`
-- `client/src/pages/attractions.tsx`
-- `client/src/pages/restaurants.tsx`
-- `client/src/pages/accommodations.tsx`
-- `client/src/pages/currency.tsx`
-- `client/src/pages/business-detail.tsx`
+- `client/src/pages/my-list.tsx` - 서버 API 사용
+- `client/src/pages/travel-tips.tsx` - isItemSaved 훅 사용
+- `client/src/hooks/use-saved-items.ts` - 신규 생성

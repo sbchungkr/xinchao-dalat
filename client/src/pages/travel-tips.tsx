@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, Lightbulb, Heart, X } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
+import { useSavedItems } from "@/hooks/use-saved-items";
 import { useSearch } from "wouter";
 import travelTipsData from "@/data/travel-tips.json";
 import * as LucideIcons from "lucide-react";
@@ -59,10 +60,10 @@ interface SavedItem {
 export default function TravelTips() {
   const { primaryColor } = useTheme();
   const { user } = useAuth();
+  const { savedItems, isItemSaved, toggleItem: toggleSavedItem } = useSavedItems();
   const searchString = useSearch();
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
-  const [favorites, setFavorites] = useState<string[]>([]);
 
   useEffect(() => {
     const params = new URLSearchParams(searchString);
@@ -72,37 +73,9 @@ export default function TravelTips() {
     }
   }, [searchString]);
 
-  useEffect(() => {
-    const saved = localStorage.getItem(`savedItems_${user?.id}`);
-    if (saved) {
-      const items: SavedItem[] = JSON.parse(saved);
-      const tipIds = items
-        .filter(item => item.type === "tip")
-        .map(item => item.id);
-      setFavorites(tipIds);
-    }
-  }, [user?.id]);
-
   const toggleFavorite = (e: React.MouseEvent, sectionId: string, sectionTitle: string) => {
     e.stopPropagation();
-    const saved = localStorage.getItem(`savedItems_${user?.id}`);
-    let items: SavedItem[] = saved ? JSON.parse(saved) : [];
-    
-    const exists = items.some(item => item.id === sectionId && item.type === "tip");
-    
-    if (exists) {
-      items = items.filter(item => !(item.id === sectionId && item.type === "tip"));
-      setFavorites(prev => prev.filter(id => id !== sectionId));
-    } else {
-      items.push({
-        id: sectionId,
-        name: sectionTitle,
-        type: "tip"
-      });
-      setFavorites(prev => [...prev, sectionId]);
-    }
-    
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(items));
+    toggleSavedItem(sectionId, sectionTitle, "tip");
   };
 
   const toggleSection = (id: string) => {
@@ -139,7 +112,7 @@ export default function TravelTips() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
           {travelTipsData.sections.map((section) => {
             const Icon = getIcon(section.icon);
-            const isFavorite = favorites.includes(section.id);
+            const isFavorite = isItemSaved(section.id, "tip");
             const sectionImage = SECTION_IMAGES[section.id] || etcImage;
 
             return (

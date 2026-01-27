@@ -5,7 +5,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo } from "@shared/schema";
 import { eq, asc, desc, ne, and, or, isNull, sql, like, inArray } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -6273,6 +6273,358 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Failed to update inquiry status:", error);
       res.status(500).json({ error: "Failed to update status" });
+    }
+  });
+
+  // =====================================================
+  // USER SAVED ITEMS API (My List - synced across devices)
+  // =====================================================
+  
+  // GET: Fetch all saved items for the current user
+  app.get("/api/saved-items", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const items = await db.select()
+        .from(userSavedItems)
+        .where(eq(userSavedItems.userId, userId))
+        .orderBy(desc(userSavedItems.createdAt));
+      
+      res.json(items);
+    } catch (error) {
+      console.error("Failed to fetch saved items:", error);
+      res.status(500).json({ error: "Failed to fetch saved items" });
+    }
+  });
+  
+  // POST: Add a new saved item
+  app.post("/api/saved-items", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const { itemId, name, type, category, image, mapUrl, address, memo, visitCount, latitude, longitude, isCustom, url } = req.body;
+      
+      if (!itemId || !name || !type) {
+        return res.status(400).json({ error: "itemId, name, and type are required" });
+      }
+      
+      // Check if item already exists for this user
+      const existing = await db.select()
+        .from(userSavedItems)
+        .where(and(
+          eq(userSavedItems.userId, userId),
+          eq(userSavedItems.itemId, itemId)
+        ))
+        .limit(1);
+      
+      if (existing.length > 0) {
+        // Update existing item instead of creating duplicate
+        const [updated] = await db.update(userSavedItems)
+          .set({
+            name,
+            type,
+            category,
+            image,
+            mapUrl,
+            address,
+            memo,
+            visitCount,
+            latitude,
+            longitude,
+            isCustom,
+            url,
+            updatedAt: new Date(),
+          })
+          .where(eq(userSavedItems.id, existing[0].id))
+          .returning();
+        return res.json(updated);
+      }
+      
+      const [newItem] = await db.insert(userSavedItems)
+        .values({
+          userId,
+          itemId,
+          name,
+          type,
+          category,
+          image,
+          mapUrl,
+          address,
+          memo,
+          visitCount: visitCount || 0,
+          latitude,
+          longitude,
+          isCustom: isCustom || false,
+          url,
+        })
+        .returning();
+      
+      res.status(201).json(newItem);
+    } catch (error) {
+      console.error("Failed to save item:", error);
+      res.status(500).json({ error: "Failed to save item" });
+    }
+  });
+  
+  // PATCH: Update a saved item (for memo, visitCount, etc.)
+  app.patch("/api/saved-items/:itemId", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const { itemId } = req.params;
+      const { type } = req.query;
+      const updates = req.body;
+      
+      const conditions = [
+        eq(userSavedItems.userId, userId),
+        eq(userSavedItems.itemId, itemId)
+      ];
+      
+      if (type && typeof type === 'string') {
+        conditions.push(eq(userSavedItems.type, type));
+      }
+      
+      const [updated] = await db.update(userSavedItems)
+        .set({
+          ...updates,
+          updatedAt: new Date(),
+        })
+        .where(and(...conditions))
+        .returning();
+      
+      if (!updated) {
+        return res.status(404).json({ error: "Item not found" });
+      }
+      
+      res.json(updated);
+    } catch (error) {
+      console.error("Failed to update saved item:", error);
+      res.status(500).json({ error: "Failed to update item" });
+    }
+  });
+  
+  // DELETE: Remove a saved item
+  app.delete("/api/saved-items/:itemId", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const { itemId } = req.params;
+      const { type } = req.query;
+      
+      const conditions = [
+        eq(userSavedItems.userId, userId),
+        eq(userSavedItems.itemId, itemId)
+      ];
+      
+      if (type && typeof type === 'string') {
+        conditions.push(eq(userSavedItems.type, type));
+      }
+      
+      const deleted = await db.delete(userSavedItems)
+        .where(and(...conditions))
+        .returning();
+      
+      if (deleted.length === 0) {
+        return res.status(404).json({ error: "Item not found" });
+      }
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete saved item:", error);
+      res.status(500).json({ error: "Failed to delete item" });
+    }
+  });
+  
+  // POST: Bulk sync saved items (for migration from localStorage)
+  app.post("/api/saved-items/bulk-sync", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const { items } = req.body;
+      
+      if (!Array.isArray(items)) {
+        return res.status(400).json({ error: "Items must be an array" });
+      }
+      
+      // Get existing items for this user
+      const existingItems = await db.select()
+        .from(userSavedItems)
+        .where(eq(userSavedItems.userId, userId));
+      
+      const existingItemIds = new Set(existingItems.map(item => item.itemId));
+      
+      // Filter out items that already exist
+      const newItems = items.filter(item => !existingItemIds.has(item.id || item.itemId));
+      
+      if (newItems.length > 0) {
+        await db.insert(userSavedItems)
+          .values(newItems.map(item => ({
+            userId,
+            itemId: item.id || item.itemId,
+            name: item.name,
+            type: item.type,
+            category: item.category,
+            image: item.image,
+            mapUrl: item.mapUrl,
+            address: item.address,
+            memo: item.memo,
+            visitCount: item.visitCount || 0,
+            latitude: item.latitude,
+            longitude: item.longitude,
+            isCustom: item.isCustom || false,
+            url: item.url,
+          })));
+      }
+      
+      // Return all items for this user
+      const allItems = await db.select()
+        .from(userSavedItems)
+        .where(eq(userSavedItems.userId, userId))
+        .orderBy(desc(userSavedItems.createdAt));
+      
+      res.json({ synced: newItems.length, items: allItems });
+    } catch (error) {
+      console.error("Failed to bulk sync items:", error);
+      res.status(500).json({ error: "Failed to sync items" });
+    }
+  });
+  
+  // =====================================================
+  // USER CATEGORY MEMOS API
+  // =====================================================
+  
+  // GET: Fetch all category memos for the current user
+  app.get("/api/category-memos", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const memos = await db.select()
+        .from(userCategoryMemos)
+        .where(eq(userCategoryMemos.userId, userId));
+      
+      // Convert to object format { category: memo }
+      const memosObj: Record<string, string> = {};
+      memos.forEach(m => {
+        if (m.memo) {
+          memosObj[m.category] = m.memo;
+        }
+      });
+      
+      res.json(memosObj);
+    } catch (error) {
+      console.error("Failed to fetch category memos:", error);
+      res.status(500).json({ error: "Failed to fetch memos" });
+    }
+  });
+  
+  // PUT: Update or create a category memo
+  app.put("/api/category-memos/:category", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const { category } = req.params;
+      const { memo } = req.body;
+      
+      // Check if memo exists
+      const existing = await db.select()
+        .from(userCategoryMemos)
+        .where(and(
+          eq(userCategoryMemos.userId, userId),
+          eq(userCategoryMemos.category, category)
+        ))
+        .limit(1);
+      
+      if (existing.length > 0) {
+        // Update existing
+        const [updated] = await db.update(userCategoryMemos)
+          .set({ memo, updatedAt: new Date() })
+          .where(eq(userCategoryMemos.id, existing[0].id))
+          .returning();
+        return res.json(updated);
+      } else {
+        // Create new
+        const [newMemo] = await db.insert(userCategoryMemos)
+          .values({ userId, category, memo })
+          .returning();
+        return res.status(201).json(newMemo);
+      }
+    } catch (error) {
+      console.error("Failed to update category memo:", error);
+      res.status(500).json({ error: "Failed to update memo" });
+    }
+  });
+  
+  // POST: Bulk sync category memos (for migration from localStorage)
+  app.post("/api/category-memos/bulk-sync", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const { memos } = req.body;
+      
+      if (typeof memos !== 'object' || memos === null) {
+        return res.status(400).json({ error: "Memos must be an object" });
+      }
+      
+      // Get existing memos
+      const existingMemos = await db.select()
+        .from(userCategoryMemos)
+        .where(eq(userCategoryMemos.userId, userId));
+      
+      const existingCategories = new Set(existingMemos.map(m => m.category));
+      
+      // Insert new memos that don't exist
+      const newMemos = Object.entries(memos)
+        .filter(([category]) => !existingCategories.has(category))
+        .map(([category, memo]) => ({
+          userId,
+          category,
+          memo: memo as string,
+        }));
+      
+      if (newMemos.length > 0) {
+        await db.insert(userCategoryMemos).values(newMemos);
+      }
+      
+      // Return all memos
+      const allMemos = await db.select()
+        .from(userCategoryMemos)
+        .where(eq(userCategoryMemos.userId, userId));
+      
+      const memosObj: Record<string, string> = {};
+      allMemos.forEach(m => {
+        if (m.memo) {
+          memosObj[m.category] = m.memo;
+        }
+      });
+      
+      res.json({ synced: newMemos.length, memos: memosObj });
+    } catch (error) {
+      console.error("Failed to bulk sync memos:", error);
+      res.status(500).json({ error: "Failed to sync memos" });
     }
   });
 

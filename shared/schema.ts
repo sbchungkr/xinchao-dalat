@@ -990,3 +990,60 @@ export const insertPartnerBoardPostSchema = createInsertSchema(partnerBoardPosts
 
 export type InsertPartnerBoardPost = z.infer<typeof insertPartnerBoardPostSchema>;
 export type PartnerBoardPost = typeof partnerBoardPosts.$inferSelect;
+
+// User Saved Items Table (My List - synced across devices)
+export const userSavedItems = pgTable("user_saved_items", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  itemId: text("item_id").notNull(), // Original item ID (spot-1, exchange-2, custom-xxx, etc.)
+  name: text("name").notNull(),
+  type: text("type").notNull(), // spot, restaurant, hotel, exchange, card, atm, place, tip, premium, custom, info, emergency, airport
+  category: text("category"),
+  image: text("image"),
+  mapUrl: text("map_url"),
+  address: text("address"),
+  memo: text("memo"),
+  visitCount: integer("visit_count").default(0),
+  latitude: real("latitude"),
+  longitude: real("longitude"),
+  isCustom: boolean("is_custom").default(false),
+  url: text("url"), // For info items
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  userIdIdx: index("user_saved_items_user_id_idx").on(table.userId),
+  itemIdIdx: index("user_saved_items_item_id_idx").on(table.itemId),
+  typeIdx: index("user_saved_items_type_idx").on(table.type),
+  userIdItemIdIdx: index("user_saved_items_user_id_item_id_idx").on(table.userId, table.itemId),
+}));
+
+export const insertUserSavedItemSchema = createInsertSchema(userSavedItems).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertUserSavedItem = z.infer<typeof insertUserSavedItemSchema>;
+export type UserSavedItem = typeof userSavedItems.$inferSelect;
+
+// User Category Memos Table (category-level notes)
+export const userCategoryMemos = pgTable("user_category_memos", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  category: text("category").notNull(), // The category/type key
+  memo: text("memo"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  userIdIdx: index("user_category_memos_user_id_idx").on(table.userId),
+  userIdCategoryIdx: index("user_category_memos_user_id_category_idx").on(table.userId, table.category),
+}));
+
+export const insertUserCategoryMemoSchema = createInsertSchema(userCategoryMemos).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertUserCategoryMemo = z.infer<typeof insertUserCategoryMemoSchema>;
+export type UserCategoryMemo = typeof userCategoryMemos.$inferSelect;

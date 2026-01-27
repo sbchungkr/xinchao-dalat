@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save, AlertTriangle, Plane, Upload, Loader2, ImageIcon, Scissors, Sparkles, Dumbbell, Home as HomeIcon, type LucideIcon } from "lucide-react";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save, AlertTriangle, Plane, Upload, Loader2, ImageIcon, Scissors, Sparkles, Dumbbell, Home as HomeIcon, type LucideIcon, RefreshCw } from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import itineraryCardImage from "@assets/itinerary-card-thumb.jpg";
@@ -16,6 +16,8 @@ import LoginRequired from "./login-required";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 
 import kimGiaImage from "@assets/Kim_Gia_1766911161335.png";
 import kimYenImage from "@assets/Kim_Yen_1766911197811.png";
@@ -87,6 +89,7 @@ interface SavedItem {
   isCustom?: boolean;
   latitude?: number;
   longitude?: number;
+  url?: string;
 }
 
 interface CategoryConfig {
@@ -350,11 +353,11 @@ export default function MyList() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading: authLoading, user } = useAuth();
   const [, setLocation] = useLocation();
+  const queryClient = useQueryClient();
   
-  // 초기화 여부를 추적하는 ref - HMR이나 리렌더링 시 데이터 손실 방지
-  const initializedUserIdRef = useRef<string | null>(null);
+  // 마이그레이션 완료 여부 추적
+  const migrationDoneRef = useRef<boolean>(false);
   
-  const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
   const [memos, setMemos] = useState<Record<string, string>>({});
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isAddInfoDialogOpen, setIsAddInfoDialogOpen] = useState(false);
@@ -385,76 +388,154 @@ export default function MyList() {
   const [editingInfo, setEditingInfo] = useState({ name: "", category: "", customCategory: "", memo: "", image: "", url: "" });
   const [editingCustom, setEditingCustom] = useState({ name: "", category: "", customCategory: "", address: "", memo: "", mapUrl: "" });
 
-  useEffect(() => {
-    if (!user?.id) return;
-    const savedMemos = localStorage.getItem(`categoryMemos_${user.id}`);
-    if (savedMemos) {
-      setMemos(JSON.parse(savedMemos));
-    } else {
-      setMemos({});
-    }
-  }, [user?.id]);
+  // 서버에서 저장된 아이템 가져오기
+  const { data: serverItems = [], isLoading: isLoadingItems, refetch: refetchItems } = useQuery<SavedItem[]>({
+    queryKey: ['/api/saved-items'],
+    enabled: isAuthenticated && !!user?.id,
+    staleTime: 1000 * 60, // 1 minute
+  });
 
+  // 서버에서 카테고리 메모 가져오기
+  const { data: serverMemos = {} } = useQuery<Record<string, string>>({
+    queryKey: ['/api/category-memos'],
+    enabled: isAuthenticated && !!user?.id,
+  });
+
+  // savedItems는 서버 데이터를 사용
+  const savedItems: SavedItem[] = serverItems.map((item: any) => ({
+    id: item.itemId,
+    name: item.name,
+    type: item.type as ItemType,
+    category: item.category,
+    image: item.image,
+    mapUrl: item.mapUrl,
+    address: item.address,
+    memo: item.memo,
+    visitCount: item.visitCount,
+    createdAt: item.createdAt,
+    isCustom: item.isCustom,
+    latitude: item.latitude,
+    longitude: item.longitude,
+    url: item.url,
+  }));
+
+  // 카테고리 메모 동기화
   useEffect(() => {
-    if (!user?.id) return;
-    
-    // 이미 이 사용자에 대해 초기화되었으면 건너뛰기 (HMR/리렌더링 시 데이터 손실 방지)
-    if (initializedUserIdRef.current === user.id) {
-      return;
+    if (serverMemos && Object.keys(serverMemos).length > 0) {
+      setMemos(serverMemos);
     }
+  }, [serverMemos]);
+
+  // localStorage에서 서버로 마이그레이션 (최초 1회)
+  useEffect(() => {
+    if (!user?.id || !isAuthenticated || migrationDoneRef.current) return;
     
-    // 기존 savedItems 키에서 새로운 savedItems_${user.id} 키로 마이그레이션
-    const legacySaved = localStorage.getItem("savedItems");
-    const legacyMemos = localStorage.getItem("categoryMemos");
-    let saved = localStorage.getItem(`savedItems_${user.id}`);
-    
-    // 기존 데이터가 있고, 새 키에 데이터가 없으면 마이그레이션
-    if (legacySaved && !saved) {
-      localStorage.setItem(`savedItems_${user.id}`, legacySaved);
-      saved = legacySaved;
-      // 마이그레이션 완료 후 기존 키 삭제 (선택적)
-      // localStorage.removeItem("savedItems");
-    }
-    
-    // 기존 메모도 마이그레이션
-    if (legacyMemos && !localStorage.getItem(`categoryMemos_${user.id}`)) {
-      localStorage.setItem(`categoryMemos_${user.id}`, legacyMemos);
-      setMemos(JSON.parse(legacyMemos));
-    }
-    
-    if (saved) {
-      let items: SavedItem[] = JSON.parse(saved);
-      
-      const migrated = items.map(item => {
-        if ((item.type as string) === "place") {
-          if (item.id.startsWith("exchange-")) {
-            return { ...item, id: item.id.replace("exchange-", ""), type: "exchange" as ItemType };
-          } else if (item.id.startsWith("atm-")) {
-            return { ...item, id: item.id.replace("atm-", ""), type: "card" as ItemType };
-          }
+    const migrateLocalStorageToServer = async () => {
+      try {
+        // localStorage에서 데이터 확인
+        const localItems = localStorage.getItem(`savedItems_${user.id}`);
+        const localMemos = localStorage.getItem(`categoryMemos_${user.id}`);
+        const legacyItems = localStorage.getItem("savedItems");
+        const legacyMemos = localStorage.getItem("categoryMemos");
+        
+        // 마이그레이션할 아이템
+        let itemsToMigrate: any[] = [];
+        if (localItems) {
+          itemsToMigrate = JSON.parse(localItems);
+        } else if (legacyItems) {
+          itemsToMigrate = JSON.parse(legacyItems);
         }
-        return item;
-      });
-      
-      const filtered = migrated.filter(item => 
-        !item.name.includes("스카이라인") && 
-        !item.name.includes("아파트")
-      );
-      
-      const needsUpdate = JSON.stringify(items) !== JSON.stringify(filtered);
-      if (needsUpdate) {
-        localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(filtered));
+        
+        // 마이그레이션할 메모
+        let memosToMigrate: Record<string, string> = {};
+        if (localMemos) {
+          memosToMigrate = JSON.parse(localMemos);
+        } else if (legacyMemos) {
+          memosToMigrate = JSON.parse(legacyMemos);
+        }
+        
+        // 서버로 bulk sync
+        if (itemsToMigrate.length > 0) {
+          await apiRequest('POST', '/api/saved-items/bulk-sync', { items: itemsToMigrate });
+          // 마이그레이션 성공 후 localStorage 정리
+          localStorage.removeItem(`savedItems_${user.id}`);
+          localStorage.removeItem("savedItems");
+        }
+        
+        if (Object.keys(memosToMigrate).length > 0) {
+          await apiRequest('POST', '/api/category-memos/bulk-sync', { memos: memosToMigrate });
+          localStorage.removeItem(`categoryMemos_${user.id}`);
+          localStorage.removeItem("categoryMemos");
+        }
+        
+        // 마이그레이션 완료 후 데이터 다시 가져오기
+        if (itemsToMigrate.length > 0 || Object.keys(memosToMigrate).length > 0) {
+          queryClient.invalidateQueries({ queryKey: ['/api/saved-items'] });
+          queryClient.invalidateQueries({ queryKey: ['/api/category-memos'] });
+        }
+      } catch (error) {
+        console.error("Migration error:", error);
       }
-      setSavedItems(filtered);
-    } else {
-      setSavedItems([]);
-    }
+      
+      migrationDoneRef.current = true;
+    };
     
-    // 초기화 완료 표시
-    initializedUserIdRef.current = user.id;
-  }, [user?.id]);
+    migrateLocalStorageToServer();
+  }, [user?.id, isAuthenticated, queryClient]);
 
-  if (authLoading) {
+  // 아이템 삭제 mutation
+  const deleteItemMutation = useMutation({
+    mutationFn: async ({ itemId }: { itemId: string }) => {
+      await apiRequest('DELETE', `/api/saved-items/${encodeURIComponent(itemId)}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/saved-items'] });
+    },
+    onError: (error) => {
+      console.error("Failed to delete item:", error);
+      toast({ title: "삭제 실패", description: "다시 시도해주세요.", variant: "destructive" });
+    },
+  });
+
+  // 아이템 업데이트 mutation
+  const updateItemMutation = useMutation({
+    mutationFn: async ({ itemId, updates }: { itemId: string; updates: Partial<SavedItem> }) => {
+      await apiRequest('PATCH', `/api/saved-items/${encodeURIComponent(itemId)}`, updates);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/saved-items'] });
+    },
+    onError: (error) => {
+      console.error("Failed to update item:", error);
+    },
+  });
+
+  // 새 아이템 추가 mutation
+  const addItemMutation = useMutation({
+    mutationFn: async (item: Partial<SavedItem> & { itemId: string }) => {
+      const response = await apiRequest('POST', '/api/saved-items', item);
+      return response;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/saved-items'] });
+    },
+    onError: (error) => {
+      console.error("Failed to add item:", error);
+      toast({ title: "저장 실패", description: "다시 시도해주세요.", variant: "destructive" });
+    },
+  });
+
+  // 카테고리 메모 업데이트 mutation
+  const updateMemoMutation = useMutation({
+    mutationFn: async ({ category, memo }: { category: string; memo: string }) => {
+      await apiRequest('PUT', `/api/category-memos/${encodeURIComponent(category)}`, { memo });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/category-memos'] });
+    },
+  });
+
+  if (authLoading || isLoadingItems) {
     return (
       <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2" style={{ borderColor: primaryColor }} />
@@ -474,25 +555,17 @@ export default function MyList() {
   const updateMemo = (category: string, value: string) => {
     const updated = { ...memos, [category]: value };
     setMemos(updated);
-    if (user?.id) localStorage.setItem(`categoryMemos_${user.id}`, JSON.stringify(updated));
+    // 서버에 저장
+    updateMemoMutation.mutate({ category, memo: value });
   };
 
   const removeItem = (id: string, type: ItemType) => {
-    const updated = savedItems.filter(item => !(item.id === id && item.type === type));
-    setSavedItems(updated);
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(updated));
+    deleteItemMutation.mutate({ itemId: id });
   };
 
 
   const updateItemMemo = (id: string, type: ItemType, memo: string) => {
-    const updated = savedItems.map(item => {
-      if (item.id === id && item.type === type) {
-        return { ...item, memo };
-      }
-      return item;
-    });
-    setSavedItems(updated);
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(updated));
+    updateItemMutation.mutate({ itemId: id, updates: { memo } });
   };
 
   const hasLocationInfo = newPlace.address || newPlace.mapUrl;
@@ -502,8 +575,10 @@ export default function MyList() {
     if (!newPlace.name || !finalCategory) return;
     if (!hasLocationInfo) return;
     
-    const customItem: SavedItem = {
-      id: `custom-${Date.now()}`,
+    const itemId = `custom-${Date.now()}`;
+    
+    addItemMutation.mutate({
+      itemId,
       name: newPlace.name,
       type: "custom",
       category: finalCategory,
@@ -511,13 +586,8 @@ export default function MyList() {
       memo: newPlace.memo,
       mapUrl: newPlace.mapUrl,
       visitCount: 0,
-      createdAt: new Date().toISOString(),
       isCustom: true,
-    };
-    
-    const updated = [...savedItems, customItem];
-    setSavedItems(updated);
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(updated));
+    });
     
     setNewPlace({ name: "", category: "", customCategory: "", address: "", memo: "", mapUrl: "" });
     setIsAddDialogOpen(false);
@@ -667,21 +737,18 @@ export default function MyList() {
       }
     }
     
-    const infoItem: SavedItem = {
-      id: `info-${Date.now()}`,
+    const itemId = `info-${Date.now()}`;
+    
+    addItemMutation.mutate({
+      itemId,
       name: newInfo.name,
       type: "info",
       category: finalCategory,
       memo: newInfo.memo,
       image: imageUrl,
       url: newInfo.url,
-      createdAt: new Date().toISOString(),
       isCustom: true,
-    } as SavedItem;
-    
-    const updated = [...savedItems, infoItem];
-    setSavedItems(updated);
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(updated));
+    });
     
     setNewInfo({ name: "", category: "", customCategory: "", memo: "", image: "", url: "" });
     setInfoImageFile(null);
@@ -707,14 +774,16 @@ export default function MyList() {
     const finalCategory = editingInfo.category === "직접입력" ? editingInfo.customCategory : editingInfo.category;
     if (!editingInfo.name || !finalCategory) return;
     
-    const updated = savedItems.map(item => {
-      if (item.id === selectedInfoItem.id && item.type === selectedInfoItem.type) {
-        return { ...item, name: editingInfo.name, category: finalCategory, memo: editingInfo.memo, image: editingInfo.image };
-      }
-      return item;
+    updateItemMutation.mutate({
+      itemId: selectedInfoItem.id,
+      updates: {
+        name: editingInfo.name,
+        category: finalCategory,
+        memo: editingInfo.memo,
+        image: editingInfo.image,
+      },
     });
-    setSavedItems(updated);
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(updated));
+    
     setSelectedInfoItem({ ...selectedInfoItem, name: editingInfo.name, category: finalCategory, memo: editingInfo.memo, image: editingInfo.image });
     setIsEditingInfo(false);
     toast({ title: "수정되었습니다" });
@@ -738,14 +807,17 @@ export default function MyList() {
     const finalCategory = editingCustom.category === "직접입력" ? editingCustom.customCategory : editingCustom.category;
     if (!editingCustom.name || !finalCategory) return;
     
-    const updated = savedItems.map(item => {
-      if (item.id === selectedCustomItem.id && item.type === selectedCustomItem.type) {
-        return { ...item, name: editingCustom.name, category: finalCategory, address: editingCustom.address, memo: editingCustom.memo, mapUrl: editingCustom.mapUrl };
-      }
-      return item;
+    updateItemMutation.mutate({
+      itemId: selectedCustomItem.id,
+      updates: {
+        name: editingCustom.name,
+        category: finalCategory,
+        address: editingCustom.address,
+        memo: editingCustom.memo,
+        mapUrl: editingCustom.mapUrl,
+      },
     });
-    setSavedItems(updated);
-    if (user?.id) localStorage.setItem(`savedItems_${user.id}`, JSON.stringify(updated));
+    
     setSelectedCustomItem({ ...selectedCustomItem, name: editingCustom.name, category: finalCategory, address: editingCustom.address, memo: editingCustom.memo, mapUrl: editingCustom.mapUrl });
     setIsEditingCustom(false);
     toast({ title: "수정되었습니다" });
