@@ -1843,7 +1843,7 @@ export default function MyList() {
                 </Badge>
               )}
               {selectedInfoItem?.image && (
-                <div className="relative w-full rounded-lg overflow-hidden cursor-pointer group" onClick={() => setFullscreenImage(selectedInfoItem.image || null)}>
+                <div className="relative w-full rounded-lg overflow-hidden cursor-pointer group" onClick={() => { setSelectedInfoItem(null); setTimeout(() => setFullscreenImage(selectedInfoItem.image || null), 100); }}>
                   <img src={selectedInfoItem.image} alt={selectedInfoItem.name} className="w-full object-contain max-h-64" />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
                     <ZoomIn className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -1919,8 +1919,8 @@ export default function MyList() {
           ) : (
             <div className="space-y-4 py-2">
               {selectedCustomItem?.category && (
-                <Badge style={{ backgroundColor: CATEGORY_CONFIG.custom.color }} className="text-white">
-                  {selectedCustomItem.category}
+                <Badge style={{ backgroundColor: getCategoryBadgeColor(selectedCustomItem.category) }} className="text-white">
+                  {translateCategory(selectedCustomItem.category)}
                 </Badge>
               )}
               {selectedCustomItem?.address && (
@@ -1938,40 +1938,39 @@ export default function MyList() {
               {!selectedCustomItem?.address && !selectedCustomItem?.memo && (
                 <p className="text-sm text-[#999999] text-center py-4">추가된 내용이 없습니다.</p>
               )}
-              {selectedCustomItem?.mapUrl && (
-                <div className="flex gap-2">
-                  <Button 
-                    className="flex-1 text-white border-0" 
-                    style={{ backgroundColor: "#4285F4" }} 
-                    onClick={() => window.open(selectedCustomItem.mapUrl, '_blank')}
-                    data-testid="button-custom-place-map"
-                  >
-                    <MapPin className="w-4 h-4 mr-1" />위치 보기
-                  </Button>
-                  <Button 
-                    className="flex-1 text-white border-0" 
-                    style={{ backgroundColor: "#00B14F" }} 
-                    onClick={() => {
-                      const mapUrl = selectedCustomItem.mapUrl || '';
-                      const coordsMatch = mapUrl.match(/@(-?\d+\.?\d*),(-?\d+\.?\d*)/);
-                      if (coordsMatch) {
-                        const [, lat, lng] = coordsMatch;
-                        window.open(`grab://open?screenType=BOOKING&pickUpLat=${lat}&pickUpLng=${lng}&dropOffLat=${lat}&dropOffLng=${lng}`, '_blank');
-                      } else {
-                        window.open('grab://open', '_blank');
-                      }
-                    }}
-                    data-testid="button-custom-place-grab"
-                  >
-                    <Car className="w-4 h-4 mr-1" />Grab
-                  </Button>
-                </div>
-              )}
               <div className="flex gap-2">
                 <Button className="flex-1 text-white border-0" style={{ backgroundColor: "#1E3A5F" }} onClick={() => selectedCustomItem && startEditingCustom(selectedCustomItem)}>
                   <Pencil className="w-4 h-4 mr-1" />수정
                 </Button>
-                <Button className="flex-1 text-white border-0" style={{ backgroundColor: "#6B7280" }} onClick={() => setSelectedCustomItem(null)}>닫기</Button>
+                {selectedCustomItem?.mapUrl && (
+                  <>
+                    <Button 
+                      variant="outline"
+                      className="flex-1 border-0" 
+                      onClick={() => window.open(selectedCustomItem.mapUrl, '_blank')}
+                      data-testid="button-custom-place-map"
+                    >
+                      <MapPin className="w-4 h-4 mr-1" />위치 보기
+                    </Button>
+                    <Button 
+                      className="flex-1 text-white border-0" 
+                      style={{ backgroundColor: "#00B14F" }} 
+                      onClick={() => {
+                        const mapUrl = selectedCustomItem.mapUrl || '';
+                        const coordsMatch = mapUrl.match(/@(-?\d+\.?\d*),(-?\d+\.?\d*)/);
+                        if (coordsMatch) {
+                          const [, lat, lng] = coordsMatch;
+                          window.open(`grab://open?screenType=BOOKING&pickUpLat=${lat}&pickUpLng=${lng}&dropOffLat=${lat}&dropOffLng=${lng}`, '_blank');
+                        } else {
+                          window.open('grab://open', '_blank');
+                        }
+                      }}
+                      data-testid="button-custom-place-grab"
+                    >
+                      <Car className="w-4 h-4 mr-1" />Grab
+                    </Button>
+                  </>
+                )}
               </div>
             </div>
           )}
