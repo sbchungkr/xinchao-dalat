@@ -691,22 +691,22 @@ export default function CommunityPostDetail() {
 
       {selectedImage && (
         <div 
-          className="fixed inset-0 bg-black/90 z-[200] flex items-center justify-center"
-          onClick={closeImageModal}
+          className="fixed top-0 left-0 right-0 bottom-0 bg-black z-[9999] flex items-center justify-center"
+          style={{ width: '100vw', height: '100vh' }}
           data-testid="image-modal-overlay"
         >
           <Button
             size="icon"
             variant="ghost"
-            className="absolute top-4 right-4 text-white hover:bg-white/20 z-10"
+            className="absolute top-4 right-4 text-white bg-black/50 hover:bg-black/70 z-[10000] rounded-full"
             onClick={closeImageModal}
             data-testid="button-close-image-modal"
           >
             <X className="w-6 h-6" />
           </Button>
           <div 
-            className="w-full h-full flex items-center justify-center touch-none"
-            onClick={(e) => e.stopPropagation()}
+            className="w-full h-full flex items-center justify-center touch-none p-4"
+            onClick={closeImageModal}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
@@ -717,6 +717,7 @@ export default function CommunityPostDetail() {
               className="max-w-full max-h-full object-contain transition-transform duration-100"
               style={{ transform: `scale(${zoomLevel})` }}
               draggable={false}
+              onClick={(e) => e.stopPropagation()}
               data-testid="modal-image"
             />
           </div>
