@@ -643,6 +643,7 @@ export default function Places() {
   const urlPlaceId = new URLSearchParams(window.location.search).get('id') || new URLSearchParams(window.location.search).get('business');
   const urlFromParam = new URLSearchParams(window.location.search).get('from');
   const [isLoadingDirectPlace, setIsLoadingDirectPlace] = useState(!!urlPlaceId);
+  const [directLoadError, setDirectLoadError] = useState<string | null>(null);
   const [initialUrlPlaceId] = useState(urlPlaceId);
   const [cameFromMyList] = useState(urlFromParam === 'my-list');
   const [, setLocation] = useLocation();
@@ -1135,10 +1136,12 @@ export default function Places() {
           setSelectedPlace(place);
           setIsLoadingDirectPlace(false);
         } else {
+          setDirectLoadError("업소 정보를 찾을 수 없습니다.");
           setIsLoadingDirectPlace(false);
         }
       } catch (error) {
         console.error("Failed to fetch business:", error);
+        setDirectLoadError("업소 정보를 불러오는데 실패했습니다.");
         setIsLoadingDirectPlace(false);
       }
     };
@@ -1607,12 +1610,35 @@ export default function Places() {
   const CategoryIcon = currentCategory ? CATEGORY_ICONS[currentCategory.icon] || Building2 : Building2;
 
   // Show loading when navigating directly to a place via URL
-  if (isLoadingDirectPlace) {
+  // Also show loading if URL has id but selectedPlace is not yet set (prevents flash)
+  if (isLoadingDirectPlace || (initialUrlPlaceId && !selectedPlace && !directLoadError)) {
     return (
       <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] flex items-center justify-center">
         <div className="text-center">
           <div className="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin mx-auto mb-2" style={{ borderColor: primaryColor, borderTopColor: 'transparent' }} />
           <p className="text-sm text-[#666666] dark:text-[#999999]">로딩 중...</p>
+        </div>
+      </div>
+    );
+  }
+  
+  // Show error state if direct load failed
+  if (directLoadError && initialUrlPlaceId) {
+    return (
+      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-[#666666] dark:text-[#999999] mb-4">{directLoadError}</p>
+          <Button 
+            onClick={() => {
+              setDirectLoadError(null);
+              setLocation('/places');
+            }}
+            style={{ backgroundColor: primaryColor }}
+            className="text-white"
+            data-testid="button-go-to-places"
+          >
+            업소 목록으로 이동
+          </Button>
         </div>
       </div>
     );
