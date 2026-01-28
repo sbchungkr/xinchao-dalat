@@ -370,7 +370,7 @@ export default function CommunityPostDetail() {
           <div className="border-t pt-3 mb-3">
             {canEdit && (
               <div className="flex items-center justify-end gap-1 mb-3">
-                <Link href={`/community/${post.category}/edit/${post.id}`}>
+                <Link href={`/community/${post.category}/edit/${post.postNumber}`}>
                   <Button variant="ghost" size="sm" className="border-0 gap-1 h-7 px-2" data-testid="button-edit-post">
                     <Edit className="w-3.5 h-3.5" />
                     수정

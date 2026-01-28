@@ -42,12 +42,12 @@ interface CommunityPost {
 }
 
 export default function CommunityWrite() {
-  const { category, postId } = useParams<{ category: string; postId?: string }>();
+  const { category, postNumber } = useParams<{ category: string; postNumber?: string }>();
   const [, navigate] = useLocation();
   const { user, isAuthenticated } = useAuth();
   const { toast } = useToast();
   
-  const isEditMode = !!postId;
+  const isEditMode = !!postNumber;
   const categoryLabel = communityLabels[category || ""] || "게시판";
 
   const [title, setTitle] = useState("");
@@ -63,13 +63,13 @@ export default function CommunityWrite() {
   ];
 
   const { data: existingPost } = useQuery<CommunityPost>({
-    queryKey: ["/api/community/posts", postId],
+    queryKey: ["/api/community", category, postNumber],
     queryFn: async () => {
-      const res = await fetch(`/api/community/posts/${postId}`);
+      const res = await fetch(`/api/community/${category}/${postNumber}`);
       if (!res.ok) throw new Error("Post not found");
       return res.json();
     },
-    enabled: isEditMode && !!postId,
+    enabled: isEditMode && !!postNumber && !!category,
   });
 
   useEffect(() => {
@@ -98,6 +98,8 @@ export default function CommunityWrite() {
 
   const updateMutation = useMutation({
     mutationFn: async (data: { title: string; content: string; coverImage?: string }) => {
+      const postId = existingPost?.id;
+      if (!postId) throw new Error("Post ID not found");
       const res = await apiRequest("PATCH", `/api/community/posts/${postId}`, data);
       if (!res.ok) throw new Error("Failed to update");
       return res.json();
