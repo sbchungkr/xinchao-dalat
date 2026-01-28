@@ -14,8 +14,7 @@ import {
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
   Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
   Wallet, Scale, Building, UsersRound, Wine,
-  Reply, Send, CornerDownRight, Loader2, Shield,
-  X, ZoomIn, ZoomOut
+  Reply, Send, CornerDownRight, Loader2, Shield, X
 } from "lucide-react";
 
 const communityLabels: Record<string, string> = {
@@ -251,12 +250,34 @@ export default function CommunityPostDetail() {
     setZoomLevel(1);
   };
 
-  const handleZoomIn = () => {
-    setZoomLevel(prev => Math.min(prev + 0.5, 4));
+  const initialPinchDistance = useRef<number | null>(null);
+  const initialZoom = useRef<number>(1);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length === 2) {
+      const distance = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      initialPinchDistance.current = distance;
+      initialZoom.current = zoomLevel;
+    }
   };
 
-  const handleZoomOut = () => {
-    setZoomLevel(prev => Math.max(prev - 0.5, 0.5));
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (e.touches.length === 2 && initialPinchDistance.current !== null) {
+      const distance = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      const scale = distance / initialPinchDistance.current;
+      const newZoom = Math.min(Math.max(initialZoom.current * scale, 0.5), 4);
+      setZoomLevel(newZoom);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    initialPinchDistance.current = null;
   };
 
   // Organize comments into tree structure
@@ -674,45 +695,28 @@ export default function CommunityPostDetail() {
           onClick={closeImageModal}
           data-testid="image-modal-overlay"
         >
-          <div className="absolute top-4 right-4 flex gap-2 z-10">
-            <Button
-              size="icon"
-              variant="ghost"
-              className="text-white hover:bg-white/20"
-              onClick={(e) => { e.stopPropagation(); handleZoomOut(); }}
-              data-testid="button-zoom-out"
-            >
-              <ZoomOut className="w-6 h-6" />
-            </Button>
-            <span className="text-white flex items-center px-2 text-sm">{Math.round(zoomLevel * 100)}%</span>
-            <Button
-              size="icon"
-              variant="ghost"
-              className="text-white hover:bg-white/20"
-              onClick={(e) => { e.stopPropagation(); handleZoomIn(); }}
-              data-testid="button-zoom-in"
-            >
-              <ZoomIn className="w-6 h-6" />
-            </Button>
-            <Button
-              size="icon"
-              variant="ghost"
-              className="text-white hover:bg-white/20"
-              onClick={closeImageModal}
-              data-testid="button-close-image-modal"
-            >
-              <X className="w-6 h-6" />
-            </Button>
-          </div>
+          <Button
+            size="icon"
+            variant="ghost"
+            className="absolute top-4 right-4 text-white hover:bg-white/20 z-10"
+            onClick={closeImageModal}
+            data-testid="button-close-image-modal"
+          >
+            <X className="w-6 h-6" />
+          </Button>
           <div 
-            className="overflow-auto max-w-full max-h-full p-4"
+            className="overflow-auto max-w-full max-h-full p-4 touch-none"
             onClick={(e) => e.stopPropagation()}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
           >
             <img
               src={selectedImage}
               alt="확대 이미지"
-              className="transition-transform duration-200"
+              className="transition-transform duration-100 max-w-none"
               style={{ transform: `scale(${zoomLevel})`, transformOrigin: 'center center' }}
+              draggable={false}
               data-testid="modal-image"
             />
           </div>
