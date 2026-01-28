@@ -267,20 +267,20 @@ export default function Currency() {
               )}
             </button>
           </div>
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-center gap-1">
             <div className="flex-1 text-center">
-              <div className="text-sm text-[#999999] mb-1">원 - 달러</div>
-              <div className="inline-block px-2 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">$1 = {rateDisplay.krwPerUsd.toLocaleString()}원</div>
+              <div className="text-xs text-[#999999] mb-0.5">원 - 달러</div>
+              <div className="inline-block px-1.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/30 text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">$1 = {rateDisplay.krwPerUsd.toLocaleString()}원</div>
             </div>
-            <div className="w-px h-10 bg-[#E0E0E0] dark:bg-[#404244]" />
+            <div className="w-px h-8 bg-[#E0E0E0] dark:bg-[#404244]" />
             <div className="flex-1 text-center">
-              <div className="text-sm text-[#999999] mb-1">원 - 동</div>
-              <div className="inline-block px-2 py-1 rounded-lg bg-green-100 dark:bg-green-900/30 text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">1원 = {rateDisplay.vndPerKrw}동</div>
+              <div className="text-xs text-[#999999] mb-0.5">원 - 동</div>
+              <div className="inline-block px-1.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/30 text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">1원 = {rateDisplay.vndPerKrw}동</div>
             </div>
-            <div className="w-px h-10 bg-[#E0E0E0] dark:bg-[#404244]" />
+            <div className="w-px h-8 bg-[#E0E0E0] dark:bg-[#404244]" />
             <div className="flex-1 text-center">
-              <div className="text-sm text-[#999999] mb-1">달러 - 동</div>
-              <div className="inline-block px-2 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/30 text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">$1 = {rateDisplay.vndPerUsd.toLocaleString()}동</div>
+              <div className="text-xs text-[#999999] mb-0.5">달러 - 동</div>
+              <div className="inline-block px-1.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/30 text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">$1 = {rateDisplay.vndPerUsd.toLocaleString()}동</div>
             </div>
           </div>
           {lastUpdated && (
