@@ -88,6 +88,7 @@ const communityDescriptions: Record<string, string> = {
 
 interface CommunityPost {
   id: string;
+  postNumber?: number;
   category: string;
   title: string;
   content?: string;
@@ -720,7 +721,7 @@ export default function CommunityBoard() {
             {filteredPosts.map((post, index) => {
               const postNumber = totalPosts - index;
               return (
-                <Link key={post.id} href={`/community/post/${post.id}`}>
+                <Link key={post.id} href={`/community/${post.category}/${post.postNumber}`}>
                   <Card 
                     className="p-2.5 hover-elevate cursor-pointer"
                     data-testid={`card-post-${post.id}`}

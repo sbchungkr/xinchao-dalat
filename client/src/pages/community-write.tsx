@@ -89,7 +89,7 @@ export default function CommunityWrite() {
       toast({ title: "게시글이 작성되었습니다" });
       queryClient.invalidateQueries({ queryKey: ["/api/community/posts"] });
       queryClient.invalidateQueries({ queryKey: ["/api/community/posts/summary"] });
-      navigate(`/community/post/${data.id}`);
+      navigate(`/community/${data.category}/${data.postNumber}`);
     },
     onError: () => {
       toast({ title: "작성 실패", variant: "destructive" });
@@ -102,11 +102,11 @@ export default function CommunityWrite() {
       if (!res.ok) throw new Error("Failed to update");
       return res.json();
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       toast({ title: "게시글이 수정되었습니다" });
       queryClient.invalidateQueries({ queryKey: ["/api/community/posts"] });
       queryClient.invalidateQueries({ queryKey: ["/api/community/posts/summary"] });
-      navigate(`/community/post/${postId}`);
+      navigate(`/community/${data.category}/${data.postNumber}`);
     },
     onError: () => {
       toast({ title: "수정 실패", variant: "destructive" });

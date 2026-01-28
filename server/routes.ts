@@ -5671,14 +5671,22 @@ export async function registerRoutes(
     }
   });
 
-  // Get single community post
-  app.get("/api/community/posts/:id", async (req: Request, res: Response) => {
+  // Get single community post by category and postNumber
+  app.get("/api/community/:category/:postNumber", async (req: Request, res: Response) => {
     try {
-      const { id } = req.params;
+      const { category, postNumber } = req.params;
+      const postNum = parseInt(postNumber, 10);
+      
+      if (isNaN(postNum)) {
+        return res.status(400).json({ error: "Invalid post number" });
+      }
       
       const [post] = await db.select()
         .from(communityPosts)
-        .where(eq(communityPosts.id, id));
+        .where(and(
+          eq(communityPosts.category, category),
+          eq(communityPosts.postNumber, postNum)
+        ));
       
       if (!post) {
         return res.status(404).json({ error: "Post not found" });
@@ -5687,7 +5695,45 @@ export async function registerRoutes(
       // Increment view count
       await db.update(communityPosts)
         .set({ viewCount: sql`${communityPosts.viewCount} + 1` })
-        .where(eq(communityPosts.id, id));
+        .where(eq(communityPosts.id, post.id));
+      
+      res.json({ ...post, viewCount: post.viewCount + 1 });
+    } catch (error) {
+      console.error("Failed to fetch community post:", error);
+      res.status(500).json({ error: "Failed to fetch post" });
+    }
+  });
+
+  // Get single community post by ID (legacy support)
+  app.get("/api/community/posts/:id", async (req: Request, res: Response) => {
+    try {
+      const { id } = req.params;
+      
+      // Try to find by postNumber first (for new URL format)
+      const postNumber = parseInt(id, 10);
+      let post;
+      
+      if (!isNaN(postNumber)) {
+        [post] = await db.select()
+          .from(communityPosts)
+          .where(eq(communityPosts.postNumber, postNumber));
+      }
+      
+      // If not found by postNumber, try by UUID
+      if (!post) {
+        [post] = await db.select()
+          .from(communityPosts)
+          .where(eq(communityPosts.id, id));
+      }
+      
+      if (!post) {
+        return res.status(404).json({ error: "Post not found" });
+      }
+      
+      // Increment view count
+      await db.update(communityPosts)
+        .set({ viewCount: sql`${communityPosts.viewCount} + 1` })
+        .where(eq(communityPosts.id, post.id));
       
       res.json({ ...post, viewCount: post.viewCount + 1 });
     } catch (error) {
@@ -5709,8 +5755,14 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Invalid category" });
       }
       
+      // Get next postNumber
+      const [maxResult] = await db.select({ maxNum: sql<number>`COALESCE(MAX(${communityPosts.postNumber}), 0)` })
+        .from(communityPosts);
+      const nextPostNumber = (maxResult?.maxNum || 0) + 1;
+      
       const [post] = await db.insert(communityPosts)
         .values({
+          postNumber: nextPostNumber,
           category,
           subcategory: subcategory || null,
           title: title.trim(),

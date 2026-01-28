@@ -260,6 +260,7 @@ export default function Premium() {
   // Community board data
   interface CommunityPost {
     id: string;
+    postNumber?: number;
     category: string;
     title: string;
     content?: string;
@@ -750,7 +751,7 @@ export default function Premium() {
                                   key={post.id}
                                   className="flex items-center gap-2 py-1.5 hover-elevate cursor-pointer rounded px-1"
                                   data-testid={`link-community-post-${post.id}`}
-                                  onClick={() => navigate(`/community/post/${post.id}`)}
+                                  onClick={() => navigate(`/community/${post.category}/${post.postNumber}`)}
                                 >
                                   {/* 게시글 이미지 썸네일 */}
                                   <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
@@ -832,7 +833,7 @@ export default function Premium() {
                     {pinnedCards.length > 0 && (
                       <div className="grid grid-cols-2 gap-2 mb-3">
                         {pinnedCards.map((post) => (
-                          <Link key={post.id} href={`/community/post/${post.id}`}>
+                          <Link key={post.id} href={`/community/${post.category}/${post.postNumber}`}>
                             <div className="relative rounded-lg overflow-hidden h-24 bg-muted hover-elevate cursor-pointer">
                               {post.coverImage ? (
                                 <img 
@@ -868,7 +869,7 @@ export default function Premium() {
                           key={post.id}
                           className="flex items-center gap-2 py-1.5 hover-elevate cursor-pointer rounded px-1"
                           data-testid={`link-community-post-${post.id}`}
-                          onClick={() => navigate(`/community/post/${post.id}`)}
+                          onClick={() => navigate(`/community/${post.category}/${post.postNumber}`)}
                         >
                           {/* 게시글 이미지 썸네일 */}
                           <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-muted">

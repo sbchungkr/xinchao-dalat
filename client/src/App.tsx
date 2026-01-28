@@ -109,7 +109,7 @@ function Routes() {
         <Route path="/community/:category" component={CommunityBoard} />
         <Route path="/community/:category/write" component={CommunityWrite} />
         <Route path="/community/:category/edit/:postId" component={CommunityWrite} />
-        <Route path="/community/post/:id" component={CommunityPostDetail} />
+        <Route path="/community/:category/:postNumber" component={CommunityPostDetail} />
         <Route path="/business-inquiry" component={BusinessInquiry} />
         <Route path="/itinerary" component={Itinerary} />
         <Route path="/communication-cards" component={CommunicationCards} />

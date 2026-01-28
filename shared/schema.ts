@@ -899,6 +899,7 @@ export type CommunityCategory = typeof communityCategories[number];
 // Community Posts - 자유게시판/커뮤니티 글
 export const communityPosts = pgTable("community_posts", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  postNumber: integer("post_number").unique(), // 순차 번호 (URL용)
   category: text("category").notNull().default("free"),
   subcategory: text("subcategory"), // 추천업소 하위 카테고리 (restaurant, cafe, massage)
   title: text("title").notNull(),
@@ -914,6 +915,7 @@ export const communityPosts = pgTable("community_posts", {
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 }, (table) => ({
+  postNumberIdx: index("community_posts_post_number_idx").on(table.postNumber),
   categoryIdx: index("community_posts_category_idx").on(table.category),
   subcategoryIdx: index("community_posts_subcategory_idx").on(table.subcategory),
   authorIdIdx: index("community_posts_author_id_idx").on(table.authorId),
@@ -924,6 +926,7 @@ export const communityPosts = pgTable("community_posts", {
 
 export const insertCommunityPostSchema = createInsertSchema(communityPosts).omit({
   id: true,
+  postNumber: true,
   viewCount: true,
   createdAt: true,
   updatedAt: true,

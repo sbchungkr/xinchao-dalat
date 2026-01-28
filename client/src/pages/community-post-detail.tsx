@@ -14,7 +14,7 @@ import {
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
   Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
   Wallet, Scale, Building, UsersRound, Wine,
-  Reply, Send, CornerDownRight, Loader2, Shield, X
+  Reply, Send, CornerDownRight, Loader2, Shield
 } from "lucide-react";
 
 const communityLabels: Record<string, string> = {
@@ -54,6 +54,7 @@ const categoryIcons: Record<string, typeof MessageSquare> = {
 
 interface CommunityPost {
   id: string;
+  postNumber?: number;
   category: string;
   title: string;
   content?: string;
@@ -81,7 +82,7 @@ interface Comment {
 }
 
 export default function CommunityPostDetail() {
-  const { id } = useParams<{ id: string }>();
+  const { category, postNumber } = useParams<{ category: string; postNumber: string }>();
   const [, navigate] = useLocation();
   const { user, isAuthenticated } = useAuth();
   const { toast } = useToast();
@@ -90,21 +91,20 @@ export default function CommunityPostDetail() {
   const [replyText, setReplyText] = useState("");
   const [editingCommentId, setEditingCommentId] = useState<string | null>(null);
   const [editingText, setEditingText] = useState("");
-  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
   const { data: post, isLoading } = useQuery<CommunityPost>({
-    queryKey: ["/api/community/posts", id],
+    queryKey: ["/api/community", category, postNumber],
     queryFn: async () => {
-      const res = await fetch(`/api/community/posts/${id}`);
+      const res = await fetch(`/api/community/${category}/${postNumber}`);
       if (!res.ok) throw new Error("Post not found");
       return res.json();
     },
-    enabled: !!id,
+    enabled: !!category && !!postNumber,
   });
 
   const deleteMutation = useMutation({
     mutationFn: async () => {
-      const res = await apiRequest("DELETE", `/api/community/posts/${id}`);
+      const res = await apiRequest("DELETE", `/api/community/posts/${post?.id}`);
       if (!res.ok) throw new Error("Failed to delete");
       return res.json();
     },
@@ -120,24 +120,24 @@ export default function CommunityPostDetail() {
 
   // Comments query
   const { data: comments = [], isLoading: commentsLoading } = useQuery<Comment[]>({
-    queryKey: ["/api/community/posts", id, "comments"],
+    queryKey: ["/api/community/posts", post?.id, "comments"],
     queryFn: async () => {
-      const res = await fetch(`/api/community/posts/${id}/comments`);
+      const res = await fetch(`/api/community/posts/${post?.id}/comments`);
       if (!res.ok) throw new Error("Failed to load comments");
       return res.json();
     },
-    enabled: !!id,
+    enabled: !!post?.id,
   });
 
   // Create comment mutation
   const createCommentMutation = useMutation({
     mutationFn: async ({ content, parentId }: { content: string; parentId?: string }) => {
-      const res = await apiRequest("POST", `/api/community/posts/${id}/comments`, { content, parentId });
+      const res = await apiRequest("POST", `/api/community/posts/${post?.id}/comments`, { content, parentId });
       if (!res.ok) throw new Error("Failed to create comment");
       return res.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/community/posts", id, "comments"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/community/posts", post?.id, "comments"] });
       queryClient.invalidateQueries({ queryKey: ["/api/community/posts/summary"] });
       queryClient.invalidateQueries({ queryKey: ["/api/community/comments/counts"] });
       setCommentText("");
@@ -158,7 +158,7 @@ export default function CommunityPostDetail() {
       return res.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/community/posts", id, "comments"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/community/posts", post?.id, "comments"] });
       setEditingCommentId(null);
       setEditingText("");
       toast({ title: "댓글이 수정되었습니다" });
@@ -176,7 +176,7 @@ export default function CommunityPostDetail() {
       return res.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/community/posts", id, "comments"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/community/posts", post?.id, "comments"] });
       queryClient.invalidateQueries({ queryKey: ["/api/community/posts/summary"] });
       queryClient.invalidateQueries({ queryKey: ["/api/community/comments/counts"] });
       toast({ title: "댓글이 삭제되었습니다" });
@@ -353,7 +353,7 @@ export default function CommunityPostDetail() {
                     src={img}
                     alt={`이미지 ${idx + 1}`}
                     className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
-                    onClick={() => setLightboxImage(img)}
+                    onClick={() => window.open(img, '_blank')}
                     data-testid={`image-${idx}`}
                   />
                 ))}
@@ -626,27 +626,6 @@ export default function CommunityPostDetail() {
         </div>
       </main>
 
-      {lightboxImage && (
-        <div 
-          className="fixed inset-0 bg-black/90 z-[200] flex items-center justify-center p-4"
-          onClick={() => setLightboxImage(null)}
-          data-testid="lightbox-overlay"
-        >
-          <button
-            onClick={() => setLightboxImage(null)}
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
-            data-testid="button-close-lightbox"
-          >
-            <X className="w-6 h-6 text-white" />
-          </button>
-          <img
-            src={lightboxImage}
-            alt="확대 이미지"
-            className="max-w-full max-h-[90vh] object-contain rounded-lg"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
-      )}
     </div>
   );
 }
