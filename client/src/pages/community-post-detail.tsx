@@ -14,7 +14,8 @@ import {
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
   Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
   Wallet, Scale, Building, UsersRound, Wine,
-  Reply, Send, CornerDownRight, Loader2, Shield
+  Reply, Send, CornerDownRight, Loader2, Shield,
+  X, ZoomIn, ZoomOut
 } from "lucide-react";
 
 const communityLabels: Record<string, string> = {
@@ -92,6 +93,8 @@ export default function CommunityPostDetail() {
   const [editingCommentId, setEditingCommentId] = useState<string | null>(null);
   const [editingText, setEditingText] = useState("");
   const contentRef = useRef<HTMLDivElement>(null);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [zoomLevel, setZoomLevel] = useState(1);
 
   const { data: post, isLoading } = useQuery<CommunityPost>({
     queryKey: ["/api/community", category, postNumber],
@@ -225,11 +228,36 @@ export default function CommunityPostDetail() {
       images.forEach((img) => {
         img.style.cursor = 'pointer';
         img.onclick = () => {
-          window.open(img.src, '_blank');
+          setSelectedImage(img.src);
+          setZoomLevel(1);
         };
       });
     }
   }, [post?.content]);
+
+  useEffect(() => {
+    if (selectedImage) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selectedImage]);
+
+  const closeImageModal = () => {
+    setSelectedImage(null);
+    setZoomLevel(1);
+  };
+
+  const handleZoomIn = () => {
+    setZoomLevel(prev => Math.min(prev + 0.5, 4));
+  };
+
+  const handleZoomOut = () => {
+    setZoomLevel(prev => Math.max(prev - 0.5, 0.5));
+  };
 
   // Organize comments into tree structure
   const topLevelComments = comments.filter(c => !c.parentId);
@@ -367,7 +395,7 @@ export default function CommunityPostDetail() {
                     src={img}
                     alt={`이미지 ${idx + 1}`}
                     className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
-                    onClick={() => window.open(img, '_blank')}
+                    onClick={() => { setSelectedImage(img); setZoomLevel(1); }}
                     data-testid={`image-${idx}`}
                   />
                 ))}
@@ -639,6 +667,57 @@ export default function CommunityPostDetail() {
           </Link>
         </div>
       </main>
+
+      {selectedImage && (
+        <div 
+          className="fixed inset-0 bg-black/90 z-[200] flex items-center justify-center"
+          onClick={closeImageModal}
+          data-testid="image-modal-overlay"
+        >
+          <div className="absolute top-4 right-4 flex gap-2 z-10">
+            <Button
+              size="icon"
+              variant="ghost"
+              className="text-white hover:bg-white/20"
+              onClick={(e) => { e.stopPropagation(); handleZoomOut(); }}
+              data-testid="button-zoom-out"
+            >
+              <ZoomOut className="w-6 h-6" />
+            </Button>
+            <span className="text-white flex items-center px-2 text-sm">{Math.round(zoomLevel * 100)}%</span>
+            <Button
+              size="icon"
+              variant="ghost"
+              className="text-white hover:bg-white/20"
+              onClick={(e) => { e.stopPropagation(); handleZoomIn(); }}
+              data-testid="button-zoom-in"
+            >
+              <ZoomIn className="w-6 h-6" />
+            </Button>
+            <Button
+              size="icon"
+              variant="ghost"
+              className="text-white hover:bg-white/20"
+              onClick={closeImageModal}
+              data-testid="button-close-image-modal"
+            >
+              <X className="w-6 h-6" />
+            </Button>
+          </div>
+          <div 
+            className="overflow-auto max-w-full max-h-full p-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={selectedImage}
+              alt="확대 이미지"
+              className="transition-transform duration-200"
+              style={{ transform: `scale(${zoomLevel})`, transformOrigin: 'center center' }}
+              data-testid="modal-image"
+            />
+          </div>
+        </div>
+      )}
 
     </div>
   );
