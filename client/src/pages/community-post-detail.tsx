@@ -705,7 +705,7 @@ export default function CommunityPostDetail() {
             <X className="w-6 h-6" />
           </Button>
           <div 
-            className="overflow-auto max-w-full max-h-full p-4 touch-none"
+            className="w-full h-full flex items-center justify-center touch-none"
             onClick={(e) => e.stopPropagation()}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
@@ -714,8 +714,8 @@ export default function CommunityPostDetail() {
             <img
               src={selectedImage}
               alt="확대 이미지"
-              className="transition-transform duration-100 max-w-none"
-              style={{ transform: `scale(${zoomLevel})`, transformOrigin: 'center center' }}
+              className="max-w-full max-h-full object-contain transition-transform duration-100"
+              style={{ transform: `scale(${zoomLevel})` }}
               draggable={false}
               data-testid="modal-image"
             />
