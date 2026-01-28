@@ -23,7 +23,10 @@ import {
   Plus,
   Newspaper,
   ExternalLink,
-  RefreshCw
+  RefreshCw,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -99,6 +102,7 @@ export default function PremiumGuideDetail() {
   const [isEditing, setIsEditing] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [imageZoom, setImageZoom] = useState(1);
 
   const isAdmin = user?.role === "admin" || user?.role === "subadmin";
 
@@ -716,7 +720,7 @@ export default function PremiumGuideDetail() {
                 <div 
                   key={index} 
                   className="aspect-square rounded-lg overflow-hidden bg-muted cursor-pointer hover-elevate"
-                  onClick={() => setSelectedImage(img)}
+                  onClick={() => { setSelectedImage(img); setImageZoom(1); }}
                   data-testid={`image-gallery-${index}`}
                 >
                   <img src={img} alt={`Image ${index + 1}`} className="w-full h-full object-cover" />
@@ -762,24 +766,68 @@ export default function PremiumGuideDetail() {
 
       {selectedImage && (
         <div 
-          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
-          onClick={() => setSelectedImage(null)}
+          className="fixed inset-0 bg-black/90 z-[200] flex items-center justify-center p-4"
+          onClick={() => { setSelectedImage(null); setImageZoom(1); }}
         >
-          <Button
-            variant="ghost"
-            size="icon"
-            className="absolute top-4 right-4 text-white hover:bg-white/20"
-            onClick={() => setSelectedImage(null)}
-            data-testid="button-close-image"
+          <div className="absolute top-4 right-4 flex gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:bg-white/20"
+              onClick={(e) => { e.stopPropagation(); setImageZoom(Math.max(0.5, imageZoom - 0.25)); }}
+              data-testid="button-zoom-out"
+            >
+              <ZoomOut className="w-6 h-6" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:bg-white/20"
+              onClick={(e) => { e.stopPropagation(); setImageZoom(Math.min(3, imageZoom + 0.25)); }}
+              data-testid="button-zoom-in"
+            >
+              <ZoomIn className="w-6 h-6" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:bg-white/20"
+              onClick={(e) => { e.stopPropagation(); setImageZoom(1); }}
+              data-testid="button-zoom-reset"
+            >
+              <RotateCcw className="w-5 h-5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:bg-white/20"
+              onClick={() => { setSelectedImage(null); setImageZoom(1); }}
+              data-testid="button-close-image"
+            >
+              <X className="w-6 h-6" />
+            </Button>
+          </div>
+          <div 
+            className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/50 px-3 py-1 rounded-full text-white text-sm"
           >
-            <X className="w-6 h-6" />
-          </Button>
-          <img 
-            src={selectedImage} 
-            alt="Full size" 
-            className="max-w-full max-h-full object-contain"
+            {Math.round(imageZoom * 100)}%
+          </div>
+          <div 
+            className="overflow-auto max-w-full max-h-[calc(100vh-120px)] flex items-center justify-center"
             onClick={(e) => e.stopPropagation()}
-          />
+            style={{ cursor: imageZoom > 1 ? 'grab' : 'default' }}
+          >
+            <img 
+              src={selectedImage} 
+              alt="Full size" 
+              className="transition-all duration-200"
+              style={{ 
+                width: `${imageZoom * 100}%`,
+                maxWidth: imageZoom > 1 ? 'none' : '100%',
+                height: 'auto'
+              }}
+            />
+          </div>
         </div>
       )}
 

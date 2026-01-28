@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save, AlertTriangle, Plane, Upload, Loader2, ImageIcon, Scissors, Sparkles, Dumbbell, Home as HomeIcon, type LucideIcon, RefreshCw } from "lucide-react";
+import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel, ExternalLink, Lightbulb, StickyNote, Crown, Plus, Check, Coffee, ShoppingBag, Stethoscope, Bike, Music, Beer, ShoppingCart, Map, Play, X, ZoomIn, Pencil, Save, AlertTriangle, Plane, Upload, Loader2, ImageIcon, Scissors, Sparkles, Dumbbell, Home as HomeIcon, type LucideIcon, RefreshCw, Car } from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import itineraryCardImage from "@assets/itinerary-card-thumb.jpg";
@@ -1938,6 +1938,35 @@ export default function MyList() {
               {!selectedCustomItem?.address && !selectedCustomItem?.memo && (
                 <p className="text-sm text-[#999999] text-center py-4">추가된 내용이 없습니다.</p>
               )}
+              {selectedCustomItem?.mapUrl && (
+                <div className="flex gap-2">
+                  <Button 
+                    className="flex-1 text-white border-0" 
+                    style={{ backgroundColor: "#4285F4" }} 
+                    onClick={() => window.open(selectedCustomItem.mapUrl, '_blank')}
+                    data-testid="button-custom-place-map"
+                  >
+                    <MapPin className="w-4 h-4 mr-1" />위치 보기
+                  </Button>
+                  <Button 
+                    className="flex-1 text-white border-0" 
+                    style={{ backgroundColor: "#00B14F" }} 
+                    onClick={() => {
+                      const mapUrl = selectedCustomItem.mapUrl || '';
+                      const coordsMatch = mapUrl.match(/@(-?\d+\.?\d*),(-?\d+\.?\d*)/);
+                      if (coordsMatch) {
+                        const [, lat, lng] = coordsMatch;
+                        window.open(`grab://open?screenType=BOOKING&pickUpLat=${lat}&pickUpLng=${lng}&dropOffLat=${lat}&dropOffLng=${lng}`, '_blank');
+                      } else {
+                        window.open('grab://open', '_blank');
+                      }
+                    }}
+                    data-testid="button-custom-place-grab"
+                  >
+                    <Car className="w-4 h-4 mr-1" />Grab
+                  </Button>
+                </div>
+              )}
               <div className="flex gap-2">
                 <Button className="flex-1 text-white border-0" style={{ backgroundColor: "#1E3A5F" }} onClick={() => selectedCustomItem && startEditingCustom(selectedCustomItem)}>
                   <Pencil className="w-4 h-4 mr-1" />수정
@@ -1952,7 +1981,7 @@ export default function MyList() {
       {/* Fullscreen Image Modal */}
       {fullscreenImage && (
         <div 
-          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center"
+          className="fixed inset-0 z-[200] bg-black/90 flex items-center justify-center"
           onClick={() => setFullscreenImage(null)}
         >
           <button
