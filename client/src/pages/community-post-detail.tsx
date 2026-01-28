@@ -9,6 +9,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { 
   ArrowLeft, Pin, Eye, Clock, Edit, Trash2, User,
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
@@ -689,23 +690,22 @@ export default function CommunityPostDetail() {
         </div>
       </main>
 
-      {selectedImage && (
+      {selectedImage && createPortal(
         <div 
-          className="fixed top-0 left-0 right-0 bottom-0 bg-black z-[9999] flex items-center justify-center"
-          style={{ width: '100vw', height: '100vh' }}
+          className="fixed inset-0 bg-black flex items-center justify-center"
+          style={{ zIndex: 99999, width: '100vw', height: '100vh', position: 'fixed', top: 0, left: 0 }}
           data-testid="image-modal-overlay"
         >
-          <Button
-            size="icon"
-            variant="ghost"
-            className="absolute top-4 right-4 text-white bg-black/50 hover:bg-black/70 z-[10000] rounded-full"
+          <button
+            className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center text-white bg-white/20 hover:bg-white/30 rounded-full"
+            style={{ zIndex: 100000 }}
             onClick={closeImageModal}
             data-testid="button-close-image-modal"
           >
             <X className="w-6 h-6" />
-          </Button>
+          </button>
           <div 
-            className="w-full h-full flex items-center justify-center touch-none p-4"
+            className="w-full h-full flex items-center justify-center touch-none"
             onClick={closeImageModal}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
@@ -721,7 +721,8 @@ export default function CommunityPostDetail() {
               data-testid="modal-image"
             />
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
     </div>
