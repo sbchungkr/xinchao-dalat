@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/page-header";
 import { useAuth } from "@/hooks/use-auth";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { 
   ArrowLeft, Pin, Eye, Clock, Edit, Trash2, User,
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
@@ -91,6 +91,7 @@ export default function CommunityPostDetail() {
   const [replyText, setReplyText] = useState("");
   const [editingCommentId, setEditingCommentId] = useState<string | null>(null);
   const [editingText, setEditingText] = useState("");
+  const contentRef = useRef<HTMLDivElement>(null);
 
   const { data: post, isLoading } = useQuery<CommunityPost>({
     queryKey: ["/api/community", category, postNumber],
@@ -218,6 +219,18 @@ export default function CommunityPostDetail() {
     }
   };
 
+  useEffect(() => {
+    if (contentRef.current) {
+      const images = contentRef.current.querySelectorAll('img');
+      images.forEach((img) => {
+        img.style.cursor = 'pointer';
+        img.onclick = () => {
+          window.open(img.src, '_blank');
+        };
+      });
+    }
+  }, [post?.content]);
+
   // Organize comments into tree structure
   const topLevelComments = comments.filter(c => !c.parentId);
   const getReplies = (parentId: string) => comments.filter(c => c.parentId === parentId);
@@ -329,6 +342,7 @@ export default function CommunityPostDetail() {
 
             {post.content && (
             <div 
+              ref={contentRef}
               className="prose prose-sm dark:prose-invert max-w-none text-[18px]"
               style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
               dangerouslySetInnerHTML={{ 
