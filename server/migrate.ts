@@ -81,6 +81,9 @@ export async function runMigrations() {
     
     console.log(`Index migrations completed: ${successCount} applied, ${skipCount} already exist`);
     
+    // Migrate postNumber for community posts
+    await migratePostNumbers(pool);
+    
     // Seed default exchange rates if table is empty
     await seedExchangeRates(pool);
     
@@ -89,6 +92,41 @@ export async function runMigrations() {
     throw error;
   } finally {
     await pool.end();
+  }
+}
+
+async function migratePostNumbers(pool: pg.Pool) {
+  try {
+    // Check if there are posts without postNumber
+    const result = await pool.query(
+      "SELECT COUNT(*) as count FROM community_posts WHERE post_number IS NULL"
+    );
+    const count = parseInt(result.rows[0]?.count || "0");
+    
+    if (count > 0) {
+      console.log(`Migrating ${count} community posts with postNumber...`);
+      
+      // Assign sequential postNumber to posts ordered by createdAt
+      await pool.query(`
+        WITH numbered_posts AS (
+          SELECT id, ROW_NUMBER() OVER (ORDER BY created_at ASC) as rn
+          FROM community_posts
+          WHERE post_number IS NULL
+        )
+        UPDATE community_posts
+        SET post_number = (
+          SELECT COALESCE(MAX(post_number), 0) FROM community_posts WHERE post_number IS NOT NULL
+        ) + numbered_posts.rn
+        FROM numbered_posts
+        WHERE community_posts.id = numbered_posts.id
+      `);
+      
+      console.log("Community posts postNumber migration completed");
+    } else {
+      console.log("No community posts need postNumber migration");
+    }
+  } catch (error: any) {
+    console.log("PostNumber migration skipped:", error.message);
   }
 }
 
