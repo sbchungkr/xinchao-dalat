@@ -400,6 +400,20 @@ export default function MyList() {
   const [isEditingCustom, setIsEditingCustom] = useState(false);
   const [editingInfo, setEditingInfo] = useState({ name: "", category: "", customCategory: "", memo: "", image: "", url: "" });
   const [editingCustom, setEditingCustom] = useState({ name: "", category: "", customCategory: "", address: "", memo: "", mapUrl: "" });
+  const [editingInfoImageFile, setEditingInfoImageFile] = useState<File | null>(null);
+  const [editingInfoImagePreview, setEditingInfoImagePreview] = useState<string | null>(null);
+
+  // fullscreenImage가 열릴 때 body 스크롤 방지
+  useEffect(() => {
+    if (fullscreenImage) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [fullscreenImage]);
 
   // 서버에서 저장된 아이템 가져오기
   const { data: serverItems = [], isLoading: isLoadingItems, refetch: refetchItems } = useQuery<SavedItem[]>({
@@ -779,13 +793,56 @@ export default function MyList() {
       image: item.image || "",
       url: (item as any).url || "",
     });
+    setEditingInfoImageFile(null);
+    setEditingInfoImagePreview(item.image || null);
     setIsEditingInfo(true);
   };
 
-  const saveEditingInfo = () => {
+  const handleEditingInfoImageSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    if (!file.type.startsWith('image/')) {
+      toast({ title: "이미지 파일만 업로드 가능합니다", variant: "destructive" });
+      return;
+    }
+    
+    setEditingInfoImageFile(file);
+    const preview = URL.createObjectURL(file);
+    setEditingInfoImagePreview(preview);
+  };
+
+  const saveEditingInfo = async () => {
     if (!selectedInfoItem) return;
     const finalCategory = editingInfo.category === "직접입력" ? editingInfo.customCategory : editingInfo.category;
     if (!editingInfo.name || !finalCategory) return;
+    
+    let imageUrl = editingInfo.image;
+    
+    if (editingInfoImageFile) {
+      try {
+        setIsUploadingImage(true);
+        
+        const fileSizeMB = editingInfoImageFile.size / (1024 * 1024);
+        let fileToUpload: File | Blob = editingInfoImageFile;
+        
+        if (fileSizeMB > 3) {
+          toast({ title: "이미지 압축 중..." });
+          fileToUpload = await compressImage(editingInfoImageFile, 3);
+        }
+        
+        const fileName = `info-edit-${Date.now()}-${editingInfoImageFile.name}`;
+        imageUrl = await uploadImageToStorage(fileToUpload, fileName);
+        
+      } catch (error) {
+        console.error('Image upload error:', error);
+        toast({ title: "이미지 업로드 실패", description: "다시 시도해주세요", variant: "destructive" });
+        setIsUploadingImage(false);
+        return;
+      } finally {
+        setIsUploadingImage(false);
+      }
+    }
     
     updateItemMutation.mutate({
       itemId: selectedInfoItem.id,
@@ -793,12 +850,14 @@ export default function MyList() {
         name: editingInfo.name,
         category: finalCategory,
         memo: editingInfo.memo,
-        image: editingInfo.image,
+        image: imageUrl,
       },
     });
     
-    setSelectedInfoItem({ ...selectedInfoItem, name: editingInfo.name, category: finalCategory, memo: editingInfo.memo, image: editingInfo.image });
+    setSelectedInfoItem({ ...selectedInfoItem, name: editingInfo.name, category: finalCategory, memo: editingInfo.memo, image: imageUrl });
     setIsEditingInfo(false);
+    setEditingInfoImageFile(null);
+    setEditingInfoImagePreview(null);
     toast({ title: "수정되었습니다" });
   };
 
@@ -1821,8 +1880,56 @@ export default function MyList() {
                 )}
               </div>
               <div>
-                <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">이미지 URL</label>
-                <Input value={editingInfo.image} onChange={(e) => setEditingInfo({ ...editingInfo, image: e.target.value })} />
+                <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">이미지</label>
+                {editingInfoImagePreview ? (
+                  <div className="relative">
+                    <img 
+                      src={editingInfoImagePreview} 
+                      alt="미리보기" 
+                      className="w-full h-32 object-cover rounded-lg"
+                    />
+                    <div className="absolute top-1 right-1 flex gap-1">
+                      <label className="h-6 w-6 bg-black/50 hover:bg-black/70 rounded-md flex items-center justify-center cursor-pointer transition-colors">
+                        <Upload className="h-3 w-3 text-white" />
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={handleEditingInfoImageSelect}
+                          data-testid="input-edit-info-image-file"
+                        />
+                      </label>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-6 w-6 bg-black/50 hover:bg-black/70"
+                        onClick={() => {
+                          setEditingInfoImageFile(null);
+                          setEditingInfoImagePreview(null);
+                          setEditingInfo({ ...editingInfo, image: "" });
+                        }}
+                        data-testid="button-remove-edit-info-image"
+                      >
+                        <X className="h-3 w-3 text-white" />
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-md cursor-pointer hover:border-[#1E3A5F] transition-colors">
+                    <div className="flex flex-col items-center justify-center pt-2 pb-3">
+                      <Upload className="w-6 h-6 text-gray-400 mb-1" />
+                      <p className="text-xs text-gray-500 dark:text-gray-400">클릭하여 이미지 업로드</p>
+                    </div>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={handleEditingInfoImageSelect}
+                      data-testid="input-edit-info-image-upload"
+                    />
+                  </label>
+                )}
               </div>
               <div>
                 <label className="text-sm font-medium text-[#666666] dark:text-[#BBBBBB] mb-1.5 block">메모</label>
@@ -1830,8 +1937,16 @@ export default function MyList() {
               </div>
               <div className="flex gap-2">
                 <Button variant="outline" className="flex-1" onClick={() => setIsEditingInfo(false)}>취소</Button>
-                <Button className="flex-1 text-white border-0" style={{ backgroundColor: "#1E3A5F" }} onClick={saveEditingInfo} disabled={!editingInfo.name || (!editingInfo.category || (editingInfo.category === "직접입력" && !editingInfo.customCategory))}>
-                  <Check className="w-4 h-4 mr-1" />저장
+                <Button className="flex-1 text-white border-0" style={{ backgroundColor: "#1E3A5F" }} onClick={saveEditingInfo} disabled={!editingInfo.name || (!editingInfo.category || (editingInfo.category === "직접입력" && !editingInfo.customCategory)) || isUploadingImage}>
+                  {isUploadingImage ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-1 animate-spin" />업로드 중...
+                    </>
+                  ) : (
+                    <>
+                      <Check className="w-4 h-4 mr-1" />저장
+                    </>
+                  )}
                 </Button>
               </div>
             </div>
