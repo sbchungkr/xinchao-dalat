@@ -1946,7 +1946,7 @@ export default function MyList() {
                   <>
                     <Button 
                       variant="outline"
-                      className="flex-1 border-0" 
+                      className="flex-1" 
                       onClick={() => window.open(selectedCustomItem.mapUrl, '_blank')}
                       data-testid="button-custom-place-map"
                     >
