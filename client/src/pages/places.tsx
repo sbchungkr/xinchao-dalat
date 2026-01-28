@@ -1020,10 +1020,13 @@ export default function Places() {
     return [...featuredBusinesses, ...regularBusinesses];
   }, [approvedBusinesses]);
 
+  // Direct API fetch for URL-based place loading (runs once on mount)
   useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const placeId = urlParams.get('id');
-    const businessId = urlParams.get('business');
+    const targetId = initialUrlPlaceId;
+    if (!targetId) {
+      setIsLoadingDirectPlace(false);
+      return;
+    }
     
     const fetchAndSetBusiness = async (id: string) => {
       try {
@@ -1131,6 +1134,8 @@ export default function Places() {
           
           setSelectedPlace(place);
           setIsLoadingDirectPlace(false);
+        } else {
+          setIsLoadingDirectPlace(false);
         }
       } catch (error) {
         console.error("Failed to fetch business:", error);
@@ -1138,27 +1143,9 @@ export default function Places() {
       }
     };
     
-    if (placeId) {
-      const foundPlace = places.find(p => p.id === placeId);
-      if (foundPlace) {
-        setSelectedPlace(foundPlace);
-        setIsLoadingDirectPlace(false);
-      } else if (places.length > 0) {
-        // If not found in current places, fetch directly from API
-        fetchAndSetBusiness(placeId);
-      }
-    } else if (businessId) {
-      const foundPlace = places.find(p => p.id === businessId);
-      if (foundPlace) {
-        setSelectedPlace(foundPlace);
-        setIsLoadingDirectPlace(false);
-      } else if (places.length > 0) {
-        fetchAndSetBusiness(businessId);
-      }
-    } else {
-      setIsLoadingDirectPlace(false);
-    }
-  }, [places]);
+    // Immediately fetch from API without waiting for places list
+    fetchAndSetBusiness(targetId);
+  }, [initialUrlPlaceId]);
 
   // Handle browser back button for place detail view
   useEffect(() => {

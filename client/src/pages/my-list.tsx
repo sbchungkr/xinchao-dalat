@@ -358,6 +358,19 @@ export default function MyList() {
   // 마이그레이션 완료 여부 추적
   const migrationDoneRef = useRef<boolean>(false);
   
+  // 스크롤 위치 복원 (뒤로가기 시)
+  useEffect(() => {
+    const savedScrollY = sessionStorage.getItem('myListScrollY');
+    if (savedScrollY) {
+      // 약간의 딜레이 후 스크롤 위치 복원 (컨텐츠가 렌더링된 후)
+      const timer = setTimeout(() => {
+        window.scrollTo(0, parseInt(savedScrollY, 10));
+        sessionStorage.removeItem('myListScrollY');
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+  
   const [memos, setMemos] = useState<Record<string, string>>({});
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isAddInfoDialogOpen, setIsAddInfoDialogOpen] = useState(false);
@@ -1377,18 +1390,26 @@ export default function MyList() {
                     const isPremiumCommunity = item.type === 'premium' && ['youtube', 'naver', 'kakao'].includes(linkType || '');
                     
                     const handleClick = () => {
+                      // 페이지 이동 전 스크롤 위치 저장
+                      const saveScrollPosition = () => {
+                        sessionStorage.setItem('myListScrollY', window.scrollY.toString());
+                      };
+                      
                       if (item.type === 'custom') {
                         setSelectedCustomItem(item);
                         return;
                       } else if (item.type === 'spot' && item.mapUrl) {
                         window.open(item.mapUrl, '_blank');
                       } else if (item.type === 'spot' && !item.mapUrl) {
+                        saveScrollPosition();
                         setLocation(`/spots/${item.id}`);
                       } else if (hasMapLink && item.mapUrl && (item.type === 'exchange' || item.type === 'card')) {
                         window.open(item.mapUrl, '_blank');
                       } else if (item.type === 'tip') {
+                        saveScrollPosition();
                         setLocation(`/travel-tips?section=${item.id}`);
                       } else if (item.type === 'premium') {
+                        saveScrollPosition();
                         if (item.id === 'itinerary') {
                           setLocation('/itinerary');
                         } else if (item.id === 'communication-cards') {
@@ -1397,10 +1418,13 @@ export default function MyList() {
                           setLocation(`/premium?category=${item.id}`);
                         }
                       } else if (item.type === 'emergency') {
+                        saveScrollPosition();
                         setLocation(`/emergency?section=${item.id}`);
                       } else if (item.type === 'airport') {
+                        saveScrollPosition();
                         setLocation(`/airport?section=${item.id}`);
                       } else if (isNavigable) {
+                        saveScrollPosition();
                         if (item.type === 'restaurant' || item.type === 'place') {
                           setLocation(`/places?id=${item.id}&from=my-list`);
                         } else if (item.type === 'hotel') {
