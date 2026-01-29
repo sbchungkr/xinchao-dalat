@@ -114,7 +114,8 @@ export function useSavedItems() {
   // 아이템 추가 mutation (낙관적 업데이트)
   const addItemMutation = useMutation({
     mutationFn: async (item: Partial<SavedItem> & { itemId: string }) => {
-      await apiRequest('POST', '/api/saved-items', item);
+      const response = await apiRequest('POST', '/api/saved-items', item);
+      return response.json();
     },
     onMutate: async (newItem) => {
       await queryClient.cancelQueries({ queryKey: ['/api/saved-items'] });
@@ -143,15 +144,22 @@ export function useSavedItems() {
       queryClient.setQueryData<ServerSavedItem[]>(['/api/saved-items'], (old = []) => [...old, optimisticItem]);
       return { previousItems };
     },
+    onSuccess: (serverItem, variables, context) => {
+      // 서버에서 반환된 실제 데이터로 임시 아이템 교체 (깜빡거림 없이)
+      queryClient.setQueryData<ServerSavedItem[]>(['/api/saved-items'], (old = []) => {
+        return old.map(item => 
+          item.itemId === variables.itemId && item.id.startsWith('temp-') 
+            ? serverItem 
+            : item
+        );
+      });
+    },
     onError: (error, _, context) => {
       if (context?.previousItems) {
         queryClient.setQueryData(['/api/saved-items'], context.previousItems);
       }
       console.error("Failed to add item:", error);
       toast({ title: "저장 실패", description: "다시 시도해주세요.", variant: "destructive", duration: 2000 });
-    },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/saved-items'] });
     },
   });
 
@@ -178,9 +186,6 @@ export function useSavedItems() {
       }
       console.error("Failed to delete item:", error);
       toast({ title: "삭제 실패", description: "다시 시도해주세요.", variant: "destructive", duration: 2000 });
-    },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/saved-items'] });
     },
   });
 
