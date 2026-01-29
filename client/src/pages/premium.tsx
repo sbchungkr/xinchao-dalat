@@ -19,7 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { AdvancedTranslator } from "@/components/advanced-translator";
-import translatorCardThumb from "@assets/translator-card-thumb-v2.png";
+import translatorCardThumb from "@assets/translator-card-thumb-v3.png";
 
 const communicationCardImages: Record<string, string> = {
   "batch_전신_마사지_해주세요_1768048947512.jpg": new URL("@assets/batch_전신_마사지_해주세요_1768048947512.jpg", import.meta.url).href,
