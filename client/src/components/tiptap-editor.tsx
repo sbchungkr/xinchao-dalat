@@ -6,6 +6,7 @@ import { Color } from '@tiptap/extension-color';
 import TextAlign from '@tiptap/extension-text-align';
 import Image from '@tiptap/extension-image';
 import FontFamily from '@tiptap/extension-font-family';
+import LinkExtension from '@tiptap/extension-link';
 import { useEffect, useCallback, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,7 +24,7 @@ import {
   Redo,
   Palette,
   Loader2,
-  Link,
+  Link as LinkIcon,
   Type,
   ALargeSmall
 } from 'lucide-react';
@@ -140,6 +141,13 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
         allowBase64: true,
         HTMLAttributes: {
           class: 'editor-image',
+        },
+      }),
+      LinkExtension.configure({
+        openOnClick: false,
+        autolink: true,
+        HTMLAttributes: {
+          class: 'text-blue-500 underline',
         },
       }),
     ],
@@ -450,7 +458,7 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
               className="h-7 w-7"
               data-testid="button-image-url"
             >
-              <Link className="w-4 h-4" />
+              <LinkIcon className="w-4 h-4" />
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-72 p-2">
@@ -501,16 +509,19 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
         </Button>
       </div>
       
-      <div className="max-h-[60vh] overflow-y-auto">
+      <div className="editor-scroll-container max-h-[60vh] overflow-y-auto">
         <EditorContent editor={editor} />
       </div>
       
       <style>{`
-        .ProseMirror {
+        .editor-scroll-container .ProseMirror {
           min-height: 200px;
           padding: 0.75rem;
           font-family: 'Noto Sans KR', sans-serif;
           font-size: 18px;
+          /* 붙여넣기 콘텐츠가 보이도록 설정 */
+          word-wrap: break-word;
+          white-space: pre-wrap;
         }
         .ProseMirror:focus {
           outline: none;
