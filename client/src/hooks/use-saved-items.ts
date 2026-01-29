@@ -111,21 +111,51 @@ export function useSavedItems() {
     return savedItems.some(item => item.id === itemId && (!type || item.type === type));
   };
 
-  // 아이템 추가 mutation
+  // 아이템 추가 mutation (낙관적 업데이트)
   const addItemMutation = useMutation({
     mutationFn: async (item: Partial<SavedItem> & { itemId: string }) => {
       await apiRequest('POST', '/api/saved-items', item);
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/saved-items'] });
+    onMutate: async (newItem) => {
+      await queryClient.cancelQueries({ queryKey: ['/api/saved-items'] });
+      const previousItems = queryClient.getQueryData<ServerSavedItem[]>(['/api/saved-items']);
+      
+      const optimisticItem: ServerSavedItem = {
+        id: `temp-${Date.now()}`,
+        userId: user?.id || '',
+        itemId: newItem.itemId,
+        name: newItem.name || '',
+        type: newItem.type || 'place',
+        category: newItem.category || null,
+        image: newItem.image || null,
+        mapUrl: newItem.mapUrl || null,
+        address: newItem.address || null,
+        memo: newItem.memo || null,
+        visitCount: null,
+        latitude: newItem.latitude || null,
+        longitude: newItem.longitude || null,
+        isCustom: null,
+        url: null,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      
+      queryClient.setQueryData<ServerSavedItem[]>(['/api/saved-items'], (old = []) => [...old, optimisticItem]);
+      return { previousItems };
     },
-    onError: (error) => {
+    onError: (error, _, context) => {
+      if (context?.previousItems) {
+        queryClient.setQueryData(['/api/saved-items'], context.previousItems);
+      }
       console.error("Failed to add item:", error);
-      toast({ title: "저장 실패", description: "다시 시도해주세요.", variant: "destructive" });
+      toast({ title: "저장 실패", description: "다시 시도해주세요.", variant: "destructive", duration: 2000 });
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/saved-items'] });
     },
   });
 
-  // 아이템 삭제 mutation
+  // 아이템 삭제 mutation (낙관적 업데이트)
   const deleteItemMutation = useMutation({
     mutationFn: async ({ itemId, type }: { itemId: string; type?: ItemType }) => {
       const url = type 
@@ -133,12 +163,24 @@ export function useSavedItems() {
         : `/api/saved-items/${encodeURIComponent(itemId)}`;
       await apiRequest('DELETE', url);
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/saved-items'] });
+    onMutate: async ({ itemId, type }) => {
+      await queryClient.cancelQueries({ queryKey: ['/api/saved-items'] });
+      const previousItems = queryClient.getQueryData<ServerSavedItem[]>(['/api/saved-items']);
+      
+      queryClient.setQueryData<ServerSavedItem[]>(['/api/saved-items'], (old = []) => 
+        old.filter(item => !(item.itemId === itemId && (!type || item.type === type)))
+      );
+      return { previousItems };
     },
-    onError: (error) => {
+    onError: (error, _, context) => {
+      if (context?.previousItems) {
+        queryClient.setQueryData(['/api/saved-items'], context.previousItems);
+      }
       console.error("Failed to delete item:", error);
-      toast({ title: "삭제 실패", description: "다시 시도해주세요.", variant: "destructive" });
+      toast({ title: "삭제 실패", description: "다시 시도해주세요.", variant: "destructive", duration: 2000 });
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/saved-items'] });
     },
   });
 
@@ -166,7 +208,7 @@ export function useSavedItems() {
     
     if (isSaved) {
       deleteItemMutation.mutate({ itemId, type });
-      toast({ title: "리스트에서 삭제됨" });
+      toast({ title: "리스트에서 삭제됨", duration: 2000 });
     } else {
       addItemMutation.mutate({
         itemId,
@@ -174,7 +216,7 @@ export function useSavedItems() {
         type,
         ...options,
       });
-      toast({ title: "내 리스트에 저장됨" });
+      toast({ title: "내 리스트에 저장됨", duration: 2000 });
     }
   };
 
