@@ -375,11 +375,11 @@ export default function Airport() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <button
                     onClick={(e) => toggleFavorite(e, section.id, section.name, section.image)}
-                    className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/50 flex items-center justify-center z-10"
+                    className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/50 flex items-center justify-center z-10"
                     data-testid={`button-favorite-${section.id}`}
                   >
                     <Heart 
-                      className="w-5 h-5" 
+                      className="w-4 h-4" 
                       fill={isFavorite ? "#FF6B6B" : "none"}
                       stroke={isFavorite ? "#FF6B6B" : "white"}
                     />
