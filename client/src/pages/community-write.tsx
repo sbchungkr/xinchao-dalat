@@ -108,6 +108,9 @@ export default function CommunityWrite() {
       toast({ title: "게시글이 수정되었습니다" });
       queryClient.invalidateQueries({ queryKey: ["/api/community/posts"] });
       queryClient.invalidateQueries({ queryKey: ["/api/community/posts/summary"] });
+      // 개별 게시글 캐시도 무효화
+      queryClient.invalidateQueries({ queryKey: ["/api/community", data.category, data.postNumber] });
+      queryClient.invalidateQueries({ queryKey: ["/api/community", data.category, String(data.postNumber)] });
       navigate(`/community/${data.category}/${data.postNumber}`);
     },
     onError: () => {
