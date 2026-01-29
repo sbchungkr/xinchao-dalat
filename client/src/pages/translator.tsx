@@ -14,7 +14,6 @@ import {
   Car,
   Camera,
   AlertCircle,
-  Copy,
   Languages
 } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
@@ -113,12 +112,6 @@ export default function Translator() {
     }
   };
 
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text).catch(err => {
-      console.error('복사 실패:', err);
-    });
-  };
-
   if (selectedCategory) {
     const phrases = PHRASES_BY_CATEGORY[selectedCategory] || [];
     const categoryInfo = getCategoryInfo(selectedCategory);
@@ -165,32 +158,24 @@ export default function Translator() {
                   {phrase.korean}
                 </span>
               </div>
-              <div className="pl-10">
-                <div className="text-[15px] font-medium mb-1" style={{ color: primaryColor }}>
-                  {phrase.vietnamese}
+              <div className="pl-10 flex items-start justify-between gap-3">
+                <div className="flex-1">
+                  <div className="text-[15px] font-medium mb-1" style={{ color: primaryColor }}>
+                    {phrase.vietnamese}
+                  </div>
+                  <div className="text-sm text-[#999999]">{phrase.pronunciation}</div>
                 </div>
-                <div className="text-sm text-[#999999]">{phrase.pronunciation}</div>
-              </div>
-              <div className="flex gap-2 mt-3 pl-10">
                 <button
-                  className="w-9 h-9 rounded-full flex items-center justify-center"
-                  style={{ backgroundColor: `${primaryColor}15` }}
-                  onClick={() => copyToClipboard(phrase.vietnamese)}
-                  data-testid={`button-copy-${index}`}
-                >
-                  <Copy className="w-[18px] h-[18px]" style={{ color: primaryColor }} />
-                </button>
-                <button
-                  className="w-9 h-9 rounded-full flex items-center justify-center"
+                  className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0"
                   style={{ backgroundColor: `${primaryColor}15` }}
                   onClick={() => speakVietnamese(phrase.vietnamese, index)}
                   disabled={speakingIndex === index}
                   data-testid={`button-speak-${index}`}
                 >
                   {speakingIndex === index ? (
-                    <Loader2 className="w-[18px] h-[18px] animate-spin" style={{ color: primaryColor }} />
+                    <Loader2 className="w-5 h-5 animate-spin" style={{ color: primaryColor }} />
                   ) : (
-                    <Volume2 className="w-[18px] h-[18px]" style={{ color: primaryColor }} />
+                    <Volume2 className="w-5 h-5" style={{ color: primaryColor }} />
                   )}
                 </button>
               </div>
