@@ -17,7 +17,7 @@ import {
   Copy,
   Languages
 } from "lucide-react";
-import { SiApple, SiGoogletranslate } from "react-icons/si";
+import { SiApple, SiGooglelens, SiNaver } from "react-icons/si";
 import { useTheme } from "@/components/theme-provider";
 import { useTranslator } from "@/hooks/use-translator";
 import { CATEGORIES, PHRASES_BY_CATEGORY, getCategoryInfo, type PhraseCategory } from "@/lib/translator-data";
@@ -177,7 +177,7 @@ export default function Translator() {
                 className="w-11 h-11 rounded-xl flex items-center justify-center mb-1"
                 style={{ backgroundColor: primaryColor }}
               >
-                <SiGoogletranslate className="w-[22px] h-[22px] text-white" />
+                <SiGooglelens className="w-[22px] h-[22px] text-white" />
               </div>
               <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center">구글 렌즈</span>
             </button>
@@ -191,7 +191,7 @@ export default function Translator() {
                 className="w-11 h-11 rounded-xl flex items-center justify-center mb-1"
                 style={{ backgroundColor: primaryColor }}
               >
-                <span className="text-xl font-bold text-white">P</span>
+                <SiNaver className="w-[22px] h-[22px] text-white" />
               </div>
               <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center">파파고</span>
             </button>
