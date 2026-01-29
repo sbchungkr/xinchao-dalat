@@ -17,8 +17,10 @@ import {
   Copy,
   Languages
 } from "lucide-react";
-import { SiApple, SiGooglelens, SiNaver } from "react-icons/si";
 import { useTheme } from "@/components/theme-provider";
+import liveTextIcon from "@assets/Live_Text_API_icon_1769726166826.webp";
+import googleLensIcon from "@assets/Google_Lens_Icon.svg_1769726175431.png";
+import papagoIcon from "@assets/papago_og_1769726188336.png";
 import { useTranslator } from "@/hooks/use-translator";
 import { CATEGORIES, PHRASES_BY_CATEGORY, getCategoryInfo, type PhraseCategory } from "@/lib/translator-data";
 import { PageHeader } from "@/components/page-header";
@@ -159,12 +161,11 @@ export default function Translator() {
               onClick={handleAppleLiveText}
               data-testid="button-live-text"
             >
-              <div 
-                className="w-11 h-11 rounded-xl flex items-center justify-center mb-1"
-                style={{ backgroundColor: primaryColor }}
-              >
-                <SiApple className="w-[22px] h-[22px] text-white" />
-              </div>
+              <img 
+                src={liveTextIcon} 
+                alt="라이브 텍스트" 
+                className="w-11 h-11 rounded-xl mb-1 object-cover"
+              />
               <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center">라이브 텍스트</span>
             </button>
 
@@ -173,12 +174,11 @@ export default function Translator() {
               onClick={() => openAppOrStore('googleLens')}
               data-testid="button-google-lens"
             >
-              <div 
-                className="w-11 h-11 rounded-xl flex items-center justify-center mb-1"
-                style={{ backgroundColor: primaryColor }}
-              >
-                <SiGooglelens className="w-[22px] h-[22px] text-white" />
-              </div>
+              <img 
+                src={googleLensIcon} 
+                alt="구글 렌즈" 
+                className="w-11 h-11 rounded-xl mb-1 object-contain"
+              />
               <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center">구글 렌즈</span>
             </button>
 
@@ -187,12 +187,11 @@ export default function Translator() {
               onClick={() => openAppOrStore('papago')}
               data-testid="button-papago"
             >
-              <div 
-                className="w-11 h-11 rounded-xl flex items-center justify-center mb-1"
-                style={{ backgroundColor: primaryColor }}
-              >
-                <SiNaver className="w-[22px] h-[22px] text-white" />
-              </div>
+              <img 
+                src={papagoIcon} 
+                alt="파파고" 
+                className="w-11 h-11 rounded-xl mb-1 object-contain"
+              />
               <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] text-center">파파고</span>
             </button>
           </div>
