@@ -55,14 +55,14 @@ export default function Weather() {
   const renderCompactCard = (data: WeatherData, index: number) => (
     <div 
       key={index} 
-      className="flex-1 bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
+      className="flex-1 bg-white dark:bg-[#1A1A1A] rounded-2xl p-2.5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
       data-testid={`card-weather-${data.location}`}
     >
-      <div className="mb-2">
+      <div className="mb-1">
         <div className="flex justify-between items-center">
-          <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{data.location}</span>
+          <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{data.location}</span>
           <div className="flex items-center gap-1">
-            <FiClock size={12} style={{ color: primaryColor }} />
+            <FiClock size={11} style={{ color: primaryColor }} />
             <span className="text-xs font-semibold" style={{ color: primaryColor }}>
               {getLocalTime(data.timezone, currentTime)}
             </span>
@@ -70,18 +70,18 @@ export default function Weather() {
         </div>
         <span className="text-xs text-[#666666] dark:text-[#999999]">{data.country}</span>
       </div>
-      <div className="flex items-center gap-1 mb-0.5">
-        <WeatherIcon icon={data.icon} size={32} />
-        <span className="text-2xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{data.temp}°C</span>
+      <div className="flex items-center gap-1">
+        <WeatherIcon icon={data.icon} size={28} />
+        <span className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{data.temp}°C</span>
       </div>
-      <span className="text-sm text-[#666666] dark:text-[#999999] block mb-2">{data.condition}</span>
-      <div className="flex gap-3">
-        <div className="flex items-center gap-1">
-          <FiDroplet size={12} className="text-[#666666]" />
+      <span className="text-xs text-[#666666] dark:text-[#999999] block mb-1">{data.condition}</span>
+      <div className="flex gap-2">
+        <div className="flex items-center gap-0.5">
+          <FiDroplet size={11} className="text-[#666666]" />
           <span className="text-xs text-[#666666] dark:text-[#999999]">{data.humidity}%</span>
         </div>
-        <div className="flex items-center gap-1">
-          <FiWind size={12} className="text-[#666666]" />
+        <div className="flex items-center gap-0.5">
+          <FiWind size={11} className="text-[#666666]" />
           <span className="text-xs text-[#666666] dark:text-[#999999]">{data.windSpeed}km/h</span>
         </div>
       </div>
