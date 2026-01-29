@@ -630,7 +630,7 @@ export default function Premium() {
                     onClick={() => setExpandedTranslator(!expandedTranslator)}
                     data-testid="card-advanced-translator"
                   >
-                    <div className="relative aspect-[16/7]">
+                    <div className="relative aspect-[16/8]">
                       <img 
                         src={translatorCardThumb} 
                         alt="고급 번역기" 
