@@ -743,11 +743,11 @@ export default function Emergency() {
                   />
                   <button
                     onClick={(e) => toggleFavorite(e, section.id, section.title, section.image)}
-                    className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/50 flex items-center justify-center"
+                    className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/50 flex items-center justify-center"
                     data-testid={`button-favorite-${section.id}`}
                   >
                     <Heart 
-                      className="w-5 h-5" 
+                      className="w-4 h-4" 
                       fill={isFavorite ? "#FF6B6B" : "none"}
                       stroke={isFavorite ? "#FF6B6B" : "white"}
                     />
