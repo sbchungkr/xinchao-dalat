@@ -211,7 +211,7 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
       </Button>
 
       {translatedText && (
-        <Card className="p-4 bg-primary/5">
+        <Card className="p-4 bg-primary/5 -mt-2">
           <div className="flex items-start justify-between gap-3">
             <div className="flex-1">
               <Label className="text-xs text-muted-foreground mb-1 block">베트남어 번역</Label>
@@ -225,12 +225,12 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
               size="icon"
               onClick={handleSpeak}
               disabled={isPlaying}
-              className="shrink-0 rounded-full"
+              className="shrink-0 rounded-full w-12 h-12"
             >
               {isPlaying ? (
-                <Loader2 className="w-5 h-5 animate-spin" />
+                <Loader2 className="w-7 h-7 animate-spin" />
               ) : (
-                <Volume2 className="w-5 h-5" />
+                <Volume2 className="w-7 h-7" />
               )}
             </Button>
           </div>
