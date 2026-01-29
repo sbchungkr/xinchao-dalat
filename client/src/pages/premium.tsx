@@ -661,11 +661,6 @@ export default function Premium() {
                         <ChevronDown className={`w-5 h-5 text-white transition-transform ${expandedTranslator ? 'rotate-180' : ''}`} />
                       </div>
                     </div>
-                    <div className="px-3 py-2">
-                      <p className="text-xs text-muted-foreground">
-                        성별과 상대방 관계에 맞춰 베트남어로 번역하고 음성으로 읽어줍니다
-                      </p>
-                    </div>
                   </div>
 
                   {/* 고급 번역기 확장 영역 */}

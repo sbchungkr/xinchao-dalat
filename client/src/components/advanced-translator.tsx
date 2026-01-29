@@ -175,10 +175,6 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
         </div>
       </div>
 
-      <div className="text-xs text-muted-foreground p-2 bg-muted/30 rounded-md">
-        {relationOptions.find(r => r.value === targetRelation)?.description}
-      </div>
-
       <div className="space-y-2">
         <Label className="text-sm font-medium">한국어 입력</Label>
         <Textarea
@@ -186,7 +182,7 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
           placeholder="번역할 한국어 텍스트를 입력하세요..."
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
-          className="min-h-[100px] resize-none border-0 bg-muted/50"
+          className="min-h-[70px] resize-none border-0 bg-muted/50"
           maxLength={500}
         />
         <div className="text-xs text-muted-foreground text-right">
