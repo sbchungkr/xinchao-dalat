@@ -13,13 +13,13 @@ import PremiumRequired from "./premium-required";
 import * as LucideIcons from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
-import itineraryCardThumb from "@assets/itinerary-card-thumb.jpg";
-import communicationCardThumb from "@assets/comm-card-v3.jpg";
+import itineraryCardThumb from "@assets/itinerary-card-compressed.jpg";
+import communicationCardThumb from "@assets/comm-card-compressed.jpg";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { AdvancedTranslator } from "@/components/advanced-translator";
-import translatorCardThumb from "@assets/translator-card-thumb-v3.png";
+import translatorCardThumb from "@assets/translator-card-compressed.jpg";
 
 const communicationCardImages: Record<string, string> = {
   "batch_전신_마사지_해주세요_1768048947512.jpg": new URL("@assets/batch_전신_마사지_해주세요_1768048947512.jpg", import.meta.url).href,
