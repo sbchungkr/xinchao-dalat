@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { 
   ArrowLeft, 
   RefreshCw, 
   XCircle, 
   Volume2,
+  Loader2,
   Plane,
   Home,
   UtensilsCrossed,
@@ -40,6 +41,9 @@ const categoryIcons: Record<string, typeof Plane> = {
 export default function Translator() {
   const { primaryColor } = useTheme();
   const [selectedCategory, setSelectedCategory] = useState<PhraseCategory | null>(null);
+  const [speakingIndex, setSpeakingIndex] = useState<number | null>(null);
+  const [isSpeakingResult, setIsSpeakingResult] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const {
     inputText,
     translatedText,
@@ -52,6 +56,54 @@ export default function Translator() {
   } = useTranslator();
 
   const os = detectMobileOS();
+  
+  const speakVietnamese = async (text: string, index?: number) => {
+    if (!text) return;
+    
+    try {
+      if (index !== undefined) {
+        setSpeakingIndex(index);
+      } else {
+        setIsSpeakingResult(true);
+      }
+      
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+      
+      const response = await fetch("/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, voice: "nova" }),
+      });
+      
+      if (!response.ok) throw new Error("TTS failed");
+      
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      audioRef.current = audio;
+      
+      audio.onended = () => {
+        setSpeakingIndex(null);
+        setIsSpeakingResult(false);
+        URL.revokeObjectURL(url);
+      };
+      
+      audio.onerror = () => {
+        setSpeakingIndex(null);
+        setIsSpeakingResult(false);
+        URL.revokeObjectURL(url);
+      };
+      
+      await audio.play();
+    } catch (error) {
+      console.error("TTS error:", error);
+      setSpeakingIndex(null);
+      setIsSpeakingResult(false);
+    }
+  };
   
   const handleAppleLiveText = () => {
     if (os === 'ios') {
@@ -131,9 +183,15 @@ export default function Translator() {
                 <button
                   className="w-9 h-9 rounded-full flex items-center justify-center"
                   style={{ backgroundColor: `${primaryColor}15` }}
+                  onClick={() => speakVietnamese(phrase.vietnamese, index)}
+                  disabled={speakingIndex === index}
                   data-testid={`button-speak-${index}`}
                 >
-                  <Volume2 className="w-[18px] h-[18px]" style={{ color: primaryColor }} />
+                  {speakingIndex === index ? (
+                    <Loader2 className="w-[18px] h-[18px] animate-spin" style={{ color: primaryColor }} />
+                  ) : (
+                    <Volume2 className="w-[18px] h-[18px]" style={{ color: primaryColor }} />
+                  )}
                 </button>
               </div>
             </div>
@@ -260,13 +318,19 @@ export default function Translator() {
               <span className="text-[13px] text-[#666666] dark:text-[#999999]">
                 {fromLang === "ko" ? "베트남어" : "한국어"}
               </span>
-              {translatedText && (
+              {translatedText && fromLang === "ko" && (
                 <button
                   className="w-9 h-9 rounded-full flex items-center justify-center"
                   style={{ backgroundColor: `${primaryColor}15` }}
+                  onClick={() => speakVietnamese(translatedText)}
+                  disabled={isSpeakingResult}
                   data-testid="button-speak-result"
                 >
-                  <Volume2 className="w-5 h-5" style={{ color: primaryColor }} />
+                  {isSpeakingResult ? (
+                    <Loader2 className="w-5 h-5 animate-spin" style={{ color: primaryColor }} />
+                  ) : (
+                    <Volume2 className="w-5 h-5" style={{ color: primaryColor }} />
+                  )}
                 </button>
               )}
             </div>

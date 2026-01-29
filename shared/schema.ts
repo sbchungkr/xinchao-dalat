@@ -1078,3 +1078,6 @@ export const updateUserChecklistSchema = z.object({
 export type InsertUserChecklist = z.infer<typeof insertUserChecklistSchema>;
 export type UpdateUserChecklist = z.infer<typeof updateUserChecklistSchema>;
 export type UserChecklist = typeof userChecklist.$inferSelect;
+
+// Re-export chat models for OpenAI integration
+export * from "./models/chat";

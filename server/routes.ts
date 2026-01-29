@@ -26,6 +26,7 @@ import { registerObjectStorageRoutes } from "./replit_integrations/object_storag
 import { sendPasswordResetEmail, sendPasswordSetNotification } from "./email";
 import multer from "multer";
 import sharp from "sharp";
+import { textToSpeech } from "./replit_integrations/audio/client";
 import { ObjectStorageService, objectStorageClient } from "./replit_integrations/object_storage/objectStorage";
 
 // Cache for exchange rate history
@@ -104,6 +105,30 @@ export async function registerRoutes(
   
   // Register object storage routes for file uploads
   registerObjectStorageRoutes(app);
+
+  // Text-to-Speech API for Vietnamese phrases
+  app.post("/api/tts", async (req: Request, res: Response) => {
+    try {
+      const { text, voice = "nova" } = req.body;
+      
+      if (!text || typeof text !== "string") {
+        return res.status(400).json({ error: "Text is required" });
+      }
+      
+      if (text.length > 500) {
+        return res.status(400).json({ error: "Text too long (max 500 characters)" });
+      }
+      
+      const audioBuffer = await textToSpeech(text, voice, "mp3");
+      
+      res.setHeader("Content-Type", "audio/mpeg");
+      res.setHeader("Content-Length", audioBuffer.length);
+      res.send(audioBuffer);
+    } catch (error) {
+      console.error("TTS error:", error);
+      res.status(500).json({ error: "Failed to generate speech" });
+    }
+  });
 
   // File upload endpoint using multer
   const upload = multer({ 
