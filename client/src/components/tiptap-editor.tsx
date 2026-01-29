@@ -239,8 +239,8 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
   }
 
   return (
-    <div className="border rounded-md bg-background">
-      <div className="flex flex-wrap gap-0.5 p-1 border-b bg-muted/50 sticky top-0 z-20 rounded-t-md">
+    <div className="border rounded-md bg-background flex flex-col">
+      <div className="flex flex-wrap gap-0.5 p-1 border-b bg-muted/50 rounded-t-md shrink-0">
         {/* 폰트 선택 */}
         <Select
           value={editor.getAttributes('textStyle').fontFamily || ''}
@@ -501,7 +501,9 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
         </Button>
       </div>
       
-      <EditorContent editor={editor} />
+      <div className="max-h-[60vh] overflow-y-auto">
+        <EditorContent editor={editor} />
+      </div>
       
       <style>{`
         .ProseMirror {
