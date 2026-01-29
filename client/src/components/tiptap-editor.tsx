@@ -239,8 +239,8 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
   }
 
   return (
-    <div className="border rounded-md overflow-hidden bg-background">
-      <div className="flex flex-wrap gap-0.5 p-1 border-b bg-muted/50">
+    <div className="border rounded-md bg-background">
+      <div className="flex flex-wrap gap-0.5 p-1 border-b bg-muted/50 sticky top-0 z-20 rounded-t-md">
         {/* 폰트 선택 */}
         <Select
           value={editor.getAttributes('textStyle').fontFamily || ''}
