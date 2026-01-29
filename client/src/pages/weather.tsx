@@ -93,7 +93,7 @@ export default function Weather() {
     
     return (
       <div 
-        className="rounded-2xl p-4 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] text-white relative overflow-hidden"
+        className="rounded-2xl p-3 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] text-white relative overflow-hidden"
         data-testid="card-danang-main"
       >
         <div 
@@ -102,35 +102,35 @@ export default function Weather() {
         />
         <div className="absolute inset-0 bg-black/40" />
         <div className="relative z-10">
-          <div className="flex justify-between items-start mb-2">
+          <div className="flex justify-between items-start mb-1">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xl font-bold">{data.location}</span>
+                <span className="text-lg font-bold">{data.location}</span>
                 <div className="flex items-center gap-1">
-                  <FiClock size={12} className="text-white/90" />
-                  <span className="text-sm font-semibold text-white/90">{getLocalTime(data.timezone, currentTime)}</span>
+                  <FiClock size={11} className="text-white/90" />
+                  <span className="text-xs font-semibold text-white/90">{getLocalTime(data.timezone, currentTime)}</span>
                 </div>
               </div>
-              <span className="text-sm text-white/80">{data.country}</span>
+              <span className="text-xs text-white/80">{data.country}</span>
             </div>
             <div className="text-right">
-              <span className="text-sm text-white/80">습도</span>
-              <p className="text-xl font-bold">{data.humidity}%</p>
+              <span className="text-xs text-white/80">습도</span>
+              <p className="text-lg font-bold">{data.humidity}%</p>
             </div>
           </div>
-          <div className="mb-1">
-            <div className="flex items-center mb-1">
-              <WeatherIcon icon={data.icon} size={40} color="#FFFFFF" />
-              <span className="text-4xl font-bold ml-2">{data.temp}°C</span>
+          <div className="mb-0.5">
+            <div className="flex items-center">
+              <WeatherIcon icon={data.icon} size={32} color="#FFFFFF" />
+              <span className="text-3xl font-bold ml-1.5">{data.temp}°C</span>
             </div>
-            <span className="text-sm text-white/80">{data.condition}</span>
+            <span className="text-xs text-white/80">{data.condition}</span>
           </div>
-          <div className="flex justify-between items-center mt-2">
+          <div className="flex justify-between items-center mt-1">
             <div className="flex items-center gap-1">
-              <FiWind size={12} className="text-white/70" />
-              <span className="text-sm text-white/80">바람: {data.windSpeed} km/h</span>
+              <FiWind size={11} className="text-white/70" />
+              <span className="text-xs text-white/80">바람: {data.windSpeed} km/h</span>
             </div>
-            <span className="text-sm text-white/80">업데이트: {data.lastUpdated}</span>
+            <span className="text-xs text-white/80">업데이트: {data.lastUpdated}</span>
           </div>
         </div>
       </div>
