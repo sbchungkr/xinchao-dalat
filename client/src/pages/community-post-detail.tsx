@@ -453,9 +453,9 @@ export default function CommunityPostDetail() {
 
           <div className="border-t pt-3 mb-3">
             {canEdit && (
-              <div className="flex items-center justify-end gap-1 mb-3">
+              <div className="flex items-center justify-end gap-0 mb-3 -mr-1">
                 <Link href={`/community/${post.category}/edit/${post.postNumber}`}>
-                  <Button variant="ghost" size="sm" className="border-0 gap-1 h-7 px-2" data-testid="button-edit-post">
+                  <Button variant="ghost" size="sm" className="border-0 gap-0.5 h-7 px-1.5" data-testid="button-edit-post">
                     <Edit className="w-3.5 h-3.5" />
                     수정
                   </Button>
@@ -463,7 +463,7 @@ export default function CommunityPostDetail() {
                 <Button 
                   variant="ghost" 
                   size="sm" 
-                  className="border-0 gap-1 h-7 px-2 text-red-500 hover:text-red-600"
+                  className="border-0 gap-0.5 h-7 px-1.5 text-red-500 hover:text-red-600"
                   onClick={handleDelete}
                   disabled={deleteMutation.isPending}
                   data-testid="button-delete-post"
