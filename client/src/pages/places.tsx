@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, memo } from "react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle, CalendarPlus } from "lucide-react";
@@ -96,6 +96,42 @@ function OptimizedImage({
     />
   );
 }
+
+// 하트 버튼 컴포넌트 - 메모이제이션으로 부모 리렌더링 시에도 불필요한 업데이트 방지
+const FavoriteButton = memo(function FavoriteButton({ 
+  placeId, 
+  placeName, 
+  category, 
+  image,
+  className = ""
+}: { 
+  placeId: string; 
+  placeName: string;
+  category: string;
+  image?: string;
+  className?: string;
+}) {
+  const { isItemSaved, toggleItem } = useSavedItems();
+  const isSaved = isItemSaved(placeId, "place");
+  
+  const handleClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleItem(placeId, placeName, "place", { category, image });
+  };
+  
+  return (
+    <button
+      onClick={handleClick}
+      className={className}
+      data-testid="button-favorite"
+    >
+      <Heart 
+        className={`w-5 h-5 ${isSaved ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
+      />
+    </button>
+  );
+});
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -615,7 +651,6 @@ export default function Places() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
   const { user } = useAuth();
-  const { isItemSaved, toggleItem: savedToggleItem } = useSavedItems();
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>("전체");
   const [selectedSubSubcategory, setSelectedSubSubcategory] = useState<string>("전체");
@@ -1185,15 +1220,6 @@ export default function Places() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, [selectedPlace, cameFromMyList, cameFromSearchModal, setLocation]);
 
-  const toggleFavorite = (e: React.MouseEvent, id: string, name: string, category: string, image?: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-    savedToggleItem(id, name, "place", { 
-      category, 
-      image: image || SAMPLE_IMAGES[category] || SAMPLE_IMAGES["massage"] 
-    });
-  };
-
   const toggleCategory = (categoryId: string) => {
     if (expandedCategory === categoryId) {
       setExpandedCategory(null);
@@ -1326,15 +1352,13 @@ export default function Places() {
               >
                 <ChevronLeft className="w-6 h-6 text-white" />
               </button>
-              <button
-                onClick={(e) => toggleFavorite(e, place.id, place.name, place.category, place.mainImage || place.galleryImages?.[0] || place.images?.[0])}
+              <FavoriteButton
+                placeId={place.id}
+                placeName={place.name}
+                category={place.category}
+                image={place.mainImage || place.galleryImages?.[0] || place.images?.[0]}
                 className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
-                data-testid="button-favorite-detail"
-              >
-                <Heart 
-                  className={`w-5 h-5 ${isItemSaved(place.id, "place") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
-                />
-              </button>
+              />
             </div>
 
             <div className="relative -mt-6 mx-3 bg-white dark:bg-[#2A2C2E] rounded-3xl shadow-2xl pb-6 z-10">
@@ -1966,17 +1990,13 @@ export default function Places() {
                         className="w-full h-full object-cover"
                         fallbackSrc={getCategoryFallbackImage(place.category, place.businessOrigin)}
                       />
-                      <button
-                        onClick={(e) => toggleFavorite(e, place.id, place.name, place.category, place.mainImage || place.galleryImages?.[0] || place.images?.[0])}
+                      <FavoriteButton
+                        placeId={place.id}
+                        placeName={place.name}
+                        category={place.category}
+                        image={place.mainImage || place.galleryImages?.[0] || place.images?.[0]}
                         className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full flex items-center justify-center bg-black/50"
-                        data-testid={`button-favorite-${place.id}`}
-                      >
-                        <Heart 
-                          className="w-4 h-4" 
-                          fill={isItemSaved(place.id, "place") ? "#FF6B6B" : "none"}
-                          stroke={isItemSaved(place.id, "place") ? "#FF6B6B" : "white"}
-                        />
-                      </button>
+                      />
                     </div>
                     <div className="px-2 py-1.5">
                       <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{place.name}</h3>
