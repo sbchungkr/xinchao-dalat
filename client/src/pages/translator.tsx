@@ -74,7 +74,7 @@ export default function Translator() {
       const response = await fetch("/api/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, voice: "nova" }),
+        body: JSON.stringify({ text, voice: "shimmer" }),
       });
       
       if (!response.ok) throw new Error("TTS failed");
