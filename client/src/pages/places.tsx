@@ -531,6 +531,378 @@ const DiscountCard = ({ placeName, discountRate }: { placeName: string; discount
   );
 };
 
+// PlaceDetailView props interface
+interface PlaceDetailViewProps {
+  place: Place;
+  onClose: () => void;
+  categories: any[];
+  setLightboxImages: (images: string[]) => void;
+  setLightboxIndex: (index: number) => void;
+  setLightboxImage: (image: string | null) => void;
+}
+
+// PlaceDetailView를 Places 외부에 정의하여 불필요한 리마운트 방지
+const PlaceDetailView = memo(function PlaceDetailView({ 
+  place, 
+  onClose, 
+  categories,
+  setLightboxImages,
+  setLightboxIndex,
+  setLightboxImage
+}: PlaceDetailViewProps) {
+  const { primaryColor } = useTheme();
+  const { toast } = useToast();
+  const { user } = useAuth();
+  const businessStatus = useBusinessStatus(place.businessHours);
+  const [expandedAlerts, setExpandedAlerts] = useState<string[]>([]);
+  const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
+
+  // Helper functions
+  const currentCategoryForDetail = (categoryId: string) => {
+    return categories.find(c => c.id === categoryId);
+  };
+
+  const categoryInfo = currentCategoryForDetail(place.category);
+  const subcategoryName = categoryInfo?.subcategories?.find((s: any) => s.id === place.subcategory)?.name || place.subcategory;
+  const activeAlerts = place.alerts?.filter(a => a.isActive) || [];
+
+  const getAlertTypeStyle = (type: string) => {
+    switch (type) {
+      case "notice":
+        return { bg: "bg-blue-100 dark:bg-blue-900/30", text: "text-blue-700 dark:text-blue-300", label: "공지" };
+      case "event":
+        return { bg: "bg-purple-100 dark:bg-purple-900/30", text: "text-purple-700 dark:text-purple-300", label: "이벤트" };
+      case "discount":
+        return { bg: "bg-red-100 dark:bg-red-900/30", text: "text-red-700 dark:text-red-300", label: "할인" };
+      case "coupon":
+        return { bg: "bg-green-100 dark:bg-green-900/30", text: "text-green-700 dark:text-green-300", label: "쿠폰" };
+      default:
+        return { bg: "bg-gray-100 dark:bg-gray-800", text: "text-gray-700 dark:text-gray-300", label: "알림" };
+    }
+  };
+
+  const openLink = (url: string) => {
+    window.open(url, '_blank');
+  };
+
+  const openGoogleMaps = (mapUrl: string) => {
+    window.open(mapUrl, '_blank');
+  };
+
+  const openGrabApp = () => {
+    if (place.latitude && place.longitude) {
+      const grabDeepLink = `grab://open?screenType=BOOKING&dropoffLatLng=${place.latitude},${place.longitude}&dropoffAddress=${encodeURIComponent(place.address || place.name)}`;
+      const grabWebFallback = `https://grab.onelink.me/2695613898?af_dp=${encodeURIComponent(grabDeepLink)}`;
+      
+      const iframe = document.createElement('iframe');
+      iframe.style.display = 'none';
+      iframe.src = grabDeepLink;
+      document.body.appendChild(iframe);
+      
+      setTimeout(() => {
+        document.body.removeChild(iframe);
+        window.open(grabWebFallback, '_blank');
+      }, 1500);
+    } else if (place.address) {
+      const grabSearchUrl = `https://grab.onelink.me/2695613898?af_dp=${encodeURIComponent(`grab://open?screenType=BOOKING&dropoffAddress=${encodeURIComponent(place.address)}`)}`;
+      window.open(grabSearchUrl, '_blank');
+    }
+  };
+
+  const toggleAlert = (alertId: string) => {
+    setExpandedAlerts(prev => 
+      prev.includes(alertId) 
+        ? prev.filter(id => id !== alertId)
+        : [...prev, alertId]
+    );
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 bg-[#E8E8E8] dark:bg-[#1A1A1A] animate-in fade-in duration-300">
+      <div className="h-full w-full overflow-y-auto">
+        <div className="relative min-h-full">
+          <div className="relative w-full" style={{ aspectRatio: '3 / 1.95' }}>
+            <img 
+              src={place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
+              alt={place.name}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
+            
+            {businessStatus.status !== 'open' && (
+              <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-[5]" data-testid="status-overlay">
+                <div className="bg-black/70 px-5 py-4 rounded-xl text-center max-w-[85%]">
+                  <Clock className="w-7 h-7 text-white mx-auto mb-2" />
+                  <p className="text-white text-base font-medium leading-relaxed whitespace-pre-line" data-testid="status-message">
+                    {businessStatus.message}
+                  </p>
+                </div>
+              </div>
+            )}
+            
+            <button
+              onClick={onClose}
+              className="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
+              data-testid="button-close-detail"
+            >
+              <ChevronLeft className="w-6 h-6 text-white" />
+            </button>
+            <FavoriteButton
+              placeId={place.id}
+              placeName={place.name}
+              category={place.category}
+              image={place.mainImage || place.galleryImages?.[0] || place.images?.[0]}
+              className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
+            />
+          </div>
+
+          <div className="relative -mt-6 mx-3 bg-white dark:bg-[#2A2C2E] rounded-3xl shadow-2xl pb-6 z-10">
+            <div className="p-5 space-y-5">
+              <div>
+                <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{place.name}</h2>
+                <p className="text-xs text-[#999999] dark:text-[#888888] mt-0.5">{subcategoryName}</p>
+                <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-3 leading-relaxed">{place.description}</p>
+              </div>
+
+              {place.galleryImages && place.galleryImages.length > 0 && (
+                <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-hide">
+                  {place.galleryImages.map((img, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => {
+                        setLightboxImages(place.galleryImages!);
+                        setLightboxIndex(idx);
+                        setLightboxImage(img);
+                      }}
+                      className="flex-shrink-0 w-20 h-20 rounded-md overflow-hidden"
+                      data-testid={`gallery-image-${idx}`}
+                    >
+                      <OptimizedImage src={img} alt={`사진 ${idx + 1}`} className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {activeAlerts.length > 0 && (
+                <div>
+                  <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                    <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                    업소알림
+                  </h3>
+                  <div className="space-y-3">
+                    {activeAlerts.map((alert) => {
+                      const style = getAlertTypeStyle(alert.type);
+                      const isExpanded = expandedAlerts.includes(alert.id);
+                      const hasExpandableContent = alert.message && alert.message.length > 30;
+                      const hasDetails = alert.details || alert.linkUrl;
+                      const canExpand = hasExpandableContent || hasDetails;
+                      
+                      return (
+                        <div key={alert.id} className={`${style.bg} rounded-xl overflow-hidden`}>
+                          <button
+                            onClick={() => canExpand && toggleAlert(alert.id)}
+                            className={`w-full p-4 text-left ${canExpand ? 'cursor-pointer' : 'cursor-default'}`}
+                            data-testid={`alert-toggle-${alert.id}`}
+                          >
+                            <div className="flex items-start gap-2">
+                              <span className={`text-[10px] px-2 py-0.5 rounded-full ${style.text} font-medium border border-current shrink-0`}>
+                                {style.label}
+                              </span>
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center justify-between gap-2">
+                                  <p className={`text-sm font-medium ${style.text}`}>{alert.title}</p>
+                                  {canExpand && (
+                                    isExpanded 
+                                      ? <ChevronUp className={`w-4 h-4 ${style.text} shrink-0`} />
+                                      : <ChevronDown className={`w-4 h-4 ${style.text} shrink-0`} />
+                                  )}
+                                </div>
+                                {alert.message && (
+                                  <p className={`text-xs ${style.text} opacity-80 mt-1 ${!isExpanded ? 'line-clamp-1' : 'whitespace-pre-line'}`}>{alert.message}</p>
+                                )}
+                              </div>
+                            </div>
+                          </button>
+                          
+                          {isExpanded && (hasDetails || alert.type === 'discount' || alert.type === 'coupon') && (
+                            <div className="px-4 pb-4 pt-0">
+                              <div className="border-t border-current/10 pt-3">
+                                {alert.details && (
+                                  <p className={`text-xs ${style.text} opacity-70 leading-relaxed whitespace-pre-line`}>{alert.details}</p>
+                                )}
+                                {(alert.type === 'discount' || alert.type === 'coupon') && alert.discountRate && (
+                                  <DiscountCard placeName={place.name} discountRate={alert.discountRate} />
+                                )}
+                                {alert.linkUrl && alert.linkLabel && (
+                                  <button 
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      openLink(alert.linkUrl!);
+                                    }}
+                                    className={`text-xs ${style.text} underline mt-3 font-medium`}
+                                  >
+                                    {alert.linkLabel}
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                  <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                  서비스
+                </h3>
+                {place.services && place.services.length > 0 ? (
+                  <div className="flex flex-wrap gap-2">
+                    {place.services.map((service, idx) => (
+                      <span 
+                        key={idx}
+                        className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E0E0E0] dark:border-[#444444] text-[#666666] dark:text-[#BBBBBB] bg-[#F8F9FA] dark:bg-[#333333]"
+                      >
+                        {service}
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-[#999999]">서비스 정보 없음</p>
+                )}
+              </div>
+              
+              <div>
+                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                  <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                  {place.menuTitle || "메뉴 가격표"}
+                </h3>
+                {place.menu && place.menu.length > 0 ? (
+                  <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl overflow-hidden">
+                    {place.menu.map((item, idx) => (
+                      <div 
+                        key={idx} 
+                        className={`flex justify-between items-center px-4 py-3 ${idx !== place.menu!.length - 1 ? 'border-b border-[#E8E8E8] dark:border-[#333333]' : ''}`}
+                      >
+                        <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
+                        <span className="text-sm font-medium" style={{ color: primaryColor }}>{item.price}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-[#999999]">메뉴 정보 없음</p>
+                )}
+              </div>
+              
+              <div>
+                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                  <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                  위치 및 연락처
+                </h3>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-3 py-2">
+                    <MapPin className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                    <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">{place.address || "주소 정보 없음"}</span>
+                  </div>
+                  
+                  <div className="flex items-center gap-3 py-2">
+                    <Clock className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                    <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.hours || "영업시간 정보 없음"}</span>
+                  </div>
+                  
+                  <div className="flex items-center gap-3 py-2">
+                    <Phone className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                    {place.phone ? (
+                      <a href={`tel:${place.phone}`} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.phone}</a>
+                    ) : (
+                      <span className="text-sm text-[#999999]">전화번호 정보 없음</span>
+                    )}
+                  </div>
+                  
+                  {place.website && (
+                    <div className="flex items-center gap-3 py-2">
+                      <Globe className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                      <a 
+                        href={place.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm underline"
+                        style={{ color: primaryColor }}
+                        data-testid="link-website"
+                      >
+                        {place.website}
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </div>
+              
+              <div className="mt-4 pt-4 border-t border-[#E8E8E8] dark:border-[#333] flex gap-2">
+                <button
+                  onClick={() => {
+                    if (!user) {
+                      toast({
+                        title: "로그인 필요",
+                        description: "예약을 하시려면 먼저 로그인해 주세요.",
+                        variant: "destructive",
+                      });
+                      return;
+                    }
+                    setIsReservationModalOpen(true);
+                  }}
+                  className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 text-white"
+                  style={{ backgroundColor: "#1a237e" }}
+                  data-testid="button-reservation"
+                >
+                  <CalendarPlus className="w-4 h-4" />
+                  예약문의
+                </button>
+                <button
+                  onClick={place.mapUrl ? () => openGoogleMaps(place.mapUrl) : undefined}
+                  className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 border ${
+                    place.mapUrl ? 'bg-white dark:bg-[#2A2C2E] text-[#1A1A1A] dark:text-[#ECEDEE] border-[#E0E0E0] dark:border-[#444]' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] border-transparent cursor-not-allowed'
+                  }`}
+                  disabled={!place.mapUrl}
+                  data-testid="button-detail-map"
+                >
+                  <MapPin className="w-4 h-4" />
+                  위치보기
+                </button>
+                
+                <button
+                  onClick={(place.latitude && place.longitude) || place.address ? openGrabApp : undefined}
+                  className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
+                    (place.latitude && place.longitude) || place.address ? 'bg-[#00B14F] text-white' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] cursor-not-allowed'
+                  }`}
+                  disabled={!((place.latitude && place.longitude) || place.address)}
+                  data-testid="button-grab"
+                >
+                  <Car className="w-4 h-4" />
+                  Grab
+                </button>
+              </div>
+              
+            </div>
+          </div>
+          
+          <div className="h-24 bg-[#E8E8E8] dark:bg-[#1A1A1A]" />
+        </div>
+      </div>
+
+      <ReservationModal
+        isOpen={isReservationModalOpen}
+        onClose={() => setIsReservationModalOpen(false)}
+        businessId={place.id}
+        businessOwnerId={place.userId || ""}
+        businessName={place.name}
+      />
+    </div>
+  );
+});
+
 interface Place {
   id: string;
   name: string;
@@ -1306,309 +1678,7 @@ export default function Places() {
     }
   };
 
-  const PlaceDetailView = ({ place, onClose }: { place: Place; onClose: () => void }) => {
-    const categoryInfo = currentCategoryForDetail(place.category);
-    const subcategoryName = categoryInfo?.subcategories.find(s => s.id === place.subcategory)?.name || place.subcategory;
-    const activeAlerts = place.alerts?.filter(a => a.isActive) || [];
-    const [expandedAlerts, setExpandedAlerts] = useState<string[]>([]);
-    const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
-    const businessStatus = useBusinessStatus(place.businessHours);
-
-    const toggleAlert = (alertId: string) => {
-      setExpandedAlerts(prev => 
-        prev.includes(alertId) 
-          ? prev.filter(id => id !== alertId)
-          : [...prev, alertId]
-      );
-    };
-
-    return (
-      <div className="fixed inset-0 z-50 bg-[#E8E8E8] dark:bg-[#1A1A1A] animate-in fade-in duration-300">
-        <div className="h-full w-full overflow-y-auto">
-          <div className="relative min-h-full">
-            <div className="relative w-full" style={{ aspectRatio: '3 / 1.95' }}>
-              <img 
-                src={place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
-                alt={place.name}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
-              
-              {businessStatus.status !== 'open' && (
-                <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-[5]" data-testid="status-overlay">
-                  <div className="bg-black/70 px-5 py-4 rounded-xl text-center max-w-[85%]">
-                    <Clock className="w-7 h-7 text-white mx-auto mb-2" />
-                    <p className="text-white text-base font-medium leading-relaxed whitespace-pre-line" data-testid="status-message">
-                      {businessStatus.message}
-                    </p>
-                  </div>
-                </div>
-              )}
-              
-              <button
-                onClick={onClose}
-                className="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
-                data-testid="button-close-detail"
-              >
-                <ChevronLeft className="w-6 h-6 text-white" />
-              </button>
-              <FavoriteButton
-                placeId={place.id}
-                placeName={place.name}
-                category={place.category}
-                image={place.mainImage || place.galleryImages?.[0] || place.images?.[0]}
-                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
-              />
-            </div>
-
-            <div className="relative -mt-6 mx-3 bg-white dark:bg-[#2A2C2E] rounded-3xl shadow-2xl pb-6 z-10">
-              <div className="p-5 space-y-5">
-                <div>
-                  <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{place.name}</h2>
-                  <p className="text-xs text-[#999999] dark:text-[#888888] mt-0.5">{subcategoryName}</p>
-                  <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-3 leading-relaxed">{place.description}</p>
-                </div>
-
-                {place.galleryImages && place.galleryImages.length > 0 && (
-                  <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-hide">
-                    {place.galleryImages.map((img, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => {
-                          setLightboxImages(place.galleryImages!);
-                          setLightboxIndex(idx);
-                          setLightboxImage(img);
-                        }}
-                        className="flex-shrink-0 w-20 h-20 rounded-md overflow-hidden"
-                        data-testid={`gallery-image-${idx}`}
-                      >
-                        <OptimizedImage src={img} alt={`사진 ${idx + 1}`} className="w-full h-full object-cover" />
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                {activeAlerts.length > 0 && (
-                  <div>
-                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                      업소알림
-                    </h3>
-                    <div className="space-y-3">
-                      {activeAlerts.map((alert) => {
-                        const style = getAlertTypeStyle(alert.type);
-                        const isExpanded = expandedAlerts.includes(alert.id);
-                        const hasExpandableContent = alert.message && alert.message.length > 30;
-                        const hasDetails = alert.details || alert.linkUrl;
-                        const canExpand = hasExpandableContent || hasDetails;
-                        
-                        return (
-                          <div key={alert.id} className={`${style.bg} rounded-xl overflow-hidden`}>
-                            <button
-                              onClick={() => canExpand && toggleAlert(alert.id)}
-                              className={`w-full p-4 text-left ${canExpand ? 'cursor-pointer' : 'cursor-default'}`}
-                              data-testid={`alert-toggle-${alert.id}`}
-                            >
-                              <div className="flex items-start gap-2">
-                                <span className={`text-[10px] px-2 py-0.5 rounded-full ${style.text} font-medium border border-current shrink-0`}>
-                                  {style.label}
-                                </span>
-                                <div className="flex-1 min-w-0">
-                                  <div className="flex items-center justify-between gap-2">
-                                    <p className={`text-sm font-medium ${style.text}`}>{alert.title}</p>
-                                    {canExpand && (
-                                      isExpanded 
-                                        ? <ChevronUp className={`w-4 h-4 ${style.text} shrink-0`} />
-                                        : <ChevronDown className={`w-4 h-4 ${style.text} shrink-0`} />
-                                    )}
-                                  </div>
-                                  {alert.message && (
-                                    <p className={`text-xs ${style.text} opacity-80 mt-1 ${!isExpanded ? 'line-clamp-1' : 'whitespace-pre-line'}`}>{alert.message}</p>
-                                  )}
-                                </div>
-                              </div>
-                            </button>
-                            
-                            {isExpanded && (hasDetails || alert.type === 'discount' || alert.type === 'coupon') && (
-                              <div className="px-4 pb-4 pt-0">
-                                <div className="border-t border-current/10 pt-3">
-                                  {alert.details && (
-                                    <p className={`text-xs ${style.text} opacity-70 leading-relaxed whitespace-pre-line`}>{alert.details}</p>
-                                  )}
-                                  {(alert.type === 'discount' || alert.type === 'coupon') && alert.discountRate && (
-                                    <DiscountCard placeName={place.name} discountRate={alert.discountRate} />
-                                  )}
-                                  {alert.linkUrl && alert.linkLabel && (
-                                    <button 
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        openLink(alert.linkUrl!);
-                                      }}
-                                      className={`text-xs ${style.text} underline mt-3 font-medium`}
-                                    >
-                                      {alert.linkLabel}
-                                    </button>
-                                  )}
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                    <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                    서비스
-                  </h3>
-                  {place.services && place.services.length > 0 ? (
-                    <div className="flex flex-wrap gap-2">
-                      {place.services.map((service, idx) => (
-                        <span 
-                          key={idx}
-                          className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E0E0E0] dark:border-[#444444] text-[#666666] dark:text-[#BBBBBB] bg-[#F8F9FA] dark:bg-[#333333]"
-                        >
-                          {service}
-                        </span>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-sm text-[#999999]">서비스 정보 없음</p>
-                  )}
-                </div>
-                
-                <div>
-                  <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                    <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                    {place.menuTitle || "메뉴 가격표"}
-                  </h3>
-                  {place.menu && place.menu.length > 0 ? (
-                    <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl overflow-hidden">
-                      {place.menu.map((item, idx) => (
-                        <div 
-                          key={idx} 
-                          className={`flex justify-between items-center px-4 py-3 ${idx !== place.menu!.length - 1 ? 'border-b border-[#E8E8E8] dark:border-[#333333]' : ''}`}
-                        >
-                          <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
-                          <span className="text-sm font-medium" style={{ color: primaryColor }}>{item.price}</span>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-sm text-[#999999]">메뉴 정보 없음</p>
-                  )}
-                </div>
-                
-                <div>
-                  <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                    <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                    위치 및 연락처
-                  </h3>
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-3 py-2">
-                      <MapPin className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
-                      <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">{place.address || "주소 정보 없음"}</span>
-                    </div>
-                    
-                    <div className="flex items-center gap-3 py-2">
-                      <Clock className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
-                      <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.hours || "영업시간 정보 없음"}</span>
-                    </div>
-                    
-                    <div className="flex items-center gap-3 py-2">
-                      <Phone className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
-                      {place.phone ? (
-                        <a href={`tel:${place.phone}`} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.phone}</a>
-                      ) : (
-                        <span className="text-sm text-[#999999]">전화번호 정보 없음</span>
-                      )}
-                    </div>
-                    
-                    {place.website && (
-                      <div className="flex items-center gap-3 py-2">
-                        <Globe className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
-                        <a 
-                          href={place.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm underline"
-                          style={{ color: primaryColor }}
-                          data-testid="link-website"
-                        >
-                          {place.website}
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                </div>
-                
-                <div className="mt-4 pt-4 border-t border-[#E8E8E8] dark:border-[#333] flex gap-2">
-                  <button
-                    onClick={() => {
-                      if (!user) {
-                        toast({
-                          title: "로그인 필요",
-                          description: "예약을 하시려면 먼저 로그인해 주세요.",
-                          variant: "destructive",
-                        });
-                        return;
-                      }
-                      setIsReservationModalOpen(true);
-                    }}
-                    className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 text-white"
-                    style={{ backgroundColor: "#1a237e" }}
-                    data-testid="button-reservation"
-                  >
-                    <CalendarPlus className="w-4 h-4" />
-                    예약문의
-                  </button>
-                  <button
-                    onClick={place.mapUrl ? () => openGoogleMaps(place.mapUrl) : undefined}
-                    className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 border ${
-                      place.mapUrl ? 'bg-white dark:bg-[#2A2C2E] text-[#1A1A1A] dark:text-[#ECEDEE] border-[#E0E0E0] dark:border-[#444]' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] border-transparent cursor-not-allowed'
-                    }`}
-                    disabled={!place.mapUrl}
-                    data-testid="button-detail-map"
-                  >
-                    <MapPin className="w-4 h-4" />
-                    위치보기
-                  </button>
-                  
-                  <button
-                    onClick={(place.latitude && place.longitude) || place.address ? () => openGrabApp(place) : undefined}
-                    className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
-                      (place.latitude && place.longitude) || place.address ? 'bg-[#00B14F] text-white' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] cursor-not-allowed'
-                    }`}
-                    disabled={!((place.latitude && place.longitude) || place.address)}
-                    data-testid="button-grab"
-                  >
-                    <Car className="w-4 h-4" />
-                    Grab
-                  </button>
-                </div>
-                
-              </div>
-            </div>
-            
-            <div className="h-24 bg-[#E8E8E8] dark:bg-[#1A1A1A]" />
-          </div>
-        </div>
-
-        <ReservationModal
-          isOpen={isReservationModalOpen}
-          onClose={() => setIsReservationModalOpen(false)}
-          businessId={place.id}
-          businessOwnerId={place.userId || ""}
-          businessName={place.name}
-        />
-      </div>
-    );
-  };
-
-  // 한식식당도 일반 식당 카테고리로 통합 (데이터베이스에서 restaurant/korean으로 조회)
+// 한식식당도 일반 식당 카테고리로 통합 (데이터베이스에서 restaurant/korean으로 조회)
   const filteredPlaces = getFilteredPlaces();
   const currentCategory = getCurrentCategory();
 
@@ -2020,15 +2090,22 @@ export default function Places() {
       </main>
       
       {selectedPlace && (
-        <PlaceDetailView place={selectedPlace} onClose={() => {
-          setSelectedPlace(null);
-          if (cameFromMyList) {
-            setLocation('/my-list');
-          } else if (cameFromSearchModal) {
-            setShowSearchModal(true);
-            setCameFromSearchModal(false);
-          }
-        }} />
+        <PlaceDetailView 
+          place={selectedPlace} 
+          onClose={() => {
+            setSelectedPlace(null);
+            if (cameFromMyList) {
+              setLocation('/my-list');
+            } else if (cameFromSearchModal) {
+              setShowSearchModal(true);
+              setCameFromSearchModal(false);
+            }
+          }}
+          categories={categories}
+          setLightboxImages={setLightboxImages}
+          setLightboxIndex={setLightboxIndex}
+          setLightboxImage={setLightboxImage}
+        />
       )}
 
 
