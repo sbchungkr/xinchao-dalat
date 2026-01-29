@@ -2,7 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "./use-auth";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "./use-toast";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useMemo, useCallback } from "react";
 
 type ItemType = "spot" | "restaurant" | "hotel" | "exchange" | "card" | "atm" | "place" | "tip" | "premium" | "custom" | "info" | "emergency" | "airport" | "business";
 
@@ -49,15 +49,18 @@ export function useSavedItems() {
   const { toast } = useToast();
   const migrationDoneRef = useRef<boolean>(false);
 
-  // 서버에서 저장된 아이템 가져오기
+  // 서버에서 저장된 아이템 가져오기 (백그라운드 리페치 비활성화)
   const { data: serverItems = [], isLoading, refetch } = useQuery<ServerSavedItem[]>({
     queryKey: ['/api/saved-items'],
     enabled: isAuthenticated && !!user?.id,
-    staleTime: 1000 * 30, // 30 seconds
+    staleTime: Infinity, // 수동 무효화 전까지 stale 되지 않음
+    refetchOnMount: false,
+    refetchOnReconnect: false,
+    refetchOnWindowFocus: false,
   });
 
-  // 서버 데이터를 SavedItem 형식으로 변환
-  const savedItems: SavedItem[] = serverItems.map((item) => ({
+  // 서버 데이터를 SavedItem 형식으로 변환 (메모이제이션)
+  const savedItems: SavedItem[] = useMemo(() => serverItems.map((item) => ({
     id: item.itemId,
     name: item.name,
     type: item.type as ItemType,
@@ -72,7 +75,17 @@ export function useSavedItems() {
     latitude: item.latitude || undefined,
     longitude: item.longitude || undefined,
     url: item.url || undefined,
-  }));
+  })), [serverItems]);
+
+  // 저장된 아이템 ID Set (O(1) 조회용)
+  const savedIdsSet = useMemo(() => {
+    const set = new Set<string>();
+    serverItems.forEach(item => {
+      set.add(`${item.itemId}:${item.type}`);
+      set.add(item.itemId); // type 없이도 조회 가능
+    });
+    return set;
+  }, [serverItems]);
 
   // localStorage에서 서버로 마이그레이션 (최초 1회)
   useEffect(() => {
@@ -106,23 +119,25 @@ export function useSavedItems() {
     migrateLocalStorageToServer();
   }, [user?.id, isAuthenticated, queryClient]);
 
-  // 아이템 저장 여부 확인
-  const isItemSaved = (itemId: string, type?: ItemType): boolean => {
-    return savedItems.some(item => item.id === itemId && (!type || item.type === type));
-  };
+  // 아이템 저장 여부 확인 (Set 기반 O(1) 조회)
+  const isItemSaved = useCallback((itemId: string, type?: ItemType): boolean => {
+    if (type) {
+      return savedIdsSet.has(`${itemId}:${type}`);
+    }
+    return savedIdsSet.has(itemId);
+  }, [savedIdsSet]);
 
-  // 아이템 추가 mutation (낙관적 업데이트)
+  // 아이템 추가 mutation (낙관적 업데이트 - 캐시 업데이트 1회만)
   const addItemMutation = useMutation({
     mutationFn: async (item: Partial<SavedItem> & { itemId: string }) => {
-      const response = await apiRequest('POST', '/api/saved-items', item);
-      return response.json();
+      await apiRequest('POST', '/api/saved-items', item);
     },
     onMutate: async (newItem) => {
       await queryClient.cancelQueries({ queryKey: ['/api/saved-items'] });
       const previousItems = queryClient.getQueryData<ServerSavedItem[]>(['/api/saved-items']);
       
       const optimisticItem: ServerSavedItem = {
-        id: `temp-${Date.now()}`,
+        id: `optimistic-${Date.now()}`,
         userId: user?.id || '',
         itemId: newItem.itemId,
         name: newItem.name || '',
@@ -144,16 +159,7 @@ export function useSavedItems() {
       queryClient.setQueryData<ServerSavedItem[]>(['/api/saved-items'], (old = []) => [...old, optimisticItem]);
       return { previousItems };
     },
-    onSuccess: (serverItem, variables, context) => {
-      // 서버에서 반환된 실제 데이터로 임시 아이템 교체 (깜빡거림 없이)
-      queryClient.setQueryData<ServerSavedItem[]>(['/api/saved-items'], (old = []) => {
-        return old.map(item => 
-          item.itemId === variables.itemId && item.id.startsWith('temp-') 
-            ? serverItem 
-            : item
-        );
-      });
-    },
+    // onSuccess 제거 - 낙관적 업데이트만 사용하여 추가 리렌더링 방지
     onError: (error, _, context) => {
       if (context?.previousItems) {
         queryClient.setQueryData(['/api/saved-items'], context.previousItems);
@@ -240,6 +246,7 @@ export function useSavedItems() {
 
   return {
     savedItems,
+    savedIdsSet, // Set 기반 빠른 조회용
     isLoading,
     refetch,
     isItemSaved,
