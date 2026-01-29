@@ -19,7 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { AdvancedTranslator } from "@/components/advanced-translator";
-import translatorCardThumb from "@assets/translator-card-thumb.png";
+import translatorCardThumb from "@assets/translator-card-thumb-v2.png";
 
 const communicationCardImages: Record<string, string> = {
   "batch_전신_마사지_해주세요_1768048947512.jpg": new URL("@assets/batch_전신_마사지_해주세요_1768048947512.jpg", import.meta.url).href,
@@ -630,11 +630,11 @@ export default function Premium() {
                     onClick={() => setExpandedTranslator(!expandedTranslator)}
                     data-testid="card-advanced-translator"
                   >
-                    <div className="relative aspect-[21/9]">
+                    <div className="relative aspect-[16/7]">
                       <img 
                         src={translatorCardThumb} 
                         alt="고급 번역기" 
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-center"
                         loading="lazy"
                         decoding="async"
                       />
