@@ -6776,6 +6776,76 @@ export async function registerRoutes(
     }
   });
 
+  // Link preview API - scrape Open Graph metadata from Google Maps URLs
+  app.post("/api/link-preview", async (req: Request, res: Response) => {
+    try {
+      const { url } = req.body;
+      
+      if (!url || typeof url !== 'string') {
+        return res.status(400).json({ error: "URL is required" });
+      }
+      
+      // Validate Google Maps URL patterns
+      const googleMapsPatterns = [
+        /^https?:\/\/maps\.app\.goo\.gl\//,
+        /^https?:\/\/goo\.gl\/maps\//,
+        /^https?:\/\/(www\.)?google\.(com|co\.[a-z]+)\/maps\//,
+      ];
+      
+      const isGoogleMapsUrl = googleMapsPatterns.some(pattern => pattern.test(url));
+      if (!isGoogleMapsUrl) {
+        return res.status(400).json({ error: "Only Google Maps URLs are supported" });
+      }
+      
+      // Fetch the URL and extract OG metadata
+      const response = await fetch(url, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+          'Accept-Language': 'ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7',
+        },
+        redirect: 'follow',
+      });
+      
+      if (!response.ok) {
+        return res.status(502).json({ error: "Failed to fetch URL" });
+      }
+      
+      const html = await response.text();
+      const finalUrl = response.url;
+      
+      // Extract OG metadata using regex
+      const ogTitle = html.match(/<meta[^>]*property=["']og:title["'][^>]*content=["']([^"']+)["']/i)?.[1] ||
+                      html.match(/<meta[^>]*content=["']([^"']+)["'][^>]*property=["']og:title["']/i)?.[1] ||
+                      html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1] || '';
+      
+      const ogDescription = html.match(/<meta[^>]*property=["']og:description["'][^>]*content=["']([^"']+)["']/i)?.[1] ||
+                            html.match(/<meta[^>]*content=["']([^"']+)["'][^>]*property=["']og:description["']/i)?.[1] ||
+                            html.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i)?.[1] || '';
+      
+      const ogImage = html.match(/<meta[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["']/i)?.[1] ||
+                      html.match(/<meta[^>]*content=["']([^"']+)["'][^>]*property=["']og:image["']/i)?.[1] || '';
+      
+      // Clean up title - remove "- Google Maps" suffix
+      const cleanTitle = ogTitle.replace(/\s*[-–]\s*Google\s*(Maps|지도).*$/i, '').trim();
+      
+      // Extract domain for display
+      const domain = new URL(url).hostname;
+      
+      res.json({
+        title: cleanTitle,
+        description: ogDescription,
+        image: ogImage,
+        url: url,
+        finalUrl: finalUrl,
+        domain: domain,
+      });
+    } catch (error) {
+      console.error("Link preview error:", error);
+      res.status(500).json({ error: "Failed to fetch link preview" });
+    }
+  });
+
   return httpServer;
 }
 
