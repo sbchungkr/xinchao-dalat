@@ -4528,7 +4528,15 @@ export async function registerRoutes(
         endDate as string
       );
       
-      res.json(analytics);
+      // Get saved count for this business
+      const savedCount = await db.select({ count: sql<number>`count(*)::int` })
+        .from(userSavedItems)
+        .where(eq(userSavedItems.itemId, req.params.id));
+      
+      res.json({
+        ...analytics,
+        totalSavedCount: savedCount[0]?.count || 0,
+      });
     } catch (error) {
       console.error("Failed to fetch analytics:", error);
       res.status(500).json({ error: "Failed to fetch analytics" });
