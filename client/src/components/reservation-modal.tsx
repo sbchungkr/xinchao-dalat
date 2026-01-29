@@ -119,7 +119,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
         data-testid="reservation-modal-overlay"
       />
       <div 
-        className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-[101] max-w-md mx-auto bg-background rounded-2xl shadow-xl max-h-[85vh] overflow-y-auto"
+        className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-[101] max-w-md mx-auto bg-background rounded-2xl shadow-xl max-h-[85vh] overflow-y-auto scrollbar-hide"
         data-testid="reservation-modal"
       >
         <div className="sticky top-0 bg-primary text-primary-foreground p-4 flex items-center justify-between rounded-t-2xl">
