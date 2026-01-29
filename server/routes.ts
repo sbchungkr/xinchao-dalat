@@ -6814,20 +6814,47 @@ export async function registerRoutes(
       const html = await response.text();
       const finalUrl = response.url;
       
+      // Helper function to decode HTML entities
+      const decodeHtmlEntities = (str: string) => {
+        return str
+          .replace(/&amp;/g, '&')
+          .replace(/&lt;/g, '<')
+          .replace(/&gt;/g, '>')
+          .replace(/&quot;/g, '"')
+          .replace(/&#39;/g, "'")
+          .replace(/&#x27;/g, "'")
+          .replace(/&#x2F;/g, '/');
+      };
+      
       // Extract OG metadata using regex
-      const ogTitle = html.match(/<meta[^>]*property=["']og:title["'][^>]*content=["']([^"']+)["']/i)?.[1] ||
-                      html.match(/<meta[^>]*content=["']([^"']+)["'][^>]*property=["']og:title["']/i)?.[1] ||
-                      html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1] || '';
+      let ogTitle = html.match(/<meta[^>]*property=["']og:title["'][^>]*content=["']([^"']+)["']/i)?.[1] ||
+                    html.match(/<meta[^>]*content=["']([^"']+)["'][^>]*property=["']og:title["']/i)?.[1] ||
+                    html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1] || '';
       
       const ogDescription = html.match(/<meta[^>]*property=["']og:description["'][^>]*content=["']([^"']+)["']/i)?.[1] ||
                             html.match(/<meta[^>]*content=["']([^"']+)["'][^>]*property=["']og:description["']/i)?.[1] ||
                             html.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i)?.[1] || '';
       
-      const ogImage = html.match(/<meta[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["']/i)?.[1] ||
-                      html.match(/<meta[^>]*content=["']([^"']+)["'][^>]*property=["']og:image["']/i)?.[1] || '';
+      let ogImage = html.match(/<meta[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["']/i)?.[1] ||
+                    html.match(/<meta[^>]*content=["']([^"']+)["'][^>]*property=["']og:image["']/i)?.[1] || '';
+      
+      // Decode HTML entities in image URL
+      ogImage = decodeHtmlEntities(ogImage);
       
       // Clean up title - remove "- Google Maps" suffix
-      const cleanTitle = ogTitle.replace(/\s*[-–]\s*Google\s*(Maps|지도).*$/i, '').trim();
+      let cleanTitle = ogTitle.replace(/\s*[-–]\s*Google\s*(Maps|지도).*$/i, '').trim();
+      
+      // If title is just "Google Maps", extract place name from finalUrl
+      if (cleanTitle === 'Google Maps' || cleanTitle === '') {
+        try {
+          const placeMatch = finalUrl.match(/\/place\/([^\/\@]+)/);
+          if (placeMatch) {
+            cleanTitle = decodeURIComponent(placeMatch[1].replace(/\+/g, ' '));
+          }
+        } catch (e) {
+          // Keep the original title if extraction fails
+        }
+      }
       
       // Extract domain for display
       const domain = new URL(url).hostname;
