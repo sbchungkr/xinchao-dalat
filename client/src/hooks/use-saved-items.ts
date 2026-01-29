@@ -215,10 +215,12 @@ export function useSavedItems() {
       return;
     }
 
-    const isSaved = isItemSaved(itemId, type);
+    // type 없이 itemId만으로 확인 - 기존 restaurant/spot 등 다른 type으로 저장된 아이템도 인식
+    const isSaved = isItemSaved(itemId);
     
     if (isSaved) {
-      deleteItemMutation.mutate({ itemId, type });
+      // type 없이 삭제하여 해당 itemId를 가진 모든 항목 삭제
+      deleteItemMutation.mutate({ itemId });
       toast({ title: "리스트에서 삭제됨", duration: 2000 });
     } else {
       addItemMutation.mutate({

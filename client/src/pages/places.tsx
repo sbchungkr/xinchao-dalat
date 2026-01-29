@@ -112,11 +112,13 @@ const FavoriteButton = memo(function FavoriteButton({
   className?: string;
 }) {
   const { isItemSaved, toggleItem } = useSavedItems();
-  const isSaved = isItemSaved(placeId, "place");
+  // type 없이 itemId만으로 확인 - 기존 restaurant/spot 등 다른 type으로 저장된 아이템도 인식
+  const isSaved = isItemSaved(placeId);
   
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    // type 없이 토글하여 기존 type 상관없이 저장/삭제
     toggleItem(placeId, placeName, "place", { category, image });
   };
   
