@@ -125,11 +125,23 @@ function PostContentWithMaps({ content, contentRef }: { content: string; content
     return parts;
   }, [sanitizedContent]);
 
+  const isEmptyHtml = (html: string) => {
+    const stripped = html
+      .replace(/<p>\s*<\/p>/gi, '')
+      .replace(/<br\s*\/?>/gi, '')
+      .replace(/<[^>]+>/g, '')
+      .trim();
+    return stripped === '';
+  };
+
   return (
     <div ref={contentRef}>
       {contentParts.map((part, index) => {
         if (part.type === 'map' && part.mapIndex !== undefined && googleMapUrls[part.mapIndex]) {
           return <GoogleMapLinkCard key={`map-${index}`} url={googleMapUrls[part.mapIndex]} />;
+        }
+        if (isEmptyHtml(part.content)) {
+          return null;
         }
         return (
           <div

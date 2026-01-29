@@ -57,15 +57,14 @@ const GoogleMapLinkCard = memo(function GoogleMapLinkCard({ url, className = "" 
   if (loading) {
     return (
       <Card 
-        className={`flex items-center gap-3 p-3 my-2 cursor-pointer hover-elevate ${className}`}
+        className={`flex items-center gap-3 p-2.5 my-1 cursor-pointer hover-elevate ${className}`}
         onClick={handleClick}
       >
-        <div className="w-12 h-12 bg-muted rounded-lg flex items-center justify-center shrink-0">
+        <div className="w-10 h-10 bg-muted rounded-lg flex items-center justify-center shrink-0">
           <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="h-4 bg-muted rounded w-3/4 mb-1" />
-          <div className="h-3 bg-muted rounded w-1/2" />
+          <div className="h-4 bg-muted rounded w-3/4" />
         </div>
       </Card>
     );
@@ -74,42 +73,30 @@ const GoogleMapLinkCard = memo(function GoogleMapLinkCard({ url, className = "" 
   if (error || !preview) {
     return (
       <Card 
-        className={`flex items-center gap-3 p-3 my-2 cursor-pointer hover-elevate ${className}`}
+        className={`flex items-center gap-3 p-2.5 my-1 cursor-pointer hover-elevate ${className}`}
         onClick={handleClick}
       >
-        <div className="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-lg flex items-center justify-center shrink-0">
-          <MapPin className="w-6 h-6 text-red-500" />
+        <div className="w-10 h-10 bg-red-100 dark:bg-red-900/30 rounded-lg flex items-center justify-center shrink-0">
+          <MapPin className="w-5 h-5 text-red-500" />
         </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-foreground truncate">구글 지도 링크</p>
-          <p className="text-xs text-muted-foreground flex items-center gap-1">
-            maps.app.goo.gl
-            <ExternalLink className="w-3 h-3 text-blue-500" />
-          </p>
-        </div>
+        <p className="flex-1 min-w-0 text-sm font-medium text-foreground truncate">구글 지도 링크</p>
       </Card>
     );
   }
 
   return (
     <Card 
-      className={`overflow-hidden my-2 cursor-pointer hover-elevate ${className}`}
+      className={`overflow-hidden my-1 cursor-pointer hover-elevate ${className}`}
       onClick={handleClick}
       data-testid="google-map-link-card"
     >
-      <div className="flex items-center gap-3 p-3">
-        <div className="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-lg flex items-center justify-center shrink-0">
-          <MapPin className="w-6 h-6 text-red-500" />
+      <div className="flex items-center gap-3 p-2.5">
+        <div className="w-10 h-10 bg-red-100 dark:bg-red-900/30 rounded-lg flex items-center justify-center shrink-0">
+          <MapPin className="w-5 h-5 text-red-500" />
         </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-foreground line-clamp-2 mb-0.5">
-            {preview.title || "구글 지도 위치"}
-          </p>
-          <p className="text-xs text-muted-foreground flex items-center gap-1">
-            {preview.domain || "maps.app.goo.gl"}
-            <ExternalLink className="w-3 h-3 shrink-0 text-blue-500" />
-          </p>
-        </div>
+        <p className="flex-1 min-w-0 text-sm font-medium text-foreground line-clamp-1">
+          {preview.title || "구글 지도 위치"}
+        </p>
       </div>
     </Card>
   );
