@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Loader2, Volume2, Languages, User, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -26,6 +26,20 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
   const [isTranslating, setIsTranslating] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioUrlRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+      if (audioUrlRef.current) {
+        URL.revokeObjectURL(audioUrlRef.current);
+        audioUrlRef.current = null;
+      }
+    };
+  }, []);
 
   const handleTranslate = async () => {
     if (!inputText.trim()) {
@@ -80,21 +94,30 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
       
       if (audioRef.current) {
         audioRef.current.pause();
-        URL.revokeObjectURL(audioRef.current.src);
+      }
+      if (audioUrlRef.current) {
+        URL.revokeObjectURL(audioUrlRef.current);
       }
 
+      audioUrlRef.current = audioUrl;
       const audio = new Audio(audioUrl);
       audioRef.current = audio;
 
       audio.onended = () => {
         setIsPlaying(false);
-        URL.revokeObjectURL(audioUrl);
+        if (audioUrlRef.current) {
+          URL.revokeObjectURL(audioUrlRef.current);
+          audioUrlRef.current = null;
+        }
         audioRef.current = null;
       };
 
       audio.onerror = () => {
         setIsPlaying(false);
-        URL.revokeObjectURL(audioUrl);
+        if (audioUrlRef.current) {
+          URL.revokeObjectURL(audioUrlRef.current);
+          audioUrlRef.current = null;
+        }
         audioRef.current = null;
       };
 
@@ -205,7 +228,7 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
               size="icon"
               onClick={handleSpeak}
               disabled={isPlaying}
-              className="shrink-0 w-11 h-11 rounded-full hover-elevate"
+              className="shrink-0 rounded-full"
             >
               {isPlaying ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
