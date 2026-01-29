@@ -95,10 +95,18 @@ function PostContentWithMaps({ content, contentRef }: { content: string; content
     let processedContent = sanitized;
     urls.forEach((url, index) => {
       const escapedUrl = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      // 구글맵 링크가 포함된 <p> 태그 전체를 플레이스홀더로 교체
+      const pWithLinkPattern = new RegExp(`<p[^>]*>\\s*<a[^>]*href=["']${escapedUrl}["'][^>]*>[^<]*</a>\\s*</p>`, 'gi');
+      processedContent = processedContent.replace(pWithLinkPattern, `<!--GOOGLE_MAP_${index}-->`);
+      // 남은 링크 태그도 교체
       const linkPattern = new RegExp(`<a[^>]*href=["']${escapedUrl}["'][^>]*>.*?</a>`, 'gi');
       processedContent = processedContent.replace(linkPattern, `<!--GOOGLE_MAP_${index}-->`);
+      // 순수 URL도 교체
       processedContent = processedContent.replace(new RegExp(escapedUrl, 'g'), `<!--GOOGLE_MAP_${index}-->`);
     });
+    
+    // 구글맵 플레이스홀더만 있는 빈 <p> 태그 정리
+    processedContent = processedContent.replace(/<p[^>]*>\s*(<!--GOOGLE_MAP_\d+-->)\s*<\/p>/gi, '$1');
     
     return { sanitizedContent: processedContent, googleMapUrls: urls };
   }, [content]);
@@ -125,13 +133,15 @@ function PostContentWithMaps({ content, contentRef }: { content: string; content
     return parts;
   }, [sanitizedContent]);
 
+  // 구글맵 플레이스홀더만 있거나 완전히 비어있는 경우만 true 반환
+  // 사용자가 의도적으로 넣은 빈 줄(<p><br></p> 등)은 유지
   const isEmptyHtml = (html: string) => {
-    const stripped = html
-      .replace(/<p>\s*<\/p>/gi, '')
-      .replace(/<br\s*\/?>/gi, '')
-      .replace(/<[^>]+>/g, '')
-      .trim();
-    return stripped === '';
+    const trimmed = html.trim();
+    // 완전히 빈 문자열
+    if (trimmed === '') return true;
+    // 구글맵 플레이스홀더만 있는 경우
+    if (/^<!--GOOGLE_MAP_\d+-->$/.test(trimmed)) return true;
+    return false;
   };
 
   return (
