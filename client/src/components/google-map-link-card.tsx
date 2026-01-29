@@ -143,7 +143,7 @@ export function extractGoogleMapUrls(text: string): string[] {
     }
   }
   
-  return [...new Set(urls)];
+  return Array.from(new Set(urls));
 }
 
 export function replaceGoogleMapUrlsWithPlaceholder(html: string): { html: string; urls: string[] } {

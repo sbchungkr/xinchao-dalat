@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/page-header";
 import { useAuth } from "@/hooks/use-auth";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { 
   ArrowLeft, Pin, Eye, Clock, Edit, Trash2, User,
@@ -17,6 +17,7 @@ import {
   Wallet, Scale, Building, UsersRound, Wine,
   Reply, Send, CornerDownRight, Loader2, Shield, X
 } from "lucide-react";
+import { GoogleMapLinkCard, extractGoogleMapUrls } from "@/components/google-map-link-card";
 
 const communityLabels: Record<string, string> = {
   free: "자유게시판",
@@ -80,6 +81,67 @@ interface Comment {
   isDeleted: boolean;
   createdAt: string;
   updatedAt: string;
+}
+
+function PostContentWithMaps({ content, contentRef }: { content: string; contentRef: React.RefObject<HTMLDivElement> }) {
+  const { sanitizedContent, googleMapUrls } = useMemo(() => {
+    const sanitized = content
+      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+      .replace(/on\w+="[^"]*"/gi, '')
+      .replace(/javascript:/gi, '');
+    
+    const urls = extractGoogleMapUrls(sanitized);
+    
+    let processedContent = sanitized;
+    urls.forEach((url, index) => {
+      const escapedUrl = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const linkPattern = new RegExp(`<a[^>]*href=["']${escapedUrl}["'][^>]*>.*?</a>`, 'gi');
+      processedContent = processedContent.replace(linkPattern, `<!--GOOGLE_MAP_${index}-->`);
+      processedContent = processedContent.replace(new RegExp(escapedUrl, 'g'), `<!--GOOGLE_MAP_${index}-->`);
+    });
+    
+    return { sanitizedContent: processedContent, googleMapUrls: urls };
+  }, [content]);
+
+  const contentParts = useMemo(() => {
+    const parts: { type: 'html' | 'map'; content: string; mapIndex?: number }[] = [];
+    let remaining = sanitizedContent;
+    let match;
+    const mapPattern = /<!--GOOGLE_MAP_(\d+)-->/g;
+    let lastIndex = 0;
+
+    while ((match = mapPattern.exec(sanitizedContent)) !== null) {
+      if (match.index > lastIndex) {
+        parts.push({ type: 'html', content: sanitizedContent.slice(lastIndex, match.index) });
+      }
+      parts.push({ type: 'map', content: '', mapIndex: parseInt(match[1]) });
+      lastIndex = mapPattern.lastIndex;
+    }
+
+    if (lastIndex < sanitizedContent.length) {
+      parts.push({ type: 'html', content: sanitizedContent.slice(lastIndex) });
+    }
+
+    return parts;
+  }, [sanitizedContent]);
+
+  return (
+    <div ref={contentRef}>
+      {contentParts.map((part, index) => {
+        if (part.type === 'map' && part.mapIndex !== undefined && googleMapUrls[part.mapIndex]) {
+          return <GoogleMapLinkCard key={`map-${index}`} url={googleMapUrls[part.mapIndex]} />;
+        }
+        return (
+          <div
+            key={`html-${index}`}
+            className="prose prose-sm dark:prose-invert max-w-none text-[18px]"
+            style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
+            dangerouslySetInnerHTML={{ __html: part.content }}
+          />
+        );
+      })}
+    </div>
+  );
 }
 
 export default function CommunityPostDetail() {
@@ -391,17 +453,7 @@ export default function CommunityPostDetail() {
             )}
 
             {post.content && (
-            <div 
-              ref={contentRef}
-              className="prose prose-sm dark:prose-invert max-w-none text-[18px]"
-              style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
-              dangerouslySetInnerHTML={{ 
-                __html: post.content
-                  .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-                  .replace(/on\w+="[^"]*"/gi, '')
-                  .replace(/javascript:/gi, '')
-              }}
-            />
+            <PostContentWithMaps content={post.content} contentRef={contentRef} />
           )}
           <style>{`
             .prose p { margin: 0.5em 0; min-height: 1.5em; }
