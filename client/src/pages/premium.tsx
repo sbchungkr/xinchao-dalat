@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, Building, UsersRound, Wine, Compass, HelpCircle, LayoutGrid, RefreshCw, Copy, Plus, Pencil, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, Building, UsersRound, Wine, Compass, HelpCircle, LayoutGrid, RefreshCw, Copy, Plus, Pencil, Trash2, Languages } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
@@ -18,6 +18,8 @@ import communicationCardThumb from "@assets/comm-card-v3.jpg";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { AdvancedTranslator } from "@/components/advanced-translator";
+import translatorCardThumb from "@assets/translator-card-thumb.png";
 
 const communicationCardImages: Record<string, string> = {
   "batch_전신_마사지_해주세요_1768048947512.jpg": new URL("@assets/batch_전신_마사지_해주세요_1768048947512.jpg", import.meta.url).href,
@@ -189,6 +191,7 @@ export default function Premium() {
   const [selectedCommunityTab, setSelectedCommunityTab] = useState<string>("all");
   const [expandedItinerary, setExpandedItinerary] = useState(false);
   const [expandedCommunication, setExpandedCommunication] = useState(false);
+  const [expandedTranslator, setExpandedTranslator] = useState(false);
   const [communicationFilter, setCommunicationFilter] = useState<string>("");
 
   const minSwipeDistance = 50;
@@ -620,6 +623,57 @@ export default function Premium() {
                       </Link>
                     )}
                   </div>
+
+                  {/* 고급 번역기 카드 (전체 너비) */}
+                  <div 
+                    className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm cursor-pointer"
+                    onClick={() => setExpandedTranslator(!expandedTranslator)}
+                    data-testid="card-advanced-translator"
+                  >
+                    <div className="relative aspect-[21/9]">
+                      <img 
+                        src={translatorCardThumb} 
+                        alt="고급 번역기" 
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                      <div className="absolute bottom-2 left-3 flex items-center gap-2">
+                        <Languages className="w-5 h-5 text-white" />
+                        <span className="text-base font-bold text-white">고급 번역기</span>
+                        <Badge className="ml-1 bg-purple-500/90 text-white border-0 text-[10px] px-1.5 py-0">AI</Badge>
+                      </div>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleFavorite("advanced-translator", "고급 번역기", undefined);
+                        }}
+                        className="absolute top-1.5 right-1.5 w-6 h-6 bg-black/40 rounded-full flex items-center justify-center border-0"
+                        data-testid="button-favorite-translator"
+                      >
+                        <Heart 
+                          className={`w-3.5 h-3.5 ${isItemSaved("advanced-translator", "premium") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
+                          strokeWidth={1.5}
+                        />
+                      </button>
+                      <div className="absolute bottom-2 right-3">
+                        <ChevronDown className={`w-5 h-5 text-white transition-transform ${expandedTranslator ? 'rotate-180' : ''}`} />
+                      </div>
+                    </div>
+                    <div className="px-3 py-2">
+                      <p className="text-xs text-muted-foreground">
+                        성별과 상대방 관계에 맞춰 베트남어로 번역하고 음성으로 읽어줍니다
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* 고급 번역기 확장 영역 */}
+                  {expandedTranslator && (
+                    <Card className="p-4 mt-2">
+                      <AdvancedTranslator />
+                    </Card>
+                  )}
                 </div>
               );
             })()}

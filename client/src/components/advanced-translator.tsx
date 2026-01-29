@@ -1,0 +1,221 @@
+import { useState, useRef } from "react";
+import { Loader2, Volume2, Languages, User, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
+
+interface AdvancedTranslatorProps {
+  onClose?: () => void;
+}
+
+export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
+  const { toast } = useToast();
+  const [inputText, setInputText] = useState("");
+  const [translatedText, setTranslatedText] = useState("");
+  const [myGender, setMyGender] = useState<string>("male");
+  const [targetRelation, setTargetRelation] = useState<string>("friend");
+  const [isTranslating, setIsTranslating] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const handleTranslate = async () => {
+    if (!inputText.trim()) {
+      toast({ title: "텍스트를 입력해주세요.", variant: "destructive" });
+      return;
+    }
+
+    if (inputText.length > 500) {
+      toast({ title: "500자 이하로 입력해주세요.", variant: "destructive" });
+      return;
+    }
+
+    setIsTranslating(true);
+    try {
+      const response = await fetch("/api/translate-context", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: inputText,
+          myGender,
+          targetRelation,
+        }),
+      });
+
+      if (!response.ok) throw new Error("Translation failed");
+
+      const data = await response.json();
+      setTranslatedText(data.translatedText);
+    } catch (error) {
+      console.error("Translation error:", error);
+      toast({ title: "번역에 실패했습니다.", variant: "destructive" });
+    } finally {
+      setIsTranslating(false);
+    }
+  };
+
+  const handleSpeak = async () => {
+    if (!translatedText) return;
+
+    setIsPlaying(true);
+    try {
+      const response = await fetch("/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: translatedText, voice: "shimmer" }),
+      });
+
+      if (!response.ok) throw new Error("TTS failed");
+
+      const audioBlob = await response.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      
+      if (audioRef.current) {
+        audioRef.current.pause();
+        URL.revokeObjectURL(audioRef.current.src);
+      }
+
+      const audio = new Audio(audioUrl);
+      audioRef.current = audio;
+
+      audio.onended = () => {
+        setIsPlaying(false);
+        URL.revokeObjectURL(audioUrl);
+        audioRef.current = null;
+      };
+
+      audio.onerror = () => {
+        setIsPlaying(false);
+        URL.revokeObjectURL(audioUrl);
+        audioRef.current = null;
+      };
+
+      await audio.play();
+    } catch (error) {
+      console.error("TTS error:", error);
+      setIsPlaying(false);
+      toast({ title: "음성 재생에 실패했습니다.", variant: "destructive" });
+    }
+  };
+
+  const relationOptions = [
+    { value: "elder", label: "연장자 (손윗사람)", description: "존경을 표하는 공손한 말투" },
+    { value: "friend", label: "친구/동급", description: "편안하고 친근한 말투" },
+    { value: "younger", label: "연하 (손아랫사람)", description: "친근하고 부드러운 말투" },
+    { value: "formal", label: "공식적 상황", description: "격식 있고 정중한 말투" },
+  ];
+
+  return (
+    <div className="space-y-4" data-testid="advanced-translator">
+      <div className="grid grid-cols-2 gap-3">
+        <div className="space-y-2">
+          <Label className="flex items-center gap-2 text-sm font-medium">
+            <User className="w-4 h-4" />
+            내 성별
+          </Label>
+          <Select value={myGender} onValueChange={setMyGender}>
+            <SelectTrigger data-testid="select-my-gender" className="border-0 bg-muted/50">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="male">남자</SelectItem>
+              <SelectItem value="female">여자</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-2">
+          <Label className="flex items-center gap-2 text-sm font-medium">
+            <Users className="w-4 h-4" />
+            상대방
+          </Label>
+          <Select value={targetRelation} onValueChange={setTargetRelation}>
+            <SelectTrigger data-testid="select-target-relation" className="border-0 bg-muted/50">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {relationOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      <div className="text-xs text-muted-foreground p-2 bg-muted/30 rounded-md">
+        {relationOptions.find(r => r.value === targetRelation)?.description}
+      </div>
+
+      <div className="space-y-2">
+        <Label className="text-sm font-medium">한국어 입력</Label>
+        <Textarea
+          data-testid="input-korean-text"
+          placeholder="번역할 한국어 텍스트를 입력하세요..."
+          value={inputText}
+          onChange={(e) => setInputText(e.target.value)}
+          className="min-h-[100px] resize-none border-0 bg-muted/50"
+          maxLength={500}
+        />
+        <div className="text-xs text-muted-foreground text-right">
+          {inputText.length}/500
+        </div>
+      </div>
+
+      <Button
+        data-testid="button-translate"
+        onClick={handleTranslate}
+        disabled={isTranslating || !inputText.trim()}
+        className="w-full border-0"
+      >
+        {isTranslating ? (
+          <>
+            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+            번역 중...
+          </>
+        ) : (
+          <>
+            <Languages className="w-4 h-4 mr-2" />
+            베트남어로 번역
+          </>
+        )}
+      </Button>
+
+      {translatedText && (
+        <Card className="p-4 bg-primary/5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex-1">
+              <Label className="text-xs text-muted-foreground mb-1 block">베트남어 번역</Label>
+              <p className="text-lg font-medium" data-testid="text-translated">
+                {translatedText}
+              </p>
+            </div>
+            <Button
+              data-testid="button-speak"
+              variant="ghost"
+              size="icon"
+              onClick={handleSpeak}
+              disabled={isPlaying}
+              className="shrink-0 w-11 h-11 rounded-full hover-elevate"
+            >
+              {isPlaying ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                <Volume2 className="w-5 h-5" />
+              )}
+            </Button>
+          </div>
+        </Card>
+      )}
+    </div>
+  );
+}
