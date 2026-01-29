@@ -81,7 +81,7 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
 
     setIsPlaying(true);
     try {
-      const voice = myGender === "male" ? "onyx" : "shimmer";
+      const voice = myGender === "male" ? "echo" : "nova";
       const response = await fetch("/api/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
