@@ -26,7 +26,7 @@ import { registerObjectStorageRoutes } from "./replit_integrations/object_storag
 import { sendPasswordResetEmail, sendPasswordSetNotification } from "./email";
 import multer from "multer";
 import sharp from "sharp";
-import { textToSpeech } from "./replit_integrations/audio/client";
+import { textToSpeech, openai } from "./replit_integrations/audio/client";
 import { ObjectStorageService, objectStorageClient } from "./replit_integrations/object_storage/objectStorage";
 
 // Cache for exchange rate history
@@ -127,6 +127,61 @@ export async function registerRoutes(
     } catch (error) {
       console.error("TTS error:", error);
       res.status(500).json({ error: "Failed to generate speech" });
+    }
+  });
+
+  // Context-aware Vietnamese translation API
+  app.post("/api/translate-context", async (req: Request, res: Response) => {
+    try {
+      const { text, myGender, targetRelation } = req.body;
+      
+      if (!text || typeof text !== "string") {
+        return res.status(400).json({ error: "Text is required" });
+      }
+      
+      if (text.length > 500) {
+        return res.status(400).json({ error: "Text too long (max 500 characters)" });
+      }
+      
+      const genderContext = myGender === "male" 
+        ? "화자는 남성입니다. 자신을 가리킬 때 적절한 인칭을 사용하세요."
+        : "화자는 여성입니다. 자신을 가리킬 때 적절한 인칭을 사용하세요.";
+      
+      const relationContextMap: Record<string, string> = {
+        elder: "상대방은 연장자입니다. 존경을 표하는 말투를 사용하세요. 자신은 'em', 상대방은 'anh' (남성) 또는 'chị' (여성)로 호칭하고, 문장 끝에 'ạ'를 붙여 공손함을 표현하세요.",
+        friend: "상대방은 동급/친구입니다. 편하고 친근한 말투를 사용하세요. 자신은 'tôi' 또는 'mình', 상대방은 'bạn'으로 호칭하세요.",
+        younger: "상대방은 연하입니다. 친근하고 부드러운 말투를 사용하세요. 자신은 'anh' (남성) 또는 'chị' (여성), 상대방은 'em'으로 호칭하세요.",
+        formal: "공식적인 상황입니다. 격식 있고 정중한 말투를 사용하세요. 자신은 'tôi', 상대방은 'quý khách' 또는 'quý vị'로 호칭하고, 높임말을 사용하세요."
+      };
+      
+      const relationContext = relationContextMap[targetRelation] || relationContextMap.friend;
+      
+      const systemPrompt = `당신은 한국어를 베트남어로 번역하는 전문 번역가입니다. 
+베트남어는 상대방과의 관계에 따라 인칭대명사와 말투가 달라집니다.
+
+${genderContext}
+${relationContext}
+
+다음 규칙을 따르세요:
+1. 자연스럽고 현지인이 실제로 사용하는 표현으로 번역하세요.
+2. 적절한 인칭대명사를 사용하세요.
+3. 번역 결과만 출력하세요. 설명이나 다른 텍스트 없이 베트남어 번역만 제공하세요.`;
+
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o",
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: text }
+        ],
+        max_completion_tokens: 500,
+      });
+      
+      const translatedText = response.choices[0]?.message?.content?.trim() || "";
+      
+      res.json({ translatedText });
+    } catch (error) {
+      console.error("Translation error:", error);
+      res.status(500).json({ error: "Failed to translate" });
     }
   });
 
