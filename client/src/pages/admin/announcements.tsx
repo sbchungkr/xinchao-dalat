@@ -106,6 +106,7 @@ export default function AdminAnnouncements() {
     priority: 0,
     isActive: true,
   });
+  const [isImmediate, setIsImmediate] = useState(false);
 
   // Notification form
   const [isNotificationDialogOpen, setIsNotificationDialogOpen] = useState(false);
@@ -372,6 +373,7 @@ export default function AdminAnnouncements() {
       priority: 0,
       isActive: true,
     });
+    setIsImmediate(false);
     setEditingAnnouncement(null);
   };
 
@@ -403,6 +405,7 @@ export default function AdminAnnouncements() {
       priority: announcement.priority,
       isActive: announcement.isActive,
     });
+    setIsImmediate(false);
     setIsDialogOpen(true);
   };
 
@@ -1099,7 +1102,30 @@ export default function AdminAnnouncements() {
               </div>
               
               <div className="space-y-2">
-                <Label className="text-base font-medium">예약 게시 설정</Label>
+                <Label className="text-base font-medium">게시 설정</Label>
+                
+                <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
+                  <div className="flex items-center gap-2">
+                    <Megaphone className="w-4 h-4 text-primary" />
+                    <span className="text-sm font-medium">즉시 공지</span>
+                  </div>
+                  <Switch
+                    checked={isImmediate}
+                    onCheckedChange={(checked) => {
+                      setIsImmediate(checked);
+                      if (checked) {
+                        setFormData({ ...formData, startAt: getDefaultDateTime() });
+                      }
+                    }}
+                    data-testid="switch-immediate"
+                  />
+                </div>
+                {isImmediate && (
+                  <p className="text-xs text-muted-foreground">
+                    저장 즉시 공지가 시작됩니다.
+                  </p>
+                )}
+                
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <Label className="text-sm">시작 일시</Label>
@@ -1108,6 +1134,7 @@ export default function AdminAnnouncements() {
                       value={formData.startAt}
                       onChange={(e) => setFormData({ ...formData, startAt: e.target.value })}
                       className="[&::-webkit-calendar-picker-indicator]:opacity-100 md:[&]:block [&]:text-sm"
+                      disabled={isImmediate}
                       data-testid="input-start-at"
                     />
                   </div>
