@@ -3,8 +3,9 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { 
   Plus, Edit2, Trash2, Eye, Clock, CheckCircle, XCircle, 
-  Store, AlertCircle
+  Store, AlertCircle, BarChart3
 } from "lucide-react";
+import { Link } from "wouter";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -409,6 +410,18 @@ export default function MyBusiness() {
                   </div>
                   
                   <div className="flex flex-col gap-2">
+                    {business.status === "approved" && (
+                      <Link href={`/my-business/${business.id}/dashboard`}>
+                        <Button 
+                          size="icon" 
+                          variant="ghost"
+                          className="text-primary"
+                          data-testid={`button-dashboard-${business.id}`}
+                        >
+                          <BarChart3 className="w-4 h-4" />
+                        </Button>
+                      </Link>
+                    )}
                     <Button 
                       size="icon" 
                       variant="ghost" 

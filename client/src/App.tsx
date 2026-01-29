@@ -60,6 +60,7 @@ const ResetPassword = lazy(() => import("@/pages/reset-password"));
 const Terms = lazy(() => import("@/pages/terms"));
 const Privacy = lazy(() => import("@/pages/privacy"));
 const MyBusiness = lazy(() => import("@/pages/my-business"));
+const BusinessDashboard = lazy(() => import("@/pages/business-dashboard"));
 const BusinessDetail = lazy(() => import("@/pages/business-detail"));
 const MyReservations = lazy(() => import("@/pages/my-reservations"));
 const BusinessReservations = lazy(() => import("@/pages/business-reservations"));
@@ -118,6 +119,7 @@ function Routes() {
         <Route path="/terms" component={Terms} />
         <Route path="/privacy" component={Privacy} />
         <Route path="/my-business" component={MyBusiness} />
+        <Route path="/my-business/:id/dashboard" component={BusinessDashboard} />
         <Route path="/business/:id" component={BusinessDetail} />
         <Route path="/partner-board" component={PartnerBoard} />
         <Route path="/partner-board/:id" component={PartnerBoardDetail} />

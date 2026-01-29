@@ -136,21 +136,23 @@ function StatCard({
   value, 
   icon: Icon, 
   trend,
-  color = "text-primary"
+  color = "text-blue-500",
+  testId
 }: { 
   title: string; 
   value: number; 
   icon: React.ElementType;
   trend?: number;
   color?: string;
+  testId?: string;
 }) {
   return (
-    <Card>
+    <Card data-testid={testId}>
       <CardContent className="p-4">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-sm text-muted-foreground">{title}</p>
-            <p className="text-2xl font-bold mt-1">{value.toLocaleString()}</p>
+            <p className="text-2xl font-bold mt-1" data-testid={testId ? `${testId}-value` : undefined}>{value.toLocaleString()}</p>
             {trend !== undefined && (
               <div className={`flex items-center gap-1 text-xs mt-1 ${trend >= 0 ? "text-green-500" : "text-red-500"}`}>
                 {trend >= 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
@@ -178,12 +180,7 @@ export default function BusinessDashboard() {
   });
   
   const { data: analytics, isLoading } = useQuery<AnalyticsData>({
-    queryKey: ["/api/my-businesses", id, "analytics", startDate, endDate],
-    queryFn: async () => {
-      const res = await fetch(`/api/my-businesses/${id}/analytics?startDate=${startDate}&endDate=${endDate}`);
-      if (!res.ok) throw new Error("Failed to fetch analytics");
-      return res.json();
-    },
+    queryKey: [`/api/my-businesses/${id}/analytics?startDate=${startDate}&endDate=${endDate}`],
     enabled: !!id,
   });
   
@@ -201,7 +198,7 @@ export default function BusinessDashboard() {
       <div className="p-4 space-y-4">
         <div className="flex items-center justify-between">
           <Link href="/my-business">
-            <Button variant="ghost" size="sm" className="gap-1 border-0">
+            <Button variant="ghost" size="sm" className="gap-1 border-0" data-testid="button-back-list">
               <ArrowLeft className="w-4 h-4" />
               내 업소 목록
             </Button>
@@ -222,45 +219,51 @@ export default function BusinessDashboard() {
           </div>
         ) : analytics ? (
           <>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3" data-testid="stats-grid">
               <StatCard 
                 title="총 조회수" 
                 value={analytics.totalViews + analytics.totalDetailViews} 
                 icon={Eye}
+                testId="stat-total-views"
               />
               <StatCard 
                 title="저장(찜)" 
                 value={analytics.totalSavedCount} 
                 icon={Heart}
                 color="text-red-500"
+                testId="stat-saved-count"
               />
               <StatCard 
                 title="카카오톡 클릭" 
                 value={analytics.totalKakaoClicks} 
                 icon={SiKakaotalk}
                 color="text-yellow-500"
+                testId="stat-kakao-clicks"
               />
               <StatCard 
                 title="위치보기 클릭" 
                 value={analytics.totalMapClicks} 
                 icon={MapPin}
                 color="text-blue-500"
+                testId="stat-map-clicks"
               />
               <StatCard 
                 title="Grab 클릭" 
                 value={analytics.totalGrabClicks} 
                 icon={SiGrab}
                 color="text-green-500"
+                testId="stat-grab-clicks"
               />
               <StatCard 
                 title="쿠폰 다운로드" 
                 value={analytics.totalCouponClicks} 
                 icon={BarChart3}
                 color="text-purple-500"
+                testId="stat-coupon-downloads"
               />
             </div>
             
-            <Card>
+            <Card data-testid="card-views-chart">
               <CardHeader className="pb-2">
                 <CardTitle className="text-base flex items-center gap-2">
                   <Eye className="w-4 h-4" />
@@ -268,7 +271,7 @@ export default function BusinessDashboard() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="h-64">
+                <div className="h-64" data-testid="chart-views">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={chartData}>
                       <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
@@ -310,7 +313,7 @@ export default function BusinessDashboard() {
               </CardContent>
             </Card>
             
-            <Card>
+            <Card data-testid="card-clicks-chart">
               <CardHeader className="pb-2">
                 <CardTitle className="text-base flex items-center gap-2">
                   <Phone className="w-4 h-4" />
@@ -318,7 +321,7 @@ export default function BusinessDashboard() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="h-64">
+                <div className="h-64" data-testid="chart-clicks">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData}>
                       <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
