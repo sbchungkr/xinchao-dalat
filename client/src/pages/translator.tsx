@@ -3,7 +3,6 @@ import {
   ArrowLeft, 
   RefreshCw, 
   XCircle, 
-  Mic, 
   Volume2,
   Plane,
   Home,
@@ -239,16 +238,9 @@ export default function Translator() {
               maxLength={500}
               data-testid="textarea-input"
             />
-            <div className="flex items-center gap-3 mt-3">
+            <div className="mt-3">
               <button
-                className="w-11 h-11 rounded-full flex items-center justify-center"
-                style={{ backgroundColor: `${primaryColor}15` }}
-                data-testid="button-mic"
-              >
-                <Mic className="w-5 h-5" style={{ color: primaryColor }} />
-              </button>
-              <button
-                className="flex-1 py-3 rounded-2xl"
+                className="w-full py-3 rounded-2xl"
                 style={{ backgroundColor: primaryColor }}
                 onClick={translate}
                 disabled={isTranslating}
