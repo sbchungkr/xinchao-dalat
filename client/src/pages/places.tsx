@@ -129,7 +129,7 @@ const FavoriteButton = memo(function FavoriteButton({
       data-testid="button-favorite"
     >
       <Heart 
-        className={`w-5 h-5 ${isSaved ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
+        className={`w-4 h-4 ${isSaved ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
       />
     </button>
   );
