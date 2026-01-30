@@ -5,7 +5,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo, userChecklist, type InsertUserChecklist, updateUserChecklistSchema } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo, userChecklist, type InsertUserChecklist, updateUserChecklistSchema, userItineraries, type InsertUserItinerary } from "@shared/schema";
 import { eq, asc, desc, ne, and, or, isNull, sql, like, inArray } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -6857,6 +6857,211 @@ ${relationContext}
   });
 
   // Link preview API - scrape Open Graph metadata from Google Maps URLs
+  // ===== USER ITINERARIES API =====
+  
+  // GET: Fetch all user itineraries
+  app.get("/api/itineraries", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const itineraries = await db.select()
+        .from(userItineraries)
+        .where(eq(userItineraries.userId, userId))
+        .orderBy(desc(userItineraries.updatedAt));
+      
+      res.json(itineraries);
+    } catch (error) {
+      console.error("Failed to fetch itineraries:", error);
+      res.status(500).json({ error: "Failed to fetch itineraries" });
+    }
+  });
+  
+  // GET: Fetch single itinerary
+  app.get("/api/itineraries/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const { id } = req.params;
+      const [itinerary] = await db.select()
+        .from(userItineraries)
+        .where(and(
+          eq(userItineraries.id, id),
+          eq(userItineraries.userId, userId)
+        ))
+        .limit(1);
+      
+      if (!itinerary) {
+        return res.status(404).json({ error: "Itinerary not found" });
+      }
+      
+      res.json(itinerary);
+    } catch (error) {
+      console.error("Failed to fetch itinerary:", error);
+      res.status(500).json({ error: "Failed to fetch itinerary" });
+    }
+  });
+  
+  // POST: Create new itinerary
+  app.post("/api/itineraries", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const { name, templateId, nights, days, startDate, endDate, daysData } = req.body;
+      
+      if (!name || !nights || !days) {
+        return res.status(400).json({ error: "Name, nights, and days are required" });
+      }
+      
+      const [newItinerary] = await db.insert(userItineraries)
+        .values({
+          userId,
+          name,
+          templateId: templateId || null,
+          nights,
+          days,
+          startDate: startDate || null,
+          endDate: endDate || null,
+          daysData: daysData || [],
+        })
+        .returning();
+      
+      res.status(201).json(newItinerary);
+    } catch (error) {
+      console.error("Failed to create itinerary:", error);
+      res.status(500).json({ error: "Failed to create itinerary" });
+    }
+  });
+  
+  // PUT: Update itinerary
+  app.put("/api/itineraries/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const { id } = req.params;
+      const { name, templateId, nights, days, startDate, endDate, daysData } = req.body;
+      
+      // Check ownership
+      const [existing] = await db.select()
+        .from(userItineraries)
+        .where(and(
+          eq(userItineraries.id, id),
+          eq(userItineraries.userId, userId)
+        ))
+        .limit(1);
+      
+      if (!existing) {
+        return res.status(404).json({ error: "Itinerary not found" });
+      }
+      
+      const [updated] = await db.update(userItineraries)
+        .set({
+          name: name !== undefined ? name : existing.name,
+          templateId: templateId !== undefined ? templateId : existing.templateId,
+          nights: nights !== undefined ? nights : existing.nights,
+          days: days !== undefined ? days : existing.days,
+          startDate: startDate !== undefined ? startDate : existing.startDate,
+          endDate: endDate !== undefined ? endDate : existing.endDate,
+          daysData: daysData !== undefined ? daysData : existing.daysData,
+          updatedAt: new Date(),
+        })
+        .where(eq(userItineraries.id, id))
+        .returning();
+      
+      res.json(updated);
+    } catch (error) {
+      console.error("Failed to update itinerary:", error);
+      res.status(500).json({ error: "Failed to update itinerary" });
+    }
+  });
+  
+  // DELETE: Delete itinerary
+  app.delete("/api/itineraries/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const { id } = req.params;
+      
+      // Check ownership
+      const [existing] = await db.select()
+        .from(userItineraries)
+        .where(and(
+          eq(userItineraries.id, id),
+          eq(userItineraries.userId, userId)
+        ))
+        .limit(1);
+      
+      if (!existing) {
+        return res.status(404).json({ error: "Itinerary not found" });
+      }
+      
+      await db.delete(userItineraries)
+        .where(eq(userItineraries.id, id));
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete itinerary:", error);
+      res.status(500).json({ error: "Failed to delete itinerary" });
+    }
+  });
+  
+  // POST: Bulk sync itineraries from localStorage
+  app.post("/api/itineraries/bulk-sync", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const { itineraries } = req.body;
+      
+      if (!Array.isArray(itineraries)) {
+        return res.status(400).json({ error: "Itineraries must be an array" });
+      }
+      
+      const results = [];
+      for (const itinerary of itineraries) {
+        const { name, templateId, nights, days, startDate, endDate, daysData } = itinerary;
+        
+        if (!name || !nights || !days) continue;
+        
+        const [newItinerary] = await db.insert(userItineraries)
+          .values({
+            userId,
+            name,
+            templateId: templateId || null,
+            nights,
+            days,
+            startDate: startDate || null,
+            endDate: endDate || null,
+            daysData: daysData || [],
+          })
+          .returning();
+        
+        results.push(newItinerary);
+      }
+      
+      res.json({ synced: results.length, itineraries: results });
+    } catch (error) {
+      console.error("Failed to bulk sync itineraries:", error);
+      res.status(500).json({ error: "Failed to bulk sync itineraries" });
+    }
+  });
+
   app.post("/api/link-preview", async (req: Request, res: Response) => {
     try {
       const { url } = req.body;
