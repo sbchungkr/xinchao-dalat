@@ -77,9 +77,12 @@ import {
   formatDate,
   formatDateWithYear,
   TIME_SLOTS,
+  saveItinerary,
   type UserItinerary,
   type ItineraryItem,
 } from "@/lib/itinerary-storage";
+import { useItineraries } from "@/hooks/use-itineraries";
+import { useAuth } from "@/hooks/use-auth";
 
 const CATEGORY_ICONS: Record<string, typeof Clock> = {
   "이동": Car,
@@ -216,6 +219,19 @@ function getSlotSpan(startTime: string, endTime?: string): number {
 export default function ItineraryPage() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
+  const { user } = useAuth();
+  const {
+    itineraries: serverItineraries,
+    isLoading,
+    isAuthenticated,
+    saveItinerary: saveToServer,
+    createItinerary: createOnServer,
+    removeItinerary: removeFromServer,
+    migrateLocalToServer,
+    shouldMigrate,
+    refetch,
+  } = useItineraries();
+  
   const [view, setView] = useState<"list" | "detail" | "create" | "overview">("list");
   const [itineraries, setItineraries] = useState<UserItinerary[]>([]);
   const [selectedItinerary, setSelectedItinerary] = useState<UserItinerary | null>(null);
@@ -239,20 +255,40 @@ export default function ItineraryPage() {
   const [tempDayTitle, setTempDayTitle] = useState("");
   const [isExporting, setIsExporting] = useState(false);
   const overviewRef = useRef<HTMLDivElement>(null);
+  const [hasMigrated, setHasMigrated] = useState(false);
   
-  // 장소 선택 모달 상태
   const [showPlaceSelector, setShowPlaceSelector] = useState(false);
   const [placeSelectionTarget, setPlaceSelectionTarget] = useState<'new' | 'edit'>('new');
   const { savedItems } = useSavedItems();
 
   useEffect(() => {
-    setItineraries(getAllItineraries());
-  }, []);
+    if (isAuthenticated) {
+      setItineraries(serverItineraries);
+    } else {
+      setItineraries(getAllItineraries());
+    }
+  }, [isAuthenticated, serverItineraries]);
 
-  const refreshItineraries = () => {
-    setItineraries(getAllItineraries());
+  useEffect(() => {
+    if (shouldMigrate && !hasMigrated && !isLoading) {
+      const localData = getAllItineraries();
+      if (localData.length > 0 && serverItineraries.length === 0) {
+        migrateLocalToServer.mutate();
+        setHasMigrated(true);
+      }
+    }
+  }, [shouldMigrate, hasMigrated, isLoading, serverItineraries.length]);
+
+  const refreshItineraries = async () => {
+    if (isAuthenticated) {
+      await refetch();
+    } else {
+      setItineraries(getAllItineraries());
+    }
     if (selectedItinerary) {
-      const updated = getItinerary(selectedItinerary.id);
+      const updated = isAuthenticated
+        ? serverItineraries.find((it) => it.id === selectedItinerary.id)
+        : getItinerary(selectedItinerary.id);
       if (updated) setSelectedItinerary(updated);
     }
   };
@@ -273,7 +309,7 @@ export default function ItineraryPage() {
     };
   };
 
-  const handleCreateItinerary = () => {
+  const handleCreateItinerary = async () => {
     if (!startDate || !endDate) {
       toast({ title: "여행 날짜를 선택해주세요", variant: "destructive" });
       return;
@@ -286,44 +322,74 @@ export default function ItineraryPage() {
       return;
     }
     
-    const newItinerary = createItineraryFromDates(startDate, endDate, templatesData.templates);
-    toast({ title: "일정표가 생성되었습니다" });
-    setItineraries(getAllItineraries());
-    setSelectedItinerary(newItinerary);
-    setSelectedDayIndex(1);
-    setStartDate("");
-    setEndDate("");
-    setView("detail");
-  };
-
-  const handleDeleteItinerary = (id: string) => {
-    deleteItinerary(id);
-    toast({ title: "일정표가 삭제되었습니다" });
-    setItineraries(getAllItineraries());
-    if (selectedItinerary?.id === id) {
-      setSelectedItinerary(null);
-      setView("list");
+    try {
+      const newItinerary = await createOnServer(startDate, endDate, templatesData.templates);
+      toast({ title: "일정표가 생성되었습니다" });
+      setSelectedItinerary(newItinerary);
+      setSelectedDayIndex(1);
+      setStartDate("");
+      setEndDate("");
+      setView("detail");
+    } catch (error) {
+      toast({ title: "일정표 생성에 실패했습니다", variant: "destructive" });
     }
   };
 
-  const handleUpdateName = () => {
+  const handleDeleteItinerary = async (id: string) => {
+    try {
+      await removeFromServer(id);
+      toast({ title: "일정표가 삭제되었습니다" });
+      if (selectedItinerary?.id === id) {
+        setSelectedItinerary(null);
+        setView("list");
+      }
+    } catch (error) {
+      toast({ title: "일정표 삭제에 실패했습니다", variant: "destructive" });
+    }
+  };
+
+  const handleUpdateName = async () => {
     if (!selectedItinerary || !tempName.trim()) return;
-    updateItineraryName(selectedItinerary.id, tempName.trim());
-    refreshItineraries();
+    const updated = { ...selectedItinerary, name: tempName.trim(), updatedAt: new Date().toISOString() };
+    if (isAuthenticated) {
+      await saveToServer(updated);
+    } else {
+      updateItineraryName(selectedItinerary.id, tempName.trim());
+    }
+    setSelectedItinerary(updated);
+    await refreshItineraries();
     setEditingName(false);
   };
 
-  const handleUpdateDayHotel = () => {
+  const handleUpdateDayHotel = async () => {
     if (!selectedItinerary) return;
-    updateDayHotel(selectedItinerary.id, selectedDayIndex, tempHotel.trim());
-    refreshItineraries();
+    const updatedDaysData = selectedItinerary.days_data.map(day =>
+      day.dayIndex === selectedDayIndex ? { ...day, hotelName: tempHotel.trim() } : day
+    );
+    const updated = { ...selectedItinerary, days_data: updatedDaysData, updatedAt: new Date().toISOString() };
+    if (isAuthenticated) {
+      await saveToServer(updated);
+    } else {
+      updateDayHotel(selectedItinerary.id, selectedDayIndex, tempHotel.trim());
+    }
+    setSelectedItinerary(updated);
+    await refreshItineraries();
     setEditingHotel(false);
   };
 
-  const handleUpdateDayTitle = () => {
+  const handleUpdateDayTitle = async () => {
     if (!selectedItinerary || !tempDayTitle.trim()) return;
-    updateDayTitle(selectedItinerary.id, selectedDayIndex, tempDayTitle.trim());
-    refreshItineraries();
+    const updatedDaysData = selectedItinerary.days_data.map(day =>
+      day.dayIndex === selectedDayIndex ? { ...day, title: tempDayTitle.trim() } : day
+    );
+    const updated = { ...selectedItinerary, days_data: updatedDaysData, updatedAt: new Date().toISOString() };
+    if (isAuthenticated) {
+      await saveToServer(updated);
+    } else {
+      updateDayTitle(selectedItinerary.id, selectedDayIndex, tempDayTitle.trim());
+    }
+    setSelectedItinerary(updated);
+    await refreshItineraries();
     setEditingDayTitle(false);
   };
 
@@ -375,12 +441,13 @@ export default function ItineraryPage() {
     }
   };
 
-  const handleAddItem = () => {
+  const handleAddItem = async () => {
     if (!selectedItinerary || !newItem.title) {
       toast({ title: "일정 제목을 입력해주세요", variant: "destructive" });
       return;
     }
-    addItemToDay(selectedItinerary.id, selectedDayIndex, {
+    const newItemData: ItineraryItem = {
+      id: `item_${Date.now()}`,
       time: newItem.time,
       endTime: newItem.endTime,
       title: newItem.title,
@@ -390,28 +457,62 @@ export default function ItineraryPage() {
       placeName: newItem.placeName || undefined,
       placeImage: newItem.placeImage || undefined,
       placeType: newItem.placeType || undefined,
-    });
+    };
+    const updatedDaysData = selectedItinerary.days_data.map(day =>
+      day.dayIndex === selectedDayIndex
+        ? { ...day, items: [...day.items, newItemData].sort((a, b) => a.time.localeCompare(b.time)) }
+        : day
+    );
+    const updated = { ...selectedItinerary, days_data: updatedDaysData, updatedAt: new Date().toISOString() };
+    if (isAuthenticated) {
+      await saveToServer(updated);
+    } else {
+      addItemToDay(selectedItinerary.id, selectedDayIndex, newItemData);
+    }
+    setSelectedItinerary(updated);
     setNewItem({ 
       time: "09:00", endTime: "10:00", title: "", category: "관광", memo: "",
       placeId: "", placeName: "", placeImage: "", placeType: ""
     });
     setSelectedSlot(null);
     setShowAddDialog(false);
-    refreshItineraries();
+    await refreshItineraries();
     toast({ title: "일정이 추가되었습니다" });
   };
 
-  const handleUpdateItem = () => {
+  const handleUpdateItem = async () => {
     if (!selectedItinerary || !editingItem) return;
-    updateItemInDay(selectedItinerary.id, selectedDayIndex, editingItem.id, editingItem);
+    const updatedDaysData = selectedItinerary.days_data.map(day =>
+      day.dayIndex === selectedDayIndex
+        ? { ...day, items: day.items.map(item => item.id === editingItem.id ? editingItem : item).sort((a, b) => a.time.localeCompare(b.time)) }
+        : day
+    );
+    const updated = { ...selectedItinerary, days_data: updatedDaysData, updatedAt: new Date().toISOString() };
+    if (isAuthenticated) {
+      await saveToServer(updated);
+    } else {
+      updateItemInDay(selectedItinerary.id, selectedDayIndex, editingItem.id, editingItem);
+    }
+    setSelectedItinerary(updated);
     setEditingItem(null);
-    refreshItineraries();
+    await refreshItineraries();
   };
 
-  const handleRemoveItem = (itemId: string) => {
+  const handleRemoveItem = async (itemId: string) => {
     if (!selectedItinerary) return;
-    removeItemFromDay(selectedItinerary.id, selectedDayIndex, itemId);
-    refreshItineraries();
+    const updatedDaysData = selectedItinerary.days_data.map(day =>
+      day.dayIndex === selectedDayIndex
+        ? { ...day, items: day.items.filter(item => item.id !== itemId) }
+        : day
+    );
+    const updated = { ...selectedItinerary, days_data: updatedDaysData, updatedAt: new Date().toISOString() };
+    if (isAuthenticated) {
+      await saveToServer(updated);
+    } else {
+      removeItemFromDay(selectedItinerary.id, selectedDayIndex, itemId);
+    }
+    setSelectedItinerary(updated);
+    await refreshItineraries();
     toast({ title: "일정이 삭제되었습니다" });
   };
 
