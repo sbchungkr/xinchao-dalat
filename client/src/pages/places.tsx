@@ -591,17 +591,18 @@ const PlaceDetailView = memo(function PlaceDetailView({
   const activeAlerts = place.alerts?.filter(a => a.isActive) || [];
 
   const getAlertTypeStyle = (type: string) => {
+    const baseStyle = { bg: "bg-violet-100 dark:bg-violet-900/30", text: "text-violet-700 dark:text-violet-300" };
     switch (type) {
       case "notice":
-        return { bg: "bg-blue-100 dark:bg-blue-900/30", text: "text-blue-700 dark:text-blue-300", label: "공지" };
+        return { ...baseStyle, label: "공지" };
       case "event":
-        return { bg: "bg-purple-100 dark:bg-purple-900/30", text: "text-purple-700 dark:text-purple-300", label: "이벤트" };
+        return { ...baseStyle, label: "이벤트" };
       case "discount":
-        return { bg: "bg-red-100 dark:bg-red-900/30", text: "text-red-700 dark:text-red-300", label: "할인" };
+        return { ...baseStyle, label: "할인" };
       case "coupon":
-        return { bg: "bg-green-100 dark:bg-green-900/30", text: "text-green-700 dark:text-green-300", label: "쿠폰" };
+        return { ...baseStyle, label: "쿠폰" };
       default:
-        return { bg: "bg-gray-100 dark:bg-gray-800", text: "text-gray-700 dark:text-gray-300", label: "알림" };
+        return { ...baseStyle, label: "알림" };
     }
   };
 
@@ -726,7 +727,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                         <div key={alert.id} className={`${style.bg} rounded-xl overflow-hidden`}>
                           <button
                             onClick={() => canExpand && toggleAlert(alert.id)}
-                            className={`w-full p-4 text-left ${canExpand ? 'cursor-pointer' : 'cursor-default'}`}
+                            className={`w-full p-3 text-left ${canExpand ? 'cursor-pointer' : 'cursor-default'}`}
                             data-testid={`alert-toggle-${alert.id}`}
                           >
                             <div className="flex items-start gap-2">
@@ -750,7 +751,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                           </button>
                           
                           {isExpanded && (hasDetails || alert.type === 'discount' || alert.type === 'coupon') && (
-                            <div className="px-4 pb-4 pt-0">
+                            <div className="px-3 pb-3 pt-0">
                               <div className="border-t border-current/10 pt-3">
                                 {alert.details && (
                                   <p className={`text-xs ${style.text} opacity-70 leading-relaxed whitespace-pre-line`}>{alert.details}</p>
@@ -1657,17 +1658,18 @@ export default function Places() {
   };
 
   const getAlertTypeStyle = (type: string) => {
+    const baseStyle = { bg: "bg-violet-100 dark:bg-violet-900/30", text: "text-violet-700 dark:text-violet-300" };
     switch (type) {
       case "notice":
-        return { bg: "bg-blue-100 dark:bg-blue-900/30", text: "text-blue-700 dark:text-blue-300", label: "공지" };
+        return { ...baseStyle, label: "공지" };
       case "event":
-        return { bg: "bg-purple-100 dark:bg-purple-900/30", text: "text-purple-700 dark:text-purple-300", label: "이벤트" };
+        return { ...baseStyle, label: "이벤트" };
       case "discount":
-        return { bg: "bg-red-100 dark:bg-red-900/30", text: "text-red-700 dark:text-red-300", label: "할인" };
+        return { ...baseStyle, label: "할인" };
       case "coupon":
-        return { bg: "bg-green-100 dark:bg-green-900/30", text: "text-green-700 dark:text-green-300", label: "쿠폰" };
+        return { ...baseStyle, label: "쿠폰" };
       default:
-        return { bg: "bg-gray-100 dark:bg-gray-800", text: "text-gray-700 dark:text-gray-300", label: "알림" };
+        return { ...baseStyle, label: "알림" };
     }
   };
 
