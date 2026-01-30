@@ -115,7 +115,7 @@ export function DashboardCard({
           </div>
         )}
         
-        <div className={`px-3 mt-auto ${image ? 'py-1.5' : 'py-2'}`}>
+        <div className={`px-3 mt-auto ${image ? 'py-1' : 'py-2'}`}>
           {badge ? (
             <span className="inline-block text-xs px-2 py-0.5 rounded-md font-medium text-white"
               style={{ backgroundColor: primaryColor }}
