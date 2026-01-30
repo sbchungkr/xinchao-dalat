@@ -3,7 +3,7 @@ import { Heart, MapPin, Building2, Trash2, CreditCard, Landmark, Utensils, Hotel
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import itineraryCardImage from "@assets/itinerary-card-thumb.jpg";
-import communicationCardImage from "@assets/comm-card-v3.jpg";
+import communicationCardImage from "@assets/comm-card-v4.jpg";
 import translatorCardImage from "@assets/translator-card-compressed.jpg";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
