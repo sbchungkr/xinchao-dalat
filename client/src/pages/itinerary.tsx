@@ -221,7 +221,7 @@ export default function ItineraryPage() {
   const { toast } = useToast();
   const { user } = useAuth();
   const {
-    itineraries: serverItineraries,
+    itineraries,
     isLoading,
     isAuthenticated,
     saveItinerary: saveToServer,
@@ -233,7 +233,6 @@ export default function ItineraryPage() {
   } = useItineraries();
   
   const [view, setView] = useState<"list" | "detail" | "create" | "overview">("list");
-  const [itineraries, setItineraries] = useState<UserItinerary[]>([]);
   const [selectedItinerary, setSelectedItinerary] = useState<UserItinerary | null>(null);
   const [selectedDayIndex, setSelectedDayIndex] = useState(1);
   const [showAddDialog, setShowAddDialog] = useState(false);
@@ -262,33 +261,21 @@ export default function ItineraryPage() {
   const { savedItems } = useSavedItems();
 
   useEffect(() => {
-    if (isAuthenticated) {
-      setItineraries(serverItineraries);
-    } else {
-      setItineraries(getAllItineraries());
-    }
-  }, [isAuthenticated, serverItineraries]);
-
-  useEffect(() => {
     if (shouldMigrate && !hasMigrated && !isLoading) {
       const localData = getAllItineraries();
-      if (localData.length > 0 && serverItineraries.length === 0) {
+      if (localData.length > 0 && itineraries.length === 0) {
         migrateLocalToServer.mutate();
         setHasMigrated(true);
       }
     }
-  }, [shouldMigrate, hasMigrated, isLoading, serverItineraries.length]);
+  }, [shouldMigrate, hasMigrated, isLoading, itineraries.length]);
 
   const refreshItineraries = async () => {
     if (isAuthenticated) {
       await refetch();
-    } else {
-      setItineraries(getAllItineraries());
     }
     if (selectedItinerary) {
-      const updated = isAuthenticated
-        ? serverItineraries.find((it) => it.id === selectedItinerary.id)
-        : getItinerary(selectedItinerary.id);
+      const updated = itineraries.find((it) => it.id === selectedItinerary.id);
       if (updated) setSelectedItinerary(updated);
     }
   };

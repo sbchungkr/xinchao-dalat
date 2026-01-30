@@ -212,3 +212,43 @@ z.object({
 - 서버 fetch 성공 후에만 localStorage 마이그레이션 실행
 - 서버에 데이터가 있으면 localStorage 무시하고 삭제
 - 비인증 사용자는 localStorage 사용 (폴백)
+
+## 일정표 서버 동기화 (2026-01-30 구현)
+
+### 문제
+기존 일정표가 localStorage에 저장되어 있어서 모든 사용자가 같은 브라우저에서 동일한 일정표를 보는 문제가 있었음.
+
+### 해결책
+사용자별 일정표를 서버 데이터베이스에 저장하도록 변경.
+
+### 데이터베이스 테이블
+- **user_itineraries**: 사용자별 일정표 저장 (id, user_id, name, template_id, nights, days, start_date, end_date, days_data, created_at, updated_at)
+- days_data: JSONB 타입, ItineraryDay[] 형식
+
+### API 엔드포인트
+- `GET /api/itineraries` - 사용자 일정표 목록 조회
+- `GET /api/itineraries/:id` - 특정 일정표 상세 조회
+- `POST /api/itineraries` - 일정표 생성
+- `PUT /api/itineraries/:id` - 일정표 수정
+- `DELETE /api/itineraries/:id` - 일정표 삭제
+- `POST /api/itineraries/bulk-sync` - localStorage 데이터 일괄 마이그레이션
+
+### useItineraries 훅 (`client/src/hooks/use-itineraries.ts`)
+React Query 기반 훅으로 모든 일정표 관련 기능 제공:
+- `itineraries`: 일정표 배열
+- `getItinerary(id)`: 특정 일정표 조회
+- `saveItinerary(itinerary)`: 일정표 저장
+- `createItinerary(startDate, endDate, templates, name)`: 일정표 생성
+- `removeItinerary(id)`: 일정표 삭제
+- `migrateLocalToServer`: localStorage → 서버 마이그레이션
+
+### 마이그레이션 전략
+- 로그인 사용자: 첫 로그인 시 localStorage 데이터를 서버로 자동 마이그레이션
+- 비로그인 사용자: localStorage 사용 (기존 방식 유지)
+- 서버에 데이터가 있으면 localStorage 데이터 무시
+
+### 수정된 파일
+- `shared/schema.ts` - userItineraries 테이블 추가
+- `server/routes.ts` - 일정표 API 엔드포인트 추가
+- `client/src/hooks/use-itineraries.ts` - 신규 생성
+- `client/src/pages/itinerary.tsx` - 서버 API 사용하도록 수정
