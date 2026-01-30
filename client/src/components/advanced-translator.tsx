@@ -233,12 +233,12 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
                 size="icon"
                 onClick={handleSpeak}
                 disabled={isPlaying}
-                className="shrink-0 rounded-full"
+                className="shrink-0 h-8 w-8"
               >
                 {isPlaying ? (
-                  <Loader2 className="w-7 h-7 animate-spin" />
+                  <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
-                  <Volume2 className="w-7 h-7" />
+                  <Volume2 className="w-4 h-4" />
                 )}
               </Button>
             </div>
