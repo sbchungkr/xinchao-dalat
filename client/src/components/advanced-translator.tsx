@@ -21,12 +21,24 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
   const { toast } = useToast();
   const [inputText, setInputText] = useState("");
   const [translatedText, setTranslatedText] = useState("");
-  const [myGender, setMyGender] = useState<string>("male");
-  const [targetRelation, setTargetRelation] = useState<string>("friend");
+  const [myGender, setMyGender] = useState<string>(() => {
+    return localStorage.getItem("translator-my-gender") || "male";
+  });
+  const [targetRelation, setTargetRelation] = useState<string>(() => {
+    return localStorage.getItem("translator-target-relation") || "friend";
+  });
   const [isTranslating, setIsTranslating] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioUrlRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    localStorage.setItem("translator-my-gender", myGender);
+  }, [myGender]);
+
+  useEffect(() => {
+    localStorage.setItem("translator-target-relation", targetRelation);
+  }, [targetRelation]);
 
   useEffect(() => {
     return () => {
@@ -208,30 +220,30 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
       </Button>
 
       {translatedText && (
-        <Card className="p-4 bg-primary/5 -mt-2">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex-1">
-              <Label className="text-xs text-muted-foreground mb-1 block">베트남어 번역</Label>
-              <p className="text-lg font-medium" data-testid="text-translated">
+        <div className="space-y-2 -mt-2">
+          <Label className="text-sm font-medium">베트남어 번역</Label>
+          <Card className="p-4 bg-primary/5">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-lg font-medium flex-1" data-testid="text-translated">
                 {translatedText}
               </p>
+              <Button
+                data-testid="button-speak"
+                variant="ghost"
+                size="icon"
+                onClick={handleSpeak}
+                disabled={isPlaying}
+                className="shrink-0 rounded-full"
+              >
+                {isPlaying ? (
+                  <Loader2 className="w-7 h-7 animate-spin" />
+                ) : (
+                  <Volume2 className="w-7 h-7" />
+                )}
+              </Button>
             </div>
-            <Button
-              data-testid="button-speak"
-              variant="ghost"
-              size="icon"
-              onClick={handleSpeak}
-              disabled={isPlaying}
-              className="shrink-0 rounded-full"
-            >
-              {isPlaying ? (
-                <Loader2 className="w-7 h-7 animate-spin" />
-              ) : (
-                <Volume2 className="w-7 h-7" />
-              )}
-            </Button>
-          </div>
-        </Card>
+          </Card>
+        </div>
       )}
     </div>
   );
