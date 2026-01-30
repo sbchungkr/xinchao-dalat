@@ -588,7 +588,10 @@ const PlaceDetailView = memo(function PlaceDetailView({
 
   const categoryInfo = currentCategoryForDetail(place.category);
   const subcategoryName = categoryInfo?.subcategories?.find((s: any) => s.id === place.subcategory)?.name || place.subcategory;
-  const activeAlerts = place.alerts?.filter(a => a.isActive) || [];
+  const activeAlerts = (place.alerts?.filter(a => a.isActive) || []).sort((a, b) => {
+    const order: Record<string, number> = { notice: 0, event: 1, discount: 2, coupon: 3 };
+    return (order[a.type] ?? 4) - (order[b.type] ?? 4);
+  });
 
   const getAlertTypeStyle = (type: string) => {
     switch (type) {
