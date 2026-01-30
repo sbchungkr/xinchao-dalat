@@ -53,7 +53,7 @@ export function DashboardCard({
               decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
-            <div className="absolute top-2 left-2 right-2 flex items-center gap-1.5">
+            <div className="absolute top-2 left-2 right-2 flex items-start gap-1.5">
               <div 
                 className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 bg-white/20 backdrop-blur-sm"
               >
@@ -117,7 +117,7 @@ export function DashboardCard({
         
         <div className="px-3 py-2 mt-auto">
           {badge ? (
-            <span className="inline-block text-xs px-2 py-0.5 rounded-md font-medium text-white"
+            <span className="inline-block text-xs px-2 py-0 rounded-md font-medium text-white"
               style={{ backgroundColor: primaryColor }}
             >
               {badge}
