@@ -719,7 +719,8 @@ const PlaceDetailView = memo(function PlaceDetailView({
                       const isExpanded = expandedAlerts.includes(alert.id);
                       const hasExpandableContent = alert.message && alert.message.length > 30;
                       const hasDetails = alert.details || alert.linkUrl;
-                      const canExpand = hasExpandableContent || hasDetails;
+                      const hasDiscountCard = (alert.type === 'discount' || alert.type === 'coupon') && alert.discountRate;
+                      const canExpand = hasExpandableContent || hasDetails || hasDiscountCard;
                       
                       return (
                         <div key={alert.id} className={`${style.bg} rounded-xl overflow-hidden`}>
