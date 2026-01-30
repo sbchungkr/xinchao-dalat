@@ -186,16 +186,13 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
           className="min-h-[70px] resize-none border-0 bg-muted/50"
           maxLength={500}
         />
-        <div className="text-xs text-muted-foreground text-right">
-          {inputText.length}/500
-        </div>
       </div>
 
       <Button
         data-testid="button-translate"
         onClick={handleTranslate}
         disabled={isTranslating || !inputText.trim()}
-        className="w-full border-0"
+        className="w-full border-0 -mt-2"
       >
         {isTranslating ? (
           <>
