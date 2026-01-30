@@ -779,7 +779,7 @@ export default function Premium() {
                         const catPosts = [...catData.pinned, ...catData.recent].slice(0, 5);
                         
                         return (
-                          <Card key={catId} className="p-2.5">
+                          <Card key={catId} className="pl-0 pr-2.5 py-2.5">
                             <div className="flex items-center justify-between mb-2">
                               <div className="flex items-center gap-2">
                                 <CatIcon className="w-4 h-4" style={{ color: primaryColor }} />
@@ -862,7 +862,7 @@ export default function Premium() {
                 
                 return (
                   <>
-                  <Card className="p-2.5">
+                  <Card className="pl-0 pr-2.5 py-2.5">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <CategoryIcon className="w-4 h-4" style={{ color: primaryColor }} />
