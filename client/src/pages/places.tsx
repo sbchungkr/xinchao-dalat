@@ -1859,7 +1859,7 @@ export default function Places() {
               }}
               data-testid="tab-korean-business"
             >
-              <img src={FLAG_KOREAN} alt="한국" className="w-6 h-4 object-cover rounded-sm" />
+              <img src={FLAG_KOREAN} alt="한국" className="w-7 h-5 object-cover rounded-sm" />
               한인업소
             </button>
             <button
@@ -1877,7 +1877,7 @@ export default function Places() {
               }}
               data-testid="tab-vietnamese-business"
             >
-              <img src={FLAG_VIETNAM} alt="베트남" className="w-6 h-4 object-cover rounded-sm" />
+              <img src={FLAG_VIETNAM} alt="베트남" className="w-7 h-5 object-cover rounded-sm" />
               베트남업소
             </button>
           </div>
