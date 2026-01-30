@@ -566,10 +566,10 @@ export default function Currency() {
                     </defs>
                     <XAxis 
                       dataKey="displayDate" 
-                      tick={{ fontSize: 10, fill: '#666' }}
-                      tickLine={{ stroke: '#666' }}
-                      axisLine={{ stroke: '#666' }}
-                      interval={kimGiaChartRange === 'week' ? 0 : 'preserveStartEnd'}
+                      tick={{ fontSize: 10, fill: '#999' }}
+                      tickLine={false}
+                      axisLine={{ stroke: '#E0E0E0' }}
+                      interval="preserveStartEnd"
                     />
                     <YAxis 
                       domain={[0, 220]}
@@ -600,7 +600,7 @@ export default function Currency() {
                       stroke="#3B82F6" 
                       fillOpacity={1}
                       fill="url(#usdGradient)"
-                      dot={kimGiaChartRange === 'week' ? { r: 3, fill: '#3B82F6' } : false}
+                      activeDot={{ r: 4, fill: '#3B82F6' }}
                     />
                     <Area 
                       type="monotone" 
@@ -608,7 +608,7 @@ export default function Currency() {
                       stroke="#EF4444" 
                       fillOpacity={1}
                       fill="url(#krwGradient)"
-                      dot={kimGiaChartRange === 'week' ? { r: 3, fill: '#EF4444' } : false}
+                      activeDot={{ r: 4, fill: '#EF4444' }}
                     />
                   </AreaChart>
                 </ResponsiveContainer>

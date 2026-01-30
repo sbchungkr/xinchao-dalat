@@ -1360,22 +1360,22 @@ ${relationContext}
     try {
       const range = (req.query.range as string) || "week";
       
-      // Calculate date range: day=1일, week=7일, month=30일
+      // Calculate date range - same as USD-KRW chart
       const endDate = new Date();
       let startDate = new Date();
       
       switch (range) {
         case "day":
-          startDate.setDate(startDate.getDate() - 1); // 1일 전
+          startDate.setDate(endDate.getDate() - 7); // Last 7 days for daily view
           break;
         case "week":
-          startDate.setDate(startDate.getDate() - 7); // 7일 전
+          startDate.setDate(endDate.getDate() - 30); // Last 30 days for weekly view (4 weeks)
           break;
         case "month":
-          startDate.setDate(startDate.getDate() - 30); // 30일 전
+          startDate.setMonth(endDate.getMonth() - 6); // Last 6 months for monthly view
           break;
         default:
-          startDate.setDate(startDate.getDate() - 7);
+          startDate.setDate(endDate.getDate() - 30);
       }
       
       const history = await db
@@ -1391,25 +1391,69 @@ ${relationContext}
         return recordDate >= startDate && recordDate <= endDate;
       });
       
-      // Group by date and take the latest entry for each day
-      const dailyMap = new Map<string, typeof filteredHistory[0]>();
-      filteredHistory.forEach((h) => {
-        const dateKey = h.recordedAt?.toISOString().split('T')[0] || '';
-        // Always take the latest entry (since data is ordered by recordedAt asc, later entries overwrite)
-        dailyMap.set(dateKey, h);
-      });
-      
-      // Transform data for chart - one entry per day
-      const chartData = Array.from(dailyMap.values()).map((h) => ({
-        date: h.recordedAt?.toISOString().split('T')[0] || '',
-        usdToVnd: h.usdToVnd,
-        krwToVnd: h.krwToVnd,
-        displayDate: h.recordedAt 
-          ? `${h.recordedAt.getMonth() + 1}/${h.recordedAt.getDate()}`
-          : ''
-      }));
-      
-      res.json({ chartData, range });
+      // Group data based on range type
+      if (range === "week") {
+        // For weekly view: group by week (every 7 days)
+        const weeklyMap = new Map<string, typeof filteredHistory[0]>();
+        filteredHistory.forEach((h) => {
+          if (!h.recordedAt) return;
+          const recordDate = new Date(h.recordedAt);
+          // Get week number as key
+          const weekStart = new Date(recordDate);
+          weekStart.setDate(recordDate.getDate() - recordDate.getDay());
+          const weekKey = weekStart.toISOString().split('T')[0];
+          weeklyMap.set(weekKey, h);
+        });
+        
+        const chartData = Array.from(weeklyMap.values()).map((h) => ({
+          date: h.recordedAt?.toISOString().split('T')[0] || '',
+          usdToVnd: h.usdToVnd,
+          krwToVnd: h.krwToVnd,
+          displayDate: h.recordedAt 
+            ? `${h.recordedAt.getMonth() + 1}/${h.recordedAt.getDate()}`
+            : ''
+        }));
+        
+        return res.json({ chartData, range });
+      } else if (range === "month") {
+        // For monthly view: group by month
+        const monthlyMap = new Map<string, typeof filteredHistory[0]>();
+        filteredHistory.forEach((h) => {
+          if (!h.recordedAt) return;
+          const recordDate = new Date(h.recordedAt);
+          const monthKey = `${recordDate.getFullYear()}-${String(recordDate.getMonth() + 1).padStart(2, '0')}`;
+          monthlyMap.set(monthKey, h);
+        });
+        
+        const chartData = Array.from(monthlyMap.values()).map((h) => ({
+          date: h.recordedAt?.toISOString().split('T')[0] || '',
+          usdToVnd: h.usdToVnd,
+          krwToVnd: h.krwToVnd,
+          displayDate: h.recordedAt 
+            ? `${h.recordedAt.getMonth() + 1}월`
+            : ''
+        }));
+        
+        return res.json({ chartData, range });
+      } else {
+        // For daily view: one entry per day
+        const dailyMap = new Map<string, typeof filteredHistory[0]>();
+        filteredHistory.forEach((h) => {
+          const dateKey = h.recordedAt?.toISOString().split('T')[0] || '';
+          dailyMap.set(dateKey, h);
+        });
+        
+        const chartData = Array.from(dailyMap.values()).map((h) => ({
+          date: h.recordedAt?.toISOString().split('T')[0] || '',
+          usdToVnd: h.usdToVnd,
+          krwToVnd: h.krwToVnd,
+          displayDate: h.recordedAt 
+            ? `${h.recordedAt.getMonth() + 1}/${h.recordedAt.getDate()}`
+            : ''
+        }));
+        
+        return res.json({ chartData, range });
+      }
     } catch (error) {
       console.error("Kim Gia history error:", error);
       res.status(500).json({ error: "Failed to fetch Kim Gia history" });
