@@ -454,7 +454,7 @@ export default function Premium() {
                     href={notice.originalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block px-4 py-1.5 hover:bg-muted/50 transition-colors"
+                    className="block pl-0 pr-4 py-1.5 hover:bg-muted/50 transition-colors"
                     data-testid={`embassy-notice-${notice.id}`}
                   >
                     <div className="flex-1 min-w-0">
