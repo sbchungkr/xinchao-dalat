@@ -232,17 +232,19 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                     </>
                   )}
 
-                  <button
-                    onClick={() => handleMenuItemClick('/my-reservations')}
-                    className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors"
-                    data-testid="button-menu-my-reservations"
-                  >
-                    <div className="flex items-center gap-3">
-                      <CalendarCheck className="w-5 h-5 text-muted-foreground" />
-                      <span className="font-medium">내 예약</span>
-                    </div>
-                    <ChevronRight className="w-5 h-5 text-muted-foreground" />
-                  </button>
+                  {user?.role !== 'business' && (
+                    <button
+                      onClick={() => handleMenuItemClick('/my-reservations')}
+                      className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors"
+                      data-testid="button-menu-my-reservations"
+                    >
+                      <div className="flex items-center gap-3">
+                        <CalendarCheck className="w-5 h-5 text-muted-foreground" />
+                        <span className="font-medium">내 예약</span>
+                      </div>
+                      <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                    </button>
+                  )}
 
                   <button
                     onClick={() => handleMenuItemClick('/business-inquiry')}
