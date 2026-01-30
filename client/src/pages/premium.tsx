@@ -798,7 +798,7 @@ export default function Premium() {
                               {catPosts.map((post) => (
                                 <div 
                                   key={post.id}
-                                  className="flex items-center gap-2 py-1.5 hover-elevate cursor-pointer rounded px-1"
+                                  className="flex items-center gap-2 py-1.5 hover-elevate cursor-pointer rounded pl-0 pr-1"
                                   data-testid={`link-community-post-${post.id}`}
                                   onClick={() => navigate(`/community/${post.category}/${post.postNumber}`)}
                                 >
@@ -916,7 +916,7 @@ export default function Premium() {
                       {listPosts.map((post) => (
                         <div 
                           key={post.id}
-                          className="flex items-center gap-2 py-1.5 hover-elevate cursor-pointer rounded px-1"
+                          className="flex items-center gap-2 py-1.5 hover-elevate cursor-pointer rounded pl-0 pr-1"
                           data-testid={`link-community-post-${post.id}`}
                           onClick={() => navigate(`/community/${post.category}/${post.postNumber}`)}
                         >
