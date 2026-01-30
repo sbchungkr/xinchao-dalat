@@ -4,6 +4,7 @@ import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import itineraryCardImage from "@assets/itinerary-card-thumb.jpg";
 import communicationCardImage from "@assets/comm-card-v3.jpg";
+import translatorCardImage from "@assets/translator-card-compressed.jpg";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -1422,6 +1423,8 @@ export default function MyList() {
                       imageUrl = itineraryCardImage;
                     } else if (item.type === 'premium' && item.id === 'communication-cards') {
                       imageUrl = communicationCardImage;
+                    } else if (item.type === 'premium' && item.id === 'advanced-translator') {
+                      imageUrl = translatorCardImage;
                     } else if (item.type === 'exchange' && EXCHANGE_IMAGES[item.id]) {
                       imageUrl = EXCHANGE_IMAGES[item.id];
                     } else if (item.type === 'emergency') {
@@ -1473,6 +1476,8 @@ export default function MyList() {
                           setLocation('/itinerary');
                         } else if (item.id === 'communication-cards') {
                           setLocation('/communication-cards');
+                        } else if (item.id === 'advanced-translator') {
+                          setLocation('/premium?translator=open');
                         } else {
                           setLocation(`/premium?category=${item.id}`);
                         }

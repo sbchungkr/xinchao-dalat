@@ -351,7 +351,20 @@ export default function Premium() {
   useEffect(() => {
     const params = new URLSearchParams(searchString);
     const categoryId = params.get("category");
-    if (categoryId) {
+    const translatorOpen = params.get("translator");
+    
+    if (translatorOpen === "open") {
+      setExpandedTranslator(true);
+      setTimeout(() => {
+        const element = document.getElementById("card-advanced-translator") || document.querySelector('[data-testid="card-advanced-translator"]');
+        if (element) {
+          const headerOffset = 120;
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+          window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+        }
+      }, 100);
+    } else if (categoryId) {
       setExpandedCategories([categoryId]);
       setTimeout(() => {
         const element = document.getElementById(`category-${categoryId}`);
