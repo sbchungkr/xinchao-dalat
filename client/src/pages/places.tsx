@@ -1659,6 +1659,16 @@ export default function Places() {
   };
 
   const getFilteredPlaces = () => {
+    // If discount/event filter is active but no category selected, show all places with discounts/events
+    if (showDiscountEventOnly && !expandedCategory) {
+      return places.filter((p: Place) => {
+        const activeAlerts = p.alerts?.filter((a: PlaceAlert) => a.isActive) || [];
+        return activeAlerts.some((a: PlaceAlert) => 
+          a.type === 'discount' || a.type === 'event' || a.type === 'coupon'
+        );
+      });
+    }
+    
     if (!expandedCategory) return [];
     
     const category = getCurrentCategory();
@@ -1859,38 +1869,38 @@ export default function Places() {
             <Button
               onClick={toggleNearbyMode}
               variant="outline"
-              className="flex-1 py-3 h-auto text-base font-semibold border-0"
+              className="flex-1 py-3 h-auto text-sm font-semibold border-0"
               disabled={locationLoading}
               data-testid="button-nearby-mode"
             >
               {locationLoading ? (
                 <>
-                  <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                  <Loader2 className="w-4 h-4 mr-1 animate-spin text-blue-500" />
                   위치 확인 중...
                 </>
               ) : (
                 <>
-                  <Navigation className="w-5 h-5 mr-2" />
-                  내 주변 업소보기
+                  <Navigation className="w-4 h-4 mr-1 text-blue-500" />
+                  내 주변업소
                 </>
               )}
             </Button>
             <Button
               onClick={() => setShowDiscountEventOnly(!showDiscountEventOnly)}
               variant="outline"
-              className={`flex-1 py-3 h-auto text-base font-semibold border-0 ${showDiscountEventOnly ? 'bg-purple-500 text-white hover:bg-purple-600' : ''}`}
+              className={`flex-1 py-3 h-auto text-sm font-semibold border-0 ${showDiscountEventOnly ? 'bg-purple-500 text-white hover:bg-purple-600' : ''}`}
               data-testid="button-discount-event"
             >
-              <Gift className="w-5 h-5 mr-2" />
-              할인/이벤트
+              <Gift className={`w-4 h-4 mr-1 ${showDiscountEventOnly ? 'text-white' : 'text-purple-500'}`} />
+              할인/이벤트샵
             </Button>
             <Button
               onClick={() => setShowSearchModal(true)}
               variant="outline"
-              className="flex-1 py-3 h-auto text-base font-semibold border-0"
+              className="flex-1 py-3 h-auto text-sm font-semibold border-0"
               data-testid="button-search-modal"
             >
-              <Search className="w-5 h-5 mr-2" />
+              <Search className="w-4 h-4 mr-1 text-green-500" />
               상세검색
             </Button>
           </div>
@@ -1917,9 +1927,20 @@ export default function Places() {
           <div className="mb-4">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
+                <button
+                  onClick={() => {
+                    setNearbyMode(false);
+                    setUserLocation(null);
+                  }}
+                  className="flex items-center gap-1 text-sm text-[#666666] dark:text-[#94A3B8] hover:text-[#1A1A1A] dark:hover:text-white"
+                  data-testid="button-back-from-nearby"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  돌아가기
+                </button>
                 <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
                   <Navigation className="w-5 h-5" style={{ color: primaryColor }} />
-                  내 주변 업소 ({filteredNearbyBusinesses.length}곳)
+                  {expandedCategory ? `${getCurrentCategory()?.name || ''} 주변업소` : '내 주변업소'} ({filteredNearbyBusinesses.length}곳)
                 </h2>
                 <button
                   onClick={() => setShowOpenOnly(!showOpenOnly)}
@@ -1941,42 +1962,83 @@ export default function Places() {
                 <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
               </div>
             ) : filteredNearbyBusinesses.length > 0 ? (
-              <div className="space-y-6">
-                {/* Group businesses by category */}
-                {(() => {
-                  // Group by category (already transformed from categoryId)
-                  const grouped = filteredNearbyBusinesses.reduce((acc: Record<string, any[]>, business: any) => {
-                    const catId = business.category || "other";
-                    if (!acc[catId]) acc[catId] = [];
-                    acc[catId].push(business);
-                    return acc;
-                  }, {} as Record<string, any[]>);
-                  
-                  // Get category name from categories
-                  const getCategoryName = (catId: string) => {
-                    const cat = categoriesData?.flat?.find(c => c.id === catId || c.id === `vn-${catId}`);
-                    return cat?.name || catId;
-                  };
-                  
-                  return Object.entries(grouped).map(([catId, businesses]) => (
-                    <div key={catId}>
-                      <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
-                        {(() => {
-                          const IconComponent = CATEGORY_ICONS[categories.find(c => c.id === catId)?.icon || "Building"] || Building2;
-                          return <IconComponent className="w-4 h-4" style={{ color: primaryColor }} />;
-                        })()}
-                        {getCategoryName(catId)}
-                        <span className="text-sm font-normal text-[#94A3B8]">({(businesses as any[]).length})</span>
-                      </h3>
-                      <div className="space-y-3">
+              <div className="space-y-3">
+                {/* If category is selected, show flat list. Otherwise group by category */}
+                {expandedCategory ? (
+                  // Flat list for selected category
+                  filteredNearbyBusinesses.map((business: any) => (
+                    <div
+                      key={business.id}
+                      className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
+                      onClick={() => setSelectedPlace(business as Place)}
+                      data-testid={`nearby-business-${business.id}`}
+                    >
+                      <div className="flex gap-3">
+                        <div className="relative flex-shrink-0">
+                          {business.mainImage ? (
+                            <OptimizedImage
+                              src={business.mainImage}
+                              alt={business.name}
+                              className="w-20 h-20 rounded-lg object-cover"
+                            />
+                          ) : (
+                            <div className="w-20 h-20 rounded-lg bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                              <Building2 className="w-8 h-8 text-gray-400" />
+                            </div>
+                          )}
+                          <img 
+                            src={business.businessOrigin === "korean" ? FLAG_KOREAN : FLAG_VIETNAM}
+                            alt={business.businessOrigin === "korean" ? "한국" : "베트남"}
+                            className="absolute bottom-1 right-1 w-6 h-4 object-cover rounded-sm shadow-md border border-white dark:border-gray-700"
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">
+                            {business.name}
+                          </h3>
+                          <p className="text-sm text-[#666666] dark:text-[#94A3B8] flex items-center gap-1 mt-1">
+                            <MapPin className="w-3.5 h-3.5" />
+                            {business.distance}m
+                          </p>
+                          {business.address && (
+                            <p className="text-xs text-[#94A3B8] dark:text-[#666666] truncate mt-1">
+                              {business.address}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  // Group by category when no category selected
+                  (() => {
+                    const grouped = filteredNearbyBusinesses.reduce((acc: Record<string, any[]>, business: any) => {
+                      const catId = business.category || "other";
+                      if (!acc[catId]) acc[catId] = [];
+                      acc[catId].push(business);
+                      return acc;
+                    }, {} as Record<string, any[]>);
+                    
+                    const getCategoryName = (catId: string) => {
+                      const cat = categoriesData?.flat?.find(c => c.id === catId || c.id === `vn-${catId}`);
+                      return cat?.name || catId;
+                    };
+                    
+                    return Object.entries(grouped).map(([catId, businesses]) => (
+                      <div key={catId} className="space-y-3">
+                        <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
+                          {(() => {
+                            const IconComponent = CATEGORY_ICONS[categories.find(c => c.id === catId)?.icon || "Building"] || Building2;
+                            return <IconComponent className="w-4 h-4" style={{ color: primaryColor }} />;
+                          })()}
+                          {getCategoryName(catId)}
+                          <span className="text-sm font-normal text-[#94A3B8]">({(businesses as any[]).length})</span>
+                        </h3>
                         {(businesses as any[]).map((business: any) => (
                           <div
                             key={business.id}
                             className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
-                            onClick={() => {
-                              // Use the already transformed Place data directly
-                              setSelectedPlace(business as Place);
-                            }}
+                            onClick={() => setSelectedPlace(business as Place)}
                             data-testid={`nearby-business-${business.id}`}
                           >
                             <div className="flex gap-3">
@@ -2016,9 +2078,9 @@ export default function Places() {
                           </div>
                         ))}
                       </div>
-                    </div>
-                  ));
-                })()}
+                    ));
+                  })()
+                )}
               </div>
             ) : (
               <div className="text-center py-12">
