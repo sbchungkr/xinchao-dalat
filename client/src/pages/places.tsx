@@ -1923,7 +1923,7 @@ export default function Places() {
             >
               <span className="flex items-center gap-0.5">
                 <Search className="w-3.5 h-3.5 text-green-500" />
-                <span>상세검색</span>
+                <span>업소 상세검색</span>
               </span>
             </Button>
           </div>
