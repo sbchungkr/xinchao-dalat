@@ -485,46 +485,68 @@ const DiscountCard = ({ placeName, discountRate }: { placeName: string; discount
       onContextMenu={(e) => e.preventDefault()}
     >
       <div 
-        className="relative overflow-hidden rounded-2xl p-5 shadow-lg"
+        className="relative overflow-hidden rounded-2xl shadow-lg flex"
         style={{
-          background: 'linear-gradient(135deg, #FF6B6B 0%, #FF8E53 50%, #FFA07A 100%)',
-          minHeight: '180px',
+          background: 'linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 50%, #FFE4E1 100%)',
+          minHeight: '160px',
         }}
       >
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-4 left-4 w-20 h-20 rounded-full border-4 border-white/30" />
-          <div className="absolute bottom-4 right-4 w-32 h-32 rounded-full border-4 border-white/20" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full border-2 border-white/10" />
-        </div>
-        
-        <div className="relative z-10 flex flex-col h-full justify-between" style={{ minHeight: '150px' }}>
-          <div className="text-center">
-            <p className="text-white/90 text-sm font-medium tracking-wide">신짜오다낭 회원 할인</p>
-            <h3 className="text-white text-lg font-bold mt-1 px-2 truncate">{placeName}</h3>
-          </div>
-          
-          <div className="text-center my-4">
-            <div className="inline-block bg-white/20 backdrop-blur-sm rounded-xl px-6 py-3">
-              <span className="text-white text-4xl font-black tracking-tight">{discountRate}</span>
-              <span className="text-white text-2xl font-bold ml-1">OFF</span>
-            </div>
-          </div>
-          
-          <div className="flex items-end justify-between">
-            <p className="text-white/80 text-xs">사장님 감사합니다~</p>
-            <div className="flex items-center gap-1 bg-white/20 backdrop-blur-sm rounded-lg px-2 py-1">
-              <span className="text-white text-[10px] font-bold">XinChào</span>
-              <span className="text-white/80 text-[10px]">다낭</span>
-            </div>
-          </div>
-        </div>
-        
+        {/* 왼쪽 보라색 탭 - 쿠폰 톱니 효과 */}
         <div 
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.03) 10px, rgba(255,255,255,0.03) 20px)',
+          className="relative flex items-center justify-center shrink-0"
+          style={{ 
+            width: '50px',
+            background: '#6B46C1',
           }}
-        />
+        >
+          {/* 톱니바퀴 효과 (오른쪽 가장자리) */}
+          <div className="absolute right-0 top-0 bottom-0 flex flex-col justify-around">
+            {[...Array(8)].map((_, i) => (
+              <div 
+                key={i} 
+                className="w-3 h-3 rounded-full"
+                style={{ 
+                  background: 'linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 50%, #FFE4E1 100%)',
+                  marginRight: '-6px',
+                }}
+              />
+            ))}
+          </div>
+          {/* 세로 텍스트 */}
+          <span 
+            className="text-white text-sm font-bold tracking-widest"
+            style={{ 
+              writingMode: 'vertical-rl',
+              textOrientation: 'mixed',
+              transform: 'rotate(180deg)',
+            }}
+          >
+            DISCOUNT
+          </span>
+        </div>
+        
+        {/* 오른쪽 흰색 카드 영역 */}
+        <div className="flex-1 bg-white dark:bg-[#2A2C2E] m-2 ml-4 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <p className="text-[#666666] dark:text-[#BBBBBB] text-xs font-medium">신짜오다낭 회원 할인</p>
+            <h3 className="text-[#1A1A1A] dark:text-[#ECEDEE] text-base font-bold mt-1 truncate">{placeName}</h3>
+          </div>
+          
+          <div className="my-2">
+            <div className="flex items-baseline gap-1">
+              <span className="text-[#6B46C1] text-3xl font-black">{discountRate}</span>
+              <span className="text-[#6B46C1] text-lg font-bold">OFF</span>
+            </div>
+          </div>
+          
+          <div className="flex items-center justify-between">
+            <p className="text-[#999999] text-[10px]">사장님 감사합니다~</p>
+            <div className="flex items-center gap-1 bg-[#6B46C1]/10 rounded-full px-2 py-0.5">
+              <span className="text-[#6B46C1] text-[10px] font-bold">XinChào</span>
+              <span className="text-[#6B46C1]/70 text-[10px]">다낭</span>
+            </div>
+          </div>
+        </div>
       </div>
       <p className="text-center text-[10px] text-gray-400 dark:text-gray-500 mt-2">
         * 결제 전 화면을 보여주세요 (캡처 불가)
