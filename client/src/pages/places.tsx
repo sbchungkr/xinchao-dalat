@@ -591,18 +591,17 @@ const PlaceDetailView = memo(function PlaceDetailView({
   const activeAlerts = place.alerts?.filter(a => a.isActive) || [];
 
   const getAlertTypeStyle = (type: string) => {
-    const baseStyle = { bg: "bg-violet-100 dark:bg-violet-900/30", text: "text-violet-700 dark:text-violet-300" };
     switch (type) {
       case "notice":
-        return { ...baseStyle, label: "공지" };
+        return { bg: "bg-blue-100 dark:bg-blue-900/30", text: "text-blue-700 dark:text-blue-300", label: "공지" };
       case "event":
-        return { ...baseStyle, label: "이벤트" };
+        return { bg: "bg-purple-100 dark:bg-purple-900/30", text: "text-purple-700 dark:text-purple-300", label: "이벤트" };
       case "discount":
-        return { ...baseStyle, label: "할인" };
+        return { bg: "bg-red-100 dark:bg-red-900/30", text: "text-red-700 dark:text-red-300", label: "할인" };
       case "coupon":
-        return { ...baseStyle, label: "쿠폰" };
+        return { bg: "bg-green-100 dark:bg-green-900/30", text: "text-green-700 dark:text-green-300", label: "쿠폰" };
       default:
-        return { ...baseStyle, label: "알림" };
+        return { bg: "bg-gray-100 dark:bg-gray-800", text: "text-gray-700 dark:text-gray-300", label: "알림" };
     }
   };
 
@@ -1065,6 +1064,7 @@ export default function Places() {
   const [locationLoading, setLocationLoading] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
   const [showOpenOnly, setShowOpenOnly] = useState(true);
+  const [showDiscountEventOnly, setShowDiscountEventOnly] = useState(false);
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<Place[]>([]);
@@ -1209,20 +1209,46 @@ export default function Places() {
     enabled: nearbyMode && !!userLocation,
   });
 
-  // Filter nearby businesses by open status
+  // Filter nearby businesses by subcategory, open status, and discount/event
   const filteredNearbyBusinesses = useMemo(() => {
     if (!nearbyData?.businesses) return [];
-    if (!showOpenOnly) return nearbyData.businesses;
     
-    return nearbyData.businesses.filter((business: any) => {
-      if (!business.businessHours) return false;
-      const hours = typeof business.businessHours === 'string' 
-        ? JSON.parse(business.businessHours) 
-        : business.businessHours;
-      const status = getBusinessStatus(hours);
-      return status.status === 'open';
-    });
-  }, [nearbyData?.businesses, showOpenOnly]);
+    let filtered = nearbyData.businesses;
+    
+    // Filter by current subcategory if selected
+    if (selectedSubcategory !== "전체") {
+      filtered = filtered.filter((business: any) => business.subcategory === selectedSubcategory);
+    }
+    
+    // Filter by current category if in a category view
+    if (expandedCategory) {
+      filtered = filtered.filter((business: any) => business.category === expandedCategory);
+    }
+    
+    // Filter by open status
+    if (showOpenOnly) {
+      filtered = filtered.filter((business: any) => {
+        if (!business.businessHours) return false;
+        const hours = typeof business.businessHours === 'string' 
+          ? JSON.parse(business.businessHours) 
+          : business.businessHours;
+        const status = getBusinessStatus(hours);
+        return status.status === 'open';
+      });
+    }
+    
+    // Filter by discount/event
+    if (showDiscountEventOnly) {
+      filtered = filtered.filter((business: any) => {
+        const activeAlerts = business.alerts?.filter((a: any) => a.isActive) || [];
+        return activeAlerts.some((a: any) => 
+          a.type === 'discount' || a.type === 'event' || a.type === 'coupon'
+        );
+      });
+    }
+    
+    return filtered;
+  }, [nearbyData?.businesses, showOpenOnly, showDiscountEventOnly, selectedSubcategory, expandedCategory]);
 
   // Request user location
   const requestLocation = () => {
@@ -1638,14 +1664,27 @@ export default function Places() {
     const category = getCurrentCategory();
     if (!category) return [];
 
+    let filtered: Place[];
     if (selectedSubcategory === "전체") {
-      return places.filter(p => p.category === expandedCategory);
+      filtered = places.filter(p => p.category === expandedCategory);
+    } else {
+      filtered = places.filter(p => 
+        p.category === expandedCategory && 
+        p.subcategory === selectedSubcategory
+      );
     }
     
-    return places.filter(p => 
-      p.category === expandedCategory && 
-      p.subcategory === selectedSubcategory
-    );
+    // Filter by discount/event
+    if (showDiscountEventOnly) {
+      filtered = filtered.filter((p: Place) => {
+        const activeAlerts = p.alerts?.filter((a: PlaceAlert) => a.isActive) || [];
+        return activeAlerts.some((a: PlaceAlert) => 
+          a.type === 'discount' || a.type === 'event' || a.type === 'coupon'
+        );
+      });
+    }
+    
+    return filtered;
   };
 
 
@@ -1658,18 +1697,17 @@ export default function Places() {
   };
 
   const getAlertTypeStyle = (type: string) => {
-    const baseStyle = { bg: "bg-violet-100 dark:bg-violet-900/30", text: "text-violet-700 dark:text-violet-300" };
     switch (type) {
       case "notice":
-        return { ...baseStyle, label: "공지" };
+        return { bg: "bg-blue-100 dark:bg-blue-900/30", text: "text-blue-700 dark:text-blue-300", label: "공지" };
       case "event":
-        return { ...baseStyle, label: "이벤트" };
+        return { bg: "bg-purple-100 dark:bg-purple-900/30", text: "text-purple-700 dark:text-purple-300", label: "이벤트" };
       case "discount":
-        return { ...baseStyle, label: "할인" };
+        return { bg: "bg-red-100 dark:bg-red-900/30", text: "text-red-700 dark:text-red-300", label: "할인" };
       case "coupon":
-        return { ...baseStyle, label: "쿠폰" };
+        return { bg: "bg-green-100 dark:bg-green-900/30", text: "text-green-700 dark:text-green-300", label: "쿠폰" };
       default:
-        return { ...baseStyle, label: "알림" };
+        return { bg: "bg-gray-100 dark:bg-gray-800", text: "text-gray-700 dark:text-gray-300", label: "알림" };
     }
   };
 
@@ -1838,13 +1876,22 @@ export default function Places() {
               )}
             </Button>
             <Button
+              onClick={() => setShowDiscountEventOnly(!showDiscountEventOnly)}
+              variant="outline"
+              className={`flex-1 py-3 h-auto text-base font-semibold border-0 ${showDiscountEventOnly ? 'bg-purple-500 text-white hover:bg-purple-600' : ''}`}
+              data-testid="button-discount-event"
+            >
+              <Gift className="w-5 h-5 mr-2" />
+              할인/이벤트
+            </Button>
+            <Button
               onClick={() => setShowSearchModal(true)}
               variant="outline"
               className="flex-1 py-3 h-auto text-base font-semibold border-0"
               data-testid="button-search-modal"
             >
               <Search className="w-5 h-5 mr-2" />
-              업소 상세검색
+              상세검색
             </Button>
           </div>
         )}
