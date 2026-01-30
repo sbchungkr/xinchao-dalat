@@ -1888,7 +1888,7 @@ export default function Places() {
             <Button
               onClick={toggleNearbyMode}
               variant="outline"
-              className="flex-1 py-1.5 px-1.5 h-auto text-sm font-semibold border-0"
+              className="flex-1 py-1.5 px-1.5 h-auto text-sm font-semibold border-0 justify-start"
               disabled={locationLoading}
               data-testid="button-nearby-mode"
             >
@@ -1907,7 +1907,7 @@ export default function Places() {
             <Button
               onClick={() => setShowDiscountEventOnly(!showDiscountEventOnly)}
               variant="outline"
-              className={`flex-1 py-1.5 px-1.5 h-auto text-sm font-semibold border-0 ${showDiscountEventOnly ? 'bg-purple-500 text-white hover:bg-purple-600' : ''}`}
+              className={`flex-1 py-1.5 px-1.5 h-auto text-sm font-semibold border-0 justify-start ${showDiscountEventOnly ? 'bg-purple-500 text-white hover:bg-purple-600' : ''}`}
               data-testid="button-discount-event"
             >
               <span className="flex items-center gap-0.5">
@@ -1918,7 +1918,7 @@ export default function Places() {
             <Button
               onClick={() => setShowSearchModal(true)}
               variant="outline"
-              className="flex-1 py-1.5 px-1.5 h-auto text-sm font-semibold border-0"
+              className="flex-1 py-1.5 px-1.5 h-auto text-sm font-semibold border-0 justify-start"
               data-testid="button-search-modal"
             >
               <span className="flex items-center gap-0.5">
