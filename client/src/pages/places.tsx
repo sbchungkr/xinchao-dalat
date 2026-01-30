@@ -1622,6 +1622,13 @@ export default function Places() {
     }
   }, [selectedPlace?.id]);
 
+  // Handle browser back button for nearby mode
+  useEffect(() => {
+    if (nearbyMode) {
+      window.history.pushState({ nearbyModeOpen: true }, '');
+    }
+  }, [nearbyMode]);
+
   useEffect(() => {
     const handlePopState = (event: PopStateEvent) => {
       // If we have a place detail open, close it instead of navigating away
@@ -1637,12 +1644,21 @@ export default function Places() {
           setCameFromSearchModal(false);
         }
         // Otherwise stay on current category page
+        return;
+      }
+      
+      // If nearby mode is open, close it
+      if (nearbyMode) {
+        event.preventDefault();
+        setNearbyMode(false);
+        setUserLocation(null);
+        return;
       }
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [selectedPlace, cameFromMyList, cameFromSearchModal, setLocation]);
+  }, [selectedPlace, nearbyMode, cameFromMyList, cameFromSearchModal, setLocation]);
 
   const toggleCategory = (categoryId: string) => {
     if (expandedCategory === categoryId) {
@@ -1865,43 +1881,47 @@ export default function Places() {
         )}
         
         {!nearbyMode && (
-          <div className="flex gap-2 mt-3">
+          <div className="flex gap-1 mt-3">
             <Button
               onClick={toggleNearbyMode}
               variant="outline"
-              className="flex-1 py-3 h-auto text-sm font-semibold border-0"
+              className="flex-1 py-2 px-2 h-auto text-xs font-semibold border-0"
               disabled={locationLoading}
               data-testid="button-nearby-mode"
             >
               {locationLoading ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-1 animate-spin text-blue-500" />
-                  위치 확인 중...
-                </>
+                <span className="flex items-center gap-0.5">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-500" />
+                  <span>확인중...</span>
+                </span>
               ) : (
-                <>
-                  <Navigation className="w-4 h-4 mr-1 text-blue-500" />
-                  내 주변업소
-                </>
+                <span className="flex items-center gap-0.5">
+                  <Navigation className="w-3.5 h-3.5 text-blue-500" />
+                  <span>내 주변업소</span>
+                </span>
               )}
             </Button>
             <Button
               onClick={() => setShowDiscountEventOnly(!showDiscountEventOnly)}
               variant="outline"
-              className={`flex-1 py-3 h-auto text-sm font-semibold border-0 ${showDiscountEventOnly ? 'bg-purple-500 text-white hover:bg-purple-600' : ''}`}
+              className={`flex-1 py-2 px-2 h-auto text-xs font-semibold border-0 ${showDiscountEventOnly ? 'bg-purple-500 text-white hover:bg-purple-600' : ''}`}
               data-testid="button-discount-event"
             >
-              <Gift className={`w-4 h-4 mr-1 ${showDiscountEventOnly ? 'text-white' : 'text-purple-500'}`} />
-              할인/이벤트샵
+              <span className="flex items-center gap-0.5">
+                <Gift className={`w-3.5 h-3.5 ${showDiscountEventOnly ? 'text-white' : 'text-purple-500'}`} />
+                <span>할인/이벤트샵</span>
+              </span>
             </Button>
             <Button
               onClick={() => setShowSearchModal(true)}
               variant="outline"
-              className="flex-1 py-3 h-auto text-sm font-semibold border-0"
+              className="flex-1 py-2 px-2 h-auto text-xs font-semibold border-0"
               data-testid="button-search-modal"
             >
-              <Search className="w-4 h-4 mr-1 text-green-500" />
-              상세검색
+              <span className="flex items-center gap-0.5">
+                <Search className="w-3.5 h-3.5 text-green-500" />
+                <span>상세검색</span>
+              </span>
             </Button>
           </div>
         )}
@@ -1927,17 +1947,6 @@ export default function Places() {
           <div className="mb-4">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
-                <button
-                  onClick={() => {
-                    setNearbyMode(false);
-                    setUserLocation(null);
-                  }}
-                  className="flex items-center gap-1 text-sm text-[#666666] dark:text-[#94A3B8] hover:text-[#1A1A1A] dark:hover:text-white"
-                  data-testid="button-back-from-nearby"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                  돌아가기
-                </button>
                 <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
                   <Navigation className="w-5 h-5" style={{ color: primaryColor }} />
                   {expandedCategory ? `${getCurrentCategory()?.name || ''} 주변업소` : '내 주변업소'} ({filteredNearbyBusinesses.length}곳)
