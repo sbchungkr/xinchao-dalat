@@ -1079,5 +1079,31 @@ export type InsertUserChecklist = z.infer<typeof insertUserChecklistSchema>;
 export type UpdateUserChecklist = z.infer<typeof updateUserChecklistSchema>;
 export type UserChecklist = typeof userChecklist.$inferSelect;
 
+// User Itineraries Table (for cross-device sync)
+export const userItineraries = pgTable("user_itineraries", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  name: text("name").notNull(),
+  templateId: text("template_id"),
+  nights: integer("nights").notNull(),
+  days: integer("days").notNull(),
+  startDate: text("start_date"),
+  endDate: text("end_date"),
+  daysData: jsonb("days_data").default([]).notNull(), // Array of ItineraryDay
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  userIdIdx: index("user_itineraries_user_id_idx").on(table.userId),
+}));
+
+export const insertUserItinerarySchema = createInsertSchema(userItineraries).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertUserItinerary = z.infer<typeof insertUserItinerarySchema>;
+export type UserItinerary = typeof userItineraries.$inferSelect;
+
 // Re-export chat models for OpenAI integration
 export * from "./models/chat";
