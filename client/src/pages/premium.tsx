@@ -511,7 +511,7 @@ export default function Premium() {
                     href={article.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block px-4 py-1.5 hover:bg-muted/50 transition-colors"
+                    className="block pl-0 pr-4 py-1.5 hover:bg-muted/50 transition-colors"
                     data-testid={`news-article-${article.rank}`}
                   >
                     <span className="text-base font-medium text-[#1A1A1A] dark:text-white line-clamp-1">
