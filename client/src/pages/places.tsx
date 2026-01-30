@@ -1854,8 +1854,8 @@ export default function Places() {
               }}
               className="flex-1 py-3 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
               style={{
-                backgroundColor: businessOriginTab === "korean" ? primaryColor : 'transparent',
-                color: businessOriginTab === "korean" ? '#FFFFFF' : '#666666',
+                backgroundColor: businessOriginTab === "korean" ? '#FFFFFF' : 'transparent',
+                color: businessOriginTab === "korean" ? '#1A1A1A' : '#999999',
               }}
               data-testid="tab-korean-business"
             >
@@ -1872,8 +1872,8 @@ export default function Places() {
               }}
               className="flex-1 py-3 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
               style={{
-                backgroundColor: businessOriginTab === "vietnamese" ? primaryColor : 'transparent',
-                color: businessOriginTab === "vietnamese" ? '#FFFFFF' : '#666666',
+                backgroundColor: businessOriginTab === "vietnamese" ? '#FFFFFF' : 'transparent',
+                color: businessOriginTab === "vietnamese" ? '#1A1A1A' : '#999999',
               }}
               data-testid="tab-vietnamese-business"
             >
