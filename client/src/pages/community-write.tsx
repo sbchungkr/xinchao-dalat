@@ -42,11 +42,12 @@ interface CommunityPost {
 
 export default function CommunityWrite() {
   const { category, postNumber } = useParams<{ category: string; postNumber?: string }>();
-  const [, navigate] = useLocation();
+  const [location, navigate] = useLocation();
   const { user, isAuthenticated } = useAuth();
   const { toast } = useToast();
   
-  const isEditMode = !!postNumber;
+  // URL 경로로 편집 모드인지 확인 (더 정확함)
+  const isEditMode = location.includes('/edit/') && !!postNumber;
   const categoryLabel = communityLabels[category || ""] || "게시판";
 
   const [title, setTitle] = useState("");
@@ -90,7 +91,7 @@ export default function CommunityWrite() {
       setSelectedSubcategory("");
       setSelectedFleamarketType("");
     }
-  }, [existingPost, isEditMode]);
+  }, [existingPost, isEditMode, location]);
 
   const createMutation = useMutation({
     mutationFn: async (data: { category: string; subcategory?: string; fleamarketType?: string; title: string; content: string; coverImage?: string }) => {
