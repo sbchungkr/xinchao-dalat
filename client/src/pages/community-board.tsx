@@ -314,7 +314,7 @@ export default function CommunityBoard() {
                 <h1 className="text-lg font-bold text-[#1A1A1A] dark:text-white">{categoryLabel}</h1>
                 <span className="text-sm text-muted-foreground">({totalPosts})</span>
               </div>
-              <p className="text-sm text-muted-foreground truncate">
+              <p className="text-sm text-muted-foreground line-clamp-2">
                 {communityDescriptions[category || ""] || "자유롭게 글을 작성해주세요"}
               </p>
             </div>
