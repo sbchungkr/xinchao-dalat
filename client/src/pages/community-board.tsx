@@ -303,7 +303,7 @@ export default function CommunityBoard() {
         onBack={() => navigate("/premium")}
       />
       
-      <main className="container mx-auto px-4 py-2 max-w-4xl">
+      <main className="container mx-auto px-2 py-2 max-w-4xl">
         <Card className="p-3 mb-3">
           <div className="flex items-center gap-2">
             <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-[#00BCD4]/10">
