@@ -107,10 +107,10 @@ function Routes() {
         <Route path="/airport" component={Airport} />
         <Route path="/emergency" component={Emergency} />
         <Route path="/community" component={Community} />
-        <Route path="/community/:category" component={CommunityBoard} />
         <Route path="/community/:category/write" component={CommunityWrite} />
         <Route path="/community/:category/edit/:postNumber" component={CommunityWrite} />
         <Route path="/community/:category/:postNumber" component={CommunityPostDetail} />
+        <Route path="/community/:category" component={CommunityBoard} />
         <Route path="/business-inquiry" component={BusinessInquiry} />
         <Route path="/itinerary" component={Itinerary} />
         <Route path="/communication-cards" component={CommunicationCards} />
