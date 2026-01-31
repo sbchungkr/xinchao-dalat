@@ -48,7 +48,7 @@ export function PageHeader({
 
   return (
     <header 
-      className="px-4 py-3 sticky top-0 z-40"
+      className="px-4 py-2 sticky top-0 z-40"
       style={{ backgroundColor: primaryColor }}
     >
       <div className="max-w-lg mx-auto">
