@@ -171,9 +171,9 @@ export default function CommunityWrite() {
         onBack={() => navigate(`/community/${category}`)}
       />
       
-      <main className="container mx-auto px-4 py-4 pb-24 max-w-4xl">
+      <main className="container mx-auto px-2 py-4 pb-24 max-w-4xl">
         <form onSubmit={handleSubmit}>
-          <Card className="p-4 md:p-6 space-y-4">
+          <Card className="px-1.5 py-4 md:py-6 space-y-4">
             <div className="space-y-2">
               <Label htmlFor="title" className="flex items-center gap-1">
                 <MessageSquare className="w-4 h-4" />
