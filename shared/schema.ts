@@ -884,14 +884,13 @@ export const communityCategories = [
   "living",    // 생활정보
   "recommend", // 추천업소
   "sports",    // 스포츠/취미
-  "health",    // 건강
   "learning",  // 학습
   "festival",  // 축제/이벤트
-  "finance",   // 금융/보험
-  "legal",     // 법률/행정
   "realestate",// 부동산
   "community", // 커뮤니티
   "nightlife", // 유흥정보
+  "companion", // 동행/모임
+  "fleamarket",// 벼룩시장
   "qna",       // 묻고답하기
 ] as const;
 export type CommunityCategory = typeof communityCategories[number];

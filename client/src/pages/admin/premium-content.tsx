@@ -109,14 +109,13 @@ const categoryTabs = [
   { id: "living", name: "생활정보", icon: Home },
   { id: "recommend", name: "추천업소", icon: ThumbsUp },
   { id: "sports", name: "스포츠/취미", icon: Dumbbell },
-  { id: "health", name: "병원/건강", icon: HeartPulse },
   { id: "learning", name: "어학/학습", icon: BookOpen },
   { id: "festival", name: "축제/이벤트", icon: PartyPopper },
-  { id: "finance", name: "금융/보험", icon: Banknote },
-  { id: "legal", name: "법률/행정", icon: Scale },
   { id: "realestate", name: "부동산", icon: Building },
   { id: "community", name: "SNS", icon: Users },
   { id: "nightlife", name: "유흥정보", icon: Wine },
+  { id: "companion", name: "동행/모임", icon: Users },
+  { id: "fleamarket", name: "벼룩시장", icon: ShoppingBag },
 ];
 
 const communityTabs = [
@@ -127,14 +126,13 @@ const communityTabs = [
   { id: "living", name: "생활정보", icon: Store },
   { id: "recommend", name: "추천업소", icon: Heart },
   { id: "sports", name: "스포츠/취미", icon: Dumbbell },
-  { id: "health", name: "병원/건강", icon: HeartPulse },
   { id: "learning", name: "어학/학습", icon: GraduationCap },
   { id: "festival", name: "축제/이벤트", icon: PartyPopper },
-  { id: "finance", name: "금융/보험", icon: Wallet },
-  { id: "legal", name: "법률/행정", icon: Scale },
   { id: "realestate", name: "부동산", icon: Building },
   { id: "community", name: "SNS", icon: UsersRound },
   { id: "nightlife", name: "유흥정보", icon: Wine },
+  { id: "companion", name: "동행/모임", icon: UsersRound },
+  { id: "fleamarket", name: "벼룩시장", icon: ShoppingBag },
   { id: "qna", name: "묻고답하기", icon: HelpCircle },
 ];
 

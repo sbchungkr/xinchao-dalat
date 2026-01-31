@@ -13,8 +13,8 @@ import { createPortal } from "react-dom";
 import { 
   ArrowLeft, Pin, Eye, Clock, Edit, Trash2, User,
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
-  Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
-  Wallet, Scale, Building, UsersRound, Wine,
+  Dumbbell, GraduationCap, PartyPopper, 
+  Building, UsersRound, Wine, HelpCircle,
   Reply, Send, CornerDownRight, Loader2, Shield, X
 } from "lucide-react";
 import { GoogleMapLinkCard, extractGoogleMapUrls } from "@/components/google-map-link-card";
@@ -26,14 +26,13 @@ const communityLabels: Record<string, string> = {
   living: "생활정보",
   recommend: "추천업소",
   sports: "스포츠/취미",
-  health: "병원/건강",
   learning: "어학/학습",
   festival: "축제/이벤트",
-  finance: "금융/보험",
-  legal: "법률/행정",
   realestate: "부동산",
   community: "SNS",
   nightlife: "유흥정보",
+  companion: "동행/모임",
+  fleamarket: "벼룩시장",
   qna: "묻고답하기",
 };
 
@@ -44,14 +43,14 @@ const categoryIcons: Record<string, typeof MessageSquare> = {
   living: Home,
   recommend: Store,
   sports: Dumbbell,
-  health: HeartPulse,
   learning: GraduationCap,
   festival: PartyPopper,
-  finance: Wallet,
-  legal: Scale,
   realestate: Building,
   community: UsersRound,
   nightlife: Wine,
+  companion: UsersRound,
+  fleamarket: ShoppingBag,
+  qna: HelpCircle,
 };
 
 interface CommunityPost {

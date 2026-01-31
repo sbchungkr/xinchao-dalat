@@ -294,14 +294,13 @@ export default function Premium() {
     living: "생활정보",
     recommend: "추천업소",
     sports: "스포츠/취미",
-    health: "병원/건강",
     learning: "어학/학습",
     realestate: "부동산",
-    finance: "금융/보험",
-    legal: "법률/행정",
     community: "SNS",
     festival: "축제/이벤트",
     nightlife: "유흥정보",
+    companion: "동행/모임",
+    fleamarket: "벼룩시장",
     qna: "묻고답하기",
   };
 
@@ -686,11 +685,11 @@ export default function Premium() {
               );
             })()}
             
-            {/* 다낭정보 게시판 타이틀 */}
+            {/* 다낭 정보광장 타이틀 */}
             <div className="flex items-center justify-between mb-3 mt-8">
               <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white flex items-center gap-2">
                 <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
-                다낭정보 게시판
+                다낭 정보광장
               </h2>
               {(user?.role === 'admin' || user?.role === 'sub_admin') && (
                 <Link href={`/community/${selectedCommunityTab === 'all' ? 'free' : selectedCommunityTab}/write`}>
