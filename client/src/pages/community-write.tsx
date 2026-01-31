@@ -52,6 +52,7 @@ export default function CommunityWrite() {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>("");
+  const [selectedFleamarketType, setSelectedFleamarketType] = useState<string>("");
   
   // Subcategory labels for recommend category
   const recommendSubcategories = [
@@ -59,6 +60,13 @@ export default function CommunityWrite() {
     { id: "cafe", name: "카페" },
     { id: "massage", name: "마사지샵" },
     { id: "barbershop", name: "이발관" },
+  ];
+  
+  // Fleamarket type labels
+  const fleamarketTypes = [
+    { id: "free_share", name: "무료나눔" },
+    { id: "sell", name: "판매" },
+    { id: "buy", name: "구매" },
   ];
 
   const { data: existingPost } = useQuery<CommunityPost>({
@@ -79,7 +87,7 @@ export default function CommunityWrite() {
   }, [existingPost]);
 
   const createMutation = useMutation({
-    mutationFn: async (data: { category: string; subcategory?: string; title: string; content: string; coverImage?: string }) => {
+    mutationFn: async (data: { category: string; subcategory?: string; fleamarketType?: string; title: string; content: string; coverImage?: string }) => {
       const res = await apiRequest("POST", "/api/community/posts", data);
       if (!res.ok) throw new Error("Failed to create");
       return res.json();
@@ -137,6 +145,7 @@ export default function CommunityWrite() {
     const data = {
       category: category || "free",
       subcategory: category === "recommend" ? selectedSubcategory || undefined : undefined,
+      fleamarketType: category === "fleamarket" ? selectedFleamarketType || undefined : undefined,
       title: title.trim(),
       content,
       coverImage: firstImage,
@@ -212,6 +221,40 @@ export default function CommunityWrite() {
                         data-testid={`button-subcategory-${subcat.id}`}
                       >
                         {subcat.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Fleamarket type selection for fleamarket category (콩마켓) */}
+            {category === "fleamarket" && !isEditMode && (
+              <div className="space-y-2">
+                <Label className="flex items-center gap-1">
+                  <MessageSquare className="w-4 h-4" />
+                  거래 유형
+                </Label>
+                <div className="flex flex-wrap gap-2">
+                  {fleamarketTypes.map((ftype) => {
+                    const isSelected = selectedFleamarketType === ftype.id;
+                    return (
+                      <button
+                        key={ftype.id}
+                        type="button"
+                        onClick={() => setSelectedFleamarketType(ftype.id)}
+                        className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors border-0 ${
+                          isSelected 
+                            ? ftype.id === "free_share" 
+                              ? "bg-green-500 text-white"
+                              : ftype.id === "sell"
+                              ? "bg-blue-500 text-white"
+                              : "bg-orange-500 text-white"
+                            : "bg-[#F5F5F5] dark:bg-[#353739] text-[#666666] dark:text-[#BBBBBB]"
+                        }`}
+                        data-testid={`button-fleamarket-${ftype.id}`}
+                      >
+                        {ftype.name}
                       </button>
                     );
                   })}
