@@ -715,8 +715,7 @@ export default function CommunityBoard() {
           </Card>
         ) : (
           <div className="space-y-1">
-            {filteredPosts.map((post, index) => {
-              const postNumber = totalPosts - index;
+            {filteredPosts.map((post) => {
               return (
                 <Link key={post.id} href={`/community/${post.category}/${post.postNumber}`}>
                   <Card 
@@ -724,13 +723,6 @@ export default function CommunityBoard() {
                     data-testid={`card-post-${post.id}`}
                   >
                     <div className="flex gap-3 items-center">
-                      <div className="w-8 shrink-0 text-center text-sm text-muted-foreground font-medium flex items-center justify-center">
-                        {post.isPinned ? (
-                          <Pin className="w-4 h-4 text-yellow-600" />
-                        ) : (
-                          postNumber
-                        )}
-                      </div>
                       {post.coverImage && (
                         <img 
                           src={post.coverImage} 
