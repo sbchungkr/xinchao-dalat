@@ -68,6 +68,8 @@ interface CommunityPost {
   viewCount: number;
   createdAt: string;
   updatedAt: string;
+  fleamarketType?: string;
+  isCompleted?: boolean;
 }
 
 interface Comment {
@@ -273,6 +275,23 @@ export default function CommunityPostDetail() {
     },
   });
 
+  // Toggle completion status mutation (for fleamarket posts)
+  const toggleCompletionMutation = useMutation({
+    mutationFn: async (isCompleted: boolean) => {
+      const res = await apiRequest("PATCH", `/api/community/posts/${post?.id}/complete`, { isCompleted });
+      if (!res.ok) throw new Error("Failed to toggle completion");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/community", category, postNumber] });
+      queryClient.invalidateQueries({ queryKey: ["/api/community/posts"] });
+      toast({ title: post?.isCompleted ? "거래완료 취소되었습니다" : "거래완료로 표시되었습니다" });
+    },
+    onError: () => {
+      toast({ title: "상태 변경 실패", variant: "destructive" });
+    },
+  });
+
   const handleDelete = () => {
     if (window.confirm("정말 삭제하시겠습니까?")) {
       deleteMutation.mutate();
@@ -451,8 +470,52 @@ export default function CommunityPostDetail() {
           </div>
 
           <div className="border-t pt-3 mb-3">
+            {/* Fleamarket type badge and completion status */}
+            {post.category === "fleamarket" && (
+              <div className="flex items-center gap-2 mb-3">
+                {post.isCompleted ? (
+                  <Badge variant="secondary" className="bg-gray-200 text-gray-500 dark:bg-gray-700 dark:text-gray-400">
+                    거래완료
+                  </Badge>
+                ) : post.fleamarketType && (
+                  <Badge variant="secondary" className={`text-xs px-1.5 py-0 ${
+                    post.fleamarketType === "free_share" 
+                      ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+                      : post.fleamarketType === "sell"
+                      ? "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400"
+                      : "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400"
+                  }`}>
+                    {post.fleamarketType === "free_share" ? "무료나눔" : post.fleamarketType === "sell" ? "판매" : "구매"}
+                  </Badge>
+                )}
+              </div>
+            )}
+            
             {canEdit && (
               <div className="flex items-center justify-end gap-0 mb-3 -mr-1">
+                {/* 거래완료 버튼 - 콩마켓 카테고리에서만 표시 */}
+                {post.category === "fleamarket" && (
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className={`border-0 gap-0.5 h-7 px-1.5 ${
+                      post.isCompleted 
+                        ? "text-gray-500" 
+                        : "text-green-600 hover:text-green-700"
+                    }`}
+                    onClick={() => toggleCompletionMutation.mutate(!post.isCompleted)}
+                    disabled={toggleCompletionMutation.isPending}
+                    data-testid="button-toggle-completion"
+                  >
+                    {toggleCompletionMutation.isPending ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : post.isCompleted ? (
+                      <>거래완료 취소</>
+                    ) : (
+                      <>거래완료</>
+                    )}
+                  </Button>
+                )}
                 <Link href={`/community/${post.category}/edit/${post.postNumber}`}>
                   <Button variant="ghost" size="sm" className="border-0 gap-0.5 h-7 px-1.5" data-testid="button-edit-post">
                     <Edit className="w-3.5 h-3.5" />

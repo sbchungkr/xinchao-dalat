@@ -5877,7 +5877,7 @@ ${relationContext}
   // Create community post (authenticated users only)
   app.post("/api/community/posts", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
     try {
-      const { category, subcategory, title, content, coverImage, images } = req.body;
+      const { category, subcategory, fleamarketType, title, content, coverImage, images } = req.body;
       
       if (!title?.trim()) {
         return res.status(400).json({ error: "Title is required" });
@@ -5885,6 +5885,12 @@ ${relationContext}
       
       if (!communityCategories.includes(category)) {
         return res.status(400).json({ error: "Invalid category" });
+      }
+      
+      // Validate fleamarketType for fleamarket category
+      const validFleamarketTypes = ["free_share", "sell", "buy"];
+      if (category === "fleamarket" && fleamarketType && !validFleamarketTypes.includes(fleamarketType)) {
+        return res.status(400).json({ error: "Invalid fleamarket type" });
       }
       
       // Get next postNumber
@@ -5897,6 +5903,7 @@ ${relationContext}
           postNumber: nextPostNumber,
           category,
           subcategory: subcategory || null,
+          fleamarketType: category === "fleamarket" ? (fleamarketType || null) : null,
           title: title.trim(),
           content,
           coverImage,
@@ -5906,6 +5913,7 @@ ${relationContext}
           authorRole: req.user!.role || "general",
           isPinned: false,
           isActive: true,
+          isCompleted: false,
         })
         .returning();
       
@@ -5986,6 +5994,43 @@ ${relationContext}
     } catch (error) {
       console.error("Failed to delete community post:", error);
       res.status(500).json({ error: "Failed to delete post" });
+    }
+  });
+
+  // Toggle completion status for fleamarket posts (author only)
+  app.patch("/api/community/posts/:id/complete", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { id } = req.params;
+      const { isCompleted } = req.body;
+      
+      // Get post to verify ownership and category
+      const [post] = await db.select()
+        .from(communityPosts)
+        .where(eq(communityPosts.id, id));
+      
+      if (!post) {
+        return res.status(404).json({ error: "Post not found" });
+      }
+      
+      // Only author can toggle completion status
+      if (post.authorId !== req.user!.id && req.user!.role !== "admin" && req.user!.role !== "subadmin") {
+        return res.status(403).json({ error: "Not authorized" });
+      }
+      
+      // Only fleamarket posts can be marked as completed
+      if (post.category !== "fleamarket") {
+        return res.status(400).json({ error: "Only fleamarket posts can be marked as completed" });
+      }
+      
+      const [updated] = await db.update(communityPosts)
+        .set({ isCompleted, updatedAt: new Date() })
+        .where(eq(communityPosts.id, id))
+        .returning();
+      
+      res.json(updated);
+    } catch (error) {
+      console.error("Failed to toggle completion status:", error);
+      res.status(500).json({ error: "Failed to toggle completion status" });
     }
   });
 
