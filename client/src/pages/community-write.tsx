@@ -80,11 +80,17 @@ export default function CommunityWrite() {
   });
 
   useEffect(() => {
-    if (existingPost) {
+    if (isEditMode && existingPost) {
       setTitle(existingPost.title);
       setContent(existingPost.content || "");
+    } else if (!isEditMode) {
+      // 새 글 작성 모드일 때 폼 초기화
+      setTitle("");
+      setContent("");
+      setSelectedSubcategory("");
+      setSelectedFleamarketType("");
     }
-  }, [existingPost]);
+  }, [existingPost, isEditMode]);
 
   const createMutation = useMutation({
     mutationFn: async (data: { category: string; subcategory?: string; fleamarketType?: string; title: string; content: string; coverImage?: string }) => {
