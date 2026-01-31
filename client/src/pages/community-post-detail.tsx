@@ -375,7 +375,7 @@ export default function CommunityPostDetail() {
         e.touches[0].clientY - e.touches[1].clientY
       );
       const scale = distance / initialPinchDistance.current;
-      const newZoom = Math.min(Math.max(initialZoom.current * scale, 0.5), 4);
+      const newZoom = Math.min(Math.max(initialZoom.current * scale, 1), 4);
       setZoomLevel(newZoom);
     }
   };
@@ -842,7 +842,8 @@ export default function CommunityPostDetail() {
             <X className="w-6 h-6" />
           </button>
           <div 
-            className="w-full h-full overflow-auto touch-pan-x touch-pan-y"
+            className="w-full h-full overflow-auto touch-pan-x touch-pan-y scrollbar-hide"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             onClick={closeImageModal}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
