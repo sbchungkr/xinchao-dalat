@@ -686,19 +686,11 @@ export default function Premium() {
             })()}
             
             {/* 다낭 정보광장 타이틀 */}
-            <div className="flex items-center justify-between mb-3 mt-8">
+            <div className="flex items-center mb-3 mt-8">
               <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white flex items-center gap-2">
                 <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
                 다낭 정보광장
               </h2>
-              {(user?.role === 'admin' || user?.role === 'sub_admin') && (
-                <Link href={`/community/${selectedCommunityTab === 'all' ? 'free' : selectedCommunityTab}/write`}>
-                  <Button size="sm" className="border-0 gap-1 bg-[#1E3A5F] hover:bg-[#2C4A6F] text-white" data-testid="button-admin-write-post">
-                    <Plus className="w-4 h-4" />
-                    글쓰기
-                  </Button>
-                </Link>
-              )}
             </div>
             
             {/* 커뮤니티 게시판 카테고리 탭 - 색상 구분 스타일 */}
