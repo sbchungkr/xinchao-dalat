@@ -300,7 +300,7 @@ export default function Premium() {
     festival: "축제/이벤트",
     nightlife: "유흥정보",
     companion: "동행/모임",
-    fleamarket: "벼룩시장",
+    fleamarket: "다낭콩 마켓",
     qna: "묻고답하기",
   };
 
