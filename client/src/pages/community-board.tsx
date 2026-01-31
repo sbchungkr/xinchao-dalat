@@ -305,20 +305,14 @@ export default function CommunityBoard() {
       
       <main className="container mx-auto px-2 py-2 max-w-4xl">
         <Card className="p-3 mb-3">
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-[#00BCD4]/10">
-              <CategoryIcon className="w-5 h-5 text-[#00BCD4]" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2">
-                <h1 className="text-lg font-bold text-[#1A1A1A] dark:text-white">{categoryLabel}</h1>
-                <span className="text-sm text-muted-foreground">({totalPosts})</span>
-              </div>
-              <p className="text-sm text-muted-foreground line-clamp-2">
-                {communityDescriptions[category || ""] || "자유롭게 글을 작성해주세요"}
-              </p>
-            </div>
+          <div className="flex items-center gap-1.5 mb-1">
+            <CategoryIcon className="w-5 h-5 text-[#00BCD4]" />
+            <h1 className="text-lg font-bold text-[#1A1A1A] dark:text-white">{categoryLabel}</h1>
+            <span className="text-sm text-muted-foreground">({totalPosts})</span>
           </div>
+          <p className="text-sm text-muted-foreground line-clamp-2">
+            {communityDescriptions[category || ""] || "자유롭게 글을 작성해주세요"}
+          </p>
         </Card>
 
         <div className="mb-3">
