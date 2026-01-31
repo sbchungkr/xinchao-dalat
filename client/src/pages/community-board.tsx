@@ -335,7 +335,7 @@ export default function CommunityBoard() {
         </Card>
 
         <div className="mb-3">
-          <div className="relative">
+          <div className="relative max-w-xs">
             <Input
               type="text"
               placeholder="게시글 검색..."
