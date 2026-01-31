@@ -79,7 +79,7 @@ const communityDescriptions: Record<string, string> = {
   community: "SNS 커뮤니티 소식을 나눠주세요",
   nightlife: "유흥 정보를 공유해주세요",
   companion: "비자런, 맛집탐방, 하이킹, 드라이브, 스포츠, 커피모임, 스터디그룹 등 동행을 구해보세요",
-  fleamarket: "나눔, 중고거래 정보를 공유해주세요",
+  fleamarket: "무료나눔, 중고거래 게시판 입니다",
   qna: "다낭 생활에 대해 궁금한 점을 질문하고 답변해주세요",
 };
 
