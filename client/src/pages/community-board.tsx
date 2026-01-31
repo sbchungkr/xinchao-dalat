@@ -334,8 +334,8 @@ export default function CommunityBoard() {
           </p>
         </Card>
 
-        <div className="mb-3">
-          <div className="relative max-w-xs">
+        <div className="mb-3 flex justify-center">
+          <div className="relative w-[90%]">
             <Input
               type="text"
               placeholder="게시글 검색..."
