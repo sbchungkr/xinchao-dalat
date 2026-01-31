@@ -719,7 +719,7 @@ export default function CommunityBoard() {
               return (
                 <Link key={post.id} href={`/community/${post.category}/${post.postNumber}`}>
                   <Card 
-                    className="p-2.5 hover-elevate cursor-pointer"
+                    className="px-2.5 py-1.5 hover-elevate cursor-pointer"
                     data-testid={`card-post-${post.id}`}
                   >
                     <div className="flex gap-3 items-center">
