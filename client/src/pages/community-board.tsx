@@ -87,6 +87,9 @@ interface CommunityPost {
   id: string;
   postNumber?: number;
   category: string;
+  subcategory?: string;
+  fleamarketType?: string;
+  isCompleted?: boolean;
   title: string;
   content?: string;
   coverImage?: string;
@@ -96,6 +99,14 @@ interface CommunityPost {
   viewCount: number;
   createdAt: string;
 }
+
+// 콩마켓 카테고리 정의
+const fleamarketCategories = [
+  { id: "all", name: "전체" },
+  { id: "free_share", name: "무료나눔" },
+  { id: "sell", name: "판매" },
+  { id: "buy", name: "구매" },
+];
 
 interface PostsResponse {
   posts: CommunityPost[];
@@ -120,6 +131,9 @@ export default function CommunityBoard() {
   
   // SNS accordion expanded state
   const [expandedSNS, setExpandedSNS] = useState<Record<string, boolean>>({});
+  
+  // Fleamarket type filter (콩마켓 카테고리 필터)
+  const [selectedFleamarketType, setSelectedFleamarketType] = useState<string>("all");
   
   // Subcategory labels for recommend
   const recommendSubcategories = [
@@ -288,6 +302,11 @@ export default function CommunityBoard() {
   };
 
   const filteredPosts = allPosts.filter((post) => {
+    // Fleamarket type filter
+    if (category === "fleamarket" && selectedFleamarketType !== "all") {
+      if (post.fleamarketType !== selectedFleamarketType) return false;
+    }
+    
     if (!searchQuery) return true;
     const query = searchQuery.toLowerCase();
     return post.title.toLowerCase().includes(query) || 
@@ -348,6 +367,32 @@ export default function CommunityBoard() {
                     data-testid={`tab-subcategory-${subcat.id}`}
                   >
                     {subcat.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Fleamarket type tabs for fleamarket category (콩마켓) */}
+        {category === "fleamarket" && (
+          <div className="mb-3">
+            <div className="flex flex-wrap gap-x-0 gap-y-1.5">
+              {fleamarketCategories.map((fcat) => {
+                const isSelected = selectedFleamarketType === fcat.id;
+                return (
+                  <button
+                    key={fcat.id}
+                    onClick={() => setSelectedFleamarketType(fcat.id)}
+                    className={`flex items-center gap-1 text-sm whitespace-nowrap transition-colors border-0 py-1 px-2 rounded-md ${
+                      isSelected 
+                        ? "font-bold text-white" 
+                        : "text-[#666666] dark:text-[#BBBBBB] bg-[#F5F5F5] dark:bg-[#353739]"
+                    }`}
+                    style={isSelected ? { backgroundColor: primaryColor } : {}}
+                    data-testid={`tab-fleamarket-${fcat.id}`}
+                  >
+                    {fcat.name}
                   </button>
                 );
               })}
@@ -710,6 +755,11 @@ export default function CommunityBoard() {
         ) : (
           <div className="space-y-0.5">
             {filteredPosts.map((post) => {
+              const fleamarketTypeLabels: Record<string, string> = {
+                free_share: "무료나눔",
+                sell: "판매",
+                buy: "구매",
+              };
               return (
                 <Link key={post.id} href={`/community/${post.category}/${post.postNumber}`}>
                   <Card 
@@ -731,7 +781,29 @@ export default function CommunityBoard() {
                               고정
                             </Badge>
                           )}
-                          <h3 className="font-semibold text-[#1A1A1A] dark:text-white line-clamp-1 flex-1">
+                          {/* 거래완료 배지 */}
+                          {post.isCompleted && (
+                            <Badge variant="secondary" className="bg-gray-200 text-gray-500 dark:bg-gray-700 dark:text-gray-400">
+                              거래완료
+                            </Badge>
+                          )}
+                          {/* 콩마켓 카테고리 배지 */}
+                          {post.category === "fleamarket" && post.fleamarketType && !post.isCompleted && (
+                            <Badge variant="secondary" className={`text-xs px-1.5 py-0 ${
+                              post.fleamarketType === "free_share" 
+                                ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+                                : post.fleamarketType === "sell"
+                                ? "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400"
+                                : "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400"
+                            }`}>
+                              {fleamarketTypeLabels[post.fleamarketType]}
+                            </Badge>
+                          )}
+                          <h3 className={`font-semibold line-clamp-1 flex-1 ${
+                            post.isCompleted 
+                              ? "text-gray-400 dark:text-gray-500" 
+                              : "text-[#1A1A1A] dark:text-white"
+                          }`}>
                             {post.title}
                           </h3>
                         </div>

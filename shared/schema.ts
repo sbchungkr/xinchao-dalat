@@ -896,11 +896,17 @@ export const communityCategories = [
 export type CommunityCategory = typeof communityCategories[number];
 
 // Community Posts - 자유게시판/커뮤니티 글
+// Fleamarket Types (콩마켓 거래 유형)
+export const fleamarketTypes = ["free_share", "sell", "buy"] as const;
+export type FleamarketType = typeof fleamarketTypes[number];
+
 export const communityPosts = pgTable("community_posts", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   postNumber: integer("post_number").unique(), // 순차 번호 (URL용)
   category: text("category").notNull().default("free"),
   subcategory: text("subcategory"), // 추천업소 하위 카테고리 (restaurant, cafe, massage)
+  fleamarketType: text("fleamarket_type"), // 콩마켓 거래 유형 (free_share, sell, buy)
+  isCompleted: boolean("is_completed").notNull().default(false), // 거래완료 여부
   title: text("title").notNull(),
   content: text("content"),
   coverImage: text("cover_image"),
@@ -917,6 +923,8 @@ export const communityPosts = pgTable("community_posts", {
   postNumberIdx: index("community_posts_post_number_idx").on(table.postNumber),
   categoryIdx: index("community_posts_category_idx").on(table.category),
   subcategoryIdx: index("community_posts_subcategory_idx").on(table.subcategory),
+  fleamarketTypeIdx: index("community_posts_fleamarket_type_idx").on(table.fleamarketType),
+  isCompletedIdx: index("community_posts_is_completed_idx").on(table.isCompleted),
   authorIdIdx: index("community_posts_author_id_idx").on(table.authorId),
   isPinnedIdx: index("community_posts_is_pinned_idx").on(table.isPinned),
   isActiveIdx: index("community_posts_is_active_idx").on(table.isActive),
