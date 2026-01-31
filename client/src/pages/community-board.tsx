@@ -714,7 +714,7 @@ export default function CommunityBoard() {
             )}
           </Card>
         ) : (
-          <div className="space-y-1">
+          <div className="space-y-0.5">
             {filteredPosts.map((post) => {
               return (
                 <Link key={post.id} href={`/community/${post.category}/${post.postNumber}`}>
