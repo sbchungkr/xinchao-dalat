@@ -422,8 +422,8 @@ export default function CommunityPostDetail() {
         onBack={() => navigate(`/community/${post.category}`)}
       />
       
-      <main className="container mx-auto px-4 py-4 max-w-4xl">
-        <Card className="pt-3 px-2 pb-4 md:pt-4 md:px-4 md:pb-6">
+      <main className="container mx-auto px-2 py-4 max-w-4xl">
+        <Card className="pt-3 px-1.5 pb-4 md:pt-4 md:px-3 md:pb-6">
           <div className="flex items-center gap-2 mb-1">
             <h1 className="text-xl md:text-2xl font-bold text-[#1A1A1A] dark:text-white flex-1">
               {post.title}
