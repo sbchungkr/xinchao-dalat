@@ -45,7 +45,7 @@ const communityLabels: Record<string, string> = {
   community: "SNS",
   nightlife: "유흥정보",
   companion: "동행/모임",
-  fleamarket: "다낭콩 마켓",
+  fleamarket: "다낭 콩마켓",
   qna: "묻고답하기",
 };
 

@@ -115,7 +115,7 @@ const categoryTabs = [
   { id: "community", name: "SNS", icon: Users },
   { id: "nightlife", name: "유흥정보", icon: Wine },
   { id: "companion", name: "동행/모임", icon: Users },
-  { id: "fleamarket", name: "다낭콩 마켓", icon: ShoppingBag },
+  { id: "fleamarket", name: "다낭 콩마켓", icon: ShoppingBag },
 ];
 
 const communityTabs = [
@@ -132,7 +132,7 @@ const communityTabs = [
   { id: "community", name: "SNS", icon: UsersRound },
   { id: "nightlife", name: "유흥정보", icon: Wine },
   { id: "companion", name: "동행/모임", icon: UsersRound },
-  { id: "fleamarket", name: "다낭콩 마켓", icon: ShoppingBag },
+  { id: "fleamarket", name: "다낭 콩마켓", icon: ShoppingBag },
   { id: "qna", name: "묻고답하기", icon: HelpCircle },
 ];
 
