@@ -79,6 +79,7 @@ interface Comment {
   content: string;
   authorId: string;
   authorName: string;
+  authorRole?: string;
   isDeleted: boolean;
   createdAt: string;
   updatedAt: string;
@@ -622,7 +623,7 @@ export default function CommunityPostDetail() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-0.5">
-                        <span className="font-medium text-sm">{comment.authorName}</span>
+                        <span className="font-medium text-sm">{getDisplayAuthorName(comment.authorRole, comment.authorName)}</span>
                         <span className="text-xs text-muted-foreground">
                           {formatRelativeTime(comment.createdAt)}
                         </span>
@@ -748,7 +749,7 @@ export default function CommunityPostDetail() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-0.5">
-                          <span className="font-medium text-sm">{reply.authorName}</span>
+                          <span className="font-medium text-sm">{getDisplayAuthorName(reply.authorRole, reply.authorName)}</span>
                           <span className="text-xs text-muted-foreground">
                             {formatRelativeTime(reply.createdAt)}
                           </span>

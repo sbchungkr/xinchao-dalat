@@ -6133,8 +6133,20 @@ ${relationContext}
     try {
       const { postId } = req.params;
       
-      const comments = await db.select()
+      const comments = await db.select({
+        id: communityComments.id,
+        postId: communityComments.postId,
+        parentId: communityComments.parentId,
+        content: communityComments.content,
+        authorId: communityComments.authorId,
+        authorName: communityComments.authorName,
+        authorRole: users.role,
+        isDeleted: communityComments.isDeleted,
+        createdAt: communityComments.createdAt,
+        updatedAt: communityComments.updatedAt,
+      })
         .from(communityComments)
+        .leftJoin(users, eq(communityComments.authorId, users.id))
         .where(and(
           eq(communityComments.postId, postId),
           eq(communityComments.isDeleted, false)
