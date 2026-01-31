@@ -86,11 +86,9 @@ const FontSize = Extension.create({
 
 const fontFamilies = [
   { name: '기본', value: '' },
+  { name: 'Pretendard', value: 'Pretendard' },
   { name: 'Noto Sans KR', value: 'Noto Sans KR' },
-  { name: '나눔고딕', value: 'Nanum Gothic' },
-  { name: '맑은 고딕', value: 'Malgun Gothic' },
-  { name: 'Arial', value: 'Arial' },
-  { name: 'Georgia', value: 'Georgia' },
+  { name: 'SUIT', value: 'SUIT' },
 ];
 
 const fontSizes = [
