@@ -5,7 +5,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo, userChecklist, type InsertUserChecklist, updateUserChecklistSchema, userItineraries, type InsertUserItinerary } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo, userChecklist, type InsertUserChecklist, updateUserChecklistSchema, userItineraries, type InsertUserItinerary, newsArticles } from "@shared/schema";
 import { eq, asc, desc, ne, and, or, isNull, sql, like, inArray } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -7186,7 +7186,7 @@ ${relationContext}
       const isAdmin = user?.role === 'admin' || user?.role === 'subadmin';
       
       // Fetch searchable content based on access level
-      const [approvedBusinesses, allCategories, activePremiumGuides] = await Promise.all([
+      const [approvedBusinesses, allCategories, activePremiumGuides, activeEmbassyNotices, activeNews, activeCommunityPosts] = await Promise.all([
         // Approved businesses (public) - no limit to include all businesses
         db.select().from(businessRegistrations)
           .where(and(
@@ -7200,7 +7200,21 @@ ${relationContext}
         (isPremium || isAdmin) 
           ? db.select().from(premiumGuides)
               .where(eq(premiumGuides.isActive, true))
-          : Promise.resolve([])
+          : Promise.resolve([]),
+        // Embassy notices (public)
+        db.select().from(embassyNotices)
+          .where(eq(embassyNotices.isActive, true))
+          .orderBy(desc(embassyNotices.publishedAt))
+          .limit(50),
+        // News articles (public)
+        db.select().from(newsArticles)
+          .orderBy(desc(newsArticles.fetchedAt))
+          .limit(30),
+        // Community posts (public)
+        db.select().from(communityPosts)
+          .where(eq(communityPosts.status, "approved"))
+          .orderBy(desc(communityPosts.createdAt))
+          .limit(50)
       ]);
       
       // Load tourist spots data
@@ -7211,6 +7225,16 @@ ${relationContext}
         spotsData = JSON.parse(spotsContent).spots || [];
       } catch (e) {
         console.error('Failed to load spots data:', e);
+      }
+      
+      // Load travel tips data
+      let travelTipsData: any = { sections: [] };
+      try {
+        const tipsPath = path.join(process.cwd(), 'client/src/data/travel-tips.json');
+        const tipsContent = fs.readFileSync(tipsPath, 'utf-8');
+        travelTipsData = JSON.parse(tipsContent);
+      } catch (e) {
+        console.error('Failed to load travel tips data:', e);
       }
       
       // Build business list for AI with IDs
@@ -7231,6 +7255,14 @@ ${relationContext}
         category: s.category || '',
       }));
       
+      // Build travel tips for AI
+      const travelTipsList: string[] = [];
+      travelTipsData.sections?.forEach((section: any) => {
+        section.items?.forEach((item: any) => {
+          travelTipsList.push(`[${section.title}] ${item.title}: ${item.content?.substring(0, 200)}...`);
+        });
+      });
+      
       // Call OpenAI for intelligent search
       const systemPrompt = `당신은 다낭(베트남) 여행 가이드 앱 "씬짜오 다낭"의 AI 검색 어시스턴트입니다.
 사용자의 질문에 대해 아래 제공된 데이터를 기반으로 친절하고 유용한 답변을 제공하세요.
@@ -7241,10 +7273,11 @@ ${relationContext}
 3. **관련된 업소는 반드시 모두 추천하세요** - 검색어와 관련된 업소가 여러 개 있으면 전부 포함하세요
 4. 업소를 추천할 때는 반드시 [BUSINESS:업소ID] 형식으로 ID를 포함하세요. 예: [BUSINESS:abc123]
 5. 관광지를 추천할 때는 [SPOT:관광지ID] 형식으로 ID를 포함하세요. 예: [SPOT:spot-1]
-6. 카테고리 검색 시 해당 카테고리의 모든 업소를 나열하세요 (예: 오토바이 렌탈 → motorbike, vn-motorbike 카테고리의 모든 업소)
-7. 데이터에 없는 내용은 "해당 정보를 찾을 수 없습니다. 다른 검색어로 시도해보세요."라고 안내하세요
-8. 답변은 간결하고 실용적으로 작성하세요
-${!isPremium && !isAdmin ? '9. 프리미엄 가이드 관련 질문이면 "프리미엄 회원 전용 콘텐츠입니다"라고 안내하세요' : ''}
+6. 뉴스나 공지를 언급할 때는 제목과 요약을 답변에 포함하세요
+7. 카테고리 검색 시 해당 카테고리의 모든 업소를 나열하세요 (예: 오토바이 렌탈 → motorbike, vn-motorbike 카테고리의 모든 업소)
+8. 데이터에 없는 내용은 "해당 정보를 찾을 수 없습니다. 다른 검색어로 시도해보세요."라고 안내하세요
+9. 답변은 간결하고 실용적으로 작성하세요
+${!isPremium && !isAdmin ? '10. 프리미엄 가이드 관련 질문이면 "프리미엄 회원 전용 콘텐츠입니다"라고 안내하세요' : ''}
 
 === 업소 데이터 (${businessList.length}개) ===
 ${businessList.map(b => `- ID: ${b.id}, 이름: ${b.name}, 설명: ${b.description}, 카테고리: ${b.categoryId}`).join('\n')}
@@ -7254,6 +7287,18 @@ ${spotsList.map(s => `- ID: ${s.id}, 이름: ${s.name}, 설명: ${s.description}
 
 === 카테고리 목록 ===
 ${allCategories.map(c => `- ${c.id}: ${c.name}`).join('\n')}
+
+=== 재외공관 공지 (${activeEmbassyNotices.length}개) ===
+${activeEmbassyNotices.map((n: any) => `- 제목: ${n.title}, 출처: ${n.source === 'embassy' ? '주베트남대사관' : '주다낭총영사관'}, 내용: ${n.content?.substring(0, 150)}...`).join('\n')}
+
+=== 최신 뉴스 (${activeNews.length}개) ===
+${activeNews.map((n: any) => `- 제목: ${n.title}, 요약: ${n.summary?.substring(0, 100)}...`).join('\n')}
+
+=== 커뮤니티 게시글 (${activeCommunityPosts.length}개) ===
+${activeCommunityPosts.map((p: any) => `- 제목: ${p.title}, 카테고리: ${p.category}, 내용: ${p.content?.substring(0, 100)}...`).join('\n')}
+
+=== 여행 팁 정보 ===
+${travelTipsList.slice(0, 30).join('\n')}
 ${(isPremium || isAdmin) && activePremiumGuides.length > 0 ? `
 === 프리미엄 가이드 (${activePremiumGuides.length}개) ===
 ${activePremiumGuides.map((g: any) => `- ID: premium-${g.id}, 제목: ${g.title}, 요약: ${g.summary || g.subtitle || ''}`).join('\n')}` : ''}`;
