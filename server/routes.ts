@@ -7237,6 +7237,16 @@ ${relationContext}
         console.error('Failed to load travel tips data:', e);
       }
       
+      // Load premium data (communication cards, premium categories)
+      let premiumData: any = { categories: [] };
+      try {
+        const premiumPath = path.join(process.cwd(), 'client/src/data/premium-data.json');
+        const premiumContent = fs.readFileSync(premiumPath, 'utf-8');
+        premiumData = JSON.parse(premiumContent);
+      } catch (e) {
+        console.error('Failed to load premium data:', e);
+      }
+      
       // Build business list for AI with IDs including services and menu
       const businessList = approvedBusinesses.map(b => {
         const services = Array.isArray(b.services) ? b.services.join(', ') : '';
@@ -7270,6 +7280,23 @@ ${relationContext}
         });
       });
       
+      // Build premium content info for AI
+      const premiumContentList: string[] = [];
+      premiumData.categories?.forEach((cat: any) => {
+        if (cat.isCommunicationCard && cat.cards) {
+          // Add communication card categories
+          Object.entries(cat.cards).forEach(([cardCategory, cards]: [string, any]) => {
+            if (Array.isArray(cards) && cards.length > 0) {
+              const cardSamples = cards.slice(0, 3).map((c: any) => c.korean).join(', ');
+              premiumContentList.push(`[베트남어 소통카드 - ${cardCategory}] 예시: ${cardSamples}`);
+            }
+          });
+        } else {
+          // Add regular premium categories
+          premiumContentList.push(`[프리미엄 정보] ${cat.title} (${cat.section})`);
+        }
+      });
+      
       // Call OpenAI for intelligent search
       const systemPrompt = `당신은 다낭(베트남) 여행 가이드 앱 "씬짜오 다낭"의 AI 검색 어시스턴트입니다.
 사용자의 질문에 대해 아래 제공된 데이터를 기반으로 친절하고 유용한 답변을 제공하세요.
@@ -7288,7 +7315,7 @@ ${relationContext}
 7. 뉴스나 공지를 언급할 때는 제목과 요약을 답변에 포함하세요
 8. 검색어와 일치하는 업소가 없으면 "해당 정보를 찾을 수 없습니다. 다른 검색어로 시도해보세요."라고 안내
 9. 답변은 간결하고 실용적으로 작성하세요
-${!isPremium && !isAdmin ? '10. 프리미엄 가이드 관련 질문이면 "프리미엄 회원 전용 콘텐츠입니다"라고 안내하세요' : ''}
+10. 재외공관 공지, 뉴스, 여행 팁, 베트남어 소통카드는 모든 사용자가 검색 가능한 공개 정보입니다
 
 === 업소 데이터 (${businessList.length}개) ===
 ${businessList.map(b => `- ID: ${b.id}, 이름: ${b.name}, 설명: ${b.description}, 카테고리: ${b.categoryId}${b.services ? `, 서비스: ${b.services}` : ''}${b.menu ? `, 메뉴: ${b.menu}` : ''}`).join('\n')}
@@ -7300,7 +7327,7 @@ ${spotsList.map(s => `- ID: ${s.id}, 이름: ${s.name}, 설명: ${s.description}
 ${allCategories.map(c => `- ${c.id}: ${c.name}`).join('\n')}
 
 === 재외공관 공지 (${activeEmbassyNotices.length}개) ===
-${activeEmbassyNotices.map((n: any) => `- 제목: ${n.title}, 출처: ${n.source === 'embassy' ? '주베트남대사관' : '주다낭총영사관'}, 내용: ${n.content?.substring(0, 150)}...`).join('\n')}
+${activeEmbassyNotices.map((n: any) => `- 제목: ${n.title}, 출처: ${n.source === 'embassy' ? '주베트남대사관' : '주다낭총영사관'}`).join('\n')}
 
 === 최신 뉴스 (${activeNews.length}개) ===
 ${activeNews.map((n: any) => `- 제목: ${n.title}, 요약: ${n.summary?.substring(0, 100)}...`).join('\n')}
@@ -7310,6 +7337,9 @@ ${activeCommunityPosts.map((p: any) => `- 제목: ${p.title}, 카테고리: ${p.
 
 === 여행 팁 정보 ===
 ${travelTipsList.slice(0, 30).join('\n')}
+
+=== 프리미엄 콘텐츠 (베트남어 소통카드 등) ===
+${premiumContentList.join('\n')}
 ${(isPremium || isAdmin) && activePremiumGuides.length > 0 ? `
 === 프리미엄 가이드 (${activePremiumGuides.length}개) ===
 ${activePremiumGuides.map((g: any) => `- ID: premium-${g.id}, 제목: ${g.title}, 요약: ${g.summary || g.subtitle || ''}`).join('\n')}` : ''}`;
