@@ -31,6 +31,11 @@ export default function Search() {
     queryKey: ["/api/businesses?limit=500"],
   });
   
+  // Fetch premium guides from database API
+  const { data: premiumGuidesData } = useQuery<{ guides: any[]; total: number }>({
+    queryKey: ["/api/premium-guides?limit=500"],
+  });
+  
   const initialQuery = useMemo(() => {
     const params = new URLSearchParams(searchString);
     return params.get("q") || "";
@@ -145,6 +150,32 @@ export default function Search() {
       }
     });
 
+    // Search database premium guides
+    const premiumGuides = premiumGuidesData?.guides || [];
+    premiumGuides.forEach((guide: any) => {
+      const title = guide.title || "";
+      const content = guide.content || "";
+      const categoryId = guide.categoryId || "";
+      const guideType = guide.guideType || "";
+      
+      // Strip HTML tags for search
+      const plainContent = content.replace(/<[^>]*>/g, "");
+      
+      if (
+        title.toLowerCase().includes(searchTerm) ||
+        plainContent.toLowerCase().includes(searchTerm) ||
+        categoryId.toLowerCase().includes(searchTerm)
+      ) {
+        allResults.push({
+          id: `premium-guide-${guide.id}`,
+          name: title,
+          description: plainContent.substring(0, 100) + (plainContent.length > 100 ? "..." : ""),
+          type: "premium",
+          category: guideType === "community" ? "커뮤니티 가이드" : "프리미엄 가이드"
+        });
+      }
+    });
+
     EXCHANGE_LOCATIONS.forEach((location) => {
       if (
         location.name.toLowerCase().includes(searchTerm) ||
@@ -236,8 +267,14 @@ export default function Search() {
       }
     } else if (result.type === "tip" && result.sectionId) {
       setLocation(`/travel-tips?section=${result.sectionId}&item=${result.itemIndex}`);
-    } else if (result.type === "premium" && result.sectionId) {
-      setLocation(`/premium?category=${result.sectionId}&item=${result.itemIndex}`);
+    } else if (result.type === "premium") {
+      // Handle database premium guides (premium-guide-{id} format)
+      if (result.id.startsWith("premium-guide-")) {
+        const guideId = result.id.replace("premium-guide-", "");
+        setLocation(`/premium/${guideId}`);
+      } else if (result.sectionId) {
+        setLocation(`/premium?category=${result.sectionId}&item=${result.itemIndex}`);
+      }
     } else if (result.type === "currency") {
       setLocation("/currency");
     } else if (result.type === "airport" && result.sectionId) {
