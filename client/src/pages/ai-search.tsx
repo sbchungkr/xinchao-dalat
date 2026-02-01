@@ -330,7 +330,7 @@ export default function AISearch() {
                 </div>
                 
                 {message.role === "assistant" && message.relatedBusinesses && message.relatedBusinesses.length > 0 && (
-                  <div className="mt-3 ml-10 space-y-2">
+                  <div className="mt-4 ml-10 space-y-3">
                     <p className="text-xs text-muted-foreground mb-2">관련 업소</p>
                     {message.relatedBusinesses.map((business) => (
                       <BusinessCard key={business.id} business={business} />
@@ -339,7 +339,7 @@ export default function AISearch() {
                 )}
                 
                 {message.role === "assistant" && message.relatedSpots && message.relatedSpots.length > 0 && (
-                  <div className="mt-3 ml-10 space-y-2">
+                  <div className="mt-4 ml-10 space-y-3">
                     <p className="text-xs text-muted-foreground mb-2">관련 관광지</p>
                     {message.relatedSpots.map((spot) => (
                       <SpotCard key={spot.id} spot={spot} />

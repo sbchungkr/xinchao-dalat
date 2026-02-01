@@ -7270,11 +7270,11 @@ ${relationContext}
 중요 규칙:
 1. 한국어로 답변하세요
 2. 제공된 데이터에 있는 정보만 사용하세요
-3. **관련된 업소는 반드시 모두 추천하세요** - 검색어와 관련된 업소가 여러 개 있으면 전부 포함하세요
-4. 업소를 추천할 때는 반드시 [BUSINESS:업소ID] 형식으로 ID를 포함하세요. 예: [BUSINESS:abc123]
-5. 관광지를 추천할 때는 [SPOT:관광지ID] 형식으로 ID를 포함하세요. 예: [SPOT:spot-1]
-6. 뉴스나 공지를 언급할 때는 제목과 요약을 답변에 포함하세요
-7. 카테고리 검색 시 해당 카테고리의 모든 업소를 나열하세요 (예: 오토바이 렌탈 → motorbike, vn-motorbike 카테고리의 모든 업소)
+3. **검색어와 직접적으로 관련된 업소만 추천하세요** - 예: "오토바이 렌탈" 검색 시 카테고리가 motorbike인 업소만 추천
+4. **절대로 관련 없는 업소를 추천하지 마세요** - 검색어와 카테고리가 다른 업소는 제외
+5. 업소를 추천할 때는 반드시 [BUSINESS:업소ID] 형식으로 ID를 포함하세요. 예: [BUSINESS:abc123]
+6. 관광지를 추천할 때는 [SPOT:관광지ID] 형식으로 ID를 포함하세요. 예: [SPOT:spot-1]
+7. 뉴스나 공지를 언급할 때는 제목과 요약을 답변에 포함하세요
 8. 데이터에 없는 내용은 "해당 정보를 찾을 수 없습니다. 다른 검색어로 시도해보세요."라고 안내하세요
 9. 답변은 간결하고 실용적으로 작성하세요
 ${!isPremium && !isAdmin ? '10. 프리미엄 가이드 관련 질문이면 "프리미엄 회원 전용 콘텐츠입니다"라고 안내하세요' : ''}
@@ -7329,9 +7329,49 @@ ${activePremiumGuides.map((g: any) => `- ID: premium-${g.id}, 제목: ${g.title}
         return idMatch ? idMatch[1] : null;
       }).filter(Boolean) as string[];
       
-      // Get related businesses data
+      // Define keyword to category mapping for filtering
+      const keywordCategoryMap: Record<string, string[]> = {
+        '오토바이': ['motorbike', 'vn-motorbike'],
+        '바이크': ['motorbike', 'vn-motorbike'],
+        '스쿠터': ['motorbike', 'vn-motorbike'],
+        '렌탈': ['motorbike', 'vn-motorbike', 'rentcar', 'vn-rentcar'],
+        '렌트카': ['rentcar', 'vn-rentcar'],
+        '마사지': ['massage', 'vn-massage', 'foot-massage', 'vn-foot-massage'],
+        '골프': ['golf', 'vn-golf'],
+        '식당': ['restaurant', 'vn-restaurant'],
+        '맛집': ['restaurant', 'vn-restaurant'],
+        '카페': ['cafe', 'vn-cafe'],
+        '호텔': ['hotel', 'vn-hotel'],
+        '숙소': ['hotel', 'vn-hotel'],
+        '뷰티': ['beauty', 'vn-beauty'],
+        '미용': ['beauty', 'vn-beauty'],
+        '네일': ['nail', 'vn-nail'],
+        '노래방': ['karaoke', 'vn-karaoke'],
+        '술집': ['bar', 'vn-bar'],
+        '투어': ['tour', 'vn-tour'],
+        '마트': ['mart', 'vn-mart'],
+      };
+      
+      // Extract relevant categories from query keywords
+      const queryLower = query.toLowerCase();
+      let relevantCategories: string[] = [];
+      for (const [keyword, categories] of Object.entries(keywordCategoryMap)) {
+        if (queryLower.includes(keyword)) {
+          relevantCategories.push(...categories);
+        }
+      }
+      
+      // Get related businesses data with category filtering
       const relatedBusinesses = approvedBusinesses
         .filter(b => mentionedBusinessIds.includes(b.id))
+        .filter(b => {
+          // If we found relevant categories from the query, filter by them
+          if (relevantCategories.length > 0) {
+            return relevantCategories.includes(b.categoryId);
+          }
+          // If no specific category keywords found, include all mentioned businesses
+          return true;
+        })
         .map(b => ({
           id: b.id,
           name: b.name,
