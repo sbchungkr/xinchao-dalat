@@ -7163,6 +7163,107 @@ ${relationContext}
     }
   });
 
+  // AI Search endpoint - uses OpenAI to provide intelligent search
+  app.post("/api/ai-search", authMiddleware, async (req: Request, res: Response) => {
+    try {
+      const { query } = req.body;
+      const authReq = req as AuthenticatedRequest;
+      const user = authReq.user;
+      
+      if (!query || typeof query !== 'string' || query.trim().length === 0) {
+        return res.status(400).json({ error: "검색어를 입력해주세요" });
+      }
+      
+      if (query.length > 500) {
+        return res.status(400).json({ error: "검색어가 너무 깁니다 (최대 500자)" });
+      }
+      
+      // Determine user access level
+      const isPremium = user?.tier === 'premium' || 
+                        (user?.subscriptionStatus === 'active' && 
+                         user?.subscriptionExpiresAt && 
+                         new Date(user.subscriptionExpiresAt) > new Date());
+      const isAdmin = user?.role === 'admin' || user?.role === 'subadmin';
+      
+      // Fetch searchable content based on access level
+      const [approvedBusinesses, allCategories, activePremiumGuides] = await Promise.all([
+        // Approved businesses (public)
+        db.select().from(businessRegistrations)
+          .where(and(
+            eq(businessRegistrations.status, "approved"),
+            eq(businessRegistrations.isActive, true)
+          ))
+          .limit(100),
+        // Categories (public)
+        db.select().from(categories)
+          .where(eq(categories.isActive, true)),
+        // Premium guides (only for premium/admin users)
+        (isPremium || isAdmin) 
+          ? db.select().from(premiumGuides)
+              .where(eq(premiumGuides.isActive, true))
+              .limit(50)
+          : Promise.resolve([])
+      ]);
+      
+      // Build context for AI
+      let contextData = `
+다낭 여행 가이드 앱의 검색 데이터입니다.
+
+## 등록된 업소 목록 (${approvedBusinesses.length}개):
+${approvedBusinesses.map(b => `- ${b.name}: ${b.description || '설명 없음'} (카테고리: ${b.categoryId}, 전화: ${b.phone || '없음'})`).join('\n')}
+
+## 카테고리 목록:
+${allCategories.map(c => `- ${c.id}: ${c.name}`).join('\n')}
+`;
+      
+      if ((isPremium || isAdmin) && activePremiumGuides.length > 0) {
+        contextData += `
+## 프리미엄 가이드 (${activePremiumGuides.length}개):
+${activePremiumGuides.map(g => `- ${g.title}: ${g.summary || g.subtitle || '설명 없음'}`).join('\n')}
+`;
+      }
+      
+      // Call OpenAI for intelligent search
+      const systemPrompt = `당신은 다낭(베트남) 여행 가이드 앱의 AI 검색 어시스턴트입니다.
+사용자의 질문에 대해 아래 제공된 데이터를 기반으로 친절하고 유용한 답변을 제공하세요.
+
+규칙:
+1. 한국어로 답변하세요
+2. 제공된 데이터에 있는 정보만 사용하세요
+3. 관련 업소나 장소를 추천할 때는 이름과 간단한 설명을 포함하세요
+4. 데이터에 없는 내용은 "해당 정보를 찾을 수 없습니다"라고 안내하세요
+5. 답변은 간결하고 실용적으로 작성하세요
+${!isPremium && !isAdmin ? '6. 프리미엄 가이드 관련 질문이면 "프리미엄 회원 전용 콘텐츠입니다"라고 안내하세요' : ''}
+
+${contextData}`;
+
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o-mini",
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: query }
+        ],
+        max_tokens: 1000,
+        temperature: 0.7,
+      });
+      
+      const answer = response.choices[0]?.message?.content || "답변을 생성할 수 없습니다.";
+      
+      res.json({
+        query,
+        answer,
+        isPremium: isPremium || isAdmin,
+        timestamp: new Date().toISOString(),
+      });
+    } catch (error: any) {
+      console.error("AI Search error:", error);
+      if (error.code === 'insufficient_quota' || error.message?.includes('quota')) {
+        return res.status(503).json({ error: "AI 서비스를 일시적으로 사용할 수 없습니다" });
+      }
+      res.status(500).json({ error: "AI 검색 중 오류가 발생했습니다" });
+    }
+  });
+
   app.post("/api/link-preview", async (req: Request, res: Response) => {
     try {
       const { url } = req.body;
