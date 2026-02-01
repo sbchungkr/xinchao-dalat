@@ -17,7 +17,7 @@ interface SearchResult {
   description: string;
   type: "spot" | "place" | "tip" | "premium" | "currency" | "airport" | "community" | "announcement" | "news" | "embassy";
   category?: string;
-  categoryKey?: string; // 원본 카테고리 키 (community posts용)
+  categoryKey?: string;
   sectionId?: string;
   itemIndex?: number;
   postNumber?: number;
@@ -28,42 +28,21 @@ export default function Search() {
   const searchString = useSearch();
   const [, setLocation] = useLocation();
   
-  // Fetch approved businesses from database API
-  const { data: approvedBusinesses } = useQuery<{ businesses: any[]; total: number }>({
-    queryKey: ["/api/businesses?limit=500"],
-  });
-  
-  // Fetch premium guides from database API
-  const { data: premiumGuidesData } = useQuery<{ guides: any[]; total: number }>({
-    queryKey: ["/api/premium-guides?limit=500"],
-  });
-  
-  // Fetch community posts from database API
-  const { data: communityPostsData } = useQuery<{ posts: any[]; total: number }>({
-    queryKey: ["/api/community/posts?limit=500"],
-  });
-  
-  // Fetch announcements from database API
-  const { data: announcementsData } = useQuery<{ announcements: any[]; total: number }>({
-    queryKey: ["/api/announcements?limit=100"],
-  });
-  
-  // Fetch news articles from database API
-  const { data: newsData } = useQuery<{ articles: any[]; total: number }>({
-    queryKey: ["/api/news?limit=100"],
-  });
-  
-  // Fetch embassy notices from database API
-  const { data: embassyData } = useQuery<{ notices: any[]; total: number }>({
-    queryKey: ["/api/embassy-notices?limit=100"],
-  });
-  
   const initialQuery = useMemo(() => {
     const params = new URLSearchParams(searchString);
     return params.get("q") || "";
   }, []);
   
   const [query, setQuery] = useState(initialQuery);
+  const [debouncedQuery, setDebouncedQuery] = useState(query);
+  
+  // Debounce search query
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(query);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [query]);
   
   useEffect(() => {
     const params = new URLSearchParams(searchString);
@@ -72,6 +51,19 @@ export default function Search() {
       setQuery(urlQuery);
     }
   }, [searchString]);
+  
+  // Server-side search for database content
+  const { data: serverResults, isLoading: isServerLoading } = useQuery<{ results: SearchResult[]; total: number }>({
+    queryKey: ["/api/search", debouncedQuery],
+    queryFn: async () => {
+      if (!debouncedQuery.trim() || debouncedQuery.length < 2) {
+        return { results: [], total: 0 };
+      }
+      const response = await fetch(`/api/search?q=${encodeURIComponent(debouncedQuery)}&limit=30`);
+      return response.json();
+    },
+    enabled: debouncedQuery.length >= 2,
+  });
   
   const updateQuery = (newQuery: string) => {
     setQuery(newQuery);
@@ -82,12 +74,14 @@ export default function Search() {
     }
   };
 
+  // Combine server results with static data search (spots, tips, premium-data.json, currency, airport)
   const results = useMemo(() => {
     if (!query.trim()) return [];
 
     const searchTerm = query.toLowerCase();
     const allResults: SearchResult[] = [];
 
+    // Search static spots data
     spotsData.spots.forEach((spot) => {
       if (
         spot.name.toLowerCase().includes(searchTerm) ||
@@ -104,30 +98,7 @@ export default function Search() {
       }
     });
 
-    // Search database businesses (다낭 핫플레이스) - exclude exchange offices
-    const businesses = approvedBusinesses?.businesses || [];
-    businesses
-      .filter((business: any) => business.categoryId !== "exchange")
-      .forEach((business: any) => {
-        const name = business.name || "";
-        const description = business.description || "";
-        const category = business.categoryId || "";
-        
-        if (
-          name.toLowerCase().includes(searchTerm) ||
-          description.toLowerCase().includes(searchTerm) ||
-          category.toLowerCase().includes(searchTerm)
-        ) {
-          allResults.push({
-            id: `business-${business.id}`,
-            name: name,
-            description: description.substring(0, 100) + (description.length > 100 ? "..." : ""),
-            type: "place",
-            category: category
-          });
-        }
-      });
-
+    // Search static travel tips data
     travelTipsData.sections.forEach((section) => {
       if (section.items && Array.isArray(section.items)) {
         section.items.forEach((item, itemIndex) => {
@@ -150,9 +121,10 @@ export default function Search() {
       }
     });
 
+    // Search static premium-data.json
     premiumData.categories.forEach((category) => {
       if (category.items && Array.isArray(category.items)) {
-        category.items.forEach((item, itemIndex) => {
+        category.items.forEach((item: any, itemIndex: number) => {
           if (
             item.title.toLowerCase().includes(searchTerm) ||
             (item.description && item.description.toLowerCase().includes(searchTerm)) ||
@@ -172,32 +144,7 @@ export default function Search() {
       }
     });
 
-    // Search database premium guides
-    const premiumGuides = premiumGuidesData?.guides || [];
-    premiumGuides.forEach((guide: any) => {
-      const title = guide.title || "";
-      const content = guide.content || "";
-      const categoryId = guide.categoryId || "";
-      const guideType = guide.guideType || "";
-      
-      // Strip HTML tags for search
-      const plainContent = content.replace(/<[^>]*>/g, "");
-      
-      if (
-        title.toLowerCase().includes(searchTerm) ||
-        plainContent.toLowerCase().includes(searchTerm) ||
-        categoryId.toLowerCase().includes(searchTerm)
-      ) {
-        allResults.push({
-          id: `premium-guide-${guide.id}`,
-          name: title,
-          description: plainContent.substring(0, 100) + (plainContent.length > 100 ? "..." : ""),
-          type: "premium",
-          category: guideType === "community" ? "커뮤니티 가이드" : "프리미엄 가이드"
-        });
-      }
-    });
-
+    // Search static currency data
     EXCHANGE_LOCATIONS.forEach((location) => {
       if (
         location.name.toLowerCase().includes(searchTerm) ||
@@ -249,6 +196,7 @@ export default function Search() {
       }
     });
 
+    // Search static airport data
     AIRPORT_SECTIONS.forEach((section) => {
       section.items.forEach((item, itemIndex) => {
         if (
@@ -271,120 +219,20 @@ export default function Search() {
       });
     });
 
-    // Search database community posts (커뮤니티 게시글)
-    const communityPosts = communityPostsData?.posts || [];
-    communityPosts.forEach((post: any) => {
-      const title = post.title || "";
-      const content = post.content || "";
-      const category = post.category || "";
-      
-      // Strip HTML tags for search
-      const plainContent = content.replace(/<[^>]*>/g, "");
-      
-      if (
-        title.toLowerCase().includes(searchTerm) ||
-        plainContent.toLowerCase().includes(searchTerm)
-      ) {
-        const categoryLabels: Record<string, string> = {
-          "free": "자유게시판",
-          "travel": "여행정보",
-          "shopping": "쇼핑정보",
-          "living": "생활정보",
-          "recommend": "추천업소",
-          "sports": "스포츠/취미",
-          "learning": "학습",
-          "festival": "축제/이벤트",
-          "realestate": "부동산",
-          "community": "커뮤니티",
-          "nightlife": "유흥정보",
-          "companion": "동행/모임",
-          "fleamarket": "다낭 당근마트",
-          "qna": "묻고답하기"
-        };
-        allResults.push({
-          id: `community-${post.id}`,
-          name: title,
-          description: plainContent.substring(0, 100) + (plainContent.length > 100 ? "..." : ""),
-          type: "community",
-          category: categoryLabels[category] || category,
-          categoryKey: category, // 원본 카테고리 키 저장
-          postNumber: post.postNumber
-        });
-      }
+    // Combine with server results (database content)
+    const serverData = serverResults?.results || [];
+    const combined = [...allResults, ...serverData];
+    
+    // Remove duplicates by id
+    const seen = new Set<string>();
+    const unique = combined.filter((item) => {
+      if (seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
     });
 
-    // Search database announcements (공지사항)
-    const announcements = announcementsData?.announcements || [];
-    announcements.forEach((announcement: any) => {
-      const title = announcement.title || "";
-      const content = announcement.content || "";
-      
-      const plainContent = content.replace(/<[^>]*>/g, "");
-      
-      if (
-        title.toLowerCase().includes(searchTerm) ||
-        plainContent.toLowerCase().includes(searchTerm)
-      ) {
-        allResults.push({
-          id: `announcement-${announcement.id}`,
-          name: title,
-          description: plainContent.substring(0, 100) + (plainContent.length > 100 ? "..." : ""),
-          type: "announcement",
-          category: "공지사항"
-        });
-      }
-    });
-
-    // Search database news articles (뉴스)
-    const newsArticles = newsData?.articles || [];
-    newsArticles.forEach((article: any) => {
-      const title = article.title || "";
-      const content = article.content || "";
-      const summary = article.summary || "";
-      
-      const plainContent = content.replace(/<[^>]*>/g, "");
-      
-      if (
-        title.toLowerCase().includes(searchTerm) ||
-        plainContent.toLowerCase().includes(searchTerm) ||
-        summary.toLowerCase().includes(searchTerm)
-      ) {
-        allResults.push({
-          id: `news-${article.id}`,
-          name: title,
-          description: summary || (plainContent.substring(0, 100) + (plainContent.length > 100 ? "..." : "")),
-          type: "news",
-          category: "다낭 뉴스"
-        });
-      }
-    });
-
-    // Search database embassy notices (대사관 공지)
-    const embassyNotices = embassyData?.notices || [];
-    embassyNotices.forEach((notice: any) => {
-      const title = notice.title || "";
-      const content = notice.content || "";
-      
-      const plainContent = content.replace(/<[^>]*>/g, "");
-      
-      if (
-        title.toLowerCase().includes(searchTerm) ||
-        plainContent.toLowerCase().includes(searchTerm) ||
-        searchTerm.includes("대사관") ||
-        searchTerm.includes("영사관")
-      ) {
-        allResults.push({
-          id: `embassy-${notice.id}`,
-          name: title,
-          description: plainContent.substring(0, 100) + (plainContent.length > 100 ? "..." : ""),
-          type: "embassy",
-          category: "대사관 공지"
-        });
-      }
-    });
-
-    return allResults.slice(0, 50);
-  }, [query, approvedBusinesses, premiumGuidesData, communityPostsData, announcementsData, newsData, embassyData]);
+    return unique.slice(0, 50);
+  }, [query, serverResults]);
 
   const popularSearches = ["해변", "커피", "마사지", "쌀국수", "미슐랭", "환전", "그랩"];
 
@@ -392,7 +240,6 @@ export default function Search() {
     if (result.type === "spot") {
       setLocation(`/spots/${result.id}`);
     } else if (result.type === "place") {
-      // Handle database business IDs (business-{id} format)
       if (result.id.startsWith("business-")) {
         const businessId = result.id.replace("business-", "");
         setLocation(`/places?business=${businessId}`);
@@ -402,7 +249,6 @@ export default function Search() {
     } else if (result.type === "tip" && result.sectionId) {
       setLocation(`/travel-tips?section=${result.sectionId}&item=${result.itemIndex}`);
     } else if (result.type === "premium") {
-      // Handle database premium guides (premium-guide-{id} format)
       if (result.id.startsWith("premium-guide-")) {
         const guideId = result.id.replace("premium-guide-", "");
         setLocation(`/premium/${guideId}`);
@@ -414,7 +260,6 @@ export default function Search() {
     } else if (result.type === "airport" && result.sectionId) {
       setLocation(`/airport?section=${result.sectionId}`);
     } else if (result.type === "community") {
-      // Handle community posts - use postNumber and categoryKey for URL
       if (result.postNumber && result.categoryKey) {
         setLocation(`/community/${result.categoryKey}/${result.postNumber}`);
       }
@@ -527,16 +372,16 @@ export default function Search() {
             placeholder="관광지, 맛집, 여행팁 검색..."
             value={query}
             onChange={(e) => updateQuery(e.target.value)}
-            className="pl-10 pr-10 h-12 rounded-xl border-[#E0E0E0] dark:border-[#404244] bg-[#F8F9FA] dark:bg-[#353739]"
-            data-testid="input-search"
+            className="pl-10 pr-10 h-11 bg-[#F8F9FA] dark:bg-[#1A1A1A] border-[#E0E0E0] dark:border-[#404244] rounded-xl"
+            data-testid="search-input"
           />
           {query && (
             <button
               onClick={() => updateQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2"
-              data-testid="button-clear"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1"
+              data-testid="clear-search"
             >
-              <X className="w-5 h-5 text-[#999999]" />
+              <X className="w-4 h-4 text-[#999999]" />
             </button>
           )}
         </div>
@@ -599,6 +444,11 @@ export default function Search() {
               </Link>
             </div>
           </>
+        ) : isServerLoading && results.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-16 text-center">
+            <div className="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin mb-4" style={{ borderColor: primaryColor, borderTopColor: 'transparent' }} />
+            <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">검색 중...</p>
+          </div>
         ) : results.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center" data-testid="no-results">
             <SearchIcon className="w-12 h-12 text-[#999999] mb-4" />

@@ -7259,6 +7259,170 @@ ${relationContext}
     }
   });
 
+  // Unified server-side search API
+  app.get("/api/search", async (req: Request, res: Response) => {
+    try {
+      const { q, limit = "30" } = req.query;
+      const searchQuery = (q as string || "").toLowerCase().trim();
+      const maxResults = Math.min(parseInt(limit as string) || 30, 50);
+      
+      if (!searchQuery || searchQuery.length < 2) {
+        return res.json({ results: [], total: 0 });
+      }
+
+      const results: any[] = [];
+      const searchPattern = `%${searchQuery}%`;
+
+      // Search businesses (approved only, exclude exchange)
+      const businesses = await db
+        .select()
+        .from(businessRegistrations)
+        .where(
+          and(
+            eq(businessRegistrations.status, "approved"),
+            ne(businessRegistrations.categoryId, "exchange"),
+            or(
+              sql`LOWER(${businessRegistrations.name}) LIKE ${searchPattern}`,
+              sql`LOWER(${businessRegistrations.description}) LIKE ${searchPattern}`
+            )
+          )
+        )
+        .limit(10);
+
+      businesses.forEach((b) => {
+        results.push({
+          id: `business-${b.id}`,
+          name: b.name,
+          description: (b.description || "").substring(0, 100),
+          type: "place",
+          category: b.categoryId || ""
+        });
+      });
+
+      // Search premium guides
+      const guides = await db
+        .select()
+        .from(premiumGuides)
+        .where(
+          and(
+            eq(premiumGuides.isActive, true),
+            or(
+              sql`LOWER(${premiumGuides.title}) LIKE ${searchPattern}`,
+              sql`LOWER(${premiumGuides.content}) LIKE ${searchPattern}`
+            )
+          )
+        )
+        .limit(10);
+
+      guides.forEach((g) => {
+        const plainContent = (g.content || "").replace(/<[^>]*>/g, "");
+        results.push({
+          id: `premium-guide-${g.id}`,
+          name: g.title,
+          description: plainContent.substring(0, 100),
+          type: "premium",
+          category: g.guideType === "community" ? "커뮤니티 가이드" : "프리미엄 가이드"
+        });
+      });
+
+      // Search community posts
+      const posts = await db
+        .select()
+        .from(communityPosts)
+        .where(
+          and(
+            eq(communityPosts.isActive, true),
+            or(
+              sql`LOWER(${communityPosts.title}) LIKE ${searchPattern}`,
+              sql`LOWER(${communityPosts.content}) LIKE ${searchPattern}`
+            )
+          )
+        )
+        .limit(10);
+
+      const categoryLabels: Record<string, string> = {
+        "free": "자유게시판", "travel": "여행정보", "shopping": "쇼핑정보",
+        "living": "생활정보", "recommend": "추천업소", "sports": "스포츠/취미",
+        "learning": "학습", "festival": "축제/이벤트", "realestate": "부동산",
+        "community": "커뮤니티", "nightlife": "유흥정보", "companion": "동행/모임",
+        "fleamarket": "다낭 당근마트", "qna": "묻고답하기"
+      };
+
+      posts.forEach((p) => {
+        const plainContent = (p.content || "").replace(/<[^>]*>/g, "");
+        results.push({
+          id: `community-${p.id}`,
+          name: p.title,
+          description: plainContent.substring(0, 100),
+          type: "community",
+          category: categoryLabels[p.category] || p.category,
+          categoryKey: p.category,
+          postNumber: p.postNumber
+        });
+      });
+
+      // Search announcements
+      const announcementResults = await db
+        .select()
+        .from(announcements)
+        .where(
+          and(
+            eq(announcements.isActive, true),
+            or(
+              sql`LOWER(${announcements.title}) LIKE ${searchPattern}`,
+              sql`LOWER(${announcements.content}) LIKE ${searchPattern}`
+            )
+          )
+        )
+        .limit(5);
+
+      announcementResults.forEach((a) => {
+        const plainContent = (a.content || "").replace(/<[^>]*>/g, "");
+        results.push({
+          id: `announcement-${a.id}`,
+          name: a.title,
+          description: plainContent.substring(0, 100),
+          type: "announcement",
+          category: "공지사항"
+        });
+      });
+
+      // Search embassy notices
+      const embassyResults = await db
+        .select()
+        .from(embassyNotices)
+        .where(
+          and(
+            eq(embassyNotices.isActive, true),
+            or(
+              sql`LOWER(${embassyNotices.title}) LIKE ${searchPattern}`,
+              sql`LOWER(${embassyNotices.content}) LIKE ${searchPattern}`
+            )
+          )
+        )
+        .limit(5);
+
+      embassyResults.forEach((e) => {
+        const plainContent = (e.content || "").replace(/<[^>]*>/g, "");
+        results.push({
+          id: `embassy-${e.id}`,
+          name: e.title,
+          description: plainContent.substring(0, 100),
+          type: "embassy",
+          category: "대사관 공지"
+        });
+      });
+
+      res.json({ 
+        results: results.slice(0, maxResults), 
+        total: results.length 
+      });
+    } catch (error) {
+      console.error("Search error:", error);
+      res.status(500).json({ error: "Search failed" });
+    }
+  });
+
   return httpServer;
 }
 
