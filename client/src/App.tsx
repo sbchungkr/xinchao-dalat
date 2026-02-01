@@ -67,7 +67,6 @@ const BusinessReservations = lazy(() => import("@/pages/business-reservations"))
 const Notifications = lazy(() => import("@/pages/notifications"));
 const PartnerBoard = lazy(() => import("@/pages/partner-board"));
 const PartnerBoardDetail = lazy(() => import("@/pages/partner-board-detail"));
-const AISearch = lazy(() => import("@/pages/ai-search"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 const AdminDashboard = lazy(() => import("@/pages/admin/dashboard"));
@@ -124,7 +123,6 @@ function Routes() {
         <Route path="/business/:id" component={BusinessDetail} />
         <Route path="/partner-board" component={PartnerBoard} />
         <Route path="/partner-board/:id" component={PartnerBoardDetail} />
-        <Route path="/ai-search" component={AISearch} />
         <Route path="/admin">
           {() => (
             <AdminGuard>
