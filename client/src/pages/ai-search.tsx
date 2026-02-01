@@ -1,25 +1,55 @@
 import { useState, useRef, useEffect } from "react";
-import { Search, Sparkles, Send, Loader2, Crown, ArrowLeft, User, Bot, AlertCircle } from "lucide-react";
+import { Search, Sparkles, Send, Loader2, User, Bot, AlertCircle, MapPin, Phone, ChevronRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { Link, useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 
+interface RelatedBusiness {
+  id: string;
+  name: string;
+  description: string | null;
+  categoryId: string;
+  mainImage: string | null;
+  phone: string | null;
+  address: string | null;
+}
+
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   timestamp: Date;
+  relatedBusinesses?: RelatedBusiness[];
 }
 
 interface SearchResponse {
   query: string;
   answer: string;
+  relatedBusinesses: RelatedBusiness[];
   isPremium: boolean;
   timestamp: string;
 }
+
+const CATEGORY_NAMES: Record<string, string> = {
+  'massage': '마사지',
+  'foot-massage': '풋마사지',
+  'beauty': '뷰티',
+  'bathhouse': '목욕탕',
+  'restaurant': '식당',
+  'bar': '술집',
+  'cafe': '카페',
+  'karaoke': '노래방',
+  'golf': '골프',
+  'hotel': '숙박',
+  'tour': '투어',
+  'rentcar': '렌트카',
+  'motorbike': '오토바이',
+  'mart': '마트',
+};
 
 export default function AISearch() {
   const { primaryColor } = useTheme();
@@ -50,6 +80,7 @@ export default function AISearch() {
         role: "assistant",
         content: data.answer,
         timestamp: new Date(data.timestamp),
+        relatedBusinesses: data.relatedBusinesses,
       }]);
     },
     onError: (error: any) => {
@@ -113,41 +144,60 @@ export default function AISearch() {
     inputRef.current?.focus();
   };
 
-  return (
-    <div className="flex flex-col h-screen bg-background">
-      <header className="sticky top-0 z-50 bg-white dark:bg-[#1A1A1A] border-b">
-        <div className="flex items-center h-14 px-4">
-          <button 
-            onClick={() => setLocation("/")}
-            className="mr-3"
-            data-testid="button-back"
-          >
-            <ArrowLeft className="h-6 w-6" />
-          </button>
-          <div className="flex items-center gap-2">
-            <div 
-              className="w-8 h-8 rounded-full flex items-center justify-center"
-              style={{ backgroundColor: primaryColor }}
-            >
-              <Sparkles className="h-4 w-4 text-white" />
-            </div>
-            <div>
-              <h1 className="font-bold text-lg">AI 검색</h1>
-              <p className="text-xs text-muted-foreground">다낭 여행 AI 어시스턴트</p>
-            </div>
-          </div>
-          {isPremium && (
-            <div className="ml-auto flex items-center gap-1 px-2 py-1 rounded-full bg-amber-100 dark:bg-amber-900/30">
-              <Crown className="h-3 w-3 text-amber-500" />
-              <span className="text-xs font-medium text-amber-600 dark:text-amber-400">프리미엄</span>
+  const BusinessCard = ({ business }: { business: RelatedBusiness }) => (
+    <Link href={`/business/${business.id}`}>
+      <Card className="flex overflow-hidden hover-elevate active-elevate-2 cursor-pointer" data-testid={`card-business-${business.id}`}>
+        <div className="w-24 h-24 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
+          {business.mainImage ? (
+            <img 
+              src={business.mainImage} 
+              alt={business.name}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center">
+              <MapPin className="w-8 h-8 text-gray-400" />
             </div>
           )}
         </div>
-      </header>
+        <div className="flex-1 p-3 flex flex-col justify-between min-w-0">
+          <div>
+            <div className="flex items-center gap-2">
+              <h3 className="font-medium text-sm truncate">{business.name}</h3>
+              <span className="text-xs px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-muted-foreground flex-shrink-0">
+                {CATEGORY_NAMES[business.categoryId] || business.categoryId}
+              </span>
+            </div>
+            {business.description && (
+              <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
+                {business.description}
+              </p>
+            )}
+          </div>
+          <div className="flex items-center justify-between mt-2">
+            {business.phone && (
+              <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                <Phone className="w-3 h-3" />
+                <span>{business.phone}</span>
+              </div>
+            )}
+            <ChevronRight className="w-4 h-4 text-muted-foreground ml-auto" />
+          </div>
+        </div>
+      </Card>
+    </Link>
+  );
+
+  return (
+    <div className="flex flex-col min-h-screen bg-background pb-32">
+      <PageHeader 
+        title="AI 검색" 
+        icon={Sparkles}
+      />
       
-      <div className="flex-1 overflow-y-auto p-4 pb-32">
+      <div className="flex-1 p-4">
         {messages.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-full min-h-[60vh]">
+          <div className="flex flex-col items-center justify-center min-h-[60vh]">
             <div 
               className="w-16 h-16 rounded-full flex items-center justify-center mb-4"
               style={{ backgroundColor: `${primaryColor}20` }}
@@ -155,13 +205,12 @@ export default function AISearch() {
               <Sparkles className="h-8 w-8" style={{ color: primaryColor }} />
             </div>
             <h2 className="text-xl font-bold mb-2">다낭 여행 AI 검색</h2>
-            <p className="text-sm text-muted-foreground text-center mb-6 max-w-sm">
-              다낭 여행에 대해 무엇이든 물어보세요!<br />
-              맛집, 명소, 교통, 숙소 등 다양한 정보를 제공합니다.
+            <p className="text-sm text-muted-foreground text-center mb-6 max-w-sm px-4">
+              씬짜오 다낭 앱내에서 관광지, 맛집, 숙소, 교통 등 다양한 정보를 찾아 드립니다.
             </p>
             
             {!isLoggedIn && (
-              <Card className="p-4 mb-6 border-amber-200 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-800">
+              <Card className="p-4 mb-6 mx-4 border-amber-200 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-800">
                 <div className="flex items-start gap-3">
                   <AlertCircle className="h-5 w-5 text-amber-500 flex-shrink-0 mt-0.5" />
                   <div>
@@ -184,7 +233,7 @@ export default function AISearch() {
               </Card>
             )}
             
-            <div className="w-full max-w-md space-y-2">
+            <div className="w-full max-w-md space-y-2 px-4">
               <p className="text-xs text-muted-foreground text-center mb-3">추천 질문</p>
               {suggestedQueries.map((suggested, index) => (
                 <button
@@ -201,43 +250,51 @@ export default function AISearch() {
         ) : (
           <div className="space-y-4 max-w-2xl mx-auto">
             {messages.map((message, index) => (
-              <div
-                key={index}
-                className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
-              >
-                <div className={`flex items-start gap-2 max-w-[85%] ${message.role === "user" ? "flex-row-reverse" : ""}`}>
-                  <div 
-                    className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
-                      message.role === "user" 
-                        ? "bg-gray-200 dark:bg-gray-700" 
-                        : ""
-                    }`}
-                    style={message.role === "assistant" ? { backgroundColor: `${primaryColor}20` } : {}}
-                  >
-                    {message.role === "user" ? (
-                      <User className="h-4 w-4 text-gray-600 dark:text-gray-300" />
-                    ) : (
-                      <Bot className="h-4 w-4" style={{ color: primaryColor }} />
-                    )}
-                  </div>
-                  <div 
-                    className={`p-3 rounded-2xl ${
-                      message.role === "user" 
-                        ? "rounded-tr-sm text-white" 
-                        : "rounded-tl-sm bg-gray-100 dark:bg-gray-800"
-                    }`}
-                    style={message.role === "user" ? { backgroundColor: primaryColor } : {}}
-                  >
-                    <p className="text-sm whitespace-pre-wrap">{message.content}</p>
-                    <p className={`text-xs mt-1 ${
-                      message.role === "user" 
-                        ? "text-white/70" 
-                        : "text-muted-foreground"
-                    }`}>
-                      {message.timestamp.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })}
-                    </p>
+              <div key={index}>
+                <div className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}>
+                  <div className={`flex items-start gap-2 max-w-[85%] ${message.role === "user" ? "flex-row-reverse" : ""}`}>
+                    <div 
+                      className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
+                        message.role === "user" 
+                          ? "bg-gray-200 dark:bg-gray-700" 
+                          : ""
+                      }`}
+                      style={message.role === "assistant" ? { backgroundColor: `${primaryColor}20` } : {}}
+                    >
+                      {message.role === "user" ? (
+                        <User className="h-4 w-4 text-gray-600 dark:text-gray-300" />
+                      ) : (
+                        <Bot className="h-4 w-4" style={{ color: primaryColor }} />
+                      )}
+                    </div>
+                    <div 
+                      className={`p-3 rounded-2xl ${
+                        message.role === "user" 
+                          ? "rounded-tr-sm text-white" 
+                          : "rounded-tl-sm bg-gray-100 dark:bg-gray-800"
+                      }`}
+                      style={message.role === "user" ? { backgroundColor: primaryColor } : {}}
+                    >
+                      <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                      <p className={`text-xs mt-1 ${
+                        message.role === "user" 
+                          ? "text-white/70" 
+                          : "text-muted-foreground"
+                      }`}>
+                        {message.timestamp.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })}
+                      </p>
+                    </div>
                   </div>
                 </div>
+                
+                {message.role === "assistant" && message.relatedBusinesses && message.relatedBusinesses.length > 0 && (
+                  <div className="mt-3 ml-10 space-y-2">
+                    <p className="text-xs text-muted-foreground mb-2">관련 업소</p>
+                    {message.relatedBusinesses.map((business) => (
+                      <BusinessCard key={business.id} business={business} />
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
             
