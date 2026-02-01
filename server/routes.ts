@@ -7212,7 +7212,7 @@ ${relationContext}
           .limit(30),
         // Community posts (public)
         db.select().from(communityPosts)
-          .where(eq(communityPosts.status, "approved"))
+          .where(eq(communityPosts.isActive, true))
           .orderBy(desc(communityPosts.createdAt))
           .limit(50)
       ]);
