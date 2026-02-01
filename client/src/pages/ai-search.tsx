@@ -145,7 +145,7 @@ export default function AISearch() {
   };
 
   const BusinessCard = ({ business }: { business: RelatedBusiness }) => (
-    <Link href={`/places/business-${business.id}`}>
+    <Link href={`/places?id=${business.id}`}>
       <Card className="flex overflow-hidden hover-elevate active-elevate-2 cursor-pointer" data-testid={`card-business-${business.id}`}>
         <div className="w-24 h-24 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
           {business.mainImage ? (
