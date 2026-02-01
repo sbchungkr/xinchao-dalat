@@ -17,6 +17,7 @@ interface SearchResult {
   description: string;
   type: "spot" | "place" | "tip" | "premium" | "currency" | "airport" | "community" | "announcement" | "news" | "embassy";
   category?: string;
+  categoryKey?: string; // 원본 카테고리 키 (community posts용)
   sectionId?: string;
   itemIndex?: number;
   postNumber?: number;
@@ -286,7 +287,17 @@ export default function Search() {
       ) {
         const categoryLabels: Record<string, string> = {
           "free": "자유게시판",
+          "travel": "여행정보",
+          "shopping": "쇼핑정보",
+          "living": "생활정보",
           "recommend": "추천업소",
+          "sports": "스포츠/취미",
+          "learning": "학습",
+          "festival": "축제/이벤트",
+          "realestate": "부동산",
+          "community": "커뮤니티",
+          "nightlife": "유흥정보",
+          "companion": "동행/모임",
           "fleamarket": "다낭 당근마트",
           "qna": "묻고답하기"
         };
@@ -296,6 +307,7 @@ export default function Search() {
           description: plainContent.substring(0, 100) + (plainContent.length > 100 ? "..." : ""),
           type: "community",
           category: categoryLabels[category] || category,
+          categoryKey: category, // 원본 카테고리 키 저장
           postNumber: post.postNumber
         });
       }
@@ -402,13 +414,9 @@ export default function Search() {
     } else if (result.type === "airport" && result.sectionId) {
       setLocation(`/airport?section=${result.sectionId}`);
     } else if (result.type === "community") {
-      // Handle community posts - use postNumber for URL
-      if (result.postNumber) {
-        const category = result.category === "자유게시판" ? "free" : 
-                        result.category === "추천업소" ? "recommend" :
-                        result.category === "다낭 당근마트" ? "fleamarket" : 
-                        result.category === "묻고답하기" ? "qna" : "free";
-        setLocation(`/community/${category}/${result.postNumber}`);
+      // Handle community posts - use postNumber and categoryKey for URL
+      if (result.postNumber && result.categoryKey) {
+        setLocation(`/community/${result.categoryKey}/${result.postNumber}`);
       }
     } else if (result.type === "announcement") {
       const announcementId = result.id.replace("announcement-", "");
