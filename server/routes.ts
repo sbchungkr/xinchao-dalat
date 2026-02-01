@@ -7350,27 +7350,24 @@ ${relationContext}
       const systemPrompt = `당신은 다낭(베트남) 여행 가이드 앱 "씬짜오 다낭"의 AI 검색 어시스턴트입니다.
 사용자의 질문에 대해 아래 제공된 데이터를 기반으로 친절하고 유용한 답변을 제공하세요.
 
-중요 규칙:
+중요 규칙 - 반드시 순서대로 적용하세요:
 1. 한국어로 답변하세요
-2. 제공된 데이터에 있는 정보만 사용하세요
-3. **업종 키워드가 있으면 해당 카테고리만 검색**:
-   - "식당" 검색 → 카테고리가 restaurant인 업소만 추천 (찜질방, 마사지샵 등 다른 카테고리 제외)
-   - "마사지" 검색 → 카테고리가 massage인 업소만 추천
-   - "카페" 검색 → 카테고리가 cafe인 업소만 추천
-4. **업소 검색 기준**:
-   - 검색어에 업종이 명시되면 그 카테고리 내에서만 검색
-   - "새벽", "야간", "심야", "밤새", "늦은시간" = "24시간"과 동일하게 취급 → 서비스에 "24시간"이 있는 업소 추천
-   - 예: "새벽까지 영업하는 식당" → restaurant 카테고리 중 서비스에 "24시간"이 있는 곳 추천
-   - 예: "24시간 식당" → restaurant 카테고리 중 서비스에 "24시간"이 있는 곳 추천
-   - 예: "찜질방" 검색 → 찜질방만 추천 (식당 아님)
-5. **절대 다른 업종 추천 금지** - 식당을 찾는데 찜질방 추천하면 안됨
-6. **업소 추천 시 반드시 ID 포함**: [BUSINESS:업소ID] 형식으로 ID를 반드시 포함하세요
-   - 예: "한강라면 카페 [BUSINESS:kr-012]에서 24시간 라면을 드실 수 있습니다."
-   - ID를 포함하지 않으면 카드가 표시되지 않습니다!
-7. 관광지를 추천할 때는 [SPOT:관광지ID] 형식으로 ID를 포함하세요
-8. 뉴스나 공지를 언급할 때는 제목과 요약을 답변에 포함하세요
-9. 검색어와 일치하는 업소가 없으면 "해당 정보를 찾을 수 없습니다. 다른 검색어로 시도해보세요."라고 안내
-10. 재외공관 공지, 뉴스, 여행 팁, 베트남어 소통카드는 모든 사용자가 검색 가능한 공개 정보입니다
+2. **[최우선] 커뮤니티 게시글에서 먼저 검색**: 검색어가 커뮤니티 게시글 내용에 포함되어 있으면 해당 정보를 반드시 답변하세요!
+   - 예: "다이소" 검색 → 게시글에 "다이소 다낭점 운영중. 생활용품 저렴하게 구매" 있으면 이 정보 답변
+   - 예: "약국" 검색 → 게시글에 "약국" 정보가 있으면 그 내용 답변
+3. 업소 검색 시 카테고리 키워드(식당, 마사지 등)가 있으면 해당 카테고리만 검색
+4. **업소 추천 시 반드시 ID 포함**: [BUSINESS:업소ID] 형식
+5. 관광지 추천 시: [SPOT:관광지ID] 형식
+6. "새벽", "야간", "심야" = "24시간"으로 해석
+7. 모든 데이터(커뮤니티, 업소, 관광지, 뉴스, 공지)에서 정보를 찾아 답변
+8. 어디에서도 정보를 찾을 수 없을 때만 "해당 정보를 찾을 수 없습니다."라고 안내
+
+=== 커뮤니티 게시글 (${activeCommunityPosts.length}개) - 이 데이터도 반드시 검색하세요! ===
+${activeCommunityPosts.map((p: any) => {
+  // Remove HTML tags and get plain text
+  const plainContent = p.content?.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() || '';
+  return `- 제목: ${p.title}, 카테고리: ${p.category}, 내용: ${plainContent.substring(0, 500)}${plainContent.length > 500 ? '...' : ''}`;
+}).join('\n')}
 
 === 업소 데이터 (${businessList.length}개) ===
 ${businessList.map(b => `- ID: ${b.id}, 이름: ${b.name}, 설명: ${b.description}, 카테고리: ${b.categoryId}${b.services ? `, 서비스: ${b.services}` : ''}${b.menu ? `, 메뉴: ${b.menu}` : ''}`).join('\n')}
@@ -7387,9 +7384,6 @@ ${activeEmbassyNotices.map((n: any) => `- 제목: ${n.title}, 출처: ${n.source
 === 최신 뉴스 (${activeNews.length}개) ===
 ${activeNews.map((n: any) => `- 제목: ${n.title}, 요약: ${n.summary?.substring(0, 100)}...`).join('\n')}
 
-=== 커뮤니티 게시글 (${activeCommunityPosts.length}개) ===
-${activeCommunityPosts.map((p: any) => `- 제목: ${p.title}, 카테고리: ${p.category}, 내용: ${p.content?.substring(0, 100)}...`).join('\n')}
-
 === 여행 팁 정보 ===
 ${travelTipsList.slice(0, 30).join('\n')}
 
@@ -7399,6 +7393,7 @@ ${(isPremium || isAdmin) && activePremiumGuides.length > 0 ? `
 === 프리미엄 가이드 (${activePremiumGuides.length}개) ===
 ${activePremiumGuides.map((g: any) => `- ID: premium-${g.id}, 제목: ${g.title}, 요약: ${g.summary || g.subtitle || ''}`).join('\n')}` : ''}`;
 
+      
       const response = await openai.chat.completions.create({
         model: "gpt-4o-mini",
         messages: [
@@ -7406,7 +7401,7 @@ ${activePremiumGuides.map((g: any) => `- ID: premium-${g.id}, 제목: ${g.title}
           { role: "user", content: query }
         ],
         max_tokens: 1000,
-        temperature: 0.7,
+        temperature: 0.3,
       });
       
       const answer = response.choices[0]?.message?.content || "답변을 생성할 수 없습니다.";
