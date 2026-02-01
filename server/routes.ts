@@ -7247,8 +7247,57 @@ ${relationContext}
         console.error('Failed to load premium data:', e);
       }
       
+      // Define keyword to category mapping for filtering
+      const businessKeywordCategoryMap: Record<string, string[]> = {
+        '오토바이': ['motorbike', 'vn-motorbike'],
+        '바이크': ['motorbike', 'vn-motorbike'],
+        '스쿠터': ['motorbike', 'vn-motorbike'],
+        '렌탈': ['motorbike', 'vn-motorbike', 'rentcar', 'vn-rentcar'],
+        '렌트카': ['rentcar', 'vn-rentcar'],
+        '마사지': ['massage', 'vn-massage', 'foot-massage', 'vn-foot-massage'],
+        '골프': ['golf', 'vn-golf'],
+        '식당': ['restaurant', 'vn-restaurant', 'korean-restaurant', 'vn-korean-restaurant'],
+        '맛집': ['restaurant', 'vn-restaurant', 'korean-restaurant', 'vn-korean-restaurant'],
+        '음식점': ['restaurant', 'vn-restaurant', 'korean-restaurant', 'vn-korean-restaurant'],
+        '밥집': ['restaurant', 'vn-restaurant', 'korean-restaurant', 'vn-korean-restaurant'],
+        '카페': ['cafe', 'vn-cafe'],
+        '커피': ['cafe', 'vn-cafe'],
+        '호텔': ['hotel', 'vn-hotel'],
+        '숙소': ['hotel', 'vn-hotel'],
+        '리조트': ['hotel', 'vn-hotel', 'resort', 'vn-resort'],
+        '뷰티': ['beauty', 'vn-beauty'],
+        '미용': ['beauty', 'vn-beauty'],
+        '네일': ['nail', 'vn-nail'],
+        '노래방': ['karaoke', 'vn-karaoke'],
+        '술집': ['bar', 'vn-bar'],
+        '바': ['bar', 'vn-bar'],
+        '투어': ['tour', 'vn-tour'],
+        '마트': ['mart', 'vn-mart'],
+        '찜질방': ['bathhouse', 'vn-bathhouse', 'sauna', 'vn-sauna'],
+        '사우나': ['bathhouse', 'vn-bathhouse', 'sauna', 'vn-sauna'],
+        '병원': ['hospital', 'vn-hospital', 'clinic', 'vn-clinic'],
+        '치과': ['dental', 'vn-dental'],
+        '약국': ['pharmacy', 'vn-pharmacy'],
+      };
+      
+      // Extract relevant categories from query for AI filtering
+      const queryLower = query.toLowerCase();
+      let aiFilterCategories: string[] = [];
+      for (const [keyword, categories] of Object.entries(businessKeywordCategoryMap)) {
+        if (queryLower.includes(keyword)) {
+          aiFilterCategories.push(...categories);
+        }
+      }
+      // Remove duplicates
+      aiFilterCategories = [...new Set(aiFilterCategories)];
+      
       // Build business list for AI with IDs including services and menu
-      const businessList = approvedBusinesses.map(b => {
+      // Pre-filter by category if business type keyword is in query
+      const filteredBusinesses = aiFilterCategories.length > 0
+        ? approvedBusinesses.filter(b => aiFilterCategories.includes(b.categoryId))
+        : approvedBusinesses;
+      
+      const businessList = filteredBusinesses.map(b => {
         const services = Array.isArray(b.services) ? b.services.join(', ') : '';
         const menuItems = b.menuItems as Array<{name: string, price?: string}> | null;
         const menuNames = menuItems?.map(m => m.name).join(', ') || '';
@@ -7304,17 +7353,23 @@ ${relationContext}
 중요 규칙:
 1. 한국어로 답변하세요
 2. 제공된 데이터에 있는 정보만 사용하세요
-3. **업소 검색 기준**:
-   - 검색어가 업소의 "이름"에 포함되어 있으면 우선 추천
-   - 검색어가 업소의 "설명", "서비스", "메뉴"에 포함되어 있으면 추천
-   - 예: "라면" 검색 → 이름이나 메뉴에 "라면"이 포함된 업소 추천
-   - 예: "삼겹살" 검색 → 이름이나 메뉴에 "삼겹살"이 있는 업소만 추천
-4. **관련 없는 업소 제외** - 검색어가 이름/설명/서비스/메뉴에 없으면 제외
-5. 업소를 추천할 때는 반드시 [BUSINESS:업소ID] 형식으로 ID를 포함하세요. 예: [BUSINESS:abc123]
-6. 관광지를 추천할 때는 [SPOT:관광지ID] 형식으로 ID를 포함하세요. 예: [SPOT:spot-1]
-7. 뉴스나 공지를 언급할 때는 제목과 요약을 답변에 포함하세요
-8. 검색어와 일치하는 업소가 없으면 "해당 정보를 찾을 수 없습니다. 다른 검색어로 시도해보세요."라고 안내
-9. 답변은 간결하고 실용적으로 작성하세요
+3. **업종 키워드가 있으면 해당 카테고리만 검색**:
+   - "식당" 검색 → 카테고리가 restaurant인 업소만 추천 (찜질방, 마사지샵 등 다른 카테고리 제외)
+   - "마사지" 검색 → 카테고리가 massage인 업소만 추천
+   - "카페" 검색 → 카테고리가 cafe인 업소만 추천
+4. **업소 검색 기준**:
+   - 검색어에 업종이 명시되면 그 카테고리 내에서만 검색
+   - "새벽", "야간", "심야", "밤새", "늦은시간" = "24시간"과 동일하게 취급 → 서비스에 "24시간"이 있는 업소 추천
+   - 예: "새벽까지 영업하는 식당" → restaurant 카테고리 중 서비스에 "24시간"이 있는 곳 추천
+   - 예: "24시간 식당" → restaurant 카테고리 중 서비스에 "24시간"이 있는 곳 추천
+   - 예: "찜질방" 검색 → 찜질방만 추천 (식당 아님)
+5. **절대 다른 업종 추천 금지** - 식당을 찾는데 찜질방 추천하면 안됨
+6. **업소 추천 시 반드시 ID 포함**: [BUSINESS:업소ID] 형식으로 ID를 반드시 포함하세요
+   - 예: "한강라면 카페 [BUSINESS:kr-012]에서 24시간 라면을 드실 수 있습니다."
+   - ID를 포함하지 않으면 카드가 표시되지 않습니다!
+7. 관광지를 추천할 때는 [SPOT:관광지ID] 형식으로 ID를 포함하세요
+8. 뉴스나 공지를 언급할 때는 제목과 요약을 답변에 포함하세요
+9. 검색어와 일치하는 업소가 없으면 "해당 정보를 찾을 수 없습니다. 다른 검색어로 시도해보세요."라고 안내
 10. 재외공관 공지, 뉴스, 여행 팁, 베트남어 소통카드는 모든 사용자가 검색 가능한 공개 정보입니다
 
 === 업소 데이터 (${businessList.length}개) ===
@@ -7370,45 +7425,13 @@ ${activePremiumGuides.map((g: any) => `- ID: premium-${g.id}, 제목: ${g.title}
         return idMatch ? idMatch[1] : null;
       }).filter(Boolean) as string[];
       
-      // Define keyword to category mapping for filtering
-      const keywordCategoryMap: Record<string, string[]> = {
-        '오토바이': ['motorbike', 'vn-motorbike'],
-        '바이크': ['motorbike', 'vn-motorbike'],
-        '스쿠터': ['motorbike', 'vn-motorbike'],
-        '렌탈': ['motorbike', 'vn-motorbike', 'rentcar', 'vn-rentcar'],
-        '렌트카': ['rentcar', 'vn-rentcar'],
-        '마사지': ['massage', 'vn-massage', 'foot-massage', 'vn-foot-massage'],
-        '골프': ['golf', 'vn-golf'],
-        '식당': ['restaurant', 'vn-restaurant'],
-        '맛집': ['restaurant', 'vn-restaurant'],
-        '카페': ['cafe', 'vn-cafe'],
-        '호텔': ['hotel', 'vn-hotel'],
-        '숙소': ['hotel', 'vn-hotel'],
-        '뷰티': ['beauty', 'vn-beauty'],
-        '미용': ['beauty', 'vn-beauty'],
-        '네일': ['nail', 'vn-nail'],
-        '노래방': ['karaoke', 'vn-karaoke'],
-        '술집': ['bar', 'vn-bar'],
-        '투어': ['tour', 'vn-tour'],
-        '마트': ['mart', 'vn-mart'],
-      };
-      
-      // Extract relevant categories from query keywords
-      const queryLower = query.toLowerCase();
-      let relevantCategories: string[] = [];
-      for (const [keyword, categories] of Object.entries(keywordCategoryMap)) {
-        if (queryLower.includes(keyword)) {
-          relevantCategories.push(...categories);
-        }
-      }
-      
-      // Get related businesses data with category filtering
+      // Get related businesses data with category filtering (using aiFilterCategories from earlier)
       const relatedBusinesses = approvedBusinesses
         .filter(b => mentionedBusinessIds.includes(b.id))
         .filter(b => {
           // If we found relevant categories from the query, filter by them
-          if (relevantCategories.length > 0) {
-            return relevantCategories.includes(b.categoryId);
+          if (aiFilterCategories.length > 0) {
+            return aiFilterCategories.includes(b.categoryId);
           }
           // If no specific category keywords found, include all mentioned businesses
           return true;
