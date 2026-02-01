@@ -7187,13 +7187,12 @@ ${relationContext}
       
       // Fetch searchable content based on access level
       const [approvedBusinesses, allCategories, activePremiumGuides] = await Promise.all([
-        // Approved businesses (public)
+        // Approved businesses (public) - no limit to include all businesses
         db.select().from(businessRegistrations)
           .where(and(
             eq(businessRegistrations.status, "approved"),
             eq(businessRegistrations.isActive, true)
-          ))
-          .limit(100),
+          )),
         // Categories (public)
         db.select().from(categories)
           .where(eq(categories.isActive, true)),
@@ -7201,26 +7200,17 @@ ${relationContext}
         (isPremium || isAdmin) 
           ? db.select().from(premiumGuides)
               .where(eq(premiumGuides.isActive, true))
-              .limit(50)
           : Promise.resolve([])
       ]);
       
-      // Build context for AI
-      let contextData = `
-다낭 여행 가이드 앱의 검색 데이터입니다.
-
-## 등록된 업소 목록 (${approvedBusinesses.length}개):
-${approvedBusinesses.map(b => `- ${b.name}: ${b.description || '설명 없음'} (카테고리: ${b.categoryId}, 전화: ${b.phone || '없음'})`).join('\n')}
-
-## 카테고리 목록:
-${allCategories.map(c => `- ${c.id}: ${c.name}`).join('\n')}
-`;
-      
-      if ((isPremium || isAdmin) && activePremiumGuides.length > 0) {
-        contextData += `
-## 프리미엄 가이드 (${activePremiumGuides.length}개):
-${activePremiumGuides.map(g => `- ${g.title}: ${g.summary || g.subtitle || '설명 없음'}`).join('\n')}
-`;
+      // Load tourist spots data
+      let spotsData: any[] = [];
+      try {
+        const spotsPath = path.join(process.cwd(), 'client/src/data/spots.json');
+        const spotsContent = fs.readFileSync(spotsPath, 'utf-8');
+        spotsData = JSON.parse(spotsContent).spots || [];
+      } catch (e) {
+        console.error('Failed to load spots data:', e);
       }
       
       // Build business list for AI with IDs
@@ -7233,27 +7223,40 @@ ${activePremiumGuides.map(g => `- ${g.title}: ${g.summary || g.subtitle || '설�
         mainImage: b.mainImage,
       }));
       
+      // Build spots list for AI
+      const spotsList = spotsData.map((s: any) => ({
+        id: `spot-${s.id}`,
+        name: s.name,
+        description: s.description || '',
+        category: s.category || '',
+      }));
+      
       // Call OpenAI for intelligent search
       const systemPrompt = `당신은 다낭(베트남) 여행 가이드 앱 "씬짜오 다낭"의 AI 검색 어시스턴트입니다.
 사용자의 질문에 대해 아래 제공된 데이터를 기반으로 친절하고 유용한 답변을 제공하세요.
 
-규칙:
+중요 규칙:
 1. 한국어로 답변하세요
 2. 제공된 데이터에 있는 정보만 사용하세요
-3. 관련 업소나 장소를 추천할 때는 반드시 해당 업소의 ID를 [BUSINESS:업소ID] 형식으로 포함하세요. 예: [BUSINESS:abc123]
-4. 여러 업소를 추천할 경우 각각의 ID를 포함하세요
-5. 데이터에 없는 내용은 "해당 정보를 찾을 수 없습니다. 다른 검색어로 시도해보세요."라고 안내하세요
-6. 답변은 간결하고 실용적으로 작성하세요
-${!isPremium && !isAdmin ? '7. 프리미엄 가이드 관련 질문이면 "프리미엄 회원 전용 콘텐츠입니다"라고 안내하세요' : ''}
+3. **관련된 업소는 반드시 모두 추천하세요** - 검색어와 관련된 업소가 여러 개 있으면 전부 포함하세요
+4. 업소를 추천할 때는 반드시 [BUSINESS:업소ID] 형식으로 ID를 포함하세요. 예: [BUSINESS:abc123]
+5. 관광지를 추천할 때는 [SPOT:관광지ID] 형식으로 ID를 포함하세요. 예: [SPOT:spot-1]
+6. 카테고리 검색 시 해당 카테고리의 모든 업소를 나열하세요 (예: 오토바이 렌탈 → motorbike, vn-motorbike 카테고리의 모든 업소)
+7. 데이터에 없는 내용은 "해당 정보를 찾을 수 없습니다. 다른 검색어로 시도해보세요."라고 안내하세요
+8. 답변은 간결하고 실용적으로 작성하세요
+${!isPremium && !isAdmin ? '9. 프리미엄 가이드 관련 질문이면 "프리미엄 회원 전용 콘텐츠입니다"라고 안내하세요' : ''}
 
-업소 데이터:
+=== 업소 데이터 (${businessList.length}개) ===
 ${businessList.map(b => `- ID: ${b.id}, 이름: ${b.name}, 설명: ${b.description}, 카테고리: ${b.categoryId}`).join('\n')}
 
-카테고리:
+=== 관광지 데이터 (${spotsList.length}개) ===
+${spotsList.map(s => `- ID: ${s.id}, 이름: ${s.name}, 설명: ${s.description}, 분류: ${s.category}`).join('\n')}
+
+=== 카테고리 목록 ===
 ${allCategories.map(c => `- ${c.id}: ${c.name}`).join('\n')}
 ${(isPremium || isAdmin) && activePremiumGuides.length > 0 ? `
-프리미엄 가이드:
-${activePremiumGuides.map(g => `- ${g.title}: ${g.summary || g.subtitle || ''}`).join('\n')}` : ''}`;
+=== 프리미엄 가이드 (${activePremiumGuides.length}개) ===
+${activePremiumGuides.map((g: any) => `- ID: premium-${g.id}, 제목: ${g.title}, 요약: ${g.summary || g.subtitle || ''}`).join('\n')}` : ''}`;
 
       const response = await openai.chat.completions.create({
         model: "gpt-4o-mini",
@@ -7274,6 +7277,13 @@ ${activePremiumGuides.map(g => `- ${g.title}: ${g.summary || g.subtitle || ''}`)
         return idMatch ? idMatch[1] : null;
       }).filter(Boolean) as string[];
       
+      // Extract mentioned spot IDs from the answer
+      const spotIdMatches = answer.match(/\[SPOT:([^\]]+)\]/g) || [];
+      const mentionedSpotIds = spotIdMatches.map(match => {
+        const idMatch = match.match(/\[SPOT:([^\]]+)\]/);
+        return idMatch ? idMatch[1] : null;
+      }).filter(Boolean) as string[];
+      
       // Get related businesses data
       const relatedBusinesses = approvedBusinesses
         .filter(b => mentionedBusinessIds.includes(b.id))
@@ -7287,13 +7297,29 @@ ${activePremiumGuides.map(g => `- ${g.title}: ${g.summary || g.subtitle || ''}`)
           address: b.address,
         }));
       
-      // Clean answer by removing business ID markers
-      const cleanAnswer = answer.replace(/\[BUSINESS:[^\]]+\]/g, '').trim();
+      // Get related spots data
+      const relatedSpots = spotsData
+        .filter((s: any) => mentionedSpotIds.includes(`spot-${s.id}`))
+        .map((s: any) => ({
+          id: s.id,
+          name: s.name,
+          description: s.description,
+          category: s.category,
+          mapUrl: s.mapUrl,
+          image: s.image,
+        }));
+      
+      // Clean answer by removing ID markers
+      const cleanAnswer = answer
+        .replace(/\[BUSINESS:[^\]]+\]/g, '')
+        .replace(/\[SPOT:[^\]]+\]/g, '')
+        .trim();
       
       res.json({
         query,
         answer: cleanAnswer,
         relatedBusinesses,
+        relatedSpots,
         isPremium: isPremium || isAdmin,
         timestamp: new Date().toISOString(),
       });

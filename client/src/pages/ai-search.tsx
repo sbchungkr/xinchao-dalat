@@ -19,17 +19,28 @@ interface RelatedBusiness {
   address: string | null;
 }
 
+interface RelatedSpot {
+  id: string;
+  name: string;
+  description: string | null;
+  category: string;
+  mapUrl: string | null;
+  image: string | null;
+}
+
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   timestamp: Date;
   relatedBusinesses?: RelatedBusiness[];
+  relatedSpots?: RelatedSpot[];
 }
 
 interface SearchResponse {
   query: string;
   answer: string;
   relatedBusinesses: RelatedBusiness[];
+  relatedSpots: RelatedSpot[];
   isPremium: boolean;
   timestamp: string;
 }
@@ -81,6 +92,7 @@ export default function AISearch() {
         content: data.answer,
         timestamp: new Date(data.timestamp),
         relatedBusinesses: data.relatedBusinesses,
+        relatedSpots: data.relatedSpots,
       }]);
     },
     onError: (error: any) => {
@@ -182,6 +194,36 @@ export default function AISearch() {
               </div>
             )}
             <ChevronRight className="w-4 h-4 text-muted-foreground ml-auto" />
+          </div>
+        </div>
+      </Card>
+    </Link>
+  );
+
+  const SpotCard = ({ spot }: { spot: RelatedSpot }) => (
+    <Link href={`/spots/${spot.id}`}>
+      <Card className="flex overflow-hidden hover-elevate active-elevate-2 cursor-pointer" data-testid={`card-spot-${spot.id}`}>
+        <div className="w-24 h-24 flex-shrink-0 bg-blue-100 dark:bg-blue-900">
+          <div className="w-full h-full flex items-center justify-center">
+            <MapPin className="w-8 h-8 text-blue-500" />
+          </div>
+        </div>
+        <div className="flex-1 p-3 flex flex-col justify-between min-w-0">
+          <div>
+            <div className="flex items-center gap-2">
+              <h3 className="font-medium text-sm truncate">{spot.name}</h3>
+              <span className="text-xs px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 flex-shrink-0">
+                {spot.category}
+              </span>
+            </div>
+            {spot.description && (
+              <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
+                {spot.description}
+              </p>
+            )}
+          </div>
+          <div className="flex items-center justify-end mt-2">
+            <ChevronRight className="w-4 h-4 text-muted-foreground" />
           </div>
         </div>
       </Card>
@@ -292,6 +334,15 @@ export default function AISearch() {
                     <p className="text-xs text-muted-foreground mb-2">관련 업소</p>
                     {message.relatedBusinesses.map((business) => (
                       <BusinessCard key={business.id} business={business} />
+                    ))}
+                  </div>
+                )}
+                
+                {message.role === "assistant" && message.relatedSpots && message.relatedSpots.length > 0 && (
+                  <div className="mt-3 ml-10 space-y-2">
+                    <p className="text-xs text-muted-foreground mb-2">관련 관광지</p>
+                    {message.relatedSpots.map((spot) => (
+                      <SpotCard key={spot.id} spot={spot} />
                     ))}
                   </div>
                 )}
