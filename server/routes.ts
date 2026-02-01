@@ -7237,15 +7237,22 @@ ${relationContext}
         console.error('Failed to load travel tips data:', e);
       }
       
-      // Build business list for AI with IDs
-      const businessList = approvedBusinesses.map(b => ({
-        id: b.id,
-        name: b.name,
-        description: b.description || '',
-        categoryId: b.categoryId,
-        phone: b.phone || '',
-        mainImage: b.mainImage,
-      }));
+      // Build business list for AI with IDs including services and menu
+      const businessList = approvedBusinesses.map(b => {
+        const services = Array.isArray(b.services) ? b.services.join(', ') : '';
+        const menuItems = b.menuItems as Array<{name: string, price?: string}> | null;
+        const menuNames = menuItems?.map(m => m.name).join(', ') || '';
+        return {
+          id: b.id,
+          name: b.name,
+          description: b.description || '',
+          categoryId: b.categoryId,
+          services,
+          menu: menuNames,
+          phone: b.phone || '',
+          mainImage: b.mainImage,
+        };
+      });
       
       // Build spots list for AI
       const spotsList = spotsData.map((s: any) => ({
@@ -7270,17 +7277,20 @@ ${relationContext}
 중요 규칙:
 1. 한국어로 답변하세요
 2. 제공된 데이터에 있는 정보만 사용하세요
-3. **검색어와 직접적으로 관련된 업소만 추천하세요** - 예: "오토바이 렌탈" 검색 시 카테고리가 motorbike인 업소만 추천
-4. **절대로 관련 없는 업소를 추천하지 마세요** - 검색어와 카테고리가 다른 업소는 제외
+3. **업소 추천 시 정확성이 최우선입니다**:
+   - 검색어가 업소의 "이름", "설명", "서비스", "메뉴"에 직접 언급된 경우에만 추천
+   - 예: "삼겹살" 검색 → 메뉴나 설명에 "삼겹살"이 있는 업소만 추천
+   - 예: "돼지국밥" 식당은 삼겹살과 관련 없으므로 제외
+4. **절대로 관련 없는 업소를 추천하지 마세요** - 같은 카테고리라도 검색어와 무관하면 제외
 5. 업소를 추천할 때는 반드시 [BUSINESS:업소ID] 형식으로 ID를 포함하세요. 예: [BUSINESS:abc123]
 6. 관광지를 추천할 때는 [SPOT:관광지ID] 형식으로 ID를 포함하세요. 예: [SPOT:spot-1]
 7. 뉴스나 공지를 언급할 때는 제목과 요약을 답변에 포함하세요
-8. 데이터에 없는 내용은 "해당 정보를 찾을 수 없습니다. 다른 검색어로 시도해보세요."라고 안내하세요
+8. 검색어와 정확히 일치하는 업소가 없으면 "해당 정보를 찾을 수 없습니다. 다른 검색어로 시도해보세요."라고 안내
 9. 답변은 간결하고 실용적으로 작성하세요
 ${!isPremium && !isAdmin ? '10. 프리미엄 가이드 관련 질문이면 "프리미엄 회원 전용 콘텐츠입니다"라고 안내하세요' : ''}
 
 === 업소 데이터 (${businessList.length}개) ===
-${businessList.map(b => `- ID: ${b.id}, 이름: ${b.name}, 설명: ${b.description}, 카테고리: ${b.categoryId}`).join('\n')}
+${businessList.map(b => `- ID: ${b.id}, 이름: ${b.name}, 설명: ${b.description}, 카테고리: ${b.categoryId}${b.services ? `, 서비스: ${b.services}` : ''}${b.menu ? `, 메뉴: ${b.menu}` : ''}`).join('\n')}
 
 === 관광지 데이터 (${spotsList.length}개) ===
 ${spotsList.map(s => `- ID: ${s.id}, 이름: ${s.name}, 설명: ${s.description}, 분류: ${s.category}`).join('\n')}
