@@ -6,7 +6,7 @@ import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
 import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo, userChecklist, type InsertUserChecklist, updateUserChecklistSchema, userItineraries, type InsertUserItinerary } from "@shared/schema";
-import { eq, asc, desc, ne, and, or, isNull, sql, like, inArray } from "drizzle-orm";
+import { eq, asc, desc, ne, and, or, isNull, sql, like, ilike, inArray } from "drizzle-orm";
 import { 
   authMiddleware, 
   requireAuth, 
@@ -7273,145 +7273,150 @@ ${relationContext}
       const results: any[] = [];
       const searchPattern = `%${searchQuery}%`;
 
-      // Search businesses (approved only, exclude exchange)
-      const businesses = await db
-        .select()
-        .from(businessRegistrations)
-        .where(
-          and(
-            eq(businessRegistrations.status, "approved"),
-            ne(businessRegistrations.categoryId, "exchange"),
-            or(
-              sql`LOWER(${businessRegistrations.name}) LIKE ${searchPattern}`,
-              sql`LOWER(${businessRegistrations.description}) LIKE ${searchPattern}`
+      // Search businesses (approved only, exclude exchange) - name only for simplicity
+      try {
+        const businesses = await db
+          .select()
+          .from(businessRegistrations)
+          .where(
+            and(
+              eq(businessRegistrations.status, "approved"),
+              ne(businessRegistrations.categoryId, "exchange"),
+              ilike(businessRegistrations.name, searchPattern)
             )
           )
-        )
-        .limit(10);
+          .limit(10);
 
-      businesses.forEach((b) => {
-        results.push({
-          id: `business-${b.id}`,
-          name: b.name,
-          description: (b.description || "").substring(0, 100),
-          type: "place",
-          category: b.categoryId || ""
+        businesses.forEach((b) => {
+          results.push({
+            id: `business-${b.id}`,
+            name: b.name,
+            description: (b.description || "").substring(0, 100),
+            type: "place",
+            category: b.categoryId || ""
+          });
         });
-      });
+      } catch (err) {
+        console.error("Search businesses error:", err);
+      }
 
-      // Search premium guides
-      const guides = await db
-        .select()
-        .from(premiumGuides)
-        .where(
-          and(
-            eq(premiumGuides.isActive, true),
-            or(
-              sql`LOWER(${premiumGuides.title}) LIKE ${searchPattern}`,
-              sql`LOWER(${premiumGuides.content}) LIKE ${searchPattern}`
+      // Search premium guides - title only
+      try {
+        const guides = await db
+          .select()
+          .from(premiumGuides)
+          .where(
+            and(
+              eq(premiumGuides.isActive, true),
+              ilike(premiumGuides.title, searchPattern)
             )
           )
-        )
-        .limit(10);
+          .limit(10);
 
-      guides.forEach((g) => {
-        const plainContent = (g.content || "").replace(/<[^>]*>/g, "");
-        results.push({
-          id: `premium-guide-${g.id}`,
-          name: g.title,
-          description: plainContent.substring(0, 100),
-          type: "premium",
-          category: g.guideType === "community" ? "커뮤니티 가이드" : "프리미엄 가이드"
+        guides.forEach((g) => {
+          const plainContent = (g.content || "").replace(/<[^>]*>/g, "");
+          results.push({
+            id: `premium-guide-${g.id}`,
+            name: g.title,
+            description: plainContent.substring(0, 100),
+            type: "premium",
+            category: g.guideType === "community" ? "커뮤니티 가이드" : "프리미엄 가이드"
+          });
         });
-      });
+      } catch (err) {
+        console.error("Search premium guides error:", err);
+      }
 
-      // Search community posts
-      const posts = await db
-        .select()
-        .from(communityPosts)
-        .where(
-          and(
-            eq(communityPosts.isActive, true),
-            or(
-              sql`LOWER(${communityPosts.title}) LIKE ${searchPattern}`,
-              sql`LOWER(${communityPosts.content}) LIKE ${searchPattern}`
+      // Search community posts - title only
+      try {
+        const posts = await db
+          .select()
+          .from(communityPosts)
+          .where(
+            and(
+              eq(communityPosts.isActive, true),
+              ilike(communityPosts.title, searchPattern)
             )
           )
-        )
-        .limit(10);
+          .limit(10);
 
-      const categoryLabels: Record<string, string> = {
-        "free": "자유게시판", "travel": "여행정보", "shopping": "쇼핑정보",
-        "living": "생활정보", "recommend": "추천업소", "sports": "스포츠/취미",
-        "learning": "학습", "festival": "축제/이벤트", "realestate": "부동산",
-        "community": "커뮤니티", "nightlife": "유흥정보", "companion": "동행/모임",
-        "fleamarket": "다낭 당근마트", "qna": "묻고답하기"
-      };
+        const categoryLabels: Record<string, string> = {
+          "free": "자유게시판", "travel": "여행정보", "shopping": "쇼핑정보",
+          "living": "생활정보", "recommend": "추천업소", "sports": "스포츠/취미",
+          "learning": "학습", "festival": "축제/이벤트", "realestate": "부동산",
+          "community": "커뮤니티", "nightlife": "유흥정보", "companion": "동행/모임",
+          "fleamarket": "다낭 당근마트", "qna": "묻고답하기"
+        };
 
-      posts.forEach((p) => {
-        const plainContent = (p.content || "").replace(/<[^>]*>/g, "");
-        results.push({
-          id: `community-${p.id}`,
-          name: p.title,
-          description: plainContent.substring(0, 100),
-          type: "community",
-          category: categoryLabels[p.category] || p.category,
-          categoryKey: p.category,
-          postNumber: p.postNumber
+        posts.forEach((p) => {
+          const plainContent = (p.content || "").replace(/<[^>]*>/g, "");
+          results.push({
+            id: `community-${p.id}`,
+            name: p.title,
+            description: plainContent.substring(0, 100),
+            type: "community",
+            category: categoryLabels[p.category] || p.category,
+            categoryKey: p.category,
+            postNumber: p.postNumber
+          });
         });
-      });
+      } catch (err) {
+        console.error("Search community posts error:", err);
+      }
 
-      // Search announcements
-      const announcementResults = await db
-        .select()
-        .from(announcements)
-        .where(
-          and(
-            eq(announcements.isActive, true),
-            or(
-              sql`LOWER(${announcements.title}) LIKE ${searchPattern}`,
-              sql`LOWER(${announcements.content}) LIKE ${searchPattern}`
+      // Search announcements - title only
+      try {
+        const announcementResults = await db
+          .select()
+          .from(announcements)
+          .where(
+            and(
+              eq(announcements.isActive, true),
+              ilike(announcements.title, searchPattern)
             )
           )
-        )
-        .limit(5);
+          .limit(5);
 
-      announcementResults.forEach((a) => {
-        const plainContent = (a.content || "").replace(/<[^>]*>/g, "");
-        results.push({
-          id: `announcement-${a.id}`,
-          name: a.title,
-          description: plainContent.substring(0, 100),
-          type: "announcement",
-          category: "공지사항"
+        announcementResults.forEach((a) => {
+          const plainContent = (a.content || "").replace(/<[^>]*>/g, "");
+          results.push({
+            id: `announcement-${a.id}`,
+            name: a.title,
+            description: plainContent.substring(0, 100),
+            type: "announcement",
+            category: "공지사항"
+          });
         });
-      });
+      } catch (err) {
+        console.error("Search announcements error:", err);
+      }
 
-      // Search embassy notices
-      const embassyResults = await db
-        .select()
-        .from(embassyNotices)
-        .where(
-          and(
-            eq(embassyNotices.isActive, true),
-            or(
-              sql`LOWER(${embassyNotices.title}) LIKE ${searchPattern}`,
-              sql`LOWER(${embassyNotices.content}) LIKE ${searchPattern}`
+      // Search embassy notices - title only
+      try {
+        const embassyResults = await db
+          .select()
+          .from(embassyNotices)
+          .where(
+            and(
+              eq(embassyNotices.isActive, true),
+              ilike(embassyNotices.title, searchPattern)
             )
           )
-        )
-        .limit(5);
+          .limit(5);
 
-      embassyResults.forEach((e) => {
-        const plainContent = (e.content || "").replace(/<[^>]*>/g, "");
-        results.push({
-          id: `embassy-${e.id}`,
-          name: e.title,
-          description: plainContent.substring(0, 100),
-          type: "embassy",
-          category: "대사관 공지"
+        embassyResults.forEach((e) => {
+          const plainContent = (e.content || "").replace(/<[^>]*>/g, "");
+          results.push({
+            id: `embassy-${e.id}`,
+            name: e.title,
+            description: plainContent.substring(0, 100),
+            type: "embassy",
+            category: "대사관 공지"
+          });
         });
-      });
+      } catch (err) {
+        console.error("Search embassy notices error:", err);
+      }
 
       res.json({ 
         results: results.slice(0, maxResults), 
