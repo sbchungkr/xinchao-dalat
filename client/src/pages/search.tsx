@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { Search as SearchIcon, MapPin, Building2, X, Lightbulb, Crown, ChevronRight, Banknote, Plane } from "lucide-react";
+import { Search as SearchIcon, MapPin, Building2, X, Lightbulb, Crown, ChevronRight, Banknote, Plane, MessageSquare, Bell, Newspaper, Building } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -15,10 +15,11 @@ interface SearchResult {
   id: string;
   name: string;
   description: string;
-  type: "spot" | "place" | "tip" | "premium" | "currency" | "airport";
+  type: "spot" | "place" | "tip" | "premium" | "currency" | "airport" | "community" | "announcement" | "news" | "embassy";
   category?: string;
   sectionId?: string;
   itemIndex?: number;
+  postNumber?: number;
 }
 
 export default function Search() {
@@ -34,6 +35,26 @@ export default function Search() {
   // Fetch premium guides from database API
   const { data: premiumGuidesData } = useQuery<{ guides: any[]; total: number }>({
     queryKey: ["/api/premium-guides?limit=500"],
+  });
+  
+  // Fetch community posts from database API
+  const { data: communityPostsData } = useQuery<{ posts: any[]; total: number }>({
+    queryKey: ["/api/community/posts?limit=500"],
+  });
+  
+  // Fetch announcements from database API
+  const { data: announcementsData } = useQuery<{ announcements: any[]; total: number }>({
+    queryKey: ["/api/announcements?limit=100"],
+  });
+  
+  // Fetch news articles from database API
+  const { data: newsData } = useQuery<{ articles: any[]; total: number }>({
+    queryKey: ["/api/news?limit=100"],
+  });
+  
+  // Fetch embassy notices from database API
+  const { data: embassyData } = useQuery<{ notices: any[]; total: number }>({
+    queryKey: ["/api/embassy-notices?limit=100"],
   });
   
   const initialQuery = useMemo(() => {
@@ -249,8 +270,109 @@ export default function Search() {
       });
     });
 
-    return allResults.slice(0, 30);
-  }, [query, approvedBusinesses]);
+    // Search database community posts (커뮤니티 게시글)
+    const communityPosts = communityPostsData?.posts || [];
+    communityPosts.forEach((post: any) => {
+      const title = post.title || "";
+      const content = post.content || "";
+      const category = post.category || "";
+      
+      // Strip HTML tags for search
+      const plainContent = content.replace(/<[^>]*>/g, "");
+      
+      if (
+        title.toLowerCase().includes(searchTerm) ||
+        plainContent.toLowerCase().includes(searchTerm)
+      ) {
+        const categoryLabels: Record<string, string> = {
+          "free": "자유게시판",
+          "recommend": "추천업소",
+          "fleamarket": "다낭 당근마트",
+          "qna": "묻고답하기"
+        };
+        allResults.push({
+          id: `community-${post.id}`,
+          name: title,
+          description: plainContent.substring(0, 100) + (plainContent.length > 100 ? "..." : ""),
+          type: "community",
+          category: categoryLabels[category] || category,
+          postNumber: post.postNumber
+        });
+      }
+    });
+
+    // Search database announcements (공지사항)
+    const announcements = announcementsData?.announcements || [];
+    announcements.forEach((announcement: any) => {
+      const title = announcement.title || "";
+      const content = announcement.content || "";
+      
+      const plainContent = content.replace(/<[^>]*>/g, "");
+      
+      if (
+        title.toLowerCase().includes(searchTerm) ||
+        plainContent.toLowerCase().includes(searchTerm)
+      ) {
+        allResults.push({
+          id: `announcement-${announcement.id}`,
+          name: title,
+          description: plainContent.substring(0, 100) + (plainContent.length > 100 ? "..." : ""),
+          type: "announcement",
+          category: "공지사항"
+        });
+      }
+    });
+
+    // Search database news articles (뉴스)
+    const newsArticles = newsData?.articles || [];
+    newsArticles.forEach((article: any) => {
+      const title = article.title || "";
+      const content = article.content || "";
+      const summary = article.summary || "";
+      
+      const plainContent = content.replace(/<[^>]*>/g, "");
+      
+      if (
+        title.toLowerCase().includes(searchTerm) ||
+        plainContent.toLowerCase().includes(searchTerm) ||
+        summary.toLowerCase().includes(searchTerm)
+      ) {
+        allResults.push({
+          id: `news-${article.id}`,
+          name: title,
+          description: summary || (plainContent.substring(0, 100) + (plainContent.length > 100 ? "..." : "")),
+          type: "news",
+          category: "다낭 뉴스"
+        });
+      }
+    });
+
+    // Search database embassy notices (대사관 공지)
+    const embassyNotices = embassyData?.notices || [];
+    embassyNotices.forEach((notice: any) => {
+      const title = notice.title || "";
+      const content = notice.content || "";
+      
+      const plainContent = content.replace(/<[^>]*>/g, "");
+      
+      if (
+        title.toLowerCase().includes(searchTerm) ||
+        plainContent.toLowerCase().includes(searchTerm) ||
+        searchTerm.includes("대사관") ||
+        searchTerm.includes("영사관")
+      ) {
+        allResults.push({
+          id: `embassy-${notice.id}`,
+          name: title,
+          description: plainContent.substring(0, 100) + (plainContent.length > 100 ? "..." : ""),
+          type: "embassy",
+          category: "대사관 공지"
+        });
+      }
+    });
+
+    return allResults.slice(0, 50);
+  }, [query, approvedBusinesses, premiumGuidesData, communityPostsData, announcementsData, newsData, embassyData]);
 
   const popularSearches = ["해변", "커피", "마사지", "쌀국수", "미슐랭", "환전", "그랩"];
 
@@ -279,6 +401,24 @@ export default function Search() {
       setLocation("/currency");
     } else if (result.type === "airport" && result.sectionId) {
       setLocation(`/airport?section=${result.sectionId}`);
+    } else if (result.type === "community") {
+      // Handle community posts - use postNumber for URL
+      if (result.postNumber) {
+        const category = result.category === "자유게시판" ? "free" : 
+                        result.category === "추천업소" ? "recommend" :
+                        result.category === "다낭 당근마트" ? "fleamarket" : 
+                        result.category === "묻고답하기" ? "qna" : "free";
+        setLocation(`/community/${category}/${result.postNumber}`);
+      }
+    } else if (result.type === "announcement") {
+      const announcementId = result.id.replace("announcement-", "");
+      setLocation(`/announcements/${announcementId}`);
+    } else if (result.type === "news") {
+      const newsId = result.id.replace("news-", "");
+      setLocation(`/news/${newsId}`);
+    } else if (result.type === "embassy") {
+      const embassyId = result.id.replace("embassy-", "");
+      setLocation(`/embassy/${embassyId}`);
     }
   };
 
@@ -296,6 +436,14 @@ export default function Search() {
         return <Banknote className="w-5 h-5" style={{ color: "#10B981" }} />;
       case "airport":
         return <Plane className="w-5 h-5" style={{ color: "#3B82F6" }} />;
+      case "community":
+        return <MessageSquare className="w-5 h-5" style={{ color: "#EC4899" }} />;
+      case "announcement":
+        return <Bell className="w-5 h-5" style={{ color: "#EF4444" }} />;
+      case "news":
+        return <Newspaper className="w-5 h-5" style={{ color: "#6366F1" }} />;
+      case "embassy":
+        return <Building className="w-5 h-5" style={{ color: "#14B8A6" }} />;
       default:
         return <MapPin className="w-5 h-5" style={{ color: primaryColor }} />;
     }
@@ -315,6 +463,14 @@ export default function Search() {
         return "환전";
       case "airport":
         return "공항";
+      case "community":
+        return "커뮤니티";
+      case "announcement":
+        return "공지";
+      case "news":
+        return "뉴스";
+      case "embassy":
+        return "대사관";
       default:
         return "";
     }
@@ -334,6 +490,14 @@ export default function Search() {
         return "#10B981";
       case "airport":
         return "#3B82F6";
+      case "community":
+        return "#EC4899";
+      case "announcement":
+        return "#EF4444";
+      case "news":
+        return "#6366F1";
+      case "embassy":
+        return "#14B8A6";
       default:
         return primaryColor;
     }
