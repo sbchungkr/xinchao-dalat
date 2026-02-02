@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/select";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
-import placesData from "@/data/places.json";
+import { usePlacesData } from "@/hooks/use-places-data";
 
 interface MenuItem {
   name: string;
@@ -79,8 +79,6 @@ interface BusinessDetailEditorProps {
   isSaving: boolean;
   categories?: Category[];
 }
-
-const defaultCategories = (placesData as any).categories;
 
 const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "massage": "마사지",
@@ -225,11 +223,12 @@ export function BusinessDetailEditor({
 }: BusinessDetailEditorProps) {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
+  const { data: placesData } = usePlacesData();
   
-  // Use API categories filtered by businessOrigin, or fallback to default
+  // Use API categories filtered by businessOrigin, or fallback to places data
   const categories = propCategories 
     ? propCategories.filter(cat => cat.businessOrigin === formData.businessOrigin)
-    : defaultCategories;
+    : (placesData?.categories || []);
   
   const [editingSection, setEditingSection] = useState<string | null>(null);
   const [newService, setNewService] = useState("");

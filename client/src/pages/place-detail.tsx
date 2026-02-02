@@ -9,7 +9,7 @@ import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import placesDetailData from "@/data/places-detail.json";
-import placesData from "@/data/places.json";
+import { usePlacesData } from "@/hooks/use-places-data";
 import mikazukiImage from "@assets/미카즈키온천_1766918427816.jpg";
 import hotSpringParkImage from "@assets/핫스프링파크_1766918431636.jpg";
 
@@ -109,8 +109,8 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "motorbike": "바이크렌탈",
 };
 
-function findPlaceFromPlacesJson(id: string): PlaceDetail | undefined {
-  const allPlaces = (placesData as any).places as PlacesJsonPlace[];
+function findPlaceFromPlacesJson(id: string, placesData: any): PlaceDetail | undefined {
+  const allPlaces = placesData?.places as PlacesJsonPlace[];
   const found = allPlaces?.find((p: PlacesJsonPlace) => p.id === id);
   if (!found) return undefined;
 
@@ -150,6 +150,7 @@ export default function PlaceDetailPage() {
   const { toast } = useToast();
   const { user } = useAuth();
   const { isItemSaved, toggleItem: savedToggleItem } = useSavedItems();
+  const { data: placesData } = usePlacesData();
   
   const [alertModalOpen, setAlertModalOpen] = useState(false);
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
@@ -166,7 +167,7 @@ export default function PlaceDetailPage() {
   
   // For static places, look up in JSON
   const placeFromDetailJson: PlaceDetail | undefined = !isApiBusiness && id ? (placesDetailData as Record<string, PlaceDetail>)[id] : undefined;
-  const placeFromPlacesJson = !isApiBusiness && id ? findPlaceFromPlacesJson(id) : undefined;
+  const placeFromPlacesJson = !isApiBusiness && id ? findPlaceFromPlacesJson(id, placesData) : undefined;
   
   // Merge API business data into PlaceDetail format
   const placeFromApi: PlaceDetail | undefined = apiBusiness ? {

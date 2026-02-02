@@ -22,7 +22,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { BusinessDetailEditor } from "@/components/business-detail-editor";
 import { clearBusinessHoursCache } from "@/lib/business-hours";
-import placesData from "@/data/places.json";
+import { usePlacesData } from "@/hooks/use-places-data";
 
 // 썸네일 URL 생성 헬퍼 함수
 function getThumbnailUrl(imageUrl: string | undefined): string {
@@ -127,8 +127,6 @@ interface BusinessFormData {
   alerts: Alert[];
 }
 
-const categories = (placesData as any).categories;
-
 const initialFormData: BusinessFormData = {
   name: "",
   categoryId: "",
@@ -160,6 +158,8 @@ export default function MyBusiness() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { data: placesData } = usePlacesData();
+  const categories = placesData?.categories || [];
   
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);

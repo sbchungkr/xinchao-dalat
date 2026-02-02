@@ -7428,6 +7428,22 @@ ${relationContext}
     }
   });
 
+  // Places API - serve places.json data
+  let placesCache: any = null;
+  app.get("/api/places-data", (req: Request, res: Response) => {
+    try {
+      if (!placesCache) {
+        const placesPath = path.join(process.cwd(), "server", "data", "places.json");
+        const placesData = fs.readFileSync(placesPath, "utf-8");
+        placesCache = JSON.parse(placesData);
+      }
+      res.json(placesCache);
+    } catch (error) {
+      console.error("Places data error:", error);
+      res.status(500).json({ error: "Failed to load places data" });
+    }
+  });
+
   return httpServer;
 }
 

@@ -54,7 +54,7 @@ import {
 } from "@/components/ui/select";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import placesData from "@/data/places.json";
+import { usePlacesData } from "@/hooks/use-places-data";
 import { BusinessDetailEditor } from "@/components/business-detail-editor";
 
 interface BusinessRegistration {
