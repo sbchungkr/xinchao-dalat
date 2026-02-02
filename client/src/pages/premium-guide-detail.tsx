@@ -667,33 +667,23 @@ export default function PremiumGuideDetail() {
           <h1 className="text-xl font-bold text-[#1A1A1A] dark:text-white mb-2" data-testid="text-guide-title">
             {guide.title}
           </h1>
-          {guide.subtitle && (
-            <p className="text-muted-foreground mb-3">{guide.subtitle}</p>
-          )}
           <div className="flex flex-wrap items-center justify-between text-sm text-muted-foreground">
             <div className="flex items-center gap-4">
-              {guide.authorName && (
-                <span className="flex items-center gap-1">
-                  작성자: {guide.authorName}
-                </span>
-              )}
-              {guide.duration && (
-                <span className="flex items-center gap-1">
-                  <Clock className="w-4 h-4" />
-                  {guide.duration}
-                </span>
-              )}
-              {guide.difficulty && (
-                <span className="flex items-center gap-1">
-                  <Star className="w-4 h-4" />
-                  {guide.difficulty}
+              <span className="flex items-center gap-1">
+                {guide.authorName || "관리자"}
+              </span>
+              {guide.createdAt && (
+                <span>
+                  {new Date(guide.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')} {new Date(guide.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false })}
                 </span>
               )}
             </div>
-            <span className="flex items-center gap-1">
-              <Eye className="w-4 h-4" />
-              조회 {guide.viewCount || 0}
-            </span>
+            <div className="flex items-center gap-3">
+              <span className="flex items-center gap-1">
+                <Eye className="w-4 h-4" />
+                조회 {guide.viewCount || 0}
+              </span>
+            </div>
           </div>
         </div>
 

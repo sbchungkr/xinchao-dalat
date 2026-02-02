@@ -411,11 +411,9 @@ export default function AdminPremiumGuides() {
                             <Eye className="mr-1 h-3 w-3" />
                             {item.viewCount || 0}
                           </span>
-                          {item.authorName && (
-                            <span className="text-xs text-muted-foreground">
-                              작성자: {item.authorName}
-                            </span>
-                          )}
+                          <span className="text-xs text-muted-foreground">
+                            작성자: {item.authorName || "관리자"}
+                          </span>
                           {(item.images?.length || 0) > 0 && (
                             <span className="flex items-center text-xs text-muted-foreground">
                               <ImageIcon className="mr-1 h-3 w-3" />
