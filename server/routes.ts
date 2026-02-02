@@ -7532,6 +7532,9 @@ ${relationContext}
         }
         amount = plan.price;
         productName = plan.name;
+      } else if (paymentType === "business_upgrade") {
+        amount = 50000;
+        productName = "사업자 회원 전환";
       } else {
         return res.status(400).json({ error: "유효하지 않은 결제 유형입니다." });
       }
@@ -7734,6 +7737,16 @@ ${relationContext}
             })
             .where(eq(users.id, pendingOrder.userId));
         }
+      }
+
+      // 사업자 전환 결제 완료 시 역할 변경
+      if (pendingOrder.paymentType === "business_upgrade") {
+        await db.update(users)
+          .set({ 
+            role: "business",
+            updatedAt: new Date(),
+          })
+          .where(eq(users.id, pendingOrder.userId));
       }
 
       res.json({

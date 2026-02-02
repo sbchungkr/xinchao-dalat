@@ -361,6 +361,57 @@ export default function PaymentPage() {
     }
   };
 
+  // 사업자 전환 결제 핸들러
+  const handleBusinessUpgradePayment = async () => {
+    if (!user) {
+      toast({ title: "로그인이 필요합니다", description: "결제를 진행하려면 로그인해주세요.", variant: "destructive" });
+      setLocation("/login?redirect=/payment?tab=subscription");
+      return;
+    }
+
+    setIsProcessing(true);
+
+    try {
+      const orderData = await createOrderMutation.mutateAsync({
+        paymentType: "business_upgrade",
+        planId: "business_upgrade",
+      });
+
+      if (!clientKeyData?.clientKey) {
+        throw new Error("결제 클라이언트 키를 불러올 수 없습니다.");
+      }
+
+      const { loadTossPayments } = await import("@tosspayments/tosspayments-sdk");
+      const tossPayments = await loadTossPayments(clientKeyData.clientKey);
+      const payment = tossPayments.payment({ customerKey: `user-${user.id}` });
+
+      const successUrl = `${window.location.origin}/payment/success`;
+      const failUrl = `${window.location.origin}/payment/fail`;
+
+      document.body.classList.add("payment-modal-open");
+      const cleanup = applyFullScreenToPaymentModal();
+      
+      await payment.requestPayment({
+        method: "CARD",
+        amount: { currency: "KRW", value: orderData.amount },
+        orderId: orderData.orderId,
+        orderName: orderData.orderName,
+        successUrl,
+        failUrl,
+        customerEmail: user.email || undefined,
+        customerName: user.displayName || "고객",
+      });
+      
+      cleanupFullScreenStyle(cleanup);
+    } catch (error: any) {
+      console.error("Business upgrade payment error:", error);
+      toast({ title: "결제 오류", description: error.message || "결제 처리 중 오류가 발생했습니다.", variant: "destructive" });
+    } finally {
+      document.body.classList.remove("payment-modal-open");
+      setIsProcessing(false);
+    }
+  };
+
   const handleSubscriptionPayment = async (plan: SubscriptionPlan) => {
     if (!user) {
       toast({ title: "로그인이 필요합니다", description: "결제를 진행하려면 로그인해주세요.", variant: "destructive" });
@@ -476,16 +527,7 @@ export default function PaymentPage() {
           </TabsList>
         )}
         
-        {/* 일반회원: 프리미엄 구독만 표시 */}
-        {isGeneralUser && !isAdmin && (
-          <TabsList className="grid w-full grid-cols-1">
-            <TabsTrigger value="subscription" className="text-xs sm:text-sm px-2 sm:px-4" data-testid="tab-subscription">
-              <Crown className="w-4 h-4 sm:mr-2 shrink-0" />
-              <span className="hidden sm:inline">프리미엄 구독</span>
-              <span className="sm:hidden">구독</span>
-            </TabsTrigger>
-          </TabsList>
-        )}
+        {/* 일반회원: 탭 없이 바로 프리미엄 화면 표시 - 탭 숨김 */}
         
         {/* 사업자회원: 입점비 + 광고비 + 프리미엄 구독(선택) 표시 */}
         {isBusinessUser && !isAdmin && (
@@ -516,46 +558,8 @@ export default function PaymentPage() {
             <p className="text-sm text-muted-foreground">광고 없는 깔끔한 화면과 프리미엄 전용 콘텐츠를 이용하세요</p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {subscriptionPlans.map((plan) => (
-              <Card 
-                key={plan.id} 
-                className={`relative cursor-pointer transition-all hover-elevate ${plan.popular ? "ring-2 ring-primary" : ""}`}
-                data-testid={`card-subscription-${plan.id}`}
-              >
-                {plan.popular && (
-                  <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 bg-primary text-xs">추천</Badge>
-                )}
-                <CardHeader className="pb-2 p-3 sm:p-4 sm:pb-2">
-                  <div className="flex items-center gap-1 sm:gap-2">
-                    <Crown className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-500 shrink-0" />
-                    <CardTitle className="text-sm sm:text-base truncate">{plan.name}</CardTitle>
-                  </div>
-                  <Badge variant="destructive" className="w-fit text-xs">{plan.discount} 할인</Badge>
-                </CardHeader>
-                <CardContent className="space-y-2 p-3 pt-0 sm:p-4 sm:pt-0">
-                  <div>
-                    <p className="text-xs text-muted-foreground line-through">{plan.originalPrice.toLocaleString()}원</p>
-                    <p className="text-lg sm:text-2xl font-bold text-primary">{plan.price.toLocaleString()}<span className="text-xs sm:text-sm font-normal text-muted-foreground">원/{plan.period}</span></p>
-                  </div>
-                </CardContent>
-                <CardFooter className="p-3 pt-0 sm:p-4 sm:pt-0">
-                  <Button 
-                    className="w-full text-xs sm:text-sm" 
-                    size="sm"
-                    disabled={isProcessing}
-                    onClick={() => handleSubscriptionPayment(plan)}
-                    data-testid={`button-subscribe-${plan.id}`}
-                  >
-                    {isProcessing ? <Loader2 className="h-4 w-4 animate-spin mr-1" /> : null}
-                    구독하기
-                  </Button>
-                </CardFooter>
-              </Card>
-            ))}
-          </div>
-
-          <div className="bg-muted/50 rounded-lg p-3 sm:p-4 mt-4 sm:mt-6">
+          {/* 프리미엄 혜택 - 타이틀 바로 아래 */}
+          <div className="bg-muted/50 rounded-lg p-3 sm:p-4">
             <h3 className="font-semibold mb-2 flex items-center gap-2 text-sm sm:text-base">
               <Star className="w-4 h-4 text-yellow-500 shrink-0" />
               프리미엄 혜택
@@ -571,10 +575,54 @@ export default function PaymentPage() {
               <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />우선 고객 지원</li>
             </ul>
           </div>
+
+          {/* 구독 플랜 카드들 - 높이 통일 */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {subscriptionPlans.map((plan) => (
+              <Card 
+                key={plan.id} 
+                className={`relative cursor-pointer transition-all hover-elevate h-full flex flex-col ${plan.popular ? "ring-2 ring-primary" : ""}`}
+                data-testid={`card-subscription-${plan.id}`}
+              >
+                {plan.popular && (
+                  <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 bg-primary text-xs">추천</Badge>
+                )}
+                <CardHeader className="pb-2 p-3 sm:p-4 sm:pb-2">
+                  <div className="flex items-center gap-1 sm:gap-2">
+                    <Crown className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-500 shrink-0" />
+                    <CardTitle className="text-sm sm:text-base truncate">{plan.name}</CardTitle>
+                  </div>
+                  <Badge variant="destructive" className="w-fit text-xs">{plan.discount} 할인</Badge>
+                </CardHeader>
+                <CardContent className="space-y-2 p-3 pt-0 sm:p-4 sm:pt-0 flex-grow">
+                  <div>
+                    <p className="text-xs text-muted-foreground line-through">{plan.originalPrice.toLocaleString()}원</p>
+                    <p className="text-lg sm:text-2xl font-bold text-primary">{plan.price.toLocaleString()}<span className="text-xs sm:text-sm font-normal text-muted-foreground">원/{plan.period}</span></p>
+                  </div>
+                </CardContent>
+                <CardFooter className="p-3 pt-0 sm:p-4 sm:pt-0 mt-auto">
+                  <Button 
+                    className="w-full text-xs sm:text-sm" 
+                    size="sm"
+                    disabled={isProcessing}
+                    onClick={() => handleSubscriptionPayment(plan)}
+                    data-testid={`button-subscribe-${plan.id}`}
+                  >
+                    {isProcessing ? <Loader2 className="h-4 w-4 animate-spin mr-1" /> : null}
+                    구독하기
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
           
-          {/* 일반회원에게 사업자 전환 안내 */}
+          {/* 일반회원에게 사업자 전환 안내 - 클릭 시 사업자 전환 결제 */}
           {isGeneralUser && !isAdmin && (
-            <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30 border-blue-200 dark:border-blue-800">
+            <Card 
+              className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30 border-blue-200 dark:border-blue-800 cursor-pointer hover-elevate"
+              onClick={() => handleBusinessUpgradePayment()}
+              data-testid="card-business-upgrade"
+            >
               <CardContent className="p-4">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
@@ -584,16 +632,19 @@ export default function PaymentPage() {
                       <p className="text-xs sm:text-sm text-muted-foreground mt-1">
                         사업자 회원으로 전환하시면 업소 등록 및 광고 서비스를 이용하실 수 있습니다.
                       </p>
+                      <p className="text-xs text-blue-600 dark:text-blue-400 mt-1 font-medium">
+                        전환 비용: 50,000원 (1회)
+                      </p>
                     </div>
                   </div>
                   <Button 
-                    variant="outline" 
                     size="sm"
-                    className="shrink-0 border-blue-300 dark:border-blue-700 hover:bg-blue-100 dark:hover:bg-blue-900/50"
-                    onClick={() => setLocation("/business-inquiry")}
-                    data-testid="button-business-inquiry"
+                    className="shrink-0"
+                    disabled={isProcessing}
+                    data-testid="button-business-upgrade"
                   >
-                    사업자 전환 문의
+                    {isProcessing ? <Loader2 className="h-4 w-4 animate-spin mr-1" /> : null}
+                    사업자 전환하기
                   </Button>
                 </div>
               </CardContent>
