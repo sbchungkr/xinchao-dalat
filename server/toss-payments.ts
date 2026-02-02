@@ -1,8 +1,9 @@
 import crypto from "crypto";
 
 const isProduction = process.env.NODE_ENV === "production";
-const TEST_SECRET_KEY = "test_gsk_docs_OaPz8L5KdmQXkzRz3y47BMw6";
-const TEST_CLIENT_KEY = "test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm";
+// API 개별 연동 테스트 키 (결제위젯 키가 아닌 Payment SDK 전용 키)
+const TEST_SECRET_KEY = "test_sk_zXLkKEypNArWmo50nX3lmeaxYG5R";
+const TEST_CLIENT_KEY = "test_ck_D5GePWvyJnrK0W0k6q8gLzN97Eoq";
 
 const TOSS_SECRET_KEY = process.env.TOSS_SECRET_KEY || (isProduction ? "" : TEST_SECRET_KEY);
 const TOSS_CLIENT_KEY = process.env.TOSS_CLIENT_KEY || (isProduction ? "" : TEST_CLIENT_KEY);
