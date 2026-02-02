@@ -2971,6 +2971,7 @@ ${relationContext}
   app.post("/api/admin/premium-guides", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
     try {
       const guideData: InsertPremiumGuide = {
+        authorId: req.user?.id, // Save the author's ID
         guideType: req.body.guideType,
         title: req.body.title,
         subtitle: req.body.subtitle,
@@ -3056,7 +3057,22 @@ ${relationContext}
         page: parseInt(page as string),
         limit: parseInt(limit as string),
       });
-      res.json(result);
+      
+      // Fetch author info for each guide
+      const guidesWithAuthor = await Promise.all(
+        result.guides.map(async (guide: any) => {
+          if (guide.authorId) {
+            const author = await storage.getUser(guide.authorId);
+            return {
+              ...guide,
+              authorName: author?.displayName || "관리자",
+            };
+          }
+          return { ...guide, authorName: "관리자" };
+        })
+      );
+      
+      res.json({ ...result, guides: guidesWithAuthor });
     } catch (error) {
       console.error("Failed to fetch premium guides:", error);
       res.status(500).json({ error: "Failed to fetch premium guides" });
@@ -3091,7 +3107,15 @@ ${relationContext}
       
       // Increment view count
       await storage.incrementGuideViewCount(req.params.id);
-      res.json(guide);
+      
+      // Add author info
+      let authorName = "관리자";
+      if ((guide as any).authorId) {
+        const author = await storage.getUser((guide as any).authorId);
+        authorName = author?.displayName || "관리자";
+      }
+      
+      res.json({ ...guide, authorName });
     } catch (error) {
       console.error("Failed to fetch premium guide:", error);
       res.status(500).json({ error: "Failed to fetch premium guide" });
