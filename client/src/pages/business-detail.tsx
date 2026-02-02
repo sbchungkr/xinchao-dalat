@@ -4,6 +4,7 @@ import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
 import { useSavedItems } from "@/hooks/use-saved-items";
+import { useAuth } from "@/hooks/use-auth";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { useQuery } from "@tanstack/react-query";
 import { useBusinessStatus } from "@/hooks/use-business-status";
@@ -71,6 +72,7 @@ interface SavedItem {
 }
 
 const CATEGORY_TRANSLATIONS: Record<string, string> = {
+  // Level 1 categories
   "massage": "마사지",
   "restaurant": "식당",
   "barbershop": "이발관",
@@ -83,6 +85,118 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "entertainment": "엔터테인먼트",
   "motorbike": "바이크렌탈",
   "exchange": "환전소",
+  "bar": "바",
+  "karaoke": "노래방",
+  "rentcar": "렌터카",
+  "poolvilla": "풀빌라",
+  "souvenir": "기념품",
+  "talkingbar": "토킹바",
+  // Level 2 subcategories
+  "bar-cocktail": "칵테일바",
+  "bar-korean-pocha": "한국식포차",
+  "bar-rooftop": "루프탑바",
+  "barbershop-korean": "한국식 이발관",
+  "barbershop-local": "로컬 이발관",
+  "cafe-bakery": "베이커리 카페",
+  "cafe-bingsu": "빙수카페",
+  "cafe-brunch": "브런치카페",
+  "cafe-dessert": "디저트카페",
+  "cafe-fruit": "과일디저트",
+  "cafe-local": "로컬카페",
+  "cafe-rooftop": "루프탑카페",
+  "exchange-dragon-bridge": "용다리 인근",
+  "exchange-hanmarket": "한시장 인근",
+  "golf-course": "골프장",
+  "golf-screen": "스크린골프",
+  "hotel-korean-run": "한국인운영 호텔",
+  "karaoke-karaoke": "가라오케",
+  "karaoke-korean-noraebang": "한국식 노래방",
+  "mart-korean-conv": "한국편의점",
+  "mart-large": "대형마트",
+  "massage-face": "페이스관리 전문샵",
+  "massage-men": "남성 전문샵",
+  "massage-nail": "네일/풋마사지샵",
+  "massage-premium": "프리미엄 마사지샵",
+  "massage-value": "가성비 마사지샵",
+  "motorbike-korean-run": "한국인운영 렌탈샵",
+  "poolvilla-group": "단체 풀빌라",
+  "poolvilla-private": "프라이빗 풀빌라",
+  "realestate-korean": "한국인 부동산",
+  "rentcar-korean-driver": "한국어가능기사",
+  "rentcar-vietnamese-driver": "베트남어기사",
+  "restaurant-buffet": "뷔페",
+  "restaurant-chinese": "중식",
+  "restaurant-japanese": "일식",
+  "restaurant-korean": "한식당",
+  "restaurant-seafood": "씨푸드",
+  "restaurant-snack": "분식",
+  "restaurant-western": "양식",
+  "sauna-japanese": "일본식 사우나",
+  "sauna-jjimjilbang": "찜질방",
+  "sauna-korean-scrub": "한국식 때밀이",
+  "souvenir-clothing": "의류",
+  "souvenir-coffee-tea": "커피/차",
+  "souvenir-craft": "공예품",
+  "souvenir-etc": "기타",
+  "souvenir-korean": "한국인 기념품샵",
+  "talkingbar-korean-run": "한국인운영 토킹바",
+  "talkingbar-lounge": "라운지",
+  // Vietnamese subcategories
+  "vn-massage-value": "가성비 마사지샵",
+  "vn-massage-premium": "프리미엄 마사지샵",
+  "vn-massage-men": "남성 전문샵",
+  "vn-massage-face": "페이스관리 전문샵",
+  "vn-massage-nail": "네일/풋마사지샵",
+  "vn-restaurant-korean": "한식당",
+  "vn-restaurant-japanese": "일식",
+  "vn-restaurant-chinese": "중식",
+  "vn-restaurant-western": "양식",
+  "vn-restaurant-seafood": "씨푸드",
+  "vn-restaurant-buffet": "뷔페",
+  "vn-cafe-bakery": "베이커리 카페",
+  "vn-cafe-bingsu": "빙수카페",
+  "vn-cafe-brunch": "브런치카페",
+  "vn-cafe-dessert": "디저트카페",
+  "vn-cafe-fruit": "과일디저트",
+  "vn-cafe-local": "로컬카페",
+  "vn-cafe-rooftop": "루프탑카페",
+  "vn-barbershop-korean": "한국식 이발관",
+  "vn-barbershop-local": "로컬 이발관",
+  "vn-barbershop-combo": "콤보 이발관",
+  "vn-sauna-jjimjilbang": "찜질방",
+  "vn-sauna-japanese": "일본식 사우나",
+  "vn-mart-large": "대형마트",
+  "vn-vn-mart-conv": "편의점",
+  "vn-hotel-3star": "3성급 호텔",
+  "vn-hotel-4star": "4성급 호텔",
+  "vn-hotel-5star": "5성급 호텔",
+  "vn-hotel-0.5": "0.5박 호텔",
+  "vn-resort": "리조트",
+  "vn-apartment": "아파트",
+  "vn-golf-course": "골프장",
+  "vn-golf-indoor": "골프연습장",
+  "vn-motorbike-local": "오토바이 렌탈샵",
+  "vn-motorbike-electric": "전기오토바이 전문렌탈",
+  "vn-rentcar-korean-driver": "한국어가능기사",
+  "vn-rentcar-vietnamese-driver": "베트남어기사",
+  "vn-poolvilla-private": "프라이빗 풀빌라",
+  "vn-poolvilla-group": "단체 풀빌라",
+  "vn-bar-cocktail": "칵테일바",
+  "vn-bar-korean-pocha": "한국식포차",
+  "vn-bar-rooftop": "루프탑바",
+  "vn-karaoke-karaoke": "가라오케",
+  "vn-karaoke-local": "로컬 노래방",
+  "vn-talkingbar-lounge": "라운지",
+  "vn-talkingbar-local": "토킹바",
+  "vn-club-edm": "EDM/DJ클럽",
+  "vn-club-band": "밴드공연 클럽",
+  "vn-souvenir-clothing": "의류",
+  "vn-souvenir-coffee-tea": "커피/차",
+  "vn-souvenir-craft": "공예품",
+  "vn-souvenir-nuts": "견과류",
+  "vn-souvenir-etc": "기타",
+  "vn-exchange-dragon-bridge": "용다리 인근",
+  "vn-exchange-hanmarket": "한시장 인근",
 };
 
 const EMPTY_BUSINESS_HOURS = { weekday: '', weekend: '', holiday: '', breakTime: '' };
@@ -92,6 +206,7 @@ export default function BusinessDetail() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
   const { isItemSaved, toggleItem } = useSavedItems();
+  const { user } = useAuth();
 
   const { data: business, isLoading, error } = useQuery<BusinessData>({
     queryKey: ['/api/businesses', id],
@@ -266,7 +381,7 @@ export default function BusinessDetail() {
           )}
 
           <h1 className="text-2xl font-bold text-[#1A1A1A] dark:text-white mb-2">{business.name}</h1>
-          <p className="text-[#666666] dark:text-[#AAAAAA] mb-4">{business.description}</p>
+          <p className="text-[#666666] dark:text-[#AAAAAA] mb-4 whitespace-pre-wrap">{business.description}</p>
 
           <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
             <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
@@ -367,11 +482,11 @@ export default function BusinessDetail() {
               {business.menuTitle || "메뉴"}
             </h2>
             {business.menuItems && business.menuItems.length > 0 ? (
-              <div className="space-y-2">
+              <div className="space-y-0">
                 {business.menuItems.map((item, index) => (
                   <div
                     key={index}
-                    className="flex items-center justify-between py-2 border-b border-[#E0E0E0] dark:border-[#333] last:border-b-0"
+                    className="flex items-center justify-between py-1.5 border-b border-[#E0E0E0] dark:border-[#333] last:border-b-0"
                     data-testid={`menu-item-${index}`}
                   >
                     <span className="text-[#1A1A1A] dark:text-white">{item.name}</span>
