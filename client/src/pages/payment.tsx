@@ -212,9 +212,41 @@ export default function PaymentPage() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   
+  // 회원 유형에 따른 탭 접근 권한 확인
+  const isBusinessUser = user?.role === "business" || user?.role === "exchange";
+  const isGeneralUser = user?.role === "general" || !user?.role;
+  const isAdmin = user?.role === "admin" || user?.role === "subadmin";
+  
+  // 역할별 허용 탭 정의
+  const getAllowedTabs = (): string[] => {
+    if (isAdmin) return ["subscription", "entry", "advertisement"];
+    if (isBusinessUser) return ["entry", "advertisement", "subscription"]; // 사업자는 프리미엄도 사용 가능
+    return ["subscription"]; // 일반회원은 프리미엄 구독만
+  };
+  
+  const allowedTabs = getAllowedTabs();
+  
   const urlParams = new URLSearchParams(window.location.search);
-  const initialTab = urlParams.get("tab") || "entry";
-  const [activeTab, setActiveTab] = useState(initialTab);
+  const requestedTab = urlParams.get("tab");
+  
+  // 역할에 따른 기본 탭 및 허용 탭 설정
+  const getDefaultTab = () => {
+    // 요청된 탭이 허용 목록에 있는지 확인
+    if (requestedTab && allowedTabs.includes(requestedTab)) {
+      return requestedTab;
+    }
+    // 허용 목록의 첫 번째 탭을 기본값으로 반환
+    return allowedTabs[0];
+  };
+  
+  const [activeTab, setActiveTab] = useState(getDefaultTab());
+  
+  // 탭 변경 핸들러 (허용된 탭만 접근 가능)
+  const handleTabChange = (value: string) => {
+    if (allowedTabs.includes(value)) {
+      setActiveTab(value);
+    }
+  };
   const [selectedPlan, setSelectedPlan] = useState<EntryPlan | AdPlan | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   
@@ -406,7 +438,11 @@ export default function PaymentPage() {
         </Button>
         <div>
           <h1 className="text-lg sm:text-2xl font-bold">결제</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground">입점비 및 광고비 결제</p>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            {isGeneralUser && !isAdmin && "프리미엄 멤버십 구독"}
+            {isBusinessUser && !isAdmin && "입점비 및 광고비 결제"}
+            {isAdmin && "결제 관리"}
+          </p>
         </div>
       </div>
 
@@ -418,25 +454,62 @@ export default function PaymentPage() {
         </div>
       )}
 
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="subscription" className="text-xs sm:text-sm px-2 sm:px-4" data-testid="tab-subscription">
-            <Crown className="w-4 h-4 sm:mr-2 shrink-0" />
-            <span className="hidden sm:inline">프리미엄 구독</span>
-            <span className="sm:hidden">구독</span>
-          </TabsTrigger>
-          <TabsTrigger value="entry" className="text-xs sm:text-sm px-2 sm:px-4" data-testid="tab-entry">
-            <Building2 className="w-4 h-4 sm:mr-2 shrink-0" />
-            <span className="hidden sm:inline">입점비</span>
-            <span className="sm:hidden">입점</span>
-          </TabsTrigger>
-          <TabsTrigger value="advertisement" className="text-xs sm:text-sm px-2 sm:px-4" data-testid="tab-advertisement">
-            <Megaphone className="w-4 h-4 sm:mr-2 shrink-0" />
-            <span className="hidden sm:inline">광고비</span>
-            <span className="sm:hidden">광고</span>
-          </TabsTrigger>
-        </TabsList>
+      <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-6">
+        {/* 관리자: 모든 탭 표시 */}
+        {isAdmin && (
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="subscription" className="text-xs sm:text-sm px-2 sm:px-4" data-testid="tab-subscription">
+              <Crown className="w-4 h-4 sm:mr-2 shrink-0" />
+              <span className="hidden sm:inline">프리미엄 구독</span>
+              <span className="sm:hidden">구독</span>
+            </TabsTrigger>
+            <TabsTrigger value="entry" className="text-xs sm:text-sm px-2 sm:px-4" data-testid="tab-entry">
+              <Building2 className="w-4 h-4 sm:mr-2 shrink-0" />
+              <span className="hidden sm:inline">입점비</span>
+              <span className="sm:hidden">입점</span>
+            </TabsTrigger>
+            <TabsTrigger value="advertisement" className="text-xs sm:text-sm px-2 sm:px-4" data-testid="tab-advertisement">
+              <Megaphone className="w-4 h-4 sm:mr-2 shrink-0" />
+              <span className="hidden sm:inline">광고비</span>
+              <span className="sm:hidden">광고</span>
+            </TabsTrigger>
+          </TabsList>
+        )}
+        
+        {/* 일반회원: 프리미엄 구독만 표시 */}
+        {isGeneralUser && !isAdmin && (
+          <TabsList className="grid w-full grid-cols-1">
+            <TabsTrigger value="subscription" className="text-xs sm:text-sm px-2 sm:px-4" data-testid="tab-subscription">
+              <Crown className="w-4 h-4 sm:mr-2 shrink-0" />
+              <span className="hidden sm:inline">프리미엄 구독</span>
+              <span className="sm:hidden">구독</span>
+            </TabsTrigger>
+          </TabsList>
+        )}
+        
+        {/* 사업자회원: 입점비 + 광고비 + 프리미엄 구독(선택) 표시 */}
+        {isBusinessUser && !isAdmin && (
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="entry" className="text-xs sm:text-sm px-2 sm:px-4" data-testid="tab-entry">
+              <Building2 className="w-4 h-4 sm:mr-2 shrink-0" />
+              <span className="hidden sm:inline">입점비</span>
+              <span className="sm:hidden">입점</span>
+            </TabsTrigger>
+            <TabsTrigger value="advertisement" className="text-xs sm:text-sm px-2 sm:px-4" data-testid="tab-advertisement">
+              <Megaphone className="w-4 h-4 sm:mr-2 shrink-0" />
+              <span className="hidden sm:inline">광고비</span>
+              <span className="sm:hidden">광고</span>
+            </TabsTrigger>
+            <TabsTrigger value="subscription" className="text-xs sm:text-sm px-2 sm:px-4" data-testid="tab-subscription">
+              <Crown className="w-4 h-4 sm:mr-2 shrink-0" />
+              <span className="hidden sm:inline">프리미엄</span>
+              <span className="sm:hidden">구독</span>
+            </TabsTrigger>
+          </TabsList>
+        )}
 
+        {/* 프리미엄 구독 - 모든 역할 접근 가능 */}
+        {allowedTabs.includes("subscription") && (
         <TabsContent value="subscription" className="space-y-6">
           <div className="mb-4">
             <h2 className="text-lg font-semibold">프리미엄 멤버십</h2>
@@ -498,8 +571,39 @@ export default function PaymentPage() {
               <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />우선 고객 지원</li>
             </ul>
           </div>
+          
+          {/* 일반회원에게 사업자 전환 안내 */}
+          {isGeneralUser && !isAdmin && (
+            <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30 border-blue-200 dark:border-blue-800">
+              <CardContent className="p-4">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="flex items-start gap-3">
+                    <Building2 className="w-8 h-8 text-blue-600 shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="font-semibold text-sm sm:text-base">사업자이신가요?</h3>
+                      <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+                        사업자 회원으로 전환하시면 업소 등록 및 광고 서비스를 이용하실 수 있습니다.
+                      </p>
+                    </div>
+                  </div>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="shrink-0 border-blue-300 dark:border-blue-700 hover:bg-blue-100 dark:hover:bg-blue-900/50"
+                    onClick={() => setLocation("/business-inquiry")}
+                    data-testid="button-business-inquiry"
+                  >
+                    사업자 전환 문의
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
         </TabsContent>
+        )}
 
+        {/* 입점비 - 사업자/관리자만 접근 가능 */}
+        {allowedTabs.includes("entry") && (
         <TabsContent value="entry" className="space-y-4">
           <div className="mb-4">
             <h2 className="text-base sm:text-lg font-semibold">업소 입점 플랜</h2>
@@ -560,7 +664,10 @@ export default function PaymentPage() {
             </div>
           )}
         </TabsContent>
+        )}
 
+        {/* 광고비 - 사업자/관리자만 접근 가능 */}
+        {allowedTabs.includes("advertisement") && (
         <TabsContent value="advertisement" className="space-y-4">
           <div className="mb-4">
             <h2 className="text-base sm:text-lg font-semibold">광고 상품</h2>
@@ -684,6 +791,7 @@ export default function PaymentPage() {
             </div>
           )}
         </TabsContent>
+        )}
       </Tabs>
     </div>
   );
