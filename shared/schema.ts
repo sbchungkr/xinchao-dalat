@@ -398,7 +398,7 @@ export type AdPricePlan = typeof adPricePlans.$inferSelect;
 export const pendingOrders = pgTable("pending_orders", {
   id: serial("id").primaryKey(),
   orderId: text("order_id").notNull().unique(), // 토스페이먼츠 orderId
-  userId: integer("user_id").notNull(),
+  userId: text("user_id").notNull(),
   paymentType: text("payment_type").notNull(), // advertisement, business_entry
   planId: text("plan_id"), // 플랜 ID (ad_price_plans 또는 business_entry_plans)
   amount: integer("amount").notNull(), // 결제 금액
