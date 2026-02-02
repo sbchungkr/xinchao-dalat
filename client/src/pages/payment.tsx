@@ -20,6 +20,94 @@ declare global {
   }
 }
 
+// 토스페이먼츠 결제창을 전체 화면으로 만드는 함수
+function applyFullScreenToPaymentModal() {
+  const isMobile = window.innerWidth <= 768;
+  if (!isMobile) return null;
+
+  const style = document.createElement('style');
+  style.id = 'toss-payment-fullscreen-style';
+  style.textContent = `
+    body.payment-modal-open {
+      overflow: hidden !important;
+      position: fixed !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    body > div:last-child,
+    body > div:last-child > div,
+    body > div:last-child iframe {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      max-width: none !important;
+      max-height: none !important;
+      min-width: 100vw !important;
+      min-height: 100vh !important;
+      z-index: 999999 !important;
+      border: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      transform: none !important;
+    }
+  `;
+  document.head.appendChild(style);
+
+  // MutationObserver로 SDK가 생성하는 요소 감지
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      mutation.addedNodes.forEach((node) => {
+        if (node instanceof HTMLElement) {
+          // iframe 또는 결제 관련 div 감지
+          if (node.tagName === 'IFRAME' || node.querySelector?.('iframe')) {
+            const iframe = node.tagName === 'IFRAME' ? node : node.querySelector('iframe');
+            if (iframe) {
+              (iframe as HTMLElement).style.cssText = `
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                max-width: none !important;
+                max-height: none !important;
+                z-index: 999999 !important;
+                border: none !important;
+              `;
+            }
+            if (node.tagName !== 'IFRAME') {
+              node.style.cssText = `
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                z-index: 999999 !important;
+              `;
+            }
+          }
+        }
+      });
+    });
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  return { style, observer };
+}
+
+function cleanupFullScreenStyle(cleanup: { style: HTMLStyleElement; observer: MutationObserver } | null) {
+  if (cleanup) {
+    cleanup.observer.disconnect();
+    cleanup.style.remove();
+  }
+  document.body.classList.remove("payment-modal-open");
+}
+
 interface ClientKeyData {
   clientKey: string;
   isTestMode: boolean;
@@ -215,6 +303,7 @@ export default function PaymentPage() {
       const failUrl = `${window.location.origin}/payment/fail`;
 
       document.body.classList.add("payment-modal-open");
+      const cleanup = applyFullScreenToPaymentModal();
       
       await payment.requestPayment({
         method: "CARD",
@@ -229,6 +318,8 @@ export default function PaymentPage() {
         customerEmail: user.email || undefined,
         customerName: user.displayName || "고객",
       });
+      
+      cleanupFullScreenStyle(cleanup);
     } catch (error: any) {
       console.error("Payment error:", error);
       toast({ title: "결제 오류", description: error.message || "결제 처리 중 오류가 발생했습니다.", variant: "destructive" });
@@ -265,6 +356,7 @@ export default function PaymentPage() {
       const failUrl = `${window.location.origin}/payment/fail`;
 
       document.body.classList.add("payment-modal-open");
+      const cleanup = applyFullScreenToPaymentModal();
       
       await payment.requestPayment({
         method: "CARD",
@@ -276,6 +368,8 @@ export default function PaymentPage() {
         customerEmail: user.email || undefined,
         customerName: user.displayName || "고객",
       });
+      
+      cleanupFullScreenStyle(cleanup);
     } catch (error: any) {
       console.error("Subscription payment error:", error);
       toast({ title: "결제 오류", description: error.message || "결제 처리 중 오류가 발생했습니다.", variant: "destructive" });
