@@ -214,6 +214,8 @@ export default function PaymentPage() {
       const successUrl = `${window.location.origin}/payment/success`;
       const failUrl = `${window.location.origin}/payment/fail`;
 
+      document.body.classList.add("payment-modal-open");
+      
       await payment.requestPayment({
         method: "CARD",
         amount: {
@@ -231,6 +233,7 @@ export default function PaymentPage() {
       console.error("Payment error:", error);
       toast({ title: "결제 오류", description: error.message || "결제 처리 중 오류가 발생했습니다.", variant: "destructive" });
     } finally {
+      document.body.classList.remove("payment-modal-open");
       setIsProcessing(false);
     }
   };
@@ -261,6 +264,8 @@ export default function PaymentPage() {
       const successUrl = `${window.location.origin}/payment/success`;
       const failUrl = `${window.location.origin}/payment/fail`;
 
+      document.body.classList.add("payment-modal-open");
+      
       await payment.requestPayment({
         method: "CARD",
         amount: { currency: "KRW", value: orderData.amount },
@@ -275,6 +280,7 @@ export default function PaymentPage() {
       console.error("Subscription payment error:", error);
       toast({ title: "결제 오류", description: error.message || "결제 처리 중 오류가 발생했습니다.", variant: "destructive" });
     } finally {
+      document.body.classList.remove("payment-modal-open");
       setIsProcessing(false);
     }
   };
@@ -299,21 +305,21 @@ export default function PaymentPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="flex items-center gap-2 mb-6">
-        <Button variant="ghost" size="icon" onClick={() => window.history.back()} data-testid="button-back">
+    <div className="container mx-auto px-3 sm:px-4 py-4 sm:py-8 min-h-screen">
+      <div className="flex items-center gap-2 mb-4 sm:mb-6">
+        <Button variant="ghost" size="icon" className="shrink-0" onClick={() => window.history.back()} data-testid="button-back">
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <div>
-          <h1 className="text-2xl font-bold">결제</h1>
-          <p className="text-muted-foreground">입점비 및 광고비 결제</p>
+          <h1 className="text-lg sm:text-2xl font-bold">결제</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground">입점비 및 광고비 결제</p>
         </div>
       </div>
 
       {clientKeyData?.isTestMode && (
-        <div className="mb-4 p-3 bg-yellow-100 dark:bg-yellow-900/30 border border-yellow-300 dark:border-yellow-700 rounded-lg">
-          <p className="text-sm text-yellow-800 dark:text-yellow-200">
-            테스트 모드로 운영 중입니다. 실제 결제가 이루어지지 않습니다.
+        <div className="mb-3 sm:mb-4 p-2 sm:p-3 bg-yellow-100 dark:bg-yellow-900/30 border border-yellow-300 dark:border-yellow-700 rounded-lg">
+          <p className="text-xs sm:text-sm text-yellow-800 dark:text-yellow-200">
+            테스트 모드입니다. 실제 결제가 이루어지지 않습니다.
           </p>
         </div>
       )}

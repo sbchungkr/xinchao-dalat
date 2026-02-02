@@ -414,3 +414,36 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* Toss Payments SDK modal styling for mobile */
+.tosspayments-modal,
+[class*="tosspayments"],
+div[id^="tosspayments"],
+iframe[src*="tosspayments"] {
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 auto !important;
+}
+
+/* Ensure payment overlay fills screen properly on mobile */
+@media (max-width: 640px) {
+  body.payment-modal-open {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+  }
+  
+  [class*="tosspayments"] iframe,
+  div[id^="tosspayments"] iframe {
+    width: 100% !important;
+    max-width: 100vw !important;
+    height: 100% !important;
+    max-height: 100vh !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+  }
+}
