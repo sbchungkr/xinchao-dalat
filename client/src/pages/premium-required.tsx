@@ -19,45 +19,6 @@ export default function PremiumRequired() {
     { icon: Shield, text: "우선 고객 지원" },
   ];
 
-  const plans = [
-    {
-      id: "monthly",
-      name: "월간 구독",
-      originalPrice: "9,900",
-      price: "3,300",
-      period: "월",
-      discount: "67%",
-      popular: false,
-    },
-    {
-      id: "biannual",
-      name: "6개월 구독",
-      originalPrice: "59,400",
-      price: "5,500",
-      period: "6개월",
-      discount: "91%",
-      popular: false,
-    },
-    {
-      id: "yearly",
-      name: "연간 구독",
-      originalPrice: "118,800",
-      price: "11,000",
-      period: "년",
-      discount: "91%",
-      popular: true,
-    },
-    {
-      id: "lifetime",
-      name: "평생회원",
-      originalPrice: null,
-      price: "30,000",
-      period: "평생",
-      discount: null,
-      popular: false,
-    },
-  ];
-
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader title="프리미엄 멤버십" icon={Crown} />
@@ -93,55 +54,6 @@ export default function PremiumRequired() {
               </div>
             ))}
           </div>
-        </div>
-
-        <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-4">
-          요금제 선택
-        </h3>
-        
-        <div className="space-y-3 mb-6">
-          {plans.map((plan) => (
-            <div 
-              key={plan.id}
-              className={`relative bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-sm border-2 transition-all cursor-pointer hover:shadow-md ${
-                plan.popular 
-                  ? 'border-opacity-100' 
-                  : 'border-transparent'
-              }`}
-              style={{ borderColor: plan.popular ? primaryColor : 'transparent' }}
-              data-testid={`plan-${plan.id}`}
-            >
-              {plan.popular && (
-                <div 
-                  className="absolute -top-3 left-4 px-3 py-1 rounded-full text-xs font-bold text-white"
-                  style={{ backgroundColor: primaryColor }}
-                >
-                  인기
-                </div>
-              )}
-              
-              <div className="flex justify-between items-center">
-                <div>
-                  <h4 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                    {plan.name}
-                  </h4>
-                </div>
-                <div className="text-right">
-                  {plan.originalPrice && (
-                    <span className="text-sm text-[#999999] line-through mr-2">
-                      ₩{plan.originalPrice}
-                    </span>
-                  )}
-                  <span className="text-xl font-bold" style={{ color: primaryColor }}>
-                    ₩{plan.price}
-                  </span>
-                  <span className="text-sm text-[#666666] dark:text-[#999999]">
-                    /{plan.period}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
         </div>
 
         <Button
