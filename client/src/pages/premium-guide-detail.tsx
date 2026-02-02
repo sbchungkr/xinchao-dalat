@@ -703,7 +703,7 @@ export default function PremiumGuideDetail() {
         {guide.content && (
           <Card className="p-4">
             <h3 className="font-semibold mb-3">상세 내용</h3>
-            <div className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap">
+            <div className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap [&>p]:my-0 [&>p]:leading-relaxed" style={{ fontFamily: 'Pretendard, sans-serif' }}>
               {guide.content}
             </div>
           </Card>

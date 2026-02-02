@@ -85,8 +85,7 @@ const FontSize = Extension.create({
 });
 
 const fontFamilies = [
-  { name: '기본', value: '' },
-  { name: 'Pretendard', value: 'Pretendard' },
+  { name: '기본 (Pretendard)', value: 'Pretendard' },
   { name: 'Noto Sans KR', value: 'Noto Sans KR' },
   { name: 'SUIT', value: 'SUIT' },
 ];
@@ -161,15 +160,15 @@ export function TipTapEditor({ content, onChange, placeholder }: TipTapEditorPro
     },
     editorProps: {
       attributes: {
-        class: 'prose prose-sm dark:prose-invert max-w-none min-h-[200px] p-3 focus:outline-none [&>p]:my-1 [&>ul]:my-1 [&>ol]:my-1 text-[18px]',
-        style: 'font-family: "Noto Sans KR", sans-serif; font-size: 18px;',
+        class: 'prose prose-sm dark:prose-invert max-w-none min-h-[200px] p-3 focus:outline-none [&>p]:my-0 [&>ul]:my-0 [&>ol]:my-0 [&>p]:leading-relaxed text-[18px]',
+        style: 'font-family: "Pretendard", sans-serif; font-size: 18px;',
       },
     },
   });
 
   useEffect(() => {
     if (editor && !isInitialized.current && !content) {
-      editor.chain().focus().setFontFamily('Noto Sans KR').run();
+      editor.chain().focus().setFontFamily('Pretendard').run();
       (editor.commands as any).setFontSize('18px');
       isInitialized.current = true;
     }
