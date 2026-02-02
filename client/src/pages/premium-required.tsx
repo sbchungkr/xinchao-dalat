@@ -9,12 +9,12 @@ export default function PremiumRequired() {
   const { primaryColor } = useTheme();
 
   const premiumBenefits = [
-    { icon: Star, text: "광고 없는 깔끔한 화면" },
-    { icon: Sparkles, text: "프리미엄 전용 콘텐츠 접근" },
-    { icon: Gift, text: "특별 할인 쿠폰 제공" },
-    { icon: Calendar, text: "나만의 일정표 작성" },
-    { icon: MessageSquare, text: "한국어-베트남어 소통카드 제공" },
-    { icon: MapPin, text: "로컬사람들만 아는 시크릿 장소정보 제공" },
+    { icon: Sparkles, text: "프리미엄 전용 콘텐츠" },
+    { icon: Gift, text: "특별 할인쿠폰 제공" },
+    { icon: Calendar, text: "나만의 여행 일정표" },
+    { icon: MessageSquare, text: "한국어-베트남어 소통카드" },
+    { icon: Star, text: "베트남어 고급번역기" },
+    { icon: MapPin, text: "로컬 사람들만 아는 시크릿 장소정보" },
     { icon: Users, text: "각종 커뮤니티 참여" },
     { icon: Shield, text: "우선 고객 지원" },
   ];
@@ -44,7 +44,7 @@ export default function PremiumRequired() {
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 mb-6 shadow-sm">
           <h3 className="font-bold text-base text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
             <Crown className="w-4 h-4" style={{ color: primaryColor }} />
-            프리미엄 혜택
+            프리미엄 회원 혜택
           </h3>
           
           <div className="space-y-0.5">

@@ -558,19 +558,19 @@ export default function PaymentPage() {
             <p className="text-sm text-muted-foreground">광고 없는 깔끔한 화면과 프리미엄 전용 콘텐츠를 이용하세요</p>
           </div>
 
-          {/* 프리미엄 혜택 - 타이틀 바로 아래 */}
+          {/* 프리미엄 회원 혜택 - 타이틀 바로 아래 */}
           <div className="bg-muted/50 rounded-lg p-3 sm:p-4">
             <h3 className="font-semibold mb-2 flex items-center gap-2 text-sm sm:text-base">
               <Star className="w-4 h-4 text-yellow-500 shrink-0" />
-              프리미엄 혜택
+              프리미엄 회원 혜택
             </h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 text-xs sm:text-sm">
-              <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />광고 없는 깔끔한 화면</li>
-              <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />프리미엄 전용 콘텐츠 접근</li>
-              <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />특별 할인 쿠폰 제공</li>
-              <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />나만의 일정표 작성</li>
+              <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />프리미엄 전용 콘텐츠</li>
+              <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />특별 할인쿠폰 제공</li>
+              <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />나만의 여행 일정표</li>
               <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />한국어-베트남어 소통카드</li>
-              <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />시크릿 장소정보 제공</li>
+              <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />베트남어 고급번역기</li>
+              <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />로컬 사람들만 아는 시크릿 장소정보</li>
               <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />각종 커뮤니티 참여</li>
               <li className="flex items-center gap-2"><Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500 shrink-0" />우선 고객 지원</li>
             </ul>
