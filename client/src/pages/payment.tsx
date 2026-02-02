@@ -34,15 +34,15 @@ interface OrderData {
 }
 
 interface EntryPlan {
-  id: number;
-  planId: string;
+  id: string;
+  planId?: string;
   name: string;
   description: string;
-  price: number;
+  amount: number;
+  duration: number;
   features: string[];
-  includesMainScreenListing: boolean;
-  includesPremiumSection: boolean;
-  freeAdDays: number;
+  isFeatured: boolean;
+  isPremium: boolean;
   sortOrder: number;
 }
 
@@ -183,8 +183,8 @@ export default function PaymentPage() {
       return;
     }
 
-    const price = 'price' in plan ? plan.price : ('amount' in plan ? plan.amount : 0);
-    if (price === 0) {
+    const amount = 'amount' in plan ? plan.amount : 0;
+    if (amount === 0) {
       toast({ title: "무료 플랜입니다", description: "무료 플랜은 결제가 필요하지 않습니다." });
       return;
     }
@@ -192,7 +192,7 @@ export default function PaymentPage() {
     setIsProcessing(true);
 
     try {
-      const planId = 'planId' in plan ? plan.planId : plan.id.toString();
+      const planId = plan.id;
       const orderData = await createOrderMutation.mutateAsync({
         paymentType: paymentType === "entry" ? "business_entry" : "advertisement",
         planId,
@@ -217,11 +217,11 @@ export default function PaymentPage() {
       await payment.requestPayment({
         method: "CARD",
         amount: {
-          value: price,
+          value: orderData.amount,
           currency: "KRW",
         },
         orderId: orderData.orderId,
-        orderName: plan.name,
+        orderName: orderData.orderName,
         successUrl,
         failUrl,
         customerEmail: user.email || undefined,
@@ -411,20 +411,20 @@ export default function PaymentPage() {
               {entryPlans?.map((plan) => (
                 <Card 
                   key={plan.id} 
-                  className={`relative cursor-pointer transition-all hover-elevate ${selectedPlan?.id === plan.id && 'planId' in selectedPlan ? "ring-2 ring-primary" : ""}`}
+                  className={`relative cursor-pointer transition-all hover-elevate ${selectedPlan?.id === plan.id ? "ring-2 ring-primary" : ""}`}
                   onClick={() => setSelectedPlan(plan)}
-                  data-testid={`card-plan-${plan.planId}`}
+                  data-testid={`card-plan-${plan.id}`}
                 >
-                  {plan.planId === "plan-standard" && (
+                  {plan.id === "plan-standard" && (
                     <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 bg-primary">인기</Badge>
                   )}
                   <CardHeader>
                     <CardTitle className="flex items-center justify-between">
                       {plan.name}
-                      {plan.price === 0 ? (
+                      {plan.amount === 0 ? (
                         <Badge variant="secondary">무료</Badge>
                       ) : (
-                        <span className="text-xl font-bold text-primary">{plan.price.toLocaleString()}원</span>
+                        <span className="text-xl font-bold text-primary">{plan.amount.toLocaleString()}원</span>
                       )}
                     </CardTitle>
                     <CardDescription>{plan.description}</CardDescription>
@@ -442,12 +442,12 @@ export default function PaymentPage() {
                   <CardFooter>
                     <Button 
                       className="w-full" 
-                      disabled={isProcessing || plan.price === 0}
+                      disabled={isProcessing || plan.amount === 0}
                       onClick={(e) => { e.stopPropagation(); handlePayment(plan, "entry"); }}
-                      data-testid={`button-pay-${plan.planId}`}
+                      data-testid={`button-pay-${plan.id}`}
                     >
                       {isProcessing ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-                      {plan.price === 0 ? "무료 등록" : "결제하기"}
+                      {plan.amount === 0 ? "무료 등록" : "결제하기"}
                     </Button>
                   </CardFooter>
                 </Card>
