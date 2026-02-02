@@ -28,6 +28,8 @@ import multer from "multer";
 import sharp from "sharp";
 import { textToSpeech, openai } from "./replit_integrations/audio/client";
 import { ObjectStorageService, objectStorageClient } from "./replit_integrations/object_storage/objectStorage";
+import { confirmPayment, getClientKey, generateOrderId, isTestMode, TossPaymentStatus } from "./toss-payments";
+import { adPurchases, payments, businessEntryPlans, adPricePlans, type InsertPayment, type InsertAdPurchase } from "@shared/schema";
 
 // Cache for exchange rate history
 let exchangeHistoryCache: { data: any; timestamp: number; range: string } | null = null;
@@ -7472,6 +7474,313 @@ ${relationContext}
     } catch (error) {
       console.error("Search error:", error);
       res.status(500).json({ error: "Search failed" });
+    }
+  });
+
+  // ============ PAYMENT ROUTES ============
+
+  // Get Toss Payments client key for frontend SDK
+  app.get("/api/payments/client-key", (req: Request, res: Response) => {
+    res.json({ 
+      clientKey: getClientKey(),
+      isTestMode: isTestMode()
+    });
+  });
+
+  // Generate order ID for payment
+  app.post("/api/payments/order", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({ error: "로그인이 필요합니다." });
+      }
+
+      const { paymentType, amount, productId, productName, businessId } = req.body;
+
+      if (!paymentType || !amount || !productName) {
+        return res.status(400).json({ error: "필수 정보가 누락되었습니다." });
+      }
+
+      const orderId = generateOrderId();
+
+      res.json({
+        orderId,
+        orderName: productName,
+        amount,
+        customerEmail: req.user.email || undefined,
+        customerName: req.user.displayName || "고객",
+      });
+    } catch (error) {
+      console.error("Order generation error:", error);
+      res.status(500).json({ error: "주문 생성에 실패했습니다." });
+    }
+  });
+
+  // Confirm payment (called after successful payment on frontend)
+  app.post("/api/payments/confirm", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({ error: "로그인이 필요합니다." });
+      }
+
+      const { paymentKey, orderId, amount, paymentType, productId, businessId, adType, title, description, imageUrl, linkUrl, targetCategoryId, duration } = req.body;
+
+      if (!paymentKey || !orderId || !amount) {
+        return res.status(400).json({ error: "결제 정보가 누락되었습니다." });
+      }
+
+      const tossResponse = await confirmPayment({ paymentKey, orderId, amount });
+
+      if (tossResponse.status !== TossPaymentStatus.DONE) {
+        return res.status(400).json({ error: "결제 승인에 실패했습니다.", status: tossResponse.status });
+      }
+
+      const [payment] = await db.insert(payments).values({
+        userId: req.user.id,
+        paymentType: paymentType || "advertisement",
+        amount: tossResponse.totalAmount,
+        currency: "KRW",
+        status: "completed",
+        provider: "toss",
+        providerPaymentId: tossResponse.paymentKey,
+        providerOrderId: tossResponse.orderId,
+        metadata: JSON.stringify({
+          method: tossResponse.method,
+          card: tossResponse.card,
+          easyPay: tossResponse.easyPay,
+          receipt: tossResponse.receipt,
+        }),
+        paidAt: new Date(),
+      }).returning();
+
+      if (paymentType === "advertisement" && adType) {
+        const startDate = new Date();
+        const endDate = new Date();
+        endDate.setDate(endDate.getDate() + (duration || 30));
+
+        const [adPurchase] = await db.insert(adPurchases).values({
+          userId: req.user.id,
+          businessId: businessId || null,
+          paymentId: payment.id,
+          adType,
+          title: title || "광고",
+          description: description || null,
+          imageUrl: imageUrl || null,
+          linkUrl: linkUrl || null,
+          targetCategoryId: targetCategoryId || null,
+          duration: duration || 30,
+          startDate,
+          endDate,
+          amount,
+          status: "active",
+        }).returning();
+
+        if (businessId) {
+          await db.update(businessRegistrations)
+            .set({ 
+              isFeatured: adType === "featured_list" || adType === "banner_top",
+              isPremium: adType === "category_highlight" || adType === "banner_top",
+              updatedAt: new Date()
+            })
+            .where(eq(businessRegistrations.id, businessId));
+        }
+
+        return res.json({
+          success: true,
+          payment,
+          adPurchase,
+          receipt: tossResponse.receipt?.url
+        });
+      }
+
+      if (paymentType === "business_entry" && businessId) {
+        await db.update(businessRegistrations)
+          .set({ 
+            isPaid: true,
+            isFeatured: productId === "plan-standard" || productId === "plan-premium",
+            isPremium: productId === "plan-premium",
+            updatedAt: new Date()
+          })
+          .where(eq(businessRegistrations.id, businessId));
+      }
+
+      res.json({
+        success: true,
+        payment,
+        receipt: tossResponse.receipt?.url
+      });
+    } catch (error: any) {
+      console.error("Payment confirmation error:", error);
+      res.status(500).json({ error: error.message || "결제 승인에 실패했습니다." });
+    }
+  });
+
+  // Get business entry plans
+  app.get("/api/payments/entry-plans", async (req: Request, res: Response) => {
+    try {
+      const plans = await db.select().from(businessEntryPlans)
+        .where(eq(businessEntryPlans.isActive, true))
+        .orderBy(asc(businessEntryPlans.sortOrder));
+      res.json(plans);
+    } catch (error) {
+      console.error("Entry plans error:", error);
+      res.status(500).json({ error: "플랜 조회에 실패했습니다." });
+    }
+  });
+
+  // Get ad price plans
+  app.get("/api/payments/ad-plans", async (req: Request, res: Response) => {
+    try {
+      const { adType } = req.query;
+      let query = db.select().from(adPricePlans).where(eq(adPricePlans.isActive, true));
+      
+      if (adType) {
+        query = db.select().from(adPricePlans)
+          .where(and(eq(adPricePlans.isActive, true), eq(adPricePlans.adType, adType as string)));
+      }
+      
+      const plans = await query.orderBy(asc(adPricePlans.sortOrder));
+      res.json(plans);
+    } catch (error) {
+      console.error("Ad plans error:", error);
+      res.status(500).json({ error: "광고 플랜 조회에 실패했습니다." });
+    }
+  });
+
+  // Get user's payment history
+  app.get("/api/payments/history", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({ error: "로그인이 필요합니다." });
+      }
+
+      const userPayments = await db.select().from(payments)
+        .where(eq(payments.userId, req.user.id))
+        .orderBy(desc(payments.createdAt))
+        .limit(50);
+
+      res.json(userPayments);
+    } catch (error) {
+      console.error("Payment history error:", error);
+      res.status(500).json({ error: "결제 내역 조회에 실패했습니다." });
+    }
+  });
+
+  // Get user's active ads
+  app.get("/api/payments/my-ads", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({ error: "로그인이 필요합니다." });
+      }
+
+      const userAds = await db.select().from(adPurchases)
+        .where(eq(adPurchases.userId, req.user.id))
+        .orderBy(desc(adPurchases.createdAt))
+        .limit(50);
+
+      res.json(userAds);
+    } catch (error) {
+      console.error("My ads error:", error);
+      res.status(500).json({ error: "광고 내역 조회에 실패했습니다." });
+    }
+  });
+
+  // Admin: Get all payments
+  app.get("/api/admin/payments", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || !["admin", "subadmin"].includes(req.user.role)) {
+        return res.status(403).json({ error: "관리자 권한이 필요합니다." });
+      }
+
+      const { status, startDate, endDate, limit = "50" } = req.query;
+
+      let allPayments = await db
+        .select({
+          payment: payments,
+          user: {
+            id: users.id,
+            email: users.email,
+            displayName: users.displayName
+          }
+        })
+        .from(payments)
+        .leftJoin(users, eq(payments.userId, users.id))
+        .orderBy(desc(payments.createdAt))
+        .limit(parseInt(limit as string));
+
+      res.json(allPayments);
+    } catch (error) {
+      console.error("Admin payments error:", error);
+      res.status(500).json({ error: "결제 내역 조회에 실패했습니다." });
+    }
+  });
+
+  // Admin: Get all ad purchases
+  app.get("/api/admin/ad-purchases", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || !["admin", "subadmin"].includes(req.user.role)) {
+        return res.status(403).json({ error: "관리자 권한이 필요합니다." });
+      }
+
+      const allAds = await db
+        .select({
+          ad: adPurchases,
+          user: {
+            id: users.id,
+            email: users.email,
+            displayName: users.displayName
+          }
+        })
+        .from(adPurchases)
+        .leftJoin(users, eq(adPurchases.userId, users.id))
+        .orderBy(desc(adPurchases.createdAt))
+        .limit(100);
+
+      res.json(allAds);
+    } catch (error) {
+      console.error("Admin ad purchases error:", error);
+      res.status(500).json({ error: "광고 내역 조회에 실패했습니다." });
+    }
+  });
+
+  // Admin: Get payment stats
+  app.get("/api/admin/payment-stats", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || !["admin", "subadmin"].includes(req.user.role)) {
+        return res.status(403).json({ error: "관리자 권한이 필요합니다." });
+      }
+
+      const totalRevenue = await db.select({ sum: sql<number>`COALESCE(SUM(amount), 0)` })
+        .from(payments)
+        .where(eq(payments.status, "completed"));
+
+      const thisMonth = new Date();
+      thisMonth.setDate(1);
+      thisMonth.setHours(0, 0, 0, 0);
+      
+      const monthlyRevenue = await db.select({ sum: sql<number>`COALESCE(SUM(amount), 0)` })
+        .from(payments)
+        .where(and(
+          eq(payments.status, "completed"),
+          sql`${payments.createdAt} >= ${thisMonth}`
+        ));
+
+      const activeAds = await db.select({ count: sql<number>`COUNT(*)` })
+        .from(adPurchases)
+        .where(eq(adPurchases.status, "active"));
+
+      const completedPayments = await db.select({ count: sql<number>`COUNT(*)` })
+        .from(payments)
+        .where(eq(payments.status, "completed"));
+
+      res.json({
+        totalRevenue: totalRevenue[0]?.sum || 0,
+        monthlyRevenue: monthlyRevenue[0]?.sum || 0,
+        activeAds: activeAds[0]?.count || 0,
+        totalPayments: completedPayments[0]?.count || 0
+      });
+    } catch (error) {
+      console.error("Payment stats error:", error);
+      res.status(500).json({ error: "통계 조회에 실패했습니다." });
     }
   });
 

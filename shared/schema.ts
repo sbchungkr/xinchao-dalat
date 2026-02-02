@@ -271,7 +271,128 @@ export const payments = pgTable("payments", {
   createdAtIdx: index("payments_created_at_idx").on(table.createdAt),
 }));
 
+export const insertPaymentSchema = createInsertSchema(payments).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertPayment = z.infer<typeof insertPaymentSchema>;
 export type Payment = typeof payments.$inferSelect;
+
+// Payment Types for different use cases
+export const paymentTypes = ["subscription", "business_entry", "advertisement", "featured_listing", "premium_upgrade"] as const;
+export type PaymentType = typeof paymentTypes[number];
+
+// Advertisement Types
+export const adTypes = ["banner_top", "banner_bottom", "featured_list", "category_highlight", "search_boost"] as const;
+export type AdType = typeof adTypes[number];
+
+// Ad Purchase Status
+export const adPurchaseStatuses = ["pending_payment", "active", "expired", "cancelled", "refunded"] as const;
+export type AdPurchaseStatus = typeof adPurchaseStatuses[number];
+
+// Advertisement Purchases - 광고 구매 (단건 선불 결제)
+export const adPurchases = pgTable("ad_purchases", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  businessId: varchar("business_id"), // 광고할 업소 ID (businessRegistrations)
+  paymentId: varchar("payment_id"), // 연결된 결제 ID
+  
+  // 광고 타입 및 설정
+  adType: text("ad_type").notNull(), // banner_top, banner_bottom, featured_list, category_highlight, search_boost
+  title: text("title").notNull(), // 광고 제목
+  description: text("description"), // 광고 설명
+  imageUrl: text("image_url"), // 배너 이미지 URL
+  linkUrl: text("link_url"), // 클릭 시 이동 URL
+  targetCategoryId: text("target_category_id"), // 타겟 카테고리 (특정 카테고리에만 노출)
+  
+  // 광고 기간
+  duration: integer("duration").notNull(), // 광고 기간 (일수)
+  startDate: timestamp("start_date"), // 광고 시작일 (결제 완료 후 설정)
+  endDate: timestamp("end_date"), // 광고 종료일
+  
+  // 가격
+  amount: integer("amount").notNull(), // 결제 금액 (KRW)
+  
+  // 상태
+  status: text("status").notNull().default("pending_payment"), // pending_payment, active, expired, cancelled, refunded
+  
+  // 통계
+  impressions: integer("impressions").default(0), // 노출 수
+  clicks: integer("clicks").default(0), // 클릭 수
+  
+  // 추적
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+  activatedAt: timestamp("activated_at"), // 광고 활성화 시점
+}, (table) => ({
+  userIdIdx: index("ad_purchases_user_id_idx").on(table.userId),
+  businessIdIdx: index("ad_purchases_business_id_idx").on(table.businessId),
+  statusIdx: index("ad_purchases_status_idx").on(table.status),
+  adTypeIdx: index("ad_purchases_ad_type_idx").on(table.adType),
+  endDateIdx: index("ad_purchases_end_date_idx").on(table.endDate),
+}));
+
+export const insertAdPurchaseSchema = createInsertSchema(adPurchases).omit({
+  id: true,
+  impressions: true,
+  clicks: true,
+  createdAt: true,
+  updatedAt: true,
+  activatedAt: true,
+});
+
+export type InsertAdPurchase = z.infer<typeof insertAdPurchaseSchema>;
+export type AdPurchase = typeof adPurchases.$inferSelect;
+
+// Business Entry Fee Plans - 입점비 플랜
+export const businessEntryPlans = pgTable("business_entry_plans", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(), // 플랜 이름 (기본, 스탠다드, 프리미엄)
+  description: text("description"),
+  amount: integer("amount").notNull(), // 가격 (KRW)
+  duration: integer("duration").notNull(), // 기간 (일수)
+  features: text("features").array(), // 포함 기능
+  isFeatured: boolean("is_featured").default(false), // 메인 노출 여부
+  isPremium: boolean("is_premium").default(false), // 프리미엄 섹션 노출 여부
+  sortOrder: integer("sort_order").default(0),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertBusinessEntryPlanSchema = createInsertSchema(businessEntryPlans).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertBusinessEntryPlan = z.infer<typeof insertBusinessEntryPlanSchema>;
+export type BusinessEntryPlan = typeof businessEntryPlans.$inferSelect;
+
+// Ad Price Plans - 광고 가격 플랜
+export const adPricePlans = pgTable("ad_price_plans", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  adType: text("ad_type").notNull(), // banner_top, banner_bottom, featured_list, etc.
+  name: text("name").notNull(), // 플랜 이름
+  description: text("description"),
+  amount: integer("amount").notNull(), // 가격 (KRW)
+  duration: integer("duration").notNull(), // 기간 (일수)
+  features: text("features").array(), // 포함 기능
+  sortOrder: integer("sort_order").default(0),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertAdPricePlanSchema = createInsertSchema(adPricePlans).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertAdPricePlan = z.infer<typeof insertAdPricePlanSchema>;
+export type AdPricePlan = typeof adPricePlans.$inferSelect;
 
 // Destinations Schema
 export const destinations = pgTable("destinations", {
