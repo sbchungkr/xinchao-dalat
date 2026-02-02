@@ -1,0 +1,414 @@
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { useAuth } from "@/hooks/use-auth";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Loader2, CreditCard, Megaphone, Building2, Check, ArrowLeft, Star, Sparkles, Target, Search as SearchIcon } from "lucide-react";
+import { useLocation, Link } from "wouter";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+
+declare global {
+  interface Window {
+    TossPayments: any;
+  }
+}
+
+interface ClientKeyData {
+  clientKey: string;
+  isTestMode: boolean;
+}
+
+interface OrderData {
+  orderId: string;
+  orderName: string;
+  amount: number;
+  customerEmail?: string;
+  customerName: string;
+}
+
+interface EntryPlan {
+  id: number;
+  planId: string;
+  name: string;
+  description: string;
+  price: number;
+  features: string[];
+  includesMainScreenListing: boolean;
+  includesPremiumSection: boolean;
+  freeAdDays: number;
+  sortOrder: number;
+}
+
+interface AdPlan {
+  id: string;
+  adType: string;
+  name: string;
+  description: string;
+  duration: number;
+  amount: number;
+  features: string[];
+  sortOrder: number;
+}
+
+const adTypeIcons: Record<string, any> = {
+  banner_top: Megaphone,
+  banner_bottom: Megaphone,
+  featured_list: Star,
+  category_highlight: Sparkles,
+  search_boost: SearchIcon,
+};
+
+export default function PaymentPage() {
+  const { user } = useAuth();
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+  const [activeTab, setActiveTab] = useState("entry");
+  const [selectedPlan, setSelectedPlan] = useState<EntryPlan | AdPlan | null>(null);
+  const [isProcessing, setIsProcessing] = useState(false);
+  
+  const [adDetails, setAdDetails] = useState({
+    title: "",
+    description: "",
+    linkUrl: "",
+    businessId: "",
+    categoryId: "",
+  });
+
+  const { data: clientKeyData } = useQuery<ClientKeyData>({
+    queryKey: ["/api/payments/client-key"],
+  });
+
+  const { data: entryPlans, isLoading: loadingEntry } = useQuery<EntryPlan[]>({
+    queryKey: ["/api/payments/entry-plans"],
+  });
+
+  const { data: adPlans, isLoading: loadingAds } = useQuery<AdPlan[]>({
+    queryKey: ["/api/payments/ad-plans"],
+  });
+
+  const { data: myBusinesses } = useQuery<Array<{ id: number; businessName: string }>>({
+    queryKey: ["/api/business/my-registrations"],
+    enabled: !!user,
+  });
+
+  const createOrderMutation = useMutation({
+    mutationFn: async (data: { 
+      paymentType: string; 
+      planId: string; 
+      businessId?: number;
+      adTitle?: string;
+      adDescription?: string;
+      adLinkUrl?: string;
+      adImageUrl?: string;
+      targetCategoryId?: string;
+    }): Promise<OrderData> => {
+      const response = await apiRequest("POST", "/api/payments/order", data);
+      return response.json();
+    },
+  });
+
+  const handlePayment = async (plan: EntryPlan | AdPlan, paymentType: "entry" | "advertisement") => {
+    if (!user) {
+      toast({ title: "로그인이 필요합니다", description: "결제를 진행하려면 로그인해주세요.", variant: "destructive" });
+      setLocation("/login?redirect=/payment");
+      return;
+    }
+
+    if (paymentType === "advertisement" && (!adDetails.title || !adDetails.linkUrl)) {
+      toast({ title: "광고 정보를 입력해주세요", description: "광고 제목과 링크 URL은 필수입니다.", variant: "destructive" });
+      return;
+    }
+
+    const price = 'price' in plan ? plan.price : ('amount' in plan ? plan.amount : 0);
+    if (price === 0) {
+      toast({ title: "무료 플랜입니다", description: "무료 플랜은 결제가 필요하지 않습니다." });
+      return;
+    }
+
+    setIsProcessing(true);
+
+    try {
+      const planId = 'planId' in plan ? plan.planId : plan.id.toString();
+      const orderData = await createOrderMutation.mutateAsync({
+        paymentType: paymentType === "entry" ? "business_entry" : "advertisement",
+        planId,
+        businessId: adDetails.businessId ? parseInt(adDetails.businessId) : undefined,
+        adTitle: adDetails.title || undefined,
+        adDescription: adDetails.description || undefined,
+        adLinkUrl: adDetails.linkUrl || undefined,
+        targetCategoryId: adDetails.categoryId || undefined,
+      });
+
+      if (!clientKeyData?.clientKey) {
+        throw new Error("결제 클라이언트 키를 불러올 수 없습니다.");
+      }
+
+      const { loadTossPayments } = await import("@tosspayments/tosspayments-sdk");
+      const tossPayments = await loadTossPayments(clientKeyData.clientKey);
+      const payment = tossPayments.payment({ customerKey: `user-${user.id}` });
+
+      const successUrl = `${window.location.origin}/payment/success`;
+      const failUrl = `${window.location.origin}/payment/fail`;
+
+      await payment.requestPayment({
+        method: "CARD",
+        amount: {
+          value: price,
+          currency: "KRW",
+        },
+        orderId: orderData.orderId,
+        orderName: plan.name,
+        successUrl,
+        failUrl,
+        customerEmail: user.email || undefined,
+        customerName: user.displayName || "고객",
+      });
+    } catch (error: any) {
+      console.error("Payment error:", error);
+      toast({ title: "결제 오류", description: error.message || "결제 처리 중 오류가 발생했습니다.", variant: "destructive" });
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  if (!user) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <Card className="max-w-md mx-auto">
+          <CardHeader className="text-center">
+            <CreditCard className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
+            <CardTitle>로그인이 필요합니다</CardTitle>
+            <CardDescription>결제 서비스를 이용하려면 먼저 로그인해주세요.</CardDescription>
+          </CardHeader>
+          <CardFooter className="justify-center">
+            <Button onClick={() => setLocation("/login?redirect=/payment")} data-testid="button-login">
+              로그인하기
+            </Button>
+          </CardFooter>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <div className="flex items-center gap-2 mb-6">
+        <Button variant="ghost" size="icon" onClick={() => window.history.back()} data-testid="button-back">
+          <ArrowLeft className="h-4 w-4" />
+        </Button>
+        <div>
+          <h1 className="text-2xl font-bold">결제</h1>
+          <p className="text-muted-foreground">입점비 및 광고비 결제</p>
+        </div>
+      </div>
+
+      {clientKeyData?.isTestMode && (
+        <div className="mb-4 p-3 bg-yellow-100 dark:bg-yellow-900/30 border border-yellow-300 dark:border-yellow-700 rounded-lg">
+          <p className="text-sm text-yellow-800 dark:text-yellow-200">
+            테스트 모드로 운영 중입니다. 실제 결제가 이루어지지 않습니다.
+          </p>
+        </div>
+      )}
+
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+        <TabsList className="grid w-full grid-cols-2 lg:w-[400px]">
+          <TabsTrigger value="entry" data-testid="tab-entry">
+            <Building2 className="w-4 h-4 mr-2" />
+            입점비
+          </TabsTrigger>
+          <TabsTrigger value="advertisement" data-testid="tab-advertisement">
+            <Megaphone className="w-4 h-4 mr-2" />
+            광고비
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="entry" className="space-y-4">
+          <div className="mb-4">
+            <h2 className="text-lg font-semibold">업소 입점 플랜</h2>
+            <p className="text-sm text-muted-foreground">비즈니스 등록에 적합한 플랜을 선택하세요</p>
+          </div>
+
+          {loadingEntry ? (
+            <div className="flex justify-center py-12">
+              <Loader2 className="h-8 w-8 animate-spin" />
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-3 gap-6">
+              {entryPlans?.map((plan) => (
+                <Card 
+                  key={plan.id} 
+                  className={`relative cursor-pointer transition-all hover-elevate ${selectedPlan?.id === plan.id && 'planId' in selectedPlan ? "ring-2 ring-primary" : ""}`}
+                  onClick={() => setSelectedPlan(plan)}
+                  data-testid={`card-plan-${plan.planId}`}
+                >
+                  {plan.planId === "plan-standard" && (
+                    <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 bg-primary">인기</Badge>
+                  )}
+                  <CardHeader>
+                    <CardTitle className="flex items-center justify-between">
+                      {plan.name}
+                      {plan.price === 0 ? (
+                        <Badge variant="secondary">무료</Badge>
+                      ) : (
+                        <span className="text-xl font-bold text-primary">{plan.price.toLocaleString()}원</span>
+                      )}
+                    </CardTitle>
+                    <CardDescription>{plan.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <ul className="space-y-2">
+                      {plan.features?.map((feature, idx) => (
+                        <li key={idx} className="flex items-start gap-2 text-sm">
+                          <Check className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                  <CardFooter>
+                    <Button 
+                      className="w-full" 
+                      disabled={isProcessing || plan.price === 0}
+                      onClick={(e) => { e.stopPropagation(); handlePayment(plan, "entry"); }}
+                      data-testid={`button-pay-${plan.planId}`}
+                    >
+                      {isProcessing ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                      {plan.price === 0 ? "무료 등록" : "결제하기"}
+                    </Button>
+                  </CardFooter>
+                </Card>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="advertisement" className="space-y-6">
+          <div className="mb-4">
+            <h2 className="text-lg font-semibold">광고 상품</h2>
+            <p className="text-sm text-muted-foreground">업소를 홍보할 광고 상품을 선택하세요</p>
+          </div>
+
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle className="text-lg">광고 정보 입력</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="ad-title">광고 제목 *</Label>
+                  <Input 
+                    id="ad-title" 
+                    placeholder="광고 제목을 입력하세요" 
+                    value={adDetails.title}
+                    onChange={(e) => setAdDetails(prev => ({ ...prev, title: e.target.value }))}
+                    data-testid="input-ad-title"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="ad-link">링크 URL *</Label>
+                  <Input 
+                    id="ad-link" 
+                    placeholder="https://example.com" 
+                    value={adDetails.linkUrl}
+                    onChange={(e) => setAdDetails(prev => ({ ...prev, linkUrl: e.target.value }))}
+                    data-testid="input-ad-link"
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="ad-desc">광고 설명</Label>
+                <Textarea 
+                  id="ad-desc" 
+                  placeholder="광고 설명을 입력하세요 (선택)" 
+                  value={adDetails.description}
+                  onChange={(e) => setAdDetails(prev => ({ ...prev, description: e.target.value }))}
+                  rows={2}
+                  data-testid="input-ad-description"
+                />
+              </div>
+              {myBusinesses && Array.isArray(myBusinesses) && myBusinesses.length > 0 && (
+                <div className="space-y-2">
+                  <Label htmlFor="business-select">연결할 업소 (선택)</Label>
+                  <Select value={adDetails.businessId} onValueChange={(v) => setAdDetails(prev => ({ ...prev, businessId: v }))}>
+                    <SelectTrigger id="business-select" data-testid="select-business">
+                      <SelectValue placeholder="업소를 선택하세요" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {myBusinesses.map((biz: any) => (
+                        <SelectItem key={biz.id} value={biz.id.toString()}>{biz.businessName}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {loadingAds ? (
+            <div className="flex justify-center py-12">
+              <Loader2 className="h-8 w-8 animate-spin" />
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {adPlans?.map((plan) => {
+                const IconComponent = adTypeIcons[plan.adType] || Megaphone;
+                return (
+                  <Card 
+                    key={plan.id} 
+                    className={`cursor-pointer transition-all hover-elevate ${selectedPlan?.id === plan.id && !('planId' in selectedPlan) ? "ring-2 ring-primary" : ""}`}
+                    onClick={() => setSelectedPlan(plan)}
+                    data-testid={`card-ad-${plan.adType}`}
+                  >
+                    <CardHeader>
+                      <div className="flex items-center gap-3">
+                        <div className="p-2 rounded-lg bg-primary/10">
+                          <IconComponent className="h-5 w-5 text-primary" />
+                        </div>
+                        <div>
+                          <CardTitle className="text-base">{plan.name}</CardTitle>
+                          <CardDescription className="text-xs">{plan.duration}일</CardDescription>
+                        </div>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <p className="text-sm text-muted-foreground">{plan.description}</p>
+                      <ul className="space-y-1">
+                        {plan.features?.map((feature, idx) => (
+                          <li key={idx} className="flex items-start gap-2 text-xs">
+                            <Check className="h-3 w-3 text-green-500 mt-0.5 shrink-0" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="pt-2 border-t">
+                        <span className="text-xl font-bold text-primary">{plan.amount.toLocaleString()}원</span>
+                      </div>
+                    </CardContent>
+                    <CardFooter>
+                      <Button 
+                        className="w-full" 
+                        disabled={isProcessing || !adDetails.title || !adDetails.linkUrl}
+                        onClick={(e) => { e.stopPropagation(); handlePayment(plan, "advertisement"); }}
+                        data-testid={`button-pay-ad-${plan.adType}`}
+                      >
+                        {isProcessing ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                        결제하기
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                );
+              })}
+            </div>
+          )}
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}

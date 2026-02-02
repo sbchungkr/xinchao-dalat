@@ -1,8 +1,16 @@
 import crypto from "crypto";
 
-const TOSS_SECRET_KEY = process.env.TOSS_SECRET_KEY || "test_gsk_docs_OaPz8L5KdmQXkzRz3y47BMw6";
-const TOSS_CLIENT_KEY = process.env.TOSS_CLIENT_KEY || "test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm";
+const isProduction = process.env.NODE_ENV === "production";
+const TEST_SECRET_KEY = "test_gsk_docs_OaPz8L5KdmQXkzRz3y47BMw6";
+const TEST_CLIENT_KEY = "test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm";
+
+const TOSS_SECRET_KEY = process.env.TOSS_SECRET_KEY || (isProduction ? "" : TEST_SECRET_KEY);
+const TOSS_CLIENT_KEY = process.env.TOSS_CLIENT_KEY || (isProduction ? "" : TEST_CLIENT_KEY);
 const TOSS_API_URL = "https://api.tosspayments.com";
+
+if (isProduction && (!process.env.TOSS_SECRET_KEY || !process.env.TOSS_CLIENT_KEY)) {
+  console.warn("[TOSS PAYMENTS] Production environment detected but TOSS_SECRET_KEY or TOSS_CLIENT_KEY not set. Payments will fail.");
+}
 
 export interface TossPaymentConfirmRequest {
   paymentKey: string;

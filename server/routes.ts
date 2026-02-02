@@ -29,7 +29,7 @@ import sharp from "sharp";
 import { textToSpeech, openai } from "./replit_integrations/audio/client";
 import { ObjectStorageService, objectStorageClient } from "./replit_integrations/object_storage/objectStorage";
 import { confirmPayment, getClientKey, generateOrderId, isTestMode, TossPaymentStatus } from "./toss-payments";
-import { adPurchases, payments, businessEntryPlans, adPricePlans, type InsertPayment, type InsertAdPurchase } from "@shared/schema";
+import { adPurchases, payments, businessEntryPlans, adPricePlans, pendingOrders, type InsertPayment, type InsertAdPurchase, type InsertPendingOrder } from "@shared/schema";
 
 // Cache for exchange rate history
 let exchangeHistoryCache: { data: any; timestamp: number; range: string } | null = null;
@@ -7487,20 +7487,65 @@ ${relationContext}
     });
   });
 
-  // Generate order ID for payment
+  // Generate order ID for payment (stores order in DB for security verification)
   app.post("/api/payments/order", requireAuth, async (req: AuthenticatedRequest, res) => {
     try {
       if (!req.user) {
         return res.status(401).json({ error: "로그인이 필요합니다." });
       }
 
-      const { paymentType, amount, productId, productName, businessId } = req.body;
+      const { paymentType, planId, businessId, adTitle, adDescription, adLinkUrl, adImageUrl, targetCategoryId } = req.body;
 
-      if (!paymentType || !amount || !productName) {
+      if (!paymentType || !planId) {
         return res.status(400).json({ error: "필수 정보가 누락되었습니다." });
       }
 
+      let amount = 0;
+      let productName = "";
+
+      if (paymentType === "advertisement") {
+        const [plan] = await db.select().from(adPricePlans)
+          .where(eq(adPricePlans.id, planId));
+        if (!plan) {
+          return res.status(400).json({ error: "유효하지 않은 광고 플랜입니다." });
+        }
+        amount = plan.amount;
+        productName = plan.name;
+      } else if (paymentType === "business_entry") {
+        const [plan] = await db.select().from(businessEntryPlans)
+          .where(eq(businessEntryPlans.planId, planId));
+        if (!plan) {
+          return res.status(400).json({ error: "유효하지 않은 입점 플랜입니다." });
+        }
+        amount = plan.price;
+        productName = plan.name;
+      } else {
+        return res.status(400).json({ error: "유효하지 않은 결제 유형입니다." });
+      }
+
+      if (amount === 0) {
+        return res.status(400).json({ error: "무료 플랜은 결제가 필요하지 않습니다." });
+      }
+
       const orderId = generateOrderId();
+      const expiresAt = new Date();
+      expiresAt.setMinutes(expiresAt.getMinutes() + 30);
+
+      await db.insert(pendingOrders).values({
+        orderId,
+        userId: req.user.id,
+        paymentType,
+        planId,
+        amount,
+        businessId: businessId || null,
+        adTitle: adTitle || null,
+        adDescription: adDescription || null,
+        adLinkUrl: adLinkUrl || null,
+        adImageUrl: adImageUrl || null,
+        targetCategoryId: targetCategoryId || null,
+        status: "pending",
+        expiresAt,
+      });
 
       res.json({
         orderId,
@@ -7516,27 +7561,55 @@ ${relationContext}
   });
 
   // Confirm payment (called after successful payment on frontend)
+  // SECURITY: Validates payment against stored pending_orders to prevent amount manipulation
+  // Uses only server-side pendingOrder.amount, ignores client-provided amount
   app.post("/api/payments/confirm", requireAuth, async (req: AuthenticatedRequest, res) => {
     try {
       if (!req.user) {
         return res.status(401).json({ error: "로그인이 필요합니다." });
       }
 
-      const { paymentKey, orderId, amount, paymentType, productId, businessId, adType, title, description, imageUrl, linkUrl, targetCategoryId, duration } = req.body;
+      const { paymentKey, orderId } = req.body;
 
-      if (!paymentKey || !orderId || !amount) {
+      if (!paymentKey || !orderId) {
         return res.status(400).json({ error: "결제 정보가 누락되었습니다." });
       }
 
-      const tossResponse = await confirmPayment({ paymentKey, orderId, amount });
+      const [pendingOrder] = await db.select().from(pendingOrders)
+        .where(and(
+          eq(pendingOrders.orderId, orderId),
+          eq(pendingOrders.userId, req.user.id),
+          eq(pendingOrders.status, "pending")
+        ));
+
+      if (!pendingOrder) {
+        return res.status(400).json({ error: "유효하지 않은 주문입니다. 이미 처리되었거나 존재하지 않습니다." });
+      }
+
+      if (new Date() > pendingOrder.expiresAt) {
+        await db.update(pendingOrders).set({ status: "expired" }).where(eq(pendingOrders.id, pendingOrder.id));
+        return res.status(400).json({ error: "주문이 만료되었습니다. 다시 시도해주세요." });
+      }
+
+      const existingPayment = await db.select().from(payments)
+        .where(eq(payments.providerOrderId, orderId));
+      if (existingPayment.length > 0) {
+        return res.status(400).json({ error: "이미 처리된 결제입니다." });
+      }
+
+      await db.update(pendingOrders).set({ status: "processing" }).where(eq(pendingOrders.id, pendingOrder.id));
+
+      const tossResponse = await confirmPayment({ paymentKey, orderId, amount: pendingOrder.amount });
 
       if (tossResponse.status !== TossPaymentStatus.DONE) {
         return res.status(400).json({ error: "결제 승인에 실패했습니다.", status: tossResponse.status });
       }
 
+      await db.update(pendingOrders).set({ status: "completed" }).where(eq(pendingOrders.id, pendingOrder.id));
+
       const [payment] = await db.insert(payments).values({
         userId: req.user.id,
-        paymentType: paymentType || "advertisement",
+        paymentType: pendingOrder.paymentType,
         amount: tossResponse.totalAmount,
         currency: "KRW",
         status: "completed",
@@ -7548,40 +7621,46 @@ ${relationContext}
           card: tossResponse.card,
           easyPay: tossResponse.easyPay,
           receipt: tossResponse.receipt,
+          planId: pendingOrder.planId,
         }),
         paidAt: new Date(),
       }).returning();
 
-      if (paymentType === "advertisement" && adType) {
+      if (pendingOrder.paymentType === "advertisement" && pendingOrder.planId) {
+        const [adPlan] = await db.select().from(adPricePlans).where(eq(adPricePlans.id, pendingOrder.planId));
+        if (!adPlan) {
+          return res.status(400).json({ error: "광고 플랜을 찾을 수 없습니다." });
+        }
+
         const startDate = new Date();
         const endDate = new Date();
-        endDate.setDate(endDate.getDate() + (duration || 30));
+        endDate.setDate(endDate.getDate() + adPlan.duration);
 
         const [adPurchase] = await db.insert(adPurchases).values({
           userId: req.user.id,
-          businessId: businessId || null,
+          businessId: pendingOrder.businessId || null,
           paymentId: payment.id,
-          adType,
-          title: title || "광고",
-          description: description || null,
-          imageUrl: imageUrl || null,
-          linkUrl: linkUrl || null,
-          targetCategoryId: targetCategoryId || null,
-          duration: duration || 30,
+          adType: adPlan.adType,
+          title: pendingOrder.adTitle || "광고",
+          description: pendingOrder.adDescription || null,
+          imageUrl: pendingOrder.adImageUrl || null,
+          linkUrl: pendingOrder.adLinkUrl || null,
+          targetCategoryId: pendingOrder.targetCategoryId || null,
+          duration: adPlan.duration,
           startDate,
           endDate,
-          amount,
+          amount: adPlan.amount,
           status: "active",
         }).returning();
 
-        if (businessId) {
+        if (pendingOrder.businessId) {
           await db.update(businessRegistrations)
             .set({ 
-              isFeatured: adType === "featured_list" || adType === "banner_top",
-              isPremium: adType === "category_highlight" || adType === "banner_top",
+              isFeatured: adPlan.adType === "featured_list" || adPlan.adType === "banner_top",
+              isPremium: adPlan.adType === "category_highlight" || adPlan.adType === "banner_top",
               updatedAt: new Date()
             })
-            .where(eq(businessRegistrations.id, businessId));
+            .where(eq(businessRegistrations.id, pendingOrder.businessId));
         }
 
         return res.json({
@@ -7592,15 +7671,20 @@ ${relationContext}
         });
       }
 
-      if (paymentType === "business_entry" && businessId) {
-        await db.update(businessRegistrations)
-          .set({ 
-            isPaid: true,
-            isFeatured: productId === "plan-standard" || productId === "plan-premium",
-            isPremium: productId === "plan-premium",
-            updatedAt: new Date()
-          })
-          .where(eq(businessRegistrations.id, businessId));
+      if (pendingOrder.paymentType === "business_entry" && pendingOrder.businessId && pendingOrder.planId) {
+        const [entryPlan] = await db.select().from(businessEntryPlans)
+          .where(eq(businessEntryPlans.planId, pendingOrder.planId));
+        
+        if (entryPlan) {
+          await db.update(businessRegistrations)
+            .set({ 
+              isPaid: true,
+              isFeatured: entryPlan.includesMainScreenListing || false,
+              isPremium: entryPlan.includesPremiumSection || false,
+              updatedAt: new Date()
+            })
+            .where(eq(businessRegistrations.id, pendingOrder.businessId));
+        }
       }
 
       res.json({

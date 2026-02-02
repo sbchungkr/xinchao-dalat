@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, real, boolean, timestamp, jsonb, index } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, real, boolean, timestamp, jsonb, index, serial } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -393,6 +393,33 @@ export const insertAdPricePlanSchema = createInsertSchema(adPricePlans).omit({
 
 export type InsertAdPricePlan = z.infer<typeof insertAdPricePlanSchema>;
 export type AdPricePlan = typeof adPricePlans.$inferSelect;
+
+// Pending Orders - 결제 대기 주문 (보안 검증용)
+export const pendingOrders = pgTable("pending_orders", {
+  id: serial("id").primaryKey(),
+  orderId: text("order_id").notNull().unique(), // 토스페이먼츠 orderId
+  userId: integer("user_id").notNull(),
+  paymentType: text("payment_type").notNull(), // advertisement, business_entry
+  planId: text("plan_id"), // 플랜 ID (ad_price_plans 또는 business_entry_plans)
+  amount: integer("amount").notNull(), // 결제 금액
+  businessId: integer("business_id"), // 관련 비즈니스 ID
+  adTitle: text("ad_title"), // 광고 제목
+  adDescription: text("ad_description"),
+  adLinkUrl: text("ad_link_url"),
+  adImageUrl: text("ad_image_url"),
+  targetCategoryId: text("target_category_id"),
+  status: text("status").default("pending"), // pending, completed, expired, cancelled
+  expiresAt: timestamp("expires_at").notNull(), // 주문 만료 시간 (30분)
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertPendingOrderSchema = createInsertSchema(pendingOrders).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertPendingOrder = z.infer<typeof insertPendingOrderSchema>;
+export type PendingOrder = typeof pendingOrders.$inferSelect;
 
 // Destinations Schema
 export const destinations = pgTable("destinations", {
