@@ -47,9 +47,10 @@ export default function PremiumRequired() {
             프리미엄 회원 혜택
           </h3>
           
-          <div className="space-y-0.5">
+          <div className="space-y-1.5">
             {premiumBenefits.map((benefit, index) => (
-              <div key={index} className="flex items-center">
+              <div key={index} className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-green-500 shrink-0" />
                 <span className="text-sm text-[#333333] dark:text-[#CCCCCC]">{benefit.text}</span>
               </div>
             ))}
