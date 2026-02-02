@@ -67,11 +67,6 @@ export default function PremiumRequired() {
           프리미엄 회원 가입하기
         </Button>
 
-        <p className="text-xs text-center text-[#999999] dark:text-[#666666]">
-          구독은 언제든지 취소할 수 있습니다.
-          <br />
-          자세한 내용은 이용약관을 참조해주세요.
-        </p>
       </div>
     </div>
   );
