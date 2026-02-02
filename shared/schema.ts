@@ -520,6 +520,7 @@ export type CommunicationCard = typeof communicationCards.$inferSelect;
 // Premium Guides - Text-based content with media (월간 다낭 생활, 여행 코스, 드라이브 루트 등)
 export const premiumGuides = pgTable("premium_guides", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  authorId: varchar("author_id").references(() => users.id), // Author of the guide
   categoryId: varchar("category_id"),
   guideType: text("guide_type").notNull(), // 'monthly', 'travel_course', 'drive_route', 'living_guide'
   title: text("title").notNull(),

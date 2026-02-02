@@ -636,6 +636,26 @@ export default function PremiumGuideDetail() {
           <h1 className="font-semibold text-[#1A1A1A] dark:text-white truncate flex-1">
             유용한 정보
           </h1>
+          {isAdmin && (
+            <div className="flex items-center gap-1">
+              <Button 
+                variant="ghost" 
+                size="icon"
+                onClick={startEditing}
+                data-testid="button-admin-edit"
+              >
+                <Pencil className="w-4 h-4" />
+              </Button>
+              <Button 
+                variant="ghost" 
+                size="icon"
+                onClick={() => setDeleteDialogOpen(true)}
+                data-testid="button-admin-delete"
+              >
+                <Trash2 className="w-4 h-4 text-destructive" />
+              </Button>
+            </div>
+          )}
         </div>
       </div>
 

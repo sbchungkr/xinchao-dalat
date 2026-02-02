@@ -80,6 +80,12 @@ const guideTypeLabels: Record<GuideType, { label: string; icon: typeof BookOpen 
   living_guide: { label: "생활 가이드", icon: Home },
 };
 
+function extractFirstImageFromContent(content?: string): string | null {
+  if (!content) return null;
+  const imgMatch = content.match(/<img[^>]+src=["']([^"']+)["']/i);
+  return imgMatch ? imgMatch[1] : null;
+}
+
 export default function AdminPremiumGuides() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -333,17 +339,20 @@ export default function AdminPremiumGuides() {
                   <Card key={item.id} className="p-4" data-testid={`card-guide-${item.id}`}>
                     <div className="flex items-start gap-4">
                       <div className="relative h-24 w-32 flex-shrink-0 rounded-lg bg-muted overflow-hidden">
-                        {item.coverImage ? (
-                          <img 
-                            src={item.coverImage.startsWith("/objects") ? item.coverImage : item.coverImage} 
-                            alt={item.title}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center">
-                            <ImageIcon className="h-8 w-8 text-muted-foreground" />
-                          </div>
-                        )}
+                        {(() => {
+                          const thumbnail = item.coverImage || extractFirstImageFromContent(item.content);
+                          return thumbnail ? (
+                            <img 
+                              src={thumbnail} 
+                              alt={item.title}
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center">
+                              <ImageIcon className="h-8 w-8 text-muted-foreground" />
+                            </div>
+                          );
+                        })()}
                       </div>
                       
                       <div className="flex-1 min-w-0">
