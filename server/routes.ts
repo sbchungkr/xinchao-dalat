@@ -7519,6 +7519,19 @@ ${relationContext}
         }
         amount = plan.price;
         productName = plan.name;
+      } else if (paymentType === "subscription") {
+        const subscriptionPlans: Record<string, { name: string; price: number; months: number }> = {
+          "monthly": { name: "프리미엄 월간 구독", price: 3300, months: 1 },
+          "biannual": { name: "프리미엄 6개월 구독", price: 5500, months: 6 },
+          "yearly": { name: "프리미엄 연간 구독", price: 11000, months: 12 },
+          "lifetime": { name: "프리미엄 평생 이용권", price: 25000, months: 9999 },
+        };
+        const plan = subscriptionPlans[planId];
+        if (!plan) {
+          return res.status(400).json({ error: "유효하지 않은 구독 플랜입니다." });
+        }
+        amount = plan.price;
+        productName = plan.name;
       } else {
         return res.status(400).json({ error: "유효하지 않은 결제 유형입니다." });
       }
@@ -7684,6 +7697,42 @@ ${relationContext}
               updatedAt: new Date()
             })
             .where(eq(businessRegistrations.id, pendingOrder.businessId));
+        }
+      }
+
+      if (pendingOrder.paymentType === "subscription" && pendingOrder.planId) {
+        const subscriptionPlans: Record<string, { months: number }> = {
+          "monthly": { months: 1 },
+          "biannual": { months: 6 },
+          "yearly": { months: 12 },
+          "lifetime": { months: 9999 },
+        };
+        const subPlan = subscriptionPlans[pendingOrder.planId];
+        
+        if (subPlan) {
+          const startDate = new Date();
+          let endDate: Date | null = null;
+          
+          if (subPlan.months < 9999) {
+            endDate = new Date();
+            endDate.setMonth(endDate.getMonth() + subPlan.months);
+          }
+
+          await db.insert(subscriptions).values({
+            userId: pendingOrder.userId,
+            planType: pendingOrder.planId,
+            status: "active",
+            startDate,
+            endDate,
+            autoRenew: false,
+          });
+
+          await db.update(users)
+            .set({ 
+              isPremium: true,
+              premiumExpiresAt: endDate,
+            })
+            .where(eq(users.id, pendingOrder.userId));
         }
       }
 

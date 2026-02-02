@@ -147,6 +147,7 @@ export default function PremiumRequired() {
         <Button
           className="w-full h-14 text-white font-bold text-lg rounded-xl mb-4 border-0"
           style={{ backgroundColor: primaryColor }}
+          onClick={() => setLocation("/payment?tab=subscription")}
           data-testid="button-subscribe-premium"
         >
           <Crown className="w-5 h-5 mr-2" />

@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Loader2, CreditCard, Megaphone, Building2, Check, ArrowLeft, Star, Sparkles, Target, Search as SearchIcon } from "lucide-react";
+import { Loader2, CreditCard, Megaphone, Building2, Check, ArrowLeft, Star, Sparkles, Target, Search as SearchIcon, Crown } from "lucide-react";
 import { useLocation, Link } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -65,11 +65,68 @@ const adTypeIcons: Record<string, any> = {
   search_boost: SearchIcon,
 };
 
+interface SubscriptionPlan {
+  id: string;
+  name: string;
+  originalPrice: number;
+  price: number;
+  period: string;
+  periodMonths: number;
+  discount: string;
+  popular: boolean;
+}
+
+const subscriptionPlans: SubscriptionPlan[] = [
+  {
+    id: "monthly",
+    name: "월간 구독",
+    originalPrice: 9900,
+    price: 3300,
+    period: "월",
+    periodMonths: 1,
+    discount: "67%",
+    popular: false,
+  },
+  {
+    id: "biannual",
+    name: "6개월 구독",
+    originalPrice: 59400,
+    price: 5500,
+    period: "6개월",
+    periodMonths: 6,
+    discount: "91%",
+    popular: false,
+  },
+  {
+    id: "yearly",
+    name: "연간 구독",
+    originalPrice: 118800,
+    price: 11000,
+    period: "년",
+    periodMonths: 12,
+    discount: "91%",
+    popular: true,
+  },
+  {
+    id: "lifetime",
+    name: "평생 이용권",
+    originalPrice: 199000,
+    price: 25000,
+    period: "평생",
+    periodMonths: 999,
+    discount: "87%",
+    popular: false,
+  },
+];
+
 export default function PaymentPage() {
   const { user } = useAuth();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const [activeTab, setActiveTab] = useState("entry");
+  
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialTab = urlParams.get("tab") || "entry";
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [selectedPlan, setSelectedPlan] = useState<EntryPlan | AdPlan | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   
@@ -178,6 +235,50 @@ export default function PaymentPage() {
     }
   };
 
+  const handleSubscriptionPayment = async (plan: SubscriptionPlan) => {
+    if (!user) {
+      toast({ title: "로그인이 필요합니다", description: "결제를 진행하려면 로그인해주세요.", variant: "destructive" });
+      setLocation("/login?redirect=/payment?tab=subscription");
+      return;
+    }
+
+    setIsProcessing(true);
+
+    try {
+      const orderData = await createOrderMutation.mutateAsync({
+        paymentType: "subscription",
+        planId: plan.id,
+      });
+
+      if (!clientKeyData?.clientKey) {
+        throw new Error("결제 클라이언트 키를 불러올 수 없습니다.");
+      }
+
+      const { loadTossPayments } = await import("@tosspayments/tosspayments-sdk");
+      const tossPayments = await loadTossPayments(clientKeyData.clientKey);
+      const payment = tossPayments.payment({ customerKey: `user-${user.id}` });
+
+      const successUrl = `${window.location.origin}/payment/success`;
+      const failUrl = `${window.location.origin}/payment/fail`;
+
+      await payment.requestPayment({
+        method: "CARD",
+        amount: { currency: "KRW", value: orderData.amount },
+        orderId: orderData.orderId,
+        orderName: orderData.orderName,
+        successUrl,
+        failUrl,
+        customerEmail: user.email || undefined,
+        customerName: user.displayName || "고객",
+      });
+    } catch (error: any) {
+      console.error("Subscription payment error:", error);
+      toast({ title: "결제 오류", description: error.message || "결제 처리 중 오류가 발생했습니다.", variant: "destructive" });
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
   if (!user) {
     return (
       <div className="container mx-auto px-4 py-8">
@@ -218,7 +319,11 @@ export default function PaymentPage() {
       )}
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="grid w-full grid-cols-2 lg:w-[400px]">
+        <TabsList className="grid w-full grid-cols-3 lg:w-[600px]">
+          <TabsTrigger value="subscription" data-testid="tab-subscription">
+            <Crown className="w-4 h-4 mr-2" />
+            프리미엄 구독
+          </TabsTrigger>
           <TabsTrigger value="entry" data-testid="tab-entry">
             <Building2 className="w-4 h-4 mr-2" />
             입점비
@@ -228,6 +333,68 @@ export default function PaymentPage() {
             광고비
           </TabsTrigger>
         </TabsList>
+
+        <TabsContent value="subscription" className="space-y-6">
+          <div className="mb-4">
+            <h2 className="text-lg font-semibold">프리미엄 멤버십</h2>
+            <p className="text-sm text-muted-foreground">광고 없는 깔끔한 화면과 프리미엄 전용 콘텐츠를 이용하세요</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {subscriptionPlans.map((plan) => (
+              <Card 
+                key={plan.id} 
+                className={`relative cursor-pointer transition-all hover-elevate ${plan.popular ? "ring-2 ring-primary" : ""}`}
+                data-testid={`card-subscription-${plan.id}`}
+              >
+                {plan.popular && (
+                  <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 bg-primary">추천</Badge>
+                )}
+                <CardHeader className="pb-2">
+                  <div className="flex items-center gap-2">
+                    <Crown className="w-5 h-5 text-yellow-500" />
+                    <CardTitle className="text-base">{plan.name}</CardTitle>
+                  </div>
+                  <Badge variant="destructive" className="w-fit">{plan.discount} 할인</Badge>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div>
+                    <p className="text-xs text-muted-foreground line-through">{plan.originalPrice.toLocaleString()}원</p>
+                    <p className="text-2xl font-bold text-primary">{plan.price.toLocaleString()}원<span className="text-sm font-normal text-muted-foreground">/{plan.period}</span></p>
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <Button 
+                    className="w-full" 
+                    disabled={isProcessing}
+                    onClick={() => handleSubscriptionPayment(plan)}
+                    data-testid={`button-subscribe-${plan.id}`}
+                  >
+                    {isProcessing ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                    구독하기
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+
+          <div className="bg-muted/50 rounded-lg p-4 mt-6">
+            <h3 className="font-semibold mb-2 flex items-center gap-2">
+              <Star className="w-4 h-4 text-yellow-500" />
+              프리미엄 혜택
+            </h3>
+            <ul className="grid md:grid-cols-2 gap-2 text-sm">
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" />광고 없는 깔끔한 화면</li>
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" />프리미엄 전용 콘텐츠 접근</li>
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" />특별 할인 쿠폰 제공</li>
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" />나만의 일정표 작성</li>
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" />한국어-베트남어 소통카드</li>
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" />시크릿 장소정보 제공</li>
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" />각종 커뮤니티 참여</li>
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" />우선 고객 지원</li>
+            </ul>
+          </div>
+        </TabsContent>
 
         <TabsContent value="entry" className="space-y-4">
           <div className="mb-4">
