@@ -415,35 +415,51 @@
   display: none;
 }
 
-/* Toss Payments SDK modal styling for mobile */
-.tosspayments-modal,
-[class*="tosspayments"],
-div[id^="tosspayments"],
-iframe[src*="tosspayments"] {
-  max-width: 100vw !important;
-  max-height: 100vh !important;
-  left: 0 !important;
-  right: 0 !important;
-  margin: 0 auto !important;
+/* Toss Payments SDK modal styling - full screen on mobile */
+body.payment-modal-open {
+  overflow: hidden !important;
+  position: fixed !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 
-/* Ensure payment overlay fills screen properly on mobile */
-@media (max-width: 640px) {
-  body.payment-modal-open {
-    overflow: hidden;
-    position: fixed;
-    width: 100%;
-  }
-  
-  [class*="tosspayments"] iframe,
-  div[id^="tosspayments"] iframe {
-    width: 100% !important;
-    max-width: 100vw !important;
-    height: 100% !important;
-    max-height: 100vh !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-  }
+/* Force Toss Payments iframe to full screen */
+#tosspayments-payment,
+#tosspayments-widget-payment,
+div[id^="tosspayments"],
+[class*="tosspayments"],
+.tosspayments-modal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  z-index: 99999 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#tosspayments-payment iframe,
+#tosspayments-widget-payment iframe,
+div[id^="tosspayments"] iframe,
+[class*="tosspayments"] iframe {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  border: none !important;
+  z-index: 99999 !important;
+}
+
+/* Ensure the overlay container is also full screen */
+div[style*="position: fixed"][style*="z-index"] {
+  width: 100vw !important;
+  height: 100vh !important;
 }
