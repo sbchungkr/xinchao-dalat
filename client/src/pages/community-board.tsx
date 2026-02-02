@@ -809,13 +809,7 @@ export default function CommunityBoard() {
                         </div>
                         <div className="flex items-center justify-between text-xs text-muted-foreground">
                           <span className="flex items-center gap-1">
-                            {(post.authorRole === 'admin' || post.authorRole === 'sub_admin') && (
-                              <Badge className="text-xs px-1 py-0 bg-red-500/10 text-red-600 dark:text-red-400 border-0">
-                                <Shield className="w-3 h-3 mr-0.5" />
-                                관리자
-                              </Badge>
-                            )}
-                            {post.authorRole !== 'admin' && post.authorRole !== 'sub_admin' && getDisplayAuthorName(post)}
+                            {getDisplayAuthorName(post)}
                             {' '}{formatDate(post.createdAt)}
                           </span>
                           <span>조회 {post.viewCount} 댓글 {commentCounts[post.id] || 0}</span>
