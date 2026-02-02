@@ -409,7 +409,7 @@ export default function CommunityPostDetail() {
   const CategoryIcon = categoryIcons[post?.category || ""] || MessageSquare;
   const isOwner = user?.id === post?.authorId;
   const isAdmin = user?.role === "admin" || user?.role === "subadmin";
-  const canEdit = isOwner;
+  const canEdit = isOwner || isAdmin;
 
   if (isLoading) {
     return (
@@ -458,13 +458,7 @@ export default function CommunityPostDetail() {
 
           <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
             <span className="flex items-center gap-1">
-              {(post.authorRole === 'admin' || post.authorRole === 'sub_admin') && (
-                <Badge className="text-xs px-1 py-0 bg-red-500/10 text-red-600 dark:text-red-400 border-0">
-                  <Shield className="w-3 h-3 mr-0.5" />
-                  관리자
-                </Badge>
-              )}
-              {post.authorRole !== 'admin' && post.authorRole !== 'sub_admin' && post.authorName}
+              {getDisplayAuthorName(post.authorRole, post.authorName)}
               {' '}{formatDate(post.createdAt)}
             </span>
             <span>조회 {post.viewCount} 댓글 {comments.length}</span>
