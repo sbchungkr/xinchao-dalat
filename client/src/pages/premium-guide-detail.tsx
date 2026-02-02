@@ -74,6 +74,8 @@ interface PremiumGuide {
   isPremiumOnly?: boolean;
   createdAt?: string;
   updatedAt?: string;
+  authorId?: string;
+  authorName?: string;
 }
 
 interface NewsArticle {
@@ -670,6 +672,11 @@ export default function PremiumGuideDetail() {
           )}
           <div className="flex flex-wrap items-center justify-between text-sm text-muted-foreground">
             <div className="flex items-center gap-4">
+              {guide.authorName && (
+                <span className="flex items-center gap-1">
+                  작성자: {guide.authorName}
+                </span>
+              )}
               {guide.duration && (
                 <span className="flex items-center gap-1">
                   <Clock className="w-4 h-4" />
