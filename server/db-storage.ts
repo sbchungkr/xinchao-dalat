@@ -1,5 +1,5 @@
 import { db } from "./db";
-import { eq, and, gte, lt, like, or, desc, asc, sql, count } from "drizzle-orm";
+import { eq, and, gte, lte, lt, like, or, desc, asc, sql, count } from "drizzle-orm";
 import { 
   users, sessions, businessProfiles, exchangeProfiles, 
   analyticsEvents, dailyTrafficStats, placeStats, 
@@ -912,7 +912,7 @@ export class DatabaseStorage implements IStorage {
       conditions.push(gte(placeStats.date, startDate));
     }
     if (endDate) {
-      conditions.push(lt(placeStats.date, endDate));
+      conditions.push(lte(placeStats.date, endDate));
     }
     
     const stats = await db.select().from(placeStats)
