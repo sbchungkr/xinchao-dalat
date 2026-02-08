@@ -1034,7 +1034,8 @@ ${relationContext}
         return res.status(400).json({ error: "eventType is required" });
       }
 
-      const ip = req.ip || req.socket.remoteAddress || "";
+      const forwarded = req.headers["x-forwarded-for"];
+      const ip = (typeof forwarded === "string" ? forwarded.split(",")[0].trim() : req.ip) || req.socket.remoteAddress || "";
       const country = await getCountryFromIp(ip);
       const userId = req.user?.id || null;
 
@@ -1076,8 +1077,8 @@ ${relationContext}
         alertId,
       });
 
-      // Also track as analytics event
-      const ip = req.ip || req.socket.remoteAddress || "";
+      const fwd = req.headers["x-forwarded-for"];
+      const ip = (typeof fwd === "string" ? fwd.split(",")[0].trim() : req.ip) || req.socket.remoteAddress || "";
       const country = await getCountryFromIp(ip);
       
       await storage.createAnalyticsEvent({

@@ -7,6 +7,7 @@ import { startReservationScheduler } from "./reservation-scheduler";
 import { startScheduler } from "./scheduler";
 
 const app = express();
+app.set("trust proxy", true);
 const httpServer = createServer(app);
 
 declare module "http" {

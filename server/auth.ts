@@ -61,7 +61,8 @@ export async function createSessionForUser(
   const expiresAt = new Date();
   expiresAt.setDate(expiresAt.getDate() + 30); // 30 days
 
-  const ip = req.ip || req.socket.remoteAddress || "";
+  const forwarded = req.headers["x-forwarded-for"];
+  const ip = (typeof forwarded === "string" ? forwarded.split(",")[0].trim() : req.ip) || req.socket.remoteAddress || "";
   const country = await getCountryFromIp(ip);
   
   const session = await storage.createSession({
