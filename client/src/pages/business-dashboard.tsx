@@ -184,10 +184,10 @@ function MiniAreaChart({
         </div>
         <span className="text-lg font-bold" style={{ color }}>{total.toLocaleString()}</span>
       </CardHeader>
-      <CardContent className="px-2 pb-2">
+      <CardContent className="px-0 pb-2">
         <div className="h-[140px]" data-testid={testId ? `${testId}-chart` : undefined}>
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={data} margin={{ top: 5, right: 5, left: 0, bottom: 0 }}>
+            <AreaChart data={data} margin={{ top: 5, right: 5, left: -15, bottom: 0 }}>
               <defs>
                 <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor={color} stopOpacity={0.3}/>
@@ -261,10 +261,10 @@ function MiniBarChart({
         </div>
         <span className="text-lg font-bold" style={{ color }}>{total.toLocaleString()}</span>
       </CardHeader>
-      <CardContent className="px-2 pb-2">
+      <CardContent className="px-0 pb-2">
         <div className="h-[140px]" data-testid={testId ? `${testId}-chart` : undefined}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={data} margin={{ top: 5, right: 5, left: 0, bottom: 0 }}>
+            <BarChart data={data} margin={{ top: 5, right: 5, left: -15, bottom: 0 }}>
               <XAxis 
                 dataKey="label" 
                 tick={{ fontSize: 10, fill: '#94A3B8' }}
