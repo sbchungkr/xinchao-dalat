@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, useLocation } from "wouter";
 import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign, CalendarPlus, X } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
@@ -239,6 +239,14 @@ export default function BusinessDetail() {
     }
   };
 
+  const hasTrackedView = useRef(false);
+  useEffect(() => {
+    if (id && business && !hasTrackedView.current) {
+      hasTrackedView.current = true;
+      trackInteraction("detail_view");
+    }
+  }, [id, business]);
+
   const openMap = () => {
     if (business?.mapUrl) {
       trackInteraction("map_click");
@@ -248,6 +256,7 @@ export default function BusinessDetail() {
 
   const openKakao = () => {
     if (business?.kakaoUrl) {
+      trackInteraction("kakao_click");
       window.open(business.kakaoUrl, "_blank");
     }
   };

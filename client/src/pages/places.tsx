@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo, memo } from "react";
+import { useState, useEffect, useRef, useMemo, memo, useCallback } from "react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle, CalendarPlus } from "lucide-react";
@@ -608,11 +608,30 @@ const PlaceDetailView = memo(function PlaceDetailView({
     }
   };
 
+  const trackPlaceInteraction = useCallback((eventType: string) => {
+    if (!place.id) return;
+    fetch(`/api/businesses/${place.id}/track`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ eventType }),
+    }).catch(() => {});
+  }, [place.id]);
+
+  const hasTrackedView = useRef(false);
+  useEffect(() => {
+    if (place.id && !hasTrackedView.current) {
+      hasTrackedView.current = true;
+      trackPlaceInteraction("detail_view");
+    }
+  }, [place.id, trackPlaceInteraction]);
+
   const openLink = (url: string) => {
+    trackPlaceInteraction("kakao_click");
     window.open(url, '_blank');
   };
 
   const openGoogleMaps = (mapUrl: string) => {
+    trackPlaceInteraction("map_click");
     window.open(mapUrl, '_blank');
   };
 
@@ -879,6 +898,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                       });
                       return;
                     }
+                    trackPlaceInteraction("reservation_click");
                     setIsReservationModalOpen(true);
                   }}
                   className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 text-white"

@@ -24,12 +24,12 @@ import {
 
 interface DailyStat {
   date: string;
-  views: number;
+  cardClicks: number;
   detailViews: number;
   kakaoClicks: number;
   mapClicks: number;
   grabClicks: number;
-  couponDownloads: number;
+  couponUses: number;
   reservationClicks: number;
 }
 
@@ -95,22 +95,22 @@ function aggregateByPeriod(data: DailyStat[], period: PeriodType): DailyStat[] {
     if (!grouped[key]) {
       grouped[key] = {
         date: key,
-        views: 0,
+        cardClicks: 0,
         detailViews: 0,
         kakaoClicks: 0,
         mapClicks: 0,
         grabClicks: 0,
-        couponDownloads: 0,
+        couponUses: 0,
         reservationClicks: 0,
       };
     }
     
-    grouped[key].views += stat.views;
-    grouped[key].detailViews += stat.detailViews;
-    grouped[key].kakaoClicks += stat.kakaoClicks;
-    grouped[key].mapClicks += stat.mapClicks;
-    grouped[key].grabClicks += stat.grabClicks;
-    grouped[key].couponDownloads += stat.couponDownloads;
+    grouped[key].cardClicks += (stat.cardClicks || 0);
+    grouped[key].detailViews += (stat.detailViews || 0);
+    grouped[key].kakaoClicks += (stat.kakaoClicks || 0);
+    grouped[key].mapClicks += (stat.mapClicks || 0);
+    grouped[key].grabClicks += (stat.grabClicks || 0);
+    grouped[key].couponUses += (stat.couponUses || 0);
     grouped[key].reservationClicks += (stat.reservationClicks || 0);
   });
   
@@ -256,7 +256,7 @@ export default function BusinessDashboard() {
     ? aggregateByPeriod(analytics.dailyStats, period).map((stat) => ({
         ...stat,
         label: formatDateLabel(stat.date, period),
-        totalViews: (stat.views || 0) + (stat.detailViews || 0),
+        totalViews: (stat.cardClicks || 0) + (stat.detailViews || 0),
       }))
     : [];
   

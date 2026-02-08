@@ -864,12 +864,12 @@ export class DatabaseStorage implements IStorage {
       const initialData: any = {
         placeId: businessId,
         date: date,
-        views: 0,
+        cardClicks: 0,
         detailViews: 0,
         kakaoClicks: 0,
         mapClicks: 0,
         grabClicks: 0,
-        couponDownloads: 0,
+        couponUses: 0,
         reservationClicks: 0,
       };
       
@@ -884,13 +884,13 @@ export class DatabaseStorage implements IStorage {
 
   private getPlaceStatsField(eventType: string): string | null {
     const fieldMap: Record<string, string> = {
-      "card_click": "views",
+      "card_click": "cardClicks",
       "detail_view": "detailViews",
       "kakao_click": "kakaoClicks",
       "map_click": "mapClicks",
       "grab_click": "grabClicks",
-      "coupon_click": "couponDownloads",
-      "discount_click": "couponDownloads",
+      "coupon_click": "couponUses",
+      "discount_click": "couponUses",
       "reservation_click": "reservationClicks",
     };
     return fieldMap[eventType] || null;
@@ -920,12 +920,12 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(placeStats.date));
     
     const totals = stats.reduce((acc, stat) => ({
-      totalViews: acc.totalViews + (stat.views || 0),
+      totalViews: acc.totalViews + (stat.cardClicks || 0),
       totalDetailViews: acc.totalDetailViews + (stat.detailViews || 0),
       totalKakaoClicks: acc.totalKakaoClicks + (stat.kakaoClicks || 0),
       totalMapClicks: acc.totalMapClicks + (stat.mapClicks || 0),
       totalGrabClicks: acc.totalGrabClicks + (stat.grabClicks || 0),
-      totalCouponClicks: acc.totalCouponClicks + (stat.couponDownloads || 0),
+      totalCouponClicks: acc.totalCouponClicks + (stat.couponUses || 0),
       totalReservationClicks: acc.totalReservationClicks + (stat.reservationClicks || 0),
     }), {
       totalViews: 0,
