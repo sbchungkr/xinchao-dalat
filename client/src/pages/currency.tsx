@@ -178,12 +178,9 @@ export default function Currency() {
       dayOfWeek: d.date ? new Date(d.date).getDay() : -1, // 0 = Sunday
     }));
     
-    // 월별 차트: 일요일만 라벨 표시 (데이터는 유지, 라벨만 필터링)
+    // 월별 차트: 모든 라벨 표시 (월 단위 그룹이므로 항상 표시)
     if (kimGiaChartRange === 'month') {
-      return data.map(d => ({
-        ...d,
-        displayDate: d.dayOfWeek === 0 ? d.displayDate : '', // 일요일만 표시
-      }));
+      return data;
     }
     
     return data;
@@ -601,7 +598,7 @@ export default function Currency() {
                       strokeWidth={2.5}
                       fillOpacity={1}
                       fill="url(#usdGradient)"
-                      dot={{ r: 3, fill: '#3B82F6', strokeWidth: 0 }}
+                      dot={kimGiaChartRange !== 'month' ? { r: 3, fill: '#3B82F6', strokeWidth: 0 } : false}
                       activeDot={{ r: 5, fill: '#3B82F6', strokeWidth: 2, stroke: '#fff' }}
                     />
                     <Area 
@@ -611,7 +608,7 @@ export default function Currency() {
                       strokeWidth={2.5}
                       fillOpacity={1}
                       fill="url(#krwGradient)"
-                      dot={{ r: 3, fill: '#EF4444', strokeWidth: 0 }}
+                      dot={kimGiaChartRange !== 'month' ? { r: 3, fill: '#EF4444', strokeWidth: 0 } : false}
                       activeDot={{ r: 5, fill: '#EF4444', strokeWidth: 2, stroke: '#fff' }}
                     />
                   </AreaChart>
