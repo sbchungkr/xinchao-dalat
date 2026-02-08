@@ -1,21 +1,19 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useParams, Link } from "wouter";
+import { useParams } from "wouter";
 import { 
-  ArrowLeft, 
   Eye, 
   Heart, 
   MapPin, 
   CalendarPlus,
-  TrendingUp,
-  TrendingDown,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import {
   AreaChart,
   Area,
+  BarChart,
+  Bar,
   XAxis,
   YAxis,
   Tooltip,
@@ -156,7 +154,7 @@ function StatSummaryCard({
   );
 }
 
-function MiniChart({
+function MiniAreaChart({
   title,
   icon: Icon,
   color,
@@ -192,8 +190,8 @@ function MiniChart({
             <AreaChart data={data} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor={color} stopOpacity={0.2}/>
-                  <stop offset="95%" stopColor={color} stopOpacity={0}/>
+                  <stop offset="5%" stopColor={color} stopOpacity={0.3}/>
+                  <stop offset="95%" stopColor={color} stopOpacity={0.02}/>
                 </linearGradient>
               </defs>
               <XAxis 
@@ -220,16 +218,83 @@ function MiniChart({
                 labelFormatter={(label) => label}
               />
               <Area
-                type={period === "monthly" ? "monotone" : "linear"}
+                type="monotone"
                 dataKey={dataKey}
                 stroke={color}
                 strokeWidth={2.5}
                 fillOpacity={1}
                 fill={`url(#${gradientId})`}
-                dot={period !== "monthly" ? { r: 3, fill: color, strokeWidth: 0 } : false}
+                dot={{ r: 3, fill: color, strokeWidth: 0 }}
                 activeDot={{ r: 5, fill: color, strokeWidth: 2, stroke: '#fff' }}
               />
             </AreaChart>
+          </ResponsiveContainer>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function MiniBarChart({
+  title,
+  icon: Icon,
+  color,
+  data,
+  dataKey,
+  total,
+  testId,
+}: {
+  title: string;
+  icon: React.ElementType;
+  color: string;
+  data: any[];
+  dataKey: string;
+  total: number;
+  testId?: string;
+}) {
+  return (
+    <Card className="bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]" data-testid={testId}>
+      <CardHeader className="pb-1 pt-4 px-4 flex flex-row items-center justify-between gap-1">
+        <div className="flex items-center gap-2">
+          <Icon className="w-4 h-4" style={{ color }} />
+          <CardTitle className="text-sm font-semibold text-[#0F172A] dark:text-white">{title}</CardTitle>
+        </div>
+        <span className="text-lg font-bold" style={{ color }}>{total.toLocaleString()}</span>
+      </CardHeader>
+      <CardContent className="px-2 pb-2">
+        <div className="h-[140px]" data-testid={testId ? `${testId}-chart` : undefined}>
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={data} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
+              <XAxis 
+                dataKey="label" 
+                tick={{ fontSize: 10, fill: '#94A3B8' }}
+                tickLine={false}
+                axisLine={false}
+                interval="preserveStartEnd"
+              />
+              <YAxis 
+                tick={{ fontSize: 10, fill: '#94A3B8' }}
+                tickLine={false}
+                axisLine={false}
+                allowDecimals={false}
+              />
+              <Tooltip 
+                contentStyle={{ 
+                  backgroundColor: "white",
+                  border: "1px solid #E2E8F0",
+                  borderRadius: "8px",
+                  fontSize: "12px",
+                }}
+                formatter={(value: number) => [value.toLocaleString(), title]}
+                labelFormatter={(label) => label}
+              />
+              <Bar
+                dataKey={dataKey}
+                fill={color}
+                radius={[4, 4, 0, 0]}
+                fillOpacity={0.8}
+              />
+            </BarChart>
           </ResponsiveContainer>
         </div>
       </CardContent>
@@ -268,17 +333,9 @@ export default function BusinessDashboard() {
 
   return (
     <div className="min-h-screen bg-[#F1F5F9] dark:bg-[#0F172A]">
-      <PageHeader title={business?.name || "통계 대시보드"} showBack />
+      <PageHeader title={business?.name ? `'${business.name}' 통계` : "통계 대시보드"} showBack />
       
       <div className="p-4 space-y-4 max-w-2xl mx-auto">
-        <div className="flex items-center justify-between">
-          <Link href="/my-business">
-            <Button variant="ghost" size="sm" className="gap-1 border-0" data-testid="button-back-list">
-              <ArrowLeft className="w-4 h-4" />
-              내 업소 목록
-            </Button>
-          </Link>
-        </div>
         
         <div className="flex gap-2 bg-white dark:bg-[#1E293B] p-1 rounded-xl">
           {(["daily", "weekly", "monthly"] as PeriodType[]).map((p) => (
@@ -315,7 +372,7 @@ export default function BusinessDashboard() {
                 testId="stat-total-views"
               />
               <StatSummaryCard 
-                title="찜(하트)" 
+                title="찜(하트)수" 
                 value={analytics.totalSavedCount || 0} 
                 icon={Heart}
                 color="text-red-500"
@@ -323,7 +380,7 @@ export default function BusinessDashboard() {
                 testId="stat-saved-count"
               />
               <StatSummaryCard 
-                title="예약문의 클릭" 
+                title="예약문의 클릭수" 
                 value={analytics.totalReservationClicks || 0} 
                 icon={CalendarPlus}
                 color="text-indigo-500"
@@ -331,7 +388,7 @@ export default function BusinessDashboard() {
                 testId="stat-reservation-clicks"
               />
               <StatSummaryCard 
-                title="지도 클릭" 
+                title="지도 클릭수" 
                 value={analytics.totalMapClicks || 0} 
                 icon={MapPin}
                 color="text-emerald-500"
@@ -340,7 +397,7 @@ export default function BusinessDashboard() {
               />
             </div>
             
-            <MiniChart
+            <MiniAreaChart
               title="페이지 조회수"
               icon={Eye}
               color="#3B82F6"
@@ -351,27 +408,27 @@ export default function BusinessDashboard() {
               testId="chart-views"
             />
             
-            <MiniChart
-              title="예약문의 클릭"
-              icon={CalendarPlus}
-              color="#6366F1"
-              data={chartData}
-              dataKey="reservationClicks"
-              total={analytics.totalReservationClicks || 0}
-              period={period}
-              testId="chart-reservation"
-            />
-            
-            <MiniChart
-              title="지도 클릭"
-              icon={MapPin}
-              color="#10B981"
-              data={chartData}
-              dataKey="mapClicks"
-              total={analytics.totalMapClicks || 0}
-              period={period}
-              testId="chart-map"
-            />
+            <div className="grid grid-cols-2 gap-3">
+              <MiniBarChart
+                title="예약문의 클릭수"
+                icon={CalendarPlus}
+                color="#6366F1"
+                data={chartData}
+                dataKey="reservationClicks"
+                total={analytics.totalReservationClicks || 0}
+                testId="chart-reservation"
+              />
+              
+              <MiniBarChart
+                title="지도 클릭수"
+                icon={MapPin}
+                color="#10B981"
+                data={chartData}
+                dataKey="mapClicks"
+                total={analytics.totalMapClicks || 0}
+                testId="chart-map"
+              />
+            </div>
           </>
         ) : (
           <Card className="bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
