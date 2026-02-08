@@ -187,7 +187,7 @@ function MiniAreaChart({
       <CardContent className="px-2 pb-2">
         <div className="h-[140px]" data-testid={testId ? `${testId}-chart` : undefined}>
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={data} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
+            <AreaChart data={data} margin={{ top: 5, right: 5, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor={color} stopOpacity={0.3}/>
@@ -198,13 +198,13 @@ function MiniAreaChart({
                 dataKey="label" 
                 tick={{ fontSize: 10, fill: '#94A3B8' }}
                 tickLine={false}
-                axisLine={false}
+                axisLine={{ stroke: '#CBD5E1' }}
                 interval="preserveStartEnd"
               />
               <YAxis 
                 tick={{ fontSize: 10, fill: '#94A3B8' }}
                 tickLine={false}
-                axisLine={false}
+                axisLine={{ stroke: '#CBD5E1' }}
                 allowDecimals={false}
               />
               <Tooltip 
@@ -264,18 +264,18 @@ function MiniBarChart({
       <CardContent className="px-2 pb-2">
         <div className="h-[140px]" data-testid={testId ? `${testId}-chart` : undefined}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={data} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
+            <BarChart data={data} margin={{ top: 5, right: 5, left: 0, bottom: 0 }}>
               <XAxis 
                 dataKey="label" 
                 tick={{ fontSize: 10, fill: '#94A3B8' }}
                 tickLine={false}
-                axisLine={false}
+                axisLine={{ stroke: '#CBD5E1' }}
                 interval="preserveStartEnd"
               />
               <YAxis 
                 tick={{ fontSize: 10, fill: '#94A3B8' }}
                 tickLine={false}
-                axisLine={false}
+                axisLine={{ stroke: '#CBD5E1' }}
                 allowDecimals={false}
               />
               <Tooltip 
@@ -333,7 +333,7 @@ export default function BusinessDashboard() {
 
   return (
     <div className="min-h-screen bg-[#F1F5F9] dark:bg-[#0F172A]">
-      <PageHeader title={business?.name ? `'${business.name}' 통계` : "통계 대시보드"} showBack />
+      <PageHeader title={business?.name ? `${business.name} 통계` : "통계 대시보드"} showBack />
       
       <div className="p-4 space-y-4 max-w-2xl mx-auto">
         
