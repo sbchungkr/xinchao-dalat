@@ -457,55 +457,73 @@ export default function AdminDashboard() {
           </Card>
 
           <Card className="p-6 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
-            <div className="mb-4">
+            <div className="mb-6">
               <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">국가별 사용자 분포</h3>
               <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">전체 사용자 국가 분포</p>
             </div>
-            {isLoading ? (
-              <div className="h-[200px] flex items-center justify-center">
-                <div className="animate-pulse text-[#64748B]">로딩중...</div>
+            <div className="flex items-center gap-8">
+              <div className="w-[180px] h-[180px]">
+                {isLoading ? (
+                  <div className="w-full h-full flex items-center justify-center">
+                    <div className="animate-pulse text-[#64748B]">로딩중...</div>
+                  </div>
+                ) : distribution.length > 0 && distribution[0].count > 0 ? (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={distribution}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={50}
+                        outerRadius={80}
+                        paddingAngle={2}
+                        dataKey="count"
+                      >
+                        {distribution.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                      </Pie>
+                    </PieChart>
+                  </ResponsiveContainer>
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-[#64748B] text-sm">
+                    데이터 없음
+                  </div>
+                )}
               </div>
-            ) : distribution.length > 0 && distribution[0].count > 0 ? (
-              <div className="h-[220px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={distribution} layout="vertical" margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
-                    <XAxis 
-                      type="number" 
-                      tick={{ fontSize: 11, fill: '#94A3B8' }}
-                      tickLine={false}
-                      axisLine={{ stroke: '#CBD5E1' }}
-                      allowDecimals={false}
-                    />
-                    <YAxis 
-                      type="category" 
-                      dataKey="country" 
-                      tick={{ fontSize: 12, fill: '#64748B' }}
-                      tickLine={false}
-                      axisLine={{ stroke: '#CBD5E1' }}
-                      width={70}
-                    />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: "white",
-                        border: "1px solid #E2E8F0",
-                        borderRadius: "8px",
-                        fontSize: "12px",
-                      }}
-                      formatter={(value: number) => [`${value.toLocaleString()}명`, "사용자"]}
-                    />
-                    <Bar dataKey="count" radius={[0, 4, 4, 0]} barSize={20}>
-                      {distribution.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} fillOpacity={0.85} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
+              <div className="flex-1 space-y-4">
+                {distribution.length > 0 && distribution[0].count > 0 ? (
+                  distribution.map((item) => {
+                    const isUserCountry = userCountry === item.country;
+                    return (
+                      <div key={item.country} className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          {isUserCountry ? (
+                            <div className="w-4 h-4 rounded-full bg-[#1E3A5F] flex items-center justify-center">
+                              <User className="w-2.5 h-2.5 text-white" />
+                            </div>
+                          ) : (
+                            <div 
+                              className="w-3 h-3 rounded-full" 
+                              style={{ backgroundColor: item.color }}
+                            />
+                          )}
+                          <span className={`text-sm ${isUserCountry ? 'font-semibold text-[#1E3A5F] dark:text-white' : 'text-[#0F172A] dark:text-white'}`}>
+                            {item.country}
+                            {isUserCountry && <span className="ml-1 text-xs text-[#64748B]">(내 위치)</span>}
+                          </span>
+                        </div>
+                        <span className="text-sm font-medium text-[#0F172A] dark:text-white">
+                          {item.count.toLocaleString()}
+                        </span>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <div className="text-sm text-[#64748B]">사용자 데이터가 없습니다</div>
+                )}
               </div>
-            ) : (
-              <div className="h-[200px] flex items-center justify-center text-[#64748B] text-sm">
-                사용자 데이터가 없습니다
-              </div>
-            )}
+            </div>
           </Card>
         </div>
       </div>
