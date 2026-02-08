@@ -579,7 +579,7 @@ export default function Currency() {
                       tickLine={{ stroke: '#666' }}
                       axisLine={{ stroke: '#666' }}
                       tickFormatter={(value) => tickLabels[value] || `${(value/100).toFixed(1)}M`}
-                      width={45}
+                      width={35}
                     />
                     <Tooltip 
                       contentStyle={{ backgroundColor: 'white', border: '1px solid #E0E0E0', borderRadius: '8px', fontSize: '12px' }}
@@ -595,20 +595,24 @@ export default function Currency() {
                       labelFormatter={(label) => label}
                     />
                     <Area 
-                      type="monotone" 
+                      type="linear" 
                       dataKey="scaledUsdToVnd" 
                       stroke="#3B82F6" 
+                      strokeWidth={2.5}
                       fillOpacity={1}
                       fill="url(#usdGradient)"
-                      activeDot={{ r: 4, fill: '#3B82F6' }}
+                      dot={{ r: 3, fill: '#3B82F6', strokeWidth: 0 }}
+                      activeDot={{ r: 5, fill: '#3B82F6', strokeWidth: 2, stroke: '#fff' }}
                     />
                     <Area 
-                      type="monotone" 
+                      type="linear" 
                       dataKey="scaledKrwToVnd" 
                       stroke="#EF4444" 
+                      strokeWidth={2.5}
                       fillOpacity={1}
                       fill="url(#krwGradient)"
-                      activeDot={{ r: 4, fill: '#EF4444' }}
+                      dot={{ r: 3, fill: '#EF4444', strokeWidth: 0 }}
+                      activeDot={{ r: 5, fill: '#EF4444', strokeWidth: 2, stroke: '#fff' }}
                     />
                   </AreaChart>
                 </ResponsiveContainer>
