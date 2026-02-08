@@ -137,6 +137,7 @@ export interface IStorage {
     totalMapClicks: number;
     totalGrabClicks: number;
     totalCouponClicks: number;
+    totalReservationClicks: number;
     dailyStats: any[];
   }>;
 }

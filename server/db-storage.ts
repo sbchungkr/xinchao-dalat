@@ -870,6 +870,7 @@ export class DatabaseStorage implements IStorage {
         mapClicks: 0,
         grabClicks: 0,
         couponDownloads: 0,
+        reservationClicks: 0,
       };
       
       const field = this.getPlaceStatsField(eventType);
@@ -890,6 +891,7 @@ export class DatabaseStorage implements IStorage {
       "grab_click": "grabClicks",
       "coupon_click": "couponDownloads",
       "discount_click": "couponDownloads",
+      "reservation_click": "reservationClicks",
     };
     return fieldMap[eventType] || null;
   }
@@ -901,6 +903,7 @@ export class DatabaseStorage implements IStorage {
     totalMapClicks: number;
     totalGrabClicks: number;
     totalCouponClicks: number;
+    totalReservationClicks: number;
     dailyStats: any[];
   }> {
     const conditions = [eq(placeStats.placeId, businessId)];
@@ -923,6 +926,7 @@ export class DatabaseStorage implements IStorage {
       totalMapClicks: acc.totalMapClicks + (stat.mapClicks || 0),
       totalGrabClicks: acc.totalGrabClicks + (stat.grabClicks || 0),
       totalCouponClicks: acc.totalCouponClicks + (stat.couponDownloads || 0),
+      totalReservationClicks: acc.totalReservationClicks + (stat.reservationClicks || 0),
     }), {
       totalViews: 0,
       totalDetailViews: 0,
@@ -930,6 +934,7 @@ export class DatabaseStorage implements IStorage {
       totalMapClicks: 0,
       totalGrabClicks: 0,
       totalCouponClicks: 0,
+      totalReservationClicks: 0,
     });
     
     return {

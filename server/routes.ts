@@ -4665,7 +4665,7 @@ ${relationContext}
       const businessId = req.params.id;
       
       // Valid event types
-      const validEventTypes = ["card_click", "detail_view", "kakao_click", "map_click", "grab_click", "coupon_click", "discount_click"];
+      const validEventTypes = ["card_click", "detail_view", "kakao_click", "map_click", "grab_click", "coupon_click", "discount_click", "reservation_click"];
       if (!eventType || !validEventTypes.includes(eventType)) {
         return res.status(400).json({ error: "Invalid event type" });
       }

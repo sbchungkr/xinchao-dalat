@@ -7,6 +7,7 @@ import { useSavedItems } from "@/hooks/use-saved-items";
 import { useAuth } from "@/hooks/use-auth";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { useQuery } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 import { useBusinessStatus } from "@/hooks/use-business-status";
 import { ReservationModal } from "@/components/reservation-modal";
 import { Button } from "@/components/ui/button";
@@ -230,8 +231,17 @@ export default function BusinessDetail() {
     });
   };
 
+  const trackInteraction = async (eventType: string) => {
+    if (!id) return;
+    try {
+      await apiRequest("POST", `/api/businesses/${id}/track`, { eventType });
+    } catch {
+    }
+  };
+
   const openMap = () => {
     if (business?.mapUrl) {
+      trackInteraction("map_click");
       window.open(business.mapUrl, "_blank");
     }
   };
@@ -538,6 +548,7 @@ export default function BusinessDetail() {
       <div className="flex gap-3 mx-4 mt-4 pb-5">
         <button 
           onClick={() => {
+            trackInteraction("reservation_click");
             if (!user) {
               toast({
                 title: "로그인 필요",

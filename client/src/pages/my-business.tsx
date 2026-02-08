@@ -409,37 +409,31 @@ export default function MyBusiness() {
                     </div>
                   </div>
                   
-                  <div className="flex flex-col gap-2">
-                    {business.status === "approved" && (
-                      <Link href={`/my-business/${business.id}/dashboard`}>
-                        <Button 
-                          size="icon" 
-                          variant="ghost"
-                          className="text-primary"
-                          data-testid={`button-dashboard-${business.id}`}
-                        >
-                          <BarChart3 className="w-4 h-4" />
-                        </Button>
-                      </Link>
-                    )}
-                    <Button 
-                      size="icon" 
-                      variant="ghost" 
-                      onClick={() => handleEdit(business)}
-                      data-testid={`button-edit-${business.id}`}
-                    >
-                      <Edit2 className="w-4 h-4" />
-                    </Button>
-                    <Button 
-                      size="icon" 
-                      variant="ghost" 
-                      className="text-red-500 hover:text-red-600"
-                      onClick={() => handleDelete(business)}
-                      data-testid={`button-delete-${business.id}`}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
-                  </div>
+                </div>
+                <div className="flex items-center justify-end gap-2 mt-3">
+                  {business.status === "approved" && (
+                    <Link href={`/my-business/${business.id}/dashboard`}>
+                      <Button 
+                        size="sm" 
+                        variant="outline"
+                        className="text-primary border-0 gap-1"
+                        data-testid={`button-dashboard-${business.id}`}
+                      >
+                        <BarChart3 className="w-4 h-4" />
+                        통계
+                      </Button>
+                    </Link>
+                  )}
+                  <Button 
+                    size="sm" 
+                    variant="outline" 
+                    className="gap-1 border-0"
+                    onClick={() => handleEdit(business)}
+                    data-testid={`button-edit-${business.id}`}
+                  >
+                    <Edit2 className="w-4 h-4" />
+                    수정
+                  </Button>
                 </div>
               </Card>
             ))}

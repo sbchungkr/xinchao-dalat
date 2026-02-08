@@ -5,30 +5,21 @@ import {
   ArrowLeft, 
   Eye, 
   Heart, 
-  MessageCircle, 
   MapPin, 
-  Phone,
+  CalendarPlus,
   TrendingUp,
   TrendingDown,
-  Calendar,
-  BarChart3
 } from "lucide-react";
-import { SiKakaotalk, SiGrab } from "react-icons/si";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PageHeader } from "@/components/page-header";
 import {
-  LineChart,
-  Line,
+  AreaChart,
+  Area,
   XAxis,
   YAxis,
-  CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  BarChart,
-  Bar,
-  Legend
 } from "recharts";
 
 interface DailyStat {
@@ -39,6 +30,7 @@ interface DailyStat {
   mapClicks: number;
   grabClicks: number;
   couponDownloads: number;
+  reservationClicks: number;
 }
 
 interface AnalyticsData {
@@ -48,6 +40,7 @@ interface AnalyticsData {
   totalMapClicks: number;
   totalGrabClicks: number;
   totalCouponClicks: number;
+  totalReservationClicks: number;
   totalSavedCount: number;
   dailyStats: DailyStat[];
 }
@@ -66,13 +59,13 @@ function getDateRange(period: PeriodType) {
   
   switch (period) {
     case "daily":
-      start.setDate(end.getDate() - 30);
+      start.setDate(end.getDate() - 7);
       break;
     case "weekly":
-      start.setDate(end.getDate() - 90);
+      start.setDate(end.getDate() - 30);
       break;
     case "monthly":
-      start.setMonth(end.getMonth() - 12);
+      start.setMonth(end.getMonth() - 6);
       break;
   }
   
@@ -108,6 +101,7 @@ function aggregateByPeriod(data: DailyStat[], period: PeriodType): DailyStat[] {
         mapClicks: 0,
         grabClicks: 0,
         couponDownloads: 0,
+        reservationClicks: 0,
       };
     }
     
@@ -117,6 +111,7 @@ function aggregateByPeriod(data: DailyStat[], period: PeriodType): DailyStat[] {
     grouped[key].mapClicks += stat.mapClicks;
     grouped[key].grabClicks += stat.grabClicks;
     grouped[key].couponDownloads += stat.couponDownloads;
+    grouped[key].reservationClicks += (stat.reservationClicks || 0);
   });
   
   return Object.values(grouped).sort((a, b) => a.date.localeCompare(b.date));
@@ -124,45 +119,118 @@ function aggregateByPeriod(data: DailyStat[], period: PeriodType): DailyStat[] {
 
 function formatDateLabel(date: string, period: PeriodType): string {
   if (period === "monthly") {
-    const [year, month] = date.split("-");
+    const [, month] = date.split("-");
     return `${month}월`;
   }
   const d = new Date(date);
   return `${d.getMonth() + 1}/${d.getDate()}`;
 }
 
-function StatCard({ 
+function StatSummaryCard({ 
   title, 
   value, 
   icon: Icon, 
-  trend,
-  color = "text-blue-500",
+  color,
+  bgColor,
   testId
 }: { 
   title: string; 
   value: number; 
   icon: React.ElementType;
-  trend?: number;
-  color?: string;
+  color: string;
+  bgColor: string;
   testId?: string;
 }) {
   return (
-    <Card data-testid={testId}>
-      <CardContent className="p-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-sm text-muted-foreground">{title}</p>
-            <p className="text-2xl font-bold mt-1" data-testid={testId ? `${testId}-value` : undefined}>{value.toLocaleString()}</p>
-            {trend !== undefined && (
-              <div className={`flex items-center gap-1 text-xs mt-1 ${trend >= 0 ? "text-green-500" : "text-red-500"}`}>
-                {trend >= 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-                <span>{trend >= 0 ? "+" : ""}{trend}%</span>
-              </div>
-            )}
-          </div>
-          <div className={`p-3 rounded-full bg-muted ${color}`}>
-            <Icon className="w-5 h-5" />
-          </div>
+    <div className="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-[#1E293B]" data-testid={testId}>
+      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${bgColor}`}>
+        <Icon className={`w-5 h-5 ${color}`} />
+      </div>
+      <div>
+        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">{title}</p>
+        <p className="text-lg font-bold text-[#0F172A] dark:text-white" data-testid={testId ? `${testId}-value` : undefined}>
+          {value.toLocaleString()}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function MiniChart({
+  title,
+  icon: Icon,
+  color,
+  data,
+  dataKey,
+  total,
+  period,
+  testId,
+}: {
+  title: string;
+  icon: React.ElementType;
+  color: string;
+  data: any[];
+  dataKey: string;
+  total: number;
+  period: PeriodType;
+  testId?: string;
+}) {
+  const gradientId = `gradient-${dataKey}`;
+  
+  return (
+    <Card className="bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]" data-testid={testId}>
+      <CardHeader className="pb-1 pt-4 px-4 flex flex-row items-center justify-between gap-1">
+        <div className="flex items-center gap-2">
+          <Icon className="w-4 h-4" style={{ color }} />
+          <CardTitle className="text-sm font-semibold text-[#0F172A] dark:text-white">{title}</CardTitle>
+        </div>
+        <span className="text-lg font-bold" style={{ color }}>{total.toLocaleString()}</span>
+      </CardHeader>
+      <CardContent className="px-2 pb-2">
+        <div className="h-[140px]" data-testid={testId ? `${testId}-chart` : undefined}>
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={data} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
+              <defs>
+                <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor={color} stopOpacity={0.2}/>
+                  <stop offset="95%" stopColor={color} stopOpacity={0}/>
+                </linearGradient>
+              </defs>
+              <XAxis 
+                dataKey="label" 
+                tick={{ fontSize: 10, fill: '#94A3B8' }}
+                tickLine={false}
+                axisLine={false}
+                interval="preserveStartEnd"
+              />
+              <YAxis 
+                tick={{ fontSize: 10, fill: '#94A3B8' }}
+                tickLine={false}
+                axisLine={false}
+                allowDecimals={false}
+              />
+              <Tooltip 
+                contentStyle={{ 
+                  backgroundColor: "white",
+                  border: "1px solid #E2E8F0",
+                  borderRadius: "8px",
+                  fontSize: "12px",
+                }}
+                formatter={(value: number) => [value.toLocaleString(), title]}
+                labelFormatter={(label) => label}
+              />
+              <Area
+                type={period === "monthly" ? "monotone" : "linear"}
+                dataKey={dataKey}
+                stroke={color}
+                strokeWidth={2.5}
+                fillOpacity={1}
+                fill={`url(#${gradientId})`}
+                dot={period !== "monthly" ? { r: 3, fill: color, strokeWidth: 0 } : false}
+                activeDot={{ r: 5, fill: color, strokeWidth: 2, stroke: '#fff' }}
+              />
+            </AreaChart>
+          </ResponsiveContainer>
         </div>
       </CardContent>
     </Card>
@@ -188,14 +256,21 @@ export default function BusinessDashboard() {
     ? aggregateByPeriod(analytics.dailyStats, period).map((stat) => ({
         ...stat,
         label: formatDateLabel(stat.date, period),
+        totalViews: (stat.views || 0) + (stat.detailViews || 0),
       }))
     : [];
   
+  const periodLabels = {
+    daily: "일별 (최근 1주)",
+    weekly: "주별 (최근 1개월)",
+    monthly: "월별 (최근 6개월)",
+  };
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-[#0F172A]">
       <PageHeader title={business?.name || "통계 대시보드"} showBack />
       
-      <div className="p-4 space-y-4">
+      <div className="p-4 space-y-4 max-w-2xl mx-auto">
         <div className="flex items-center justify-between">
           <Link href="/my-business">
             <Button variant="ghost" size="sm" className="gap-1 border-0" data-testid="button-back-list">
@@ -205,155 +280,102 @@ export default function BusinessDashboard() {
           </Link>
         </div>
         
-        <Tabs value={period} onValueChange={(v) => setPeriod(v as PeriodType)}>
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="daily" data-testid="tab-daily">일별</TabsTrigger>
-            <TabsTrigger value="weekly" data-testid="tab-weekly">주별</TabsTrigger>
-            <TabsTrigger value="monthly" data-testid="tab-monthly">월별</TabsTrigger>
-          </TabsList>
-        </Tabs>
+        <div className="flex gap-2 bg-white dark:bg-[#1E293B] p-1 rounded-xl">
+          {(["daily", "weekly", "monthly"] as PeriodType[]).map((p) => (
+            <button
+              key={p}
+              onClick={() => setPeriod(p)}
+              className={`flex-1 py-2 text-sm font-medium rounded-lg transition-colors ${
+                period === p
+                  ? "bg-[#1E3A5F] text-white"
+                  : "text-[#64748B] dark:text-[#94A3B8]"
+              }`}
+              data-testid={`tab-${p}`}
+            >
+              {p === "daily" ? "일별" : p === "weekly" ? "주별" : "월별"}
+            </button>
+          ))}
+        </div>
+        
+        <p className="text-xs text-[#94A3B8] text-center">{periodLabels[period]}</p>
         
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
-            <div className="animate-spin w-8 h-8 border-2 border-primary border-t-transparent rounded-full" />
+            <div className="animate-spin w-8 h-8 border-2 border-[#1E3A5F] border-t-transparent rounded-full" />
           </div>
         ) : analytics ? (
           <>
-            <div className="grid grid-cols-2 gap-3" data-testid="stats-grid">
-              <StatCard 
-                title="총 조회수" 
-                value={analytics.totalViews + analytics.totalDetailViews} 
+            <div className="grid grid-cols-2 gap-3" data-testid="stats-summary">
+              <StatSummaryCard 
+                title="페이지 조회수" 
+                value={(analytics.totalViews || 0) + (analytics.totalDetailViews || 0)} 
                 icon={Eye}
+                color="text-blue-500"
+                bgColor="bg-blue-50 dark:bg-blue-500/10"
                 testId="stat-total-views"
               />
-              <StatCard 
-                title="저장(찜)" 
-                value={analytics.totalSavedCount} 
+              <StatSummaryCard 
+                title="찜(하트)" 
+                value={analytics.totalSavedCount || 0} 
                 icon={Heart}
                 color="text-red-500"
+                bgColor="bg-red-50 dark:bg-red-500/10"
                 testId="stat-saved-count"
               />
-              <StatCard 
-                title="카카오톡 클릭" 
-                value={analytics.totalKakaoClicks} 
-                icon={SiKakaotalk}
-                color="text-yellow-500"
-                testId="stat-kakao-clicks"
+              <StatSummaryCard 
+                title="예약문의 클릭" 
+                value={analytics.totalReservationClicks || 0} 
+                icon={CalendarPlus}
+                color="text-indigo-500"
+                bgColor="bg-indigo-50 dark:bg-indigo-500/10"
+                testId="stat-reservation-clicks"
               />
-              <StatCard 
-                title="위치보기 클릭" 
-                value={analytics.totalMapClicks} 
+              <StatSummaryCard 
+                title="지도 클릭" 
+                value={analytics.totalMapClicks || 0} 
                 icon={MapPin}
-                color="text-blue-500"
+                color="text-emerald-500"
+                bgColor="bg-emerald-50 dark:bg-emerald-500/10"
                 testId="stat-map-clicks"
-              />
-              <StatCard 
-                title="Grab 클릭" 
-                value={analytics.totalGrabClicks} 
-                icon={SiGrab}
-                color="text-green-500"
-                testId="stat-grab-clicks"
-              />
-              <StatCard 
-                title="쿠폰 다운로드" 
-                value={analytics.totalCouponClicks} 
-                icon={BarChart3}
-                color="text-purple-500"
-                testId="stat-coupon-downloads"
               />
             </div>
             
-            <Card data-testid="card-views-chart">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-base flex items-center gap-2">
-                  <Eye className="w-4 h-4" />
-                  조회수 추이
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="h-64" data-testid="chart-views">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData}>
-                      <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                      <XAxis 
-                        dataKey="label" 
-                        tick={{ fontSize: 11 }}
-                        className="text-muted-foreground"
-                      />
-                      <YAxis 
-                        tick={{ fontSize: 11 }}
-                        className="text-muted-foreground"
-                      />
-                      <Tooltip 
-                        contentStyle={{ 
-                          backgroundColor: "hsl(var(--card))",
-                          border: "1px solid hsl(var(--border))",
-                          borderRadius: "8px",
-                        }}
-                      />
-                      <Line 
-                        type="monotone" 
-                        dataKey="views" 
-                        name="목록 조회"
-                        stroke="hsl(var(--primary))" 
-                        strokeWidth={2}
-                        dot={false}
-                      />
-                      <Line 
-                        type="monotone" 
-                        dataKey="detailViews" 
-                        name="상세 조회"
-                        stroke="hsl(var(--chart-2))" 
-                        strokeWidth={2}
-                        dot={false}
-                      />
-                    </LineChart>
-                  </ResponsiveContainer>
-                </div>
-              </CardContent>
-            </Card>
+            <MiniChart
+              title="페이지 조회수"
+              icon={Eye}
+              color="#3B82F6"
+              data={chartData}
+              dataKey="totalViews"
+              total={(analytics.totalViews || 0) + (analytics.totalDetailViews || 0)}
+              period={period}
+              testId="chart-views"
+            />
             
-            <Card data-testid="card-clicks-chart">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-base flex items-center gap-2">
-                  <Phone className="w-4 h-4" />
-                  클릭 통계
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="h-64" data-testid="chart-clicks">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={chartData}>
-                      <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                      <XAxis 
-                        dataKey="label" 
-                        tick={{ fontSize: 11 }}
-                        className="text-muted-foreground"
-                      />
-                      <YAxis 
-                        tick={{ fontSize: 11 }}
-                        className="text-muted-foreground"
-                      />
-                      <Tooltip 
-                        contentStyle={{ 
-                          backgroundColor: "hsl(var(--card))",
-                          border: "1px solid hsl(var(--border))",
-                          borderRadius: "8px",
-                        }}
-                      />
-                      <Legend />
-                      <Bar dataKey="kakaoClicks" name="카카오톡" fill="#FEE500" />
-                      <Bar dataKey="mapClicks" name="위치보기" fill="#3B82F6" />
-                      <Bar dataKey="grabClicks" name="Grab" fill="#22C55E" />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </CardContent>
-            </Card>
+            <MiniChart
+              title="예약문의 클릭"
+              icon={CalendarPlus}
+              color="#6366F1"
+              data={chartData}
+              dataKey="reservationClicks"
+              total={analytics.totalReservationClicks || 0}
+              period={period}
+              testId="chart-reservation"
+            />
+            
+            <MiniChart
+              title="지도 클릭"
+              icon={MapPin}
+              color="#10B981"
+              data={chartData}
+              dataKey="mapClicks"
+              total={analytics.totalMapClicks || 0}
+              period={period}
+              testId="chart-map"
+            />
           </>
         ) : (
-          <Card>
-            <CardContent className="py-12 text-center text-muted-foreground">
+          <Card className="bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
+            <CardContent className="py-12 text-center text-[#64748B]">
               통계 데이터가 없습니다.
             </CardContent>
           </Card>

@@ -204,6 +204,7 @@ export const placeStats = pgTable("place_stats", {
   mapClicks: integer("map_clicks").default(0),
   grabClicks: integer("grab_clicks").default(0),
   couponDownloads: integer("coupon_downloads").default(0),
+  reservationClicks: integer("reservation_clicks").default(0),
   createdAt: timestamp("created_at").defaultNow(),
 }, (table) => ({
   placeIdIdx: index("place_stats_place_id_idx").on(table.placeId),
