@@ -95,7 +95,12 @@ export default function Currency() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/exchange-rates'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/exchange-rate-history/kim-gia'] });
       toast({ title: "환율이 업데이트되었습니다" });
+      setShowAdminModal(false);
+      setIsAuthenticated(false);
+      setAuthenticatedShopId(null);
+      setAdminPassword("");
     },
     onError: () => {
       toast({ title: "업데이트 실패", variant: "destructive" });
