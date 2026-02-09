@@ -399,8 +399,8 @@ export default function PlaceDetailPage() {
               return (
                 <div
                   key={alert.id}
-                  className="rounded-xl p-3.5 cursor-pointer transition-opacity hover:opacity-90"
-                  style={{ backgroundColor: `${bgColor}12` }}
+                  className="rounded-xl p-4 cursor-pointer transition-opacity hover:opacity-90"
+                  style={{ backgroundColor: `${bgColor}10` }}
                   onClick={() => {
                     trackInteraction(isCoupon ? "coupon_click" : isDiscount ? "discount_click" : "card_click");
                     setSelectedAlert(alert);
@@ -408,31 +408,27 @@ export default function PlaceDetailPage() {
                   }}
                   data-testid={`alert-inline-${alert.type}-${alert.id}`}
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-3">
                     <div
-                      className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0"
+                      className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
                       style={{ backgroundColor: bgColor }}
                     >
-                      {isCoupon && <Gift className="w-3 h-3 text-white" />}
-                      {isDiscount && <Tag className="w-3 h-3 text-white" />}
-                      {isEvent && <Bell className="w-3 h-3 text-white" />}
-                      {isNotice && <Bell className="w-3 h-3 text-white" />}
+                      {isCoupon && <Gift className="w-4 h-4 text-white" />}
+                      {isDiscount && <Tag className="w-4 h-4 text-white" />}
+                      {isEvent && <Bell className="w-4 h-4 text-white" />}
+                      {isNotice && <Bell className="w-4 h-4 text-white" />}
                     </div>
-                    <span
-                      className="text-xs font-semibold px-2 py-0.5 rounded-full flex-shrink-0"
-                      style={{ backgroundColor: `${bgColor}20`, color: bgColor }}
-                    >
-                      {isCoupon ? "쿠폰" : isDiscount ? "할인" : isEvent ? "이벤트" : "공지"}
-                    </span>
-                    <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-pre-wrap">
-                      {alert.title}
-                    </p>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium" style={{ color: bgColor }}>
+                        {alert.title}
+                      </p>
+                      {alert.message && (
+                        <p className="text-xs line-clamp-1 whitespace-pre-wrap" style={{ color: bgColor, opacity: 0.7 }}>
+                          {alert.message}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                  {alert.message && (
-                    <p className="text-xs text-[#666666] dark:text-[#BBBBBB] ml-8 mt-0.5 line-clamp-2 whitespace-pre-wrap">
-                      {alert.message}
-                    </p>
-                  )}
                 </div>
               );
             })}
