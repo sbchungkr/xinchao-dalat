@@ -917,13 +917,12 @@ export function BusinessDetailEditor({
                       <Input
                         value={formData.menuItems[2]?.price || ""}
                         onChange={(e) => {
-                          const value = e.target.value.replace(/[^0-9]/g, '');
                           const newItems = [...formData.menuItems];
                           if (!newItems[2]) newItems[2] = { name: "계좌이체", price: "" };
-                          newItems[2] = { name: "계좌이체", price: value ? Number(value).toLocaleString('ko-KR') : '' };
+                          newItems[2] = { name: "계좌이체", price: e.target.value };
                           setFormData({ ...formData, menuItems: newItems });
                         }}
-                        placeholder="동화 금액"
+                        placeholder="예: 원화 * 19.2"
                         className="flex-1"
                         data-testid="input-exchange-transfer"
                       />
