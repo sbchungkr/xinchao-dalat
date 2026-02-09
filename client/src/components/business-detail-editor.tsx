@@ -838,108 +838,8 @@ export function BusinessDetailEditor({
             )}
           </div>
 
-          {/* Menu/Price Section or Exchange Rate Section */}
-          {formData.categoryId === "exchange" ? (
-            <div className="mb-5">
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                  오늘의 환율
-                </h2>
-                <SectionEditButton section="menu" />
-              </div>
-              
-              <div className="bg-[#F8F9FA] dark:bg-white/5 rounded-2xl overflow-hidden">
-                {/* USD to VND */}
-                <div className="flex items-center gap-2 px-4 py-3 border-b border-[#E9ECEF] dark:border-white/10">
-                  {editingSection === "menu" ? (
-                    <>
-                      <span className="w-24 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">100달러 =</span>
-                      <Input
-                        value={formData.menuItems[0]?.price || ""}
-                        onChange={(e) => {
-                          const value = e.target.value.replace(/[^0-9]/g, '');
-                          const newItems = [...formData.menuItems];
-                          if (!newItems[0]) newItems[0] = { name: "100달러", price: "" };
-                          newItems[0] = { name: "100달러", price: value ? Number(value).toLocaleString('ko-KR') : '' };
-                          setFormData({ ...formData, menuItems: newItems });
-                        }}
-                        placeholder="동화 금액"
-                        className="flex-1"
-                        data-testid="input-exchange-usd"
-                      />
-                      <span className="text-sm text-[#666]">동</span>
-                    </>
-                  ) : (
-                    <>
-                      <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">100달러</span>
-                      <span className="text-sm font-semibold" style={{ color: primaryColor }}>
-                        = {formData.menuItems[0]?.price ? `${formData.menuItems[0].price} 동` : "-"}
-                      </span>
-                    </>
-                  )}
-                </div>
-                
-                {/* KRW to VND */}
-                <div className="flex items-center gap-2 px-4 py-3 border-b border-[#E9ECEF] dark:border-white/10">
-                  {editingSection === "menu" ? (
-                    <>
-                      <span className="w-24 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">5만원 =</span>
-                      <Input
-                        value={formData.menuItems[1]?.price || ""}
-                        onChange={(e) => {
-                          const value = e.target.value.replace(/[^0-9]/g, '');
-                          const newItems = [...formData.menuItems];
-                          if (!newItems[1]) newItems[1] = { name: "5만원", price: "" };
-                          newItems[1] = { name: "5만원", price: value ? Number(value).toLocaleString('ko-KR') : '' };
-                          setFormData({ ...formData, menuItems: newItems });
-                        }}
-                        placeholder="동화 금액"
-                        className="flex-1"
-                        data-testid="input-exchange-krw"
-                      />
-                      <span className="text-sm text-[#666]">동</span>
-                    </>
-                  ) : (
-                    <>
-                      <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">5만원</span>
-                      <span className="text-sm font-semibold" style={{ color: primaryColor }}>
-                        = {formData.menuItems[1]?.price ? `${formData.menuItems[1].price} 동` : "-"}
-                      </span>
-                    </>
-                  )}
-                </div>
-                
-                {/* Bank Transfer */}
-                <div className="flex items-center gap-2 px-4 py-3">
-                  {editingSection === "menu" ? (
-                    <>
-                      <span className="w-24 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">계좌이체 =</span>
-                      <Input
-                        value={formData.menuItems[2]?.price || ""}
-                        onChange={(e) => {
-                          const newItems = [...formData.menuItems];
-                          if (!newItems[2]) newItems[2] = { name: "계좌이체", price: "" };
-                          newItems[2] = { name: "계좌이체", price: e.target.value };
-                          setFormData({ ...formData, menuItems: newItems });
-                        }}
-                        placeholder="예: 원화 * 19.2"
-                        className="flex-1"
-                        data-testid="input-exchange-transfer"
-                      />
-                      <span className="text-sm text-[#666]">동</span>
-                    </>
-                  ) : (
-                    <>
-                      <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">계좌이체</span>
-                      <span className="text-sm font-semibold" style={{ color: primaryColor }}>
-                        = {formData.menuItems[2]?.price ? `${formData.menuItems[2].price} 동` : "-"}
-                      </span>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-          ) : (
+          {/* Menu/Price Section (not shown for exchange) */}
+          {formData.categoryId !== "exchange" && (
             <div className="mb-5">
               <div className="flex items-center justify-between mb-3">
                 {editingSection === "menu" ? (
@@ -1023,7 +923,7 @@ export function BusinessDetailEditor({
           {/* Contact Info Section */}
           <div className="mb-5">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">연락처/위치</h2>
+              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">연락처/위치/영업시간</h2>
               <SectionEditButton section="contact" />
             </div>
             
