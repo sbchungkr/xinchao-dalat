@@ -116,8 +116,18 @@ export function useCurrency(): UseCurrencyReturn {
   }, [focusedField, displayAmounts, rawAmounts]);
 
   const handleChangeText = useCallback((inputType: "usd" | "krw" | "vnd", value: string) => {
-    const cleanValue = value.replace(/[^0-9.]/g, "");
-    const numValue = parseFloat(cleanValue) || 0;
+    const allowMultiply = value.includes("*");
+    const cleanValue = allowMultiply
+      ? value.replace(/[^0-9.*]/g, "")
+      : value.replace(/[^0-9.]/g, "");
+
+    let numValue: number;
+    if (allowMultiply && cleanValue.includes("*")) {
+      const parts = cleanValue.split("*").map(p => parseFloat(p.trim()));
+      numValue = parts.every(p => !isNaN(p)) ? parts.reduce((a, b) => a * b, 1) : (parseFloat(parts[0]?.toString() || "0") || 0);
+    } else {
+      numValue = parseFloat(cleanValue) || 0;
+    }
 
     setDisplayAmounts(prev => ({ ...prev, [inputType]: cleanValue }));
 
