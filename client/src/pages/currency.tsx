@@ -513,7 +513,7 @@ export default function Currency() {
             <div className="flex items-center gap-1.5">
               <AlertCircle className="w-3.5 h-3.5 text-[#999]" />
               <span className="text-sm text-[#999999] tracking-tight">
-                차후 실시간 업데이트 예정입니다.
+                환전율은 매일 업데이트 됩니다.
               </span>
             </div>
             <button
