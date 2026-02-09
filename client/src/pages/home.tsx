@@ -127,8 +127,8 @@ const dashboardCards = [
 ];
 
 const rotatingTitles = [
-  { main: "XinChao DaNang", sub: "신짜오 다낭" },
-  { main: "신짜오 다낭", sub: "XinChao DaNang" },
+  { main: "XinChao DaNang", sub: "씬짜오 다낭" },
+  { main: "씬짜오 다낭", sub: "XinChao DaNang" },
 ];
 
 interface Notification {
