@@ -1140,7 +1140,7 @@ export function BusinessDetailEditor({
           {/* Business Hours Section */}
           <div className="mb-5">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">영업시간/긴급휴무</h2>
+              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">영업시간/긴급공지</h2>
               <SectionEditButton section="hours" />
             </div>
             
@@ -1187,7 +1187,7 @@ export function BusinessDetailEditor({
                   />
                 </div>
                 <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">긴급휴무</Label>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">긴급공지</Label>
                   <Input
                     value={formData.businessHours.emergencyClosure || ""}
                     onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, emergencyClosure: e.target.value } })}
@@ -1207,7 +1207,7 @@ export function BusinessDetailEditor({
                       {formData.businessHours.weekend && <div>주말: {formData.businessHours.weekend}</div>}
                       {formData.businessHours.breakTime && <div>브레이크: {formData.businessHours.breakTime}</div>}
                       {formData.businessHours.holiday && <div>휴무: {formData.businessHours.holiday}</div>}
-                      {formData.businessHours.emergencyClosure && <div className="text-red-500">긴급휴무: {formData.businessHours.emergencyClosure}</div>}
+                      {formData.businessHours.emergencyClosure && <div className="text-red-500">긴급공지: {formData.businessHours.emergencyClosure}</div>}
                     </>
                   ) : (
                     "영업시간을 입력하세요"

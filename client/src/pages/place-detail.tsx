@@ -408,7 +408,7 @@ export default function PlaceDetailPage() {
                   }}
                   data-testid={`alert-inline-${alert.type}-${alert.id}`}
                 >
-                  <div className="flex items-center gap-2 mb-1">
+                  <div className="flex items-center gap-2">
                     <div
                       className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0"
                       style={{ backgroundColor: bgColor }}
@@ -419,15 +419,15 @@ export default function PlaceDetailPage() {
                       {isNotice && <Bell className="w-3 h-3 text-white" />}
                     </div>
                     <span
-                      className="text-xs font-semibold px-2 py-0.5 rounded-full"
+                      className="text-xs font-semibold px-2 py-0.5 rounded-full flex-shrink-0"
                       style={{ backgroundColor: `${bgColor}20`, color: bgColor }}
                     >
                       {isCoupon ? "쿠폰" : isDiscount ? "할인" : isEvent ? "이벤트" : "공지"}
                     </span>
+                    <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-pre-wrap">
+                      {alert.title}
+                    </p>
                   </div>
-                  <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] ml-8 whitespace-pre-wrap">
-                    {alert.title}
-                  </p>
                   {alert.message && (
                     <p className="text-xs text-[#666666] dark:text-[#BBBBBB] ml-8 mt-0.5 line-clamp-2 whitespace-pre-wrap">
                       {alert.message}
