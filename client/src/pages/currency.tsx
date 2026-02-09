@@ -81,16 +81,17 @@ export default function Currency() {
   const [adminPassword, setAdminPassword] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [authenticatedShopId, setAuthenticatedShopId] = useState<string | null>(null);
-  const [editingRates, setEditingRates] = useState<Record<string, { usdToVnd: string; krwToVnd: string }>>({});
+  const [editingRates, setEditingRates] = useState<Record<string, { usdToVnd: string; krwToVnd: string; transferRate: string }>>({});
 
   // Update mutation
   const updateRateMutation = useMutation({
-    mutationFn: async (data: { shopId: string; usdToVnd: string; krwToVnd: string }) => {
+    mutationFn: async (data: { shopId: string; usdToVnd: string; krwToVnd: string; transferRate: string }) => {
       return apiRequest("PUT", "/api/exchange-rates/update", {
         password: adminPassword,
         shopId: data.shopId,
         usdToVnd: data.usdToVnd,
         krwToVnd: data.krwToVnd,
+        transferRate: data.transferRate,
       });
     },
     onSuccess: () => {
@@ -110,9 +111,9 @@ export default function Currency() {
   // Initialize editing rates when liveRates loads
   useEffect(() => {
     if (liveRates.length > 0 && Object.keys(editingRates).length === 0) {
-      const initialRates: Record<string, { usdToVnd: string; krwToVnd: string }> = {};
+      const initialRates: Record<string, { usdToVnd: string; krwToVnd: string; transferRate: string }> = {};
       liveRates.forEach(rate => {
-        initialRates[rate.id] = { usdToVnd: rate.usdToVnd, krwToVnd: rate.krwToVnd };
+        initialRates[rate.id] = { usdToVnd: rate.usdToVnd, krwToVnd: rate.krwToVnd, transferRate: (rate as any).transferRate || "" };
       });
       setEditingRates(initialRates);
     }
@@ -218,6 +219,7 @@ export default function Currency() {
         shopId,
         usdToVnd: rateToUpdate.usdToVnd,
         krwToVnd: rateToUpdate.krwToVnd,
+        transferRate: rateToUpdate.transferRate || "",
       });
     }
   };
@@ -492,6 +494,12 @@ export default function Currency() {
                       <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{(rate.krwAmount || 50000).toLocaleString()}원</span>
                       <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= {rate.krwToVnd}동</span>
                     </div>
+                    {(rate as any).transferRate && (
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">계좌이체</span>
+                        <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= {(rate as any).transferRate} 동</span>
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
@@ -979,6 +987,19 @@ export default function Currency() {
                             placeholder="예: 920,000"
                             className="bg-white dark:bg-[#2A2C2E] mt-1"
                             data-testid={`input-krw-${rate.id}`}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-xs text-[#666666] dark:text-[#BBBBBB]">계좌이체 환전시 (동)</label>
+                          <Input
+                            value={editingRates[rate.id]?.transferRate || ""}
+                            onChange={(e) => setEditingRates(prev => ({
+                              ...prev,
+                              [rate.id]: { ...prev[rate.id], transferRate: e.target.value }
+                            }))}
+                            placeholder="예: 원화 * 17.2"
+                            className="bg-white dark:bg-[#2A2C2E] mt-1"
+                            data-testid={`input-transfer-${rate.id}`}
                           />
                         </div>
                         <Button

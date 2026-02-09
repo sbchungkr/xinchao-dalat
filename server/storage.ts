@@ -1055,6 +1055,7 @@ export class MemStorage implements IStorage {
       usdToVnd: insertRate.usdToVnd,
       krwAmount: insertRate.krwAmount ?? 50000,
       krwToVnd: insertRate.krwToVnd,
+      transferRate: insertRate.transferRate ?? null,
       lastUpdated: insertRate.lastUpdated
     };
     

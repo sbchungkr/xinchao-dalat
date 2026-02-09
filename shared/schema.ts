@@ -499,6 +499,7 @@ export const exchangeRates = pgTable("exchange_rates", {
   usdToVnd: text("usd_to_vnd").notNull(),
   krwAmount: integer("krw_amount").default(50000),
   krwToVnd: text("krw_to_vnd").notNull(),
+  transferRate: text("transfer_rate"),
   lastUpdated: text("last_updated"),
 });
 

@@ -1306,7 +1306,7 @@ ${relationContext}
   // Update exchange rate with password protection
   app.put("/api/exchange-rates/update", async (req, res) => {
     try {
-      const { password, shopId, usdToVnd, krwToVnd } = req.body;
+      const { password, shopId, usdToVnd, krwToVnd, transferRate } = req.body;
       
       // Shop-specific password check
       const shopPasswords: Record<string, string> = {
@@ -1336,6 +1336,7 @@ ${relationContext}
         usdToVnd,
         krwAmount: existingRate.krwAmount,
         krwToVnd,
+        transferRate: transferRate || null,
         lastUpdated: dateStr,
       });
       
