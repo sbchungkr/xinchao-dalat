@@ -462,35 +462,11 @@ export default function PlaceDetailPage() {
           </div>
         </div>
 
-        {place.priceList && place.priceList.length > 0 && (
-          <div className="mb-5">
-            <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
-              {place.priceListTitle || '가격표'}
-            </h2>
-            <div className="bg-[#F8F9FA] dark:bg-white/5 rounded-2xl overflow-hidden">
-              {place.priceList.map((item, index) => (
-                <div
-                  key={index}
-                  className={`flex justify-between items-center px-4 py-3 ${
-                    index < place.priceList!.length - 1 
-                      ? "border-b border-[#E9ECEF] dark:border-white/10" 
-                      : ""
-                  }`}
-                >
-                  <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
-                    {item.name}
-                  </span>
-                  <span 
-                    className="text-sm font-semibold"
-                    style={{ color: primaryColor }}
-                  >
-                    {formatPrice(item.price)}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        <div className="mb-3">
+          <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
+            위치/연락처/영업시간
+          </h2>
+        </div>
 
         <div className="flex flex-col gap-3">
           <div className="flex items-start gap-3">
@@ -525,35 +501,35 @@ export default function PlaceDetailPage() {
             </div>
           )}
         </div>
-      </div>
 
-      <div className="flex gap-3 mx-4 mt-4 pb-5">
-        <button 
-          onClick={openKakaoTalk}
-          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#FEE500] transition-opacity hover:opacity-80"
-          data-testid="button-kakao"
-        >
-          <MessageSquare className="w-5 h-5 text-[#3C1E1E] fill-[#3C1E1E]" />
-          <span className="text-sm font-semibold text-[#3C1E1E]">카톡문의</span>
-        </button>
+        <div className="flex gap-3 mt-5">
+          <button 
+            onClick={openKakaoTalk}
+            className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#FEE500] transition-opacity hover:opacity-80"
+            data-testid="button-kakao"
+          >
+            <MessageSquare className="w-5 h-5 text-[#3C1E1E] fill-[#3C1E1E]" />
+            <span className="text-sm font-semibold text-[#3C1E1E]">카톡문의</span>
+          </button>
 
-        <button
-          onClick={openMaps}
-          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity hover:opacity-80"
-          style={{ backgroundColor: primaryColor }}
-          data-testid="button-directions"
-        >
-          <MapPin className="w-5 h-5 text-white" />
-          <span className="text-sm font-semibold text-white">위치보기</span>
-        </button>
+          <button
+            onClick={openMaps}
+            className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity hover:opacity-80"
+            style={{ backgroundColor: primaryColor }}
+            data-testid="button-directions"
+          >
+            <MapPin className="w-5 h-5 text-white" />
+            <span className="text-sm font-semibold text-white">위치보기</span>
+          </button>
 
-        <button 
-          onClick={openGrab}
-          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#00B14F] transition-opacity hover:opacity-80"
-          data-testid="button-grab"
-        >
-          <span className="text-[15px] font-bold text-white">Grab</span>
-        </button>
+          <button 
+            onClick={openGrab}
+            className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#00B14F] transition-opacity hover:opacity-80"
+            data-testid="button-grab"
+          >
+            <span className="text-[15px] font-bold text-white">Grab</span>
+          </button>
+        </div>
       </div>
       </div>
 
