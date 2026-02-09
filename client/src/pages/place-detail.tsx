@@ -107,6 +107,7 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "golf": "골프",
   "entertainment": "엔터테인먼트",
   "motorbike": "바이크렌탈",
+  "exchange": "환전소",
 };
 
 function findPlaceFromPlacesJson(id: string, placesData: any): PlaceDetail | undefined {
@@ -136,8 +137,8 @@ function findPlaceFromPlacesJson(id: string, placesData: any): PlaceDetail | und
   };
 }
 
-// Format number with thousand separators
 function formatPrice(price: string): string {
+  if (/[a-zA-Z가-힣*×]/.test(price)) return price;
   const num = price.replace(/[^0-9]/g, '');
   if (!num) return price;
   return Number(num).toLocaleString('ko-KR') + ' VND';
@@ -386,6 +387,58 @@ export default function PlaceDetailPage() {
           {place.description}
         </p>
 
+        {hasActiveAlerts && (
+          <div className="mb-5 flex flex-col gap-2">
+            {alerts.map((alert) => {
+              const isCoupon = alert.type === "coupon";
+              const isDiscount = alert.type === "discount";
+              const isEvent = alert.type === "event";
+              const isNotice = alert.type === "notice";
+              const bgColor = isCoupon ? "#FF6B6B" : isDiscount ? "#FF9F43" : isEvent ? "#6C5CE7" : "#00B894";
+
+              return (
+                <div
+                  key={alert.id}
+                  className="rounded-xl p-3.5 cursor-pointer transition-opacity hover:opacity-90"
+                  style={{ backgroundColor: `${bgColor}12` }}
+                  onClick={() => {
+                    trackInteraction(isCoupon ? "coupon_click" : isDiscount ? "discount_click" : "card_click");
+                    setSelectedAlert(alert);
+                    setAlertModalOpen(true);
+                  }}
+                  data-testid={`alert-inline-${alert.type}-${alert.id}`}
+                >
+                  <div className="flex items-center gap-2 mb-1">
+                    <div
+                      className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0"
+                      style={{ backgroundColor: bgColor }}
+                    >
+                      {isCoupon && <Gift className="w-3 h-3 text-white" />}
+                      {isDiscount && <Tag className="w-3 h-3 text-white" />}
+                      {isEvent && <Bell className="w-3 h-3 text-white" />}
+                      {isNotice && <Bell className="w-3 h-3 text-white" />}
+                    </div>
+                    <span
+                      className="text-xs font-semibold px-2 py-0.5 rounded-full"
+                      style={{ backgroundColor: `${bgColor}20`, color: bgColor }}
+                    >
+                      {isCoupon ? "쿠폰" : isDiscount ? "할인" : isEvent ? "이벤트" : "공지"}
+                    </span>
+                  </div>
+                  <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] ml-8">
+                    {alert.title}
+                  </p>
+                  {alert.message && (
+                    <p className="text-xs text-[#666666] dark:text-[#BBBBBB] ml-8 mt-0.5 line-clamp-2">
+                      {alert.message}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+
         <div className="mb-5">
           <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
             서비스
@@ -473,42 +526,6 @@ export default function PlaceDetailPage() {
           )}
         </div>
       </div>
-
-      {/* Alert/Coupon/Discount Buttons */}
-      {hasActiveAlerts && (
-        <div className="flex flex-wrap gap-2 mx-4 mt-4">
-          {alerts.map((alert) => {
-            const isCoupon = alert.type === "coupon";
-            const isDiscount = alert.type === "discount";
-            const isNotice = alert.type === "notice";
-            const isEvent = alert.type === "event";
-            
-            return (
-              <button
-                key={alert.id}
-                onClick={() => {
-                  trackInteraction(isCoupon ? "coupon_click" : isDiscount ? "discount_click" : "card_click");
-                  setSelectedAlert(alert);
-                  setAlertModalOpen(true);
-                }}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-opacity hover:opacity-80 ${
-                  isCoupon ? "bg-[#FF6B6B]" : 
-                  isDiscount ? "bg-[#FF9F43]" : 
-                  isEvent ? "bg-[#6C5CE7]" :
-                  "bg-[#00B894]"
-                }`}
-                data-testid={`button-alert-${alert.type}-${alert.id}`}
-              >
-                {isCoupon && <Gift className="w-4 h-4 text-white" />}
-                {isDiscount && <Tag className="w-4 h-4 text-white" />}
-                {isEvent && <Bell className="w-4 h-4 text-white" />}
-                {isNotice && <Bell className="w-4 h-4 text-white" />}
-                <span className="text-sm font-semibold text-white">{alert.title}</span>
-              </button>
-            );
-          })}
-        </div>
-      )}
 
       <div className="flex gap-3 mx-4 mt-4 pb-5">
         <button 
