@@ -502,7 +502,7 @@ export default function PlaceDetailPage() {
           )}
         </div>
 
-        <div className="flex gap-3 mt-5">
+        <div className="flex gap-3 mt-8">
           <button 
             onClick={openKakaoTalk}
             className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#FEE500] transition-opacity hover:opacity-80"
