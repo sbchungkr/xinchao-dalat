@@ -42,6 +42,35 @@ const userLocationIcon = new L.Icon({
   shadowSize: [41, 41],
 });
 
+const CATEGORY_ID_KO: Record<string, string> = {
+  "massage": "마사지",
+  "restaurant": "식당",
+  "barbershop": "이발관",
+  "cafe": "카페",
+  "sauna": "사우나",
+  "mart": "마트",
+  "realestate": "부동산",
+  "hotel": "호텔",
+  "golf": "골프",
+  "entertainment": "엔터테인먼트",
+  "motorbike": "바이크렌탈",
+  "exchange": "환전소",
+  "bar": "바",
+  "karaoke": "노래방",
+  "club": "클럽",
+  "pharmacy": "약국",
+  "waterpark": "워터파크",
+  "tailor": "맞춤옷",
+  "laundry": "세탁",
+  "travel": "여행사",
+  "beauty": "뷰티",
+  "vn-massage": "마사지",
+  "vn-restaurant": "식당",
+  "vn-cafe": "카페",
+  "vn-hotel": "호텔",
+  "vn-exchange": "환전소",
+};
+
 // 썸네일 URL 생성 헬퍼 함수
 function getThumbnailUrl(imageUrl: string | undefined): string {
   if (!imageUrl) return "";
@@ -587,7 +616,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
   };
 
   const categoryInfo = currentCategoryForDetail(place.category);
-  const subcategoryName = categoryInfo?.subcategories?.find((s: any) => s.id === place.subcategory)?.name || place.subcategory;
+  const subcategoryName = categoryInfo?.subcategories?.find((s: any) => s.id === place.subcategory)?.name || CATEGORY_ID_KO[place.subcategory] || CATEGORY_ID_KO[place.category] || place.subcategory;
   const activeAlerts = (place.alerts?.filter(a => a.isActive) || []).sort((a, b) => {
     const order: Record<string, number> = { notice: 0, event: 1, discount: 2, coupon: 3 };
     return (order[a.type] ?? 4) - (order[b.type] ?? 4);
@@ -2053,7 +2082,7 @@ export default function Places() {
                     
                     const getCategoryName = (catId: string) => {
                       const cat = categoriesData?.flat?.find(c => c.id === catId || c.id === `vn-${catId}`);
-                      return cat?.name || catId;
+                      return cat?.name || CATEGORY_ID_KO[catId] || catId;
                     };
                     
                     return Object.entries(grouped).map(([catId, businesses]) => (
@@ -2239,7 +2268,7 @@ export default function Places() {
                     <div className="px-2 py-1.5">
                       <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{place.name}</h3>
                       <p className="text-[11px] text-[#999999] truncate">
-                        {currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || place.subcategory}
+                        {currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || CATEGORY_ID_KO[place.subcategory] || place.subcategory}
                       </p>
                     </div>
                   </div>

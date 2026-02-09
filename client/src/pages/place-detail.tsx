@@ -425,11 +425,11 @@ export default function PlaceDetailPage() {
                       {isCoupon ? "쿠폰" : isDiscount ? "할인" : isEvent ? "이벤트" : "공지"}
                     </span>
                   </div>
-                  <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] ml-8">
+                  <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] ml-8 whitespace-pre-wrap">
                     {alert.title}
                   </p>
                   {alert.message && (
-                    <p className="text-xs text-[#666666] dark:text-[#BBBBBB] ml-8 mt-0.5 line-clamp-2">
+                    <p className="text-xs text-[#666666] dark:text-[#BBBBBB] ml-8 mt-0.5 line-clamp-2 whitespace-pre-wrap">
                       {alert.message}
                     </p>
                   )}

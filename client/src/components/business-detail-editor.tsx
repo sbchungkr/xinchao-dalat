@@ -728,7 +728,7 @@ export function BusinessDetailEditor({
                             <div className="flex-1 min-w-0">
                               <p className={`text-sm font-medium ${alertColors.text}`}>{alert.title || "제목 없음"}</p>
                               {alert.message && (
-                                <p className={`text-xs ${alertColors.text} opacity-70 ${expandedAlerts.has(alert.id) ? '' : 'line-clamp-1'}`}>
+                                <p className={`text-xs ${alertColors.text} opacity-70 whitespace-pre-wrap ${expandedAlerts.has(alert.id) ? '' : 'line-clamp-1'}`}>
                                   {alert.message}
                                 </p>
                               )}

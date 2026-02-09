@@ -393,7 +393,7 @@ export default function BusinessDetail() {
                     }`} />
                     <span className="font-semibold text-[#1A1A1A]">{alert.title}</span>
                   </div>
-                  <p className="text-sm text-[#666666] mt-1">{alert.message}</p>
+                  <p className="text-sm text-[#666666] mt-1 whitespace-pre-wrap">{alert.message}</p>
                 </div>
               ))}
             </div>
