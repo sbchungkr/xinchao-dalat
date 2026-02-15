@@ -5,6 +5,8 @@ import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { Link, useLocation, useSearch } from "wouter";
 import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/use-auth";
+import LoginRequired from "@/pages/login-required";
 import spotsData from "@/data/spots.json";
 import travelTipsData from "@/data/travel-tips.json";
 import premiumData from "@/data/premium-data.json";
@@ -25,6 +27,7 @@ interface SearchResult {
 
 export default function Search() {
   const { primaryColor } = useTheme();
+  const { isAuthenticated, isLoading: authLoading } = useAuth();
   const searchString = useSearch();
   const [, setLocation] = useLocation();
   
@@ -355,6 +358,15 @@ export default function Search() {
         return primaryColor;
     }
   };
+
+  if (!authLoading && !isAuthenticated) {
+    return (
+      <LoginRequired 
+        title="로그인이 필요합니다"
+        message="검색 기능을 이용하려면 로그인이 필요합니다."
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">

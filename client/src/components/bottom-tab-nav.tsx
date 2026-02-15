@@ -1,20 +1,18 @@
 import { useLocation, Link } from "wouter";
 import { Home, Search, Heart, Languages, Settings } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
-import { useAuth } from "@/hooks/use-auth";
 
 const tabs = [
   { path: "/my-list", label: "내 리스트", icon: Heart },
-  { path: "/search", label: "검색", icon: Search, requiresAuth: true },
+  { path: "/search", label: "검색", icon: Search },
   { path: "/", label: "홈", icon: Home },
   { path: "/translator", label: "번역", icon: Languages },
   { path: "/settings", label: "설정", icon: Settings },
 ];
 
 export function BottomTabNav() {
-  const [location, setLocation] = useLocation();
+  const [location] = useLocation();
   const { primaryColor } = useTheme();
-  const { user } = useAuth();
 
   return (
     <nav 
@@ -27,21 +25,6 @@ export function BottomTabNav() {
           const isActive = location === tab.path;
           const Icon = tab.icon;
           
-          if (tab.requiresAuth && !user) {
-            return (
-              <button
-                key={tab.path}
-                className="flex flex-col items-center justify-center gap-0.5 w-14 h-full transition-colors"
-                style={{ color: "#999999" }}
-                onClick={() => setLocation("/login")}
-                data-testid={`tab-${tab.label}`}
-              >
-                <Icon className="w-5 h-5" strokeWidth={2} />
-                <span className="text-xs font-medium">{tab.label}</span>
-              </button>
-            );
-          }
-
           return (
             <Link key={tab.path} href={tab.path}>
               <button
