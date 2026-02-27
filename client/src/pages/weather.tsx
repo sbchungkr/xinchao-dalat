@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Cloud, Lightbulb, Sunrise, Sun, Sunset, Video, Play } from "lucide-react";
+import { Cloud, Lightbulb, Sunrise, Sun, Sunset, Play } from "lucide-react";
 import { FiClock, FiDroplet, FiWind, FiRefreshCw } from "react-icons/fi";
 import { IoSunnyOutline, IoPartlySunnyOutline, IoCloudyOutline, IoCloudOutline, IoRainyOutline, IoSnowOutline, IoThunderstormOutline } from "react-icons/io5";
 import { PageHeader } from "@/components/page-header";
@@ -278,10 +278,7 @@ export default function Weather() {
             {danangForecast.length > 0 && renderForecastSection()}
 
             <div className="mt-4 bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="section-cctv">
-              <div className="px-4 py-3 flex items-center gap-2" style={{ borderBottom: '1px solid #E6E6E6' }}>
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${primaryColor}15` }}>
-                  <Video className="w-5 h-5" style={{ color: primaryColor }} />
-                </div>
+              <div className="px-4 py-3" style={{ borderBottom: '1px solid #E6E6E6' }}>
                 <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">다낭시내 실시간 CCTV</span>
               </div>
 
@@ -308,8 +305,7 @@ export default function Weather() {
                     />
                     <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
                       <div
-                        className="w-16 h-16 rounded-full flex items-center justify-center shadow-lg"
-                        style={{ backgroundColor: primaryColor }}
+                        className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg bg-[#FF0000]"
                       >
                         <Play className="w-8 h-8 text-white ml-1" fill="white" />
                       </div>
