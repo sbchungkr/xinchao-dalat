@@ -282,10 +282,7 @@ export default function Weather() {
                 <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${primaryColor}15` }}>
                   <Video className="w-5 h-5" style={{ color: primaryColor }} />
                 </div>
-                <div>
-                  <h3 className="text-sm font-bold text-black dark:text-white">다낭시내 실시간 CCTV</h3>
-                  <p className="text-xs text-[#888888] dark:text-[#999999]">Da Nang Live Camera</p>
-                </div>
+                <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">다낭시내 실시간 CCTV</span>
               </div>
 
               <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
