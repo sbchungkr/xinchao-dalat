@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Cloud, Lightbulb, Sunrise, Sun, Sunset, Play } from "lucide-react";
+import { Cloud, Lightbulb, Sunrise, Sun, Sunset, Play, ExternalLink, MapPin } from "lucide-react";
 import { FiClock, FiDroplet, FiWind, FiRefreshCw } from "react-icons/fi";
 import { IoSunnyOutline, IoPartlySunnyOutline, IoCloudyOutline, IoCloudOutline, IoRainyOutline, IoSnowOutline, IoThunderstormOutline } from "react-icons/io5";
 import { PageHeader } from "@/components/page-header";
@@ -276,6 +276,28 @@ export default function Weather() {
             {danangData && renderDanangCard(danangData)}
             {renderTimeBasedOutfit()}
             {danangForecast.length > 0 && renderForecastSection()}
+
+            <a
+              href="https://www.windy.com/ko/-%EB%B9%84-%EB%B2%88%EA%B0%9C-rain?rain,16.071,108.413,9,m:eHjajG3"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block mt-4 bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 active:scale-[0.98]"
+              data-testid="link-windy-weather"
+            >
+              <div className="px-4 py-3" style={{ borderBottom: '1px solid #E6E6E6' }}>
+                <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">실시간 다낭날씨 시각화 정보</span>
+              </div>
+              <div className="px-4 py-4 flex items-center gap-3">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${primaryColor}15` }}>
+                  <MapPin className="w-6 h-6" style={{ color: primaryColor }} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">Windy.com - 다낭 실시간 기상</p>
+                  <p className="text-xs text-[#888888] dark:text-[#999999] mt-0.5">바람, 비, 기온, 구름 등 실시간 날씨 지도</p>
+                </div>
+                <ExternalLink className="w-5 h-5 flex-shrink-0 text-[#AAAAAA]" />
+              </div>
+            </a>
 
             <div className="mt-4 bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="section-cctv">
               <div className="px-4 py-3" style={{ borderBottom: '1px solid #E6E6E6' }}>
