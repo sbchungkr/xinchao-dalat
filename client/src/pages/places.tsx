@@ -1664,7 +1664,6 @@ export default function Places() {
   // Handle browser back button for place detail view
   useEffect(() => {
     if (selectedPlace) {
-      // Push a state when place is selected, including origin info
       window.history.pushState({ 
         placeDetailOpen: true, 
         placeId: selectedPlace.id,
@@ -1681,36 +1680,46 @@ export default function Places() {
     }
   }, [nearbyMode]);
 
+  // Handle browser back button for expanded category
+  useEffect(() => {
+    if (expandedCategory) {
+      window.history.pushState({ categoryOpen: true, categoryId: expandedCategory }, '');
+    }
+  }, [expandedCategory]);
+
   useEffect(() => {
     const handlePopState = (event: PopStateEvent) => {
-      // If we have a place detail open, close it instead of navigating away
       if (selectedPlace) {
         event.preventDefault();
         setSelectedPlace(null);
         
-        // Navigate back to origin page
         if (cameFromMyList) {
           setLocation('/my-list');
         } else if (cameFromSearchModal) {
           setShowSearchModal(true);
           setCameFromSearchModal(false);
         }
-        // Otherwise stay on current category page
         return;
       }
       
-      // If nearby mode is open, close it
       if (nearbyMode) {
         event.preventDefault();
         setNearbyMode(false);
         setUserLocation(null);
         return;
       }
+
+      if (expandedCategory) {
+        event.preventDefault();
+        setExpandedCategory(null);
+        setSelectedSubcategory("전체");
+        return;
+      }
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [selectedPlace, nearbyMode, cameFromMyList, cameFromSearchModal, setLocation]);
+  }, [selectedPlace, nearbyMode, expandedCategory, cameFromMyList, cameFromSearchModal, setLocation]);
 
   const toggleCategory = (categoryId: string) => {
     if (expandedCategory === categoryId) {
