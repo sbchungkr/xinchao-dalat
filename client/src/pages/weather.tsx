@@ -1,4 +1,5 @@
-import { Cloud, Lightbulb, Sunrise, Sun, Sunset } from "lucide-react";
+import { useState } from "react";
+import { Cloud, Lightbulb, Sunrise, Sun, Sunset, Video, Play } from "lucide-react";
 import { FiClock, FiDroplet, FiWind, FiRefreshCw } from "react-icons/fi";
 import { IoSunnyOutline, IoPartlySunnyOutline, IoCloudyOutline, IoCloudOutline, IoRainyOutline, IoSnowOutline, IoThunderstormOutline } from "react-icons/io5";
 import { PageHeader } from "@/components/page-header";
@@ -46,6 +47,8 @@ const WeatherIcon = ({ icon, size = 32, color }: WeatherIconProps) => {
 export default function Weather() {
   const { primaryColor } = useTheme();
   const { weather, danangForecast, loading, error, currentTime, danangWeatherCode, timeBasedOutfit, refetch } = useWeather();
+
+  const [cctvPlaying, setCctvPlaying] = useState(false);
 
   // 다낭 날씨 기반 복장/준비물 추천
   const danangData = weather.find(w => w.location === "다낭");
@@ -273,6 +276,61 @@ export default function Weather() {
             {danangData && renderDanangCard(danangData)}
             {renderTimeBasedOutfit()}
             {danangForecast.length > 0 && renderForecastSection()}
+
+            <div className="mt-4 bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="section-cctv">
+              <div className="px-4 py-3 flex items-center gap-2" style={{ borderBottom: '1px solid #E6E6E6' }}>
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${primaryColor}15` }}>
+                  <Video className="w-5 h-5" style={{ color: primaryColor }} />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-black dark:text-white">다낭시내 실시간 CCTV</h3>
+                  <p className="text-xs text-[#888888] dark:text-[#999999]">Da Nang Live Camera</p>
+                </div>
+              </div>
+
+              <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
+                {cctvPlaying ? (
+                  <iframe
+                    src="https://www.youtube.com/embed/xCNRP131kNY?autoplay=1&mute=1&playsinline=1"
+                    className="absolute inset-0 w-full h-full"
+                    allow="autoplay; encrypted-media"
+                    allowFullScreen
+                    title="다낭 실시간 CCTV"
+                    data-testid="video-cctv-player"
+                  />
+                ) : (
+                  <button
+                    onClick={() => setCctvPlaying(true)}
+                    className="absolute inset-0 w-full h-full group border-0"
+                    data-testid="button-play-cctv"
+                  >
+                    <img
+                      src="https://img.youtube.com/vi/xCNRP131kNY/hqdefault.jpg"
+                      alt="다낭 실시간 CCTV 썸네일"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
+                      <div
+                        className="w-16 h-16 rounded-full flex items-center justify-center shadow-lg"
+                        style={{ backgroundColor: primaryColor }}
+                      >
+                        <Play className="w-8 h-8 text-white ml-1" fill="white" />
+                      </div>
+                    </div>
+                    <div className="absolute bottom-2 left-2 flex items-center gap-1.5 px-2 py-1 rounded-md bg-black/60">
+                      <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                      <span className="text-xs text-white font-medium">LIVE</span>
+                    </div>
+                  </button>
+                )}
+              </div>
+
+              <div className="px-4 py-2.5">
+                <p className="text-xs text-[#888888] dark:text-[#999999]">
+                  실시간 영상으로 현재 다낭의 날씨와 거리 상황을 확인하세요
+                </p>
+              </div>
+            </div>
           </>
         )}
       </div>
