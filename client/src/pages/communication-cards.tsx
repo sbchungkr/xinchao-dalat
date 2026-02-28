@@ -135,6 +135,27 @@ export default function CommunicationCards() {
       setSelectedFilter(communicationCategory.cardCategories[0]);
     }
   }, [communicationCategory]);
+
+  const isModalOpen = selectedCardImage !== null;
+
+  useEffect(() => {
+    if (isModalOpen) {
+      window.history.pushState({ cardModal: true }, "");
+      const handlePopState = () => {
+        setSelectedCardImage(null);
+      };
+      window.addEventListener("popstate", handlePopState);
+      return () => {
+        window.removeEventListener("popstate", handlePopState);
+      };
+    }
+  }, [isModalOpen]);
+
+  const closeModal = () => {
+    if (selectedCardImage) {
+      window.history.back();
+    }
+  };
   
   const toggleFavorite = (id: string, name: string) => {
     toggleItem(id, name, "premium");
@@ -267,10 +288,10 @@ export default function CommunicationCards() {
       {selectedCardImage && (
         <div 
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90"
-          onClick={() => setSelectedCardImage(null)}
+          onClick={closeModal}
         >
           <button
-            onClick={() => setSelectedCardImage(null)}
+            onClick={closeModal}
             className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center border-0"
             data-testid="button-close-card"
           >
