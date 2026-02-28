@@ -331,9 +331,11 @@ export function getBusinessStatus(
   
   if (dayOfWeek === '토' || dayOfWeek === '일') {
     todayHours = parsed.weekend[dayOfWeek] || null;
-    if (parsed.weekend[dayOfWeek]) {
-      const h = parsed.weekend[dayOfWeek];
-      hoursText = `${dayOfWeek}요일 ${formatMinutes(h.start)}-${formatMinutes(h.end)}`;
+    if (todayHours) {
+      hoursText = `${dayOfWeek}요일 ${formatMinutes(todayHours.start)}-${formatMinutes(todayHours.end)}`;
+    } else if (parsed.weekday) {
+      todayHours = parsed.weekday;
+      hoursText = `평일 ${formatMinutes(parsed.weekday.start)}-${formatMinutes(parsed.weekday.end)}`;
     }
   } else {
     todayHours = parsed.weekday;
