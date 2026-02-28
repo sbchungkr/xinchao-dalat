@@ -135,8 +135,9 @@ export default function AdminUsers() {
       if (planFilter !== "all") params.set("plan", planFilter);
       params.set("page", String(page));
       params.set("limit", "10");
+      params.set("_t", String(Date.now()));
       
-      const response = await fetch(`/api/admin/users?${params}`, { credentials: "include" });
+      const response = await fetch(`/api/admin/users?${params}`, { credentials: "include", cache: "no-store" });
       if (!response.ok) {
         return { users: [], total: 0, page: 1, limit: 10 };
       }
@@ -298,6 +299,11 @@ export default function AdminUsers() {
     setManageDialogOpen(true);
   };
 
+  const hasUnsavedChanges = () => {
+    if (!selectedUser) return false;
+    return editRole !== selectedUser.role || editTier !== selectedUser.tier;
+  };
+
   const handleSaveUser = () => {
     if (!selectedUser) return;
     updateUserMutation.mutate({
@@ -305,6 +311,15 @@ export default function AdminUsers() {
       role: editRole,
       tier: editTier,
     });
+  };
+
+  const handleCloseDialog = () => {
+    if (hasUnsavedChanges()) {
+      handleSaveUser();
+    } else {
+      setManageDialogOpen(false);
+      setSelectedUser(null);
+    }
   };
 
   const users = data?.users || [];
@@ -526,8 +541,8 @@ export default function AdminUsers() {
         </Card>
 
         <Dialog open={manageDialogOpen} onOpenChange={(open) => {
-          setManageDialogOpen(open);
           if (!open) {
+            handleCloseDialog();
             setShowDeleteConfirm(false);
             setNewPassword("");
           }
@@ -674,7 +689,7 @@ export default function AdminUsers() {
             </div>
 
             <DialogFooter>
-              <Button variant="outline" onClick={() => setManageDialogOpen(false)}>
+              <Button variant="outline" onClick={handleCloseDialog} data-testid="button-close-dialog">
                 닫기
               </Button>
             </DialogFooter>

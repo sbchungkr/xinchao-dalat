@@ -949,6 +949,7 @@ ${relationContext}
       
       const result = await storage.listUsers({ search, role, tier, plan, page, limit });
       
+      res.set("Cache-Control", "no-store, no-cache, must-revalidate");
       res.json({
         users: result.users.map(u => ({
           id: u.id,
@@ -2166,122 +2167,6 @@ ${relationContext}
     }
   });
 
-  // Admin: Get all users with pagination, search, and filtering
-  app.get("/api/admin/users", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
-    try {
-      const { users } = await import("@shared/schema");
-      const { sql, ilike, eq, or, and } = await import("drizzle-orm");
-      
-      const page = parseInt(req.query.page as string) || 1;
-      const limit = parseInt(req.query.limit as string) || 10;
-      const search = (req.query.search as string) || "";
-      const roleFilter = req.query.role as string;
-      const tierFilter = req.query.tier as string;
-      
-      const offset = (page - 1) * limit;
-      
-      // Build conditions
-      const conditions = [];
-      
-      if (search) {
-        conditions.push(
-          or(
-            ilike(users.email, `%${search}%`),
-            ilike(users.displayName, `%${search}%`)
-          )
-        );
-      }
-      
-      if (roleFilter && roleFilter !== "all") {
-        conditions.push(eq(users.role, roleFilter));
-      }
-      
-      if (tierFilter && tierFilter !== "all") {
-        conditions.push(eq(users.tier, tierFilter));
-      }
-      
-      const planFilter = req.query.plan as string;
-      if (planFilter && planFilter !== "all") {
-        conditions.push(eq(users.subscriptionPlan, planFilter));
-      }
-      
-      // Get total count - only apply where if conditions exist
-      let countQuery = db.select({ count: sql<number>`count(*)` }).from(users);
-      if (conditions.length > 0) {
-        countQuery = countQuery.where(and(...conditions)) as typeof countQuery;
-      }
-      const countResult = await countQuery;
-      const total = Number(countResult[0]?.count || 0);
-      
-      // Get users - only apply where if conditions exist
-      let userQuery = db.select({
-        id: users.id,
-        email: users.email,
-        displayName: users.displayName,
-        profileImage: users.profileImage,
-        providerType: users.providerType,
-        role: users.role,
-        tier: users.tier,
-        subscriptionPlan: users.subscriptionPlan,
-        status: users.status,
-        lastLoginAt: users.lastLoginAt,
-        createdAt: users.createdAt,
-      }).from(users);
-      
-      if (conditions.length > 0) {
-        userQuery = userQuery.where(and(...conditions)) as typeof userQuery;
-      }
-      
-      const userList = await userQuery
-        .orderBy(sql`${users.createdAt} desc`)
-        .limit(limit)
-        .offset(offset);
-      
-      res.json({
-        users: userList,
-        total,
-        page,
-        limit,
-      });
-    } catch (error) {
-      console.error("Failed to fetch users:", error);
-      res.status(500).json({ error: "Failed to fetch users" });
-    }
-  });
-
-  // Admin: Update user role/tier/status
-  app.patch("/api/admin/users/:userId", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
-    try {
-      const { users } = await import("@shared/schema");
-      const { eq } = await import("drizzle-orm");
-      
-      const { userId } = req.params;
-      const { role, tier, status } = req.body;
-      
-      const updateData: Record<string, unknown> = { updatedAt: new Date() };
-      if (role) updateData.role = role;
-      if (tier) updateData.tier = tier;
-      if (status) updateData.status = status;
-      
-      if (Object.keys(updateData).length === 1) {
-        return res.status(400).json({ error: "No update data provided" });
-      }
-      
-      const result = await db.update(users)
-        .set(updateData)
-        .where(eq(users.id, userId))
-        .returning();
-      
-      if (result.length === 0) {
-        return res.status(404).json({ error: "User not found" });
-      }
-      
-      res.json({ success: true, user: result[0] });
-    } catch (error) {
-      console.error("Failed to update user:", error);
-      res.status(500).json({ error: "Failed to update user" });
-    }
-  });
 
   // Admin: Set user password (for users without passwords after data migration)
   app.post("/api/admin/users/:userId/set-password", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
