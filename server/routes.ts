@@ -947,6 +947,8 @@ ${relationContext}
       const page = parseInt(req.query.page as string) || 1;
       const limit = parseInt(req.query.limit as string) || 10;
       
+      console.log("[Admin Users] Query params:", JSON.stringify({ search, role, tier, plan, page, limit, fullUrl: req.originalUrl }));
+      
       const result = await storage.listUsers({ search, role, tier, plan, page, limit });
       
       res.set("Cache-Control", "no-store, no-cache, must-revalidate");

@@ -137,15 +137,21 @@ export default function AdminUsers() {
       params.set("limit", "10");
       params.set("_t", String(Date.now()));
       
-      const response = await fetch(`/api/admin/users?${params}`, { credentials: "include", cache: "no-store" });
+      const url = `/api/admin/users?${params}`;
+      console.log("[AdminUsers] Fetching:", url, "Filters:", { roleFilter, tierFilter, planFilter });
+      
+      const response = await fetch(url, { credentials: "include", cache: "no-store" });
       if (!response.ok) {
         return { users: [], total: 0, page: 1, limit: 10 };
       }
-      return response.json();
+      const result = await response.json();
+      console.log("[AdminUsers] Got", result.total, "users, page", result.page);
+      return result;
     },
+    refetchOnWindowFocus: false,
   });
 
-  const queryKey = ["/api/admin/users", { search, role: roleFilter, tier: tierFilter, plan: planFilter, page }];
+  const getActiveQueryKey = () => ["/api/admin/users", { search, role: roleFilter, tier: tierFilter, plan: planFilter, page }];
 
   const updateUserMutation = useMutation({
     mutationFn: async ({ userId, role, tier }: { userId: string; role: string; tier: string }) => {
@@ -158,7 +164,8 @@ export default function AdminUsers() {
       if (!response.ok) throw new Error("Failed to update user");
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
+      setSelectedUser(prev => prev ? { ...prev, role: variables.role, tier: variables.tier } : null);
       queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
       toast({ title: "사용자 정보가 업데이트되었습니다." });
     },
@@ -180,18 +187,19 @@ export default function AdminUsers() {
       return response.json();
     },
     onMutate: async ({ userId, status }) => {
-      await queryClient.cancelQueries({ queryKey });
-      const previousData = queryClient.getQueryData<UsersResponse>(queryKey);
+      const currentKey = getActiveQueryKey();
+      await queryClient.cancelQueries({ queryKey: currentKey });
+      const previousData = queryClient.getQueryData<UsersResponse>(currentKey);
       
       if (previousData) {
-        queryClient.setQueryData<UsersResponse>(queryKey, {
+        queryClient.setQueryData<UsersResponse>(currentKey, {
           ...previousData,
           users: previousData.users.map(u => 
             u.id === userId ? { ...u, status } : u
           )
         });
       }
-      return { previousData };
+      return { previousData, currentKey };
     },
     onSuccess: (_, variables) => {
       setUpdatingUserId(null);
@@ -202,8 +210,8 @@ export default function AdminUsers() {
     },
     onError: (_, __, context) => {
       setUpdatingUserId(null);
-      if (context?.previousData) {
-        queryClient.setQueryData(queryKey, context.previousData);
+      if (context?.previousData && context?.currentKey) {
+        queryClient.setQueryData(context.currentKey, context.previousData);
       }
       toast({ title: "상태 변경 실패", description: "다시 시도해주세요.", variant: "destructive" });
     },
@@ -297,11 +305,6 @@ export default function AdminUsers() {
     setManageDialogOpen(true);
   };
 
-  const hasUnsavedChanges = () => {
-    if (!selectedUser) return false;
-    return editRole !== selectedUser.role || editTier !== selectedUser.tier;
-  };
-
   const handleSaveUser = () => {
     if (!selectedUser) return;
     updateUserMutation.mutate({
@@ -312,24 +315,8 @@ export default function AdminUsers() {
   };
 
   const handleCloseDialog = () => {
-    if (hasUnsavedChanges()) {
-      if (!updateUserMutation.isPending) {
-        updateUserMutation.mutate(
-          { userId: selectedUser!.id, role: editRole, tier: editTier },
-          {
-            onSuccess: () => {
-              queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
-              toast({ title: "사용자 정보가 업데이트되었습니다." });
-              setManageDialogOpen(false);
-              setSelectedUser(null);
-            },
-          }
-        );
-      }
-    } else {
-      setManageDialogOpen(false);
-      setSelectedUser(null);
-    }
+    setManageDialogOpen(false);
+    setSelectedUser(null);
   };
 
   const users = data?.users || [];
