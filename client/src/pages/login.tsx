@@ -95,8 +95,16 @@ export default function Login() {
     },
     onError: async (error: Error) => {
       const message = error.message;
+      try {
+        const jsonStr = message.substring(message.indexOf("{"));
+        const parsed = JSON.parse(jsonStr);
+        if (parsed.error) {
+          setError(parsed.error);
+          return;
+        }
+      } catch {}
       if (message.includes("409")) {
-        setError("이미 등록된 이메일입니다.");
+        setError("이미 등록된 이메일 또는 이름/별명입니다.");
       } else if (message.includes("400")) {
         if (message.includes("이름") || message.includes("별명")) {
           setError("이름 또는 별명을 입력해주세요.");

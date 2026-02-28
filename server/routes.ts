@@ -518,6 +518,11 @@ ${relationContext}
         return res.status(409).json({ error: "이미 등록된 이메일입니다." });
       }
       
+      const existingDisplayName = await storage.getUserByDisplayName(displayName.trim());
+      if (existingDisplayName) {
+        return res.status(409).json({ error: "이미 사용 중인 이름/별명입니다. 다른 이름을 입력해주세요." });
+      }
+      
       const hashedPassword = hashPassword(password);
       
       const user = await storage.createUser({

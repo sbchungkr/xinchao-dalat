@@ -17,6 +17,19 @@ export function verifyPassword(password: string, storedHash: string): boolean {
   return hash === verifyHash;
 }
 
+async function generateUniqueDisplayName(baseName: string): Promise<string> {
+  const existing = await storage.getUserByDisplayName(baseName);
+  if (!existing) return baseName;
+  let counter = 1;
+  while (true) {
+    const candidate = `${baseName}${counter}`;
+    const found = await storage.getUserByDisplayName(candidate);
+    if (!found) return candidate;
+    counter++;
+    if (counter > 100) return `${baseName}${Date.now()}`;
+  }
+}
+
 // Types
 export interface AuthenticatedRequest extends Request {
   user?: User;
@@ -346,10 +359,10 @@ export async function handleGoogleCallback(
       }
       
       if (!user) {
-        // Create new user
+        const uniqueName = await generateUniqueDisplayName(googleUser.name);
         user = await storage.createUser({
           email: googleUser.email,
-          displayName: googleUser.name,
+          displayName: uniqueName,
           profileImage: googleUser.picture,
           providerType: "google",
           providerId: googleUser.id,
@@ -453,9 +466,10 @@ export async function handleKakaoCallback(
       }
       
       if (!user) {
+        const uniqueName = await generateUniqueDisplayName(nickname);
         user = await storage.createUser({
           email: email || null,
-          displayName: nickname,
+          displayName: uniqueName,
           profileImage,
           providerType: "kakao",
           providerId: kakaoId,
