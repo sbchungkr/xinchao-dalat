@@ -281,11 +281,28 @@ function isTodayHoliday(holidayText: string, now: Date): boolean {
   return false;
 }
 
+// Check if business hours data has any meaningful time information
+function hasValidHoursData(hours: BusinessHoursData): boolean {
+  if (!hours) return false;
+  const hasWeekday = !!(hours.weekday && hours.weekday.trim() && /\d{1,2}:\d{2}/.test(hours.weekday));
+  const hasWeekend = !!(hours.weekend && hours.weekend.trim() && /\d{1,2}:\d{2}/.test(hours.weekend));
+  const hasEmergency = !!(hours.emergencyClosure && hours.emergencyClosure.trim());
+  return hasWeekday || hasWeekend || hasEmergency;
+}
+
 // Main function: Get current business status
 export function getBusinessStatus(
   hours: BusinessHoursData,
   now: Date = new Date()
 ): BusinessStatusResult {
+  if (!hasValidHoursData(hours)) {
+    return {
+      status: 'open',
+      message: '',
+      nextTransitionAt: null
+    };
+  }
+
   const parsed = parseBusinessHours(hours);
   const dayOfWeek = getDayOfWeek(now);
   const currentMinutes = now.getHours() * 60 + now.getMinutes();
