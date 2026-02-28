@@ -295,7 +295,10 @@ export default function AdminUsers() {
     });
   };
 
+  const [searchBeforeDialog, setSearchBeforeDialog] = useState("");
+
   const handleManageUser = (user: User) => {
+    setSearchBeforeDialog(search);
     setSelectedUser(user);
     setEditRole(user.role);
     setEditTier(user.tier);
@@ -315,6 +318,7 @@ export default function AdminUsers() {
   };
 
   const handleCloseDialog = () => {
+    setSearch(searchBeforeDialog);
     setManageDialogOpen(false);
     setSelectedUser(null);
   };
@@ -335,6 +339,9 @@ export default function AdminUsers() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="pl-10 bg-[#F8FAFC] dark:bg-[#0F172A] border-[#E2E8F0] dark:border-[#334155]"
+                autoComplete="off"
+                autoCorrect="off"
+                name="admin-search-filter"
                 data-testid="input-user-search"
               />
             </div>
@@ -539,6 +546,7 @@ export default function AdminUsers() {
 
         <Dialog open={manageDialogOpen} onOpenChange={(open) => {
           if (!open) {
+            setSearch(searchBeforeDialog);
             setManageDialogOpen(false);
             setSelectedUser(null);
             setShowDeleteConfirm(false);
@@ -546,6 +554,7 @@ export default function AdminUsers() {
           }
         }}>
           <DialogContent className="sm:max-w-[500px]">
+            <input type="text" autoComplete="username" name="hidden-username-trap" style={{ position: "absolute", opacity: 0, height: 0, width: 0, overflow: "hidden", pointerEvents: "none" }} tabIndex={-1} aria-hidden="true" readOnly />
             <DialogHeader>
               <DialogTitle>사용자 관리</DialogTitle>
               <DialogDescription>
@@ -606,6 +615,8 @@ export default function AdminUsers() {
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="새 비밀번호 (10자 이상)"
                       className="pr-10"
+                      autoComplete="new-password"
+                      name="admin-set-password"
                       data-testid="input-new-password"
                     />
                     <Button
