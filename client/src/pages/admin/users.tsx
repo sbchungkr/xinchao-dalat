@@ -157,14 +157,8 @@ export default function AdminUsers() {
       if (!response.ok) throw new Error("Failed to update user");
       return response.json();
     },
-    onSuccess: (updatedUser) => {
-      queryClient.setQueryData<UsersResponse>(queryKey, (old) => {
-        if (!old) return old;
-        return {
-          ...old,
-          users: old.users.map(u => u.id === updatedUser.id ? { ...u, ...updatedUser } : u)
-        };
-      });
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
       toast({ title: "사용자 정보가 업데이트되었습니다." });
       setManageDialogOpen(false);
       setSelectedUser(null);
@@ -202,6 +196,7 @@ export default function AdminUsers() {
     },
     onSuccess: (_, variables) => {
       setUpdatingUserId(null);
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
       toast({ 
         title: variables.status === "active" ? "사용자가 활성화되었습니다" : "사용자가 비활성화되었습니다" 
       });
@@ -248,14 +243,7 @@ export default function AdminUsers() {
       return response.json();
     },
     onSuccess: () => {
-      queryClient.setQueryData<UsersResponse>(queryKey, (old) => {
-        if (!old) return old;
-        return {
-          ...old,
-          users: old.users.filter(u => u.id !== selectedUser?.id),
-          total: old.total - 1
-        };
-      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
       toast({ title: "사용자가 삭제되었습니다." });
       setManageDialogOpen(false);
       setShowDeleteConfirm(false);
