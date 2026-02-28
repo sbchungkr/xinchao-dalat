@@ -527,7 +527,7 @@ ${relationContext}
         providerType: "email",
         providerId: null,
         role: "general",
-        tier: "free",
+        tier: "premium",
       });
       
       if (!user) {

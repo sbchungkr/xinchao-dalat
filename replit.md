@@ -252,3 +252,14 @@ React Query 기반 훅으로 모든 일정표 관련 기능 제공:
 - `server/routes.ts` - 일정표 API 엔드포인트 추가
 - `client/src/hooks/use-itineraries.ts` - 신규 생성
 - `client/src/pages/itinerary.tsx` - 서버 API 사용하도록 수정
+
+## 회원 등급 정책
+- 신규 가입 시 자동으로 **프리미엄(premium)** 등급 부여 (회원모집 기간)
+- 이메일/구글/카카오 모든 가입 경로에 적용
+- 스키마 기본값: `shared/schema.ts` → `tier: "premium"`
+- 추후 일반회원(free)으로 변경 시: `shared/schema.ts`, `server/auth.ts`, `server/routes.ts`, `server/storage.ts`에서 tier 기본값 수정 필요
+
+## 영업시간 로직
+- `client/src/lib/business-hours.ts` - 영업상태 판단 로직
+- 주말(토/일)에 별도 영업시간 미입력 시 평일 영업시간으로 자동 대체
+- 영업시간 데이터가 없는 업소는 회색 오버레이 표시하지 않음

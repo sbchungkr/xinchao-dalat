@@ -161,8 +161,6 @@ export default function AdminUsers() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
       toast({ title: "사용자 정보가 업데이트되었습니다." });
-      setManageDialogOpen(false);
-      setSelectedUser(null);
     },
     onError: () => {
       toast({ title: "업데이트 실패", description: "다시 시도해주세요.", variant: "destructive" });
@@ -315,7 +313,19 @@ export default function AdminUsers() {
 
   const handleCloseDialog = () => {
     if (hasUnsavedChanges()) {
-      handleSaveUser();
+      if (!updateUserMutation.isPending) {
+        updateUserMutation.mutate(
+          { userId: selectedUser!.id, role: editRole, tier: editTier },
+          {
+            onSuccess: () => {
+              queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
+              toast({ title: "사용자 정보가 업데이트되었습니다." });
+              setManageDialogOpen(false);
+              setSelectedUser(null);
+            },
+          }
+        );
+      }
     } else {
       setManageDialogOpen(false);
       setSelectedUser(null);
@@ -542,7 +552,8 @@ export default function AdminUsers() {
 
         <Dialog open={manageDialogOpen} onOpenChange={(open) => {
           if (!open) {
-            handleCloseDialog();
+            setManageDialogOpen(false);
+            setSelectedUser(null);
             setShowDeleteConfirm(false);
             setNewPassword("");
           }

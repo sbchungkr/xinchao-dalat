@@ -455,7 +455,7 @@ export class MemStorage implements IStorage {
       providerType: insertUser.providerType || "email",
       providerId: insertUser.providerId || null,
       role: insertUser.role || "general",
-      tier: insertUser.tier || "free",
+      tier: insertUser.tier || "premium",
       subscriptionStatus: insertUser.subscriptionStatus || "none",
       subscriptionExpiresAt: insertUser.subscriptionExpiresAt || null,
       username: insertUser.username || null,

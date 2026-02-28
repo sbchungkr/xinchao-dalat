@@ -354,7 +354,7 @@ export async function handleGoogleCallback(
           providerType: "google",
           providerId: googleUser.id,
           role: "general",
-          tier: "free",
+          tier: "premium",
         });
       }
     }
@@ -460,7 +460,7 @@ export async function handleKakaoCallback(
           providerType: "kakao",
           providerId: kakaoId,
           role: "general",
-          tier: "free",
+          tier: "premium",
         });
       }
     }

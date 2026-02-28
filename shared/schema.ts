@@ -29,7 +29,7 @@ export const users = pgTable("users", {
   
   // Role and Tier
   role: text("role").notNull().default("general"),
-  tier: text("tier").notNull().default("free"),
+  tier: text("tier").notNull().default("premium"),
   status: text("status").notNull().default("active"),
   
   // Subscription
