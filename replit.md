@@ -53,6 +53,17 @@ shared/
 - `PATCH /api/admin/categories/:id` - 카테고리 수정 (인증 필요)
 - `DELETE /api/admin/categories/:id` - 카테고리 삭제 (인증 필요)
 
+### 관리자 분석 API
+- `GET /api/admin/analytics?range=7d` - 실시간 분석 리포트 (sessions, analyticsEvents, users 테이블 기반)
+  - stats: 총방문자, 순방문자, 페이지뷰, 평균체류시간, 이탈률, 신규/재방문 사용자
+  - trafficData: 일별 방문자/페이지뷰 추이
+  - popularPages: 인기 페이지 (analyticsEvents page_view 메타데이터 기반)
+  - hourlyData: 시간대별 방문자
+  - deviceData: 기기별 분포 (userAgent 파싱)
+  - countryData: 국가별 방문자
+  - userTypeData: 신규/재방문 사용자 비율
+  - range 파라미터: 1d, 7d, 30d, 90d
+
 ### 비즈니스 API
 - `GET /api/businesses` - 승인된 비즈니스 목록
 - `GET /api/businesses/:id` - 특정 비즈니스 상세

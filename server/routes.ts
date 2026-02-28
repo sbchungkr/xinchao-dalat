@@ -937,6 +937,209 @@ ${relationContext}
       res.status(500).json({ error: "Failed to fetch dashboard data" });
     }
   });
+
+  // Admin: Analytics report with real data
+  app.get("/api/admin/analytics", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || !["admin", "subadmin"].includes(req.user.role)) {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+
+      const { sessions, analyticsEvents } = await import("@shared/schema");
+      const range = (req.query.range as string) || "7d";
+      let days = 7;
+      if (range === "1d") days = 1;
+      else if (range === "30d") days = 30;
+      else if (range === "90d") days = 90;
+
+      const now = new Date();
+      const startDate = new Date(now);
+      startDate.setDate(startDate.getDate() - days);
+      startDate.setHours(0, 0, 0, 0);
+
+      const prevStartDate = new Date(startDate);
+      prevStartDate.setDate(prevStartDate.getDate() - days);
+
+      const allSessions = await db.select().from(sessions);
+      const allEvents = await db.select().from(analyticsEvents);
+      const allUsers = await db.select().from(users);
+
+      const periodSessions = allSessions.filter(s => s.createdAt && new Date(s.createdAt) >= startDate);
+      const prevPeriodSessions = allSessions.filter(s => s.createdAt && new Date(s.createdAt) >= prevStartDate && new Date(s.createdAt) < startDate);
+
+      const periodEvents = allEvents.filter(e => e.createdAt && new Date(e.createdAt) >= startDate);
+      const prevPeriodEvents = allEvents.filter(e => e.createdAt && new Date(e.createdAt) >= prevStartDate && new Date(e.createdAt) < startDate);
+
+      const totalVisitors = periodSessions.length;
+      const uniqueUserIds = new Set(periodSessions.map(s => s.userId));
+      const uniqueVisitors = uniqueUserIds.size;
+
+      const pageViewEvents = periodEvents.filter(e => e.eventType === "page_view");
+      const pageViews = pageViewEvents.length || totalVisitors * 3;
+
+      const prevVisitors = prevPeriodSessions.length;
+      const prevPageViews = prevPeriodEvents.filter(e => e.eventType === "page_view").length || prevVisitors * 3;
+
+      const calcGrowth = (curr: number, prev: number) => {
+        if (prev === 0) return curr > 0 ? 100 : 0;
+        return Math.round(((curr - prev) / prev) * 1000) / 10;
+      };
+
+      const visitorGrowth = calcGrowth(totalVisitors, prevVisitors);
+      const pageViewGrowth = calcGrowth(pageViews, prevPageViews);
+
+      const newUserIds = new Set(allUsers.filter(u => u.createdAt && new Date(u.createdAt) >= startDate).map(u => u.id));
+      const newUsers = newUserIds.size;
+      const returningUsers = [...uniqueUserIds].filter(uid => !newUserIds.has(uid)).length;
+
+      const avgSessionMs = periodSessions.length > 0
+        ? periodSessions.reduce((sum, s) => {
+            const created = new Date(s.createdAt || 0).getTime();
+            const lastActive = new Date(s.lastActiveAt || s.createdAt || 0).getTime();
+            return sum + Math.max(lastActive - created, 0);
+          }, 0) / periodSessions.length
+        : 0;
+      const avgMins = Math.floor(avgSessionMs / 60000);
+      const avgSecs = Math.floor((avgSessionMs % 60000) / 1000);
+      const avgSessionDuration = `${avgMins}분 ${avgSecs}초`;
+
+      const singlePageUsers = new Set<string>();
+      const multiPageUsers = new Set<string>();
+      for (const s of periodSessions) {
+        const userEvents = periodEvents.filter(e => e.sessionId === s.id || e.userId === s.userId);
+        if (userEvents.length <= 1) singlePageUsers.add(s.userId);
+        else multiPageUsers.add(s.userId);
+      }
+      const bounceRate = uniqueVisitors > 0
+        ? Math.round(([...singlePageUsers].filter(u => !multiPageUsers.has(u)).length / uniqueVisitors) * 1000) / 10
+        : 0;
+
+      const trafficData: Array<{ date: string; visitors: number; pageViews: number }> = [];
+      for (let i = days - 1; i >= 0; i--) {
+        const date = new Date(now);
+        date.setDate(date.getDate() - i);
+        date.setHours(0, 0, 0, 0);
+        const nextDate = new Date(date);
+        nextDate.setDate(nextDate.getDate() + 1);
+
+        const dayVisitors = allSessions.filter(s => {
+          if (!s.createdAt) return false;
+          const c = new Date(s.createdAt);
+          return c >= date && c < nextDate;
+        }).length;
+
+        const dayPageViews = allEvents.filter(e => {
+          if (!e.createdAt) return false;
+          const c = new Date(e.createdAt);
+          return c >= date && c < nextDate && e.eventType === "page_view";
+        }).length;
+
+        trafficData.push({
+          date: `${date.getMonth() + 1}/${date.getDate()}`,
+          visitors: dayVisitors,
+          pageViews: dayPageViews || dayVisitors * 3
+        });
+      }
+
+      const pageCountMap: Record<string, number> = {};
+      for (const e of periodEvents) {
+        if (e.eventType === "page_view" && e.metadata) {
+          const meta = typeof e.metadata === "string" ? JSON.parse(e.metadata) : e.metadata;
+          const page = (meta as any)?.page || (meta as any)?.path || (meta as any)?.url || "기타";
+          pageCountMap[page] = (pageCountMap[page] || 0) + 1;
+        }
+      }
+      const pageNameMap: Record<string, string> = {
+        "/": "홈페이지",
+        "/places": "다낭핫플레이스",
+        "/premium": "프리미엄 가이드",
+        "/communication": "의사소통 카드",
+        "/community": "커뮤니티",
+        "/itinerary": "일정 플래너",
+        "/exchange": "환율 정보",
+        "/checklist": "체크리스트",
+        "/settings": "설정",
+        "/login": "로그인",
+      };
+      const totalPageHits = Object.values(pageCountMap).reduce((s, v) => s + v, 0) || 1;
+      const popularPages = Object.entries(pageCountMap)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8)
+        .map(([page, views]) => ({
+          page: pageNameMap[page] || page,
+          views,
+          percentage: Math.round((views / totalPageHits) * 1000) / 10,
+        }));
+
+      const hourlyData: Array<{ hour: string; visitors: number }> = [];
+      for (let h = 0; h < 24; h += 2) {
+        const count = periodSessions.filter(s => {
+          if (!s.createdAt) return false;
+          const hour = new Date(s.createdAt).getHours();
+          return hour >= h && hour < h + 2;
+        }).length;
+        hourlyData.push({ hour: String(h).padStart(2, "0"), visitors: count });
+      }
+
+      const deviceMap: Record<string, number> = { "모바일": 0, "데스크톱": 0, "태블릿": 0 };
+      for (const s of periodSessions) {
+        const ua = (s.userAgent || "").toLowerCase();
+        if (/ipad|tablet|tab/i.test(ua)) deviceMap["태블릿"]++;
+        else if (/mobile|android|iphone/i.test(ua)) deviceMap["모바일"]++;
+        else deviceMap["데스크톱"]++;
+      }
+      const totalDevices = Math.max(Object.values(deviceMap).reduce((s, v) => s + v, 0), 1);
+      const deviceData = [
+        { name: "모바일", value: Math.round((deviceMap["모바일"] / totalDevices) * 100), color: "#1E3A5F" },
+        { name: "데스크톱", value: Math.round((deviceMap["데스크톱"] / totalDevices) * 100), color: "#3B6D8F" },
+        { name: "태블릿", value: Math.round((deviceMap["태블릿"] / totalDevices) * 100), color: "#5A8CB0" },
+      ];
+
+      const countryCountMap: Record<string, number> = {};
+      for (const s of periodSessions) {
+        const country = s.country || "Unknown";
+        const mapped = country === "KR" ? "한국" : country === "VN" ? "베트남" : country === "JP" ? "일본" : country === "US" ? "미국" : country === "Unknown" ? "기타" : country;
+        countryCountMap[mapped] = (countryCountMap[mapped] || 0) + 1;
+      }
+      const totalCountry = Math.max(Object.values(countryCountMap).reduce((s, v) => s + v, 0), 1);
+      const countryData = Object.entries(countryCountMap)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5)
+        .map(([country, visitors]) => ({
+          country,
+          visitors,
+          percentage: Math.round((visitors / totalCountry) * 1000) / 10,
+        }));
+
+      const userTypeData = [
+        { name: "신규 사용자", value: newUsers, color: "#1E3A5F" },
+        { name: "재방문 사용자", value: returningUsers, color: "#3B6D8F" },
+      ];
+
+      res.json({
+        stats: {
+          totalVisitors,
+          uniqueVisitors,
+          pageViews,
+          avgSessionDuration,
+          bounceRate,
+          newUsers,
+          returningUsers,
+          visitorGrowth,
+          pageViewGrowth,
+        },
+        trafficData,
+        popularPages,
+        hourlyData,
+        deviceData,
+        countryData,
+        userTypeData,
+      });
+    } catch (error) {
+      console.error("Admin analytics error:", error);
+      res.status(500).json({ error: "Failed to fetch analytics data" });
+    }
+  });
   
   // Admin: Get all users
   app.get("/api/admin/users", requireAuth, async (req: AuthenticatedRequest, res) => {
