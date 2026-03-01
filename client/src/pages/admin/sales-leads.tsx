@@ -28,7 +28,7 @@ import {
 } from "lucide-react";
 import type { SalesLead } from "@shared/schema";
 
-const STATUS_OPTIONS = ["미접촉", "상담중", "긍정적", "보류", "거절", "계약완료"] as const;
+const STATUS_OPTIONS = ["미방문", "상담중", "긍정적", "보류", "거절", "계약완료"] as const;
 const INTEREST_OPTIONS = ["상", "중", "하"] as const;
 const SALES_METHODS = ["직접 방문", "전화", "카카오톡", "Zalo", "소개", "기타"];
 const AREA_OPTIONS = ["한시장", "미케비치", "한강", "바나힐", "호이안", "손트라", "응우하인선", "기타"];
@@ -38,13 +38,27 @@ const PRIORITY_OPTIONS = ["높음", "보통", "낮음"];
 
 function getStatusColor(status: string) {
   switch (status) {
-    case "미접촉": return "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300";
+    case "미접촉":
+    case "미방문": return "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300";
     case "상담중": return "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300";
     case "긍정적": return "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300";
     case "보류": return "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300";
     case "거절": return "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300";
     case "계약완료": return "bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300";
     default: return "bg-gray-100 text-gray-700";
+  }
+}
+
+function getStatusIcon(status: string) {
+  switch (status) {
+    case "미접촉":
+    case "미방문": return <Clock className="w-3 h-3" />;
+    case "상담중": return <MessageSquare className="w-3 h-3" />;
+    case "긍정적": return <TrendingUp className="w-3 h-3" />;
+    case "보류": return <Pause className="w-3 h-3" />;
+    case "거절": return <XCircle className="w-3 h-3" />;
+    case "계약완료": return <CheckCircle2 className="w-3 h-3" />;
+    default: return null;
   }
 }
 
@@ -206,7 +220,7 @@ export default function AdminSalesLeads() {
           <p className="text-xs text-[#64748B] mt-0.5">다낭 핫플레이스 입점 영업 장부</p>
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-4 gap-2">
           <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
             <p className="text-xs text-[#64748B]">전체 업소</p>
             <p className="text-xl font-bold text-[#0F172A] dark:text-white" data-testid="text-total-leads">{totalLeads}</p>
@@ -214,6 +228,10 @@ export default function AdminSalesLeads() {
           <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
             <p className="text-xs text-[#64748B]">방문 업소</p>
             <p className="text-xl font-bold text-emerald-600" data-testid="text-visited">{visitedLeads}</p>
+          </div>
+          <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
+            <p className="text-xs text-[#64748B]">진행중</p>
+            <p className="text-xl font-bold text-blue-600" data-testid="text-in-progress">{inProgress}</p>
           </div>
           <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
             <p className="text-xs text-[#64748B]">계약완료</p>
@@ -349,7 +367,7 @@ export default function AdminSalesLeads() {
                             <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">업소명</th>
                             <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">대표메뉴/서비스</th>
                             <th className="px-3 py-2 text-center font-medium text-[#64748B] whitespace-nowrap">방문</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">관심도</th>
+                            <th className="px-3 py-2 text-center font-medium text-[#64748B] whitespace-nowrap">상태</th>
                             <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">담당자</th>
                             <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">연락처</th>
                             <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">마지막방문</th>
@@ -377,12 +395,11 @@ export default function AdminSalesLeads() {
                                   {getVisitLabel(lead.visitCount || 0)}
                                 </button>
                               </td>
-                              <td className="px-3 py-2 hidden sm:table-cell">
-                                {lead.interestLevel && (
-                                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${getInterestColor(lead.interestLevel)}`}>
-                                    {lead.interestLevel}
-                                  </span>
-                                )}
+                              <td className="px-3 py-2 text-center">
+                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium ${getStatusColor(lead.status)}`}>
+                                  {getStatusIcon(lead.status)}
+                                  {lead.status}
+                                </span>
                               </td>
                               <td className="px-3 py-2 text-[#64748B] whitespace-nowrap hidden sm:table-cell">{lead.contactPerson || "-"}</td>
                               <td className="px-3 py-2 text-[#64748B] whitespace-nowrap hidden sm:table-cell">{lead.contactPhone || "-"}</td>

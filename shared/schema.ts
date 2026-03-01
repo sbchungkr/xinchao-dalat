@@ -1264,7 +1264,7 @@ export type InsertUserItinerary = z.infer<typeof insertUserItinerarySchema>;
 export type UserItinerary = typeof userItineraries.$inferSelect;
 
 // Sales Leads Table (영업 관리)
-export const salesLeadStatuses = ["미접촉", "상담중", "긍정적", "보류", "거절", "계약완료"] as const;
+export const salesLeadStatuses = ["미방문", "상담중", "긍정적", "보류", "거절", "계약완료"] as const;
 export type SalesLeadStatus = typeof salesLeadStatuses[number];
 
 export const salesLeadInterestLevels = ["상", "중", "하"] as const;
@@ -1289,7 +1289,7 @@ export const salesLeads = pgTable("sales_leads", {
   consultationNotes: text("consultation_notes").default(""),
   proposedPlan: text("proposed_plan").default(""),
   proposedAmount: text("proposed_amount").default(""),
-  status: text("status").default("미접촉").notNull(),
+  status: text("status").default("미방문").notNull(),
   interestLevel: text("interest_level").default(""),
   rejectionReason: text("rejection_reason").default(""),
   followUpAction: text("follow_up_action").default(""),
