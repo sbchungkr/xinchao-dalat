@@ -152,6 +152,7 @@ export default function AdminSalesLeads() {
     acc[lead.category].push(lead);
     return acc;
   }, {});
+  Object.values(groupedLeads).forEach(list => list.sort((a, b) => a.businessName.localeCompare(b.businessName, 'ko')));
 
   const totalLeads = stats?.total || 0;
   const contracted = stats?.byStatus?.find(s => s.status === "계약완료")?.count || 0;
