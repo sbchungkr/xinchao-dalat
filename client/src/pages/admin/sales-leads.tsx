@@ -210,7 +210,7 @@ export default function AdminSalesLeads() {
   const totalLeads = stats?.total || 0;
   const visitedLeads = stats?.visited || 0;
   const contracted = stats?.byStatus?.find(s => s.status === "계약완료")?.count || 0;
-  const inProgress = stats?.byStatus?.find(s => s.status === "상담중")?.count || 0;
+  const inProgress = (stats?.byStatus?.find(s => s.status === "상담중")?.count || 0) + (stats?.byStatus?.find(s => s.status === "긍정적")?.count || 0);
 
   return (
     <AdminLayout>
@@ -239,8 +239,8 @@ export default function AdminSalesLeads() {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-2">
-          <div className="relative flex-1">
+        <div className="flex gap-2">
+          <div className="relative flex-1 min-w-0">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
             <Input
               placeholder="업소명 검색..."
@@ -254,7 +254,7 @@ export default function AdminSalesLeads() {
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="h-9 px-3 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-sm text-[#0F172A] dark:text-white"
+            className="h-9 px-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-xs text-[#0F172A] dark:text-white shrink-0"
             data-testid="select-status-filter"
           >
             <option value="all">전체 상태</option>
@@ -265,7 +265,7 @@ export default function AdminSalesLeads() {
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="relative flex-1">
+          <div className="relative w-[140px] shrink-0">
             <CalendarSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
             <Input
               type="date"
@@ -285,9 +285,8 @@ export default function AdminSalesLeads() {
             </button>
           )}
           <Button
-            size="sm"
             onClick={() => setShowAddForm(true)}
-            className="bg-[#5B7AA2] hover:bg-[#4A6A92] text-white h-9 whitespace-nowrap"
+            className="bg-[#5B7AA2] hover:bg-[#4A6A92] text-white h-9 px-5 text-sm font-semibold whitespace-nowrap flex-1"
             data-testid="button-add-lead"
           >
             <Plus className="w-4 h-4 mr-1" />
@@ -364,14 +363,14 @@ export default function AdminSalesLeads() {
                       <table className="w-full text-xs">
                         <thead>
                           <tr className="bg-[#F8FAFC] dark:bg-[#0F172A]">
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">업소명</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">대표메뉴/서비스</th>
-                            <th className="px-3 py-2 text-center font-medium text-[#64748B] whitespace-nowrap">방문</th>
-                            <th className="px-3 py-2 text-center font-medium text-[#64748B] whitespace-nowrap">상태</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">담당자</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">연락처</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">마지막방문</th>
-                            <th className="px-3 py-2 text-center font-medium text-[#64748B] whitespace-nowrap">관리</th>
+                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">업소명</th>
+                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">대표메뉴/서비스</th>
+                            <th className="px-1 py-2 text-center font-medium text-[#64748B] whitespace-nowrap w-[70px]">방문</th>
+                            <th className="px-1 py-2 text-center font-medium text-[#64748B] whitespace-nowrap w-[64px]">상태</th>
+                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">담당자</th>
+                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">연락처</th>
+                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">마지막방문</th>
+                            <th className="px-1 py-2 text-center font-medium text-[#64748B] whitespace-nowrap w-[48px]">관리</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -381,30 +380,30 @@ export default function AdminSalesLeads() {
                               className="border-t border-[#F1F5F9] dark:border-[#334155] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/50 transition-colors"
                               data-testid={`row-lead-${lead.id}`}
                             >
-                              <td className="px-3 py-2 font-medium text-[#0F172A] dark:text-white whitespace-nowrap max-w-[150px] truncate">
+                              <td className="px-2 py-2 font-medium text-[#0F172A] dark:text-white whitespace-nowrap max-w-[120px] truncate">
                                 {lead.businessName}
                               </td>
-                              <td className="px-3 py-2 text-[#64748B] max-w-[180px] truncate hidden sm:table-cell">{lead.description}</td>
-                              <td className="px-3 py-2 text-center">
+                              <td className="px-2 py-2 text-[#64748B] max-w-[180px] truncate hidden sm:table-cell">{lead.description}</td>
+                              <td className="px-1 py-2 text-center">
                                 <button
                                   onClick={() => handleVisitToggle(lead)}
-                                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold border transition-all active:scale-95 ${getVisitStyle(lead.visitCount || 0)}`}
+                                  className={`inline-flex items-center gap-0.5 px-2 py-1 rounded-full text-[10px] font-semibold border transition-all active:scale-95 whitespace-nowrap ${getVisitStyle(lead.visitCount || 0)}`}
                                   data-testid={`button-visit-toggle-${lead.id}`}
                                 >
                                   <Footprints className="w-3 h-3" />
                                   {getVisitLabel(lead.visitCount || 0)}
                                 </button>
                               </td>
-                              <td className="px-3 py-2 text-center">
-                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium ${getStatusColor(lead.status)}`}>
+                              <td className="px-1 py-2 text-center">
+                                <span className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-medium whitespace-nowrap ${getStatusColor(lead.status)}`}>
                                   {getStatusIcon(lead.status)}
                                   {lead.status}
                                 </span>
                               </td>
-                              <td className="px-3 py-2 text-[#64748B] whitespace-nowrap hidden sm:table-cell">{lead.contactPerson || "-"}</td>
-                              <td className="px-3 py-2 text-[#64748B] whitespace-nowrap hidden sm:table-cell">{lead.contactPhone || "-"}</td>
-                              <td className="px-3 py-2 text-[#64748B] whitespace-nowrap hidden sm:table-cell">{lead.lastVisitDate || "-"}</td>
-                              <td className="px-3 py-2">
+                              <td className="px-2 py-2 text-[#64748B] whitespace-nowrap hidden sm:table-cell">{lead.contactPerson || "-"}</td>
+                              <td className="px-2 py-2 text-[#64748B] whitespace-nowrap hidden sm:table-cell">{lead.contactPhone || "-"}</td>
+                              <td className="px-2 py-2 text-[#64748B] whitespace-nowrap hidden sm:table-cell">{lead.lastVisitDate || "-"}</td>
+                              <td className="px-1 py-2">
                                 <div className="flex items-center justify-center gap-1">
                                   <button
                                     onClick={() => setEditingLead(lead)}
