@@ -286,7 +286,7 @@ export default function AdminSalesLeads() {
           )}
           <Button
             onClick={() => setShowAddForm(true)}
-            className="bg-[#5B7AA2] hover:bg-[#4A6A92] text-white h-9 px-5 text-sm font-semibold whitespace-nowrap flex-1"
+            className="bg-[#5B7AA2] hover:bg-[#4A6A92] text-white h-9 px-3 text-sm font-semibold whitespace-nowrap w-[140px] shrink-0"
             data-testid="button-add-lead"
           >
             <Plus className="w-4 h-4 mr-1" />
