@@ -9,8 +9,6 @@ import { useToast } from "@/hooks/use-toast";
 import {
   Search,
   Plus,
-  ChevronDown,
-  ChevronRight,
   Edit,
   Trash2,
   Phone,
@@ -76,7 +74,6 @@ export default function AdminSalesLeads() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [searchTerm, setSearchTerm] = useState("");
-  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
   const [editingLead, setEditingLead] = useState<SalesLead | null>(null);
   const [showAddForm, setShowAddForm] = useState(false);
   const [newLead, setNewLead] = useState<Partial<SalesLead>>({ category: "", businessName: "", description: "" });
@@ -149,15 +146,6 @@ export default function AdminSalesLeads() {
       toast({ title: "오류", description: "삭제에 실패했습니다.", variant: "destructive" });
     },
   });
-
-  const toggleCategory = (cat: string) => {
-    setExpandedCategories(prev => {
-      const next = new Set(prev);
-      if (next.has(cat)) next.delete(cat);
-      else next.add(cat);
-      return next;
-    });
-  };
 
   const groupedLeads = leads.reduce<Record<string, SalesLead[]>>((acc, lead) => {
     if (!acc[lead.category]) acc[lead.category] = [];
@@ -269,17 +257,8 @@ export default function AdminSalesLeads() {
           <div className="space-y-2">
             {Object.entries(groupedLeads).map(([category, categoryLeads]) => (
               <div key={category} className="bg-white dark:bg-[#1E293B] rounded-lg border border-[#E2E8F0] dark:border-[#334155] overflow-hidden">
-                <button
-                  onClick={() => toggleCategory(category)}
-                  className="w-full flex items-center justify-between px-4 py-3 hover:bg-[#F8FAFC] dark:hover:bg-[#334155] transition-colors"
-                  data-testid={`button-toggle-${category}`}
-                >
+                <div className="flex items-center justify-between px-4 py-3 bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#334155]">
                   <div className="flex items-center gap-2">
-                    {expandedCategories.has(category) ? (
-                      <ChevronDown className="w-4 h-4 text-[#64748B]" />
-                    ) : (
-                      <ChevronRight className="w-4 h-4 text-[#64748B]" />
-                    )}
                     <Building2 className="w-4 h-4 text-[#5B7AA2]" />
                     <span className="font-semibold text-sm text-[#0F172A] dark:text-white">{category}</span>
                     <Badge variant="secondary" className="text-[10px] h-5">{categoryLeads.length}개</Badge>
@@ -295,10 +274,9 @@ export default function AdminSalesLeads() {
                       ));
                     })()}
                   </div>
-                </button>
+                </div>
 
-                {expandedCategories.has(category) && (
-                  <div className="border-t border-[#E2E8F0] dark:border-[#334155]">
+                <div>
                     <div className="overflow-x-auto">
                       <table className="w-full text-xs">
                         <thead>
@@ -369,8 +347,7 @@ export default function AdminSalesLeads() {
                         </tbody>
                       </table>
                     </div>
-                  </div>
-                )}
+                </div>
               </div>
             ))}
 
