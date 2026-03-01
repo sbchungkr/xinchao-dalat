@@ -321,6 +321,19 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         />
       )}
       <main className="flex-1 min-h-screen overflow-auto pt-14 lg:pt-0">
+        {emergencyData && emergencyData.count > 0 && (
+          <Link href="/admin/inquiries">
+            <div
+              className="flex items-center justify-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700 transition-colors cursor-pointer"
+              data-testid="banner-emergency-pending"
+            >
+              <AlertTriangle className="w-4 h-4 text-white animate-pulse flex-shrink-0" />
+              <span className="text-white text-sm font-bold">
+                🚨 긴급공지 요청 {emergencyData.count}건 미처리 - 문의 관리에서 확인하세요
+              </span>
+            </div>
+          </Link>
+        )}
         <div className="p-4 lg:p-8 px-2 lg:px-6 py-2">
           {children}
         </div>
