@@ -1489,7 +1489,8 @@ export default function Places() {
       // Get fallback image based on category and business origin
       const categoryId = b.categoryId || "";
       const fallbackImage = getCategoryFallbackImage(categoryId, b.businessOrigin);
-      const mainImage = b.mainImage || fallbackImage;
+      const validMainImage = (b.mainImage && !b.mainImage.startsWith('/category-images/')) ? b.mainImage : null;
+      const mainImage = validMainImage || fallbackImage;
       
       return {
         id: b.id,
@@ -1506,7 +1507,7 @@ export default function Places() {
         hours: hoursStr || undefined,
         menu: menuItems.length > 0 ? menuItems : undefined,
         kakaoUrl: b.kakaoUrl || undefined,
-        mainImage: b.mainImage || undefined,
+        mainImage: validMainImage || undefined,
         images: [mainImage],
         galleryImages: galleryArr.length > 0 ? galleryArr : undefined,
         services: servicesArr.length > 0 ? servicesArr : undefined,
@@ -1615,7 +1616,8 @@ export default function Places() {
           
           const categoryId = business.categoryId || "";
           const fallbackImage = getCategoryFallbackImage(categoryId, business.businessOrigin);
-          const mainImage = business.mainImage || fallbackImage;
+          const validMainImage = (business.mainImage && !business.mainImage.startsWith('/category-images/')) ? business.mainImage : null;
+          const mainImage = validMainImage || fallbackImage;
           
           const place: Place = {
             id: business.id,
@@ -1632,7 +1634,7 @@ export default function Places() {
             hours: hoursStr || undefined,
             menu: menuItems.length > 0 ? menuItems : undefined,
             kakaoUrl: business.kakaoUrl || undefined,
-            mainImage: business.mainImage || undefined,
+            mainImage: validMainImage || undefined,
             images: [mainImage],
             galleryImages: galleryArr.length > 0 ? galleryArr : undefined,
             services: servicesArr.length > 0 ? servicesArr : undefined,
@@ -2045,16 +2047,18 @@ export default function Places() {
                     >
                       <div className="flex gap-3">
                         <div className="relative flex-shrink-0">
-                          {business.mainImage ? (
+                          {(business.mainImage && !business.mainImage.startsWith('/category-images/')) ? (
                             <OptimizedImage
                               src={business.mainImage}
                               alt={business.name}
                               className="w-20 h-20 rounded-lg object-cover"
                             />
                           ) : (
-                            <div className="w-20 h-20 rounded-lg bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-                              <Building2 className="w-8 h-8 text-gray-400" />
-                            </div>
+                            <img
+                              src={getCategoryFallbackImage(business.categoryId || '', business.businessOrigin)}
+                              alt={business.name}
+                              className="w-20 h-20 rounded-lg object-cover"
+                            />
                           )}
                           <img 
                             src={business.businessOrigin === "korean" ? FLAG_KOREAN : FLAG_VIETNAM}
@@ -2113,16 +2117,18 @@ export default function Places() {
                           >
                             <div className="flex gap-3">
                               <div className="relative flex-shrink-0">
-                                {business.mainImage ? (
+                                {(business.mainImage && !business.mainImage.startsWith('/category-images/')) ? (
                                   <OptimizedImage
                                     src={business.mainImage}
                                     alt={business.name}
                                     className="w-20 h-20 rounded-lg object-cover"
                                   />
                                 ) : (
-                                  <div className="w-20 h-20 rounded-lg bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-                                    <Building2 className="w-8 h-8 text-gray-400" />
-                                  </div>
+                                  <img
+                                    src={getCategoryFallbackImage(business.categoryId || '', business.businessOrigin)}
+                                    alt={business.name}
+                                    className="w-20 h-20 rounded-lg object-cover"
+                                  />
                                 )}
                                 <img 
                                   src={business.businessOrigin === "korean" ? FLAG_KOREAN : FLAG_VIETNAM}
