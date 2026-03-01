@@ -165,6 +165,18 @@ export default function AdminSalesLeads() {
     return acc;
   }, {});
 
+  const allCategoryKeys = Object.keys(groupedLeads);
+  const allExpanded = allCategoryKeys.length > 0 && allCategoryKeys.every(k => expandedCategories.has(k));
+
+  const handleCategoryFilter = (cat: string) => {
+    setSelectedCategory(cat);
+    if (cat === "all") {
+      setExpandedCategories(new Set());
+    } else {
+      setExpandedCategories(new Set([cat]));
+    }
+  };
+
   const totalLeads = stats?.total || 0;
   const contracted = stats?.byStatus?.find(s => s.status === "계약완료")?.count || 0;
   const inProgress = stats?.byStatus?.find(s => s.status === "상담중")?.count || 0;
@@ -235,7 +247,7 @@ export default function AdminSalesLeads() {
 
         <div className="flex flex-wrap gap-1.5">
           <button
-            onClick={() => setSelectedCategory("all")}
+            onClick={() => handleCategoryFilter("all")}
             className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
               selectedCategory === "all"
                 ? "bg-[#5B7AA2] text-white"
@@ -248,7 +260,7 @@ export default function AdminSalesLeads() {
           {categories.map(cat => (
             <button
               key={cat.category}
-              onClick={() => setSelectedCategory(cat.category)}
+              onClick={() => handleCategoryFilter(cat.category)}
               className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                 selectedCategory === cat.category
                   ? "bg-[#5B7AA2] text-white"
