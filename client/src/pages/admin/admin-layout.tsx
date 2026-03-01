@@ -15,7 +15,8 @@ import {
   Shield,
   ArrowLeft,
   Megaphone,
-  Bell
+  Bell,
+  Briefcase
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import logoIcon from "@assets/씬짜오다낭_-_복사본_1768832642456.jpg";
@@ -33,6 +34,7 @@ const menuItems = [
   { path: "/admin/announcements", icon: Megaphone, label: "공지/알림 관리", subtitle: "공지사항 및 알림 전송" },
   { path: "/admin/premium-content", icon: FolderOpen, label: "게시판정보 관리", subtitle: "커뮤니티 게시판 관리" },
   { path: "/admin/payments", icon: CreditCard, label: "결제/구독", subtitle: "결제 및 구독 관리" },
+  { path: "/admin/sales-leads", icon: Briefcase, label: "영업 관리", subtitle: "입점 영업 장부 관리" },
   { path: "/admin/analytics", icon: BarChart3, label: "분석 리포트", subtitle: "데이터 분석 및 리포트" },
 ];
 

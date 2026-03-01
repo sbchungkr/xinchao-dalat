@@ -1263,5 +1263,59 @@ export const insertUserItinerarySchema = createInsertSchema(userItineraries).omi
 export type InsertUserItinerary = z.infer<typeof insertUserItinerarySchema>;
 export type UserItinerary = typeof userItineraries.$inferSelect;
 
+// Sales Leads Table (영업 관리)
+export const salesLeadStatuses = ["미접촉", "상담중", "긍정적", "보류", "거절", "계약완료"] as const;
+export type SalesLeadStatus = typeof salesLeadStatuses[number];
+
+export const salesLeadInterestLevels = ["상", "중", "하"] as const;
+export type SalesLeadInterestLevel = typeof salesLeadInterestLevels[number];
+
+export const salesLeads = pgTable("sales_leads", {
+  id: serial("id").primaryKey(),
+  category: text("category").notNull(),
+  businessName: text("business_name").notNull(),
+  description: text("description").default(""),
+  address: text("address").default(""),
+  area: text("area").default(""),
+  contactPhone: text("contact_phone").default(""),
+  contactKakao: text("contact_kakao").default(""),
+  contactZalo: text("contact_zalo").default(""),
+  contactPerson: text("contact_person").default(""),
+  contactPosition: text("contact_position").default(""),
+  isKoreanOwned: boolean("is_korean_owned").default(false),
+  visitCount: integer("visit_count").default(0),
+  lastVisitDate: text("last_visit_date"),
+  salesMethod: text("sales_method").default(""),
+  consultationNotes: text("consultation_notes").default(""),
+  proposedPlan: text("proposed_plan").default(""),
+  proposedAmount: text("proposed_amount").default(""),
+  status: text("status").default("미접촉").notNull(),
+  interestLevel: text("interest_level").default(""),
+  rejectionReason: text("rejection_reason").default(""),
+  followUpAction: text("follow_up_action").default(""),
+  nextContactDate: text("next_contact_date"),
+  contractDate: text("contract_date"),
+  contractPlan: text("contract_plan").default(""),
+  contractAmount: text("contract_amount").default(""),
+  paymentStatus: text("payment_status").default(""),
+  isRegistered: boolean("is_registered").default(false),
+  memo: text("memo").default(""),
+  priority: text("priority").default(""),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  categoryIdx: index("sales_leads_category_idx").on(table.category),
+  statusIdx: index("sales_leads_status_idx").on(table.status),
+}));
+
+export const insertSalesLeadSchema = createInsertSchema(salesLeads).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertSalesLead = z.infer<typeof insertSalesLeadSchema>;
+export type SalesLead = typeof salesLeads.$inferSelect;
+
 // Re-export chat models for OpenAI integration
 export * from "./models/chat";

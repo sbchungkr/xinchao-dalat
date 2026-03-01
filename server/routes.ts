@@ -5,8 +5,8 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo, userChecklist, type InsertUserChecklist, updateUserChecklistSchema, userItineraries, type InsertUserItinerary } from "@shared/schema";
-import { eq, asc, desc, ne, and, or, isNull, sql, like, ilike, inArray } from "drizzle-orm";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo, userChecklist, type InsertUserChecklist, updateUserChecklistSchema, userItineraries, type InsertUserItinerary, salesLeads, type InsertSalesLead } from "@shared/schema";
+import { eq, asc, desc, ne, and, or, isNull, sql, like, ilike, inArray, gte, lte } from "drizzle-orm";
 import { 
   authMiddleware, 
   requireAuth, 
@@ -8040,6 +8040,131 @@ ${relationContext}
     } catch (error) {
       console.error("Places data error:", error);
       res.status(500).json({ error: "Failed to load places data" });
+    }
+  });
+
+  // ==========================================
+  // Sales Leads (영업 관리) API Routes
+  // ==========================================
+
+  app.get("/api/admin/sales-leads", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || (req.user.role !== "admin" && req.user.role !== "subadmin")) {
+        return res.status(403).json({ error: "관리자 권한이 필요합니다." });
+      }
+      const { category, status, search } = req.query;
+      const conditions: any[] = [];
+      if (category && category !== "all") {
+        conditions.push(eq(salesLeads.category, String(category)));
+      }
+      if (status && status !== "all") {
+        conditions.push(eq(salesLeads.status, String(status)));
+      }
+      if (search) {
+        conditions.push(ilike(salesLeads.businessName, `%${String(search)}%`));
+      }
+      const where = conditions.length > 0 ? and(...conditions) : undefined;
+      const leads = await db.select().from(salesLeads).where(where).orderBy(asc(salesLeads.category), asc(salesLeads.id));
+      res.json(leads);
+    } catch (error) {
+      console.error("Sales leads fetch error:", error);
+      res.status(500).json({ error: "영업 목록을 불러올 수 없습니다." });
+    }
+  });
+
+  app.get("/api/admin/sales-leads/categories", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || (req.user.role !== "admin" && req.user.role !== "subadmin")) {
+        return res.status(403).json({ error: "관리자 권한이 필요합니다." });
+      }
+      const result = await db.select({
+        category: salesLeads.category,
+        count: sql<number>`count(*)::int`,
+      }).from(salesLeads).groupBy(salesLeads.category).orderBy(asc(salesLeads.category));
+      res.json(result);
+    } catch (error) {
+      console.error("Sales leads categories error:", error);
+      res.status(500).json({ error: "카테고리 목록을 불러올 수 없습니다." });
+    }
+  });
+
+  app.get("/api/admin/sales-leads/stats", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || (req.user.role !== "admin" && req.user.role !== "subadmin")) {
+        return res.status(403).json({ error: "관리자 권한이 필요합니다." });
+      }
+      const [total] = await db.select({ count: sql<number>`count(*)::int` }).from(salesLeads);
+      const statusCounts = await db.select({
+        status: salesLeads.status,
+        count: sql<number>`count(*)::int`,
+      }).from(salesLeads).groupBy(salesLeads.status);
+      res.json({
+        total: total.count,
+        byStatus: statusCounts,
+      });
+    } catch (error) {
+      console.error("Sales leads stats error:", error);
+      res.status(500).json({ error: "통계를 불러올 수 없습니다." });
+    }
+  });
+
+  app.get("/api/admin/sales-leads/:id", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || (req.user.role !== "admin" && req.user.role !== "subadmin")) {
+        return res.status(403).json({ error: "관리자 권한이 필요합니다." });
+      }
+      const id = parseInt(req.params.id);
+      const [lead] = await db.select().from(salesLeads).where(eq(salesLeads.id, id));
+      if (!lead) return res.status(404).json({ error: "업소를 찾을 수 없습니다." });
+      res.json(lead);
+    } catch (error) {
+      console.error("Sales lead fetch error:", error);
+      res.status(500).json({ error: "업소 정보를 불러올 수 없습니다." });
+    }
+  });
+
+  app.post("/api/admin/sales-leads", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || (req.user.role !== "admin" && req.user.role !== "subadmin")) {
+        return res.status(403).json({ error: "관리자 권한이 필요합니다." });
+      }
+      const [lead] = await db.insert(salesLeads).values(req.body).returning();
+      res.json(lead);
+    } catch (error) {
+      console.error("Sales lead create error:", error);
+      res.status(500).json({ error: "업소 등록에 실패했습니다." });
+    }
+  });
+
+  app.patch("/api/admin/sales-leads/:id", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || (req.user.role !== "admin" && req.user.role !== "subadmin")) {
+        return res.status(403).json({ error: "관리자 권한이 필요합니다." });
+      }
+      const id = parseInt(req.params.id);
+      const [lead] = await db.update(salesLeads)
+        .set({ ...req.body, updatedAt: new Date() })
+        .where(eq(salesLeads.id, id))
+        .returning();
+      if (!lead) return res.status(404).json({ error: "업소를 찾을 수 없습니다." });
+      res.json(lead);
+    } catch (error) {
+      console.error("Sales lead update error:", error);
+      res.status(500).json({ error: "업소 수정에 실패했습니다." });
+    }
+  });
+
+  app.delete("/api/admin/sales-leads/:id", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || (req.user.role !== "admin" && req.user.role !== "subadmin")) {
+        return res.status(403).json({ error: "관리자 권한이 필요합니다." });
+      }
+      const id = parseInt(req.params.id);
+      await db.delete(salesLeads).where(eq(salesLeads.id, id));
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Sales lead delete error:", error);
+      res.status(500).json({ error: "업소 삭제에 실패했습니다." });
     }
   });
 
