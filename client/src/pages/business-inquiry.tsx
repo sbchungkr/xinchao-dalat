@@ -42,11 +42,17 @@ const BUSINESS_TITLE_OPTIONS = [
   { value: "샵 관리 프로그램(앱) 제작문의", label: "샵 관리 프로그램(앱) 제작문의" },
 ];
 
+const EMERGENCY_NOTICE_TITLE_OPTIONS = [
+  { value: "아이/노인 실종", label: "아이/노인 실종" },
+  { value: "여권분실", label: "여권분실" },
+];
+
 
 const INQUIRY_CATEGORIES = [
   { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "입점문의, 광고, 협업, 샵관리 프로그램제작문의" },
   { id: "suggestion", title: "제안", icon: Lightbulb, description: "서비스 개선 아이디어 및 제안" },
   { id: "report", title: "제보", icon: AlertCircle, description: "정보 오류 신고 및 새로운 정보 제보" },
+  { id: "emergency_notice", title: "긴급공지 요청", icon: AlertCircle, description: "아이/노인 실종, 여권분실 등 긴급 전체공지 요청" },
 ];
 
 interface InquiryThread {
@@ -272,6 +278,25 @@ export default function BusinessInquiryPage() {
                       ))}
                     </SelectContent>
                   </Select>
+                ) : selectedCategory === "emergency_notice" ? (
+                  <Select
+                    value={formData.title}
+                    onValueChange={(value) => setFormData({ ...formData, title: value })}
+                  >
+                    <SelectTrigger 
+                      className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                      data-testid="select-emergency-title"
+                    >
+                      <SelectValue placeholder="긴급공지 유형을 선택하세요" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white dark:bg-[#2A2C2E]">
+                      {EMERGENCY_NOTICE_TITLE_OPTIONS.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 ) : (
                   <Input
                     value={formData.title}
@@ -290,7 +315,9 @@ export default function BusinessInquiryPage() {
                 <Textarea
                   value={formData.content}
                   onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                  placeholder="문의 내용을 자세히 입력해주세요"
+                  placeholder={selectedCategory === "emergency_notice" 
+                    ? "실종/분실 상황을 자세히 작성해주세요\n(인상착의, 장소, 시간, 연락처 등)" 
+                    : "문의 내용을 자세히 입력해주세요"}
                   className="bg-[#F8F9FA] dark:bg-[#353739] border-none min-h-[150px]"
                   data-testid="input-content"
                 />
