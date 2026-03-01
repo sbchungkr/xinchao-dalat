@@ -239,59 +239,60 @@ export default function AdminSalesLeads() {
           </div>
         </div>
 
-        <div className="flex gap-2">
-          <div className="relative flex-1 min-w-0">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
-            <Input
-              placeholder="업소명 검색..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-9 h-9 text-sm"
-              autoComplete="off"
-              data-testid="input-search"
-            />
-          </div>
-          <select
-            value={selectedStatus}
-            onChange={(e) => setSelectedStatus(e.target.value)}
-            className="h-9 px-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-xs text-[#0F172A] dark:text-white shrink-0"
-            data-testid="select-status-filter"
-          >
-            <option value="all">전체 상태</option>
-            {STATUS_OPTIONS.map(s => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <div className="relative w-[180px] shrink-0">
-            <CalendarSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
-            <Input
-              type="date"
-              value={visitDateFilter}
-              onChange={(e) => setVisitDateFilter(e.target.value)}
-              className="pl-9 h-9 text-sm"
-              data-testid="input-visit-date"
-            />
-          </div>
-          {visitDateFilter && (
-            <button
-              onClick={() => setVisitDateFilter("")}
-              className="h-9 px-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-xs text-[#64748B] hover:bg-[#F1F5F9] dark:hover:bg-[#334155] transition-colors whitespace-nowrap"
-              data-testid="button-clear-date"
+        <div className="flex flex-col sm:flex-row gap-2">
+          <div className="flex gap-2 flex-1 min-w-0">
+            <div className="relative flex-1 min-w-0">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
+              <Input
+                placeholder="업소명 검색..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-9 h-9 text-sm"
+                autoComplete="off"
+                data-testid="input-search"
+              />
+            </div>
+            <select
+              value={selectedStatus}
+              onChange={(e) => setSelectedStatus(e.target.value)}
+              className="h-9 px-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-xs text-[#0F172A] dark:text-white shrink-0"
+              data-testid="select-status-filter"
             >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          )}
-          <Button
-            onClick={() => setShowAddForm(true)}
-            className="bg-[#5B7AA2] hover:bg-[#4A6A92] text-white h-9 px-3 text-sm font-semibold whitespace-nowrap w-[140px] shrink-0"
-            data-testid="button-add-lead"
-          >
-            <Plus className="w-4 h-4 mr-1" />
-            업소 추가
-          </Button>
+              <option value="all">전체 상태</option>
+              {STATUS_OPTIONS.map(s => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="relative w-[180px] shrink-0">
+              <CalendarSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
+              <Input
+                type="date"
+                value={visitDateFilter}
+                onChange={(e) => setVisitDateFilter(e.target.value)}
+                className="pl-9 h-9 text-sm"
+                data-testid="input-visit-date"
+              />
+            </div>
+            {visitDateFilter && (
+              <button
+                onClick={() => setVisitDateFilter("")}
+                className="h-9 px-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-xs text-[#64748B] hover:bg-[#F1F5F9] dark:hover:bg-[#334155] transition-colors whitespace-nowrap"
+                data-testid="button-clear-date"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+            <Button
+              onClick={() => setShowAddForm(true)}
+              className="bg-[#5B7AA2] hover:bg-[#4A6A92] text-white h-9 px-3 text-sm font-semibold whitespace-nowrap w-[140px] shrink-0"
+              data-testid="button-add-lead"
+            >
+              <Plus className="w-4 h-4 mr-1" />
+              업소 추가
+            </Button>
+          </div>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
