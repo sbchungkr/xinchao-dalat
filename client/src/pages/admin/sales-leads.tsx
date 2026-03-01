@@ -74,6 +74,7 @@ export default function AdminSalesLeads() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [searchTerm, setSearchTerm] = useState("");
+  const [visitDateFilter, setVisitDateFilter] = useState("");
   const [editingLead, setEditingLead] = useState<SalesLead | null>(null);
   const [showAddForm, setShowAddForm] = useState(false);
   const [newLead, setNewLead] = useState<Partial<SalesLead>>({ category: "", businessName: "", description: "" });
@@ -87,12 +88,13 @@ export default function AdminSalesLeads() {
   });
 
   const { data: leads = [], isLoading } = useQuery<SalesLead[]>({
-    queryKey: ["/api/admin/sales-leads", selectedCategory, selectedStatus, searchTerm],
+    queryKey: ["/api/admin/sales-leads", selectedCategory, selectedStatus, searchTerm, visitDateFilter],
     queryFn: async () => {
       const params = new URLSearchParams();
       if (selectedCategory !== "all") params.set("category", selectedCategory);
       if (selectedStatus !== "all") params.set("status", selectedStatus);
       if (searchTerm) params.set("search", searchTerm);
+      if (visitDateFilter) params.set("visitDate", visitDateFilter);
       const res = await fetch(`/api/admin/sales-leads?${params}`, { credentials: "include" });
       if (!res.ok) throw new Error("Failed to fetch");
       return res.json();
@@ -220,6 +222,25 @@ export default function AdminSalesLeads() {
               <option key={s} value={s}>{s}</option>
             ))}
           </select>
+          <div className="relative flex items-center gap-1">
+            <Calendar className="w-4 h-4 text-[#94A3B8] absolute left-2 pointer-events-none" />
+            <input
+              type="date"
+              value={visitDateFilter}
+              onChange={(e) => setVisitDateFilter(e.target.value)}
+              className="h-9 pl-8 pr-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-sm text-[#0F172A] dark:text-white"
+              data-testid="input-visit-date-filter"
+            />
+            {visitDateFilter && (
+              <button
+                onClick={() => setVisitDateFilter("")}
+                className="h-9 px-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white text-xs"
+                data-testid="button-clear-visit-date"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
@@ -287,6 +308,7 @@ export default function AdminSalesLeads() {
                             <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">상태</th>
                             <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">관심도</th>
                             <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">방문</th>
+                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">방문일</th>
                             <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">담당자</th>
                             <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">연락처</th>
                             <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">다음연락</th>
@@ -318,6 +340,7 @@ export default function AdminSalesLeads() {
                                 )}
                               </td>
                               <td className="px-3 py-2 text-[#64748B]">{lead.visitCount || 0}회</td>
+                              <td className="px-3 py-2 text-[#64748B] whitespace-nowrap">{lead.lastVisitDate || "-"}</td>
                               <td className="px-3 py-2 text-[#64748B] whitespace-nowrap">{lead.contactPerson || "-"}</td>
                               <td className="px-3 py-2 text-[#64748B] whitespace-nowrap">{lead.contactPhone || "-"}</td>
                               <td className="px-3 py-2 text-[#64748B] whitespace-nowrap">{lead.nextContactDate || "-"}</td>
