@@ -255,7 +255,7 @@ export default function AdminSalesLeads() {
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="h-9 px-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-xs text-[#0F172A] dark:text-white shrink-0"
+              className="h-9 px-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-sm text-[#0F172A] dark:text-white shrink-0"
               data-testid="select-status-filter"
             >
               <option value="all">전체 상태</option>
