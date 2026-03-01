@@ -8147,8 +8147,9 @@ ${relationContext}
         return res.status(403).json({ error: "관리자 권한이 필요합니다." });
       }
       const id = parseInt(req.params.id);
+      const { id: _id, createdAt: _ca, updatedAt: _ua, ...updateData } = req.body;
       const [lead] = await db.update(salesLeads)
-        .set({ ...req.body, updatedAt: new Date() })
+        .set({ ...updateData, updatedAt: new Date() })
         .where(eq(salesLeads.id, id))
         .returning();
       if (!lead) return res.status(404).json({ error: "업소를 찾을 수 없습니다." });
