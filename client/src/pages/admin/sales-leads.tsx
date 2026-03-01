@@ -265,7 +265,7 @@ export default function AdminSalesLeads() {
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="relative w-[140px] shrink-0">
+          <div className="relative w-[180px] shrink-0">
             <CalendarSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
             <Input
               type="date"
