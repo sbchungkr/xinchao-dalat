@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useParams, useLocation } from "wouter";
-import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign, CalendarPlus, X, ChevronDown, ChevronUp, Navigation } from "lucide-react";
+import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign, CalendarPlus, X } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
 import { useSavedItems } from "@/hooks/use-saved-items";
@@ -217,7 +217,6 @@ export default function BusinessDetail({ businessId }: { businessId?: string } =
 
   const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
   const [selectedGalleryImage, setSelectedGalleryImage] = useState<string | null>(null);
-  const [expandedAlertId, setExpandedAlertId] = useState<string | null>(null);
   const [, setLocation] = useLocation();
   
   const businessStatus = useBusinessStatus(business?.businessHours || EMPTY_BUSINESS_HOURS);
@@ -313,37 +312,11 @@ export default function BusinessDetail({ businessId }: { businessId?: string } =
   }
 
   const translatedCategory = CATEGORY_TRANSLATIONS[business.categoryId] || business.categoryId;
-  const subcategoryKey = business.subcategoryId 
-    ? `${business.categoryId}-${business.subcategoryId}` 
-    : null;
-  const translatedSubcategory = subcategoryKey 
-    ? CATEGORY_TRANSLATIONS[subcategoryKey] || CATEGORY_TRANSLATIONS[`vn-${subcategoryKey}`] || null
-    : null;
   const activeAlerts = business.alerts?.filter(a => a.isActive) || [];
-
-  const getAlertTypeBadge = (type: string) => {
-    switch (type) {
-      case "notice": return { label: "공지", bg: "bg-blue-100 dark:bg-blue-900/40", text: "text-blue-600 dark:text-blue-400", cardBg: "bg-blue-50 dark:bg-blue-950/30" };
-      case "discount": return { label: "할인", bg: "bg-green-100 dark:bg-green-900/40", text: "text-green-600 dark:text-green-400", cardBg: "bg-green-50 dark:bg-green-950/30" };
-      case "event": return { label: "이벤트", bg: "bg-orange-100 dark:bg-orange-900/40", text: "text-orange-600 dark:text-orange-400", cardBg: "bg-orange-50 dark:bg-orange-950/30" };
-      case "coupon": return { label: "쿠폰", bg: "bg-purple-100 dark:bg-purple-900/40", text: "text-purple-600 dark:text-purple-400", cardBg: "bg-purple-50 dark:bg-purple-950/30" };
-      default: return { label: "알림", bg: "bg-gray-100 dark:bg-gray-800", text: "text-gray-600 dark:text-gray-400", cardBg: "bg-gray-50 dark:bg-gray-900/30" };
-    }
-  };
-
-  const openGrab = () => {
-    if (business?.latitude && business?.longitude) {
-      trackInteraction("grab_click");
-      window.open(`https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&pickUpLatitude=${business.latitude}&pickUpLongitude=${business.longitude}`, "_blank");
-    } else if (business?.address) {
-      trackInteraction("grab_click");
-      window.open(`https://grab.onelink.me/2695613898`, "_blank");
-    }
-  };
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#121212]">
-      <div className="sticky top-0 z-50 bg-white/95 dark:bg-[#1A1A1A]/95 backdrop-blur-sm shadow-sm">
+      <div className="sticky top-0 z-50 bg-white dark:bg-[#1A1A1A] shadow-sm">
         <div className="flex items-center h-14 px-4">
           <button
             onClick={() => window.history.back()}
@@ -352,7 +325,7 @@ export default function BusinessDetail({ businessId }: { businessId?: string } =
           >
             <ArrowLeft className="w-6 h-6 text-[#1A1A1A] dark:text-white" />
           </button>
-          <span className="flex-1 text-center font-semibold text-[#1A1A1A] dark:text-white truncate px-2">{business.name}</span>
+          <span className="flex-1 text-center font-semibold text-[#1A1A1A] dark:text-white">{business.name}</span>
           <button
             onClick={toggleFavorite}
             className="w-10 h-10 flex items-center justify-center rounded-full hover-elevate"
@@ -367,8 +340,8 @@ export default function BusinessDetail({ businessId }: { businessId?: string } =
         </div>
       </div>
 
-      <div className="pb-40">
-        <div className="relative w-full h-[240px] bg-gray-200 dark:bg-[#2A2A2A]">
+      <div className="pb-20">
+        <div className="relative w-full h-[219px] bg-gray-200 dark:bg-[#2A2A2A]">
           {business.mainImage ? (
             <img
               src={business.mainImage}
@@ -383,149 +356,69 @@ export default function BusinessDetail({ businessId }: { businessId?: string } =
               <span className="text-[#999999]">이미지 없음</span>
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
           
           {businessStatus.status !== 'open' && (
             <div className="absolute inset-0 bg-black/50 flex items-center justify-center" data-testid="status-overlay">
-              <div className="bg-black/70 px-5 py-4 rounded-xl text-center max-w-[80%]">
+              <div className="bg-black/70 px-4 py-3 rounded-xl text-center max-w-[80%]">
                 <Clock className="w-6 h-6 text-white mx-auto mb-2" />
-                <p className="text-white text-base font-medium leading-relaxed whitespace-pre-line" data-testid="status-message">
+                <p className="text-white text-lg font-medium leading-relaxed whitespace-pre-line" data-testid="status-message">
                   {businessStatus.message}
                 </p>
               </div>
             </div>
           )}
+          
+          <div className="absolute bottom-3 left-3 bg-black/60 px-3 py-1 rounded-full">
+            <span className="text-white text-sm font-medium">{translatedCategory}</span>
+          </div>
         </div>
 
-        <div className="px-4 pt-4">
-          <h1 className="text-2xl font-bold text-[#1A1A1A] dark:text-white">{business.name}</h1>
-          {translatedSubcategory && (
-            <p className="text-sm text-[#999999] dark:text-[#888] mt-0.5">{translatedSubcategory}</p>
-          )}
-          <p className="text-[#666666] dark:text-[#AAAAAA] mt-2 mb-4 whitespace-pre-wrap leading-relaxed text-[15px]">{business.description}</p>
-
+        <div className="p-4">
           {activeAlerts.length > 0 && (
-            <div className="mb-4">
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-1.5">
-                <span className="w-1 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                업소알림
-              </h2>
-              <div className="space-y-2">
-                {activeAlerts.map((alert) => {
-                  const badge = getAlertTypeBadge(alert.type);
-                  const isExpanded = expandedAlertId === alert.id;
-                  const hasDetails = (alert as any).details;
-                  return (
-                    <div
-                      key={alert.id}
-                      className={`rounded-xl p-3.5 ${badge.cardBg} border border-[#E0E0E0]/30 dark:border-[#333]/30`}
-                      data-testid={`alert-${alert.id}`}
-                    >
-                      <div 
-                        className="flex items-center justify-between cursor-pointer"
-                        onClick={() => hasDetails && setExpandedAlertId(isExpanded ? null : alert.id)}
-                      >
-                        <div className="flex items-center gap-2 flex-1 min-w-0">
-                          <span className={`px-2 py-0.5 rounded text-[11px] font-semibold shrink-0 ${badge.bg} ${badge.text}`}>
-                            {badge.label}
-                          </span>
-                          <span className="font-semibold text-[#1A1A1A] dark:text-white text-sm truncate">{alert.title}</span>
-                        </div>
-                        {hasDetails && (
-                          isExpanded 
-                            ? <ChevronUp className="w-4 h-4 text-[#999] shrink-0 ml-2" />
-                            : <ChevronDown className="w-4 h-4 text-[#999] shrink-0 ml-2" />
-                        )}
-                      </div>
-                      <p className="text-sm text-[#666666] dark:text-[#AAAAAA] mt-1.5">{alert.message}</p>
-                      {isExpanded && hasDetails && (
-                        <p className="text-sm text-[#555] dark:text-[#BBB] mt-2 pt-2 border-t border-[#E0E0E0]/50 dark:border-[#444]/50 whitespace-pre-wrap">
-                          {(alert as any).details}
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {business.services && business.services.length > 0 && (
-            <div className="mb-4">
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-1.5">
-                <span className="w-1 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                서비스
-              </h2>
-              <div className="flex flex-wrap gap-2">
-                {business.services.map((service, index) => (
-                  <span
-                    key={index}
-                    className="px-3 py-1.5 rounded-full text-sm border border-[#E0E0E0] dark:border-[#444] text-[#333] dark:text-[#CCC] bg-white dark:bg-[#1E1E1E]"
-                    data-testid={`service-tag-${index}`}
-                  >
-                    {service}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {business.menuItems && business.menuItems.length > 0 && (
-            <div className="mb-4">
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-1.5">
-                <span className="w-1 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                {business.menuTitle || "메뉴"}
-              </h2>
-              <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-sm">
-                {business.menuItems.map((item, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center justify-between px-4 py-3 border-b border-[#F0F0F0] dark:border-[#2A2A2A] last:border-b-0"
-                    data-testid={`menu-item-${index}`}
-                  >
-                    <span className="text-[#1A1A1A] dark:text-white text-[15px]">{item.name}</span>
-                    <span className="font-semibold text-[15px] shrink-0 ml-3" style={{ color: primaryColor }}>{item.price}</span>
+            <div className="mb-4 space-y-2">
+              {activeAlerts.map((alert) => (
+                <div
+                  key={alert.id}
+                  className={`rounded-xl p-3 ${
+                    alert.type === "event" ? "bg-[#FFF3E0]" :
+                    alert.type === "discount" ? "bg-[#E8F5E9]" :
+                    "bg-[#E3F2FD]"
+                  }`}
+                  data-testid={`alert-${alert.id}`}
+                >
+                  <div className="flex items-center gap-2">
+                    <Bell className={`w-4 h-4 ${
+                      alert.type === "event" ? "text-[#FF9800]" :
+                      alert.type === "discount" ? "text-[#4CAF50]" :
+                      "text-[#2196F3]"
+                    }`} />
+                    <span className="font-semibold text-[#1A1A1A]">{alert.title}</span>
                   </div>
-                ))}
-              </div>
+                  <p className="text-sm text-[#666666] mt-1 whitespace-pre-wrap">{alert.message}</p>
+                </div>
+              ))}
             </div>
           )}
 
-          <div className="mb-4">
-            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-1.5">
-              <span className="w-1 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+          <h1 className="text-2xl font-bold text-[#1A1A1A] dark:text-white mb-2">{business.name}</h1>
+          <p className="text-[#666666] dark:text-[#AAAAAA] mb-4 whitespace-pre-wrap">{business.description}</p>
+
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
+            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
+              <MapPin className="w-5 h-5" style={{ color: primaryColor }} />
               위치 및 연락처
             </h2>
-            <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 shadow-sm space-y-3">
-              <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-                <span className="text-[#1A1A1A] dark:text-white text-[15px]">{business.address || "주소 정보 없음"}</span>
-              </div>
+            <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <Clock className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
-                {business.businessHours?.weekday ? (
-                  <div>
-                    <p className="text-[#1A1A1A] dark:text-white text-[15px]">평일: {business.businessHours.weekday}</p>
-                    {business.businessHours.weekend && (
-                      <p className="text-[#1A1A1A] dark:text-white text-[15px]">주말: {business.businessHours.weekend}</p>
-                    )}
-                    {business.businessHours.holiday && (
-                      <p className="text-[#1A1A1A] dark:text-white text-[15px]">휴일: {business.businessHours.holiday}</p>
-                    )}
-                    {business.businessHours.breakTime && (
-                      <p className="text-[#1A1A1A] dark:text-white text-[15px]">브레이크: {business.businessHours.breakTime}</p>
-                    )}
-                  </div>
-                ) : (
-                  <span className="text-[#999999]">영업시간 정보 없음</span>
-                )}
+                <MapPin className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
+                <span className="text-[#1A1A1A] dark:text-white">{business.address || "주소 정보 없음"}</span>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
                 {business.phone ? (
                   <button
                     onClick={callPhone}
-                    className="text-[#1A1A1A] dark:text-white underline text-[15px]"
+                    className="text-[#1A1A1A] dark:text-white underline"
                     data-testid="button-call"
                   >
                     {business.phone}
@@ -534,29 +427,101 @@ export default function BusinessDetail({ businessId }: { businessId?: string } =
                   <span className="text-[#999999]">전화번호 정보 없음</span>
                 )}
               </div>
-              {business.website && (
-                <div className="flex items-center gap-3">
-                  <Globe className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
-                  <a
-                    href={business.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-500 underline text-[15px] truncate"
-                    data-testid="link-website"
-                  >
-                    {business.website}
-                  </a>
-                </div>
-              )}
+              <div className="flex items-center gap-3">
+                <Clock className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
+                {business.businessHours?.weekday ? (
+                  <div>
+                    <p className="text-[#1A1A1A] dark:text-white">평일: {business.businessHours.weekday}</p>
+                    {business.businessHours.weekend && (
+                      <p className="text-[#1A1A1A] dark:text-white">주말: {business.businessHours.weekend}</p>
+                    )}
+                    {business.businessHours.holiday && (
+                      <p className="text-[#1A1A1A] dark:text-white">휴일: {business.businessHours.holiday}</p>
+                    )}
+                  </div>
+                ) : (
+                  <span className="text-[#999999]">영업시간 정보 없음</span>
+                )}
+              </div>
+            </div>
+            
+            <div className="flex gap-2 mt-4 pt-4 border-t border-[#E0E0E0] dark:border-[#333]">
+              <button
+                onClick={business.mapUrl ? openMap : undefined}
+                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-semibold ${
+                  business.mapUrl ? 'text-white' : 'text-[#999999] bg-[#E5E5E5] dark:bg-[#333] cursor-not-allowed'
+                }`}
+                style={business.mapUrl ? { backgroundColor: primaryColor } : undefined}
+                disabled={!business.mapUrl}
+                data-testid="button-map"
+              >
+                <MapPin className="w-5 h-5" />
+                지도 보기
+              </button>
+              <button
+                onClick={business.kakaoUrl ? openKakao : undefined}
+                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-semibold ${
+                  business.kakaoUrl ? '' : 'text-[#999999] bg-[#E5E5E5] dark:bg-[#333] cursor-not-allowed'
+                }`}
+                style={business.kakaoUrl ? { backgroundColor: "#FEE500", color: "#1A1A1A" } : undefined}
+                disabled={!business.kakaoUrl}
+                data-testid="button-kakao"
+              >
+                <MessageSquare className="w-5 h-5" />
+                카카오톡
+              </button>
             </div>
           </div>
 
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
+            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
+              <Tag className="w-5 h-5" style={{ color: primaryColor }} />
+              서비스
+            </h2>
+            {business.services && business.services.length > 0 ? (
+              <div className="flex flex-wrap gap-2">
+                {business.services.map((service, index) => (
+                  <span
+                    key={index}
+                    className="px-3 py-1.5 rounded-full text-sm"
+                    style={{ backgroundColor: `${primaryColor}20`, color: primaryColor }}
+                    data-testid={`service-tag-${index}`}
+                  >
+                    {service}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className="text-[#999999] text-sm">서비스 정보 없음</p>
+            )}
+          </div>
+
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
+            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
+              <DollarSign className="w-5 h-5" style={{ color: primaryColor }} />
+              {business.menuTitle || "메뉴"}
+            </h2>
+            {business.menuItems && business.menuItems.length > 0 ? (
+              <div className="space-y-0">
+                {business.menuItems.map((item, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center justify-between py-1.5 border-b border-[#E0E0E0] dark:border-[#333] last:border-b-0"
+                    data-testid={`menu-item-${index}`}
+                  >
+                    <span className="text-[#1A1A1A] dark:text-white">{item.name}</span>
+                    <span className="font-semibold" style={{ color: primaryColor }}>{item.price}</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-[#999999] text-sm">메뉴 정보 없음</p>
+            )}
+          </div>
+
           {business.galleryImages && business.galleryImages.length > 0 && (
-            <div className="mb-4">
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-1.5">
-                <span className="w-1 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                갤러리
-              </h2>
+            <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3">갤러리</h2>
               <div className="grid grid-cols-3 gap-2">
                 {business.galleryImages.map((image, index) => {
                   const getThumbUrl = (url: string) => {
@@ -590,7 +555,7 @@ export default function BusinessDetail({ businessId }: { businessId?: string } =
         </div>
       </div>
 
-      <div className="fixed bottom-16 left-0 right-0 z-40 bg-white dark:bg-[#1A1A1A] border-t border-[#E0E0E0] dark:border-[#333] px-4 py-3 flex gap-2.5">
+      <div className="flex gap-3 mx-4 mt-4 pb-5">
         <button 
           onClick={() => {
             trackInteraction("reservation_click");
@@ -604,31 +569,34 @@ export default function BusinessDetail({ businessId }: { businessId?: string } =
             }
             setIsReservationModalOpen(true);
           }}
-          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity hover:opacity-80 bg-[#1a237e]"
+          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity hover:opacity-80"
+          style={{ backgroundColor: "#1a237e" }}
           data-testid="button-reservation-bottom"
         >
           <CalendarPlus className="w-5 h-5 text-white" />
           <span className="text-sm font-semibold text-white">예약문의</span>
         </button>
 
-        <button
-          onClick={business.mapUrl ? openMap : undefined}
-          className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity ${business.mapUrl ? 'hover:opacity-80' : 'opacity-50 cursor-not-allowed'}`}
-          style={{ backgroundColor: `${primaryColor}15`, border: `1px solid ${primaryColor}40` }}
-          disabled={!business.mapUrl}
-          data-testid="button-map-bottom"
+        <button 
+          onClick={business.kakaoUrl ? openKakao : undefined}
+          className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity ${business.kakaoUrl ? 'hover:opacity-80' : 'opacity-50 cursor-not-allowed'}`}
+          style={{ backgroundColor: "#FEE500" }}
+          disabled={!business.kakaoUrl}
+          data-testid="button-kakao-bottom"
         >
-          <MapPin className="w-5 h-5" style={{ color: primaryColor }} />
-          <span className="text-sm font-semibold" style={{ color: primaryColor }}>위치보기</span>
+          <MessageSquare className="w-5 h-5 text-[#3C1E1E] fill-[#3C1E1E]" />
+          <span className="text-sm font-semibold text-[#3C1E1E]">카톡문의</span>
         </button>
 
         <button
-          onClick={openGrab}
-          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity hover:opacity-80 bg-[#00B14F]"
-          data-testid="button-grab-bottom"
+          onClick={business.mapUrl ? openMap : undefined}
+          className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity ${business.mapUrl ? 'hover:opacity-80' : 'opacity-50 cursor-not-allowed'}`}
+          style={{ backgroundColor: primaryColor }}
+          disabled={!business.mapUrl}
+          data-testid="button-map-bottom"
         >
-          <Navigation className="w-5 h-5 text-white" />
-          <span className="text-sm font-semibold text-white">Grab</span>
+          <MapPin className="w-5 h-5 text-white" />
+          <span className="text-sm font-semibold text-white">위치보기</span>
         </button>
       </div>
 
@@ -661,6 +629,8 @@ export default function BusinessDetail({ businessId }: { businessId?: string } =
           />
         </div>
       )}
+
+      <BottomTabNav />
     </div>
   );
 }
