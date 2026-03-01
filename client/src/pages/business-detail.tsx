@@ -367,7 +367,7 @@ export default function BusinessDetail({ businessId }: { businessId?: string } =
         </div>
       </div>
 
-      <div className="pb-32">
+      <div className="pb-40">
         <div className="relative w-full h-[240px] bg-gray-200 dark:bg-[#2A2A2A]">
           {business.mainImage ? (
             <img
@@ -590,7 +590,7 @@ export default function BusinessDetail({ businessId }: { businessId?: string } =
         </div>
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-[#1A1A1A] border-t border-[#E0E0E0] dark:border-[#333] px-4 py-3 flex gap-2.5">
+      <div className="fixed bottom-16 left-0 right-0 z-40 bg-white dark:bg-[#1A1A1A] border-t border-[#E0E0E0] dark:border-[#333] px-4 py-3 flex gap-2.5">
         <button 
           onClick={() => {
             trackInteraction("reservation_click");
