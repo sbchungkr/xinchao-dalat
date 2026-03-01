@@ -5,22 +5,6 @@ import { createServer } from "http";
 import { runMigrations } from "./migrate";
 import { startReservationScheduler } from "./reservation-scheduler";
 import { startScheduler } from "./scheduler";
-import { db } from "./db";
-import { premiumBarbershops, businessRegistrations } from "@shared/schema";
-import { inArray } from "drizzle-orm";
-
-async function cleanupRemovedCategories() {
-  try {
-    const barbershopResult = await db.delete(premiumBarbershops);
-    const cafeResult = await db.delete(businessRegistrations)
-      .where(inArray(businessRegistrations.categoryId, ['cafe', 'vn-cafe']));
-    const massageResult = await db.delete(businessRegistrations)
-      .where(inArray(businessRegistrations.categoryId, ['massage', 'vn-massage']));
-    console.log("[Cleanup] 이발관/카페/마사지 업소 데이터 정리 완료");
-  } catch (error) {
-    console.error("[Cleanup] 업소 데이터 정리 실패:", error);
-  }
-}
 
 const app = express();
 app.set("trust proxy", true);
