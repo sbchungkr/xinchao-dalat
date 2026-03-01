@@ -8044,36 +8044,6 @@ ${relationContext}
   });
 
   // ==========================================
-  // Public Business URL (홍보용 고유 URL)
-  // ==========================================
-
-  app.get("/api/biz/:number", async (req, res) => {
-    try {
-      const bizNum = parseInt(req.params.number);
-      if (isNaN(bizNum) || bizNum <= 0) {
-        return res.status(400).json({ error: "유효하지 않은 업소 번호입니다." });
-      }
-      const [business] = await db.select().from(businessRegistrations)
-        .where(and(
-          eq(businessRegistrations.bizNumber, bizNum),
-          eq(businessRegistrations.status, "approved")
-        ));
-      if (!business) {
-        return res.status(404).json({ error: "업소를 찾을 수 없습니다." });
-      }
-      if (business.viewCount !== null && business.viewCount !== undefined) {
-        await db.update(businessRegistrations)
-          .set({ viewCount: (business.viewCount || 0) + 1 })
-          .where(eq(businessRegistrations.id, business.id));
-      }
-      res.json(business);
-    } catch (error) {
-      console.error("Biz URL fetch error:", error);
-      res.status(500).json({ error: "업소 정보를 불러올 수 없습니다." });
-    }
-  });
-
-  // ==========================================
   // Sales Leads (영업 관리) API Routes
   // ==========================================
 
@@ -8082,7 +8052,7 @@ ${relationContext}
       if (!req.user || (req.user.role !== "admin" && req.user.role !== "subadmin")) {
         return res.status(403).json({ error: "관리자 권한이 필요합니다." });
       }
-      const { category, status, search, visitDate } = req.query;
+      const { category, status, search } = req.query;
       const conditions: any[] = [];
       if (category && category !== "all") {
         conditions.push(eq(salesLeads.category, String(category)));
@@ -8092,9 +8062,6 @@ ${relationContext}
       }
       if (search) {
         conditions.push(ilike(salesLeads.businessName, `%${String(search)}%`));
-      }
-      if (visitDate) {
-        conditions.push(eq(salesLeads.lastVisitDate, String(visitDate)));
       }
       const where = conditions.length > 0 ? and(...conditions) : undefined;
       const leads = await db.select().from(salesLeads).where(where).orderBy(asc(salesLeads.category), asc(salesLeads.id));
@@ -8175,12 +8142,8 @@ ${relationContext}
         return res.status(403).json({ error: "관리자 권한이 필요합니다." });
       }
       const id = parseInt(req.params.id);
-      const { id: _id, createdAt: _ca, updatedAt: _ua, ...updateData } = req.body;
-      if (updateData.visitCount !== undefined) {
-        updateData.visitCount = parseInt(updateData.visitCount) || 0;
-      }
       const [lead] = await db.update(salesLeads)
-        .set({ ...updateData, updatedAt: new Date() })
+        .set({ ...req.body, updatedAt: new Date() })
         .where(eq(salesLeads.id, id))
         .returning();
       if (!lead) return res.status(404).json({ error: "업소를 찾을 수 없습니다." });

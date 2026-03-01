@@ -270,20 +270,6 @@ React Query 기반 훅으로 모든 일정표 관련 기능 제공:
 - 스키마 기본값: `shared/schema.ts` → `tier: "premium"`
 - 추후 일반회원(free)으로 변경 시: `shared/schema.ts`, `server/auth.ts`, `server/routes.ts`, `server/storage.ts`에서 tier 기본값 수정 필요
 
-## 업소 고유 URL (홍보용)
-- `business_registrations` 테이블에 `biz_number` (integer, unique) 필드 추가
-- 등록 순서대로 자동 채번 (PostgreSQL sequence `biz_number_seq` 사용)
-- 공개 URL: `/biz/:number` → 해당 업소 상세 페이지로 리다이렉트
-- 관리자 업소 관리 화면에서 고유번호 및 URL 복사 버튼 제공
-- 업소 사장님 화면에서도 승인된 업소의 홍보 URL 확인/복사 가능
-
-## 영업 관리 (Sales Leads)
-- `sales_leads` 테이블: 616개 다낭 업소 영업 장부
-- 16개 카테고리 (한식, 치킨, 마사지샵 등)
-- 관리자 대시보드 `/admin/sales-leads`에서 영업 현황 관리
-- 영업 상태: 미접촉, 상담중, 긍정적, 보류, 거절, 계약완료
-- 업소 추가/수정/삭제, 카테고리별·상태별 필터, 검색 기능
-
 ## 영업시간 로직
 - `client/src/lib/business-hours.ts` - 영업상태 판단 로직
 - 주말(토/일)에 별도 영업시간 미입력 시 평일 영업시간으로 자동 대체

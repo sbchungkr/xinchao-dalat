@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { 
   Plus, Edit2, Trash2, Eye, Clock, CheckCircle, XCircle, 
-  Store, AlertCircle, BarChart3, Link2, Copy
+  Store, AlertCircle, BarChart3
 } from "lucide-react";
 import { Link } from "wouter";
 import { Card } from "@/components/ui/card";
@@ -79,7 +79,6 @@ interface BusinessRegistration {
   isActive: boolean;
   isFeatured: boolean;
   order: number;
-  bizNumber?: number;
   viewCount: number;
   createdAt: string;
   updatedAt: string;
@@ -408,27 +407,6 @@ export default function MyBusiness() {
                       <span>•</span>
                       <span>{new Date(business.createdAt).toLocaleDateString()}</span>
                     </div>
-                    {business.bizNumber && business.status === "approved" && (
-                      <div className="flex items-center gap-2 mt-2">
-                        <Badge variant="outline" className="text-[11px] py-0 px-1.5 flex items-center gap-1 text-[#5B7AA2] border-[#5B7AA2]/30">
-                          <Link2 className="w-3 h-3" />
-                          홍보 URL: /biz/{business.bizNumber}
-                        </Badge>
-                        <button
-                          onClick={() => {
-                            const url = `${window.location.origin}/biz/${business.bizNumber}`;
-                            navigator.clipboard.writeText(url).then(() => {
-                              alert("홍보 URL이 복사되었습니다!\n" + url);
-                            });
-                          }}
-                          className="text-[11px] text-[#5B7AA2] hover:text-[#4A6A92] flex items-center gap-0.5 px-1.5 py-0.5 rounded hover:bg-[#5B7AA2]/10 transition-colors"
-                          data-testid={`button-copy-biz-url-${business.id}`}
-                        >
-                          <Copy className="w-3 h-3" />
-                          복사
-                        </button>
-                      </div>
-                    )}
                   </div>
                   
                 </div>

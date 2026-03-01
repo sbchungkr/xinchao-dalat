@@ -9,6 +9,8 @@ import { useToast } from "@/hooks/use-toast";
 import {
   Search,
   Plus,
+  ChevronDown,
+  ChevronRight,
   Edit,
   Trash2,
   Phone,
@@ -28,7 +30,7 @@ import {
 } from "lucide-react";
 import type { SalesLead } from "@shared/schema";
 
-const STATUS_OPTIONS = ["미방문", "상담중", "보류", "거절", "계약완료"] as const;
+const STATUS_OPTIONS = ["미접촉", "상담중", "긍정적", "보류", "거절", "계약완료"] as const;
 const INTEREST_OPTIONS = ["상", "중", "하"] as const;
 const SALES_METHODS = ["직접 방문", "전화", "카카오톡", "Zalo", "소개", "기타"];
 const AREA_OPTIONS = ["한시장", "미케비치", "한강", "바나힐", "호이안", "손트라", "응우하인선", "기타"];
@@ -38,8 +40,9 @@ const PRIORITY_OPTIONS = ["높음", "보통", "낮음"];
 
 function getStatusColor(status: string) {
   switch (status) {
-    case "미방문": return "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300";
+    case "미접촉": return "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300";
     case "상담중": return "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300";
+    case "긍정적": return "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300";
     case "보류": return "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300";
     case "거절": return "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300";
     case "계약완료": return "bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300";
@@ -49,8 +52,9 @@ function getStatusColor(status: string) {
 
 function getStatusIcon(status: string) {
   switch (status) {
-    case "미방문": return <Clock className="w-3 h-3" />;
+    case "미접촉": return <Clock className="w-3 h-3" />;
     case "상담중": return <MessageSquare className="w-3 h-3" />;
+    case "긍정적": return <TrendingUp className="w-3 h-3" />;
     case "보류": return <Pause className="w-3 h-3" />;
     case "거절": return <XCircle className="w-3 h-3" />;
     case "계약완료": return <CheckCircle2 className="w-3 h-3" />;
@@ -72,7 +76,7 @@ export default function AdminSalesLeads() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [searchTerm, setSearchTerm] = useState("");
-  const [visitDateFilter, setVisitDateFilter] = useState("");
+  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
   const [editingLead, setEditingLead] = useState<SalesLead | null>(null);
   const [showAddForm, setShowAddForm] = useState(false);
   const [newLead, setNewLead] = useState<Partial<SalesLead>>({ category: "", businessName: "", description: "" });
@@ -86,13 +90,12 @@ export default function AdminSalesLeads() {
   });
 
   const { data: leads = [], isLoading } = useQuery<SalesLead[]>({
-    queryKey: ["/api/admin/sales-leads", selectedCategory, selectedStatus, searchTerm, visitDateFilter],
+    queryKey: ["/api/admin/sales-leads", selectedCategory, selectedStatus, searchTerm],
     queryFn: async () => {
       const params = new URLSearchParams();
       if (selectedCategory !== "all") params.set("category", selectedCategory);
       if (selectedStatus !== "all") params.set("status", selectedStatus);
       if (searchTerm) params.set("search", searchTerm);
-      if (visitDateFilter) params.set("visitDate", visitDateFilter);
       const res = await fetch(`/api/admin/sales-leads?${params}`, { credentials: "include" });
       if (!res.ok) throw new Error("Failed to fetch");
       return res.json();
@@ -147,100 +150,87 @@ export default function AdminSalesLeads() {
     },
   });
 
+  const toggleCategory = (cat: string) => {
+    setExpandedCategories(prev => {
+      const next = new Set(prev);
+      if (next.has(cat)) next.delete(cat);
+      else next.add(cat);
+      return next;
+    });
+  };
+
   const groupedLeads = leads.reduce<Record<string, SalesLead[]>>((acc, lead) => {
     if (!acc[lead.category]) acc[lead.category] = [];
     acc[lead.category].push(lead);
     return acc;
   }, {});
-  Object.values(groupedLeads).forEach(list => list.sort((a, b) => a.businessName.localeCompare(b.businessName, 'ko')));
 
   const totalLeads = stats?.total || 0;
   const contracted = stats?.byStatus?.find(s => s.status === "계약완료")?.count || 0;
   const inProgress = stats?.byStatus?.find(s => s.status === "상담중")?.count || 0;
-  const visited = totalLeads - (stats?.byStatus?.find(s => s.status === "미방문")?.count || 0);
+  const positive = stats?.byStatus?.find(s => s.status === "긍정적")?.count || 0;
 
   return (
     <AdminLayout>
       <div className="space-y-4">
-        <div>
-          <h1 className="text-xl font-bold text-[#0F172A] dark:text-white" data-testid="text-page-title">영업 관리</h1>
-          <p className="text-xs text-[#64748B] mt-0.5">다낭 핫플레이스 입점 영업 장부</p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-xl font-bold text-[#0F172A] dark:text-white" data-testid="text-page-title">영업 관리</h1>
+            <p className="text-xs text-[#64748B] mt-0.5">다낭 핫플레이스 입점 영업 장부</p>
+          </div>
+          <Button
+            size="sm"
+            onClick={() => setShowAddForm(true)}
+            className="bg-[#5B7AA2] hover:bg-[#4A6A92] text-white"
+            data-testid="button-add-lead"
+          >
+            <Plus className="w-4 h-4 mr-1" />
+            업소 추가
+          </Button>
         </div>
 
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
           <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
             <p className="text-xs text-[#64748B]">전체 업소</p>
             <p className="text-xl font-bold text-[#0F172A] dark:text-white" data-testid="text-total-leads">{totalLeads}</p>
-          </div>
-          <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
-            <p className="text-xs text-[#64748B]">방문 업소</p>
-            <p className="text-xl font-bold text-green-600" data-testid="text-visited">{visited}</p>
           </div>
           <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
             <p className="text-xs text-[#64748B]">계약완료</p>
             <p className="text-xl font-bold text-purple-600" data-testid="text-contracted">{contracted}</p>
           </div>
           <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
-            <p className="text-xs text-[#64748B]">진행중</p>
+            <p className="text-xs text-[#64748B]">상담중</p>
             <p className="text-xl font-bold text-blue-600" data-testid="text-in-progress">{inProgress}</p>
+          </div>
+          <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
+            <p className="text-xs text-[#64748B]">긍정적</p>
+            <p className="text-xl font-bold text-green-600" data-testid="text-positive">{positive}</p>
           </div>
         </div>
 
-        <div className="space-y-2">
-          <div className="flex gap-2">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
-              <Input
-                placeholder="업소명 검색..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-9 h-9 text-sm"
-                autoComplete="off"
-                data-testid="input-search"
-              />
-            </div>
-            <select
-              value={selectedStatus}
-              onChange={(e) => setSelectedStatus(e.target.value)}
-              className="h-9 px-3 min-w-[100px] rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-sm text-[#0F172A] dark:text-white shrink-0"
-              data-testid="select-status-filter"
-            >
-              <option value="all">전체 상태</option>
-              {STATUS_OPTIONS.map(s => (
-                <option key={s} value={s}>{s}</option>
-              ))}
-            </select>
+        <div className="flex flex-col sm:flex-row gap-2">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
+            <Input
+              placeholder="업소명 검색..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="pl-9 h-9 text-sm"
+              autoComplete="off"
+              data-testid="input-search"
+            />
           </div>
-          <div className="flex gap-2 items-center">
-            <div className="relative flex items-center gap-1 shrink-0">
-              <Calendar className="w-4 h-4 text-[#94A3B8] absolute left-2 pointer-events-none" />
-              <input
-                type="date"
-                value={visitDateFilter}
-                onChange={(e) => setVisitDateFilter(e.target.value)}
-                className="h-9 w-[130px] pl-7 pr-1 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-xs text-[#0F172A] dark:text-white"
-                data-testid="input-visit-date-filter"
-              />
-              {visitDateFilter && (
-                <button
-                  onClick={() => setVisitDateFilter("")}
-                  className="absolute right-1 h-7 px-1 rounded bg-white dark:bg-[#1E293B] text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white text-xs"
-                  data-testid="button-clear-visit-date"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
-            <Button
-              size="sm"
-              onClick={() => setShowAddForm(true)}
-              className="h-9 px-5 bg-[#5B7AA2] hover:bg-[#4A6A92] text-white shrink-0"
-              data-testid="button-add-lead"
-            >
-              <Plus className="w-4 h-4 mr-1" />
-              업소 추가
-            </Button>
-          </div>
+          <select
+            value={selectedStatus}
+            onChange={(e) => setSelectedStatus(e.target.value)}
+            className="h-9 px-3 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-sm text-[#0F172A] dark:text-white"
+            data-testid="select-status-filter"
+          >
+            <option value="all">전체 상태</option>
+            {STATUS_OPTIONS.map(s => (
+              <option key={s} value={s}>{s}</option>
+            ))}
+          </select>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
@@ -279,8 +269,17 @@ export default function AdminSalesLeads() {
           <div className="space-y-2">
             {Object.entries(groupedLeads).map(([category, categoryLeads]) => (
               <div key={category} className="bg-white dark:bg-[#1E293B] rounded-lg border border-[#E2E8F0] dark:border-[#334155] overflow-hidden">
-                <div className="flex items-center justify-between px-4 py-3 bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#334155]">
+                <button
+                  onClick={() => toggleCategory(category)}
+                  className="w-full flex items-center justify-between px-4 py-3 hover:bg-[#F8FAFC] dark:hover:bg-[#334155] transition-colors"
+                  data-testid={`button-toggle-${category}`}
+                >
                   <div className="flex items-center gap-2">
+                    {expandedCategories.has(category) ? (
+                      <ChevronDown className="w-4 h-4 text-[#64748B]" />
+                    ) : (
+                      <ChevronRight className="w-4 h-4 text-[#64748B]" />
+                    )}
                     <Building2 className="w-4 h-4 text-[#5B7AA2]" />
                     <span className="font-semibold text-sm text-[#0F172A] dark:text-white">{category}</span>
                     <Badge variant="secondary" className="text-[10px] h-5">{categoryLeads.length}개</Badge>
@@ -296,23 +295,23 @@ export default function AdminSalesLeads() {
                       ));
                     })()}
                   </div>
-                </div>
+                </button>
 
-                <div>
+                {expandedCategories.has(category) && (
+                  <div className="border-t border-[#E2E8F0] dark:border-[#334155]">
                     <div className="overflow-x-auto">
                       <table className="w-full text-xs">
                         <thead>
                           <tr className="bg-[#F8FAFC] dark:bg-[#0F172A]">
-                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs">업소명</th>
-                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs hidden sm:table-cell">메뉴/서비스</th>
-                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs">상태</th>
-                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs hidden sm:table-cell">관심도</th>
-                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs hidden sm:table-cell">방문</th>
-                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs hidden sm:table-cell">방문일</th>
-                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs hidden lg:table-cell">담당자</th>
-                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs hidden lg:table-cell">연락처</th>
-                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs hidden lg:table-cell">다음연락</th>
-                            <th className="px-2 py-2 text-center font-medium text-[#64748B] whitespace-nowrap text-xs">관리</th>
+                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">업소명</th>
+                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">대표메뉴/서비스</th>
+                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">상태</th>
+                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">관심도</th>
+                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">방문</th>
+                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">담당자</th>
+                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">연락처</th>
+                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">다음연락</th>
+                            <th className="px-3 py-2 text-center font-medium text-[#64748B] whitespace-nowrap">관리</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -322,51 +321,28 @@ export default function AdminSalesLeads() {
                               className="border-t border-[#F1F5F9] dark:border-[#334155] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/50 transition-colors"
                               data-testid={`row-lead-${lead.id}`}
                             >
-                              <td className="px-2 py-2 font-medium text-[#0F172A] dark:text-white whitespace-nowrap max-w-[120px] truncate">
+                              <td className="px-3 py-2 font-medium text-[#0F172A] dark:text-white whitespace-nowrap max-w-[150px] truncate">
                                 {lead.businessName}
                               </td>
-                              <td className="px-2 py-2 text-[#64748B] max-w-[150px] truncate hidden sm:table-cell">{lead.description}</td>
-                              <td className="px-2 py-2">
-                                <button
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    const currentCount = lead.visitCount || 0;
-                                    const newCount = currentCount + 1;
-                                    const newStatus = lead.status === "미방문" ? "상담중" : lead.status;
-                                    updateMutation.mutate({ id: lead.id, data: { status: newStatus, visitCount: newCount, lastVisitDate: new Date().toISOString().split("T")[0] } });
-                                  }}
-                                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                                    (lead.visitCount || 0) > 0
-                                      ? "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300"
-                                      : "bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400"
-                                  }`}
-                                  data-testid={`button-toggle-status-${lead.id}`}
-                                >
-                                  <div className={`w-3 h-3 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                                    (lead.visitCount || 0) > 0
-                                      ? "border-green-500 bg-green-500"
-                                      : "border-gray-400 bg-transparent"
-                                  }`}>
-                                    {(lead.visitCount || 0) > 0 && (
-                                      <CheckCircle2 className="w-2.5 h-2.5 text-white" />
-                                    )}
-                                  </div>
-                                  {(lead.visitCount || 0) === 0 ? "미방문" : `${lead.visitCount}회방문`}
-                                </button>
+                              <td className="px-3 py-2 text-[#64748B] max-w-[180px] truncate">{lead.description}</td>
+                              <td className="px-3 py-2">
+                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium ${getStatusColor(lead.status)}`}>
+                                  {getStatusIcon(lead.status)}
+                                  {lead.status}
+                                </span>
                               </td>
-                              <td className="px-2 py-2 hidden sm:table-cell">
+                              <td className="px-3 py-2">
                                 {lead.interestLevel && (
                                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${getInterestColor(lead.interestLevel)}`}>
                                     {lead.interestLevel}
                                   </span>
                                 )}
                               </td>
-                              <td className="px-2 py-2 text-[#64748B] hidden sm:table-cell">{lead.visitCount || 0}회</td>
-                              <td className="px-2 py-2 text-[#64748B] whitespace-nowrap hidden sm:table-cell">{lead.lastVisitDate || "-"}</td>
-                              <td className="px-2 py-2 text-[#64748B] whitespace-nowrap hidden lg:table-cell">{lead.contactPerson || "-"}</td>
-                              <td className="px-2 py-2 text-[#64748B] whitespace-nowrap hidden lg:table-cell">{lead.contactPhone || "-"}</td>
-                              <td className="px-2 py-2 text-[#64748B] whitespace-nowrap hidden lg:table-cell">{lead.nextContactDate || "-"}</td>
-                              <td className="px-2 py-2">
+                              <td className="px-3 py-2 text-[#64748B]">{lead.visitCount || 0}회</td>
+                              <td className="px-3 py-2 text-[#64748B] whitespace-nowrap">{lead.contactPerson || "-"}</td>
+                              <td className="px-3 py-2 text-[#64748B] whitespace-nowrap">{lead.contactPhone || "-"}</td>
+                              <td className="px-3 py-2 text-[#64748B] whitespace-nowrap">{lead.nextContactDate || "-"}</td>
+                              <td className="px-3 py-2">
                                 <div className="flex items-center justify-center gap-1">
                                   <button
                                     onClick={() => setEditingLead(lead)}
@@ -393,7 +369,8 @@ export default function AdminSalesLeads() {
                         </tbody>
                       </table>
                     </div>
-                </div>
+                  </div>
+                )}
               </div>
             ))}
 
