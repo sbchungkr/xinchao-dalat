@@ -8044,6 +8044,36 @@ ${relationContext}
   });
 
   // ==========================================
+  // Public Business URL (홍보용 고유 URL)
+  // ==========================================
+
+  app.get("/api/biz/:number", async (req, res) => {
+    try {
+      const bizNum = parseInt(req.params.number);
+      if (isNaN(bizNum) || bizNum <= 0) {
+        return res.status(400).json({ error: "유효하지 않은 업소 번호입니다." });
+      }
+      const [business] = await db.select().from(businessRegistrations)
+        .where(and(
+          eq(businessRegistrations.bizNumber, bizNum),
+          eq(businessRegistrations.status, "approved")
+        ));
+      if (!business) {
+        return res.status(404).json({ error: "업소를 찾을 수 없습니다." });
+      }
+      if (business.viewCount !== null && business.viewCount !== undefined) {
+        await db.update(businessRegistrations)
+          .set({ viewCount: (business.viewCount || 0) + 1 })
+          .where(eq(businessRegistrations.id, business.id));
+      }
+      res.json(business);
+    } catch (error) {
+      console.error("Biz URL fetch error:", error);
+      res.status(500).json({ error: "업소 정보를 불러올 수 없습니다." });
+    }
+  });
+
+  // ==========================================
   // Sales Leads (영업 관리) API Routes
   // ==========================================
 

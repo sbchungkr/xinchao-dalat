@@ -770,6 +770,9 @@ export const businessRegistrations = pgTable("business_registrations", {
   isPaid: boolean("is_paid").default(false), // 유료 입점 업소 여부
   order: integer("order").default(0),
   
+  // 고유 번호 (홍보용 URL: /biz/번호)
+  bizNumber: integer("biz_number").unique(),
+  
   // 추적
   viewCount: integer("view_count").default(0),
   createdAt: timestamp("created_at").defaultNow(),
@@ -788,6 +791,7 @@ export const businessRegistrations = pgTable("business_registrations", {
 
 export const insertBusinessRegistrationSchema = createInsertSchema(businessRegistrations).omit({
   id: true,
+  bizNumber: true,
   viewCount: true,
   createdAt: true,
   updatedAt: true,

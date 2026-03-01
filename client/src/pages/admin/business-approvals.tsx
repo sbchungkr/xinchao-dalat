@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
   Store, Search, ArrowUpDown, Plus, Pencil, CheckCircle, XCircle, Clock, AlertCircle,
   Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart,
-  Building, Hotel, Flag, Gift, Car, Briefcase, Coins, Trash2, LayoutGrid, Eye
+  Building, Hotel, Flag, Gift, Car, Briefcase, Coins, Trash2, LayoutGrid, Eye, Link2, Copy
 } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import AdminLayout from "./admin-layout";
@@ -91,6 +91,7 @@ interface BusinessRegistration {
   isPaid?: boolean;
   businessOrigin?: "korean" | "vietnamese" | "other";
   order: number;
+  bizNumber?: number;
   viewCount: number;
   createdAt: string;
   updatedAt: string;
@@ -631,6 +632,29 @@ export default function BusinessApprovals() {
               {business.viewCount || 0}
             </Badge>
           </div>
+          {business.bizNumber && (
+            <div className="flex items-center gap-1 mt-0.5">
+              <Badge variant="outline" className="h-4 px-1 text-[10px] shrink-0 flex items-center gap-0.5 text-[#5B7AA2] border-[#5B7AA2]/30">
+                <Link2 className="w-2.5 h-2.5" />
+                No.{business.bizNumber}
+              </Badge>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const url = `${window.location.origin}/biz/${business.bizNumber}`;
+                  navigator.clipboard.writeText(url).then(() => {
+                    toast({ title: "URL 복사됨", description: url });
+                  });
+                }}
+                className="h-4 px-1 text-[10px] text-[#5B7AA2] hover:text-[#4A6A92] flex items-center gap-0.5 rounded hover:bg-[#5B7AA2]/10 transition-colors"
+                title="홍보 URL 복사"
+                data-testid={`button-copy-url-${business.id}`}
+              >
+                <Copy className="w-2.5 h-2.5" />
+                URL복사
+              </button>
+            </div>
+          )}
           
           <div className="flex items-center gap-1.5 mt-0.5">
             <Button
