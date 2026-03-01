@@ -86,6 +86,53 @@ export default function BusinessInquiryPage() {
   const [uploadedPhotos, setUploadedPhotos] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
 
+  const compressImage = (file: File, maxSizeBytes: number): Promise<Blob> => {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const canvas = document.createElement("canvas");
+        let { width, height } = img;
+        const maxDim = 1920;
+        if (width > maxDim || height > maxDim) {
+          if (width > height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) { reject(new Error("Canvas not supported")); return; }
+        ctx.drawImage(img, 0, 0, width, height);
+
+        let quality = 0.85;
+        const tryCompress = () => {
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) { reject(new Error("Compression failed")); return; }
+              if (blob.size <= maxSizeBytes || quality <= 0.3) {
+                resolve(blob);
+              } else {
+                quality -= 0.1;
+                tryCompress();
+              }
+            },
+            "image/jpeg",
+            quality
+          );
+        };
+        tryCompress();
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Image load failed")); };
+      img.src = url;
+    });
+  };
+
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
@@ -98,12 +145,17 @@ export default function BusinessInquiryPage() {
           toast({ title: "이미지 파일만 업로드 가능합니다", variant: "destructive" });
           continue;
         }
-        if (file.size > 10 * 1024 * 1024) {
-          toast({ title: "파일 크기는 10MB 이하만 가능합니다", variant: "destructive" });
-          continue;
+        let uploadFile: File | Blob = file;
+        if (file.size > 3 * 1024 * 1024) {
+          try {
+            uploadFile = await compressImage(file, 3 * 1024 * 1024);
+          } catch {
+            toast({ title: "이미지 압축에 실패했습니다", variant: "destructive" });
+            continue;
+          }
         }
         const formDataUpload = new FormData();
-        formDataUpload.append("file", file);
+        formDataUpload.append("file", uploadFile, file.name);
         const res = await fetch("/api/upload", {
           method: "POST",
           body: formDataUpload,
