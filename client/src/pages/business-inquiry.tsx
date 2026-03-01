@@ -29,7 +29,10 @@ import {
   CheckCircle,
   MessageCircle,
   Plus,
-  MessagesSquare
+  MessagesSquare,
+  Camera,
+  X,
+  Loader2
 } from "lucide-react";
 import type { BusinessInquiry } from "@shared/schema";
 import LoginRequired from "./login-required";
@@ -80,6 +83,50 @@ export default function BusinessInquiryPage() {
     contactPhone: "",
   });
   const [replyContent, setReplyContent] = useState("");
+  const [uploadedPhotos, setUploadedPhotos] = useState<string[]>([]);
+  const [isUploading, setIsUploading] = useState(false);
+
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    setIsUploading(true);
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        if (!file.type.startsWith("image/")) {
+          toast({ title: "이미지 파일만 업로드 가능합니다", variant: "destructive" });
+          continue;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          toast({ title: "파일 크기는 10MB 이하만 가능합니다", variant: "destructive" });
+          continue;
+        }
+        const formDataUpload = new FormData();
+        formDataUpload.append("file", file);
+        const res = await fetch("/api/upload", {
+          method: "POST",
+          body: formDataUpload,
+          credentials: "include",
+        });
+        if (res.ok) {
+          const data = await res.json();
+          setUploadedPhotos(prev => [...prev, data.url]);
+        } else {
+          toast({ title: "사진 업로드에 실패했습니다", variant: "destructive" });
+        }
+      }
+    } catch {
+      toast({ title: "사진 업로드 중 오류가 발생했습니다", variant: "destructive" });
+    } finally {
+      setIsUploading(false);
+      if (e.target) e.target.value = "";
+    }
+  };
+
+  const removePhoto = (index: number) => {
+    setUploadedPhotos(prev => prev.filter((_, i) => i !== index));
+  };
 
   const { data: inquiries = [], isLoading } = useQuery<BusinessInquiry[]>({
     queryKey: ["/api/business-inquiries"],
@@ -97,6 +144,7 @@ export default function BusinessInquiryPage() {
         description: "관리자 확인 후 피드백을 드리겠습니다.",
       });
       setFormData({ title: "", content: "", contactEmail: "", contactPhone: "" });
+      setUploadedPhotos([]);
       setReplyContent("");
       setShowForm(false);
       setSelectedCategory(null);
@@ -182,10 +230,14 @@ export default function BusinessInquiryPage() {
       });
       return;
     }
+    let finalContent = formData.content;
+    if (uploadedPhotos.length > 0) {
+      finalContent += "\n\n[첨부사진]\n" + uploadedPhotos.map(url => url).join("\n");
+    }
     createMutation.mutate({
       category: selectedCategory,
       title: formData.title,
-      content: formData.content,
+      content: finalContent,
       contactEmail: formData.contactEmail || undefined,
       contactPhone: formData.contactPhone || undefined,
     });
@@ -322,6 +374,54 @@ export default function BusinessInquiryPage() {
                   data-testid="input-content"
                 />
               </div>
+
+              {selectedCategory === "emergency_notice" && (
+                <div>
+                  <label className="block text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1.5">
+                    사진 첨부 (선택)
+                  </label>
+                  <div className="space-y-3">
+                    {uploadedPhotos.length > 0 && (
+                      <div className="flex flex-wrap gap-2">
+                        {uploadedPhotos.map((url, index) => (
+                          <div key={index} className="relative w-20 h-20 rounded-lg overflow-hidden border border-[#E0E0E0] dark:border-[#404244]">
+                            <img src={url} alt={`첨부사진 ${index + 1}`} className="w-full h-full object-cover" />
+                            <button
+                              type="button"
+                              onClick={() => removePhoto(index)}
+                              className="absolute top-0.5 right-0.5 w-5 h-5 bg-black/60 rounded-full flex items-center justify-center"
+                              data-testid={`button-remove-photo-${index}`}
+                            >
+                              <X className="w-3 h-3 text-white" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    <label
+                      className={`flex items-center justify-center gap-2 h-12 rounded-xl border-2 border-dashed border-[#D0D0D0] dark:border-[#505254] cursor-pointer transition-colors ${isUploading ? "opacity-50 pointer-events-none" : "hover:border-[#5B7AA2] hover:bg-[#F8F9FA] dark:hover:bg-[#353739]"}`}
+                      data-testid="button-upload-photo"
+                    >
+                      {isUploading ? (
+                        <Loader2 className="w-5 h-5 text-[#666666] animate-spin" />
+                      ) : (
+                        <Camera className="w-5 h-5 text-[#666666]" />
+                      )}
+                      <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">
+                        {isUploading ? "업로드 중..." : "사진 추가 (최대 10MB)"}
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        className="hidden"
+                        onChange={handlePhotoUpload}
+                        disabled={isUploading}
+                      />
+                    </label>
+                  </div>
+                </div>
+              )}
 
               <div>
                 <label className="block text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1.5">
