@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
   Store, Search, ArrowUpDown, Plus, Pencil, CheckCircle, XCircle, Clock, AlertCircle,
   Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart,
-  Building, Hotel, Flag, Gift, Car, Briefcase, Coins, Trash2, LayoutGrid, Eye
+  Building, Hotel, Flag, Gift, Car, Briefcase, Coins, Trash2, LayoutGrid, Eye, Copy, Link
 } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import AdminLayout from "./admin-layout";
@@ -627,6 +627,22 @@ export default function BusinessApprovals() {
           </div>
           <div className="flex items-center gap-1 -mt-0.5">
             <p className="text-xs text-[#64748B] truncate flex-1">{getCategoryName(business.categoryId)}</p>
+            {business.bizNumber && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const url = `${window.location.origin}/biz/${business.bizNumber}`;
+                  navigator.clipboard.writeText(url);
+                  alert(`URL 복사됨: ${url}`);
+                }}
+                className="h-4 px-1 text-[10px] shrink-0 flex items-center gap-0.5 rounded bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors cursor-pointer"
+                title={`/biz/${business.bizNumber} URL 복사`}
+                data-testid={`button-copy-url-${business.id}`}
+              >
+                <Link className="w-2.5 h-2.5" />
+                {business.bizNumber}
+              </button>
+            )}
             <Badge variant="secondary" className="h-4 px-1 text-[10px] shrink-0 flex items-center gap-0.5">
               <Eye className="w-2.5 h-2.5" />
               {business.viewCount || 0}

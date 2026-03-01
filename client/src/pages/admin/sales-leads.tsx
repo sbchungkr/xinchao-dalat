@@ -167,13 +167,14 @@ export default function AdminSalesLeads() {
           <p className="text-xs text-[#64748B] mt-0.5">다낭 핫플레이스 입점 영업 장부</p>
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-4 gap-2">
           <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
             <p className="text-xs text-[#64748B]">전체 업소</p>
-            <div className="flex items-baseline gap-2">
-              <p className="text-xl font-bold text-[#0F172A] dark:text-white" data-testid="text-total-leads">{totalLeads}</p>
-              <p className="text-sm text-green-600 font-medium" data-testid="text-visited">방문 {visited}</p>
-            </div>
+            <p className="text-xl font-bold text-[#0F172A] dark:text-white" data-testid="text-total-leads">{totalLeads}</p>
+          </div>
+          <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
+            <p className="text-xs text-[#64748B]">방문 업소</p>
+            <p className="text-xl font-bold text-green-600" data-testid="text-visited">{visited}</p>
           </div>
           <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
             <p className="text-xs text-[#64748B]">계약완료</p>
@@ -185,57 +186,61 @@ export default function AdminSalesLeads() {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-2">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
-            <Input
-              placeholder="업소명 검색..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-9 h-9 text-sm"
-              autoComplete="off"
-              data-testid="input-search"
-            />
+        <div className="space-y-2">
+          <div className="flex gap-2">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
+              <Input
+                placeholder="업소명 검색..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-9 h-9 text-sm"
+                autoComplete="off"
+                data-testid="input-search"
+              />
+            </div>
+            <select
+              value={selectedStatus}
+              onChange={(e) => setSelectedStatus(e.target.value)}
+              className="h-9 px-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-xs text-[#0F172A] dark:text-white shrink-0"
+              data-testid="select-status-filter"
+            >
+              <option value="all">전체 상태</option>
+              {STATUS_OPTIONS.map(s => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
           </div>
-          <select
-            value={selectedStatus}
-            onChange={(e) => setSelectedStatus(e.target.value)}
-            className="h-9 px-3 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-sm text-[#0F172A] dark:text-white"
-            data-testid="select-status-filter"
-          >
-            <option value="all">전체 상태</option>
-            {STATUS_OPTIONS.map(s => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
-          <div className="relative flex items-center gap-1">
-            <Calendar className="w-4 h-4 text-[#94A3B8] absolute left-2 pointer-events-none" />
-            <input
-              type="date"
-              value={visitDateFilter}
-              onChange={(e) => setVisitDateFilter(e.target.value)}
-              className="h-9 pl-8 pr-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-sm text-[#0F172A] dark:text-white"
-              data-testid="input-visit-date-filter"
-            />
-            {visitDateFilter && (
-              <button
-                onClick={() => setVisitDateFilter("")}
-                className="h-9 px-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white text-xs"
-                data-testid="button-clear-visit-date"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
+          <div className="flex gap-2 items-center">
+            <div className="relative flex items-center gap-1 flex-1">
+              <Calendar className="w-4 h-4 text-[#94A3B8] absolute left-2 pointer-events-none" />
+              <input
+                type="date"
+                value={visitDateFilter}
+                onChange={(e) => setVisitDateFilter(e.target.value)}
+                className="h-9 w-full pl-8 pr-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-sm text-[#0F172A] dark:text-white"
+                data-testid="input-visit-date-filter"
+              />
+              {visitDateFilter && (
+                <button
+                  onClick={() => setVisitDateFilter("")}
+                  className="absolute right-1 h-7 px-1.5 rounded bg-white dark:bg-[#1E293B] text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white text-xs"
+                  data-testid="button-clear-visit-date"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+            <Button
+              size="sm"
+              onClick={() => setShowAddForm(true)}
+              className="h-9 bg-[#5B7AA2] hover:bg-[#4A6A92] text-white shrink-0"
+              data-testid="button-add-lead"
+            >
+              <Plus className="w-4 h-4 mr-1" />
+              업소 추가
+            </Button>
           </div>
-          <Button
-            size="sm"
-            onClick={() => setShowAddForm(true)}
-            className="h-9 bg-[#5B7AA2] hover:bg-[#4A6A92] text-white"
-            data-testid="button-add-lead"
-          >
-            <Plus className="w-4 h-4 mr-1" />
-            업소 추가
-          </Button>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
@@ -298,16 +303,16 @@ export default function AdminSalesLeads() {
                       <table className="w-full text-xs">
                         <thead>
                           <tr className="bg-[#F8FAFC] dark:bg-[#0F172A]">
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">업소명</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">대표메뉴/서비스</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">상태</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">관심도</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">방문</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">방문일</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">담당자</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">연락처</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">다음연락</th>
-                            <th className="px-3 py-2 text-center font-medium text-[#64748B] whitespace-nowrap">관리</th>
+                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs">업소명</th>
+                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs max-w-[100px]">메뉴/서비스</th>
+                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs">상태</th>
+                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs hidden sm:table-cell">관심도</th>
+                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs hidden sm:table-cell">방문</th>
+                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs hidden sm:table-cell">방문일</th>
+                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs hidden lg:table-cell">담당자</th>
+                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs hidden lg:table-cell">연락처</th>
+                            <th className="px-2 py-2 text-left font-medium text-[#64748B] whitespace-nowrap text-xs hidden lg:table-cell">다음연락</th>
+                            <th className="px-2 py-2 text-center font-medium text-[#64748B] whitespace-nowrap text-xs">관리</th>
                           </tr>
                         </thead>
                         <tbody>
