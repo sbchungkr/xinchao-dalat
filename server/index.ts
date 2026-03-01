@@ -72,7 +72,6 @@ app.use((req, res, next) => {
     } catch (error) {
       console.error("Migration failed, but continuing with server startup:", error);
     }
-    await cleanupRemovedCategories();
   }
 
   await registerRoutes(httpServer, app);
