@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import AdminLayout from "./admin-layout";
@@ -107,6 +107,26 @@ export default function AdminAnnouncements() {
     isActive: true,
   });
   const [isImmediate, setIsImmediate] = useState(false);
+
+  useEffect(() => {
+    const preFill = sessionStorage.getItem("emergencyNoticePreFill");
+    if (preFill) {
+      try {
+        const data = JSON.parse(preFill);
+        sessionStorage.removeItem("emergencyNoticePreFill");
+        setFormData(prev => ({
+          ...prev,
+          title: data.title || "",
+          content: data.content || "",
+          imageUrl: data.imageUrl || "",
+          type: data.type || "urgent",
+        }));
+        setEditingAnnouncement(null);
+        setIsDialogOpen(true);
+        setActiveTab("announcements");
+      } catch {}
+    }
+  }, []);
 
   // Notification form
   const [isNotificationDialogOpen, setIsNotificationDialogOpen] = useState(false);

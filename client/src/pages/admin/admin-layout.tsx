@@ -21,7 +21,7 @@ import {
   X,
   ExternalLink
 } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import logoIcon from "@assets/씬짜오다낭_-_복사본_1768832642456.jpg";
 
 interface AdminLayoutProps {
@@ -50,13 +50,27 @@ const menuItems = [
   { path: "/admin/analytics", icon: BarChart3, label: "분석 리포트", subtitle: "데이터 분석 및 리포트" },
 ];
 
+function getSeenIds(): Set<string> {
+  try {
+    const stored = localStorage.getItem("emergencySeenIds");
+    return new Set(stored ? JSON.parse(stored) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveSeenIds(ids: Set<string>) {
+  try {
+    localStorage.setItem("emergencySeenIds", JSON.stringify([...ids]));
+  } catch {}
+}
+
 export default function AdminLayout({ children }: AdminLayoutProps) {
   const [location, setLocation] = useLocation();
   const { user, logout } = useAuth();
   const { primaryColor } = useTheme();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [popupDismissed, setPopupDismissed] = useState(false);
-  const prevCountRef = useRef<number>(0);
+  const [seenIds, setSeenIds] = useState<Set<string>>(getSeenIds);
 
   const { data: emergencyData } = useQuery<{ count: number; items: EmergencyInquiry[] }>({
     queryKey: ["/api/admin/emergency-notices/pending"],
@@ -64,15 +78,28 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     enabled: !!user && ["admin", "subadmin"].includes(user.role || ""),
   });
 
-  const emergencyCount = emergencyData?.count || 0;
   const emergencyItems = emergencyData?.items || [];
+  const unseenItems = emergencyItems.filter(item => !seenIds.has(item.id));
+  const unseenCount = unseenItems.length;
+  const showPopup = unseenCount > 0;
+
+  const markAllAsSeen = (items: EmergencyInquiry[]) => {
+    if (items.length === 0) return;
+    const newSeenIds = new Set(seenIds);
+    items.forEach(item => newSeenIds.add(item.id));
+    setSeenIds(newSeenIds);
+    saveSeenIds(newSeenIds);
+  };
 
   useEffect(() => {
-    if (emergencyCount > prevCountRef.current) {
-      setPopupDismissed(false);
-    }
-    prevCountRef.current = emergencyCount;
-  }, [emergencyCount]);
+    const handler = () => {
+      if (emergencyItems.length > 0) {
+        markAllAsSeen(emergencyItems);
+      }
+    };
+    window.addEventListener("emergencyInquiriesViewed", handler);
+    return () => window.removeEventListener("emergencyInquiriesViewed", handler);
+  }, [emergencyItems]);
 
   const isActive = (path: string, exact?: boolean) => {
     if (exact) return location === path;
@@ -96,8 +123,6 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 
   const pageInfo = getCurrentPageInfo();
 
-  const showPopup = emergencyCount > 0 && !popupDismissed;
-
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A] flex flex-col lg:flex-row">
 
@@ -105,7 +130,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
           <div
             className="absolute inset-0 bg-black/60"
-            onClick={() => setPopupDismissed(true)}
+            onClick={() => markAllAsSeen(emergencyItems)}
           />
           <div className="relative bg-white dark:bg-[#1E293B] rounded-2xl shadow-2xl w-full max-w-md mx-auto overflow-hidden">
             <div className="bg-red-600 px-5 py-4 flex items-center justify-between">
@@ -113,11 +138,11 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                 <AlertTriangle className="w-6 h-6 text-white animate-pulse" />
                 <span className="text-white font-bold text-lg">긴급공지 요청 접수</span>
                 <span className="bg-white text-red-600 text-xs font-bold px-2 py-0.5 rounded-full">
-                  {emergencyCount}건
+                  {unseenCount}건
                 </span>
               </div>
               <button
-                onClick={() => setPopupDismissed(true)}
+                onClick={() => markAllAsSeen(emergencyItems)}
                 className="p-1.5 rounded-full hover:bg-red-700 transition-colors"
                 data-testid="button-dismiss-emergency-popup"
               >
@@ -127,28 +152,24 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 
             <div className="px-5 py-4">
               <p className="text-sm text-[#64748B] dark:text-[#94A3B8] mb-3">
-                미처리된 긴급공지 요청이 {emergencyCount}건 있습니다. 즉시 확인해 주세요.
+                미확인 긴급공지 요청이 {unseenCount}건 있습니다. 즉시 확인해 주세요.
               </p>
 
               <div className="space-y-2 max-h-60 overflow-y-auto">
-                {emergencyItems.map((item) => (
+                {unseenItems.map((item) => (
                   <div
                     key={item.id}
                     className="border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/30 rounded-xl p-3"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0 flex-1">
-                        <p className="font-semibold text-sm text-[#0F172A] dark:text-white truncate">
-                          🚨 {item.title}
-                        </p>
-                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5 line-clamp-2">
-                          {item.content.replace(/\n\[첨부사진\].*$/s, '').trim()}
-                        </p>
-                        <p className="text-[10px] text-[#94A3B8] mt-1">
-                          {new Date(item.createdAt).toLocaleString('ko-KR')}
-                        </p>
-                      </div>
-                    </div>
+                    <p className="font-semibold text-sm text-[#0F172A] dark:text-white">
+                      🚨 {item.title}
+                    </p>
+                    <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5 line-clamp-2">
+                      {item.content.replace(/\n\[첨부사진\][\s\S]*$/g, '').trim()}
+                    </p>
+                    <p className="text-[10px] text-[#94A3B8] mt-1">
+                      {new Date(item.createdAt).toLocaleString('ko-KR')}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -156,15 +177,15 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 
             <div className="px-5 pb-5 flex gap-2">
               <button
-                onClick={() => setPopupDismissed(true)}
+                onClick={() => markAllAsSeen(emergencyItems)}
                 className="flex-1 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#334155] text-sm font-medium text-[#64748B] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#334155] transition-colors"
                 data-testid="button-emergency-popup-later"
               >
-                나중에 확인
+                확인했습니다
               </button>
               <Link href="/admin/inquiries">
                 <button
-                  onClick={() => setPopupDismissed(true)}
+                  onClick={() => markAllAsSeen(emergencyItems)}
                   className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold flex items-center justify-center gap-1.5 transition-colors"
                   data-testid="button-emergency-popup-goto"
                 >
@@ -254,9 +275,9 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                   >
                     <item.icon className="w-5 h-5" />
                     <span>{item.label}</span>
-                    {item.path === '/admin/inquiries' && emergencyCount > 0 && (
-                      <span className="ml-auto bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center">
-                        {emergencyCount}
+                    {item.path === '/admin/inquiries' && unseenCount > 0 && (
+                      <span className="ml-auto bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center leading-none">
+                        {unseenCount}
                       </span>
                     )}
                   </div>

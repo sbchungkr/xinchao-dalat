@@ -1,5 +1,6 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import AdminLayout from "./admin-layout";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -21,7 +22,10 @@ import {
   User,
   Calendar,
   MessageCircle,
-  MessagesSquare
+  MessagesSquare,
+  AlertTriangle,
+  ImageIcon,
+  Megaphone
 } from "lucide-react";
 import type { BusinessInquiry } from "@shared/schema";
 
@@ -29,6 +33,8 @@ const CATEGORY_INFO: Record<string, { icon: typeof Briefcase; label: string; col
   business: { icon: Briefcase, label: "비즈니스", color: "#3B82F6" },
   suggestion: { icon: Lightbulb, label: "제안", color: "#F59E0B" },
   report: { icon: AlertCircle, label: "제보", color: "#EF4444" },
+  other: { icon: HelpCircle, label: "기타", color: "#64748B" },
+  emergency_notice: { icon: AlertTriangle, label: "긴급공지", color: "#DC2626" },
 };
 
 interface InquiryThread {
@@ -41,15 +47,37 @@ interface InquiryThread {
   totalCount: number;
 }
 
+function parseInquiryContent(content: string): { text: string; imageUrl: string | null } {
+  const photoMarker = "\n[첨부사진]\n";
+  const idx = content.indexOf(photoMarker);
+  if (idx === -1) {
+    const marker2 = "\n\n[첨부사진]\n";
+    const idx2 = content.indexOf(marker2);
+    if (idx2 === -1) return { text: content, imageUrl: null };
+    const text = content.slice(0, idx2).trim();
+    const imageUrl = content.slice(idx2 + marker2.length).trim();
+    return { text, imageUrl: imageUrl || null };
+  }
+  const text = content.slice(0, idx).trim();
+  const imageUrl = content.slice(idx + photoMarker.length).trim();
+  return { text, imageUrl: imageUrl || null };
+}
+
 export default function AdminInquiries() {
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
   const [expandedThreadKey, setExpandedThreadKey] = useState<string | null>(null);
   const [feedbackText, setFeedbackText] = useState<Record<string, string>>({});
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
+  const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
 
   const { data: inquiries = [], isLoading } = useQuery<BusinessInquiry[]>({
     queryKey: ["/api/business-inquiries"],
   });
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("emergencyInquiriesViewed"));
+  }, []);
 
   const feedbackMutation = useMutation({
     mutationFn: async ({ id, feedback }: { id: string; feedback: string }) => {
@@ -57,6 +85,7 @@ export default function AdminInquiries() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/business-inquiries"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/emergency-notices/pending"] });
       toast({
         title: "답변이 등록되었습니다",
         description: "사용자에게 답변이 전달됩니다.",
@@ -137,9 +166,22 @@ export default function AdminInquiries() {
     });
   };
 
+  const handleCreateNotice = (inquiry: BusinessInquiry) => {
+    const { text, imageUrl } = parseInquiryContent(inquiry.content);
+    sessionStorage.setItem("emergencyNoticePreFill", JSON.stringify({
+      title: `[긴급공지] ${inquiry.title}`,
+      content: text,
+      imageUrl: imageUrl || "",
+      type: "urgent",
+    }));
+    setLocation("/admin/announcements");
+  };
+
   const renderInquiryItem = (inquiry: BusinessInquiry, isInThread: boolean = false) => {
     const categoryInfo = CATEGORY_INFO[inquiry.category] || CATEGORY_INFO.business;
     const CategoryIcon = categoryInfo.icon;
+    const { text: bodyText, imageUrl } = parseInquiryContent(inquiry.content);
+    const isEmergency = inquiry.category === "emergency_notice";
 
     return (
       <div key={inquiry.id} className={`${isInThread ? "border-l-2 border-[#E2E8F0] dark:border-[#334155] ml-4 pl-4" : ""}`}>
@@ -154,13 +196,13 @@ export default function AdminInquiries() {
               </div>
             )}
             <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
+              <div className="flex items-center gap-2 mb-1 flex-wrap">
                 <p className="font-medium text-[#0F172A] dark:text-white text-sm">
                   {inquiry.title}
                 </p>
                 <Badge 
                   variant={inquiry.status === "answered" ? "default" : "secondary"}
-                  className={`text-xs ${inquiry.status === "answered" ? "bg-green-500" : ""}`}
+                  className={`text-xs ${inquiry.status === "answered" ? "bg-green-500" : isEmergency ? "bg-red-100 text-red-700" : ""}`}
                 >
                   {inquiry.status === "answered" ? "답변완료" : "대기중"}
                 </Badge>
@@ -171,9 +213,40 @@ export default function AdminInquiries() {
                   {formatDateTime(inquiry.createdAt)}
                 </span>
               </div>
-              <div className="bg-[#F8FAFC] dark:bg-[#0F172A] rounded-lg p-3 text-sm text-[#0F172A] dark:text-white whitespace-pre-wrap">
-                {inquiry.content}
+              <div className={`rounded-lg p-3 text-sm text-[#0F172A] dark:text-white whitespace-pre-wrap ${isEmergency ? "bg-red-50 dark:bg-red-950/20 border border-red-100 dark:border-red-900" : "bg-[#F8FAFC] dark:bg-[#0F172A]"}`}>
+                {bodyText}
               </div>
+
+              {imageUrl && (
+                <div className="mt-2">
+                  <div className="flex items-center gap-1 text-xs text-[#64748B] mb-1">
+                    <ImageIcon className="w-3 h-3" />
+                    <span>첨부 사진</span>
+                  </div>
+                  <img
+                    src={imageUrl}
+                    alt="첨부 사진"
+                    className="rounded-lg max-h-64 object-contain border border-[#E2E8F0] dark:border-[#334155] cursor-pointer hover:opacity-90 transition-opacity"
+                    onClick={() => setLightboxUrl(imageUrl)}
+                    data-testid={`img-inquiry-photo-${inquiry.id}`}
+                  />
+                </div>
+              )}
+
+              {isEmergency && inquiry.status === "pending" && (
+                <div className="mt-2 flex gap-2 flex-wrap">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="text-xs h-7 border-red-200 text-red-600 hover:bg-red-50"
+                    onClick={() => handleCreateNotice(inquiry)}
+                    data-testid={`button-create-notice-${inquiry.id}`}
+                  >
+                    <Megaphone className="w-3 h-3 mr-1" />
+                    공지 작성하기
+                  </Button>
+                </div>
+              )}
               
               {inquiry.adminFeedback && (
                 <div className="mt-2 bg-[#1E3A5F]/5 dark:bg-[#1E3A5F]/20 rounded-lg p-3 border-l-4 border-[#1E3A5F]">
@@ -242,6 +315,25 @@ export default function AdminInquiries() {
 
   return (
     <AdminLayout>
+      {lightboxUrl && (
+        <div
+          className="fixed inset-0 z-[9999] bg-black/80 flex items-center justify-center p-4"
+          onClick={() => setLightboxUrl(null)}
+        >
+          <img
+            src={lightboxUrl}
+            alt="첨부 사진 크게 보기"
+            className="max-w-full max-h-full rounded-xl object-contain"
+          />
+          <button
+            className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white"
+            onClick={() => setLightboxUrl(null)}
+          >
+            <span className="text-2xl leading-none">×</span>
+          </button>
+        </div>
+      )}
+
       <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
@@ -267,6 +359,7 @@ export default function AdminInquiries() {
                   {Object.entries(CATEGORY_INFO).map(([key, info]) => {
                     const Icon = info.icon;
                     const count = inquiries.filter(i => i.category === key).length;
+                    if (count === 0) return null;
                     return (
                       <div key={key} className="flex items-center gap-1.5">
                         <Icon className="w-3 h-3 flex-shrink-0" style={{ color: info.color }} />
@@ -318,17 +411,30 @@ export default function AdminInquiries() {
           </Button>
           {Object.entries(CATEGORY_INFO).map(([key, info]) => {
             const Icon = info.icon;
+            const count = inquiries.filter(i => i.category === key).length;
+            if (count === 0) return null;
             return (
               <Button
                 key={key}
                 variant={categoryFilter === key ? "default" : "ghost"}
                 size="sm"
                 onClick={() => setCategoryFilter(key)}
-                className={`border-0 shadow-none ${categoryFilter === key ? "bg-[#1E3A5F] hover:bg-[#1E3A5F]/90" : ""}`}
+                className={`border-0 shadow-none ${
+                  categoryFilter === key 
+                    ? key === "emergency_notice" 
+                      ? "bg-red-600 hover:bg-red-700" 
+                      : "bg-[#1E3A5F] hover:bg-[#1E3A5F]/90"
+                    : ""
+                }`}
                 data-testid={`filter-category-${key}`}
               >
                 <Icon className="w-4 h-4 mr-1" />
                 {info.label}
+                {key === "emergency_notice" && count > 0 && (
+                  <span className="ml-1 bg-red-100 text-red-600 text-[10px] font-bold px-1.5 rounded-full">
+                    {count}
+                  </span>
+                )}
               </Button>
             );
           })}
@@ -345,12 +451,13 @@ export default function AdminInquiries() {
                 const isExpanded = expandedThreadKey === thread.threadKey;
                 const categoryInfo = CATEGORY_INFO[thread.category] || CATEGORY_INFO.business;
                 const CategoryIcon = categoryInfo.icon;
+                const isEmergency = thread.category === "emergency_notice";
                 
                 return (
-                  <div key={thread.threadKey} className="bg-white dark:bg-[#1E293B]">
+                  <div key={thread.threadKey} className={`${isEmergency ? "bg-red-50 dark:bg-red-950/10" : "bg-white dark:bg-[#1E293B]"}`}>
                     <button
                       onClick={() => setExpandedThreadKey(isExpanded ? null : thread.threadKey)}
-                      className="w-full flex items-center gap-3 py-3 px-4 hover:bg-[#F8FAFC] dark:hover:bg-[#334155] transition-colors text-left"
+                      className={`w-full flex items-center gap-3 py-3 px-4 hover:bg-[#F8FAFC] dark:hover:bg-[#334155] transition-colors text-left ${isEmergency ? "hover:bg-red-100/50" : ""}`}
                       data-testid={`thread-row-${thread.threadKey}`}
                     >
                       <div 
@@ -363,7 +470,7 @@ export default function AdminInquiries() {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 w-full">
                             <p className="font-medium text-[#0F172A] dark:text-white truncate">
-                              {thread.latestInquiry.title}
+                              {isEmergency && "🚨 "}{thread.latestInquiry.title}
                             </p>
                             {thread.totalCount > 1 && (
                               <Badge variant="outline" className="text-xs flex-shrink-0">
@@ -385,7 +492,7 @@ export default function AdminInquiries() {
                         </div>
                         <div className="flex items-center mt-1 lg:mt-0 lg:ml-2">
                           {thread.pendingCount > 0 ? (
-                            <Badge variant="secondary" className="bg-amber-100 text-amber-700 px-1.5 flex-shrink-0">
+                            <Badge variant="secondary" className={`px-1.5 flex-shrink-0 ${isEmergency ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-700"}`}>
                               <Clock className="w-3 h-3 mr-0.5" />
                               {thread.pendingCount}건 대기
                             </Badge>
