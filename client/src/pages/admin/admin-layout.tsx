@@ -16,16 +16,25 @@ import {
   Shield,
   ArrowLeft,
   Megaphone,
-  Bell,
   Briefcase,
   AlertTriangle,
-  X
+  X,
+  ExternalLink
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import logoIcon from "@assets/씬짜오다낭_-_복사본_1768832642456.jpg";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
+}
+
+interface EmergencyInquiry {
+  id: string;
+  userId: string;
+  title: string;
+  content: string;
+  createdAt: string;
+  status: string;
 }
 
 const menuItems = [
@@ -46,14 +55,24 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   const { user, logout } = useAuth();
   const { primaryColor } = useTheme();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [bannerDismissed, setBannerDismissed] = useState(false);
+  const [popupDismissed, setPopupDismissed] = useState(false);
+  const prevCountRef = useRef<number>(0);
 
-  const { data: emergencyData } = useQuery<{ count: number }>({
+  const { data: emergencyData } = useQuery<{ count: number; items: EmergencyInquiry[] }>({
     queryKey: ["/api/admin/emergency-notices/pending"],
     refetchInterval: 10000,
     enabled: !!user && ["admin", "subadmin"].includes(user.role || ""),
   });
+
   const emergencyCount = emergencyData?.count || 0;
+  const emergencyItems = emergencyData?.items || [];
+
+  useEffect(() => {
+    if (emergencyCount > prevCountRef.current) {
+      setPopupDismissed(false);
+    }
+    prevCountRef.current = emergencyCount;
+  }, [emergencyCount]);
 
   const isActive = (path: string, exact?: boolean) => {
     if (exact) return location === path;
@@ -70,10 +89,6 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     }
   }, []);
 
-  useEffect(() => {
-    if (emergencyCount > 0) setBannerDismissed(false);
-  }, [emergencyCount]);
-
   const getCurrentPageInfo = () => {
     const currentItem = menuItems.find(item => isActive(item.path, item.exact));
     return currentItem || { label: '관리자', subtitle: '' };
@@ -81,8 +96,87 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 
   const pageInfo = getCurrentPageInfo();
 
+  const showPopup = emergencyCount > 0 && !popupDismissed;
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A] flex flex-col lg:flex-row">
+
+      {showPopup && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+          <div
+            className="absolute inset-0 bg-black/60"
+            onClick={() => setPopupDismissed(true)}
+          />
+          <div className="relative bg-white dark:bg-[#1E293B] rounded-2xl shadow-2xl w-full max-w-md mx-auto overflow-hidden">
+            <div className="bg-red-600 px-5 py-4 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="w-6 h-6 text-white animate-pulse" />
+                <span className="text-white font-bold text-lg">긴급공지 요청 접수</span>
+                <span className="bg-white text-red-600 text-xs font-bold px-2 py-0.5 rounded-full">
+                  {emergencyCount}건
+                </span>
+              </div>
+              <button
+                onClick={() => setPopupDismissed(true)}
+                className="p-1.5 rounded-full hover:bg-red-700 transition-colors"
+                data-testid="button-dismiss-emergency-popup"
+              >
+                <X className="w-5 h-5 text-white" />
+              </button>
+            </div>
+
+            <div className="px-5 py-4">
+              <p className="text-sm text-[#64748B] dark:text-[#94A3B8] mb-3">
+                미처리된 긴급공지 요청이 {emergencyCount}건 있습니다. 즉시 확인해 주세요.
+              </p>
+
+              <div className="space-y-2 max-h-60 overflow-y-auto">
+                {emergencyItems.map((item) => (
+                  <div
+                    key={item.id}
+                    className="border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/30 rounded-xl p-3"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0 flex-1">
+                        <p className="font-semibold text-sm text-[#0F172A] dark:text-white truncate">
+                          🚨 {item.title}
+                        </p>
+                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5 line-clamp-2">
+                          {item.content.replace(/\n\[첨부사진\].*$/s, '').trim()}
+                        </p>
+                        <p className="text-[10px] text-[#94A3B8] mt-1">
+                          {new Date(item.createdAt).toLocaleString('ko-KR')}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="px-5 pb-5 flex gap-2">
+              <button
+                onClick={() => setPopupDismissed(true)}
+                className="flex-1 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#334155] text-sm font-medium text-[#64748B] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#334155] transition-colors"
+                data-testid="button-emergency-popup-later"
+              >
+                나중에 확인
+              </button>
+              <Link href="/admin/inquiries">
+                <button
+                  onClick={() => setPopupDismissed(true)}
+                  className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold flex items-center justify-center gap-1.5 transition-colors"
+                  data-testid="button-emergency-popup-goto"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  문의 관리 바로가기
+                </button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
       <header 
         className="lg:hidden fixed top-0 left-0 right-0 z-40 h-14 flex items-center px-4"
         style={{ backgroundColor: primaryColor }}
@@ -160,6 +254,11 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                   >
                     <item.icon className="w-5 h-5" />
                     <span>{item.label}</span>
+                    {item.path === '/admin/inquiries' && emergencyCount > 0 && (
+                      <span className="ml-auto bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center">
+                        {emergencyCount}
+                      </span>
+                    )}
                   </div>
                 </Link>
               );
@@ -201,28 +300,6 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         />
       )}
       <main className="flex-1 min-h-screen overflow-auto pt-14 lg:pt-0">
-        {emergencyCount > 0 && !bannerDismissed && (
-          <div className="bg-red-600 text-white px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
-            <div className="flex items-center gap-2 min-w-0">
-              <AlertTriangle className="w-5 h-5 shrink-0 animate-pulse" />
-              <span className="font-semibold text-sm">
-                🚨 긴급공지 요청 {emergencyCount}건 미처리
-              </span>
-              <Link href="/admin/inquiries">
-                <span className="text-xs underline underline-offset-2 cursor-pointer whitespace-nowrap hover:text-red-100">
-                  문의 관리에서 확인 →
-                </span>
-              </Link>
-            </div>
-            <button
-              onClick={() => setBannerDismissed(true)}
-              className="p-1 rounded hover:bg-red-700 transition-colors shrink-0"
-              data-testid="button-dismiss-emergency-banner"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        )}
         <div className="p-4 lg:p-8 px-2 lg:px-6 py-2">
           {children}
         </div>

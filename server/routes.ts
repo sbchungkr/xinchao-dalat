@@ -5,7 +5,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo, userChecklist, type InsertUserChecklist, updateUserChecklistSchema, userItineraries, type InsertUserItinerary, salesLeads, type InsertSalesLead } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, businessInquiries, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo, userChecklist, type InsertUserChecklist, updateUserChecklistSchema, userItineraries, type InsertUserItinerary, salesLeads, type InsertSalesLead } from "@shared/schema";
 import { eq, asc, desc, ne, and, or, isNull, sql, like, ilike, inArray, gte, lte } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -1786,11 +1786,11 @@ ${relationContext}
       if (!req.user || !["admin", "subadmin"].includes(req.user.role)) {
         return res.status(403).json({ error: "관리자 권한이 필요합니다." });
       }
-      const result = await db.select({ count: sql<number>`count(*)` })
+      const items = await db.select()
         .from(businessInquiries)
-        .where(and(eq(businessInquiries.category, "emergency_notice"), eq(businessInquiries.status, "pending")));
-      const count = Number(result[0]?.count || 0);
-      res.json({ count });
+        .where(and(eq(businessInquiries.category, "emergency_notice"), eq(businessInquiries.status, "pending")))
+        .orderBy(desc(businessInquiries.createdAt));
+      res.json({ count: items.length, items });
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch pending emergency notices" });
     }
