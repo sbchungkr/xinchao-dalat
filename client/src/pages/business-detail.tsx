@@ -202,9 +202,8 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
 
 const EMPTY_BUSINESS_HOURS = { weekday: '', weekend: '', holiday: '', breakTime: '' };
 
-export default function BusinessDetail({ businessId }: { businessId?: string } = {}) {
-  const params = useParams<{ id: string }>();
-  const id = businessId || params.id;
+export default function BusinessDetail() {
+  const { id } = useParams<{ id: string }>();
   const { primaryColor } = useTheme();
   const { toast } = useToast();
   const { isItemSaved, toggleItem } = useSavedItems();
