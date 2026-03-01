@@ -1006,6 +1006,7 @@ interface Place {
   latitude?: number;
   longitude?: number;
   userId?: string;
+  bizNumber?: number;
   businessOrigin?: 'korean' | 'vietnamese';
   businessHours?: {
     weekday?: string;
@@ -1515,6 +1516,7 @@ export default function Places() {
         latitude: b.latitude || undefined,
         longitude: b.longitude || undefined,
         userId: b.userId || undefined,
+        bizNumber: b.bizNumber || undefined,
         businessHours: b.businessHours ? (typeof b.businessHours === "string" ? JSON.parse(b.businessHours) : b.businessHours) : undefined,
       };
     });
