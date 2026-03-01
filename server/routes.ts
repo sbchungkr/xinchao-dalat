@@ -96,6 +96,45 @@ async function extractCoordinatesFromMapUrl(mapUrl: string): Promise<{ latitude:
   }
 }
 
+async function seedSalesLeadsIfEmpty() {
+  try {
+    const result = await db.select({ count: sql<number>`count(*)` }).from(salesLeads);
+    const count = Number(result[0]?.count || 0);
+    if (count === 0) {
+      console.log("[seed] sales_leads table is empty, seeding data...");
+      const seedPath = path.join(process.cwd(), "server", "sales-leads-seed.json");
+      if (!fs.existsSync(seedPath)) {
+        console.log("[seed] seed file not found, skipping");
+        return;
+      }
+      const data = JSON.parse(fs.readFileSync(seedPath, "utf8"));
+      const batchSize = 50;
+      for (let i = 0; i < data.length; i += batchSize) {
+        const batch = data.slice(i, i + batchSize).map((d: any) => ({
+          category: d.category || "",
+          businessName: d.business_name || "",
+          description: d.description || "",
+          address: d.address || "",
+          area: d.area || "",
+          contactPhone: d.contact_phone || "",
+          contactKakao: d.contact_kakao || "",
+          contactZalo: d.contact_zalo || "",
+          contactPerson: d.contact_person || "",
+          contactPosition: d.contact_position || "",
+          isKoreanOwned: d.is_korean_owned || false,
+          status: d.status || "미방문",
+          memo: d.memo || "",
+          priority: d.priority || "",
+        }));
+        await db.insert(salesLeads).values(batch);
+      }
+      console.log(`[seed] Inserted ${data.length} sales leads`);
+    }
+  } catch (e) {
+    console.error("[seed] Failed to seed sales leads:", e);
+  }
+}
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -104,6 +143,8 @@ export async function registerRoutes(
   // Setup cookie parser and auth middleware
   app.use(cookieParser());
   app.use(authMiddleware);
+
+  await seedSalesLeadsIfEmpty();
   
   // Register object storage routes for file uploads
   registerObjectStorageRoutes(app);
