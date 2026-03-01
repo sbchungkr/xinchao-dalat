@@ -8108,7 +8108,7 @@ ${relationContext}
         conditions.push(eq(salesLeads.lastVisitDate, String(visitDate)));
       }
       const where = conditions.length > 0 ? and(...conditions) : undefined;
-      const leads = await db.select().from(salesLeads).where(where).orderBy(asc(salesLeads.category), asc(salesLeads.id));
+      const leads = await db.select().from(salesLeads).where(where).orderBy(asc(salesLeads.category), asc(salesLeads.businessName));
       res.json(leads);
     } catch (error) {
       console.error("Sales leads fetch error:", error);
