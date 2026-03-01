@@ -118,7 +118,7 @@ const dashboardCards = [
     image: emergencyImage
   },
   {
-    title: "비즈니스 문의/제안/제보",
+    title: "비즈니스 문의/제안/제보/긴급공지요청",
     subtitle: "입점문의, 광고, 협업, 샵관리 프로그램제작문의",
     icon: Briefcase,
     href: "/business-inquiry",

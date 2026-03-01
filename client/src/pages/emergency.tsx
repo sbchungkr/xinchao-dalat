@@ -301,7 +301,11 @@ export default function Emergency() {
               </div>
               <div className="space-y-2">
                 {LOST_PERSON_STEPS.map((step, index) => (
-                  <p key={index} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{step}</p>
+                  step.includes("↳") ? (
+                    <p key={index} className="text-xs text-[#5B7AA2] dark:text-[#7FA7D4] pl-4">↳ {step.replace(/\s*↳\s*/, "")}</p>
+                  ) : (
+                    <p key={index} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{step}</p>
+                  )
                 ))}
               </div>
             </div>
