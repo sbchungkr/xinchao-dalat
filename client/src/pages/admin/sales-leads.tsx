@@ -28,7 +28,7 @@ import {
 } from "lucide-react";
 import type { SalesLead } from "@shared/schema";
 
-const STATUS_OPTIONS = ["미접촉", "상담중", "긍정적", "보류", "거절", "계약완료"] as const;
+const STATUS_OPTIONS = ["미방문", "상담중", "보류", "거절", "계약완료"] as const;
 const INTEREST_OPTIONS = ["상", "중", "하"] as const;
 const SALES_METHODS = ["직접 방문", "전화", "카카오톡", "Zalo", "소개", "기타"];
 const AREA_OPTIONS = ["한시장", "미케비치", "한강", "바나힐", "호이안", "손트라", "응우하인선", "기타"];
@@ -38,9 +38,8 @@ const PRIORITY_OPTIONS = ["높음", "보통", "낮음"];
 
 function getStatusColor(status: string) {
   switch (status) {
-    case "미접촉": return "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300";
+    case "미방문": return "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300";
     case "상담중": return "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300";
-    case "긍정적": return "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300";
     case "보류": return "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300";
     case "거절": return "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300";
     case "계약완료": return "bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300";
@@ -50,9 +49,8 @@ function getStatusColor(status: string) {
 
 function getStatusIcon(status: string) {
   switch (status) {
-    case "미접촉": return <Clock className="w-3 h-3" />;
+    case "미방문": return <Clock className="w-3 h-3" />;
     case "상담중": return <MessageSquare className="w-3 h-3" />;
-    case "긍정적": return <TrendingUp className="w-3 h-3" />;
     case "보류": return <Pause className="w-3 h-3" />;
     case "거절": return <XCircle className="w-3 h-3" />;
     case "계약완료": return <CheckCircle2 className="w-3 h-3" />;
@@ -159,31 +157,23 @@ export default function AdminSalesLeads() {
   const totalLeads = stats?.total || 0;
   const contracted = stats?.byStatus?.find(s => s.status === "계약완료")?.count || 0;
   const inProgress = stats?.byStatus?.find(s => s.status === "상담중")?.count || 0;
-  const positive = stats?.byStatus?.find(s => s.status === "긍정적")?.count || 0;
+  const visited = totalLeads - (stats?.byStatus?.find(s => s.status === "미방문")?.count || 0);
 
   return (
     <AdminLayout>
       <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-xl font-bold text-[#0F172A] dark:text-white" data-testid="text-page-title">영업 관리</h1>
-            <p className="text-xs text-[#64748B] mt-0.5">다낭 핫플레이스 입점 영업 장부</p>
-          </div>
-          <Button
-            size="sm"
-            onClick={() => setShowAddForm(true)}
-            className="bg-[#5B7AA2] hover:bg-[#4A6A92] text-white"
-            data-testid="button-add-lead"
-          >
-            <Plus className="w-4 h-4 mr-1" />
-            업소 추가
-          </Button>
+        <div>
+          <h1 className="text-xl font-bold text-[#0F172A] dark:text-white" data-testid="text-page-title">영업 관리</h1>
+          <p className="text-xs text-[#64748B] mt-0.5">다낭 핫플레이스 입점 영업 장부</p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        <div className="grid grid-cols-3 gap-2">
           <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
             <p className="text-xs text-[#64748B]">전체 업소</p>
-            <p className="text-xl font-bold text-[#0F172A] dark:text-white" data-testid="text-total-leads">{totalLeads}</p>
+            <div className="flex items-baseline gap-2">
+              <p className="text-xl font-bold text-[#0F172A] dark:text-white" data-testid="text-total-leads">{totalLeads}</p>
+              <p className="text-sm text-green-600 font-medium" data-testid="text-visited">방문 {visited}</p>
+            </div>
           </div>
           <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
             <p className="text-xs text-[#64748B]">계약완료</p>
@@ -192,10 +182,6 @@ export default function AdminSalesLeads() {
           <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
             <p className="text-xs text-[#64748B]">상담중</p>
             <p className="text-xl font-bold text-blue-600" data-testid="text-in-progress">{inProgress}</p>
-          </div>
-          <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
-            <p className="text-xs text-[#64748B]">긍정적</p>
-            <p className="text-xl font-bold text-green-600" data-testid="text-positive">{positive}</p>
           </div>
         </div>
 
@@ -241,6 +227,15 @@ export default function AdminSalesLeads() {
               </button>
             )}
           </div>
+          <Button
+            size="sm"
+            onClick={() => setShowAddForm(true)}
+            className="h-9 bg-[#5B7AA2] hover:bg-[#4A6A92] text-white"
+            data-testid="button-add-lead"
+          >
+            <Plus className="w-4 h-4 mr-1" />
+            업소 추가
+          </Button>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
@@ -327,10 +322,30 @@ export default function AdminSalesLeads() {
                               </td>
                               <td className="px-3 py-2 text-[#64748B] max-w-[180px] truncate">{lead.description}</td>
                               <td className="px-3 py-2">
-                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium ${getStatusColor(lead.status)}`}>
-                                  {getStatusIcon(lead.status)}
-                                  {lead.status}
-                                </span>
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    const newStatus = lead.status === "미방문" ? "상담중" : "미방문";
+                                    updateMutation.mutate({ id: lead.id, data: { status: newStatus, ...(newStatus === "상담중" ? { visitCount: (lead.visitCount || 0) + 1, lastVisitDate: new Date().toISOString().split("T")[0] } : {}) } });
+                                  }}
+                                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-medium transition-colors cursor-pointer ${
+                                    lead.status !== "미방문"
+                                      ? "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300"
+                                      : "bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400"
+                                  }`}
+                                  data-testid={`button-toggle-status-${lead.id}`}
+                                >
+                                  <div className={`w-3 h-3 rounded-full border-2 flex items-center justify-center ${
+                                    lead.status !== "미방문"
+                                      ? "border-green-500 bg-green-500"
+                                      : "border-gray-400 bg-transparent"
+                                  }`}>
+                                    {lead.status !== "미방문" && (
+                                      <CheckCircle2 className="w-2.5 h-2.5 text-white" />
+                                    )}
+                                  </div>
+                                  {lead.status === "미방문" ? "미방문" : "방문"}
+                                </button>
                               </td>
                               <td className="px-3 py-2">
                                 {lead.interestLevel && (
