@@ -1,6 +1,6 @@
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
+import BusinessDetail from "./business-detail";
 
 export default function BizPage() {
   const params = useParams<{ number: string }>();
@@ -15,12 +15,6 @@ export default function BizPage() {
     },
     enabled: !!params.number,
   });
-
-  useEffect(() => {
-    if (business?.id) {
-      setLocation(`/business/${business.id}`, { replace: true });
-    }
-  }, [business, setLocation]);
 
   if (isLoading) {
     return (
@@ -51,5 +45,5 @@ export default function BizPage() {
     );
   }
 
-  return null;
+  return <BusinessDetail businessId={business.id} />;
 }

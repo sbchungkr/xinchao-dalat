@@ -305,6 +305,7 @@ function SearchModal({
           alerts: alertsArr.length > 0 ? alertsArr : undefined,
           latitude: b.latitude,
           longitude: b.longitude,
+          bizNumber: b.bizNumber || undefined,
           businessOrigin: b.businessOrigin,
           businessHours: b.businessHours ? (typeof b.businessHours === 'string' ? JSON.parse(b.businessHours) : b.businessHours) : undefined,
         };
@@ -1133,6 +1134,14 @@ export default function Places() {
   const [initialUrlPlaceId] = useState(urlPlaceId);
   const [cameFromMyList] = useState(urlFromParam === 'my-list');
   const [, setLocation] = useLocation();
+
+  const openPlace = (place: Place) => {
+    if (place.bizNumber) {
+      setLocation(`/biz/${place.bizNumber}`);
+    } else {
+      setSelectedPlace(place);
+    }
+  };
   
   // Set loading state when URL changes to a place ID
   useEffect(() => {
@@ -1248,6 +1257,7 @@ export default function Places() {
           alerts: alertsArr.length > 0 ? alertsArr : undefined,
           latitude: b.latitude,
           longitude: b.longitude,
+          bizNumber: b.bizNumber || undefined,
           businessOrigin: b.businessOrigin,
           businessHours: b.businessHours ? (typeof b.businessHours === 'string' ? JSON.parse(b.businessHours) : b.businessHours) : undefined,
           distance: b.distance,
@@ -2042,7 +2052,7 @@ export default function Places() {
                     <div
                       key={business.id}
                       className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
-                      onClick={() => setSelectedPlace(business as Place)}
+                      onClick={() => openPlace(business as Place)}
                       data-testid={`nearby-business-${business.id}`}
                     >
                       <div className="flex gap-3">
@@ -2110,7 +2120,7 @@ export default function Places() {
                           <div
                             key={business.id}
                             className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
-                            onClick={() => setSelectedPlace(business as Place)}
+                            onClick={() => openPlace(business as Place)}
                             data-testid={`nearby-business-${business.id}`}
                           >
                             <div className="flex gap-3">
@@ -2260,7 +2270,7 @@ export default function Places() {
                   >
                     <div 
                       className="aspect-[16/9] relative cursor-pointer"
-                      onClick={() => setSelectedPlace(place)}
+                      onClick={() => openPlace(place)}
                     >
                       <OptimizedImage 
                         src={place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
@@ -2405,7 +2415,7 @@ export default function Places() {
           setParsedSearchInfo={setParsedSearchInfo}
           primaryColor={primaryColor}
           onSelectPlace={(place) => {
-            setSelectedPlace(place);
+            openPlace(place);
             setShowSearchModal(false);
             setCameFromSearchModal(true);
           }}
