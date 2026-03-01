@@ -95,9 +95,9 @@ interface EmergencySection {
 
 const EMERGENCY_SECTIONS: EmergencySection[] = [
   { id: "emergency", title: "긴급 전화번호", icon: "phone", color: "#FF4444", image: emergencyCallImage },
-  { id: "lostperson", title: "아이/노인 실종시", icon: "lostperson", color: "#FF6B6B", image: lostPersonImage },
-  { id: "passport", title: "여권 분실시", icon: "passport", color: "#5B8DEF", image: passportImage },
-  { id: "theft", title: "물품 도난시", icon: "theft", color: "#9B59B6", image: theftImage },
+  { id: "lostperson", title: "아이/노인 실종", icon: "lostperson", color: "#FF6B6B", image: lostPersonImage },
+  { id: "passport", title: "여권분실", icon: "passport", color: "#5B8DEF", image: passportImage },
+  { id: "theft", title: "물품도난", icon: "theft", color: "#9B59B6", image: theftImage },
   { id: "accident", title: "사고/응급 상황", icon: "accident", color: "#E74C3C", image: accidentImage },
   { id: "hospital", title: "한국어 통역 병원", icon: "hospital", color: "#27AE60", image: hospitalImage },
   // { id: "pharmacy", title: "한국인 약국", icon: "pharmacy", color: "#5DADE2", image: pharmacyImage },
