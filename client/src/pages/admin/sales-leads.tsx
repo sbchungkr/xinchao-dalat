@@ -13,9 +13,6 @@ import {
   ChevronRight,
   Edit,
   Trash2,
-  Phone,
-  MapPin,
-  Calendar,
   X,
   Save,
   Building2,
@@ -25,8 +22,9 @@ import {
   XCircle,
   Pause,
   MessageSquare,
-  User,
   FileText,
+  Footprints,
+  CalendarSearch,
 } from "lucide-react";
 import type { SalesLead } from "@shared/schema";
 
@@ -50,18 +48,6 @@ function getStatusColor(status: string) {
   }
 }
 
-function getStatusIcon(status: string) {
-  switch (status) {
-    case "미접촉": return <Clock className="w-3 h-3" />;
-    case "상담중": return <MessageSquare className="w-3 h-3" />;
-    case "긍정적": return <TrendingUp className="w-3 h-3" />;
-    case "보류": return <Pause className="w-3 h-3" />;
-    case "거절": return <XCircle className="w-3 h-3" />;
-    case "계약완료": return <CheckCircle2 className="w-3 h-3" />;
-    default: return null;
-  }
-}
-
 function getInterestColor(level: string) {
   switch (level) {
     case "상": return "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300";
@@ -71,31 +57,47 @@ function getInterestColor(level: string) {
   }
 }
 
+function getVisitLabel(count: number) {
+  if (!count || count === 0) return "미방문";
+  return `${count}회 방문`;
+}
+
+function getVisitStyle(count: number) {
+  if (!count || count === 0) return "bg-gray-100 text-gray-500 border-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-700";
+  return "bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-900 dark:text-emerald-300 dark:border-emerald-700";
+}
+
+function getTodayString() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 export default function AdminSalesLeads() {
   const { toast } = useToast();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [searchTerm, setSearchTerm] = useState("");
+  const [visitDateFilter, setVisitDateFilter] = useState("");
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
   const [editingLead, setEditingLead] = useState<SalesLead | null>(null);
   const [showAddForm, setShowAddForm] = useState(false);
-  const [newLead, setNewLead] = useState<Partial<SalesLead>>({ category: "", businessName: "", description: "" });
 
-  const { data: categories = [], isLoading: catLoading } = useQuery<{ category: string; count: number }[]>({
+  const { data: categories = [] } = useQuery<{ category: string; count: number }[]>({
     queryKey: ["/api/admin/sales-leads/categories"],
   });
 
-  const { data: stats } = useQuery<{ total: number; byStatus: { status: string; count: number }[] }>({
+  const { data: stats } = useQuery<{ total: number; visited: number; byStatus: { status: string; count: number }[] }>({
     queryKey: ["/api/admin/sales-leads/stats"],
   });
 
   const { data: leads = [], isLoading } = useQuery<SalesLead[]>({
-    queryKey: ["/api/admin/sales-leads", selectedCategory, selectedStatus, searchTerm],
+    queryKey: ["/api/admin/sales-leads", selectedCategory, selectedStatus, searchTerm, visitDateFilter],
     queryFn: async () => {
       const params = new URLSearchParams();
       if (selectedCategory !== "all") params.set("category", selectedCategory);
       if (selectedStatus !== "all") params.set("status", selectedStatus);
       if (searchTerm) params.set("search", searchTerm);
+      if (visitDateFilter) params.set("visitDate", visitDateFilter);
       const res = await fetch(`/api/admin/sales-leads?${params}`, { credentials: "include" });
       if (!res.ok) throw new Error("Failed to fetch");
       return res.json();
@@ -118,6 +120,19 @@ export default function AdminSalesLeads() {
     },
   });
 
+  const visitToggleMutation = useMutation({
+    mutationFn: async ({ id, newCount }: { id: number; newCount: number }) => {
+      return apiRequest("PATCH", `/api/admin/sales-leads/${id}`, {
+        visitCount: newCount,
+        lastVisitDate: getTodayString(),
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/sales-leads"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/sales-leads/stats"] });
+    },
+  });
+
   const createMutation = useMutation({
     mutationFn: async (data: Partial<SalesLead>) => {
       return apiRequest("POST", "/api/admin/sales-leads", data);
@@ -127,7 +142,6 @@ export default function AdminSalesLeads() {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/sales-leads/stats"] });
       queryClient.invalidateQueries({ queryKey: ["/api/admin/sales-leads/categories"] });
       setShowAddForm(false);
-      setNewLead({ category: "", businessName: "", description: "" });
       toast({ title: "등록 완료", description: "업소가 추가되었습니다." });
     },
     onError: () => {
@@ -165,9 +179,6 @@ export default function AdminSalesLeads() {
     return acc;
   }, {});
 
-  const allCategoryKeys = Object.keys(groupedLeads);
-  const allExpanded = allCategoryKeys.length > 0 && allCategoryKeys.every(k => expandedCategories.has(k));
-
   const handleCategoryFilter = (cat: string) => {
     setSelectedCategory(cat);
     if (cat === "all") {
@@ -177,46 +188,36 @@ export default function AdminSalesLeads() {
     }
   };
 
+  const handleVisitToggle = (lead: SalesLead) => {
+    const newCount = (lead.visitCount || 0) + 1;
+    visitToggleMutation.mutate({ id: lead.id, newCount });
+  };
+
   const totalLeads = stats?.total || 0;
+  const visitedLeads = stats?.visited || 0;
   const contracted = stats?.byStatus?.find(s => s.status === "계약완료")?.count || 0;
   const inProgress = stats?.byStatus?.find(s => s.status === "상담중")?.count || 0;
-  const positive = stats?.byStatus?.find(s => s.status === "긍정적")?.count || 0;
 
   return (
     <AdminLayout>
       <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-xl font-bold text-[#0F172A] dark:text-white" data-testid="text-page-title">영업 관리</h1>
-            <p className="text-xs text-[#64748B] mt-0.5">다낭 핫플레이스 입점 영업 장부</p>
-          </div>
-          <Button
-            size="sm"
-            onClick={() => setShowAddForm(true)}
-            className="bg-[#5B7AA2] hover:bg-[#4A6A92] text-white"
-            data-testid="button-add-lead"
-          >
-            <Plus className="w-4 h-4 mr-1" />
-            업소 추가
-          </Button>
+        <div>
+          <h1 className="text-xl font-bold text-[#0F172A] dark:text-white" data-testid="text-page-title">영업 관리</h1>
+          <p className="text-xs text-[#64748B] mt-0.5">다낭 핫플레이스 입점 영업 장부</p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        <div className="grid grid-cols-3 gap-2">
           <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
             <p className="text-xs text-[#64748B]">전체 업소</p>
             <p className="text-xl font-bold text-[#0F172A] dark:text-white" data-testid="text-total-leads">{totalLeads}</p>
           </div>
           <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
+            <p className="text-xs text-[#64748B]">방문 업소</p>
+            <p className="text-xl font-bold text-emerald-600" data-testid="text-visited">{visitedLeads}</p>
+          </div>
+          <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
             <p className="text-xs text-[#64748B]">계약완료</p>
             <p className="text-xl font-bold text-purple-600" data-testid="text-contracted">{contracted}</p>
-          </div>
-          <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
-            <p className="text-xs text-[#64748B]">상담중</p>
-            <p className="text-xl font-bold text-blue-600" data-testid="text-in-progress">{inProgress}</p>
-          </div>
-          <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
-            <p className="text-xs text-[#64748B]">긍정적</p>
-            <p className="text-xl font-bold text-green-600" data-testid="text-positive">{positive}</p>
           </div>
         </div>
 
@@ -243,6 +244,37 @@ export default function AdminSalesLeads() {
               <option key={s} value={s}>{s}</option>
             ))}
           </select>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <div className="relative flex-1">
+            <CalendarSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
+            <Input
+              type="date"
+              value={visitDateFilter}
+              onChange={(e) => setVisitDateFilter(e.target.value)}
+              className="pl-9 h-9 text-sm"
+              data-testid="input-visit-date"
+            />
+          </div>
+          {visitDateFilter && (
+            <button
+              onClick={() => setVisitDateFilter("")}
+              className="h-9 px-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-xs text-[#64748B] hover:bg-[#F1F5F9] dark:hover:bg-[#334155] transition-colors whitespace-nowrap"
+              data-testid="button-clear-date"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
+          <Button
+            size="sm"
+            onClick={() => setShowAddForm(true)}
+            className="bg-[#5B7AA2] hover:bg-[#4A6A92] text-white h-9 whitespace-nowrap"
+            data-testid="button-add-lead"
+          >
+            <Plus className="w-4 h-4 mr-1" />
+            업소 추가
+          </Button>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
@@ -296,15 +328,14 @@ export default function AdminSalesLeads() {
                     <span className="font-semibold text-sm text-[#0F172A] dark:text-white">{category}</span>
                     <Badge variant="secondary" className="text-[10px] h-5">{categoryLeads.length}개</Badge>
                   </div>
-                  <div className="flex gap-1">
+                  <div className="flex gap-1 flex-wrap justify-end">
                     {(() => {
-                      const statusMap: Record<string, number> = {};
-                      categoryLeads.forEach(l => { statusMap[l.status] = (statusMap[l.status] || 0) + 1; });
-                      return Object.entries(statusMap).map(([s, c]) => (
-                        <span key={s} className={`text-[10px] px-1.5 py-0.5 rounded-full ${getStatusColor(s)}`}>
-                          {s} {c}
+                      const visited = categoryLeads.filter(l => (l.visitCount || 0) > 0).length;
+                      return (
+                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">
+                          방문 {visited}/{categoryLeads.length}
                         </span>
-                      ));
+                      );
                     })()}
                   </div>
                 </button>
@@ -316,13 +347,12 @@ export default function AdminSalesLeads() {
                         <thead>
                           <tr className="bg-[#F8FAFC] dark:bg-[#0F172A]">
                             <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">업소명</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">대표메뉴/서비스</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">상태</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">관심도</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">방문</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">담당자</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">연락처</th>
-                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap">다음연락</th>
+                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">대표메뉴/서비스</th>
+                            <th className="px-3 py-2 text-center font-medium text-[#64748B] whitespace-nowrap">방문</th>
+                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">관심도</th>
+                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">담당자</th>
+                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">연락처</th>
+                            <th className="px-3 py-2 text-left font-medium text-[#64748B] whitespace-nowrap hidden sm:table-cell">마지막방문</th>
                             <th className="px-3 py-2 text-center font-medium text-[#64748B] whitespace-nowrap">관리</th>
                           </tr>
                         </thead>
@@ -336,24 +366,27 @@ export default function AdminSalesLeads() {
                               <td className="px-3 py-2 font-medium text-[#0F172A] dark:text-white whitespace-nowrap max-w-[150px] truncate">
                                 {lead.businessName}
                               </td>
-                              <td className="px-3 py-2 text-[#64748B] max-w-[180px] truncate">{lead.description}</td>
-                              <td className="px-3 py-2">
-                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium ${getStatusColor(lead.status)}`}>
-                                  {getStatusIcon(lead.status)}
-                                  {lead.status}
-                                </span>
+                              <td className="px-3 py-2 text-[#64748B] max-w-[180px] truncate hidden sm:table-cell">{lead.description}</td>
+                              <td className="px-3 py-2 text-center">
+                                <button
+                                  onClick={() => handleVisitToggle(lead)}
+                                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold border transition-all active:scale-95 ${getVisitStyle(lead.visitCount || 0)}`}
+                                  data-testid={`button-visit-toggle-${lead.id}`}
+                                >
+                                  <Footprints className="w-3 h-3" />
+                                  {getVisitLabel(lead.visitCount || 0)}
+                                </button>
                               </td>
-                              <td className="px-3 py-2">
+                              <td className="px-3 py-2 hidden sm:table-cell">
                                 {lead.interestLevel && (
                                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${getInterestColor(lead.interestLevel)}`}>
                                     {lead.interestLevel}
                                   </span>
                                 )}
                               </td>
-                              <td className="px-3 py-2 text-[#64748B]">{lead.visitCount || 0}회</td>
-                              <td className="px-3 py-2 text-[#64748B] whitespace-nowrap">{lead.contactPerson || "-"}</td>
-                              <td className="px-3 py-2 text-[#64748B] whitespace-nowrap">{lead.contactPhone || "-"}</td>
-                              <td className="px-3 py-2 text-[#64748B] whitespace-nowrap">{lead.nextContactDate || "-"}</td>
+                              <td className="px-3 py-2 text-[#64748B] whitespace-nowrap hidden sm:table-cell">{lead.contactPerson || "-"}</td>
+                              <td className="px-3 py-2 text-[#64748B] whitespace-nowrap hidden sm:table-cell">{lead.contactPhone || "-"}</td>
+                              <td className="px-3 py-2 text-[#64748B] whitespace-nowrap hidden sm:table-cell">{lead.lastVisitDate || "-"}</td>
                               <td className="px-3 py-2">
                                 <div className="flex items-center justify-center gap-1">
                                   <button
@@ -389,7 +422,9 @@ export default function AdminSalesLeads() {
             {Object.keys(groupedLeads).length === 0 && (
               <div className="text-center py-12 text-[#94A3B8]">
                 <Building2 className="w-12 h-12 mx-auto mb-3 opacity-50" />
-                <p className="text-sm">검색 결과가 없습니다.</p>
+                <p className="text-sm">
+                  {visitDateFilter ? `${visitDateFilter}에 방문한 업소가 없습니다.` : "검색 결과가 없습니다."}
+                </p>
               </div>
             )}
           </div>
@@ -408,7 +443,7 @@ export default function AdminSalesLeads() {
       {showAddForm && (
         <AddLeadModal
           categories={categories.map(c => c.category)}
-          onClose={() => { setShowAddForm(false); setNewLead({ category: "", businessName: "", description: "" }); }}
+          onClose={() => setShowAddForm(false)}
           onSave={(data) => createMutation.mutate(data)}
           isPending={createMutation.isPending}
         />

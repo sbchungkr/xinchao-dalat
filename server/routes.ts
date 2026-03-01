@@ -8052,7 +8052,7 @@ ${relationContext}
       if (!req.user || (req.user.role !== "admin" && req.user.role !== "subadmin")) {
         return res.status(403).json({ error: "관리자 권한이 필요합니다." });
       }
-      const { category, status, search } = req.query;
+      const { category, status, search, visitDate } = req.query;
       const conditions: any[] = [];
       if (category && category !== "all") {
         conditions.push(eq(salesLeads.category, String(category)));
@@ -8062,6 +8062,9 @@ ${relationContext}
       }
       if (search) {
         conditions.push(ilike(salesLeads.businessName, `%${String(search)}%`));
+      }
+      if (visitDate) {
+        conditions.push(eq(salesLeads.lastVisitDate, String(visitDate)));
       }
       const where = conditions.length > 0 ? and(...conditions) : undefined;
       const leads = await db.select().from(salesLeads).where(where).orderBy(asc(salesLeads.category), asc(salesLeads.id));
@@ -8094,12 +8097,14 @@ ${relationContext}
         return res.status(403).json({ error: "관리자 권한이 필요합니다." });
       }
       const [total] = await db.select({ count: sql<number>`count(*)::int` }).from(salesLeads);
+      const [visited] = await db.select({ count: sql<number>`count(*)::int` }).from(salesLeads).where(sql`${salesLeads.visitCount} > 0`);
       const statusCounts = await db.select({
         status: salesLeads.status,
         count: sql<number>`count(*)::int`,
       }).from(salesLeads).groupBy(salesLeads.status);
       res.json({
         total: total.count,
+        visited: visited.count,
         byStatus: statusCounts,
       });
     } catch (error) {
