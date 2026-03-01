@@ -1752,9 +1752,47 @@ ${relationContext}
         contactEmail: contactEmail || null,
         contactPhone: contactPhone || null,
       });
+
+      if (category === "emergency_notice") {
+        try {
+          const adminUsers = await db.select({ id: users.id }).from(users)
+            .where(or(eq(users.role, "admin"), eq(users.role, "subadmin")));
+          if (adminUsers.length > 0) {
+            const contentPreview = content.replace(/\[첨부사진\][\s\S]*/g, "").trim().substring(0, 80);
+            await db.insert(notifications).values(
+              adminUsers.map(admin => ({
+                userId: admin.id,
+                type: "emergency_notice",
+                title: `🚨 긴급공지 요청 접수 - ${title}`,
+                message: contentPreview || title,
+                relatedId: inquiry.id,
+                relatedType: "emergency_inquiry",
+              }))
+            );
+          }
+        } catch (notifError) {
+          console.error("Failed to send emergency notice notifications:", notifError);
+        }
+      }
+
       res.status(201).json(inquiry);
     } catch (error) {
       res.status(500).json({ error: "Failed to create inquiry" });
+    }
+  });
+
+  app.get("/api/admin/emergency-notices/pending", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || !["admin", "subadmin"].includes(req.user.role)) {
+        return res.status(403).json({ error: "관리자 권한이 필요합니다." });
+      }
+      const result = await db.select({ count: sql<number>`count(*)` })
+        .from(businessInquiries)
+        .where(and(eq(businessInquiries.category, "emergency_notice"), eq(businessInquiries.status, "pending")));
+      const count = Number(result[0]?.count || 0);
+      res.json({ count });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch pending emergency notices" });
     }
   });
 

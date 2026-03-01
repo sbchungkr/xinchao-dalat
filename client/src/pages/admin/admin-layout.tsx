@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { useTheme } from "@/components/theme-provider";
+import { useQuery } from "@tanstack/react-query";
 import { 
   LayoutDashboard, 
   Users, 
@@ -16,7 +17,9 @@ import {
   ArrowLeft,
   Megaphone,
   Bell,
-  Briefcase
+  Briefcase,
+  AlertTriangle,
+  X
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import logoIcon from "@assets/씬짜오다낭_-_복사본_1768832642456.jpg";
@@ -43,6 +46,14 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   const { user, logout } = useAuth();
   const { primaryColor } = useTheme();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [bannerDismissed, setBannerDismissed] = useState(false);
+
+  const { data: emergencyData } = useQuery<{ count: number }>({
+    queryKey: ["/api/admin/emergency-notices/pending"],
+    refetchInterval: 10000,
+    enabled: !!user && ["admin", "subadmin"].includes(user.role || ""),
+  });
+  const emergencyCount = emergencyData?.count || 0;
 
   const isActive = (path: string, exact?: boolean) => {
     if (exact) return location === path;
@@ -58,6 +69,10 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       sessionStorage.removeItem('openAdminSidebar');
     }
   }, []);
+
+  useEffect(() => {
+    if (emergencyCount > 0) setBannerDismissed(false);
+  }, [emergencyCount]);
 
   const getCurrentPageInfo = () => {
     const currentItem = menuItems.find(item => isActive(item.path, item.exact));
@@ -186,6 +201,28 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         />
       )}
       <main className="flex-1 min-h-screen overflow-auto pt-14 lg:pt-0">
+        {emergencyCount > 0 && !bannerDismissed && (
+          <div className="bg-red-600 text-white px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+            <div className="flex items-center gap-2 min-w-0">
+              <AlertTriangle className="w-5 h-5 shrink-0 animate-pulse" />
+              <span className="font-semibold text-sm">
+                🚨 긴급공지 요청 {emergencyCount}건 미처리
+              </span>
+              <Link href="/admin/inquiries">
+                <span className="text-xs underline underline-offset-2 cursor-pointer whitespace-nowrap hover:text-red-100">
+                  문의 관리에서 확인 →
+                </span>
+              </Link>
+            </div>
+            <button
+              onClick={() => setBannerDismissed(true)}
+              className="p-1 rounded hover:bg-red-700 transition-colors shrink-0"
+              data-testid="button-dismiss-emergency-banner"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
         <div className="p-4 lg:p-8 px-2 lg:px-6 py-2">
           {children}
         </div>
