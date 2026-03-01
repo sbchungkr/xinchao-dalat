@@ -181,7 +181,7 @@ export default function AdminSalesLeads() {
             <p className="text-xl font-bold text-purple-600" data-testid="text-contracted">{contracted}</p>
           </div>
           <div className="bg-white dark:bg-[#1E293B] rounded-lg p-3 border border-[#E2E8F0] dark:border-[#334155]">
-            <p className="text-xs text-[#64748B]">상담중</p>
+            <p className="text-xs text-[#64748B]">진행중</p>
             <p className="text-xl font-bold text-blue-600" data-testid="text-in-progress">{inProgress}</p>
           </div>
         </div>
