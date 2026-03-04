@@ -74,7 +74,7 @@ export function Header() {
     <>
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
         <div className="max-w-7xl mx-auto px-2 md:px-4 lg:px-6">
-          <div className="flex items-center justify-between h-14">
+          <div className="flex items-center justify-between pt-2 pb-3">
             <Link href="/" className="flex items-center gap-2">
               <div className="flex items-center justify-center w-7 h-7 rounded-full overflow-hidden">
                 <img src={mangoLogo} alt="XinChao DaNang" className="w-7 h-7 object-contain" />
