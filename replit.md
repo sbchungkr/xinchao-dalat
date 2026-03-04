@@ -270,6 +270,14 @@ React Query 기반 훅으로 모든 일정표 관련 기능 제공:
 - 스키마 기본값: `shared/schema.ts` → `tier: "premium"`
 - 추후 일반회원(free)으로 변경 시: `shared/schema.ts`, `server/auth.ts`, `server/routes.ts`, `server/storage.ts`에서 tier 기본값 수정 필요
 
+## PWA (Progressive Web App)
+- `client/public/manifest.json` - 앱 매니페스트 (앱 이름, 아이콘, 테마색 등)
+- `client/public/sw.js` - 서비스 워커 (오프라인 캐싱, 정적 자원 캐싱)
+- PWA 아이콘: `client/public/icon-{size}x{size}.png` (48~512px)
+- apple-touch-icon: `client/public/icon-180x180.png`
+- 서비스 워커 등록: `client/src/main.tsx`
+- 스마트폰에서 "홈 화면에 추가" → 네이티브 앱처럼 standalone 모드로 실행
+
 ## 영업시간 로직
 - `client/src/lib/business-hours.ts` - 영업상태 판단 로직
 - 주말(토/일)에 별도 영업시간 미입력 시 평일 영업시간으로 자동 대체
