@@ -74,17 +74,17 @@ export function Header() {
     <>
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
         <div className="max-w-7xl mx-auto px-2 md:px-4 lg:px-6">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-14">
             <Link href="/" className="flex items-center gap-2">
-              <div className="flex items-center justify-center w-8 h-8 rounded-full overflow-hidden">
-                <img src={mangoLogo} alt="XinChao DaNang" className="w-8 h-8 object-contain" />
+              <div className="flex items-center justify-center w-7 h-7 rounded-full overflow-hidden">
+                <img src={mangoLogo} alt="XinChao DaNang" className="w-7 h-7 object-contain" />
               </div>
-              <div className="flex flex-col min-w-[100px]">
-                <span className={`text-sm font-bold leading-tight transition-opacity duration-700 ${isFading ? 'opacity-0' : 'opacity-100'}`} data-testid="text-app-name">
+              <div className="flex flex-col min-w-[100px] gap-0">
+                <span className={`text-sm font-bold leading-none transition-opacity duration-700 ${isFading ? 'opacity-0' : 'opacity-100'}`} data-testid="text-app-name">
                   {rotatingTitles[titleIndex].main}
                 </span>
                 <span 
-                  className={`text-[10px] text-muted-foreground leading-tight transition-opacity duration-700 ${isFading ? 'opacity-0' : 'opacity-100'}`}
+                  className={`text-[10px] text-muted-foreground leading-none transition-opacity duration-700 ${isFading ? 'opacity-0' : 'opacity-100'}`}
                   data-testid="text-app-subtitle"
                 >
                   {rotatingTitles[titleIndex].sub}
@@ -193,7 +193,7 @@ export function Header() {
       >
         <div className="flex flex-col h-full">
           {/* Close Button - 메인 헤더와 동일한 높이 h-16 */}
-          <div className="flex items-center justify-end h-16 px-4 border-b border-border bg-amber-50 dark:bg-amber-900/20">
+          <div className="flex items-center justify-end h-14 px-4 border-b border-border bg-amber-50 dark:bg-amber-900/20">
             <button
               onClick={() => setIsSlideMenuOpen(false)}
               className="p-2 text-foreground/80 hover:text-foreground transition-colors"
