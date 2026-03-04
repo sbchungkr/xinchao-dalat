@@ -1,19 +1,6 @@
-const CACHE_NAME = 'xinchao-danang-v1';
-const OFFLINE_URL = '/';
-
-const PRECACHE_ASSETS = [
-  '/',
-  '/favicon.png',
-  '/icon-192x192.png',
-  '/icon-512x512.png',
-];
+const CACHE_NAME = 'xinchao-danang-v2';
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_ASSETS);
-    })
-  );
   self.skipWaiting();
 });
 
@@ -31,34 +18,48 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+
+  if (url.pathname.startsWith('/api/')) {
+    return;
+  }
+
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request).catch(() => {
-        return caches.match(OFFLINE_URL);
+        return caches.match('/');
       })
     );
     return;
   }
 
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-      return fetch(event.request).then((response) => {
-        if (!response || response.status !== 200 || response.type !== 'basic') {
+  if (event.request.destination === 'image' || 
+      event.request.destination === 'style' || 
+      event.request.destination === 'script' ||
+      event.request.destination === 'font') {
+    event.respondWith(
+      caches.match(event.request).then((cachedResponse) => {
+        if (cachedResponse) {
+          fetch(event.request).then((response) => {
+            if (response && response.status === 200) {
+              caches.open(CACHE_NAME).then((cache) => {
+                cache.put(event.request, response);
+              });
+            }
+          }).catch(() => {});
+          return cachedResponse;
+        }
+        return fetch(event.request).then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const responseToCache = response.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseToCache);
+            });
+          }
           return response;
-        }
-        if (event.request.url.match(/\.(png|jpg|jpeg|webp|svg|ico|css|js)$/)) {
-          const responseToCache = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-        }
-        return response;
-      }).catch(() => {
-        return new Response('Offline', { status: 503 });
-      });
-    })
-  );
+        });
+      })
+    );
+    return;
+  }
 });
