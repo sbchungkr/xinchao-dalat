@@ -2892,26 +2892,10 @@ ${relationContext}
         });
       }
       
-      const now = new Date();
-      const passwordAge = user.passwordLastChangedAt 
-        ? Math.floor((now.getTime() - new Date(user.passwordLastChangedAt).getTime()) / (1000 * 60 * 60 * 24))
-        : user.createdAt
-          ? Math.floor((now.getTime() - new Date(user.createdAt).getTime()) / (1000 * 60 * 60 * 24))
-          : 0;
-      
-      const PASSWORD_CHANGE_DAYS = 90;
-      const needsChange = passwordAge >= PASSWORD_CHANGE_DAYS;
-      
-      // Check if user was reminded recently (within 6 months / 180 days)
-      const wasRemindedRecently = user.passwordChangeRemindedAt &&
-        (now.getTime() - new Date(user.passwordChangeRemindedAt).getTime()) < (180 * 24 * 60 * 60 * 1000);
-      
       res.json({
-        needsPasswordChange: needsChange && !wasRemindedRecently,
-        hasPassword: true,
-        passwordAgeDays: passwordAge,
-        lastChangedAt: user.passwordLastChangedAt,
-        reason: needsChange ? "password_expired" : "password_valid"
+        needsPasswordChange: false,
+        hasPassword: !!user.password,
+        reason: "disabled"
       });
     } catch (error) {
       console.error("Password status check error:", error);
