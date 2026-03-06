@@ -2895,7 +2895,9 @@ ${relationContext}
       const now = new Date();
       const passwordAge = user.passwordLastChangedAt 
         ? Math.floor((now.getTime() - new Date(user.passwordLastChangedAt).getTime()) / (1000 * 60 * 60 * 24))
-        : 365; // If never changed, assume very old
+        : user.createdAt
+          ? Math.floor((now.getTime() - new Date(user.createdAt).getTime()) / (1000 * 60 * 60 * 24))
+          : 0;
       
       const PASSWORD_CHANGE_DAYS = 90;
       const needsChange = passwordAge >= PASSWORD_CHANGE_DAYS;
