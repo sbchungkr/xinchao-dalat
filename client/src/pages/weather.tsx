@@ -282,7 +282,7 @@ export default function Weather() {
                 <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">다낭 실시간 기상지도</span>
               </div>
               <a
-                href="https://www.windy.com/ko/-%EB%B9%84-%EB%B2%88%EA%B0%9C-rain?rain,16.071,108.413,9,m:eHjajG3"
+                href="https://www.windy.com/ko/-%EB%B9%84-%EB%B2%88%EA%B0%9C-rain?rain,15.942,108.282,10"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block relative w-full cursor-pointer"
@@ -290,7 +290,7 @@ export default function Weather() {
                 data-testid="link-windy-weather"
               >
                 <iframe
-                  src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=°C&metricWind=m/s&zoom=9&overlay=rain&product=ecmwf&level=surface&lat=16.071&lon=108.413&message=true"
+                  src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=°C&metricWind=m/s&zoom=10&overlay=rain&product=ecmwf&level=surface&lat=15.942&lon=108.282&message=true"
                   className="absolute inset-0 w-full h-full pointer-events-none"
                   title="다낭 실시간 기상지도"
                   loading="lazy"
