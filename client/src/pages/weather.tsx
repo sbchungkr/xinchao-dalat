@@ -313,7 +313,7 @@ export default function Weather() {
               <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
                 {cctvPlaying ? (
                   <iframe
-                    src="https://www.youtube.com/embed/xCNRP131kNY?autoplay=1&mute=1&playsinline=1"
+                    src="https://www.youtube.com/embed/sJvEFrG0wq0?autoplay=1&mute=1&playsinline=1"
                     className="absolute inset-0 w-full h-full"
                     allow="autoplay; encrypted-media"
                     allowFullScreen
@@ -327,7 +327,7 @@ export default function Weather() {
                     data-testid="button-play-cctv"
                   >
                     <img
-                      src="https://img.youtube.com/vi/xCNRP131kNY/hqdefault.jpg"
+                      src="https://img.youtube.com/vi/sJvEFrG0wq0/hqdefault.jpg"
                       alt="다낭 실시간 CCTV 썸네일"
                       className="w-full h-full object-cover"
                     />
