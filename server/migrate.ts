@@ -86,6 +86,9 @@ export async function runMigrations() {
     
     // Seed default exchange rates if table is empty
     await seedExchangeRates(pool);
+
+    // Rename exchange shop names if outdated
+    await migrateExchangeShopNames(pool);
     
   } catch (error) {
     console.error("Migration failed:", error);
@@ -127,6 +130,28 @@ async function migratePostNumbers(pool: pg.Pool) {
     }
   } catch (error: any) {
     console.log("PostNumber migration skipped:", error.message);
+  }
+}
+
+async function migrateExchangeShopNames(pool: pg.Pool) {
+  try {
+    // Update "Kim Yen 환전소" to "Kim My Kim 환전소" in exchange_rates
+    const rateResult = await pool.query(
+      "UPDATE exchange_rates SET shop_name = 'Kim My Kim 환전소' WHERE id = 'kim-yen' AND shop_name != 'Kim My Kim 환전소'"
+    );
+    if (rateResult.rowCount && rateResult.rowCount > 0) {
+      console.log("Updated exchange_rates shop name: Kim Yen → Kim My Kim");
+    }
+
+    // Update history table as well
+    const historyResult = await pool.query(
+      "UPDATE shop_exchange_rate_history SET shop_name = 'Kim My Kim 환전소' WHERE shop_name = 'Kim Yen 환전소'"
+    );
+    if (historyResult.rowCount && historyResult.rowCount > 0) {
+      console.log(`Updated ${historyResult.rowCount} history records: Kim Yen → Kim My Kim`);
+    }
+  } catch (error: any) {
+    console.log("Exchange shop name migration skipped:", error.message);
   }
 }
 
