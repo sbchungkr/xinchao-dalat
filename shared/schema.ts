@@ -745,6 +745,7 @@ export const businessRegistrations = pgTable("business_registrations", {
   phone: text("phone"), // 전화번호 (베트남/한국)
   kakaoUrl: text("kakao_url"), // 카카오톡 문의 링크
   website: text("website"), // 홈페이지 (있는 경우만)
+  deliverykUrl: text("delivery_k_url"), // 배달K 앱 링크 (식당 카테고리만)
   
   // 위치 정보
   address: text("address"), // 구글 주소

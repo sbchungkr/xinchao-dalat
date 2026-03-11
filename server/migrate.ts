@@ -89,6 +89,9 @@ export async function runMigrations() {
 
     // Rename exchange shop names if outdated
     await migrateExchangeShopNames(pool);
+
+    // Add delivery_k_url column to business_registrations if not exists
+    await migrateDeliverykUrlColumn(pool);
     
   } catch (error) {
     console.error("Migration failed:", error);
@@ -152,6 +155,17 @@ async function migrateExchangeShopNames(pool: pg.Pool) {
     }
   } catch (error: any) {
     console.log("Exchange shop name migration skipped:", error.message);
+  }
+}
+
+async function migrateDeliverykUrlColumn(pool: pg.Pool) {
+  try {
+    await pool.query(
+      "ALTER TABLE business_registrations ADD COLUMN IF NOT EXISTS delivery_k_url text"
+    );
+    console.log("delivery_k_url column ensured in business_registrations");
+  } catch (error: any) {
+    console.log("DeliverykUrl column migration skipped:", error.message);
   }
 }
 

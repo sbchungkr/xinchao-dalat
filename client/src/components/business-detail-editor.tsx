@@ -50,6 +50,7 @@ interface BusinessFormData {
   phone: string;
   kakaoUrl: string;
   website: string;
+  deliverykUrl: string;
   address: string;
   mapUrl: string;
   gpsLocation: string;
@@ -969,6 +970,18 @@ export function BusinessDetailEditor({
                     data-testid="input-website"
                   />
                 </div>
+                {(formData.categoryId === "restaurant" || formData.categoryId === "vn-restaurant") && (
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">배달K URL</Label>
+                    <Input
+                      value={formData.deliverykUrl}
+                      onChange={(e) => setFormData({ ...formData, deliverykUrl: e.target.value })}
+                      placeholder="https://www.deliveryk.com/shops/..."
+                      className="mt-1"
+                      data-testid="input-deliveryk-url"
+                    />
+                  </div>
+                )}
                 <div>
                   <Label className="text-xs text-[#666] dark:text-[#BBB]">구글맵 URL</Label>
                   <Input

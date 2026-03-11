@@ -4067,7 +4067,7 @@ ${relationContext}
         name, categoryId, subcategoryId, description,
         mainImage, galleryImages, services,
         menuTitle, menuItems,
-        phone, kakaoUrl, website,
+        phone, kakaoUrl, website, deliverykUrl,
         address, mapUrl, latitude, longitude,
         businessHours, alerts
       } = req.body;
@@ -4113,6 +4113,7 @@ ${relationContext}
         phone: phone || null,
         kakaoUrl: kakaoUrl || null,
         website: website || null,
+        deliverykUrl: deliverykUrl || null,
         address: address || null,
         mapUrl: mapUrl || null,
         latitude: latitude || null,
@@ -4147,7 +4148,7 @@ ${relationContext}
         name, categoryId, subcategoryId, description,
         mainImage, galleryImages, services,
         menuTitle, menuItems,
-        phone, kakaoUrl, website,
+        phone, kakaoUrl, website, deliverykUrl,
         address, mapUrl, latitude, longitude,
         businessHours, alerts
       } = req.body;
@@ -4200,6 +4201,7 @@ ${relationContext}
       if (phone !== undefined) updateData.phone = phone;
       if (kakaoUrl !== undefined) updateData.kakaoUrl = kakaoUrl;
       if (website !== undefined) updateData.website = website;
+      if (deliverykUrl !== undefined) updateData.deliverykUrl = deliverykUrl;
       if (address !== undefined) updateData.address = address;
       if (mapUrl !== undefined) updateData.mapUrl = mapUrl;
       if (latitude !== undefined) updateData.latitude = latitude;
