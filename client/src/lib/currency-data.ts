@@ -50,7 +50,7 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
   },
   {
     id: "2",
-    name: "KIM MY KIM 환전소",
+    name: "Kim Yen 환전소(한시장)",
     description: "한시장 인근 환전소, 환전율이 좋습니다.",
     address: "한시장 인근, 다낭",
     image: "/attached_assets/Kim_Yen_1766911197811.png",
