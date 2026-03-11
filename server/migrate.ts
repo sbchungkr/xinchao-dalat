@@ -144,7 +144,7 @@ async function seedExchangeRates(pool: pg.Pool) {
         INSERT INTO exchange_rates (id, shop_name, usd_amount, usd_to_vnd, krw_amount, krw_to_vnd, last_updated)
         VALUES 
           ('kim-gia', 'Kim Gia 환전소', 100, '2,630,000', 50000, '900,000', CURRENT_DATE),
-          ('kim-yen', 'Kim Yen 환전소', 100, '2,650,000', 50000, '910,000', CURRENT_DATE)
+          ('kim-yen', 'Kim My Kim 환전소', 100, '2,650,000', 50000, '910,000', CURRENT_DATE)
         ON CONFLICT (id) DO NOTHING
       `);
       

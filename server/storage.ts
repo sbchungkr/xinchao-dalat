@@ -411,7 +411,7 @@ export class MemStorage implements IStorage {
         lastUpdated: "2026-01-11",
       },
       {
-        shopName: "Kim Yen 환전소",
+        shopName: "Kim My Kim 환전소",
         usdAmount: 100,
         usdToVnd: "2,665,000",
         krwAmount: 50000,

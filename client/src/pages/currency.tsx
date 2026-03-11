@@ -954,7 +954,7 @@ export default function Currency() {
                 <div className="space-y-4">
                   {liveRates.filter(r => {
                     if (authenticatedShopId === "kim-gia") return r.shopName.includes("Kim Gia");
-                    if (authenticatedShopId === "kim-yen") return r.shopName.includes("Kim Yen");
+                    if (authenticatedShopId === "kim-yen") return r.shopName.includes("Kim My Kim");
                     return false;
                   }).map((rate) => (
                     <div key={rate.id} className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
