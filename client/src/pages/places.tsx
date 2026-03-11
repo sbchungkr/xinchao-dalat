@@ -930,7 +930,8 @@ const PlaceDetailView = memo(function PlaceDetailView({
                     disabled={!place.deliverykUrl}
                     data-testid="button-deliveryk"
                   >
-                    🛵 배달K
+                    <Bike className="w-4 h-4 text-white" />
+                    <span className="text-white">배달K</span>
                   </button>
                 ) : (
                   <button

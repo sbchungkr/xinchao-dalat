@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useParams, useLocation } from "wouter";
-import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign, CalendarPlus, X } from "lucide-react";
+import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign, CalendarPlus, X, Bike } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
 import { useSavedItems } from "@/hooks/use-saved-items";
@@ -568,7 +568,8 @@ export default function BusinessDetail() {
             disabled={!business.deliverykUrl}
             data-testid="button-deliveryk-bottom"
           >
-            <span className="text-sm font-bold text-white">🛵 배달K</span>
+            <Bike className="w-5 h-5 text-white" />
+            <span className="text-sm font-bold text-white">배달K</span>
           </button>
         ) : (
           <button 
