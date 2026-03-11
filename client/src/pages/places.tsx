@@ -296,6 +296,7 @@ function SearchModal({
           website: b.website,
           hours: hoursStr,
           kakaoUrl: b.kakaoUrl,
+          deliverykUrl: (b as any).deliverykUrl || undefined,
           images: (b.mainImage && !b.mainImage.startsWith('/category-images/')) ? [b.mainImage] : [fallbackImage],
           mainImage: (b.mainImage && !b.mainImage.startsWith('/category-images/')) ? b.mainImage : null,
           galleryImages: galleryArr.length > 0 ? galleryArr : undefined,
@@ -917,26 +918,42 @@ const PlaceDetailView = memo(function PlaceDetailView({
               </div>
               
               <div className="mt-4 pt-4 border-t border-[#E8E8E8] dark:border-[#333] flex gap-2">
-                <button
-                  onClick={() => {
-                    if (!user) {
-                      toast({
-                        title: "로그인 필요",
-                        description: "예약을 하시려면 먼저 로그인해 주세요.",
-                        variant: "destructive",
-                      });
-                      return;
-                    }
-                    trackPlaceInteraction("reservation_click");
-                    setIsReservationModalOpen(true);
-                  }}
-                  className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 text-white"
-                  style={{ backgroundColor: "#1a237e" }}
-                  data-testid="button-reservation"
-                >
-                  <CalendarPlus className="w-4 h-4" />
-                  예약문의
-                </button>
+                {(place.category === "restaurant" || place.category === "vn-restaurant") ? (
+                  <button
+                    onClick={() => {
+                      if (place.deliverykUrl) {
+                        window.open(place.deliverykUrl, "_blank", "noopener,noreferrer");
+                      }
+                    }}
+                    className={`flex-1 py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2 text-white ${place.deliverykUrl ? '' : 'opacity-50 cursor-not-allowed'}`}
+                    style={{ backgroundColor: "#E8231A" }}
+                    disabled={!place.deliverykUrl}
+                    data-testid="button-deliveryk"
+                  >
+                    🛵 배달K
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => {
+                      if (!user) {
+                        toast({
+                          title: "로그인 필요",
+                          description: "예약을 하시려면 먼저 로그인해 주세요.",
+                          variant: "destructive",
+                        });
+                        return;
+                      }
+                      trackPlaceInteraction("reservation_click");
+                      setIsReservationModalOpen(true);
+                    }}
+                    className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 text-white"
+                    style={{ backgroundColor: "#1a237e" }}
+                    data-testid="button-reservation"
+                  >
+                    <CalendarPlus className="w-4 h-4" />
+                    예약문의
+                  </button>
+                )}
                 <button
                   onClick={place.mapUrl ? () => openGoogleMaps(place.mapUrl) : undefined}
                   className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 border ${
@@ -996,6 +1013,7 @@ interface Place {
   menu?: { name: string; price: string }[];
   notices?: string[];
   kakaoUrl?: string;
+  deliverykUrl?: string;
   grabUrl?: string;
   images?: string[];
   galleryImages?: string[];
@@ -1238,6 +1256,7 @@ export default function Places() {
           website: b.website,
           hours: hoursStr,
           kakaoUrl: b.kakaoUrl,
+          deliverykUrl: (b as any).deliverykUrl || undefined,
           images: (b.mainImage && !b.mainImage.startsWith('/category-images/')) ? [b.mainImage] : [fallbackImage],
           mainImage: (b.mainImage && !b.mainImage.startsWith('/category-images/')) ? b.mainImage : null,
           galleryImages: galleryArr.length > 0 ? galleryArr : undefined,
@@ -1507,6 +1526,7 @@ export default function Places() {
         hours: hoursStr || undefined,
         menu: menuItems.length > 0 ? menuItems : undefined,
         kakaoUrl: b.kakaoUrl || undefined,
+        deliverykUrl: (b as any).deliverykUrl || undefined,
         mainImage: validMainImage || undefined,
         images: [mainImage],
         galleryImages: galleryArr.length > 0 ? galleryArr : undefined,
