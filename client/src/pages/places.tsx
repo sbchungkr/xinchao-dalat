@@ -67,6 +67,8 @@ const CATEGORY_ID_KO: Record<string, string> = {
   "beauty": "뷰티",
   "vn-massage": "마사지",
   "vn-restaurant": "식당",
+  "vn-restaurant-banhxeo": "반쎄오",
+  "banhxeo": "반쎄오",
   "vn-cafe": "카페",
   "vn-hotel": "호텔",
   "vn-exchange": "환전소",
