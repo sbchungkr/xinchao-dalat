@@ -547,7 +547,7 @@ export default function BusinessApprovals() {
   // Helper function to check if image URL is valid
   const isValidImageUrl = (url: string | undefined): boolean => {
     if (!url) return false;
-    if (url.startsWith('/objects/')) return true;
+    if (url.startsWith('/')) return true;
     if (url.startsWith('http://') || url.startsWith('https://')) return true;
     return false;
   };
