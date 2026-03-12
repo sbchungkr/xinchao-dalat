@@ -1,4 +1,5 @@
-const CACHE_NAME = 'xinchao-danang-v2';
+const CACHE_NAME = 'xinchao-danang-v3';
+const STATIC_ASSETS = ['/'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -33,9 +34,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (event.request.destination === 'image' || 
-      event.request.destination === 'style' || 
-      event.request.destination === 'script' ||
+  if (event.request.destination === 'script' ||
+      event.request.destination === 'style') {
+    event.respondWith(
+      fetch(event.request).then((response) => {
+        if (response && response.status === 200 && response.type === 'basic') {
+          const responseToCache = response.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseToCache);
+          });
+        }
+        return response;
+      }).catch(() => {
+        return caches.match(event.request);
+      })
+    );
+    return;
+  }
+
+  if (event.request.destination === 'image' ||
       event.request.destination === 'font') {
     event.respondWith(
       caches.match(event.request).then((cachedResponse) => {
