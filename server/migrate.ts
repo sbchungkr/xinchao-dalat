@@ -262,7 +262,7 @@ async function migrateVnRestaurantData(pool: pg.Pool) {
           "order", view_count, created_at, updated_at
         ) VALUES (
           $1, '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3', $2, 'vn-restaurant', $3, $4, 'vietnamese',
-          $5, '[]'::jsonb, '[]'::jsonb, '메뉴', '[]'::jsonb,
+          $5, ARRAY[]::text[], ARRAY[]::text[], '메뉴', '[]'::jsonb,
           '', $6, $7, $8, $9, $10,
           $11::jsonb, '[]'::jsonb, 'approved', true, false, false, false,
           200, 0, NOW(), NOW()
