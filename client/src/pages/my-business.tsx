@@ -114,6 +114,7 @@ interface BusinessFormData {
   phone: string;
   kakaoUrl: string;
   website: string;
+  deliverykUrl: string;
   address: string;
   mapUrl: string;
   gpsLocation: string;
