@@ -504,6 +504,7 @@ export default function PlaceDetailPage() {
         </div>
 
         <div className="flex gap-3 mt-8">
+          {place.category !== "환전소" && (
           <button 
             onClick={openKakaoTalk}
             className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#FEE500] transition-opacity hover:opacity-80"
@@ -512,6 +513,7 @@ export default function PlaceDetailPage() {
             <MessageSquare className="w-5 h-5 text-[#3C1E1E] fill-[#3C1E1E]" />
             <span className="text-sm font-semibold text-[#3C1E1E]">카톡문의</span>
           </button>
+          )}
 
           <button
             onClick={openMaps}
