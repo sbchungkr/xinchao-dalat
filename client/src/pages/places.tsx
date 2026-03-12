@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useMemo, memo, useCallback } from "react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle, CalendarPlus } from "lucide-react";
+import { FaMotorcycle } from "react-icons/fa";
 import { ReservationModal } from "@/components/reservation-modal";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
@@ -941,11 +942,11 @@ const PlaceDetailView = memo(function PlaceDetailView({
                       }
                     }}
                     className={`flex-1 py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2 text-white ${place.deliverykUrl ? '' : 'opacity-50 cursor-not-allowed'}`}
-                    style={{ backgroundColor: "#E8231A" }}
+                    style={{ backgroundColor: "#1a237e" }}
                     disabled={!place.deliverykUrl}
                     data-testid="button-deliveryk"
                   >
-                    <Bike className="w-4 h-4 text-white" />
+                    <FaMotorcycle size={16} color="white" />
                     <span className="text-white">배달K</span>
                   </button>
                 ) : (

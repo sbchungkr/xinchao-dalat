@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useParams, useLocation } from "wouter";
-import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign, CalendarPlus, X, Bike } from "lucide-react";
+import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign, CalendarPlus, X } from "lucide-react";
+import { FaMotorcycle } from "react-icons/fa";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
 import { useSavedItems } from "@/hooks/use-saved-items";
@@ -564,11 +565,11 @@ export default function BusinessDetail() {
               }
             }}
             className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity ${business.deliverykUrl ? 'hover:opacity-80' : 'opacity-50 cursor-not-allowed'}`}
-            style={{ backgroundColor: "#E8231A" }}
+            style={{ backgroundColor: "#1a237e" }}
             disabled={!business.deliverykUrl}
             data-testid="button-deliveryk-bottom"
           >
-            <Bike className="w-5 h-5 text-white" />
+            <FaMotorcycle size={18} color="white" />
             <span className="text-sm font-bold text-white">배달K</span>
           </button>
         ) : (
