@@ -66,10 +66,10 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
   },
   {
     id: "4",
-    name: "KIM MY KIM 환전소",
-    description: "안트엉 여행자거리에 위치한 환전소 입니다.",
-    address: "An Thuong, My An, Ngu Hanh Son, 다낭",
-    image: "/attached_assets/KIM_MY_KIM_1766911253414.png",
+    name: "Kim My Kim\n환전소",
+    description: "다낭 응우하인선(Ngu Hanh Son) 지역에 위치한 환전소입니다. 환전, 항공권, 기차표, 렌터카 서비스를 함께 제공합니다.",
+    address: "28 Le Lo, Ngũ Hanh Son, Da Nang",
+    image: "/kim-my-kim-exchange.jpg",
     mapUrl: "https://maps.app.goo.gl/Bd9HmwFcMbRoovft9",
   },
 ];

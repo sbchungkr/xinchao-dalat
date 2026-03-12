@@ -328,8 +328,13 @@ export default function PlaceDetailPage() {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
+  const fromParam = new URLSearchParams(window.location.search).get('from');
   const goBack = () => {
-    setLocation("/places");
+    if (fromParam === 'currency') {
+      setLocation("/currency");
+    } else {
+      setLocation("/places");
+    }
   };
 
   if (!place) {

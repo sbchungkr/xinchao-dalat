@@ -17,7 +17,7 @@ import { useLocation } from "wouter";
 import kimGiaImage from "@assets/Kim_Gia_1766911161335.png";
 import kimYenImage from "@assets/Kim_Yen_1766911197811.png";
 import yongdariImage from "@assets/용다리_환전소_1766911214452.png";
-import kimMyKimImage from "@assets/KIM_MY_KIM_1766911253414.png";
+import kimMyKimImage from "@assets/20250324_193634-1536x1152_1773294619558.jpg";
 
 const EXCHANGE_IMAGES: Record<string, string> = {
   "1": kimGiaImage,
@@ -35,6 +35,7 @@ interface ExchangeHistoryData {
 const EXCHANGE_BUSINESS_IDS: Record<string, string> = {
   "1": "kim-gia-exchange",
   "2": "kim-yen-exchange",
+  "4": "kim-my-kim-exchange",
 };
 
 // Shop-specific passwords
@@ -661,7 +662,7 @@ export default function Currency() {
                   className="bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all hover:scale-[0.98] hover:opacity-90"
                   onClick={() => {
                     if (hasBusinessPage) {
-                      navigate(`/places/business-${EXCHANGE_BUSINESS_IDS[location.id]}`);
+                      navigate(`/places/business-${EXCHANGE_BUSINESS_IDS[location.id]}?from=currency`);
                     } else {
                       openMap(location.mapUrl);
                     }
@@ -696,7 +697,7 @@ export default function Currency() {
                     </button>
                   </div>
                   <div className="p-3">
-                    <div className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 whitespace-nowrap overflow-hidden text-ellipsis">
+                    <div className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 whitespace-pre-line leading-snug">
                       {location.name}
                     </div>
                     <div className="flex items-center gap-1 cursor-pointer">
