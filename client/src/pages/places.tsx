@@ -666,23 +666,38 @@ const PlaceDetailView = memo(function PlaceDetailView({
   };
 
   const openGrabApp = () => {
-    if (place.latitude && place.longitude) {
-      const grabDeepLink = `grab://open?screenType=BOOKING&dropoffLatLng=${place.latitude},${place.longitude}&dropoffAddress=${encodeURIComponent(place.address || place.name)}`;
-      const grabWebFallback = `https://grab.onelink.me/2695613898?af_dp=${encodeURIComponent(grabDeepLink)}`;
-      
-      const iframe = document.createElement('iframe');
-      iframe.style.display = 'none';
-      iframe.src = grabDeepLink;
-      document.body.appendChild(iframe);
-      
-      setTimeout(() => {
-        document.body.removeChild(iframe);
-        window.open(grabWebFallback, '_blank');
-      }, 1500);
-    } else if (place.address) {
-      const grabSearchUrl = `https://grab.onelink.me/2695613898?af_dp=${encodeURIComponent(`grab://open?screenType=BOOKING&dropoffAddress=${encodeURIComponent(place.address)}`)}`;
-      window.open(grabSearchUrl, '_blank');
+    const addressToCopy = place.address || place.name;
+    
+    // 주소를 클립보드에 복사
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(addressToCopy).catch(() => {});
+    } else {
+      try {
+        const el = document.createElement('textarea');
+        el.value = addressToCopy;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+      } catch {}
     }
+    
+    toast({
+      title: "📋 주소가 복사되었습니다",
+      description: "Grab 앱에서 목적지 검색창에 붙여넣기 하세요",
+      duration: 4000,
+    });
+
+    // Grab 딥링크로 앱 실행 (GPS 좌표 우선, 없으면 주소 검색)
+    setTimeout(() => {
+      if (place.latitude && place.longitude) {
+        const grabDeepLink = `grab://open?screenType=BOOKING&dropoffLatLng=${place.latitude},${place.longitude}&dropoffAddress=${encodeURIComponent(addressToCopy)}`;
+        window.location.href = grabDeepLink;
+      } else {
+        const grabDeepLink = `grab://open?screenType=BOOKING&dropoffAddress=${encodeURIComponent(addressToCopy)}`;
+        window.location.href = grabDeepLink;
+      }
+    }, 300);
   };
 
   const toggleAlert = (alertId: string) => {
@@ -1834,23 +1849,38 @@ export default function Places() {
   };
 
   const openGrabApp = (place: Place) => {
-    if (place.latitude && place.longitude) {
-      const grabDeepLink = `grab://open?screenType=BOOKING&dropoffLatLng=${place.latitude},${place.longitude}&dropoffAddress=${encodeURIComponent(place.address || place.name)}`;
-      const grabWebFallback = `https://grab.onelink.me/2695613898?af_dp=${encodeURIComponent(grabDeepLink)}`;
-      
-      const iframe = document.createElement('iframe');
-      iframe.style.display = 'none';
-      iframe.src = grabDeepLink;
-      document.body.appendChild(iframe);
-      
-      setTimeout(() => {
-        document.body.removeChild(iframe);
-        window.open(grabWebFallback, '_blank');
-      }, 1500);
-    } else if (place.address) {
-      const grabSearchUrl = `https://grab.onelink.me/2695613898?af_dp=${encodeURIComponent(`grab://open?screenType=BOOKING&dropoffAddress=${encodeURIComponent(place.address)}`)}`;
-      window.open(grabSearchUrl, '_blank');
+    const addressToCopy = place.address || place.name;
+    
+    // 주소를 클립보드에 복사
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(addressToCopy).catch(() => {});
+    } else {
+      try {
+        const el = document.createElement('textarea');
+        el.value = addressToCopy;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+      } catch {}
     }
+    
+    toast({
+      title: "📋 주소가 복사되었습니다",
+      description: "Grab 앱에서 목적지 검색창에 붙여넣기 하세요",
+      duration: 4000,
+    });
+
+    // Grab 딥링크로 앱 실행 (GPS 좌표 우선, 없으면 주소 검색)
+    setTimeout(() => {
+      if (place.latitude && place.longitude) {
+        const grabDeepLink = `grab://open?screenType=BOOKING&dropoffLatLng=${place.latitude},${place.longitude}&dropoffAddress=${encodeURIComponent(addressToCopy)}`;
+        window.location.href = grabDeepLink;
+      } else {
+        const grabDeepLink = `grab://open?screenType=BOOKING&dropoffAddress=${encodeURIComponent(addressToCopy)}`;
+        window.location.href = grabDeepLink;
+      }
+    }, 300);
   };
 
 // 한식식당도 일반 식당 카테고리로 통합 (데이터베이스에서 restaurant/korean으로 조회)
