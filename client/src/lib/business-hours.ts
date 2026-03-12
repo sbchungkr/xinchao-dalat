@@ -33,16 +33,27 @@ export interface BusinessStatusResult {
 // Cache for parsed business hours
 const parseCache = new Map<string, ParsedBusinessHours>();
 
-// Parse time string like "09:00" or "오전 09:00" or "오후 08:00" to minutes from midnight
+// Parse time string like "09:00" or "오전 09:00" or "오후 08:00" or "AM 9:00" or "PM 9:00" to minutes from midnight
 // Supports 24:00 as end of day (equivalent to midnight next day = 1440 minutes)
 function parseTime(timeStr: string): number | null {
   // Check for 오전/오후 format first
-  const ampmMatch = timeStr.match(/(오전|오후)\s*(\d{1,2}):(\d{2})/);
-  if (ampmMatch) {
-    const isPM = ampmMatch[1] === '오후';
-    let hours = parseInt(ampmMatch[2], 10);
-    const minutes = parseInt(ampmMatch[3], 10);
-    // Convert to 24-hour format
+  const koAmpmMatch = timeStr.match(/(오전|오후)\s*(\d{1,2}):(\d{2})/);
+  if (koAmpmMatch) {
+    const isPM = koAmpmMatch[1] === '오후';
+    let hours = parseInt(koAmpmMatch[2], 10);
+    const minutes = parseInt(koAmpmMatch[3], 10);
+    if (isPM && hours !== 12) hours += 12;
+    if (!isPM && hours === 12) hours = 0;
+    if (hours < 0 || hours > 24 || minutes < 0 || minutes > 59) return null;
+    return hours * 60 + minutes;
+  }
+
+  // Check for English AM/PM format: "AM 9:00" or "PM 9:00"
+  const enAmpmMatch = timeStr.match(/\b(AM|PM)\s*(\d{1,2}):(\d{2})/i);
+  if (enAmpmMatch) {
+    const isPM = enAmpmMatch[1].toUpperCase() === 'PM';
+    let hours = parseInt(enAmpmMatch[2], 10);
+    const minutes = parseInt(enAmpmMatch[3], 10);
     if (isPM && hours !== 12) hours += 12;
     if (!isPM && hours === 12) hours = 0;
     if (hours < 0 || hours > 24 || minutes < 0 || minutes > 59) return null;
@@ -72,7 +83,7 @@ function is24Hours(str: string): boolean {
   return false;
 }
 
-// Parse time range like "09:00-18:00", "09:00~18:00", or "오전 09:00 ~ 오후 08:00"
+// Parse time range like "09:00-18:00", "09:00~18:00", "오전 09:00 ~ 오후 08:00", or "AM 9:00~PM 9:00"
 function parseTimeRange(str: string): ParsedTimeRange | null {
   if (!str) return null;
   // Check for 24-hour operation first
@@ -80,22 +91,20 @@ function parseTimeRange(str: string): ParsedTimeRange | null {
     return { start: 0, end: 1440 }; // 00:00 to 24:00
   }
   
-  // Check for 오전/오후 format: "오전 09:00 ~ 오후 08:00" or "오전 09:00 - 오후 08:00"
-  const ampmMatch = str.match(/(오전\s*\d{1,2}:\d{2})\s*[-~]\s*(오후\s*\d{1,2}:\d{2}|오전\s*\d{1,2}:\d{2})/);
-  if (ampmMatch) {
-    const start = parseTime(ampmMatch[1]);
-    const end = parseTime(ampmMatch[2]);
-    if (start === null || end === null) return null;
-    return { start, end };
+  // Check for Korean 오전/오후 format: "오전 09:00 ~ 오후 08:00"
+  const koAmpmMatch = str.match(/((?:오전|오후)\s*\d{1,2}:\d{2})\s*[-~]\s*((?:오전|오후)\s*\d{1,2}:\d{2})/);
+  if (koAmpmMatch) {
+    const start = parseTime(koAmpmMatch[1]);
+    const end = parseTime(koAmpmMatch[2]);
+    if (start !== null && end !== null) return { start, end };
   }
-  
-  // Also handle "오후 ~ 오후" format
-  const ampmMatch2 = str.match(/(오후\s*\d{1,2}:\d{2})\s*[-~]\s*(오후\s*\d{1,2}:\d{2}|오전\s*\d{1,2}:\d{2})/);
-  if (ampmMatch2) {
-    const start = parseTime(ampmMatch2[1]);
-    const end = parseTime(ampmMatch2[2]);
-    if (start === null || end === null) return null;
-    return { start, end };
+
+  // Check for English AM/PM format: "AM 9:00~PM 9:00" or "AM 9:00 - PM 9:00"
+  const enAmpmMatch = str.match(/((?:AM|PM)\s*\d{1,2}:\d{2})\s*[-~]\s*((?:AM|PM)\s*\d{1,2}:\d{2})/i);
+  if (enAmpmMatch) {
+    const start = parseTime(enAmpmMatch[1]);
+    const end = parseTime(enAmpmMatch[2]);
+    if (start !== null && end !== null) return { start, end };
   }
   
   const match = str.match(/(\d{1,2}:\d{2})\s*[-~]\s*(\d{1,2}:\d{2})/);

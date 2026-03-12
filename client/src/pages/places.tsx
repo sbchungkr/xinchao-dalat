@@ -290,7 +290,10 @@ function SearchModal({
           const bh = typeof b.businessHours === 'string' ? JSON.parse(b.businessHours) : b.businessHours;
           if (typeof bh === 'object' && bh !== null) {
             const parts: string[] = [];
-            if (bh.weekday) parts.push(`평일: ${bh.weekday}`);
+            if (bh.weekday) {
+              const label = bh.weekday.trim().startsWith('매일') ? '' : '평일: ';
+              parts.push(`${label}${bh.weekday}`);
+            }
             if (bh.weekend) parts.push(`주말: ${bh.weekend}`);
             if (bh.breakTime) parts.push(`브레이크: ${bh.breakTime}`);
             if (bh.holiday) parts.push(`휴무: ${bh.holiday}`);
@@ -1265,7 +1268,10 @@ export default function Places() {
             const bh = typeof b.businessHours === 'string' ? JSON.parse(b.businessHours) : b.businessHours;
             if (typeof bh === 'object' && bh !== null) {
               const parts: string[] = [];
-              if (bh.weekday) parts.push(`평일: ${bh.weekday}`);
+              if (bh.weekday) {
+                const label = bh.weekday.trim().startsWith('매일') ? '' : '평일: ';
+                parts.push(`${label}${bh.weekday}`);
+              }
               if (bh.weekend) parts.push(`주말: ${bh.weekend}`);
               if (bh.breakTime) parts.push(`브레이크: ${bh.breakTime}`);
               if (bh.holiday) parts.push(`휴무: ${bh.holiday}`);
@@ -1474,7 +1480,10 @@ export default function Places() {
           const bh = typeof b.businessHours === "string" ? JSON.parse(b.businessHours) : b.businessHours;
           if (typeof bh === "object" && bh !== null) {
             const parts: string[] = [];
-            if (bh.weekday && typeof bh.weekday === "string") parts.push(`평일: ${bh.weekday}`);
+            if (bh.weekday && typeof bh.weekday === "string") {
+              const label = bh.weekday.trim().startsWith('매일') ? '' : '평일: ';
+              parts.push(`${label}${bh.weekday}`);
+            }
             if (bh.weekend && typeof bh.weekend === "string") parts.push(`주말: ${bh.weekend}`);
             if (bh.breakTime && typeof bh.breakTime === "string") parts.push(`브레이크: ${bh.breakTime}`);
             if (bh.holiday && typeof bh.holiday === "string") parts.push(`휴무: ${bh.holiday}`);
@@ -1609,7 +1618,10 @@ export default function Places() {
               const bh = typeof business.businessHours === "string" ? JSON.parse(business.businessHours) : business.businessHours;
               if (typeof bh === "object" && bh !== null) {
                 const parts: string[] = [];
-                if (bh.weekday && typeof bh.weekday === "string") parts.push(`평일: ${bh.weekday}`);
+                if (bh.weekday && typeof bh.weekday === "string") {
+                  const label = bh.weekday.trim().startsWith('매일') ? '' : '평일: ';
+                  parts.push(`${label}${bh.weekday}`);
+                }
                 if (bh.weekend && typeof bh.weekend === "string") parts.push(`주말: ${bh.weekend}`);
                 if (bh.breakTime && typeof bh.breakTime === "string") parts.push(`브레이크: ${bh.breakTime}`);
                 if (bh.holiday && typeof bh.holiday === "string") parts.push(`휴무: ${bh.holiday}`);
