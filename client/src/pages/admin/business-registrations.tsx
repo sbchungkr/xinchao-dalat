@@ -113,7 +113,7 @@ interface BusinessFormData {
   kakaoUrl: string;
   website: string;
   deliverykUrl: string;
-  gpsLocation?: string;
+  gpsLocation: string;
   address: string;
   mapUrl: string;
   latitude?: number;
@@ -123,6 +123,7 @@ interface BusinessFormData {
     weekend: string;
     breakTime: string;
     holiday: string;
+    emergencyClosure: string;
   };
   alerts: any[];
 }
@@ -142,9 +143,10 @@ const initialFormData: BusinessFormData = {
   kakaoUrl: "",
   website: "",
   deliverykUrl: "",
+  gpsLocation: "",
   address: "",
   mapUrl: "",
-  businessHours: { weekday: "", weekend: "", breakTime: "", holiday: "" },
+  businessHours: { weekday: "", weekend: "", breakTime: "", holiday: "", emergencyClosure: "" },
   alerts: [],
 };
 
@@ -318,6 +320,7 @@ export default function BusinessRegistrations() {
       kakaoUrl: business.kakaoUrl || "",
       website: business.website || "",
       deliverykUrl: (business as any).deliverykUrl || "",
+      gpsLocation: (business as any).gpsLocation || "",
       address: business.address || "",
       mapUrl: business.mapUrl || "",
       latitude: business.latitude,
@@ -326,7 +329,8 @@ export default function BusinessRegistrations() {
         weekday: business.businessHours?.weekday || "", 
         weekend: business.businessHours?.weekend || "", 
         breakTime: business.businessHours?.breakTime || "", 
-        holiday: business.businessHours?.holiday || "" 
+        holiday: business.businessHours?.holiday || "",
+        emergencyClosure: (business.businessHours as any)?.emergencyClosure || ""
       },
       alerts: business.alerts || [],
     });
