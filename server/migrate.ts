@@ -95,6 +95,9 @@ export async function runMigrations() {
 
     // Migrate vn-restaurant categories and businesses
     await migrateVnRestaurantData(pool);
+
+    // Migrate vn-cafe categories and businesses
+    await migrateVnCafeData(pool);
     
   } catch (error) {
     console.error("Migration failed:", error);
@@ -321,6 +324,96 @@ async function migrateVnRestaurantData(pool: pg.Pool) {
     console.log('vn-restaurant migration completed: subcategories and 51 businesses upserted');
   } catch (error: any) {
     console.error('vn-restaurant data migration error:', error.message);
+  }
+}
+
+async function migrateVnCafeData(pool: pg.Pool) {
+  const DEF = '/category-images/cafe.jpeg';
+  try {
+    // Subcategories
+    const subcategories = [
+      { id: 'vn-cafe-franchise', name: '프랜차이즈', sortOrder: 8 },
+      { id: 'vn-cafe-garden',    name: '정원카페',   sortOrder: 9 },
+      { id: 'vn-cafe-specialty', name: '스페셜티',   sortOrder: 10 },
+      { id: 'vn-cafe-coworking', name: '코워킹스페이스', sortOrder: 11 },
+      { id: 'vn-cafe-juice',     name: '쥬스샵',    sortOrder: 12 },
+    ];
+    for (const s of subcategories) {
+      await pool.query(`
+        INSERT INTO categories (id, name, parent_id, level, sort_order, is_active, business_origin, created_at, updated_at)
+        VALUES ($1, $2, 'vn-cafe', 2, $3, true, 'vietnamese', NOW(), NOW())
+        ON CONFLICT (id) DO UPDATE SET name=EXCLUDED.name, sort_order=EXCLUDED.sort_order, updated_at=NOW()
+      `, [s.id, s.name, s.sortOrder]);
+    }
+    console.log('vn-cafe subcategories updated');
+
+    const businesses: { id: string; name: string; sub: string; img: string; desc: string; addr: string; map: string; gps: string; lat: number; lng: number; hours: string }[] = [
+      // 프랜차이즈
+      { id: 'b1a2c3d4-0001-4000-a001-000000000001', name: '하이랜드커피 (Highlands Coffee)', sub: 'franchise', img: DEF,                                   desc: '베트남 최대 프랜차이즈 카페 체인, 분위기 깔끔하고 시내에 여러군데 있으니 잠깐 휴식을 취하기 좋은 카페', addr: '233 Nguyễn Văn Thoại, An Hải, Sơn Trà, Đà Nẵng',           map: 'https://maps.app.goo.gl/', gps: '16.056494, 108.245820', lat: 16.056494, lng: 108.245820, hours: '매일 AM 6:00~PM 11:00' },
+      { id: 'b1a2c3d4-0002-4000-a001-000000000002', name: '콩카페 (Cong Ca Phe)',           sub: 'franchise', img: DEF,                                   desc: '베트콩 복장의 직원들과 1970년대 베트남 분위기를 재현한 카페, 한시장쪽에 2곳·안트엉에 1곳',              addr: '98-96 Bạch Đằng, Hải Châu, Đà Nẵng',                      map: 'https://maps.app.goo.gl/ZtYePj6eiodDtLYP8', gps: '16.069830, 108.224874', lat: 16.069830, lng: 108.224874, hours: '매일 AM 7:00~PM 11:30' },
+      { id: 'b1a2c3d4-0003-4000-a001-000000000003', name: '스타벅스 (Starbucks Coffee)',    sub: 'franchise', img: DEF,                                   desc: '다낭 시내 4곳, 바나힐 1곳 등 여러 지점이 있는 글로벌 커피 체인',                                    addr: '268 Võ Nguyên Giáp, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng',  map: 'https://maps.app.goo.gl/', gps: '16.056299, 108.246902', lat: 16.056299, lng: 108.246902, hours: '매일 AM 7:00~PM 10:00' },
+      { id: 'b1a2c3d4-0004-4000-a001-000000000004', name: '카티낫 (KATINAT Caphe)',         sub: 'franchise', img: DEF,                                   desc: '최근 베트남 MZ세대들에게 인기있는 감성 카페 체인',                                                    addr: '9 Nguyễn Văn Linh, Bình Hiên, Hải Châu, Đà Nẵng',          map: 'https://maps.app.goo.gl/', gps: '16.062537, 108.221791', lat: 16.062537, lng: 108.221791, hours: '매일 AM 7:00~PM 10:00' },
+      // 정원카페
+      { id: 'b1a2c3d4-0005-4000-a001-000000000005', name: '카페프엉(Caphe Phuong)',         sub: 'garden',    img: DEF,                                   desc: '안트엉 시내 한가운데 위치한 조용한 정원 카페',                                                        addr: 'Lô 1-2 An Thượng 29, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng', map: 'https://maps.app.goo.gl/WHYMuAFDzC5qGuRz6', gps: '16.052625, 108.245369', lat: 16.052625, lng: 108.245369, hours: '매일 AM 7:00~PM 10:00' },
+      { id: 'b1a2c3d4-0006-4000-a001-000000000006', name: '윈드가든(Wind Garden)',          sub: 'garden',    img: DEF,                                   desc: '주택단지 골목 안쪽에 위치한 연못과 정원이 있는 조용한 카페',                                          addr: '72 Lê Mạnh Trinh, An Hải, Sơn Trà, Đà Nẵng',              map: 'https://maps.app.goo.gl/ogn7bXg37MUgPaJS9', gps: '16.075357, 108.243418', lat: 16.075357, lng: 108.243418, hours: '매일 AM 7:00~PM 10:00' },
+      // 스페셜티
+      { id: 'b1a2c3d4-0007-4000-a001-000000000007', name: '루 커피(Lu Coffee)',             sub: 'specialty', img: '/cafe-images/lu-coffee.jpg',           desc: '시원한 에어컨과 모던한 분위기 속에서 고품질 아라비카 원두 커피를 즐길 수 있는 카페',                    addr: '62 Lê Quang Đạo, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng',     map: 'https://maps.app.goo.gl/yKApZ9ykMgjmXrjEA', gps: '16.051153, 108.245157', lat: 16.051153, lng: 108.245157, hours: '매일 AM 7:00~PM 10:00' },
+      { id: 'b1a2c3d4-0008-4000-a001-000000000008', name: 'Z! 카페(Z! Ca Phe)',            sub: 'specialty', img: '/cafe-images/z-coffee.jpg',            desc: '안트엉에 위치한 아담한 로스터리 카페, 직접 로스팅한 원두로 만드는 스페셜티 커피 전문점',                addr: '109 Hoàng Kế Viêm, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng',   map: 'https://maps.app.goo.gl/cwv29iVQojyMSqKS9', gps: '16.057533, 108.245640', lat: 16.057533, lng: 108.245640, hours: '매일 AM 6:30~PM 10:30' },
+      { id: 'b1a2c3d4-0009-4000-a001-000000000009', name: '43 Factory(43 Factory Coffee Roaster)', sub: 'specialty', img: '/cafe-images/43-factory.jpg', desc: '수입 아라비카 스페셜티 원두를 직접 로스팅한 커피를 맛볼 수 있는 고급 커피샵',                         addr: '422 Ngô Thì Sĩ, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng',       map: 'https://maps.app.goo.gl/qZ8rHc4NjtrHcnmv9', gps: '16.048275, 108.246041', lat: 16.048275, lng: 108.246041, hours: '매일 AM 6:30~PM 10:30' },
+      { id: 'b1a2c3d4-0010-4000-a001-000000000010', name: '에어로코(Aeroco)',               sub: 'specialty', img: '/cafe-images/aeroco.jpg',              desc: '베트남산 아라비카 원두로 만든 커피를 즐길 수 있는 카페, 콜드브루가 인기',                               addr: '9 An Thượng 40, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng',       map: 'https://maps.app.goo.gl/KbMsDDVBioBz4tyU7', gps: '16.050814, 108.243477', lat: 16.050814, lng: 108.243477, hours: '매일 AM 7:00~PM 9:00' },
+      // 코워킹
+      { id: 'b1a2c3d4-0011-4000-a001-000000000011', name: 'Hi4 COFFEE & WORKSPACE',        sub: 'coworking', img: DEF,                                   desc: '공부하거나 혼자 일하면서 커피 마시기 좋은 카페, 단독 룸이 많아서 편함',                                addr: '120 Mai Thúc Lân, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng',     map: 'https://maps.app.goo.gl/7RrgWZH44CCfgJFSA', gps: '16.049283, 108.243040', lat: 16.049283, lng: 108.243040, hours: '매일 24시간 영업' },
+      { id: 'b1a2c3d4-0012-4000-a001-000000000012', name: '다나솔(Danasol - Eatery & Cafe & Workspace)', sub: 'coworking', img: DEF,                    desc: '현지 느낌 물씬 나는 브런치·커피 카페, 외국인 손님 많음, 코워킹 스페이스 제공',                          addr: '117 Đặng Vũ Hỷ, An Hải, Sơn Trà, Đà Nẵng',               map: 'https://maps.app.goo.gl/ZfvkJdGxbEaSWtes5', gps: '16.058050, 108.240445', lat: 16.058050, lng: 108.240445, hours: '화~토 AM 8:00~PM 8:00' },
+      { id: 'b1a2c3d4-0013-4000-a001-000000000013', name: '네스트(Nest Coffee & Co-Working Space)', sub: 'coworking', img: DEF,                         desc: '주택가에 위치하여 조용하게 공부나 일을 할 수 있는 코워킹 스페이스',                                     addr: '20 Phan Tứ, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng',           map: 'https://maps.app.goo.gl/GrMkxndGqSGH6W4N6', gps: '16.046108, 108.244767', lat: 16.046108, lng: 108.244767, hours: '매일 AM 6:00~PM 11:00' },
+      // 과일디저트
+      { id: 'b1a2c3d4-0014-4000-a001-000000000014', name: '로켓푸르츠(Rocket Fruits)',     sub: 'fruit',     img: '/cafe-images/rocket-fruits.jpg',       desc: '목식당에서 운영하는 신선한 생과일 판매샵, 망고 등 열대과일을 저렴하게 구입 가능',                        addr: '26 Tô Hiến Thành, An Hải, Sơn Trà, Đà Nẵng',              map: 'https://maps.app.goo.gl/hixKfJyrd1wJmsiY9', gps: '16.064150, 108.241614', lat: 16.064150, lng: 108.241614, hours: '매일 AM 10:00~PM 10:30' },
+      { id: 'b1a2c3d4-0015-4000-a001-000000000015', name: '부부후르츠(BuBu Fruit)',        sub: 'fruit',     img: '/cafe-images/bubu-fruit.jpg',          desc: '안트엉 외국인 거리에 위치한 과일주스·자른 과일 판매 가게, 매장 깔끔하고 직원들이 친절함',                addr: '03-B4, An Thượng 38, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng', map: 'https://maps.app.goo.gl/Mr6QCGUdM9gVM9VE8', gps: '16.051260, 108.244355', lat: 16.051260, lng: 108.244355, hours: '매일 AM 8:30~PM 10:30' },
+      // 쥬스샵
+      { id: 'b1a2c3d4-0016-4000-a001-000000000016', name: '하늘이네',                      sub: 'juice',     img: '/cafe-images/haenline.jpg',            desc: '한국어 유창한 사장님이 운영하는 자른과일·주스샵, 배달 가능',                                           addr: '10-B2 An Thượng 37, Ngũ Hành Sơn, Đà Nẵng',               map: 'https://maps.app.goo.gl/qTA6tYhMU5zZVM7k9', gps: '16.051103, 108.244861', lat: 16.051103, lng: 108.244861, hours: '매일 AM 7:00~PM 8:00' },
+      { id: 'b1a2c3d4-0017-4000-a001-000000000017', name: '팅팅 후르츠(Ting Ting Fruits)', sub: 'juice',     img: '/cafe-images/ting-ting.jpg',           desc: '가격 저렴하고 과일도 신선한 쥬스샵',                                                                  addr: '24 Mỹ Đa Đông 8, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng',      map: 'https://maps.app.goo.gl/xRwcnZSfTcGvsLzW6', gps: '16.043675, 108.242400', lat: 16.043675, lng: 108.242400, hours: '매일 AM 8:00~PM 9:30' },
+      // 로컬카페
+      { id: 'b1a2c3d4-0018-4000-a001-000000000018', name: '토마토 카페(Tomato Caphe)',     sub: 'local',     img: '/cafe-images/tomato-cafe.jpg',         desc: '조용한 골목에 위치한 한국인들이 자주 찾는 로컬 카페',                                                   addr: '22 Lê Lộ, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng',           map: 'https://maps.app.goo.gl/x6ZWJmS5b3JN9q7C6', gps: '16.054204, 108.244713', lat: 16.054204, lng: 108.244713, hours: '매일 AM 6:30~PM 10:00' },
+      { id: 'b1a2c3d4-0019-4000-a001-000000000019', name: '만남의 광장',                   sub: 'local',     img: DEF,                                   desc: '팜반동 중심가의 야외 카페, 한국인들이 즐겨 찾는 만남 장소',                                             addr: '148A D. Đình Nghệ, An Hải, Sơn Trà, Đà Nẵng',              map: 'https://maps.app.goo.gl/MSoavHbjzFEAaQHe7', gps: '16.070079, 108.235792', lat: 16.070079, lng: 108.235792, hours: '매일 AM 7:00~AM 2:00' },
+      { id: 'b1a2c3d4-0020-4000-a001-000000000020', name: '쥬스언니',                      sub: 'local',     img: DEF,                                   desc: '블루비치 호텔 옆의 쥬스 가게',                                                                       addr: '121 D. Đình Nghệ, An Hải, Sơn Trà, Đà Nẵng',               map: 'https://maps.app.goo.gl/L1oGwoghSHozQWZQ8', gps: '16.068615, 108.238267', lat: 16.068615, lng: 108.238267, hours: '매일 AM 7:00~PM 8:00' },
+      { id: 'b1a2c3d4-0021-4000-a001-000000000021', name: '모퉁이 작은카페',               sub: 'local',     img: '/cafe-images/corner-cafe.jpg',         desc: '안트엉 주택가 골목에 위치한 아담한 골목 카페',                                                         addr: '26XV+VR8, An Thượng 39, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng', map: 'https://maps.app.goo.gl/UBQ7Go4yKuMpoTPr9', gps: '16.049912, 108.244479', lat: 16.049912, lng: 108.244479, hours: '매일 AM 6:30~PM 5:00' },
+    ];
+
+    for (const b of businesses) {
+      const hours = JSON.stringify({ holiday: '', weekday: b.hours, weekend: '', breakTime: '', emergencyClosure: '' });
+      await pool.query(
+        `INSERT INTO business_registrations (
+          id, user_id, name, category_id, subcategory_id, description, business_origin,
+          main_image, gallery_images, services, menu_title, menu_items,
+          phone, address, map_url, gps_location, latitude, longitude,
+          business_hours, alerts, status, is_active, is_featured, is_premium, is_paid,
+          "order", view_count, created_at, updated_at
+        ) VALUES (
+          $1, '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3', $2, 'vn-cafe', $3, $4, 'vietnamese',
+          $5, ARRAY[]::text[], ARRAY[]::text[], '메뉴', '[]'::jsonb,
+          '', $6, $7, $8, $9, $10,
+          $11::jsonb, '[]'::jsonb, 'approved', true, false, false, false,
+          200, 0, NOW(), NOW()
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          name = EXCLUDED.name,
+          subcategory_id = EXCLUDED.subcategory_id,
+          main_image = EXCLUDED.main_image,
+          description = EXCLUDED.description,
+          address = EXCLUDED.address,
+          map_url = EXCLUDED.map_url,
+          gps_location = EXCLUDED.gps_location,
+          latitude = EXCLUDED.latitude,
+          longitude = EXCLUDED.longitude,
+          business_hours = EXCLUDED.business_hours,
+          status = EXCLUDED.status,
+          is_active = EXCLUDED.is_active,
+          updated_at = NOW()`,
+        [b.id, b.name, b.sub, b.desc, b.img, b.addr, b.map, b.gps, b.lat, b.lng, hours]
+      );
+    }
+    console.log('vn-cafe migration completed: subcategories and 21 businesses upserted');
+  } catch (error: any) {
+    console.error('vn-cafe data migration error:', error.message);
   }
 }
 
