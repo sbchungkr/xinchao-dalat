@@ -3,7 +3,8 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
   Store, Search, ArrowUpDown, Plus, Pencil, CheckCircle, XCircle, Clock, AlertCircle,
   Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart,
-  Building, Hotel, Flag, Gift, Car, Briefcase, Coins, Trash2, LayoutGrid, Eye
+  Building, Hotel, Flag, Gift, Car, Briefcase, Coins, Trash2, LayoutGrid, Eye,
+  UserRound, Link2, UserCheck, Loader2
 } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import AdminLayout from "./admin-layout";
@@ -232,6 +233,14 @@ export default function BusinessApprovals() {
   const [newSubcategoryId, setNewSubcategoryId] = useState("");
   const [newSubcategoryName, setNewSubcategoryName] = useState("");
 
+  // 소유자 연결 다이얼로그 state
+  const [assignOwnerOpen, setAssignOwnerOpen] = useState(false);
+  const [assigningBusiness, setAssigningBusiness] = useState<BusinessRegistration | null>(null);
+  const [ownerSearchEmail, setOwnerSearchEmail] = useState("");
+  const [foundOwnerUser, setFoundOwnerUser] = useState<{ id: string; email: string; displayName: string; role: string } | null>(null);
+  const [ownerSearchError, setOwnerSearchError] = useState("");
+  const [isSearchingOwner, setIsSearchingOwner] = useState(false);
+
   // Fetch all businesses from database only
   const { data, isLoading, refetch } = useQuery<{ registrations: BusinessRegistration[]; total: number }>({
     queryKey: ["/api/admin/business-registrations"],
@@ -396,6 +405,51 @@ export default function BusinessApprovals() {
       toast({ title: "삭제 실패", description: error.message, variant: "destructive", duration: 3000 });
     },
   });
+
+  const assignOwnerMutation = useMutation({
+    mutationFn: async ({ id, email }: { id: string; email: string }) => {
+      return apiRequest("POST", `/api/admin/business-registrations/${id}/assign-owner`, { email });
+    },
+    onSuccess: (data: any) => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
+      const user = data?.user;
+      toast({
+        title: "소유자 연결 완료",
+        description: `${user?.email || ""} 님이 업소 소유자로 등록되었습니다.`,
+        duration: 4000,
+      });
+      setAssignOwnerOpen(false);
+      setAssigningBusiness(null);
+      setOwnerSearchEmail("");
+      setFoundOwnerUser(null);
+      setOwnerSearchError("");
+    },
+    onError: (error: Error) => {
+      toast({ title: "소유자 연결 실패", description: error.message, variant: "destructive" });
+    },
+  });
+
+  const handleSearchOwner = async () => {
+    if (!ownerSearchEmail.trim()) return;
+    setIsSearchingOwner(true);
+    setFoundOwnerUser(null);
+    setOwnerSearchError("");
+    try {
+      const res = await fetch(`/api/admin/users/by-email?email=${encodeURIComponent(ownerSearchEmail.trim())}`, {
+        credentials: "include",
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setOwnerSearchError(json.error || "유저를 찾을 수 없습니다");
+      } else {
+        setFoundOwnerUser(json.user);
+      }
+    } catch {
+      setOwnerSearchError("검색 중 오류가 발생했습니다");
+    } finally {
+      setIsSearchingOwner(false);
+    }
+  };
 
   const getCategoryName = (categoryId: string) => {
     const cat = categories.find(c => c.id === categoryId);
@@ -621,16 +675,34 @@ export default function BusinessApprovals() {
         <div className="px-3 py-1.5">
           <div className="flex items-center justify-between gap-1">
             <h3 className="font-semibold text-sm text-[#0F172A] dark:text-white truncate flex-1">{getDisplayName(business.name)}</h3>
-            <Button
-              size="sm"
-              variant="ghost"
-              className="h-6 w-6 p-0 border-0 text-red-500 hover:text-red-700 hover:bg-red-100 shrink-0"
-              onClick={() => handleDeleteClick(business)}
-              title="업소 삭제"
-              data-testid={`button-delete-${business.id}`}
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-            </Button>
+            <div className="flex items-center gap-0.5 shrink-0">
+              <Button
+                size="sm"
+                variant="ghost"
+                className="h-6 w-6 p-0 border-0 text-blue-500 hover:text-blue-700 hover:bg-blue-100"
+                onClick={() => {
+                  setAssigningBusiness(business);
+                  setOwnerSearchEmail("");
+                  setFoundOwnerUser(null);
+                  setOwnerSearchError("");
+                  setAssignOwnerOpen(true);
+                }}
+                title="소유자 연결"
+                data-testid={`button-assign-owner-${business.id}`}
+              >
+                <UserRound className="w-3.5 h-3.5" />
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="h-6 w-6 p-0 border-0 text-red-500 hover:text-red-700 hover:bg-red-100"
+                onClick={() => handleDeleteClick(business)}
+                title="업소 삭제"
+                data-testid={`button-delete-${business.id}`}
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </Button>
+            </div>
           </div>
           <div className="flex items-center gap-1 -mt-0.5">
             <p className="text-xs text-[#64748B] truncate flex-1">{getCategoryName(business.categoryId)}</p>
@@ -1204,6 +1276,107 @@ export default function BusinessApprovals() {
           />
         </div>
       )}
+
+      {/* 소유자 연결 다이얼로그 */}
+      <Dialog open={assignOwnerOpen} onOpenChange={(open) => {
+        setAssignOwnerOpen(open);
+        if (!open) {
+          setOwnerSearchEmail("");
+          setFoundOwnerUser(null);
+          setOwnerSearchError("");
+        }
+      }}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Link2 className="w-5 h-5 text-blue-500" />
+              소유자 연결
+            </DialogTitle>
+            <DialogDescription>
+              {assigningBusiness && (
+                <span className="font-medium text-foreground">"{assigningBusiness.name}"</span>
+              )}
+              {" "}업소에 연결할 회원을 이메일로 검색하세요.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 py-2">
+            {/* 현재 소유자 정보 */}
+            {assigningBusiness?.userId && (
+              <div className="flex items-center gap-2 text-sm text-muted-foreground bg-muted/40 rounded-lg px-3 py-2">
+                <UserCheck className="w-4 h-4 shrink-0" />
+                <span>현재 소유자 ID: <span className="font-mono text-xs">{assigningBusiness.userId.slice(0, 12)}…</span></span>
+              </div>
+            )}
+
+            {/* 이메일 검색 */}
+            <div className="flex gap-2">
+              <Input
+                placeholder="회원 이메일 입력"
+                value={ownerSearchEmail}
+                onChange={(e) => setOwnerSearchEmail(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleSearchOwner()}
+                data-testid="input-owner-search-email"
+              />
+              <Button
+                onClick={handleSearchOwner}
+                disabled={isSearchingOwner || !ownerSearchEmail.trim()}
+                className="shrink-0"
+                data-testid="button-search-owner"
+              >
+                {isSearchingOwner ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
+              </Button>
+            </div>
+
+            {/* 에러 메시지 */}
+            {ownerSearchError && (
+              <div className="flex items-center gap-2 text-sm text-red-600 bg-red-50 dark:bg-red-950/30 rounded-lg px-3 py-2">
+                <XCircle className="w-4 h-4 shrink-0" />
+                {ownerSearchError}
+              </div>
+            )}
+
+            {/* 검색된 유저 정보 */}
+            {foundOwnerUser && (
+              <div className="flex items-center gap-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-3">
+                <div className="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center shrink-0">
+                  <UserRound className="w-5 h-5 text-blue-600 dark:text-blue-300" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-medium text-sm truncate">{foundOwnerUser.displayName || "이름 없음"}</p>
+                  <p className="text-xs text-muted-foreground truncate">{foundOwnerUser.email}</p>
+                  <Badge variant="outline" className="mt-1 text-[10px] h-4">
+                    {foundOwnerUser.role}
+                  </Badge>
+                </div>
+                <CheckCircle className="w-5 h-5 text-green-500 shrink-0" />
+              </div>
+            )}
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setAssignOwnerOpen(false)}>
+              취소
+            </Button>
+            <Button
+              onClick={() => {
+                if (assigningBusiness && foundOwnerUser) {
+                  assignOwnerMutation.mutate({ id: assigningBusiness.id, email: foundOwnerUser.email });
+                }
+              }}
+              disabled={!foundOwnerUser || assignOwnerMutation.isPending}
+              className="bg-blue-600 hover:bg-blue-700 text-white"
+              data-testid="button-confirm-assign-owner"
+            >
+              {assignOwnerMutation.isPending ? (
+                <><Loader2 className="w-4 h-4 mr-1.5 animate-spin" />연결 중…</>
+              ) : (
+                <><Link2 className="w-4 h-4 mr-1.5" />소유자 연결</>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </AdminLayout>
   );
 }
