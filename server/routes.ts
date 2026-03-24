@@ -4455,6 +4455,61 @@ ${relationContext}
     }
   });
 
+  // Assign owner to business registration (admin)
+  app.post("/api/admin/business-registrations/:id/assign-owner", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { email } = req.body;
+      if (!email) return res.status(400).json({ error: "이메일을 입력해주세요" });
+
+      // Find user by email
+      const foundUsers = await db.select().from(users).where(eq(users.email, email)).limit(1);
+      if (foundUsers.length === 0) return res.status(404).json({ error: "해당 이메일의 유저를 찾을 수 없습니다" });
+
+      const targetUser = foundUsers[0];
+
+      // Update business registration's userId
+      const updated = await storage.updateBusinessRegistration(req.params.id, { userId: targetUser.id });
+      if (!updated) return res.status(404).json({ error: "업소를 찾을 수 없습니다" });
+
+      // Upgrade user role to business if not already admin/subadmin
+      if (!["admin", "subadmin", "business"].includes(targetUser.role)) {
+        await storage.updateUser(targetUser.id, { role: "business" });
+      }
+
+      res.json({
+        success: true,
+        user: { id: targetUser.id, email: targetUser.email, displayName: targetUser.displayName, role: targetUser.role },
+      });
+    } catch (error) {
+      console.error("Failed to assign business owner:", error);
+      res.status(500).json({ error: "소유자 연결에 실패했습니다" });
+    }
+  });
+
+  // Search user by email (admin)
+  app.get("/api/admin/users/by-email", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { email } = req.query;
+      if (!email) return res.status(400).json({ error: "이메일을 입력해주세요" });
+
+      const foundUsers = await db.select({
+        id: users.id,
+        email: users.email,
+        displayName: users.displayName,
+        role: users.role,
+        tier: users.tier,
+        createdAt: users.createdAt,
+      }).from(users).where(eq(users.email, email as string)).limit(1);
+
+      if (foundUsers.length === 0) return res.status(404).json({ error: "해당 이메일의 유저를 찾을 수 없습니다" });
+
+      res.json({ user: foundUsers[0] });
+    } catch (error) {
+      console.error("Failed to find user by email:", error);
+      res.status(500).json({ error: "유저 조회에 실패했습니다" });
+    }
+  });
+
   // Delete business registration (admin)
   app.delete("/api/admin/business-registrations/:id", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
     try {
