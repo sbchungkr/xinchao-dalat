@@ -2029,7 +2029,7 @@ export default function Places() {
               ) : (
                 <span className="flex items-center gap-0.5">
                   <Navigation className="w-3.5 h-3.5 text-blue-500" />
-                  <span>내 주변업소</span>
+                  <span>내 주변업소(300m)</span>
                 </span>
               )}
             </Button>
@@ -2081,7 +2081,7 @@ export default function Places() {
               <div className="flex items-center gap-3">
                 <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
                   <Navigation className="w-5 h-5" style={{ color: primaryColor }} />
-                  {expandedCategory ? `${getCurrentCategory()?.name || ''} 주변업소` : '내 주변업소'} ({filteredNearbyBusinesses.length}곳)
+                  {expandedCategory ? `${getCurrentCategory()?.name || ''} 주변업소(300m)` : '내 주변업소(300m)'} ({filteredNearbyBusinesses.length}곳)
                 </h2>
                 <button
                   onClick={() => setShowOpenOnly(!showOpenOnly)}
