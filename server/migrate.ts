@@ -98,6 +98,9 @@ export async function runMigrations() {
 
     // Migrate vn-cafe categories and businesses
     await migrateVnCafeData(pool);
+
+    // Migrate vn-hotel categories and businesses
+    await migrateVnHotelData(pool);
     
   } catch (error) {
     console.error("Migration failed:", error);
@@ -414,6 +417,69 @@ async function migrateVnCafeData(pool: pg.Pool) {
     console.log('vn-cafe migration completed: subcategories and 21 businesses upserted');
   } catch (error: any) {
     console.error('vn-cafe data migration error:', error.message);
+  }
+}
+
+async function migrateVnHotelData(pool: pg.Pool) {
+  const DEF = '/category-images/hotel.jpg';
+  try {
+    const businesses: { id: string; name: string; sub: string; img: string; desc: string; addr: string; map: string; gps: string; lat: number; lng: number; hours: string }[] = [
+      // 5성급
+      { id: 'c2b3d4e5-0001-4000-b001-000000000001', name: '무엉탄 럭셔리 호텔 (Muong Thanh Luxury Danang)',   sub: 'vn-hotel-5star', img: '/hotel-images/muong-thanh.jpg',   desc: '미케비치 해변가의 호텔, 한국인 패키지 관광객들이 많이 숙박하는 호텔',                          addr: '270 Võ Nguyên Giáp, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng',  map: 'https://maps.app.goo.gl/y2xY3doxPzi2wPBS6', gps: '16.053798, 108.247362', lat: 16.053798, lng: 108.247362, hours: '체크인: PM 2:00 체크아웃: PM 12:00' },
+      { id: 'c2b3d4e5-0002-4000-b001-000000000002', name: 'TMS 호텔 (TMS Hotel Da Nang Beach)',               sub: 'vn-hotel-5star', img: '/hotel-images/tms-hotel.jpg',     desc: '미케비치 해변가의 호텔, 한국인 관광객들이 많이 숙박하고 안트엉 외국인거리와 가까워 식당, 마사지샵 접근성이 좋음', addr: '292 Võ Nguyên Giáp, Ngũ Hành Sơn, Đà Nẵng',               map: 'https://maps.app.goo.gl/jPWyHJaGjAEYfqkw8', gps: '16.051241, 108.248254', lat: 16.051241, lng: 108.248254, hours: '체크인: PM 2:00 체크아웃: AM 11:00' },
+      { id: 'c2b3d4e5-0003-4000-b001-000000000003', name: 'M 호텔 (M Hotel Da Nang)',                         sub: 'vn-hotel-5star', img: '/hotel-images/m-hotel.jpg',       desc: '미케비치 해변가의 나무로 장식된 외관이 특징, 안트엉 외국인 거리접근성 좋음',                     addr: '286 Võ Nguyên Giáp, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng',  map: 'https://maps.app.goo.gl/51P6P6EVPRF6p91M8', gps: '16.051771, 108.248020', lat: 16.051771, lng: 108.248020, hours: '체크인: PM 2:00 체크아웃: PM 12:00' },
+      { id: 'c2b3d4e5-0004-4000-b001-000000000004', name: '포포인츠 바이 쉐라톤 (Four Points by Sheraton)',   sub: 'vn-hotel-5star', img: '/hotel-images/four-points.jpg',   desc: '팜반동 해변가의 호텔, 해변접근성이 좋고 시내와는 약간 거리가 있어서 조용하게 휴식하기 좋음',     addr: '118-120 Võ Nguyên Giáp, An Hải, Sơn Trà, Đà Nẵng',       map: 'https://maps.app.goo.gl/obsTiR9VB88w3xG58', gps: '16.078231, 108.245069', lat: 16.078231, lng: 108.245069, hours: '체크인: PM 3:00 체크아웃: PM 12:00' },
+      { id: 'c2b3d4e5-0005-4000-b001-000000000005', name: '멜리아빈펄 호텔 (Melia Vinpearl Danang Riverside)', sub: 'vn-hotel-5star', img: '/hotel-images/melia-vinpearl.jpg', desc: '한강 근처의 호텔, 한국인 관광객들이 많이 숙박하는 호텔',                                          addr: '341 Trần Hưng Đạo, Sơn Trà, Đà Nẵng',                     map: 'https://maps.app.goo.gl/MuiaBfiSCzzDynjv7', gps: '16.071042, 108.229146', lat: 16.071042, lng: 108.229146, hours: '체크인: PM 2:00 체크아웃: PM 12:00' },
+      // 4성급
+      { id: 'c2b3d4e5-0006-4000-b001-000000000006', name: '알라까르트 호텔 (A La Carte Da Nang Beach)',       sub: 'vn-hotel-4star', img: '/hotel-images/a-la-carte.jpg',    desc: '팜반동 해변가의 호텔, 해변접근성이 좋고 팜반동 한국거리와 가까움',                               addr: '200 Võ Nguyên Giáp, An Hải, Sơn Trà, Đà Nẵng',            map: 'https://maps.app.goo.gl/4y6am1ujHVnT2R5h9', gps: '16.069009, 108.244629', lat: 16.069009, lng: 108.244629, hours: '체크인: PM 2:00 체크아웃: AM 11:00' },
+      { id: 'c2b3d4e5-0007-4000-b001-000000000007', name: '하이안 비치호텔 (Haian Beach Hotel & Spa)',         sub: 'vn-hotel-4star', img: '/hotel-images/haian-beach.jpg',   desc: '미케비치 해변가의 호텔로 조식이 5성급보다 나은 평이 있음',                                       addr: '278 Võ Nguyên Giáp, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng',  map: 'https://maps.app.goo.gl/w7zQxPMAvftUY79d7', gps: '16.053271, 108.247528', lat: 16.053271, lng: 108.247528, hours: '체크인: PM 2:00 체크아웃: AM 11:30' },
+      { id: 'c2b3d4e5-0008-4000-b001-000000000008', name: '아리아그랜드 호텔 (Aria Grand Hotel & Spa)',        sub: 'vn-hotel-4star', img: '/hotel-images/aria-grand.jpg',    desc: '안트엉 외국인거리에 위치한 가성비 좋은 호텔',                                                     addr: '63-67 Phan Tôn, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng',     map: 'https://maps.app.goo.gl/9HvQzH1QXhXMFF4j6', gps: '16.052312, 108.244286', lat: 16.052312, lng: 108.244286, hours: '체크인: PM 2:00 체크아웃: PM 12:00' },
+      // 3성급
+      { id: 'c2b3d4e5-0009-4000-b001-000000000009', name: '아델라 부띠끄 호텔 (Adela Boutique Hotel)',         sub: 'vn-hotel-3star', img: '/hotel-images/adela.jpg',         desc: '미케비치 해변과 가깝고 조용한 3성급 가성비 호텔',                                                  addr: '10 An Thượng 36, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng',     map: 'https://maps.app.goo.gl/pcYSaeuC7AosFj7N6', gps: '16.052877, 108.244075', lat: 16.052877, lng: 108.244075, hours: '체크인: PM 2:00 체크아웃: PM 12:00' },
+      { id: 'c2b3d4e5-0010-4000-b001-000000000010', name: '카페시아 호텔 (Capecia Hotel & Apartment)',         sub: 'vn-hotel-3star', img: '/hotel-images/capecia.jpg',       desc: '미케비치 해변과 가까운 3성급 가성비 호텔',                                                          addr: '10-12 Phan Tôn, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng',     map: 'https://maps.app.goo.gl/afPyKeE2aKDTFHqv9', gps: '16.052826, 108.246047', lat: 16.052826, lng: 108.246047, hours: '체크인: PM 2:00 체크아웃: PM 12:00' },
+      { id: 'c2b3d4e5-0011-4000-b001-000000000011', name: '씨라이트 호텔 (Sea Light Hotel)',                   sub: 'vn-hotel-3star', img: '/hotel-images/sea-light.jpg',    desc: '미케비치 해변과 가까운 3성급 가성비 호텔',                                                          addr: 'Lô 45 An Thượng 29, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng', map: 'https://maps.app.goo.gl/zpoTroZH2cHeH3AW8', gps: '16.052316, 108.245253', lat: 16.052316, lng: 108.245253, hours: '체크인: PM 2:00 체크아웃: PM 12:00' },
+      { id: 'c2b3d4e5-0012-4000-b001-000000000012', name: '하나미 호텔 (Hanami Hotel Danang)',                 sub: 'vn-hotel-3star', img: '/hotel-images/hanami.jpg',        desc: '다낭 경제대와 쩌우티빈떼 먹자골목과 가까운 3성급 가성비 호텔',                                    addr: '61-63 Hoàng Kế Viêm, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng', map: 'https://maps.app.goo.gl/oram632aJ9WeMB4j9', gps: '16.048834, 108.242393', lat: 16.048834, lng: 108.242393, hours: '체크인: PM 2:00 체크아웃: PM 12:00' },
+      // 리조트
+      { id: 'c2b3d4e5-0013-4000-b001-000000000013', name: '풀만비치 리조트 (Pullman Danang Beach Resort)',     sub: 'vn-resort',      img: '/hotel-images/pullman.jpg',       desc: '다낭시내와 가깝고 가족단위 관광객에게 인기 많은 리조트',                                            addr: '101 Võ Nguyên Giáp, Khuê Mỹ, Ngũ Hành Sơn, Đà Nẵng',     map: 'https://maps.app.goo.gl/SMveb7FrX3HXKMRMA', gps: '16.040946, 108.249961', lat: 16.040946, lng: 108.249961, hours: '체크인: PM 3:00 체크아웃: PM 12:00' },
+      { id: 'c2b3d4e5-0014-4000-b001-000000000014', name: '푸라마 리조트 (Furama Resort Danang)',              sub: 'vn-resort',      img: '/hotel-images/furama.jpg',        desc: '다낭시내와 가깝고 가족단위 관광객에게 인기 많은 리조트',                                            addr: '105 Võ Nguyên Giáp, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng',   map: 'https://maps.app.goo.gl/NPLayudyGMKeGP5L6', gps: '16.040306, 108.251090', lat: 16.040306, lng: 108.251090, hours: '체크인: PM 2:00 체크아웃: AM 11:00' },
+    ];
+
+    for (const b of businesses) {
+      const hours = JSON.stringify({ holiday: '', weekday: b.hours, weekend: '', breakTime: '', emergencyClosure: '' });
+      await pool.query(
+        `INSERT INTO business_registrations (
+          id, user_id, name, category_id, subcategory_id, description, business_origin,
+          main_image, gallery_images, services, menu_title, menu_items,
+          phone, address, map_url, gps_location, latitude, longitude,
+          business_hours, alerts, status, is_active, is_featured, is_premium, is_paid,
+          "order", view_count, created_at, updated_at
+        ) VALUES (
+          $1, '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3', $2, 'vn-hotel', $3, $4, 'vietnamese',
+          $5, ARRAY[]::text[], ARRAY[]::text[], '메뉴', '[]'::jsonb,
+          '', $6, $7, $8, $9, $10,
+          $11::jsonb, '[]'::jsonb, 'approved', true, false, false, false,
+          200, 0, NOW(), NOW()
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          name = EXCLUDED.name,
+          subcategory_id = EXCLUDED.subcategory_id,
+          main_image = EXCLUDED.main_image,
+          description = EXCLUDED.description,
+          address = EXCLUDED.address,
+          map_url = EXCLUDED.map_url,
+          gps_location = EXCLUDED.gps_location,
+          latitude = EXCLUDED.latitude,
+          longitude = EXCLUDED.longitude,
+          business_hours = EXCLUDED.business_hours,
+          status = EXCLUDED.status,
+          is_active = EXCLUDED.is_active,
+          updated_at = NOW()`,
+        [b.id, b.name, b.sub, b.desc, b.img, b.addr, b.map, b.gps, b.lat, b.lng, hours]
+      );
+    }
+    console.log('vn-hotel migration completed: 14 businesses upserted');
+  } catch (error: any) {
+    console.error('vn-hotel data migration error:', error.message);
   }
 }
 
