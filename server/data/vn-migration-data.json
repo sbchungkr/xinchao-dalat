@@ -1,0 +1,4396 @@
+{
+  "categories": [
+    {
+      "id": "vn-massage",
+      "name": "마사지&네일샵",
+      "icon": "Sparkles",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-restaurant",
+      "name": "식당",
+      "icon": "Utensils",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 1,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-barbershop",
+      "name": "이발관",
+      "icon": null,
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 2,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-cafe",
+      "name": "카페/디저트",
+      "icon": "Coffee",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 3,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-sauna",
+      "name": "사우나/찜질방",
+      "icon": "Flame",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 4,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-mart",
+      "name": "마트",
+      "icon": "ShoppingCart",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 5,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-realestate",
+      "name": "부동산",
+      "icon": "Building",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 6,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-hotel",
+      "name": "호텔/리조트",
+      "icon": "Hotel",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 7,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-golf",
+      "name": "골프",
+      "icon": "Flag",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 8,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-souvenir",
+      "name": "기념품샵",
+      "icon": "Gift",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 9,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-bar",
+      "name": "주점",
+      "icon": "Wine",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 11,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-talkingbar",
+      "name": "토킹바",
+      "icon": "MessageCircle",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 12,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-karaoke",
+      "name": "가라오케",
+      "icon": "Mic",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 13,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-poolvilla",
+      "name": "풀빌라",
+      "icon": "Waves",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 14,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-rentcar",
+      "name": "렌트카",
+      "icon": "Car",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 15,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-motorbike",
+      "name": "오토바이렌탈",
+      "icon": "Bike",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 16,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-club",
+      "name": "클럽",
+      "icon": "PartyPopper",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 17,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-exchange",
+      "name": "환전소",
+      "icon": "Coins",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 18,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-language",
+      "name": "어학원",
+      "icon": "GraduationCap",
+      "parent_id": null,
+      "level": 1,
+      "sort_order": 19,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-apartment",
+      "name": "아파트",
+      "icon": null,
+      "parent_id": "vn-hotel",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-bar-beach",
+      "name": "비치바",
+      "icon": null,
+      "parent_id": "vn-bar",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-bar-jujum",
+      "name": "주점",
+      "icon": null,
+      "parent_id": "vn-bar",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-bar-live",
+      "name": "Live Music Bar",
+      "icon": null,
+      "parent_id": "vn-bar",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-bar-pub",
+      "name": "Bar/Pub",
+      "icon": null,
+      "parent_id": "vn-bar",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-barbershop-combo",
+      "name": "콤보 이발관",
+      "icon": null,
+      "parent_id": "vn-barbershop",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-barbershop-cut",
+      "name": "커트 전문",
+      "icon": null,
+      "parent_id": "vn-barbershop",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-club-band",
+      "name": "밴드공연 클럽",
+      "icon": null,
+      "parent_id": "vn-club",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-club-edm",
+      "name": "EDM/DJ클럽",
+      "icon": null,
+      "parent_id": "vn-club",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-golf-indoor",
+      "name": "골프연습장",
+      "icon": null,
+      "parent_id": "vn-golf",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-hotel-0.5",
+      "name": "0.5박 호텔",
+      "icon": null,
+      "parent_id": "vn-hotel",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-hotel-3star",
+      "name": "3성급 호텔",
+      "icon": null,
+      "parent_id": "vn-hotel",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-hotel-4star",
+      "name": "4성급 호텔",
+      "icon": null,
+      "parent_id": "vn-hotel",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-hotel-5star",
+      "name": "5성급 호텔",
+      "icon": null,
+      "parent_id": "vn-hotel",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-karaoke-local",
+      "name": "로컬 노래방",
+      "icon": null,
+      "parent_id": "vn-karaoke",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-mart-franchise",
+      "name": "프랜차이즈 편의점",
+      "icon": null,
+      "parent_id": "vn-mart",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-mart-large",
+      "name": "대형마트",
+      "icon": null,
+      "parent_id": "vn-mart",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-mart-local",
+      "name": "로컬편의점",
+      "icon": null,
+      "parent_id": "vn-mart",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-massage-foot",
+      "name": "발마사지",
+      "icon": null,
+      "parent_id": "vn-massage",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-massage-local",
+      "name": "로컬스파",
+      "icon": null,
+      "parent_id": "vn-massage",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-massage-skin",
+      "name": "피부마사지",
+      "icon": null,
+      "parent_id": "vn-massage",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-motorbike-electric",
+      "name": "전기오토바이 전문렌탈",
+      "icon": null,
+      "parent_id": "vn-motorbike",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-motorbike-local",
+      "name": "오토바이 렌탈샵",
+      "icon": null,
+      "parent_id": "vn-motorbike",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-resort",
+      "name": "리조트",
+      "icon": null,
+      "parent_id": "vn-hotel",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-restaurant-korean",
+      "name": "한식",
+      "icon": null,
+      "parent_id": "vn-restaurant",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-sauna-general",
+      "name": "사우나",
+      "icon": null,
+      "parent_id": "vn-sauna",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-souvenir-nuts",
+      "name": "견과류",
+      "icon": null,
+      "parent_id": "vn-souvenir",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-talkingbar-local",
+      "name": "토킹바",
+      "icon": null,
+      "parent_id": "vn-talkingbar",
+      "level": 2,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-cafe-bakery",
+      "name": "베이커리 카페",
+      "icon": null,
+      "parent_id": "vn-cafe",
+      "level": 2,
+      "sort_order": 1,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-exchange-hanmarket",
+      "name": "한시장 인근",
+      "icon": null,
+      "parent_id": "vn-exchange",
+      "level": 2,
+      "sort_order": 1,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-golf-course",
+      "name": "골프장",
+      "icon": null,
+      "parent_id": "vn-golf",
+      "level": 2,
+      "sort_order": 1,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-karaoke-karaoke",
+      "name": "가라오케",
+      "icon": null,
+      "parent_id": "vn-karaoke",
+      "level": 2,
+      "sort_order": 1,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-language-university",
+      "name": "대학교 어학원",
+      "icon": null,
+      "parent_id": "vn-language",
+      "level": 2,
+      "sort_order": 1,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-poolvilla-private",
+      "name": "프라이빗 풀빌라",
+      "icon": null,
+      "parent_id": "vn-poolvilla",
+      "level": 2,
+      "sort_order": 1,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-rentcar-korean-driver",
+      "name": "한국어가능기사",
+      "icon": null,
+      "parent_id": "vn-rentcar",
+      "level": 2,
+      "sort_order": 1,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-bar-rooftop",
+      "name": "루프탑바",
+      "icon": null,
+      "parent_id": "vn-bar",
+      "level": 2,
+      "sort_order": 2,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-exchange-dragon-bridge",
+      "name": "용다리 인근",
+      "icon": null,
+      "parent_id": "vn-exchange",
+      "level": 2,
+      "sort_order": 2,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-language-academy",
+      "name": "학원",
+      "icon": null,
+      "parent_id": "vn-language",
+      "level": 2,
+      "sort_order": 2,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-poolvilla-group",
+      "name": "단체 풀빌라",
+      "icon": null,
+      "parent_id": "vn-poolvilla",
+      "level": 2,
+      "sort_order": 2,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-rentcar-vietnamese-driver",
+      "name": "베트남어기사",
+      "icon": null,
+      "parent_id": "vn-rentcar",
+      "level": 2,
+      "sort_order": 2,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-restaurant-banhxeo",
+      "name": "반쎄오",
+      "icon": null,
+      "parent_id": "vn-restaurant",
+      "level": 2,
+      "sort_order": 2,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-sauna-jjimjilbang",
+      "name": "찜질방",
+      "icon": null,
+      "parent_id": "vn-sauna",
+      "level": 2,
+      "sort_order": 2,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-souvenir-coffee-tea",
+      "name": "커피/차",
+      "icon": null,
+      "parent_id": "vn-souvenir",
+      "level": 2,
+      "sort_order": 2,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-talkingbar-lounge",
+      "name": "라운지",
+      "icon": null,
+      "parent_id": "vn-talkingbar",
+      "level": 2,
+      "sort_order": 2,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-restaurant-pho",
+      "name": "쌀국수/면요리",
+      "icon": null,
+      "parent_id": "vn-restaurant",
+      "level": 2,
+      "sort_order": 3,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-souvenir-craft",
+      "name": "공예품",
+      "icon": null,
+      "parent_id": "vn-souvenir",
+      "level": 2,
+      "sort_order": 3,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-restaurant-seafood",
+      "name": "해산물",
+      "icon": null,
+      "parent_id": "vn-restaurant",
+      "level": 2,
+      "sort_order": 4,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-restaurant-traditional",
+      "name": "전통 베트남요리",
+      "icon": null,
+      "parent_id": "vn-restaurant",
+      "level": 2,
+      "sort_order": 4,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-souvenir-clothing",
+      "name": "의류",
+      "icon": null,
+      "parent_id": "vn-souvenir",
+      "level": 2,
+      "sort_order": 4,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-restaurant-homestyle",
+      "name": "베트남가정식",
+      "icon": null,
+      "parent_id": "vn-restaurant",
+      "level": 2,
+      "sort_order": 5,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-souvenir-etc",
+      "name": "기타",
+      "icon": null,
+      "parent_id": "vn-souvenir",
+      "level": 2,
+      "sort_order": 5,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-cafe-local",
+      "name": "로컬카페",
+      "icon": null,
+      "parent_id": "vn-cafe",
+      "level": 2,
+      "sort_order": 6,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-restaurant-banhmi",
+      "name": "반미",
+      "icon": null,
+      "parent_id": "vn-restaurant",
+      "level": 2,
+      "sort_order": 6,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-cafe-fruit",
+      "name": "과일디저트",
+      "icon": null,
+      "parent_id": "vn-cafe",
+      "level": 2,
+      "sort_order": 7,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-restaurant-bunjja",
+      "name": "분짜",
+      "icon": null,
+      "parent_id": "vn-restaurant",
+      "level": 2,
+      "sort_order": 7,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-cafe-franchise",
+      "name": "프랜차이즈",
+      "icon": null,
+      "parent_id": "vn-cafe",
+      "level": 2,
+      "sort_order": 8,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-restaurant-pizza",
+      "name": "피자/햄버거",
+      "icon": null,
+      "parent_id": "vn-restaurant",
+      "level": 2,
+      "sort_order": 8,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-cafe-garden",
+      "name": "정원카페",
+      "icon": null,
+      "parent_id": "vn-cafe",
+      "level": 2,
+      "sort_order": 9,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-restaurant-steak",
+      "name": "스테이크",
+      "icon": null,
+      "parent_id": "vn-restaurant",
+      "level": 2,
+      "sort_order": 9,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-cafe-specialty",
+      "name": "스페셜티",
+      "icon": null,
+      "parent_id": "vn-cafe",
+      "level": 2,
+      "sort_order": 10,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-restaurant-comtam",
+      "name": "껌땀",
+      "icon": null,
+      "parent_id": "vn-restaurant",
+      "level": 2,
+      "sort_order": 10,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-cafe-coworking",
+      "name": "코워킹스페이스",
+      "icon": null,
+      "parent_id": "vn-cafe",
+      "level": 2,
+      "sort_order": 11,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-cafe-juice",
+      "name": "쥬스샵",
+      "icon": null,
+      "parent_id": "vn-cafe",
+      "level": 2,
+      "sort_order": 12,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-korean-all",
+      "name": "전체",
+      "icon": null,
+      "parent_id": "vn-restaurant-korean",
+      "level": 3,
+      "sort_order": 0,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-korean-baekban",
+      "name": "한정식/백반",
+      "icon": null,
+      "parent_id": "vn-restaurant-korean",
+      "level": 3,
+      "sort_order": 1,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-korean-bunsik",
+      "name": "분식",
+      "icon": null,
+      "parent_id": "vn-restaurant-korean",
+      "level": 3,
+      "sort_order": 2,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-korean-meat",
+      "name": "삼겹살/고기",
+      "icon": null,
+      "parent_id": "vn-restaurant-korean",
+      "level": 3,
+      "sort_order": 3,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-korean-soup",
+      "name": "탕/국물",
+      "icon": null,
+      "parent_id": "vn-restaurant-korean",
+      "level": 3,
+      "sort_order": 4,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-korean-jokbal",
+      "name": "족발/보쌈",
+      "icon": null,
+      "parent_id": "vn-restaurant-korean",
+      "level": 3,
+      "sort_order": 5,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-korean-chinese",
+      "name": "중식",
+      "icon": null,
+      "parent_id": "vn-restaurant-korean",
+      "level": 3,
+      "sort_order": 6,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-korean-sashimi",
+      "name": "횟집",
+      "icon": null,
+      "parent_id": "vn-restaurant-korean",
+      "level": 3,
+      "sort_order": 7,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-korean-pocha",
+      "name": "포차",
+      "icon": null,
+      "parent_id": "vn-restaurant-korean",
+      "level": 3,
+      "sort_order": 8,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-korean-donkatsu",
+      "name": "돈까스",
+      "icon": null,
+      "parent_id": "vn-restaurant-korean",
+      "level": 3,
+      "sort_order": 9,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    },
+    {
+      "id": "vn-korean-etc",
+      "name": "기타",
+      "icon": null,
+      "parent_id": "vn-restaurant-korean",
+      "level": 3,
+      "sort_order": 10,
+      "is_active": true,
+      "business_origin": "vietnamese"
+    }
+  ],
+  "businesses": [
+    {
+      "id": "vn-bar-1774348778729-1",
+      "name": "따 쓰어 꽌 (TÀ XÙA QUÁN)",
+      "category_id": "vn-bar",
+      "subcategory_id": "jujum",
+      "description": "해산물과 여러 안주를 파는 주점, 가격도 저렴하고 로컬 사람들이 주로 찾음. 한국어 메뉴판 없으니 주의.",
+      "main_image": "/bar-images/ta-xua-quan.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "76 Hoàng Kế Viêm, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/y7wsHRrBngWH3C9b7",
+      "latitude": 16.04899,
+      "longitude": 108.244255,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 3:00~AM 4:00",
+        "weekend": "매일 PM 3:00~AM 4:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-10",
+      "name": "1920 라운지 (1920s Lounge)",
+      "category_id": "vn-bar",
+      "subcategory_id": "live",
+      "description": "라이브 밴드 음악을 즐길 수 있는 전통 있는 Bar.",
+      "main_image": "/bar-images/1920-lounge.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "53 Trần Quốc Toản, Phước Ninh, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/LFNCzTetPcimma3K7",
+      "latitude": 16.066423,
+      "longitude": 108.22195,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 7:00~AM 1:30",
+        "weekend": "매일 PM 7:00~AM 1:30",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-11",
+      "name": "크래프츠맨 칵테일바 (Craftsman Cocktail Bar)",
+      "category_id": "vn-bar",
+      "subcategory_id": "live",
+      "description": "라이브 공연을 감상할 수 있는 칵테일바, 장소가 협소해서 예약이 필요할 수 있음.",
+      "main_image": "/bar-images/craftsman-cocktail.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "48 Phan Tứ, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/E352tPgZAhF6bnqK6",
+      "latitude": 16.046652,
+      "longitude": 108.24687,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 7:30~AM 12:00",
+        "weekend": "매일 PM 7:30~AM 12:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-12",
+      "name": "씨 바 (C Bar)",
+      "category_id": "vn-bar",
+      "subcategory_id": "live",
+      "description": "베트남 음식 유명 식당인 응온티화 옆에 위치한 라이브 바.",
+      "main_image": "/bar-images/c-bar.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "100 Lê Quang Đạo, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/oQWjD1TWqL7HYPAZ8",
+      "latitude": 16.048815,
+      "longitude": 108.24589,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 4:00~AM 12:00",
+        "weekend": "매일 PM 4:00~AM 12:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-14",
+      "name": "브릴리언트 바 (Brilliant Top Bar)",
+      "category_id": "vn-bar",
+      "subcategory_id": "rooftop",
+      "description": "낭만적인 분위기와 환상적인 야경을 즐길 수 있는 루프탑 바. 다른 루프탑 바 대비 가성비가 좋은 편.",
+      "main_image": "/bar-images/brilliant-top-bar.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "162 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/3gqLZSQ5ipu6137ZA",
+      "latitude": 16.066929,
+      "longitude": 108.22466,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 4:00~PM 11:00",
+        "weekend": "매일 PM 4:00~PM 11:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-15",
+      "name": "므엉탄 루프탑 (Muong Thanh Rooftop)",
+      "category_id": "vn-bar",
+      "subcategory_id": "rooftop",
+      "description": "므엉탄 호텔 41층에 위치한 루프탑바, 해변과 시내 야경을 모두 즐길 수 있음.",
+      "main_image": "/bar-images/muong-thanh-rooftop.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "270 Võ Nguyên Giáp, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/kr7VHYEPkyLyUbYS7",
+      "latitude": 16.053745,
+      "longitude": 108.24737,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 5:00~PM 11:00",
+        "weekend": "매일 PM 5:00~PM 11:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-16",
+      "name": "파라다이스 비치바 (Paradise Beach Bar)",
+      "category_id": "vn-bar",
+      "subcategory_id": "beach",
+      "description": "해변 바로 앞에 위치하여 파도소리를 들으면서 가볍게 맥주 한 잔 할 수 있는 비치바.",
+      "main_image": "/bar-images/paradise-beach.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "270 Võ Nguyên Giáp, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/L19cQf2BA1vdCfrX9",
+      "latitude": 16.053873,
+      "longitude": 108.248085,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 8:00~AM 2:00",
+        "weekend": "매일 AM 8:00~AM 2:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-17",
+      "name": "마이아 비치바 (Maia Beach Bar)",
+      "category_id": "vn-bar",
+      "subcategory_id": "beach",
+      "description": "해변 바로 앞에 위치하여 파도소리를 들으면서 가볍게 맥주 한 잔 할 수 있는 비치바.",
+      "main_image": "/bar-images/maia-beach.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "284 Võ Nguyên Giáp, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/11bXYM7U9ArnrjqP8",
+      "latitude": 16.051924,
+      "longitude": 108.24858,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 9:00~AM 1:00",
+        "weekend": "매일 AM 9:00~AM 1:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-18",
+      "name": "카라카라 비치클럽 (Kalà Kalà Beach Club)",
+      "category_id": "vn-bar",
+      "subcategory_id": "beach",
+      "description": "해변 바로 앞에 위치하고 선베드와 야외 수영장이 있는 대형 비치클럽.",
+      "main_image": "/bar-images/kalakala-beach.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "51 Võ Nguyên Giáp, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/uAUmqxpvd7Vcvby26",
+      "latitude": 16.047903,
+      "longitude": 108.249664,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 8:00~AM 2:00",
+        "weekend": "매일 AM 8:00~AM 2:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-19",
+      "name": "까사베이 비치클럽 (Casa Bay Beach Club)",
+      "category_id": "vn-bar",
+      "subcategory_id": "beach",
+      "description": "해변 바로 앞에 위치하여 분위기 좋고 시원한 비치바.",
+      "main_image": "/bar-images/casabay-beach.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "Mỹ Khê 2, Sơn Trà, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/d4hSMXJqEArMNXbD6",
+      "latitude": 16.06029,
+      "longitude": 108.24683,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 5:00~AM 12:00",
+        "weekend": "매일 AM 5:00~AM 12:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-2",
+      "name": "덴 더우 (Quán Đèn Dầu)",
+      "category_id": "vn-bar",
+      "subcategory_id": "jujum",
+      "description": "저렴한 해산물 안주로 로컬 사람들이 많이 찾는 주점, 한국어 메뉴가 없으니 주의.",
+      "main_image": "/bar-images/quan-den-dau.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "79 Mai Thúc Lân, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/VfkM5XgVGMiHE1No8",
+      "latitude": 16.048437,
+      "longitude": 108.24364,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 5:00~AM 3:00",
+        "weekend": "매일 PM 5:00~AM 3:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-3",
+      "name": "톡식 (TOXIC City)",
+      "category_id": "vn-bar",
+      "subcategory_id": "jujum",
+      "description": "반은 클럽 반은 호프집 스타일, 로컬 사람들이 주로 찾는 힙한 주점, 한글 메뉴판 없으니 주의.",
+      "main_image": "/bar-images/toxic-city.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "62-63 Trần Văn Trứ, Phước Ninh, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/CSv18rG93AKL2ZMS7",
+      "latitude": 16.057344,
+      "longitude": 108.22294,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 4:00~AM 1:00",
+        "weekend": "매일 PM 4:00~AM 1:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-4",
+      "name": "하이 꼬이 (Chân - Cánh Gà Nướng Hai Còi)",
+      "category_id": "vn-bar",
+      "subcategory_id": "jujum",
+      "description": "숯불 닭날개, 닭발 구이 호프집.",
+      "main_image": "/bar-images/hai-coi.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "08 Nguyễn Văn Thoại, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/1QzuHAz1TRRoQJa19",
+      "latitude": 16.053722,
+      "longitude": 108.237915,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 3:00~AM 12:00",
+        "weekend": "매일 PM 3:00~AM 12:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-5",
+      "name": "4:30 PM Beer",
+      "category_id": "vn-bar",
+      "subcategory_id": "jujum",
+      "description": "미케비치에서 가까운 호프집, 가끔 라이브 공연도 하니 맥주 한 잔 하기 좋음.",
+      "main_image": "/bar-images/430pm-beer.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "120 Nguyễn Văn Thoại, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/ZZN7LSZneiPaxKuP9",
+      "latitude": 16.055405,
+      "longitude": 108.243774,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 7:00~AM 2:00",
+        "weekend": "매일 AM 7:00~AM 2:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-6",
+      "name": "코너 펍 (Corner Pub)",
+      "category_id": "vn-bar",
+      "subcategory_id": "pub",
+      "description": "외국인이 주로 찾는 Bar거리에서 제일 유명한 Pub, 주위의 여러 Pub들이 새벽까지 운영.",
+      "main_image": "/bar-images/corner-pub.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "50 Ngô Thì Sĩ, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/cxc57UVUJEvHKFhK7",
+      "latitude": 16.047606,
+      "longitude": 108.24531,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 5:00~AM 5:00",
+        "weekend": "매일 PM 5:00~AM 5:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-7",
+      "name": "섹션 30 (Section 30)",
+      "category_id": "vn-bar",
+      "subcategory_id": "live",
+      "description": "라이브 뮤직을 들으면서 맥주 한 잔 하기 좋은 Pub.",
+      "main_image": "/bar-images/section-30.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "An Thượng 30, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/syTCDw65f9wZx2Fx6",
+      "latitude": 16.051483,
+      "longitude": 108.246155,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 4:00~AM 1:00",
+        "weekend": "매일 PM 4:00~AM 1:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-8",
+      "name": "라디오 더블린 (Radio Dublin Irish Pub)",
+      "category_id": "vn-bar",
+      "subcategory_id": "live",
+      "description": "미케해변에서 가까운 라이브 뮤직을 즐길 수 있는 아이리쉬 Pub.",
+      "main_image": "/bar-images/radio-dublin.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "1 An Thượng 2, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/mxqUgjHPk3Dw53hD8",
+      "latitude": 16.05646,
+      "longitude": 108.24694,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 5:00~AM 1:00",
+        "weekend": "매일 PM 5:00~AM 1:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bar-1774348778729-9",
+      "name": "50 데시벨 (50 Decibel)",
+      "category_id": "vn-bar",
+      "subcategory_id": "live",
+      "description": "라이브 밴드 음악과 스포츠 중계 시청도 가능한 스포츠 Pub.",
+      "main_image": "/bar-images/50-decibel.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "36 Ngô Thì Sĩ, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/Tg3N18XaUjBSvqtM9",
+      "latitude": 16.0476,
+      "longitude": 108.2446,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 6:00~AM 12:00",
+        "weekend": "매일 PM 6:00~AM 12:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bb-1774345735831-1",
+      "name": "황만1 살롱 (Salon Tóc Hoàng Mạnh)",
+      "category_id": "vn-barbershop",
+      "subcategory_id": "combo",
+      "description": "커트와 얼굴마사지, 간이마사지, 귀청소, 샴푸까지 콤보서비스를 경험할 수 있습니다.",
+      "main_image": "/barber-images/hoang-manh1.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "278 Trưng Nữ Vương, Bình Thuận, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/UGZEvEDpyff27RwRA",
+      "latitude": 16.054201,
+      "longitude": 108.21895,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 8:00~PM 8:00",
+        "weekend": "매일 AM 8:00~PM 8:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bb-1774345735831-2",
+      "name": "황만2 살롱 (Salon Hoàng Mạnh)",
+      "category_id": "vn-barbershop",
+      "subcategory_id": "combo",
+      "description": "커트와 얼굴마사지, 간이마사지, 귀청소, 샴푸까지 콤보서비스를 경험할 수 있습니다.",
+      "main_image": "/barber-images/hoang-manh2.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "62B Nguyễn Văn Thoại, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/JnwkJiTJmSxSSe4U7",
+      "latitude": 16.054518,
+      "longitude": 108.23975,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 8:30~PM 8:30",
+        "weekend": "매일 AM 8:30~PM 8:30",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bb-1774345735831-3",
+      "name": "30샤인 (30Shine)",
+      "category_id": "vn-barbershop",
+      "subcategory_id": "combo",
+      "description": "커트와 얼굴마사지, 간이마사지, 귀청소, 샴푸까지 콤보서비스를 경험할 수 있습니다.",
+      "main_image": "/barber-images/30shine.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "130 Xô Viết Nghệ Tĩnh, Hoà Cường Nam, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/sgdCQWQo8n8dNvFQ6",
+      "latitude": 16.033306,
+      "longitude": 108.21793,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 8:30~PM 8:30",
+        "weekend": "매일 AM 8:30~PM 8:30",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bb-1774345735831-4",
+      "name": "럭셔리맨 (Luxury Man)",
+      "category_id": "vn-barbershop",
+      "subcategory_id": "combo",
+      "description": "커트와 얼굴마사지, 간이마사지, 귀청소, 샴푸까지 콤보서비스를 경험할 수 있습니다.",
+      "main_image": "/barber-images/luxury-man.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "258 Phan Châu Trinh, Phước Ninh, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/fZ8RVht2bqw98YPy7",
+      "latitude": 16.06326,
+      "longitude": 108.21851,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 8:00~PM 8:00",
+        "weekend": "매일 AM 8:00~PM 8:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-bb-1774345735831-5",
+      "name": "꾸옥 브엉 살롱 (Quốc Vương Hair Salon)",
+      "category_id": "vn-barbershop",
+      "subcategory_id": "cut",
+      "description": "커트나 염색만 하고 싶을때 한국식으로 커트 가능",
+      "main_image": "/barber-images/quoc-vuong.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "208 Tô Hiến Thành, An Hải, Sơn Trà, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/KVABapUz2HGCAqDR9",
+      "latitude": 16.05807,
+      "longitude": 108.24391,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 9:00~PM 8:00",
+        "weekend": "매일 AM 9:00~PM 8:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-club-1774357365098-1",
+      "name": "골든파인 클럽 (Golden Pine Club)",
+      "category_id": "vn-club",
+      "subcategory_id": "edm",
+      "description": "다낭에서 괜찮은 클럽입니다. 장소는 좀 협소하지만 맥주 한 잔 가볍게 하면서 즐기기 좋습니다.",
+      "main_image": "/club-images/golden-pine.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "325 Đ. Trần Hưng Đạo, An Hải, Sơn Trà, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/31ckaaAfghDS1ZgDA",
+      "latitude": 16.074518,
+      "longitude": 108.22906,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 8:00~AM 4:00",
+        "weekend": "매일 PM 8:00~AM 4:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-club-1774357365098-2",
+      "name": "OQ Club",
+      "category_id": "vn-club",
+      "subcategory_id": "edm",
+      "description": "다낭에서 비교적 큰 클럽, 음악이 좋고 직원 서비스가 매우 좋고 깨끗합니다.",
+      "main_image": "/club-images/oq-club.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "18-20 Bạch Đằng, Thạch Thang, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/oReUsmEkWrvfCCwD6",
+      "latitude": 16.079819,
+      "longitude": 108.22362,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 8:00~AM 3:00",
+        "weekend": "매일 PM 8:00~AM 3:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-club-1774357365098-3",
+      "name": "포유 클럽 (For You Club)",
+      "category_id": "vn-club",
+      "subcategory_id": "edm",
+      "description": "다낭에서 요즘 가장 핫한 클럽. 분위기 좋고 음악 좋고 서비스 좋음.",
+      "main_image": "/club-images/for-you-club.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "52-55 Trần Văn Trứ, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/zFwWVJqJKWgALAEx8",
+      "latitude": 16.05683,
+      "longitude": 108.222755,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 8:00~AM 3:00",
+        "weekend": "매일 PM 8:00~AM 3:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-club-1774357365098-4",
+      "name": "ADM Club",
+      "category_id": "vn-club",
+      "subcategory_id": "edm",
+      "description": "한강변의 음악 좋고 분위기 좋은 클럽.",
+      "main_image": "/club-images/adm-club.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "Bắc Đài tưởng niệm, Hoà Cường Bắc, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/fVSJSQ1yRBvV5Hsu5",
+      "latitude": 16.046064,
+      "longitude": 108.2239,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 7:30~AM 5:00",
+        "weekend": "매일 PM 7:30~AM 5:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-club-1774357365098-5",
+      "name": "코토 클럽 (Koto Club)",
+      "category_id": "vn-club",
+      "subcategory_id": "edm",
+      "description": "미케비치 해안로 도로가에 위치한 클럽, 쾌적한 분위기.",
+      "main_image": "/club-images/koto-club.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "254 Võ Nguyên Giáp, An Hải, Sơn Trà, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/ppYsqhj6ZCvWz6HQ6",
+      "latitude": 16.059814,
+      "longitude": 108.24638,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 7:00~AM 3:30",
+        "weekend": "매일 PM 7:00~AM 3:30",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-club-1774357365098-6",
+      "name": "온더라디오 (On The Radio)",
+      "category_id": "vn-club",
+      "subcategory_id": "band",
+      "description": "라이브 밴드 및 DJ 공연을 보면서 바 안주, 칵테일, 맥주를 즐길 수 있는 활기 넘치고 북적거리는 바입니다.",
+      "main_image": "/club-images/on-the-radio.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "76 Thái Phiên, Phước Ninh, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/wNjiLkKxhFnZtVoX7",
+      "latitude": 16.065483,
+      "longitude": 108.22134,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 PM 7:00~AM 2:00",
+        "weekend": "매일 PM 7:00~AM 2:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-kim-gia-exchange",
+      "name": "Kim Gia 환전소",
+      "category_id": "vn-exchange",
+      "subcategory_id": "",
+      "description": "한시장 인근 환전소, 한국계좌이체 환전도 가능합니다. 다낭에서 가장 인기있는 환전소 중 하나입니다.",
+      "main_image": "/objects/uploads/7b68629d-7cd1-4669-9f70-ddf22c22b5a0",
+      "gallery_images": [],
+      "services": [
+        "달러환전",
+        "원화환전",
+        "계좌이체환전",
+        "한국어 가능"
+      ],
+      "phone": "+84-123-456-789",
+      "kakao_url": "https://pf.kakao.com/kimgia",
+      "website": "",
+      "address": "한시장 인근, 다낭",
+      "map_url": "https://maps.app.goo.gl/fn9eZJBNLokd6i1T7",
+      "latitude": 16.0678,
+      "longitude": 108.2123,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "08:00 - 18:00",
+        "weekend": "08:00 - 17:00",
+        "breakTime": ""
+      },
+      "menu_title": "환전 시세",
+      "menu_items": [
+        {
+          "name": "100달러",
+          "price": "2,650,000"
+        },
+        {
+          "name": "5만원",
+          "price": "910,000"
+        },
+        {
+          "name": "계좌이체",
+          "price": "175"
+        }
+      ],
+      "alerts": [],
+      "is_featured": false,
+      "order": 1,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-kim-yen-exchange",
+      "name": "Kim Yen 환전소",
+      "category_id": "vn-exchange",
+      "subcategory_id": "",
+      "description": "한시장 인근 환전소, 환전율이 좋습니다. 친절한 서비스와 빠른 환전이 장점입니다.",
+      "main_image": "/objects/uploads/72ec76a7-ab58-41c2-bf32-422689fa3495",
+      "gallery_images": [],
+      "services": [
+        "달러환전",
+        "원화환전",
+        "한국어 가능"
+      ],
+      "phone": "+84-234-567-890",
+      "kakao_url": "https://pf.kakao.com/kimyen",
+      "website": "",
+      "address": "한시장 인근, 다낭",
+      "map_url": "https://maps.app.goo.gl/85hNfVRUSK49ZqVT6",
+      "latitude": 16.0682,
+      "longitude": 108.2127,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "08:00 - 18:00",
+        "weekend": "08:00 - 17:00",
+        "breakTime": ""
+      },
+      "menu_title": "환전 시세",
+      "menu_items": [
+        {
+          "name": "100달러",
+          "price": "2,640,000"
+        },
+        {
+          "name": "5만원",
+          "price": "905,000"
+        },
+        {
+          "name": "계좌이체",
+          "price": "17"
+        }
+      ],
+      "alerts": [],
+      "is_featured": false,
+      "order": 2,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-985021a9-cd1b-4b90-8638-dc91740a522e",
+      "name": "레전드 다낭 골프 리조트",
+      "category_id": "vn-golf",
+      "subcategory_id": "course",
+      "description": "다낭 최고급 골프 리조트입니다. 그렉 노먼과 잭 니클라우스가 설계한 2개의 월드클래스 코스(노먼코스 AB, 니클라우스코스 CD)를 보유하고 있습니다. 오션뷰 링크스 스타일의 아름다운 경관과 최상급 시설을 자랑합니다. 다낭 시내에서 약 20분 거리입니다.",
+      "main_image": "/golf-images/legend-golf.jpg",
+      "gallery_images": [],
+      "services": [
+        "36홀 (2코스)",
+        "그렉 노먼 설계",
+        "니클라우스 설계",
+        "캐디 포함",
+        "카트 포함",
+        "프로샵",
+        "레스토랑",
+        "라커룸"
+      ],
+      "phone": "+84-236-395-8111",
+      "kakao_url": "https://pf.kakao.com/legenddanang",
+      "website": "https://legenddananggolf.com",
+      "address": "Hòa Hải, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/legenddanang",
+      "latitude": 16.0234,
+      "longitude": 108.2345,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "06:00 - 18:30 (티오프 06:00-12:30)",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "그린피 요금 (캐디+카트 포함)",
+      "menu_items": [
+        {
+          "name": "노먼코스 평일 (18홀)",
+          "price": "2,950,000 VND"
+        },
+        {
+          "name": "노먼코스 주말 (18홀)",
+          "price": "3,550,000 VND"
+        },
+        {
+          "name": "니클라우스코스 평일 (18홀)",
+          "price": "3,250,000 VND"
+        },
+        {
+          "name": "니클라우스코스 주말 (18홀)",
+          "price": "3,850,000 VND"
+        },
+        {
+          "name": "캐디팁 (권장)",
+          "price": "450,000 - 500,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-38-1",
+          "type": "discount",
+          "title": "얼리버드 20% 할인",
+          "details": "얼리버드 특가!\n\n• 티오프 시간: 06:00-07:00\n• 할인율: 그린피 20%\n• 사전 예약 필수\n• 두 코스 모두 적용\n\n아침 일찍 시원한 라운딩을 즐기세요!",
+          "message": "06:00-07:00 티오프 시 그린피 20% 할인",
+          "isActive": true
+        },
+        {
+          "id": "alert-38-2",
+          "type": "event",
+          "title": "숙박+골프 패키지",
+          "message": "리조트 숙박 시 그린피 할인",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 38,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-50ccd763-77b8-47b6-b432-2a629593debe",
+      "name": "MAXX Golf Club",
+      "category_id": "vn-golf",
+      "subcategory_id": "indoor",
+      "description": "다낭에서 가성비 좋은 인도어 골프 연습장입니다. 넓은 타석과 최신 장비를 갖추고 있으며, 합리적인 가격에 연습할 수 있습니다. 초보자부터 상급자까지 모두 이용 가능합니다.",
+      "main_image": "/golf-images/maxx-golf.jpg",
+      "gallery_images": [],
+      "services": [
+        "인도어",
+        "드라이빙 레인지",
+        "저렴한 가격",
+        "주차 가능"
+      ],
+      "phone": "+84-905-700-7001",
+      "kakao_url": null,
+      "website": null,
+      "address": "Đà Nẵng, Vietnam",
+      "map_url": "https://maps.app.goo.gl/6kFgjq8xVPpnmEJ29",
+      "latitude": 16.0456,
+      "longitude": 108.2234,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "06:00 - 22:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "이용 요금",
+      "menu_items": [
+        {
+          "name": "50볼",
+          "price": "100,000 VND"
+        },
+        {
+          "name": "100볼",
+          "price": "160,000 VND"
+        },
+        {
+          "name": "클럽 대여",
+          "price": "50,000 VND"
+        },
+        {
+          "name": "장갑",
+          "price": "30,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-200-1",
+          "type": "discount",
+          "title": "오전 할인",
+          "message": "오전 10시 이전 100볼 140,000동",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 200,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-7f411332-e004-4f04-a700-4746fba6edce",
+      "name": "Sân Tập Golf Đa Phước",
+      "category_id": "vn-golf",
+      "subcategory_id": "indoor",
+      "description": "다푸억에 위치한 넓은 야외 골프 연습장입니다. 탁 트인 시야에서 드라이버 연습이 가능하며, 저렴한 가격으로 많은 한국인 골퍼들이 이용합니다.",
+      "main_image": "/golf-images/da-phuoc.jpg",
+      "gallery_images": [],
+      "services": [
+        "야외 연습장",
+        "넓은 레인지",
+        "저렴한 가격",
+        "새벽 오픈"
+      ],
+      "phone": "+84-236-384-5678",
+      "kakao_url": null,
+      "website": null,
+      "address": "Đa Phước, Liên Chiểu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/FnGUCvUyAguZ3Vtx7",
+      "latitude": 16.0678,
+      "longitude": 108.1234,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "05:30 - 21:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "이용 요금",
+      "menu_items": [
+        {
+          "name": "150볼",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "300볼",
+          "price": "280,000 VND"
+        },
+        {
+          "name": "클럽 대여",
+          "price": "40,000 VND"
+        },
+        {
+          "name": "레슨 (1시간)",
+          "price": "300,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-201-1",
+          "type": "notice",
+          "title": "새벽 5시 30분 오픈",
+          "message": "이른 아침 연습 가능합니다",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 201,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-ff16646c-8a18-4940-951e-f229d84410fa",
+      "name": "Sân Tập Golf DNC Đà Nẵng",
+      "category_id": "vn-golf",
+      "subcategory_id": "indoor",
+      "description": "DNC 다낭 골프 연습장입니다. 시내에서 접근이 편리하고 쾌적한 시설을 갖추고 있습니다. 초보자 레슨 프로그램도 운영하고 있습니다.",
+      "main_image": "/golf-images/dnc-golf.jpg",
+      "gallery_images": [],
+      "services": [
+        "인도어",
+        "시내 위치",
+        "레슨 가능",
+        "에어컨"
+      ],
+      "phone": "+84-236-392-3456",
+      "kakao_url": null,
+      "website": null,
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/BE2EYDVYSwUsDKtL8",
+      "latitude": 16.0512,
+      "longitude": 108.2389,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "06:00 - 21:30",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "이용 요금",
+      "menu_items": [
+        {
+          "name": "50볼",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "100볼",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "레슨 (30분)",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "레슨 (1시간)",
+          "price": "350,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-202-1",
+          "type": "event",
+          "title": "초보자 레슨 패키지",
+          "details": "골프 입문자를 위한 특별 패키지!\n\n• 5회 레슨: 1,400,000동 (정가 1,750,000)\n• 10회 레슨: 2,500,000동 (정가 3,500,000)\n• 연습볼 100볼 포함\n\n프로 강사의 1:1 맞춤 레슨!",
+          "message": "5회 레슨 패키지 20% 할인",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 202,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-155b8cb2-53fb-466c-984a-191b50dd2d87",
+      "name": "몽고메리 CC 연습장",
+      "category_id": "vn-golf",
+      "subcategory_id": "indoor",
+      "description": "몽고메리 골프장 내 위치한 프리미엄 드라이빙 레인지입니다. 실제 코스와 같은 잔디에서 연습할 수 있으며, 클럽하우스 시설도 이용 가능합니다.",
+      "main_image": "/golf-images/montgomery-cc.jpg",
+      "gallery_images": [],
+      "services": [
+        "CC 내 연습장",
+        "프리미엄 시설",
+        "잔디 타석",
+        "클럽하우스"
+      ],
+      "phone": "+84-235-394-1111",
+      "kakao_url": "https://pf.kakao.com/montgomery",
+      "website": null,
+      "address": "Điện Ngọc, Điện Bàn, Quảng Nam",
+      "map_url": "https://maps.app.goo.gl/AaBGN1stHe6YnQQ48",
+      "latitude": 15.9234,
+      "longitude": 108.2567,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "06:00 - 18:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "이용 요금",
+      "menu_items": [
+        {
+          "name": "50볼",
+          "price": "130,000 VND"
+        },
+        {
+          "name": "100볼",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "잔디 타석 (추가)",
+          "price": "50,000 VND"
+        },
+        {
+          "name": "프로 레슨 (1시간)",
+          "price": "500,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-203-1",
+          "type": "discount",
+          "title": "라운딩 고객 연습 할인",
+          "message": "당일 라운딩 예약 시 연습볼 50% 할인",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 203,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-0d5f332d-b375-46ad-8246-c8d34f206e98",
+      "name": "몽고메리 링크스 골프클럽",
+      "category_id": "vn-golf",
+      "subcategory_id": "course",
+      "description": "콜린 몽고메리가 설계한 링크스 스타일의 챔피언십 골프장입니다. 2010년, 2011년 베트남 최고의 골프장으로 선정되었으며, 다수의 벙커와 강한 해풍으로 중상급 난이도를 자랑합니다. 다낭 시내에서 약 25분 거리에 위치합니다.",
+      "main_image": "/golf-images/montgomery-links.jpg",
+      "gallery_images": [],
+      "services": [
+        "18홀",
+        "콜린 몽고메리 설계",
+        "링크스 스타일",
+        "캐디 포함",
+        "카트 포함",
+        "프로샵",
+        "레스토랑",
+        "연습장"
+      ],
+      "phone": "+84-235-394-1111",
+      "kakao_url": "https://pf.kakao.com/montgomery",
+      "website": "https://montgomerielinks.com",
+      "address": "Điện Ngọc, Điện Bàn, Quảng Nam",
+      "map_url": "https://maps.app.goo.gl/montgomerilinks",
+      "latitude": 15.9234,
+      "longitude": 108.2567,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "06:00 - 18:00 (티오프 06:00-12:30)",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "그린피 요금 (캐디+카트 포함)",
+      "menu_items": [
+        {
+          "name": "평일 (18홀)",
+          "price": "2,950,000 VND"
+        },
+        {
+          "name": "주말/공휴일 (18홀)",
+          "price": "3,550,000 VND"
+        },
+        {
+          "name": "트와일라잇 (14시 이후)",
+          "price": "1,800,000 VND"
+        },
+        {
+          "name": "캐디팁 (권장)",
+          "price": "400,000 - 500,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-208-1",
+          "type": "notice",
+          "title": "강한 해풍 주의",
+          "details": "링크스 스타일 코스 특성상 해풍이 강합니다.\n\n• 추천 티오프: 오전 시간대\n• 바람막이 점퍼 준비\n• 클럽 선택에 유의\n\n중상급 골퍼에게 도전적인 라운딩!",
+          "message": "오후 시간대 해풍이 강해집니다",
+          "isActive": true
+        },
+        {
+          "id": "alert-208-2",
+          "type": "discount",
+          "title": "연습장 라운딩 할인",
+          "message": "당일 라운딩 예약 시 연습볼 50% 할인",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 208,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-f719ebfa-5b77-4ddf-81c9-aa5c5182dabb",
+      "name": "바나힐 골프클럽",
+      "category_id": "vn-golf",
+      "subcategory_id": "course",
+      "description": "루크 도널드가 설계한 산악 계곡 코스의 골프장입니다. 바나힐 관광지 인근에 위치하여 골프와 관광을 함께 즐길 수 있습니다. 평일과 주말 그린피가 동일하며, 야간 골프도 가능한 것이 특징입니다. 다낭 시내에서 약 30분 거리입니다.",
+      "main_image": "/golf-images/bana-hill-golf.jpg",
+      "gallery_images": [],
+      "services": [
+        "18홀",
+        "루크 도널드 설계",
+        "산악 코스",
+        "야간 골프",
+        "캐디 포함",
+        "카트 포함",
+        "바나힐 인접"
+      ],
+      "phone": "+84-236-392-6666",
+      "kakao_url": null,
+      "website": "https://banahillsgolf.com",
+      "address": "Hòa Ninh, Hòa Vang, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/banahillsgolf",
+      "latitude": 15.9956,
+      "longitude": 107.9945,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "06:00 - 21:00 (야간 골프 가능)",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "그린피 요금 (캐디+카트 포함)",
+      "menu_items": [
+        {
+          "name": "주중/주말 동일 (18홀)",
+          "price": "2,950,000 VND"
+        },
+        {
+          "name": "야간 골프 (9홀)",
+          "price": "1,800,000 VND"
+        },
+        {
+          "name": "야간 골프 (18홀)",
+          "price": "3,200,000 VND"
+        },
+        {
+          "name": "캐디팁 (권장)",
+          "price": "400,000 - 500,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-209-1",
+          "type": "event",
+          "title": "평일=주말 동일 요금",
+          "message": "주말 추가 요금 없이 라운딩 가능!",
+          "isActive": true
+        },
+        {
+          "id": "alert-209-2",
+          "type": "notice",
+          "title": "야간 골프 운영",
+          "details": "야간 골프 안내\n\n• 조명 시설 완비\n• 9홀/18홀 선택 가능\n• 시원한 저녁 라운딩\n• 사전 예약 필수\n\n낮에는 바나힐 관광, 저녁에는 골프!",
+          "message": "조명 시설 완비, 저녁 라운딩 가능",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 209,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-f844616a-ab34-409a-93f3-7f1f93bc9ae6",
+      "name": "빈펄 남호이안 골프클럽",
+      "category_id": "vn-golf",
+      "subcategory_id": "course",
+      "description": "2018년에 오픈한 빈펄 리조트 내 골프장입니다. 평지 코스로 중급 난이도이며, 페어웨이와 그린 관리가 우수합니다. 빈펄랜드 테마파크, 사파리와 함께 가족 여행객에게 인기가 높습니다. 다낭 시내에서 약 60분 거리입니다.",
+      "main_image": "/golf-images/vinpearl-hoian.jpg",
+      "gallery_images": [],
+      "services": [
+        "18홀",
+        "평지 코스",
+        "중급 난이도",
+        "캐디 포함",
+        "카트 포함",
+        "빈펄랜드 인접",
+        "사파리 인접"
+      ],
+      "phone": "+84-235-367-9999",
+      "kakao_url": null,
+      "website": "https://vinpearl.com/golf",
+      "address": "Bình Minh, Thăng Bình, Quảng Nam",
+      "map_url": "https://maps.app.goo.gl/vinpearlhoian",
+      "latitude": 15.8234,
+      "longitude": 108.3567,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "06:00 - 18:00 (티오프 06:00-12:30)",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "그린피 요금 (캐디+카트 포함)",
+      "menu_items": [
+        {
+          "name": "평일 (18홀)",
+          "price": "2,950,000 VND"
+        },
+        {
+          "name": "주말/공휴일 (18홀)",
+          "price": "3,550,000 VND"
+        },
+        {
+          "name": "트와일라잇 (14시 이후)",
+          "price": "1,600,000 VND"
+        },
+        {
+          "name": "캐디팁 (권장)",
+          "price": "400,000 - 500,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-210-1",
+          "type": "discount",
+          "title": "빈펄 투숙객 할인",
+          "details": "빈펄 리조트 투숙객 혜택!\n\n• 그린피 30% 할인\n• 빈펄랜드 무료 입장\n• 사파리 할인\n• 셔틀버스 무료\n\n골프+리조트+테마파크 올인원!",
+          "message": "빈펄 리조트 투숙 시 30% 할인",
+          "isActive": true
+        },
+        {
+          "id": "alert-210-2",
+          "type": "event",
+          "title": "가족 패키지",
+          "message": "골프+빈펄랜드+사파리 패키지 할인",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 210,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-1f8cc50c-d38c-4989-810e-ea355f752979",
+      "name": "호이아나 쇼어스 골프클럽",
+      "category_id": "vn-golf",
+      "subcategory_id": "course",
+      "description": "다낭/호이안 지역에서 최고 품질과 최신 시설을 자랑하는 프리미엄 골프장입니다. 대형 복합 리조트 내에 위치하며, 빠르게 예약이 마감될 정도로 인기가 높습니다. 다낭 시내에서 약 60분 거리이지만 그만한 가치가 있는 코스입니다.",
+      "main_image": "/objects/uploads/8b3383fe-e2be-4995-98b7-0bc3d4f5e1e6.jpg",
+      "gallery_images": [],
+      "services": [
+        "18홀",
+        "프리미엄 시설",
+        "복합 리조트",
+        "캐디 포함",
+        "카트 포함",
+        "카지노 리조트 인접"
+      ],
+      "phone": "+84-235-362-8888",
+      "kakao_url": "https://pf.kakao.com/hoianashores",
+      "website": "https://hoianashoresgolf.com",
+      "address": "Duy Xuyên, Quảng Nam",
+      "map_url": "https://maps.app.goo.gl/hoianashores",
+      "latitude": 15.8567,
+      "longitude": 108.3234,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "06:00 - 18:00 (티오프 06:00-12:30)",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "그린피 요금 (캐디+카트 포함)",
+      "menu_items": [
+        {
+          "name": "평일 (18홀)",
+          "price": "3,600,000 VND"
+        },
+        {
+          "name": "주말/공휴일 (18홀)",
+          "price": "4,200,000 VND"
+        },
+        {
+          "name": "트와일라잇 (14시 이후)",
+          "price": "2,200,000 VND"
+        },
+        {
+          "name": "캐디팁 (권장)",
+          "price": "450,000 - 500,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-211-1",
+          "type": "notice",
+          "title": "조기 예약 필수",
+          "details": "호이아나 쇼어스 예약 안내\n\n• 최소 1주일 전 예약 권장\n• 주말/공휴일 조기 마감\n• 온라인 사전 예약 필수\n\n다낭 지역 최고 품질의 코스!",
+          "message": "인기 코스로 조기 마감됩니다",
+          "isActive": true
+        },
+        {
+          "id": "alert-211-2",
+          "type": "event",
+          "title": "리조트 패키지",
+          "message": "호이아나 리조트 숙박+골프 패키지 가능",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 211,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-a011327a-6643-4b65-8b09-6b9b86ba8a4a",
+      "name": "이미테이션 마켓",
+      "category_id": "vn-imitation",
+      "subcategory_id": null,
+      "description": "다낭에서 유명한 이미테이션 상품 쇼핑 거리입니다. 가방, 시계, 의류, 신발 등 다양한 스타일 상품을 저렴한 가격에 구매할 수 있습니다. 흥정은 필수입니다.",
+      "main_image": "/objects/uploads/38ff4827-05d8-47af-9924-64e5994ff194.jpg",
+      "gallery_images": [],
+      "services": [
+        "가방",
+        "시계",
+        "의류",
+        "신발",
+        "액세서리",
+        "흥정 가능"
+      ],
+      "phone": "+84-905-800-8002",
+      "kakao_url": null,
+      "website": null,
+      "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/imitationmarket",
+      "latitude": 16.0501,
+      "longitude": 108.2467,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "09:00 - 22:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "상품 시세",
+      "menu_items": [
+        {
+          "name": "가방 (스타일)",
+          "price": "300,000 - 800,000 VND"
+        },
+        {
+          "name": "시계 (스타일)",
+          "price": "200,000 - 500,000 VND"
+        },
+        {
+          "name": "신발 (스타일)",
+          "price": "250,000 - 600,000 VND"
+        },
+        {
+          "name": "벨트 (스타일)",
+          "price": "100,000 - 250,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-46-1",
+          "type": "notice",
+          "title": "품질 확인 필수",
+          "details": "이미테이션 쇼핑 팁!\n\n• 품질 꼼꼼히 확인\n• 여러 가게 가격 비교\n• 처음 가격의 40-60%로 흥정\n• 대량 구매 시 더 큰 할인\n\n교환/환불 어려우니 주의하세요.",
+          "message": "구매 전 꼼꼼히 확인하세요",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 46,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-a376ebbc-9443-4b48-bd19-8158fe2c3970",
+      "name": "프리미엄 가라오케",
+      "category_id": "vn-karaoke",
+      "subcategory_id": "karaoke",
+      "description": "다낭 최고급 가라오케 시설입니다. 넓고 고급스러운 룸과 최신 노래방 기기를 갖추고 있습니다. VIP룸도 별도로 준비되어 있어 프라이빗한 모임에 적합합니다.",
+      "main_image": "/objects/uploads/dea5f9ed-fb96-4c9c-ab29-41a6009325f6.jpg",
+      "gallery_images": [],
+      "services": [
+        "프라이빗 룸",
+        "VIP룸",
+        "최신 기기",
+        "음료 서비스"
+      ],
+      "phone": "+84-905-800-8008",
+      "kakao_url": null,
+      "website": null,
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/premiumkaraoke",
+      "latitude": 16.0534,
+      "longitude": 108.2478,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "18:00 - 04:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "이용 요금",
+      "menu_items": [
+        {
+          "name": "스탠다드룸 (시간)",
+          "price": "300,000 VND"
+        },
+        {
+          "name": "VIP룸 (시간)",
+          "price": "500,000 VND"
+        },
+        {
+          "name": "맥주 (6캔)",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "양주 세트",
+          "price": "1,500,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-53-1",
+          "type": "discount",
+          "title": "평일 오후 50% 할인",
+          "message": "18-21시 룸비 50% 할인",
+          "isActive": true
+        },
+        {
+          "id": "alert-53-2",
+          "type": "notice",
+          "title": "성인 전용",
+          "message": "만 18세 이상 입장 가능",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 53,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-5d741dc7-59d4-4088-abc2-f35c41849cf1",
+      "name": "코인 노래방",
+      "category_id": "vn-karaoke",
+      "subcategory_id": "local",
+      "description": "한국식 코인 노래방입니다. TJ 노래방 시스템을 사용하여 최신 한국 노래를 부를 수 있습니다. 저렴한 가격에 가볍게 즐기기 좋습니다.",
+      "main_image": "/objects/uploads/bb816540-d283-45bd-b319-c30fba4ea782.jpg",
+      "gallery_images": [],
+      "services": [
+        "TJ 시스템",
+        "코인제",
+        "한국 최신곡",
+        "1-2인 부스"
+      ],
+      "phone": "+84-905-800-8009",
+      "kakao_url": null,
+      "website": null,
+      "address": "An Thượng 4, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/coinnoraebang",
+      "latitude": 16.0501,
+      "longitude": 108.2467,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "10:00 - 02:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "이용 요금",
+      "menu_items": [
+        {
+          "name": "1곡",
+          "price": "10,000 VND"
+        },
+        {
+          "name": "30분 패키지",
+          "price": "100,000 VND"
+        },
+        {
+          "name": "1시간 패키지",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "음료 (콜라/사이다)",
+          "price": "20,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-54-1",
+          "type": "event",
+          "title": "심야 무제한",
+          "message": "24시 이후 1시간 무제한 150,000동",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 54,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-lang-1774348268440-1",
+      "name": "다낭 외국어대 (Đại học Ngoại ngữ)",
+      "category_id": "vn-language",
+      "subcategory_id": "university",
+      "description": "다낭대학교 외국어대로 외국인을 위한 베트남어 강좌가 개설되어 있고 학생비자 발급이 가능합니다.",
+      "main_image": "/language-images/danang-foreign-univ.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "131 Lương Nhữ Hộc, Khuê Trung, Cẩm Lệ, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/7WvVTscVr19c1wdUA",
+      "latitude": 16.034683,
+      "longitude": 108.211655,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "월~금 AM 7:30~PM 5:30",
+        "weekend": "월~금 AM 7:30~PM 5:30",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-lang-1774348268440-2",
+      "name": "다낭 사범대 (Đại học Sư phạm)",
+      "category_id": "vn-language",
+      "subcategory_id": "university",
+      "description": "다낭대학교 사범대로 베트남어 강좌가 개설되어 있고 학생비자 발급이 가능합니다.",
+      "main_image": "/language-images/danang-edu-univ.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "459 Tôn Đức Thắng, Hoà Khánh Nam, Liên Chiểu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/BrvdsEh2UXSk2A5b9",
+      "latitude": 16.061842,
+      "longitude": 108.159096,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "월~토 AM 9:00~PM 5:00",
+        "weekend": "월~토 AM 9:00~PM 5:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-lang-1774348268440-3",
+      "name": "123 어학원 (123 Tiếng Việt)",
+      "category_id": "vn-language",
+      "subcategory_id": "academy",
+      "description": "모나치아파트 근처의 베트남어 어학원으로 초·중·고급, 1:1 베트남어 수강 가능합니다.",
+      "main_image": "/language-images/123-viet.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "16b Trần Quang Diệu, An Hải Tây, Sơn Trà, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/KyjSj52Bt6ER8Er87",
+      "latitude": 16.054554,
+      "longitude": 108.234146,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "월~금 AM 8:00~PM 9:00 / 토 AM 8:30~PM 1:00",
+        "weekend": "월~금 AM 8:00~PM 9:00 / 토 AM 8:30~PM 1:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-lang-1774348268440-4",
+      "name": "한강어학원 (Hankang Language Center)",
+      "category_id": "vn-language",
+      "subcategory_id": "academy",
+      "description": "팜반동 근처의 한국어·베트남어 어학원으로 1:1 수업이 가능합니다.",
+      "main_image": "/language-images/hankang.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "96 Đỗ Huy Uyển, An Hải, Sơn Trà, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/zKJ8FyNKeqbLrZjd6",
+      "latitude": 16.07462,
+      "longitude": 108.23175,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "월~토 AM 8:30~PM 8:45",
+        "weekend": "월~토 AM 8:30~PM 8:45",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-lang-1774348268440-5",
+      "name": "ICLS 어학원 (ICLS Language Center)",
+      "category_id": "vn-language",
+      "subcategory_id": "academy",
+      "description": "다낭 외국어대 근처의 한국어·베트남어 어학원으로 1:1 수업이 가능합니다.",
+      "main_image": "/language-images/icls.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "169 Tố Hữu, Cẩm Lệ, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/kuncNPnPvRWDo4gn7",
+      "latitude": 16.033995,
+      "longitude": 108.21415,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "월~금 AM 8:30~PM 12:00 / PM 3:30~9:00 / 토 AM 8:30~PM 12:00",
+        "weekend": "월~금 AM 8:30~PM 12:00 / PM 3:30~9:00 / 토 AM 8:30~PM 12:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-mart-1774372547076-1",
+      "name": "Full-Market",
+      "category_id": "vn-mart",
+      "subcategory_id": "franchise",
+      "description": "24시간 운영하는 프랜차이즈 편의점으로 미케비치 인근에 위치. 음료, 간식, 생필품 등 다양한 상품 구비.",
+      "main_image": "/mart-images/full-market.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "362W+G4G, Đỗ Bá, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "",
+      "latitude": 16.051495,
+      "longitude": 108.24533,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "24시간 영업",
+        "weekend": "24시간 영업",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-mart-1774372547076-2",
+      "name": "WinMart+",
+      "category_id": "vn-mart",
+      "subcategory_id": "franchise",
+      "description": "24시간 운영하는 프랜차이즈 편의점. 미케비치 인근에 위치하여 접근성이 좋음.",
+      "main_image": "/mart-images/winmart-plus.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "92 Mai Thúc Lân, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "",
+      "latitude": 16.052843,
+      "longitude": 108.24235,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "24시간 영업",
+        "weekend": "24시간 영업",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-mart-1774372547076-3",
+      "name": "A마트 (A-Mart)",
+      "category_id": "vn-mart",
+      "subcategory_id": "local",
+      "description": "미케비치 인근 로컬 편의점. 한국 식품과 생필품을 구비하고 있어 한국인 여행객에게 편리함.",
+      "main_image": "/mart-images/a-mart.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "41 An Thượng 26, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/efgakvcnorvrZ8h18",
+      "latitude": 16.055298,
+      "longitude": 108.24515,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "24시간 영업",
+        "weekend": "24시간 영업",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-mart-1774372547076-4",
+      "name": "롯데마트 다낭점",
+      "category_id": "vn-mart",
+      "subcategory_id": "large",
+      "description": "한국계 대형마트로 신선식품, 생필품, 의류, 전자제품 등 다양한 상품 구비. 한국 식품도 판매.",
+      "main_image": "/mart-images/lotte-mart.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "6 Nại Nam, Hoà Cường Bắc, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/KMTMSjnEdncecG4Q8",
+      "latitude": 16.035044,
+      "longitude": 108.22899,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 7:30~PM 10:00",
+        "weekend": "매일 AM 7:30~PM 10:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-mart-1774372547076-5",
+      "name": "Go마트 (GO! 빈쭝 플라자)",
+      "category_id": "vn-mart",
+      "subcategory_id": "large",
+      "description": "빈쭝 플라자 내 위치한 대형마트. 신선식품, 생필품, 의류 등 다양한 상품 구비.",
+      "main_image": "/mart-images/go-mart.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "Vĩnh Trung Plaza, Vĩnh Trung, Thanh Khê, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/DVwt6iwcSQgbAduv6",
+      "latitude": 16.066938,
+      "longitude": 108.21382,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 8:00~PM 10:00",
+        "weekend": "매일 AM 8:00~PM 10:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-mart-1774372547076-6",
+      "name": "MegaMarket 다낭점",
+      "category_id": "vn-mart",
+      "subcategory_id": "large",
+      "description": "회원제 대형마트로 신선식품, 냉동식품, 주류 등 대용량 상품을 저렴하게 구매 가능.",
+      "main_image": "/mart-images/mega-market.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "09 Cách Mạng Tháng 8, Hòa Cường, Cẩm Lệ, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/gU2sKRCJY4dnfWi67",
+      "latitude": 16.028011,
+      "longitude": 108.220024,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 6:00~PM 10:30",
+        "weekend": "매일 AM 6:00~PM 10:30",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-ms-1774343896725-1",
+      "name": "응옥린 스파 (Ngọc Linh Spa)",
+      "category_id": "vn-massage",
+      "subcategory_id": "local",
+      "description": "안트엉 지역에서 유명한 로컬스파, 사전다과, 마사지후 주스 서비스로 많은 한국인이 방문하는 곳",
+      "main_image": "/massage-images/ngoc-linh-spa.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "04 Phan Tôn, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/3oNUDA8XQ4QQbSEP6",
+      "latitude": 16.053099,
+      "longitude": 108.24632,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 8:30~AM 12:00",
+        "weekend": "매일 AM 8:30~AM 12:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-ms-1774343896725-2",
+      "name": "콥 스파 (Kop Spa)",
+      "category_id": "vn-massage",
+      "subcategory_id": "local",
+      "description": "24시간 영업하는 로컬스파로 밤 늦은 시간에 한국인들이 많이 찾는 로컬 스파",
+      "main_image": "/massage-images/kop-spa.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "77 Đỗ Bí, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/JJLeVaaftgqJSmKDA",
+      "latitude": 16.053411,
+      "longitude": 108.24612,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "24시간 영업",
+        "weekend": "24시간 영업",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-ms-1774343896725-3",
+      "name": "코이스파 (Koi Spa)",
+      "category_id": "vn-massage",
+      "subcategory_id": "local",
+      "description": "콥스파와 더불어 안트엉지역에서 24시간 영업하는 로컬스파",
+      "main_image": "/massage-images/koi-spa.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "139 Lê Quang Đạo, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/jCWxjLChdmy1e4ms7",
+      "latitude": 16.052286,
+      "longitude": 108.245155,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "24시간 영업",
+        "weekend": "24시간 영업",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-ms-1774343896725-4",
+      "name": "하트 스파 (Heart Spa)",
+      "category_id": "vn-massage",
+      "subcategory_id": "local",
+      "description": "가성비가 뛰어난 로컬마사지샵, 스톤마사지 추천",
+      "main_image": "/massage-images/heart-spa.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "44c Lâm Hoành, An Hải, Sơn Trà, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/Wm69SGpGCh4Z8Fgu7",
+      "latitude": 16.062283,
+      "longitude": 108.245224,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 8:00~AM 2:00",
+        "weekend": "매일 AM 8:00~AM 2:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-ms-1774343896725-5",
+      "name": "콩 스파 (Cộng Spa)",
+      "category_id": "vn-massage",
+      "subcategory_id": "local",
+      "description": "한시장에서 가까운 로컬스파로 한시장 쇼핑 후 마사지하기 좋아요.",
+      "main_image": "/massage-images/cong-spa.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "80 Trần Phú, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/Ehd1fqPPaubSjXMQ7",
+      "latitude": 16.06999,
+      "longitude": 108.22384,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 10:00~PM 10:30",
+        "weekend": "매일 AM 10:00~PM 10:30",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-ms-1774343896725-6",
+      "name": "수지네일 (Suzy Nails)",
+      "category_id": "vn-massage",
+      "subcategory_id": "foot",
+      "description": "한시장 근처의 네일과 발마사지를 받을 수 있는 샵",
+      "main_image": "/massage-images/suzy-nails.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "109 Trần Phú, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/hsNBdzKLXbQTfcV58",
+      "latitude": 16.069187,
+      "longitude": 108.22405,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 9:00~PM 9:00",
+        "weekend": "매일 AM 9:00~PM 9:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-ms-1774343896725-7",
+      "name": "융 응웬스파 (Dung Nguyen Spa)",
+      "category_id": "vn-massage",
+      "subcategory_id": "skin",
+      "description": "얼굴마사지 전문샵으로 얼굴전문 마사지 외 주근깨, 점빼기도 가능",
+      "main_image": "/massage-images/dung-nguyen-spa.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "66A Phạm Cự Lượng, An Hải Nam, Sơn Trà, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/83tTqgZgf8ZgSqPu9",
+      "latitude": 16.064327,
+      "longitude": 108.23498,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 8:30~PM 8:00",
+        "weekend": "매일 AM 8:30~PM 8:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-0caa49d5-f5a7-40da-867a-13b74a80f107",
+      "name": "다낭 로컬 모토",
+      "category_id": "vn-motorbike",
+      "subcategory_id": "local",
+      "description": "현지인이 운영하는 저렴한 오토바이 렌탈샵입니다. 가격이 저렴하고 다양한 오토바이 종류를 보유하고 있습니다. 기본적인 영어 소통이 가능하며, 간단한 수리 서비스도 제공합니다. 현지 분위기 그대로 경험하고 싶은 분께 추천합니다.",
+      "main_image": "/objects/uploads/efac6e19-18e0-4042-907e-2d9d67447d9e.jpg",
+      "gallery_images": [],
+      "services": [
+        "저렴한 가격",
+        "다양한 차종",
+        "현장 수리",
+        "영어 가능",
+        "현금 결제"
+      ],
+      "phone": "+84-935-456-7890",
+      "kakao_url": null,
+      "website": null,
+      "address": "Nguyễn Văn Thoại, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/localmotor",
+      "latitude": 16.0534,
+      "longitude": 108.2456,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "06:00 - 21:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "렌탈 요금표",
+      "menu_items": [
+        {
+          "name": "혼다 웨이브 (1일)",
+          "price": "120,000 VND"
+        },
+        {
+          "name": "혼다 비전 (1일)",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "혼다 에어블레이드 (1일)",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "야마하 엑시터 (1일)",
+          "price": "220,000 VND"
+        },
+        {
+          "name": "장기 렌탈 (1개월)",
+          "price": "3,000,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-59-1",
+          "type": "notice",
+          "title": "렌탈 시 주의사항",
+          "details": "다낭 로컬 모토 렌탈 안내\n\n보증금 방식:\n• 여권 원본 보관 (일반적)\n• 현금 보증금 300만동 선택 가능\n\n포함 사항:\n• 헬멧 1개 제공\n• 간단한 수리 무료\n\n미포함:\n• 우비 (별도 구매)\n• 보험 (권장)\n\n※ 한국어 소통 어려울 수 있음",
+          "message": "여권 원본 보관 또는 보증금 선택",
+          "isActive": true
+        },
+        {
+          "id": "alert-59-2",
+          "type": "discount",
+          "title": "현금 결제 할인",
+          "message": "현금 결제 시 10% 할인",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 59,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-5c3ebe00-7574-46b2-ad86-4d9ed4b8b732",
+      "name": "다낭 프라이빗 풀빌라",
+      "category_id": "vn-poolvilla",
+      "subcategory_id": "private",
+      "description": "커플과 가족을 위한 프라이빗 풀빌라입니다. 개인 수영장과 넓은 정원, 풀옵션 주방을 갖추고 있습니다. 조용하고 프라이빗한 휴식을 원하시는 분께 추천합니다.",
+      "main_image": "/objects/uploads/0a7e1fae-d947-4ffe-aa67-0bc992474c68.jpg",
+      "gallery_images": [],
+      "services": [
+        "프라이빗 풀",
+        "정원",
+        "풀옵션 주방",
+        "BBQ 시설",
+        "에어컨",
+        "와이파이"
+      ],
+      "phone": "+84-905-800-8011",
+      "kakao_url": "https://pf.kakao.com/privatevilla",
+      "website": null,
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/privatevilla",
+      "latitude": 16.0456,
+      "longitude": 108.2345,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "체크인 14:00 / 체크아웃 12:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "숙박 요금 (1박)",
+      "menu_items": [
+        {
+          "name": "2베드룸 풀빌라",
+          "price": "4,000,000 VND"
+        },
+        {
+          "name": "3베드룸 풀빌라",
+          "price": "5,500,000 VND"
+        },
+        {
+          "name": "4베드룸 풀빌라",
+          "price": "7,000,000 VND"
+        },
+        {
+          "name": "BBQ 세트 (추가)",
+          "price": "800,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-55-1",
+          "type": "discount",
+          "title": "연박 할인",
+          "details": "연박 할인 안내\n\n• 3박 이상: 15% 할인\n• 7박 이상: 25% 할인\n• 30박 이상: 40% 할인\n\n장기 체류도 환영합니다!",
+          "message": "3박 이상 시 15% 할인",
+          "isActive": true
+        },
+        {
+          "id": "alert-55-2",
+          "type": "notice",
+          "title": "조용한 시간 안내",
+          "message": "22시 이후 소음 자제 부탁드립니다",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 55,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-a6a9b63e-3940-4ad3-abfe-0a21dc44def6",
+      "name": "파티 풀빌라",
+      "category_id": "vn-poolvilla",
+      "subcategory_id": "group",
+      "description": "단체 모임과 파티를 위한 대형 풀빌라입니다. 넓은 수영장과 BBQ 시설, 대형 거실을 갖추고 있어 친구, 동료들과 함께하는 모임에 완벽합니다. 최대 20명까지 수용 가능합니다.",
+      "main_image": "/objects/uploads/1cc1e15b-b106-4f1c-b553-2375528c2884.jpg",
+      "gallery_images": [],
+      "services": [
+        "대형 풀",
+        "파티 가능",
+        "BBQ 시설",
+        "DJ 장비 대여",
+        "케이터링 가능",
+        "최대 20명"
+      ],
+      "phone": "+84-905-800-8012",
+      "kakao_url": "https://pf.kakao.com/partyvilla",
+      "website": null,
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/partyvilla",
+      "latitude": 16.0467,
+      "longitude": 108.2356,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "체크인 14:00 / 체크아웃 12:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "대관 요금 (1박)",
+      "menu_items": [
+        {
+          "name": "평일 (일-목)",
+          "price": "8,000,000 VND"
+        },
+        {
+          "name": "주말 (금-토)",
+          "price": "10,000,000 VND"
+        },
+        {
+          "name": "BBQ 세트 (10인)",
+          "price": "1,500,000 VND"
+        },
+        {
+          "name": "DJ 장비 대여",
+          "price": "500,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-56-1",
+          "type": "event",
+          "title": "파티 패키지",
+          "details": "파티 패키지 안내\n\n• 풀빌라 + BBQ + DJ장비 + 음료\n• 평일: 10,000,000 VND\n• 주말: 12,000,000 VND\n\n생일, 기념일, 회식에 추천!",
+          "message": "BBQ + DJ장비 + 음료 포함 패키지 할인",
+          "isActive": true
+        },
+        {
+          "id": "alert-56-2",
+          "type": "notice",
+          "title": "보증금 안내",
+          "message": "체크인 시 보증금 2,000,000동 (퇴실 시 반환)",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 56,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-a076cf37-ec42-4aa2-a2b0-254c8b06c407",
+      "name": "로컬 부동산 중개인 - Lan",
+      "category_id": "vn-realestate",
+      "subcategory_id": "",
+      "description": "현지 부동산 중개인 입니다. 다양한 로컬 매물을 보유하고 있습니다. \n기본 한국어와 영어 소통이 가능하며, 현지 시세에 맞는 합리적인 가격을 제안합니다.\n한달살기나 장기체류자에게 최적의 매물을 소개합니다.",
+      "main_image": "/objects/uploads/5b95c9f1-e53d-4e4b-92de-713fe06fb437.jpg",
+      "gallery_images": [],
+      "services": [
+        "저렴한 중개료",
+        "로컬 매물",
+        "현지 시세",
+        "한국어 상담"
+      ],
+      "phone": "+84-236-356-7890",
+      "kakao_url": "",
+      "website": "",
+      "address": "Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/example34",
+      "latitude": 16.0678,
+      "longitude": 108.2201,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 08:00 - 18:00",
+        "weekend": "",
+        "breakTime": "",
+        "emergencyClosure": ""
+      },
+      "menu_title": "부동산 서비스 요금",
+      "menu_items": [
+        {
+          "name": "원룸 월세 (시세)",
+          "price": "10,000,000 - 15,000,000 VND"
+        },
+        {
+          "name": "투룸 월세 (시세)",
+          "price": "12,000,000 - 18,000,000 VND"
+        },
+        {
+          "name": "로컬 빌라 월세",
+          "price": "8,000,000 VND ~"
+        },
+        {
+          "name": "중개 수수료",
+          "price": "임차인은 수수료없음"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-34-1",
+          "type": "event",
+          "title": "현지인 전용 매물 다수",
+          "message": "한인 업체에서 볼 수 없는 로컬 매물. \n1달~3달살기 매물 다수보유",
+          "isActive": true
+        },
+        {
+          "id": "alert-34-2",
+          "type": "notice",
+          "title": "한국어 상담 가능",
+          "message": "기본 한국어로 소통 가능합니다",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 34,
+      "business_origin": "vietnamese",
+      "gps_location": "",
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-10725b66-10ee-4890-8982-dff8a0545e62",
+      "name": "빈트립 렌트카",
+      "category_id": "vn-rentcar",
+      "subcategory_id": "vietnamese-driver",
+      "description": "베트남 현지 대형 렌트카 업체로 다양한 차량과 합리적인 가격이 장점입니다. 번역 앱을 활용한 소통으로 언어 장벽을 최소화하며, 정시 운행과 안전 운전으로 신뢰를 받고 있습니다.",
+      "main_image": "/objects/uploads/8460a5c5-5fef-40e5-b0b7-d2f43c4a760e.jpg",
+      "gallery_images": [
+        "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&h=600&fit=crop"
+      ],
+      "services": [
+        "번역앱 소통",
+        "다양한 차량",
+        "정시 운행",
+        "안전 운전",
+        "저렴한 가격"
+      ],
+      "phone": "+84-236-456-7890",
+      "kakao_url": null,
+      "website": "https://vintrip.vn",
+      "address": "156 Hoàng Diệu, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/vintrip",
+      "latitude": 16.0534,
+      "longitude": 108.2156,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "06:00 - 22:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "차량 요금표 (1일 8시간)",
+      "menu_items": [
+        {
+          "name": "4인승 세단",
+          "price": "800,000 VND"
+        },
+        {
+          "name": "7인승 SUV",
+          "price": "1,000,000 VND"
+        },
+        {
+          "name": "7인승 미니밴",
+          "price": "1,100,000 VND"
+        },
+        {
+          "name": "16인승 버스",
+          "price": "1,800,000 VND"
+        },
+        {
+          "name": "공항 픽업 (4인승)",
+          "price": "180,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-rc4-1",
+          "type": "discount",
+          "title": "온라인 예약 할인",
+          "details": "빈트립 웹사이트에서 직접 예약하시면 5% 할인 혜택을 드립니다.\n\n• 적용 조건: 웹사이트 사전 예약\n• 할인율: 5%\n• 결제: 현장 결제 가능",
+          "message": "웹사이트 예약 시 5% 할인",
+          "isActive": true,
+          "discountRate": "5%"
+        }
+      ],
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-75a2f94d-0c82-4704-a951-18b2422b8a5c",
+      "name": "로컬 드라이버 렌트카",
+      "category_id": "vn-rentcar",
+      "subcategory_id": "vietnamese-driver",
+      "description": "경험 많은 베트남 기사가 운전하는 경제적인 렌트카 서비스입니다. 기본적인 영어 소통이 가능하며, 가격 대비 훌륭한 서비스를 제공합니다. 로컬 맛집과 숨은 명소까지 안내받을 수 있는 장점이 있습니다.",
+      "main_image": "/objects/uploads/df119d19-af67-4794-8aad-d00ca3a9a7f9.jpg",
+      "gallery_images": [
+        "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=600&h=600&fit=crop"
+      ],
+      "services": [
+        "영어 가능",
+        "저렴한 가격",
+        "로컬 추천",
+        "유연한 일정",
+        "안전 운전"
+      ],
+      "phone": "+84-236-789-0123",
+      "kakao_url": "https://pf.kakao.com/localdriver",
+      "website": null,
+      "address": "78 Lê Duẩn, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/localdriver",
+      "latitude": 16.0678,
+      "longitude": 108.2234,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "05:00 - 23:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "렌트카 요금표",
+      "menu_items": [
+        {
+          "name": "공항 픽업 (4인승)",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "반일 투어 (4시간)",
+          "price": "500,000 VND"
+        },
+        {
+          "name": "1일 투어 (8시간)",
+          "price": "900,000 VND"
+        },
+        {
+          "name": "호이안 왕복",
+          "price": "500,000 VND"
+        },
+        {
+          "name": "바나힐 왕복",
+          "price": "800,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-rc3-1",
+          "type": "notice",
+          "title": "영어 소통 가능",
+          "message": "기사님께서 기본 영어로 소통 가능합니다",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-b42cadcf-d11b-4020-a970-806c6ccff02b",
+      "name": "다낭 VIP 렌트카",
+      "category_id": "vn-rentcar",
+      "subcategory_id": "korean-driver",
+      "description": "한국어 가능 기사가 운전하는 프리미엄 렌트카 서비스입니다. 공항 픽업부터 호이안, 바나힐, 후에 등 주요 관광지 투어까지 안전하고 편안하게 이동할 수 있습니다. 차량은 최신 모델로 깨끗하게 관리되며, 기사님의 친절한 서비스가 인상적입니다.",
+      "main_image": "/objects/uploads/ab66542c-87a7-461e-b7e2-f629cf514dd3.jpg",
+      "gallery_images": [
+        "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&h=600&fit=crop"
+      ],
+      "services": [
+        "한국어 가능 기사",
+        "공항 픽업",
+        "호텔 픽업",
+        "장거리 투어",
+        "최신 차량",
+        "24시간 운영"
+      ],
+      "phone": "+84-905-111-2222",
+      "kakao_url": "https://pf.kakao.com/viprentcar",
+      "website": null,
+      "address": "123 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/rentcarvip",
+      "latitude": 16.0544,
+      "longitude": 108.2022,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "24시간 운영",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "렌트카 요금표",
+      "menu_items": [
+        {
+          "name": "공항 ↔ 시내 (편도)",
+          "price": "350,000 VND"
+        },
+        {
+          "name": "반일 투어 (4시간)",
+          "price": "800,000 VND"
+        },
+        {
+          "name": "1일 투어 (8시간)",
+          "price": "1,400,000 VND"
+        },
+        {
+          "name": "호이안 왕복 (반일)",
+          "price": "700,000 VND"
+        },
+        {
+          "name": "바나힐 왕복 (1일)",
+          "price": "1,200,000 VND"
+        },
+        {
+          "name": "후에 투어 (1일)",
+          "price": "2,500,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-rc1-1",
+          "type": "discount",
+          "title": "신짜오 다낭 회원 할인",
+          "details": "신짜오 다낭 회원이 쿠폰을 제시하면 모든 렌트카 서비스 10% 할인을 받으실 수 있습니다.\n\n• 적용 대상: 신짜오 다낭 회원\n• 할인율: 전 서비스 10%\n• 예약 시 쿠폰 코드 제시 필수",
+          "message": "회원 쿠폰 제시 시 10% 할인",
+          "isActive": true,
+          "discountRate": "10%"
+        },
+        {
+          "id": "alert-rc1-2",
+          "type": "notice",
+          "title": "사전 예약 필수",
+          "message": "이용 1일 전까지 카카오톡 예약 권장",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-sn-1774347000976-1",
+      "name": "레노라 사우나 (Renora Wellness Spa & Onsen)",
+      "category_id": "vn-sauna",
+      "subcategory_id": "general",
+      "description": "온센 사우나를 갖춘 웰니스 스파로 24시간 운영합니다.",
+      "main_image": "/sauna-images/renora.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "130 Nguyễn Văn Thoại, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/dgKRH2c1ULxvvbts7",
+      "latitude": 16.055704,
+      "longitude": 108.2446,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "24시간 영업",
+        "weekend": "24시간 영업",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-sn-1774347000976-2",
+      "name": "리차지드 사우나 (Recharged - Ice Bath & Sauna)",
+      "category_id": "vn-sauna",
+      "subcategory_id": "general",
+      "description": "아이스배스와 사우나를 함께 즐길 수 있는 회복 전문 시설입니다.",
+      "main_image": "/sauna-images/recharged.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "15 Mỹ Khê 6, An Hải, Sơn Trà, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/Gr2inmjCQCCHcCzP6",
+      "latitude": 16.064709,
+      "longitude": 108.24085,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 10:00~PM 8:00",
+        "weekend": "매일 AM 10:00~PM 8:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-sn-1774347000976-3",
+      "name": "이즈미 스파 (IZUMI SPA)",
+      "category_id": "vn-sauna",
+      "subcategory_id": "general",
+      "description": "일본식 온천과 사우나를 갖춘 스파입니다.",
+      "main_image": "/sauna-images/izumi.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "01 Đống Đa, Thạch Thang, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/QGSmPpqbdLgq8YhaA",
+      "latitude": 16.08242,
+      "longitude": 108.221985,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 6:30~PM 10:00",
+        "weekend": "매일 AM 6:30~PM 10:00",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-sn-1774347537836-4",
+      "name": "골든베이호텔 찜질방",
+      "category_id": "vn-sauna",
+      "subcategory_id": "jjimjilbang",
+      "description": "골든베이 호텔 내 한국식 찜질방으로 다낭에서 찜질을 즐길 수 있는 시설입니다.",
+      "main_image": "/sauna-images/golden-bay.jpg",
+      "gallery_images": [],
+      "services": null,
+      "phone": null,
+      "kakao_url": null,
+      "website": null,
+      "address": "01 Lê Văn Duyệt, Nại Hiên Đông, Sơn Trà, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/RfvqjR8dGAKLhwNa6",
+      "latitude": 16.09827,
+      "longitude": 108.22419,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "매일 AM 8:30~PM 10:30",
+        "weekend": "매일 AM 8:30~PM 10:30",
+        "breakTime": ""
+      },
+      "menu_title": null,
+      "menu_items": [],
+      "alerts": null,
+      "is_featured": false,
+      "order": 0,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3"
+    },
+    {
+      "id": "vn-379f3061-8846-4944-a15d-aa2b676285bb",
+      "name": "쭝응웬 커피숍",
+      "category_id": "vn-souvenir",
+      "subcategory_id": "coffee-tea",
+      "description": "베트남 대표 커피 브랜드 쭝응웬의 공식 매장입니다. 위즐 커피, G7 커피 등 다양한 베트남 커피 원두와 인스턴트 커피를 판매합니다. 선물용 포장도 가능합니다.",
+      "main_image": "/objects/uploads/5bfdabf0-f542-4f59-b402-c23549a45a2f.jpg",
+      "gallery_images": [],
+      "services": [
+        "공식 매장",
+        "선물 포장",
+        "시음 가능",
+        "카드 결제"
+      ],
+      "phone": "+84-236-356-7890",
+      "kakao_url": null,
+      "website": null,
+      "address": "Trần Phú, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/trungnguyen",
+      "latitude": 16.0678,
+      "longitude": 108.2201,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "07:00 - 22:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "커피 제품",
+      "menu_items": [
+        {
+          "name": "G7 3in1 (50개입)",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "위즐 커피 (250g)",
+          "price": "350,000 VND"
+        },
+        {
+          "name": "S 커피 원두 (500g)",
+          "price": "250,000 VND"
+        },
+        {
+          "name": "핀 드립 세트",
+          "price": "80,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-42-1",
+          "type": "event",
+          "title": "무료 시음 이벤트",
+          "message": "매장 방문 시 커피 무료 시음 가능",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 42,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-6abdb066-4b3e-40b7-a7c1-cee974462167",
+      "name": "아오자이 부티크",
+      "category_id": "vn-souvenir",
+      "subcategory_id": "clothing",
+      "description": "맞춤 아오자이 전문점입니다. 고급 원단과 숙련된 재봉사가 당신만의 아오자이를 제작해 드립니다. 24시간 내 맞춤 제작이 가능하며, 다양한 디자인을 선택할 수 있습니다.",
+      "main_image": "/objects/uploads/b9d15d22-a4b6-4f79-b5cd-30c8a643e1a8.jpg",
+      "gallery_images": [],
+      "services": [
+        "맞춤 제작",
+        "24시간 제작",
+        "다양한 원단",
+        "호텔 픽업/배달"
+      ],
+      "phone": "+84-236-388-9999",
+      "kakao_url": null,
+      "website": null,
+      "address": "Bạch Đằng, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/aodaiboutique",
+      "latitude": 16.0612,
+      "longitude": 108.2234,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "08:00 - 21:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "아오자이 가격",
+      "menu_items": [
+        {
+          "name": "여성 아오자이 (기본)",
+          "price": "800,000 VND"
+        },
+        {
+          "name": "여성 아오자이 (실크)",
+          "price": "1,500,000 VND"
+        },
+        {
+          "name": "남성 아오자이",
+          "price": "700,000 VND"
+        },
+        {
+          "name": "아동 아오자이",
+          "price": "500,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-44-1",
+          "type": "discount",
+          "title": "2벌 이상 주문 시 10% 할인",
+          "message": "커플/가족 맞춤 제작 할인",
+          "isActive": true
+        },
+        {
+          "id": "alert-44-2",
+          "type": "notice",
+          "title": "24시간 급행 제작 가능",
+          "message": "급행 수수료 200,000동 추가",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 44,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-9be408f7-8973-4c63-9c3f-71fbd7eacd09",
+      "name": "한시장 기념품",
+      "category_id": "vn-souvenir",
+      "subcategory_id": "etc",
+      "description": "다낭 최대 재래시장인 한시장 내 위치한 기념품 코너입니다. 저렴한 가격에 다양한 기념품을 구매할 수 있습니다. 흥정이 가능하며, 현금 결제 시 추가 할인됩니다.",
+      "main_image": "/objects/uploads/f499ba25-c7bb-4190-afc8-06153ac20b01.jpg",
+      "gallery_images": [],
+      "services": [
+        "재래시장",
+        "흥정 가능",
+        "저렴한 가격",
+        "현금 결제 할인"
+      ],
+      "phone": "+84-236-382-1234",
+      "kakao_url": null,
+      "website": null,
+      "address": "Chợ Hàn, Hải Châu, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/hanmarket",
+      "latitude": 16.0689,
+      "longitude": 108.2234,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "06:00 - 19:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "기념품 시세",
+      "menu_items": [
+        {
+          "name": "자석/열쇠고리",
+          "price": "20,000 - 50,000 VND"
+        },
+        {
+          "name": "티셔츠",
+          "price": "80,000 - 150,000 VND"
+        },
+        {
+          "name": "캐슈넛 (1kg)",
+          "price": "200,000 - 300,000 VND"
+        },
+        {
+          "name": "라탄 가방",
+          "price": "150,000 - 300,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-45-1",
+          "type": "notice",
+          "title": "흥정 필수!",
+          "details": "한시장 쇼핑 팁!\n\n• 첫 가격의 50-70%로 시작\n• 여러 가게 비교 필수\n• 현금 결제 시 추가 할인\n• 대량 구매 시 더 큰 할인\n\n즐거운 쇼핑 되세요!",
+          "message": "처음 부르는 가격의 50-70% 수준으로 흥정하세요",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 45,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-9450c888-7b06-45d5-9283-0dc81653d181",
+      "name": "다낭 토킹바",
+      "category_id": "vn-talkingbar",
+      "subcategory_id": null,
+      "description": "한국인이 운영하는 토킹바입니다. 편안한 분위기에서 대화를 나누며 술을 즐길 수 있습니다. 한국어로 소통 가능하며 다양한 주류를 제공합니다.",
+      "main_image": "/objects/uploads/c4a1434e-a68b-43d4-8f6e-fb6ffd6f6a14.jpg",
+      "gallery_images": [],
+      "services": [
+        "한국인 운영",
+        "한국어 가능",
+        "토킹 서비스",
+        "다양한 주류"
+      ],
+      "phone": "+84-905-800-8006",
+      "kakao_url": "https://pf.kakao.com/danangtalkingbar",
+      "website": null,
+      "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/danangtalkingbar",
+      "latitude": 16.0501,
+      "longitude": 108.2467,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "19:00 - 03:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "주류 가격",
+      "menu_items": [
+        {
+          "name": "맥주 (타이거)",
+          "price": "50,000 VND"
+        },
+        {
+          "name": "소주 (참이슬)",
+          "price": "100,000 VND"
+        },
+        {
+          "name": "양주 (조니워커)",
+          "price": "1,500,000 VND"
+        },
+        {
+          "name": "과일 안주",
+          "price": "200,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-51-1",
+          "type": "notice",
+          "title": "성인 전용 업소",
+          "message": "신분증 지참 필수 (만 18세 이상)",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 51,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    },
+    {
+      "id": "vn-b1b58b99-6cf0-4e03-9989-4f0d20029dc8",
+      "name": "VIP 라운지",
+      "category_id": "vn-talkingbar",
+      "subcategory_id": "lounge",
+      "description": "프라이빗한 공간에서 편안하게 술을 즐길 수 있는 VIP 라운지입니다. 룸 예약이 가능하며, 프리미엄 주류와 함께 특별한 시간을 보내실 수 있습니다.",
+      "main_image": "/objects/uploads/e70b22e5-ecb5-41f0-9dd2-c8c2cf939d99.jpg",
+      "gallery_images": [],
+      "services": [
+        "프라이빗 룸",
+        "VIP 서비스",
+        "프리미엄 주류",
+        "예약 필수"
+      ],
+      "phone": "+84-905-800-8007",
+      "kakao_url": null,
+      "website": null,
+      "address": "Ngũ Hành Sơn, Đà Nẵng",
+      "map_url": "https://maps.app.goo.gl/viplounge",
+      "latitude": 16.0512,
+      "longitude": 108.2456,
+      "business_hours": {
+        "holiday": "",
+        "weekday": "20:00 - 04:00",
+        "weekend": "",
+        "breakTime": ""
+      },
+      "menu_title": "주류 가격",
+      "menu_items": [
+        {
+          "name": "룸 예약 (기본)",
+          "price": "500,000 VND"
+        },
+        {
+          "name": "양주 세트 (조니워커)",
+          "price": "2,000,000 VND"
+        },
+        {
+          "name": "샴페인 (모엣)",
+          "price": "3,500,000 VND"
+        },
+        {
+          "name": "안주 플레이트",
+          "price": "300,000 VND"
+        }
+      ],
+      "alerts": [
+        {
+          "id": "alert-52-1",
+          "type": "notice",
+          "title": "사전 예약 필수",
+          "message": "당일 예약은 어려울 수 있습니다",
+          "isActive": true
+        }
+      ],
+      "is_featured": false,
+      "order": 52,
+      "business_origin": "vietnamese",
+      "gps_location": null,
+      "is_premium": false,
+      "is_paid": false,
+      "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac"
+    }
+  ]
+}
