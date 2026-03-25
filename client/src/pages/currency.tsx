@@ -17,7 +17,7 @@ import { useLocation } from "wouter";
 import kimGiaImage from "@assets/Kim_Gia_1766911161335.png";
 import kimYenImage from "@assets/Kim_Yen_1766911197811.png";
 import yongdariImage from "@assets/용다리_환전소_1766911214452.png";
-import kimMyKimImage from "@assets/20250324_193634-1536x1152_1773294619558.jpg";
+const kimMyKimImage = "/currency-images/prime-exchange.jpg";
 
 const EXCHANGE_IMAGES: Record<string, string> = {
   "1": kimGiaImage,

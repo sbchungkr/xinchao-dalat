@@ -23,7 +23,7 @@ import { apiRequest } from "@/lib/queryClient";
 import kimGiaImage from "@assets/Kim_Gia_1766911161335.png";
 import kimYenImage from "@assets/Kim_Yen_1766911197811.png";
 import yongdariImage from "@assets/용다리_환전소_1766911214452.png";
-import kimMyKimImage from "@assets/KIM_MY_KIM_1766911253414.png";
+const kimMyKimImage = "/currency-images/prime-exchange.jpg";
 import { getSpotImage } from "@/lib/spot-images";
 import premiumData from "@/data/premium-data.json";
 import travelTipsData from "@/data/travel-tips.json";
