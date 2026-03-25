@@ -110,6 +110,10 @@ export async function runMigrations() {
 
     // Migrate all remaining vn-* businesses (bar, club, mart, etc.)
     await migrateVnOtherBusinesses(pool);
+
+    // Full sync: upsert ALL categories and businesses from dev DB snapshot
+    await migrateAllCategories(pool);
+    await migrateAllBusinesses(pool);
     
   } catch (error) {
     console.error("Migration failed:", error);
@@ -724,5 +728,156 @@ async function migrateVnOtherBusinesses(pool: pg.Pool) {
     console.log(`vn other businesses migration completed: ${upserted} businesses upserted`);
   } catch (error: any) {
     console.error("vn other businesses migration error:", error.message);
+  }
+}
+
+// Full sync from dev DB snapshot — upserts ALL categories (Korean + Vietnamese)
+async function migrateAllCategories(pool: pg.Pool) {
+  try {
+    const dataPath = path.resolve(process.cwd(), "server/data/all-categories.json");
+    if (!existsSync(dataPath)) {
+      console.log("all-categories.json not found, skipping full category sync");
+      return;
+    }
+    const categories: any[] = JSON.parse(readFileSync(dataPath, "utf-8"));
+    let upserted = 0;
+    for (const cat of categories) {
+      await pool.query(
+        `INSERT INTO categories (id, name, icon, parent_id, level, sort_order, is_active, business_origin, created_at, updated_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW(), NOW())
+         ON CONFLICT (id) DO UPDATE SET
+           name            = EXCLUDED.name,
+           icon            = EXCLUDED.icon,
+           parent_id       = EXCLUDED.parent_id,
+           level           = EXCLUDED.level,
+           sort_order      = EXCLUDED.sort_order,
+           is_active       = EXCLUDED.is_active,
+           business_origin = EXCLUDED.business_origin,
+           updated_at      = NOW()`,
+        [
+          cat.id,
+          cat.name,
+          cat.icon || null,
+          cat.parent_id || null,
+          cat.level ?? 1,
+          cat.sort_order ?? 0,
+          cat.is_active !== false,
+          cat.business_origin || "korean",
+        ]
+      );
+      upserted++;
+    }
+    console.log(`Full category sync completed: ${upserted} categories upserted`);
+  } catch (error: any) {
+    console.error("Full category sync error:", error.message);
+  }
+}
+
+// Full sync from dev DB snapshot — upserts ALL businesses
+async function migrateAllBusinesses(pool: pg.Pool) {
+  try {
+    const dataPath = path.resolve(process.cwd(), "server/data/all-businesses.json");
+    if (!existsSync(dataPath)) {
+      console.log("all-businesses.json not found, skipping full business sync");
+      return;
+    }
+    const businesses: any[] = JSON.parse(readFileSync(dataPath, "utf-8"));
+    let upserted = 0;
+
+    for (const b of businesses) {
+      const gallery = Array.isArray(b.gallery_images) && b.gallery_images.length > 0
+        ? b.gallery_images : [];
+      const services = Array.isArray(b.services) && b.services.length > 0
+        ? b.services : null;
+      const menuItems = Array.isArray(b.menu_items) && b.menu_items.length > 0
+        ? JSON.stringify(b.menu_items) : "[]";
+      const alerts = Array.isArray(b.alerts) && b.alerts.length > 0
+        ? JSON.stringify(b.alerts) : (b.alerts && typeof b.alerts === 'object' ? JSON.stringify(b.alerts) : "[]");
+      const hours = b.business_hours
+        ? (typeof b.business_hours === "string" ? b.business_hours : JSON.stringify(b.business_hours))
+        : null;
+
+      await pool.query(
+        `INSERT INTO business_registrations (
+          id, user_id, name, category_id, subcategory_id, description,
+          main_image, gallery_images, services, phone, kakao_url, website,
+          address, map_url, latitude, longitude, business_hours,
+          menu_title, menu_items, alerts,
+          status, is_active, is_featured, "order",
+          business_origin, gps_location, is_premium, is_paid,
+          view_count, created_at, updated_at
+        ) VALUES (
+          $1, $2, $3, $4, $5, $6,
+          $7, $8::text[], $9::text[], $10, $11, $12,
+          $13, $14, $15, $16, $17::jsonb,
+          $18, $19::jsonb, $20::jsonb,
+          $21, $22, $23, $24,
+          $25, $26, $27, $28,
+          0, NOW(), NOW()
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          name            = EXCLUDED.name,
+          category_id     = EXCLUDED.category_id,
+          subcategory_id  = EXCLUDED.subcategory_id,
+          description     = EXCLUDED.description,
+          main_image      = EXCLUDED.main_image,
+          gallery_images  = EXCLUDED.gallery_images,
+          services        = EXCLUDED.services,
+          phone           = EXCLUDED.phone,
+          kakao_url       = EXCLUDED.kakao_url,
+          website         = EXCLUDED.website,
+          address         = EXCLUDED.address,
+          map_url         = EXCLUDED.map_url,
+          latitude        = EXCLUDED.latitude,
+          longitude       = EXCLUDED.longitude,
+          business_hours  = EXCLUDED.business_hours,
+          menu_title      = EXCLUDED.menu_title,
+          menu_items      = EXCLUDED.menu_items,
+          alerts          = EXCLUDED.alerts,
+          is_featured     = EXCLUDED.is_featured,
+          "order"         = EXCLUDED."order",
+          business_origin = EXCLUDED.business_origin,
+          gps_location    = EXCLUDED.gps_location,
+          is_premium      = EXCLUDED.is_premium,
+          is_paid         = EXCLUDED.is_paid,
+          status          = EXCLUDED.status,
+          is_active       = EXCLUDED.is_active,
+          updated_at      = NOW()`,
+        [
+          b.id,
+          b.user_id || "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
+          b.name,
+          b.category_id,
+          b.subcategory_id || null,
+          b.description || "",
+          b.main_image || null,
+          gallery,
+          services,
+          b.phone || null,
+          b.kakao_url || null,
+          b.website || null,
+          b.address || "",
+          b.map_url || null,
+          b.latitude || null,
+          b.longitude || null,
+          hours,
+          b.menu_title || null,
+          menuItems,
+          alerts,
+          b.status || "approved",
+          b.is_active !== false,
+          b.is_featured || false,
+          b.order ?? 0,
+          b.business_origin || "korean",
+          b.gps_location || null,
+          b.is_premium || false,
+          b.is_paid || false,
+        ]
+      );
+      upserted++;
+    }
+    console.log(`Full business sync completed: ${upserted} businesses upserted`);
+  } catch (error: any) {
+    console.error("Full business sync error:", error.message);
   }
 }

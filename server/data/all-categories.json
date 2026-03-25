@@ -1,0 +1,1712 @@
+[
+  {
+    "id": "massage",
+    "name": "마사지&네일샵",
+    "icon": "Sparkles",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-massage",
+    "name": "마사지&네일샵",
+    "icon": "Sparkles",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "restaurant",
+    "name": "식당",
+    "icon": "Utensils",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-restaurant",
+    "name": "식당",
+    "icon": "Utensils",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "barbershop",
+    "name": "이발관",
+    "icon": null,
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-barbershop",
+    "name": "이발관",
+    "icon": null,
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "cafe",
+    "name": "카페/디저트",
+    "icon": "Coffee",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 3,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-cafe",
+    "name": "카페/디저트",
+    "icon": "Coffee",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 3,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "sauna",
+    "name": "사우나/찜질방",
+    "icon": "Flame",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 4,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-sauna",
+    "name": "사우나/찜질방",
+    "icon": "Flame",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 4,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "mart",
+    "name": "마트",
+    "icon": "ShoppingCart",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 5,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-mart",
+    "name": "마트",
+    "icon": "ShoppingCart",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 5,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "realestate",
+    "name": "부동산",
+    "icon": "Building",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 6,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-realestate",
+    "name": "부동산",
+    "icon": "Building",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 6,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "hotel",
+    "name": "호텔",
+    "icon": "Hotel",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 7,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-hotel",
+    "name": "호텔/리조트",
+    "icon": "Hotel",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 7,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "golf",
+    "name": "골프",
+    "icon": "Flag",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 8,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-golf",
+    "name": "골프",
+    "icon": "Flag",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 8,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "souvenir",
+    "name": "기념품샵",
+    "icon": "Gift",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 9,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-souvenir",
+    "name": "기념품샵",
+    "icon": "Gift",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 9,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "imitation",
+    "name": "명품스타일샵",
+    "icon": "ShoppingBag",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 10,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "bar",
+    "name": "주점",
+    "icon": "Wine",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 11,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-bar",
+    "name": "주점",
+    "icon": "Wine",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 11,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "talkingbar",
+    "name": "토킹바",
+    "icon": "MessageCircle",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 12,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-talkingbar",
+    "name": "토킹바",
+    "icon": "MessageCircle",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 12,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "karaoke",
+    "name": "가라오케",
+    "icon": "Mic",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 13,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-karaoke",
+    "name": "가라오케",
+    "icon": "Mic",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 13,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "poolvilla",
+    "name": "풀빌라",
+    "icon": "Waves",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 14,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-poolvilla",
+    "name": "풀빌라",
+    "icon": "Waves",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 14,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "rentcar",
+    "name": "렌트카",
+    "icon": "Car",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 15,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-rentcar",
+    "name": "렌트카",
+    "icon": "Car",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 15,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "motorbike",
+    "name": "오토바이렌탈",
+    "icon": "Bike",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 16,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-motorbike",
+    "name": "오토바이렌탈",
+    "icon": "Bike",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 16,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "exchange",
+    "name": "환전소",
+    "icon": "Coins",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 17,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-club",
+    "name": "클럽",
+    "icon": "PartyPopper",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 17,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-exchange",
+    "name": "환전소",
+    "icon": "Coins",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 18,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-language",
+    "name": "어학원",
+    "icon": "GraduationCap",
+    "parent_id": null,
+    "level": 1,
+    "sort_order": 19,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "barbershop-korean",
+    "name": "한국식 이발관",
+    "icon": null,
+    "parent_id": "barbershop",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "barbershop-local",
+    "name": "로컬 이발관",
+    "icon": null,
+    "parent_id": "barbershop",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-apartment",
+    "name": "아파트",
+    "icon": null,
+    "parent_id": "vn-hotel",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-bar-beach",
+    "name": "비치바",
+    "icon": null,
+    "parent_id": "vn-bar",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-bar-jujum",
+    "name": "주점",
+    "icon": null,
+    "parent_id": "vn-bar",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-bar-live",
+    "name": "Live Music Bar",
+    "icon": null,
+    "parent_id": "vn-bar",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-bar-pub",
+    "name": "Bar/Pub",
+    "icon": null,
+    "parent_id": "vn-bar",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-barbershop-combo",
+    "name": "콤보 이발관",
+    "icon": null,
+    "parent_id": "vn-barbershop",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-barbershop-cut",
+    "name": "커트 전문",
+    "icon": null,
+    "parent_id": "vn-barbershop",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-club-band",
+    "name": "밴드공연 클럽",
+    "icon": null,
+    "parent_id": "vn-club",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-club-edm",
+    "name": "EDM/DJ클럽",
+    "icon": null,
+    "parent_id": "vn-club",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-golf-indoor",
+    "name": "골프연습장",
+    "icon": null,
+    "parent_id": "vn-golf",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-hotel-0.5",
+    "name": "0.5박 호텔",
+    "icon": null,
+    "parent_id": "vn-hotel",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-hotel-3star",
+    "name": "3성급 호텔",
+    "icon": null,
+    "parent_id": "vn-hotel",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-hotel-4star",
+    "name": "4성급 호텔",
+    "icon": null,
+    "parent_id": "vn-hotel",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-hotel-5star",
+    "name": "5성급 호텔",
+    "icon": null,
+    "parent_id": "vn-hotel",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-karaoke-local",
+    "name": "로컬 노래방",
+    "icon": null,
+    "parent_id": "vn-karaoke",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-mart-franchise",
+    "name": "프랜차이즈 편의점",
+    "icon": null,
+    "parent_id": "vn-mart",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-mart-large",
+    "name": "대형마트",
+    "icon": null,
+    "parent_id": "vn-mart",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-mart-local",
+    "name": "로컬편의점",
+    "icon": null,
+    "parent_id": "vn-mart",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-massage-foot",
+    "name": "발마사지",
+    "icon": null,
+    "parent_id": "vn-massage",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-massage-local",
+    "name": "로컬스파",
+    "icon": null,
+    "parent_id": "vn-massage",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-massage-skin",
+    "name": "피부마사지",
+    "icon": null,
+    "parent_id": "vn-massage",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-motorbike-electric",
+    "name": "전기오토바이 전문렌탈",
+    "icon": null,
+    "parent_id": "vn-motorbike",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-motorbike-local",
+    "name": "오토바이 렌탈샵",
+    "icon": null,
+    "parent_id": "vn-motorbike",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-resort",
+    "name": "리조트",
+    "icon": null,
+    "parent_id": "vn-hotel",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-restaurant-korean",
+    "name": "한식",
+    "icon": null,
+    "parent_id": "vn-restaurant",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-sauna-general",
+    "name": "사우나",
+    "icon": null,
+    "parent_id": "vn-sauna",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-souvenir-nuts",
+    "name": "견과류",
+    "icon": null,
+    "parent_id": "vn-souvenir",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-talkingbar-local",
+    "name": "토킹바",
+    "icon": null,
+    "parent_id": "vn-talkingbar",
+    "level": 2,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "bar-korean-pocha",
+    "name": "한국식포차",
+    "icon": null,
+    "parent_id": "bar",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "cafe-bakery",
+    "name": "베이커리 카페",
+    "icon": null,
+    "parent_id": "cafe",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "exchange-hanmarket",
+    "name": "한시장 인근",
+    "icon": null,
+    "parent_id": "exchange",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "golf-course",
+    "name": "골프장",
+    "icon": null,
+    "parent_id": "golf",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "karaoke-karaoke",
+    "name": "가라오케",
+    "icon": null,
+    "parent_id": "karaoke",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "mart-large",
+    "name": "대형마트",
+    "icon": null,
+    "parent_id": "mart",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "massage-premium",
+    "name": "프리미엄 마사지샵",
+    "icon": null,
+    "parent_id": "massage",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "motorbike-korean-run",
+    "name": "한국인운영 렌탈샵",
+    "icon": null,
+    "parent_id": "motorbike",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "poolvilla-private",
+    "name": "프라이빗 풀빌라",
+    "icon": null,
+    "parent_id": "poolvilla",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "realestate-korean",
+    "name": "한국인 부동산",
+    "icon": null,
+    "parent_id": "realestate",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "rentcar-korean-driver",
+    "name": "한국어가능기사",
+    "icon": null,
+    "parent_id": "rentcar",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "restaurant-korean",
+    "name": "한식당",
+    "icon": null,
+    "parent_id": "restaurant",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "sauna-korean-scrub",
+    "name": "한국식 때밀이",
+    "icon": null,
+    "parent_id": "sauna",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "souvenir-korean",
+    "name": "한국인 기념품샵",
+    "icon": null,
+    "parent_id": "souvenir",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "talkingbar-korean-run",
+    "name": "한국인운영 토킹바",
+    "icon": null,
+    "parent_id": "talkingbar",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-cafe-bakery",
+    "name": "베이커리 카페",
+    "icon": null,
+    "parent_id": "vn-cafe",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-exchange-hanmarket",
+    "name": "한시장 인근",
+    "icon": null,
+    "parent_id": "vn-exchange",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-golf-course",
+    "name": "골프장",
+    "icon": null,
+    "parent_id": "vn-golf",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-karaoke-karaoke",
+    "name": "가라오케",
+    "icon": null,
+    "parent_id": "vn-karaoke",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-language-university",
+    "name": "대학교 어학원",
+    "icon": null,
+    "parent_id": "vn-language",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-poolvilla-private",
+    "name": "프라이빗 풀빌라",
+    "icon": null,
+    "parent_id": "vn-poolvilla",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-rentcar-korean-driver",
+    "name": "한국어가능기사",
+    "icon": null,
+    "parent_id": "vn-rentcar",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "bar-rooftop",
+    "name": "루프탑바",
+    "icon": null,
+    "parent_id": "bar",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "cafe-dessert",
+    "name": "디저트카페",
+    "icon": null,
+    "parent_id": "cafe",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "exchange-dragon-bridge",
+    "name": "용다리 인근",
+    "icon": null,
+    "parent_id": "exchange",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "golf-screen",
+    "name": "스크린골프",
+    "icon": null,
+    "parent_id": "golf",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "karaoke-korean-noraebang",
+    "name": "한국식 노래방",
+    "icon": null,
+    "parent_id": "karaoke",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "mart-korean-conv",
+    "name": "한국편의점",
+    "icon": null,
+    "parent_id": "mart",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "massage-value",
+    "name": "가성비 마사지샵",
+    "icon": null,
+    "parent_id": "massage",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "poolvilla-group",
+    "name": "단체 풀빌라",
+    "icon": null,
+    "parent_id": "poolvilla",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "rentcar-vietnamese-driver",
+    "name": "베트남어기사",
+    "icon": null,
+    "parent_id": "rentcar",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "restaurant-seafood",
+    "name": "씨푸드",
+    "icon": null,
+    "parent_id": "restaurant",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "sauna-jjimjilbang",
+    "name": "찜질방",
+    "icon": null,
+    "parent_id": "sauna",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "souvenir-coffee-tea",
+    "name": "커피/차",
+    "icon": null,
+    "parent_id": "souvenir",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "talkingbar-lounge",
+    "name": "라운지",
+    "icon": null,
+    "parent_id": "talkingbar",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-bar-rooftop",
+    "name": "루프탑바",
+    "icon": null,
+    "parent_id": "vn-bar",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-exchange-dragon-bridge",
+    "name": "용다리 인근",
+    "icon": null,
+    "parent_id": "vn-exchange",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-language-academy",
+    "name": "학원",
+    "icon": null,
+    "parent_id": "vn-language",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-poolvilla-group",
+    "name": "단체 풀빌라",
+    "icon": null,
+    "parent_id": "vn-poolvilla",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-rentcar-vietnamese-driver",
+    "name": "베트남어기사",
+    "icon": null,
+    "parent_id": "vn-rentcar",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-restaurant-banhxeo",
+    "name": "반쎄오",
+    "icon": null,
+    "parent_id": "vn-restaurant",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-sauna-jjimjilbang",
+    "name": "찜질방",
+    "icon": null,
+    "parent_id": "vn-sauna",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-souvenir-coffee-tea",
+    "name": "커피/차",
+    "icon": null,
+    "parent_id": "vn-souvenir",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-talkingbar-lounge",
+    "name": "라운지",
+    "icon": null,
+    "parent_id": "vn-talkingbar",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "cafe-bingsu",
+    "name": "빙수카페",
+    "icon": null,
+    "parent_id": "cafe",
+    "level": 2,
+    "sort_order": 3,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "hotel-korean-run",
+    "name": "한국인운영 호텔",
+    "icon": null,
+    "parent_id": "hotel",
+    "level": 2,
+    "sort_order": 3,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "restaurant-japanese",
+    "name": "일식",
+    "icon": null,
+    "parent_id": "restaurant",
+    "level": 2,
+    "sort_order": 3,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "sauna-japanese",
+    "name": "일본식 사우나",
+    "icon": null,
+    "parent_id": "sauna",
+    "level": 2,
+    "sort_order": 3,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "souvenir-craft",
+    "name": "공예품",
+    "icon": null,
+    "parent_id": "souvenir",
+    "level": 2,
+    "sort_order": 3,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-restaurant-pho",
+    "name": "쌀국수/면요리",
+    "icon": null,
+    "parent_id": "vn-restaurant",
+    "level": 2,
+    "sort_order": 3,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-souvenir-craft",
+    "name": "공예품",
+    "icon": null,
+    "parent_id": "vn-souvenir",
+    "level": 2,
+    "sort_order": 3,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "bar-cocktail",
+    "name": "칵테일바",
+    "icon": null,
+    "parent_id": "bar",
+    "level": 2,
+    "sort_order": 4,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "cafe-rooftop",
+    "name": "루프탑카페",
+    "icon": null,
+    "parent_id": "cafe",
+    "level": 2,
+    "sort_order": 4,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "massage-nail",
+    "name": "네일/풋마사지샵",
+    "icon": null,
+    "parent_id": "massage",
+    "level": 2,
+    "sort_order": 4,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "restaurant-chinese",
+    "name": "중식",
+    "icon": null,
+    "parent_id": "restaurant",
+    "level": 2,
+    "sort_order": 4,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "souvenir-clothing",
+    "name": "의류",
+    "icon": null,
+    "parent_id": "souvenir",
+    "level": 2,
+    "sort_order": 4,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-restaurant-seafood",
+    "name": "해산물",
+    "icon": null,
+    "parent_id": "vn-restaurant",
+    "level": 2,
+    "sort_order": 4,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-restaurant-traditional",
+    "name": "전통 베트남요리",
+    "icon": null,
+    "parent_id": "vn-restaurant",
+    "level": 2,
+    "sort_order": 4,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-souvenir-clothing",
+    "name": "의류",
+    "icon": null,
+    "parent_id": "vn-souvenir",
+    "level": 2,
+    "sort_order": 4,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "cafe-brunch",
+    "name": "브런치카페",
+    "icon": null,
+    "parent_id": "cafe",
+    "level": 2,
+    "sort_order": 5,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "massage-face",
+    "name": "페이스관리 전문샵",
+    "icon": null,
+    "parent_id": "massage",
+    "level": 2,
+    "sort_order": 5,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "restaurant-western",
+    "name": "양식",
+    "icon": null,
+    "parent_id": "restaurant",
+    "level": 2,
+    "sort_order": 5,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "souvenir-etc",
+    "name": "기타",
+    "icon": null,
+    "parent_id": "souvenir",
+    "level": 2,
+    "sort_order": 5,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-restaurant-homestyle",
+    "name": "베트남가정식",
+    "icon": null,
+    "parent_id": "vn-restaurant",
+    "level": 2,
+    "sort_order": 5,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-souvenir-etc",
+    "name": "기타",
+    "icon": null,
+    "parent_id": "vn-souvenir",
+    "level": 2,
+    "sort_order": 5,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "cafe-local",
+    "name": "로컬카페",
+    "icon": null,
+    "parent_id": "cafe",
+    "level": 2,
+    "sort_order": 6,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "massage-men",
+    "name": "남성 전문샵",
+    "icon": null,
+    "parent_id": "massage",
+    "level": 2,
+    "sort_order": 6,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "restaurant-snack",
+    "name": "분식",
+    "icon": null,
+    "parent_id": "restaurant",
+    "level": 2,
+    "sort_order": 6,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-cafe-local",
+    "name": "로컬카페",
+    "icon": null,
+    "parent_id": "vn-cafe",
+    "level": 2,
+    "sort_order": 6,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-restaurant-banhmi",
+    "name": "반미",
+    "icon": null,
+    "parent_id": "vn-restaurant",
+    "level": 2,
+    "sort_order": 6,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "cafe-fruit",
+    "name": "과일디저트",
+    "icon": null,
+    "parent_id": "cafe",
+    "level": 2,
+    "sort_order": 7,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "restaurant-buffet",
+    "name": "뷔페",
+    "icon": null,
+    "parent_id": "restaurant",
+    "level": 2,
+    "sort_order": 7,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-cafe-fruit",
+    "name": "과일디저트",
+    "icon": null,
+    "parent_id": "vn-cafe",
+    "level": 2,
+    "sort_order": 7,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-restaurant-bunjja",
+    "name": "분짜",
+    "icon": null,
+    "parent_id": "vn-restaurant",
+    "level": 2,
+    "sort_order": 7,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-cafe-franchise",
+    "name": "프랜차이즈",
+    "icon": null,
+    "parent_id": "vn-cafe",
+    "level": 2,
+    "sort_order": 8,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-restaurant-pizza",
+    "name": "피자/햄버거",
+    "icon": null,
+    "parent_id": "vn-restaurant",
+    "level": 2,
+    "sort_order": 8,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-cafe-garden",
+    "name": "정원카페",
+    "icon": null,
+    "parent_id": "vn-cafe",
+    "level": 2,
+    "sort_order": 9,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-restaurant-steak",
+    "name": "스테이크",
+    "icon": null,
+    "parent_id": "vn-restaurant",
+    "level": 2,
+    "sort_order": 9,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-cafe-specialty",
+    "name": "스페셜티",
+    "icon": null,
+    "parent_id": "vn-cafe",
+    "level": 2,
+    "sort_order": 10,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-restaurant-comtam",
+    "name": "껌땀",
+    "icon": null,
+    "parent_id": "vn-restaurant",
+    "level": 2,
+    "sort_order": 10,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-cafe-coworking",
+    "name": "코워킹스페이스",
+    "icon": null,
+    "parent_id": "vn-cafe",
+    "level": 2,
+    "sort_order": 11,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-cafe-juice",
+    "name": "쥬스샵",
+    "icon": null,
+    "parent_id": "vn-cafe",
+    "level": 2,
+    "sort_order": 12,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "korean-all",
+    "name": "전체",
+    "icon": null,
+    "parent_id": "restaurant-korean",
+    "level": 3,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-korean-all",
+    "name": "전체",
+    "icon": null,
+    "parent_id": "vn-restaurant-korean",
+    "level": 3,
+    "sort_order": 0,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "korean-baekban",
+    "name": "한정식/백반",
+    "icon": null,
+    "parent_id": "restaurant-korean",
+    "level": 3,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-korean-baekban",
+    "name": "한정식/백반",
+    "icon": null,
+    "parent_id": "vn-restaurant-korean",
+    "level": 3,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "korean-bunsik",
+    "name": "분식",
+    "icon": null,
+    "parent_id": "restaurant-korean",
+    "level": 3,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-korean-bunsik",
+    "name": "분식",
+    "icon": null,
+    "parent_id": "vn-restaurant-korean",
+    "level": 3,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "korean-meat",
+    "name": "삼겹살/고기",
+    "icon": null,
+    "parent_id": "restaurant-korean",
+    "level": 3,
+    "sort_order": 3,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-korean-meat",
+    "name": "삼겹살/고기",
+    "icon": null,
+    "parent_id": "vn-restaurant-korean",
+    "level": 3,
+    "sort_order": 3,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "korean-soup",
+    "name": "탕/국물",
+    "icon": null,
+    "parent_id": "restaurant-korean",
+    "level": 3,
+    "sort_order": 4,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-korean-soup",
+    "name": "탕/국물",
+    "icon": null,
+    "parent_id": "vn-restaurant-korean",
+    "level": 3,
+    "sort_order": 4,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "korean-jokbal",
+    "name": "족발/보쌈",
+    "icon": null,
+    "parent_id": "restaurant-korean",
+    "level": 3,
+    "sort_order": 5,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-korean-jokbal",
+    "name": "족발/보쌈",
+    "icon": null,
+    "parent_id": "vn-restaurant-korean",
+    "level": 3,
+    "sort_order": 5,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "korean-chinese",
+    "name": "중식",
+    "icon": null,
+    "parent_id": "restaurant-korean",
+    "level": 3,
+    "sort_order": 6,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-korean-chinese",
+    "name": "중식",
+    "icon": null,
+    "parent_id": "vn-restaurant-korean",
+    "level": 3,
+    "sort_order": 6,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "korean-sashimi",
+    "name": "횟집",
+    "icon": null,
+    "parent_id": "restaurant-korean",
+    "level": 3,
+    "sort_order": 7,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-korean-sashimi",
+    "name": "횟집",
+    "icon": null,
+    "parent_id": "vn-restaurant-korean",
+    "level": 3,
+    "sort_order": 7,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "korean-pocha",
+    "name": "포차",
+    "icon": null,
+    "parent_id": "restaurant-korean",
+    "level": 3,
+    "sort_order": 8,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-korean-pocha",
+    "name": "포차",
+    "icon": null,
+    "parent_id": "vn-restaurant-korean",
+    "level": 3,
+    "sort_order": 8,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "korean-donkatsu",
+    "name": "돈까스",
+    "icon": null,
+    "parent_id": "restaurant-korean",
+    "level": 3,
+    "sort_order": 9,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-korean-donkatsu",
+    "name": "돈까스",
+    "icon": null,
+    "parent_id": "vn-restaurant-korean",
+    "level": 3,
+    "sort_order": 9,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "korean-etc",
+    "name": "기타",
+    "icon": null,
+    "parent_id": "restaurant-korean",
+    "level": 3,
+    "sort_order": 10,
+    "is_active": true,
+    "business_origin": "korean"
+  },
+  {
+    "id": "vn-korean-etc",
+    "name": "기타",
+    "icon": null,
+    "parent_id": "vn-restaurant-korean",
+    "level": 3,
+    "sort_order": 10,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  }
+]
