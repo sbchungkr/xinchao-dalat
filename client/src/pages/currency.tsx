@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar, TrendingUp, Settings, Lock, X, Calculator, Landmark, ChevronRight } from "lucide-react";
 import { useCurrency } from "@/hooks/useCurrency";
 import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
@@ -70,6 +70,41 @@ export default function Currency() {
   const { data: liveRates = [], isLoading: ratesLoading } = useQuery<ExchangeRate[]>({
     queryKey: ['/api/exchange-rates'],
   });
+
+  // Fetch exchange businesses from DB so admin updates are reflected on cards
+  const { data: exchangeBusinessesData } = useQuery<{ businesses: any[] }>({
+    queryKey: ["/api/businesses", "exchange"],
+    queryFn: async () => {
+      const res = await fetch("/api/businesses?categoryId=exchange");
+      if (!res.ok) return { businesses: [] };
+      return res.json();
+    },
+  });
+
+  // Build map: DB business ID → business data
+  const exchangeBusinessMap = useMemo(() => {
+    const map: Record<string, any> = {};
+    (exchangeBusinessesData?.businesses || []).forEach((b: any) => { map[b.id] = b; });
+    return map;
+  }, [exchangeBusinessesData]);
+
+  // Merge static EXCHANGE_LOCATIONS with live DB data (DB takes priority)
+  const mergedLocations = useMemo(() => {
+    return EXCHANGE_LOCATIONS.map(loc => {
+      const bizId = EXCHANGE_BUSINESS_IDS[loc.id];
+      if (!bizId) return loc;
+      const db = exchangeBusinessMap[bizId];
+      if (!db) return loc;
+      return {
+        ...loc,
+        name: db.name || loc.name,
+        description: db.description || loc.description,
+        address: db.address || loc.address,
+        mapUrl: db.mapUrl || loc.mapUrl,
+        image: db.mainImage || loc.image,
+      };
+    });
+  }, [exchangeBusinessMap]);
 
   // Chart state
   const [chartRange, setChartRange] = useState<"day" | "week" | "month">("week");
@@ -663,7 +698,7 @@ export default function Currency() {
             환전소 위치
           </h2>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {EXCHANGE_LOCATIONS.map((location) => {
+            {mergedLocations.map((location) => {
               const hasBusinessPage = EXCHANGE_BUSINESS_IDS[location.id];
               return (
                 <div
@@ -680,11 +715,11 @@ export default function Currency() {
                 >
                   <div className="relative h-[100px]">
                     <img
-                      src={EXCHANGE_IMAGES[location.id] || location.image}
+                      src={location.image || EXCHANGE_IMAGES[location.id]}
                       alt={location.name}
                       className="w-full h-full object-cover"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = 'https://via.placeholder.com/300x120?text=Exchange';
+                        (e.target as HTMLImageElement).src = EXCHANGE_IMAGES[location.id] || 'https://via.placeholder.com/300x120?text=Exchange';
                       }}
                     />
                     <div className="absolute bottom-2 left-2 bg-black/60 px-2 py-0.5 rounded">
@@ -694,7 +729,7 @@ export default function Currency() {
                       className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/30 flex items-center justify-center border-none cursor-pointer"
                       onClick={(e) => {
                         e.stopPropagation();
-                        toggleFavorite('exchange', location.id, location.name, EXCHANGE_IMAGES[location.id] || location.image, location.mapUrl);
+                        toggleFavorite('exchange', location.id, location.name, location.image || EXCHANGE_IMAGES[location.id], location.mapUrl);
                       }}
                       data-testid={`favorite-exchange-${location.id}`}
                     >
