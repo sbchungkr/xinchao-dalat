@@ -114,6 +114,9 @@ export async function runMigrations() {
     // Full sync: upsert ALL categories and businesses from dev DB snapshot
     await migrateAllCategories(pool);
     await migrateAllBusinesses(pool);
+
+    // Remove categories that exist in DB but are NOT in dev snapshot (orphaned)
+    await cleanupExtraCategories(pool);
     
   } catch (error) {
     console.error("Migration failed:", error);
@@ -879,5 +882,55 @@ async function migrateAllBusinesses(pool: pg.Pool) {
     console.log(`Full business sync completed: ${upserted} businesses upserted`);
   } catch (error: any) {
     console.error("Full business sync error:", error.message);
+  }
+}
+
+// Remove categories that are NOT in the dev DB snapshot and have no businesses
+async function cleanupExtraCategories(pool: pg.Pool) {
+  try {
+    const dataPath = path.resolve(process.cwd(), "server/data/all-categories.json");
+    if (!existsSync(dataPath)) {
+      console.log("all-categories.json not found, skipping category cleanup");
+      return;
+    }
+    const validIds: string[] = JSON.parse(readFileSync(dataPath, "utf-8")).map((c: any) => c.id);
+
+    if (validIds.length === 0) return;
+
+    // Build placeholder list
+    const placeholders = validIds.map((_, i) => `$${i + 1}`).join(", ");
+
+    // Find extra categories not in valid set
+    const extra = await pool.query(
+      `SELECT id FROM categories WHERE id NOT IN (${placeholders})`,
+      validIds
+    );
+
+    if (extra.rows.length === 0) {
+      console.log("Category cleanup: no extra categories found");
+      return;
+    }
+
+    const extraIds = extra.rows.map((r: any) => r.id);
+    console.log(`Category cleanup: found ${extraIds.length} extra categories:`, extraIds.join(", "));
+
+    // Delete only those with NO businesses linked (category_id match)
+    let deleted = 0;
+    for (const catId of extraIds) {
+      const bizCheck = await pool.query(
+        `SELECT COUNT(*) FROM business_registrations WHERE category_id = $1 AND status = 'approved' AND is_active = true`,
+        [catId]
+      );
+      const count = parseInt(bizCheck.rows[0].count, 10);
+      if (count === 0) {
+        await pool.query(`DELETE FROM categories WHERE id = $1`, [catId]);
+        deleted++;
+      } else {
+        console.log(`Category cleanup: skipping ${catId} (has ${count} businesses)`);
+      }
+    }
+    console.log(`Category cleanup completed: ${deleted} extra categories deleted`);
+  } catch (error: any) {
+    console.error("Category cleanup error:", error.message);
   }
 }
