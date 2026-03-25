@@ -479,7 +479,7 @@ export default function Currency() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-pre-line leading-tight">
-                        {rate.shopName.includes("Kim My Kim") ? rate.shopName.replace(" 환전소", "\n환전소") : rate.shopName}
+                        {rate.shopName}
                       </div>
                       <div className="flex items-center gap-0.5 text-[10px] text-[#999999]">
                         <Calendar className="w-2.5 h-2.5" />
@@ -957,7 +957,7 @@ export default function Currency() {
                 <div className="space-y-4">
                   {liveRates.filter(r => {
                     if (authenticatedShopId === "kim-gia") return r.shopName.includes("Kim Gia");
-                    if (authenticatedShopId === "kim-yen") return r.shopName.includes("Kim My Kim");
+                    if (authenticatedShopId === "kim-yen") return r.shopName.includes("Prime");
                     return false;
                   }).map((rate) => (
                     <div key={rate.id} className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
