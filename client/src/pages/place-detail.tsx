@@ -161,7 +161,7 @@ export default function PlaceDetailPage() {
   const isApiBusiness = !!businessId;
   
   // Try to fetch from API first (for registered businesses)
-  const { data: apiBusiness } = useQuery<any>({
+  const { data: apiBusiness, isLoading: isApiLoading } = useQuery<any>({
     queryKey: ["/api/businesses", businessId],
     enabled: isApiBusiness,
   });
@@ -336,6 +336,17 @@ export default function PlaceDetailPage() {
       setLocation("/places");
     }
   };
+
+  if (isApiBusiness && isApiLoading) {
+    return (
+      <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] flex items-center justify-center pb-20">
+        <div className="text-center">
+          <div className="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin mx-auto mb-2" style={{ borderColor: primaryColor, borderTopColor: 'transparent' }} />
+          <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">로딩 중...</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!place) {
     return (
