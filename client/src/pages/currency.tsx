@@ -44,6 +44,13 @@ const SHOP_PASSWORDS: Record<string, string> = {
   "kim-yen": "2222",
 };
 
+// 숫자 입력 시 1000단위 쉼표 자동 삽입
+function formatNumberInput(value: string): string {
+  const digits = value.replace(/[^0-9]/g, "");
+  if (!digits) return "";
+  return Number(digits).toLocaleString("ko-KR");
+}
+
 export default function Currency() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
@@ -956,8 +963,8 @@ export default function Currency() {
               ) : (
                 <div className="space-y-4">
                   {liveRates.filter(r => {
-                    if (authenticatedShopId === "kim-gia") return r.shopName.includes("Kim Gia");
-                    if (authenticatedShopId === "kim-yen") return r.shopName.includes("Prime");
+                    if (authenticatedShopId === "kim-gia") return r.id === "kim-gia";
+                    if (authenticatedShopId === "kim-yen") return r.id === "kim-yen";
                     return false;
                   }).map((rate) => (
                     <div key={rate.id} className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
@@ -972,10 +979,11 @@ export default function Currency() {
                             value={editingRates[rate.id]?.usdToVnd || ""}
                             onChange={(e) => setEditingRates(prev => ({
                               ...prev,
-                              [rate.id]: { ...prev[rate.id], usdToVnd: e.target.value }
+                              [rate.id]: { ...prev[rate.id], usdToVnd: formatNumberInput(e.target.value) }
                             }))}
                             placeholder="예: 2,520,000"
                             className="bg-white dark:bg-[#2A2C2E] mt-1"
+                            inputMode="numeric"
                             data-testid={`input-usd-${rate.id}`}
                           />
                         </div>
@@ -985,10 +993,11 @@ export default function Currency() {
                             value={editingRates[rate.id]?.krwToVnd || ""}
                             onChange={(e) => setEditingRates(prev => ({
                               ...prev,
-                              [rate.id]: { ...prev[rate.id], krwToVnd: e.target.value }
+                              [rate.id]: { ...prev[rate.id], krwToVnd: formatNumberInput(e.target.value) }
                             }))}
                             placeholder="예: 920,000"
                             className="bg-white dark:bg-[#2A2C2E] mt-1"
+                            inputMode="numeric"
                             data-testid={`input-krw-${rate.id}`}
                           />
                         </div>

@@ -101,6 +101,9 @@ export async function runMigrations() {
 
     // Migrate vn-hotel categories and businesses
     await migrateVnHotelData(pool);
+
+    // Upsert Prime 환전소 business registration
+    await migratePrimeExchangeBusiness(pool);
     
   } catch (error) {
     console.error("Migration failed:", error);
@@ -147,23 +150,83 @@ async function migratePostNumbers(pool: pg.Pool) {
 
 async function migrateExchangeShopNames(pool: pg.Pool) {
   try {
-    // Update "Kim Yen 환전소" to "Kim My Kim 환전소" in exchange_rates
+    // Update "Kim Yen 환전소" → "Kim My Kim 환전소" (legacy)
+    await pool.query(
+      "UPDATE exchange_rates SET shop_name = 'Kim My Kim 환전소' WHERE id = 'kim-yen' AND shop_name = 'Kim Yen 환전소'"
+    );
+
+    // Update "Kim My Kim 환전소" → "Prime환전소(안트엉)"
     const rateResult = await pool.query(
-      "UPDATE exchange_rates SET shop_name = 'Kim My Kim 환전소' WHERE id = 'kim-yen' AND shop_name != 'Kim My Kim 환전소'"
+      "UPDATE exchange_rates SET shop_name = 'Prime환전소(안트엉)' WHERE id = 'kim-yen' AND shop_name != 'Prime환전소(안트엉)'"
     );
     if (rateResult.rowCount && rateResult.rowCount > 0) {
-      console.log("Updated exchange_rates shop name: Kim Yen → Kim My Kim");
+      console.log("Updated exchange_rates shop name: Kim My Kim → Prime환전소(안트엉)");
     }
 
-    // Update history table as well
-    const historyResult = await pool.query(
-      "UPDATE shop_exchange_rate_history SET shop_name = 'Kim My Kim 환전소' WHERE shop_name = 'Kim Yen 환전소'"
+    // Update history table
+    await pool.query(
+      "UPDATE shop_exchange_rate_history SET shop_name = 'Prime환전소(안트엉)' WHERE shop_name IN ('Kim Yen 환전소', 'Kim My Kim 환전소')"
     );
-    if (historyResult.rowCount && historyResult.rowCount > 0) {
-      console.log(`Updated ${historyResult.rowCount} history records: Kim Yen → Kim My Kim`);
-    }
   } catch (error: any) {
     console.log("Exchange shop name migration skipped:", error.message);
+  }
+}
+
+async function migratePrimeExchangeBusiness(pool: pg.Pool) {
+  try {
+    await pool.query(`
+      INSERT INTO business_registrations (
+        id, user_id, name, category_id, subcategory_id, description,
+        main_image, gallery_images, services, phone, address, map_url,
+        latitude, longitude, business_hours, status, is_active,
+        is_featured, "order", business_origin, gps_location, is_premium, is_paid,
+        view_count, created_at, updated_at
+      ) VALUES (
+        'kim-my-kim-exchange',
+        'b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac',
+        'Prime환전소(안트엉)',
+        'exchange',
+        NULL,
+        '다낭 안트엉 외국인 거리에 위치한 환전소 입니다. 환전, 오토바이렌탈, 비자런 서비스등을 제공합니다. 환전율은 한시장과 거의 동일하거나 약간 좋을때가 있습니다.',
+        '/currency-images/prime-exchange.jpg',
+        ARRAY[]::text[],
+        ARRAY['환전', '오토바이렌탈', '비자런서비스'],
+        '0395276967',
+        '28 Le Lo, Ngũ Hanh Son, Da Nang',
+        'https://maps.app.goo.gl/Bd9HmwFcMbRoovft9',
+        16.053247,
+        108.24497,
+        '{"holiday": "", "weekday": "매일 08:00 ~ 19:00", "weekend": "매일 08:00 ~ 19:00", "breakTime": ""}'::jsonb,
+        'approved',
+        true,
+        false,
+        205,
+        'vietnamese',
+        '16.053248264526324, 108.24497335765989',
+        false,
+        false,
+        0,
+        NOW(),
+        NOW()
+      )
+      ON CONFLICT (id) DO UPDATE SET
+        name = EXCLUDED.name,
+        description = EXCLUDED.description,
+        main_image = EXCLUDED.main_image,
+        services = EXCLUDED.services,
+        phone = EXCLUDED.phone,
+        address = EXCLUDED.address,
+        map_url = EXCLUDED.map_url,
+        latitude = EXCLUDED.latitude,
+        longitude = EXCLUDED.longitude,
+        business_hours = EXCLUDED.business_hours,
+        status = EXCLUDED.status,
+        is_active = EXCLUDED.is_active,
+        updated_at = NOW()
+    `);
+    console.log("Prime 환전소 business upserted successfully");
+  } catch (error: any) {
+    console.error("Prime exchange migration error:", error.message);
   }
 }
 
