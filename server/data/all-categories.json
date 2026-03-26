@@ -1480,6 +1480,16 @@
     "business_origin": "vietnamese"
   },
   {
+    "id": "vn-restaurant-chao",
+    "name": "죽집",
+    "icon": null,
+    "parent_id": "vn-restaurant",
+    "level": 2,
+    "sort_order": 11,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
     "id": "vn-cafe-juice",
     "name": "쥬스샵",
     "icon": null,
