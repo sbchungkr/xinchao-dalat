@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Loader2, Volume2, Languages, User, Users } from "lucide-react";
+import { Loader2, Volume2, Languages, User, Users, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
@@ -29,6 +29,7 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
   });
   const [isTranslating, setIsTranslating] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [copied, setCopied] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioUrlRef = useRef<string | null>(null);
 
@@ -142,6 +143,17 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
     }
   };
 
+  const handleCopy = async () => {
+    if (!translatedText) return;
+    try {
+      await navigator.clipboard.writeText(translatedText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast({ title: "복사에 실패했습니다.", variant: "destructive" });
+    }
+  };
+
   const relationOptions = [
     { value: "elder", label: "연장자 (손윗사람)", description: "존경을 표하는 공손한 말투" },
     { value: "friend", label: "친구/동급", description: "편안하고 친근한 말투" },
@@ -227,6 +239,20 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
               <p className="text-lg font-medium flex-1" data-testid="text-translated">
                 {translatedText}
               </p>
+              <Button
+                data-testid="button-copy-translation"
+                variant="ghost"
+                size="icon"
+                onClick={handleCopy}
+                className="shrink-0 h-8 w-8"
+                title="복사"
+              >
+                {copied ? (
+                  <Check className="w-4 h-4 text-green-500" />
+                ) : (
+                  <Copy className="w-4 h-4" />
+                )}
+              </Button>
               <Button
                 data-testid="button-speak"
                 variant="ghost"
