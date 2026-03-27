@@ -886,26 +886,30 @@ async function migrateAllBusinesses(pool: pg.Pool) {
     }
     console.log(`Full business sync completed: ${upserted} businesses upserted`);
 
-    // ── Cleanup: 스냅샷에 없는 관리자 업소를 프로덕션에서도 삭제 ──
+    // ── Cleanup: 스냅샷에 없는 시더/관리자 업소를 프로덕션에서도 삭제 ──
     // all-businesses.json 이 개발DB 의 최종 권한(source of truth) 이므로,
-    // 스냅샷에 존재하지 않는 관리자(admin) 업소는 배포 시 자동 제거한다.
-    const ADMIN_ID = "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3";
+    // 스냅샷에 존재하지 않는 시더/관리자 업소는 배포 시 자동 제거한다.
+    // SEEDER_IDS: migration/seed 데이터로 등록된 업소의 user_id 목록
+    const SEEDER_IDS = [
+      "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3", // 메인 어드민
+      "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac", // 시더 계정
+    ];
     const snapshotIds = businesses.map((b: any) => b.id);
     if (snapshotIds.length > 0) {
       const deleted = await pool.query(
         `DELETE FROM business_registrations
-         WHERE user_id = $1
+         WHERE user_id = ANY($1::text[])
            AND id != ALL($2::text[])
          RETURNING id, name`,
-        [ADMIN_ID, snapshotIds]
+        [SEEDER_IDS, snapshotIds]
       );
       if (deleted.rowCount && deleted.rowCount > 0) {
         console.log(
-          `Cleanup: removed ${deleted.rowCount} stale admin businesses:`,
+          `Cleanup: removed ${deleted.rowCount} stale seeder businesses:`,
           deleted.rows.map((r: any) => r.name).join(", ")
         );
       } else {
-        console.log("Cleanup: no stale admin businesses to remove");
+        console.log("Cleanup: no stale seeder businesses to remove");
       }
     }
   } catch (error: any) {
