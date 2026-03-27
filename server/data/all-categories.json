@@ -330,16 +330,6 @@
     "business_origin": "vietnamese"
   },
   {
-    "id": "vn-souvenir-nuts",
-    "name": "견과류",
-    "icon": null,
-    "parent_id": "vn-souvenir",
-    "level": 2,
-    "sort_order": 0,
-    "is_active": true,
-    "business_origin": "vietnamese"
-  },
-  {
     "id": "vn-talkingbar-local",
     "name": "토킹바",
     "icon": null,
@@ -860,16 +850,6 @@
     "business_origin": "vietnamese"
   },
   {
-    "id": "vn-souvenir-coffee-tea",
-    "name": "커피/차",
-    "icon": null,
-    "parent_id": "vn-souvenir",
-    "level": 2,
-    "sort_order": 2,
-    "is_active": true,
-    "business_origin": "vietnamese"
-  },
-  {
     "id": "cafe",
     "name": "카페/디저트",
     "icon": "Coffee",
@@ -964,16 +944,6 @@
     "name": "쌀국수/면요리",
     "icon": null,
     "parent_id": "vn-restaurant",
-    "level": 2,
-    "sort_order": 3,
-    "is_active": true,
-    "business_origin": "vietnamese"
-  },
-  {
-    "id": "vn-souvenir-craft",
-    "name": "공예품",
-    "icon": null,
-    "parent_id": "vn-souvenir",
     "level": 2,
     "sort_order": 3,
     "is_active": true,
@@ -1090,16 +1060,6 @@
     "business_origin": "vietnamese"
   },
   {
-    "id": "vn-souvenir-clothing",
-    "name": "의류",
-    "icon": null,
-    "parent_id": "vn-souvenir",
-    "level": 2,
-    "sort_order": 4,
-    "is_active": true,
-    "business_origin": "vietnamese"
-  },
-  {
     "id": "cafe-brunch",
     "name": "브런치카페",
     "icon": null,
@@ -1184,16 +1144,6 @@
     "name": "베트남가정식",
     "icon": null,
     "parent_id": "vn-restaurant",
-    "level": 2,
-    "sort_order": 5,
-    "is_active": true,
-    "business_origin": "vietnamese"
-  },
-  {
-    "id": "vn-souvenir-etc",
-    "name": "기타",
-    "icon": null,
-    "parent_id": "vn-souvenir",
     "level": 2,
     "sort_order": 5,
     "is_active": true,
