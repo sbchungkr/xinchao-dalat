@@ -510,12 +510,6 @@
     "sort_order": 2
   },
   {
-    "id": "vn-talkingbar-lounge",
-    "name": "라운지",
-    "parent_id": "vn-talkingbar",
-    "sort_order": 2
-  },
-  {
     "id": "cafe",
     "name": "카페/디저트",
     "parent_id": null,

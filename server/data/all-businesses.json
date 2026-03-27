@@ -12889,130 +12889,36 @@
     "is_active": true
   },
   {
-    "id": "vn-9450c888-7b06-45d5-9283-0dc81653d181",
-    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-    "name": "다낭 토킹바",
+    "id": "vn-talkingbar-quality-lounge",
+    "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
+    "name": "퀄리티 라운지 (Quality Lounge)",
     "category_id": "vn-talkingbar",
-    "subcategory_id": null,
-    "description": "한국인이 운영하는 토킹바입니다. 편안한 분위기에서 대화를 나누며 술을 즐길 수 있습니다. 한국어로 소통 가능하며 다양한 주류를 제공합니다.",
-    "main_image": "/objects/uploads/c4a1434e-a68b-43d4-8f6e-fb6ffd6f6a14.jpg",
+    "subcategory_id": "local",
+    "description": "베트남 유튜버 돈광부가 운영하는 토킹바",
+    "main_image": "/talkingbar-images/quality-lounge.jpg",
     "gallery_images": [],
-    "services": [
-      "한국인 운영",
-      "한국어 가능",
-      "토킹 서비스",
-      "다양한 주류"
-    ],
-    "phone": "+84-905-800-8006",
-    "kakao_url": "https://pf.kakao.com/danangtalkingbar",
-    "website": null,
-    "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
-    "map_url": "https://maps.app.goo.gl/danangtalkingbar",
-    "latitude": 16.0501,
-    "longitude": 108.2467,
-    "business_hours": {
-      "holiday": "",
-      "weekday": "19:00 - 03:00",
-      "weekend": "",
-      "breakTime": ""
-    },
-    "menu_title": "주류 가격",
-    "menu_items": [
-      {
-        "name": "맥주 (타이거)",
-        "price": "50,000 VND"
-      },
-      {
-        "name": "소주 (참이슬)",
-        "price": "100,000 VND"
-      },
-      {
-        "name": "양주 (조니워커)",
-        "price": "1,500,000 VND"
-      },
-      {
-        "name": "과일 안주",
-        "price": "200,000 VND"
-      }
-    ],
-    "alerts": [
-      {
-        "id": "alert-51-1",
-        "type": "notice",
-        "title": "성인 전용 업소",
-        "message": "신분증 지참 필수 (만 18세 이상)",
-        "isActive": true
-      }
-    ],
-    "is_featured": false,
-    "order": 51,
-    "business_origin": "vietnamese",
-    "gps_location": null,
-    "is_premium": false,
-    "is_paid": false,
-    "status": "approved",
-    "is_active": true
-  },
-  {
-    "id": "vn-b1b58b99-6cf0-4e03-9989-4f0d20029dc8",
-    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-    "name": "VIP 라운지",
-    "category_id": "vn-talkingbar",
-    "subcategory_id": "lounge",
-    "description": "프라이빗한 공간에서 편안하게 술을 즐길 수 있는 VIP 라운지입니다. 룸 예약이 가능하며, 프리미엄 주류와 함께 특별한 시간을 보내실 수 있습니다.",
-    "main_image": "/objects/uploads/e70b22e5-ecb5-41f0-9dd2-c8c2cf939d99.jpg",
-    "gallery_images": [],
-    "services": [
-      "프라이빗 룸",
-      "VIP 서비스",
-      "프리미엄 주류",
-      "예약 필수"
-    ],
-    "phone": "+84-905-800-8007",
+    "services": [],
+    "phone": "",
     "kakao_url": null,
     "website": null,
-    "address": "Ngũ Hành Sơn, Đà Nẵng",
-    "map_url": "https://maps.app.goo.gl/viplounge",
-    "latitude": 16.0512,
-    "longitude": 108.2456,
+    "address": "247 D. Đình Nghé, An Hải, Sơn Trà, Đà Nẵng",
+    "map_url": "https://maps.app.goo.gl/dakCsnsw9X7sRu7v7",
+    "latitude": 16.06963,
+    "longitude": 108.23001,
     "business_hours": {
       "holiday": "",
-      "weekday": "20:00 - 04:00",
+      "weekday": "매일 PM 20:00~AM 3:00",
       "weekend": "",
-      "breakTime": ""
+      "breakTime": "",
+      "emergencyClosure": ""
     },
-    "menu_title": "주류 가격",
-    "menu_items": [
-      {
-        "name": "룸 예약 (기본)",
-        "price": "500,000 VND"
-      },
-      {
-        "name": "양주 세트 (조니워커)",
-        "price": "2,000,000 VND"
-      },
-      {
-        "name": "샴페인 (모엣)",
-        "price": "3,500,000 VND"
-      },
-      {
-        "name": "안주 플레이트",
-        "price": "300,000 VND"
-      }
-    ],
-    "alerts": [
-      {
-        "id": "alert-52-1",
-        "type": "notice",
-        "title": "사전 예약 필수",
-        "message": "당일 예약은 어려울 수 있습니다",
-        "isActive": true
-      }
-    ],
+    "menu_title": "메뉴",
+    "menu_items": [],
+    "alerts": [],
     "is_featured": false,
-    "order": 52,
+    "order": 0,
     "business_origin": "vietnamese",
-    "gps_location": null,
+    "gps_location": "16.069629786704326, 108.2300126627003",
     "is_premium": false,
     "is_paid": false,
     "status": "approved",
