@@ -745,6 +745,11 @@ async function migrateAllCategories(pool: pg.Pool) {
     const categories: any[] = JSON.parse(readFileSync(dataPath, "utf-8"));
     let upserted = 0;
     for (const cat of categories) {
+      // business_origin: JSON에 있으면 사용, 없으면 ID 접두어로 판단 (vn-* → vietnamese)
+      const businessOrigin =
+        cat.business_origin ||
+        (cat.id.startsWith("vn-") ? "vietnamese" : "korean");
+
       await pool.query(
         `INSERT INTO categories (id, name, icon, parent_id, level, sort_order, is_active, business_origin, created_at, updated_at)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW(), NOW())
@@ -765,7 +770,7 @@ async function migrateAllCategories(pool: pg.Pool) {
           cat.level ?? 1,
           cat.sort_order ?? 0,
           cat.is_active !== false,
-          cat.business_origin || "korean",
+          businessOrigin,
         ]
       );
       upserted++;
