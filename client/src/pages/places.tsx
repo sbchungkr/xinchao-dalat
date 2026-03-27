@@ -924,7 +924,12 @@ const PlaceDetailView = memo(function PlaceDetailView({
                   
                   <div className="flex items-center gap-3 py-2">
                     <Clock className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
-                    <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.hours || "영업시간 정보 없음"}</span>
+                    <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                      {place.hours ||
+                        (place.businessHours?.weekday
+                          ? (place.businessHours.weekday.trim().startsWith('매일') ? '' : '평일: ') + place.businessHours.weekday
+                          : "영업시간 정보 없음")}
+                    </span>
                   </div>
                   
                   <div className="flex items-center gap-3 py-2">
