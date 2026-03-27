@@ -270,18 +270,8 @@
     "business_origin": "vietnamese"
   },
   {
-    "id": "vn-motorbike-electric",
-    "name": "전기오토바이 전문렌탈",
-    "icon": null,
-    "parent_id": "vn-motorbike",
-    "level": 2,
-    "sort_order": 0,
-    "is_active": true,
-    "business_origin": "vietnamese"
-  },
-  {
-    "id": "vn-motorbike-local",
-    "name": "오토바이 렌탈샵",
+    "id": "vn-motorbike-gas",
+    "name": "오토바이",
     "icon": null,
     "parent_id": "vn-motorbike",
     "level": 2,
@@ -564,6 +554,16 @@
     "name": "대학교 어학원",
     "icon": null,
     "parent_id": "vn-language",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-motorbike-electric",
+    "name": "전기오토바이",
+    "icon": null,
+    "parent_id": "vn-motorbike",
     "level": 2,
     "sort_order": 1,
     "is_active": true,
