@@ -1708,5 +1708,15 @@
     "sort_order": 19,
     "is_active": true,
     "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-cafe-convent",
+    "name": "수녀원 카페",
+    "icon": null,
+    "parent_id": "vn-cafe",
+    "level": 2,
+    "sort_order": 20,
+    "is_active": true,
+    "business_origin": "vietnamese"
   }
 ]
