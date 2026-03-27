@@ -1481,7 +1481,7 @@
   },
   {
     "id": "vn-souvenir",
-    "name": "기념품샵",
+    "name": "크록스/운동화",
     "icon": "Gift",
     "parent_id": null,
     "level": 1,
@@ -1540,6 +1540,16 @@
     "business_origin": "vietnamese"
   },
   {
+    "id": "vn-souvenir-outdoor",
+    "name": "아웃도어용품",
+    "icon": null,
+    "parent_id": "vn-souvenir",
+    "level": 2,
+    "sort_order": 10,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
     "id": "bar",
     "name": "주점",
     "icon": "Wine",
@@ -1580,6 +1590,16 @@
     "business_origin": "vietnamese"
   },
   {
+    "id": "vn-souvenir-shoes",
+    "name": "신발",
+    "icon": null,
+    "parent_id": "vn-souvenir",
+    "level": 2,
+    "sort_order": 11,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
     "id": "talkingbar",
     "name": "토킹바",
     "icon": "MessageCircle",
@@ -1594,6 +1614,16 @@
     "name": "쥬스샵",
     "icon": null,
     "parent_id": "vn-cafe",
+    "level": 2,
+    "sort_order": 12,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-souvenir-crocs",
+    "name": "크록스",
+    "icon": null,
+    "parent_id": "vn-souvenir",
     "level": 2,
     "sort_order": 12,
     "is_active": true,
