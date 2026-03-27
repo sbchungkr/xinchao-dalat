@@ -54,8 +54,11 @@ function parseTime(timeStr: string): number | null {
     const isPM = enAmpmMatch[1].toUpperCase() === 'PM';
     let hours = parseInt(enAmpmMatch[2], 10);
     const minutes = parseInt(enAmpmMatch[3], 10);
-    if (isPM && hours !== 12) hours += 12;
-    if (!isPM && hours === 12) hours = 0;
+    // Only convert if hours <= 12 (12-hour format). If hours > 12, already 24-hour format (e.g. "PM 20:00")
+    if (hours <= 12) {
+      if (isPM && hours !== 12) hours += 12;
+      if (!isPM && hours === 12) hours = 0;
+    }
     if (hours < 0 || hours > 24 || minutes < 0 || minutes > 59) return null;
     return hours * 60 + minutes;
   }
