@@ -1460,6 +1460,16 @@
     "business_origin": "vietnamese"
   },
   {
+    "id": "vn-massage-men",
+    "name": "남성전문 마사지샵",
+    "icon": "👨",
+    "parent_id": "vn-massage",
+    "level": 2,
+    "sort_order": 10,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
     "id": "vn-restaurant-comtam",
     "name": "껌땀",
     "icon": null,
