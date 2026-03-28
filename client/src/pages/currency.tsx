@@ -509,10 +509,10 @@ export default function Currency() {
               {liveRates.map((rate) => (
                 <div 
                   key={rate.id} 
-                  className="bg-white dark:bg-[#1A1A1A] rounded-xl p-4 shadow-sm min-h-[130px] flex flex-col justify-between"
+                  className="bg-white dark:bg-[#1A1A1A] rounded-xl pt-3 pb-3 pl-2 pr-3 shadow-sm min-h-[130px] flex flex-col justify-between"
                   data-testid={`live-rate-${rate.id}`}
                 >
-                  <div className="flex items-center gap-1.5 mb-2">
+                  <div className="flex items-center gap-1 mb-2">
                     <div 
                       className="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0"
                       style={{ backgroundColor: `${primaryColor}20` }}
@@ -558,7 +558,7 @@ export default function Currency() {
             <div className="flex items-center gap-1.5">
               <AlertCircle className="w-3.5 h-3.5 text-[#999]" />
               <span className="text-sm text-[#999999] tracking-tight">
-                환전율은 매일 업데이트 됩니다.
+                환전율은 매일 수차례 업데이트 됩니다.
               </span>
             </div>
             <button
