@@ -893,6 +893,7 @@ async function migrateAllBusinesses(pool: pg.Pool) {
     const SEEDER_IDS = [
       "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3", // 메인 어드민
       "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac", // 시더 계정
+      "3e07f9d1-5d31-462f-8555-36a50d22fb78", // 구 어드민 계정
     ];
     const snapshotIds = businesses.map((b: any) => b.id);
     if (snapshotIds.length > 0) {
