@@ -980,16 +980,6 @@
     "business_origin": "korean"
   },
   {
-    "id": "massage-nail",
-    "name": "네일/풋마사지샵",
-    "icon": null,
-    "parent_id": "massage",
-    "level": 2,
-    "sort_order": 4,
-    "is_active": true,
-    "business_origin": "korean"
-  },
-  {
     "id": "restaurant-chinese",
     "name": "중식",
     "icon": null,
@@ -1085,16 +1075,6 @@
     "icon": "ShoppingCart",
     "parent_id": null,
     "level": 1,
-    "sort_order": 5,
-    "is_active": true,
-    "business_origin": "korean"
-  },
-  {
-    "id": "massage-face",
-    "name": "페이스관리 전문샵",
-    "icon": null,
-    "parent_id": "massage",
-    "level": 2,
     "sort_order": 5,
     "is_active": true,
     "business_origin": "korean"
