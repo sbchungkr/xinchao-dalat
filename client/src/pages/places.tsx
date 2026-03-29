@@ -88,6 +88,11 @@ const CATEGORY_ID_KO: Record<string, string> = {
   "vn-cafe": "카페",
   "vn-hotel": "호텔",
   "vn-exchange": "환전소",
+  "vn-guide": "통역/가이드",
+  "vn-guide-interpreter": "통역",
+  "vn-guide-guide": "가이드",
+  "interpreter": "통역",
+  "guide": "가이드",
 };
 
 // 썸네일 URL 생성 헬퍼 함수
@@ -1145,6 +1150,7 @@ const SAMPLE_IMAGES_VN: Record<string, string> = {
   "vn-exchange": "/category-images/exchange.webp",
   "vn-club": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
   "vn-language": "/category-images/language.jpg",
+  "vn-guide": "/category-images/guide.jpg",
 };
 
 // 카테고리 기반 fallback 이미지 가져오기 헬퍼 함수

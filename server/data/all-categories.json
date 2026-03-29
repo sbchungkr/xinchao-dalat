@@ -530,6 +530,16 @@
     "business_origin": "vietnamese"
   },
   {
+    "id": "vn-guide-interpreter",
+    "name": "통역",
+    "icon": "💬",
+    "parent_id": "vn-guide",
+    "level": 2,
+    "sort_order": 1,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
     "id": "vn-karaoke-karaoke",
     "name": "가라오케",
     "icon": null,
@@ -784,6 +794,16 @@
     "name": "용다리 인근",
     "icon": null,
     "parent_id": "vn-exchange",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-guide-guide",
+    "name": "가이드",
+    "icon": "🧭",
+    "parent_id": "vn-guide",
     "level": 2,
     "sort_order": 2,
     "is_active": true,
@@ -1705,6 +1725,16 @@
     "icon": null,
     "parent_id": "vn-cafe",
     "level": 2,
+    "sort_order": 20,
+    "is_active": true,
+    "business_origin": "vietnamese"
+  },
+  {
+    "id": "vn-guide",
+    "name": "통역/가이드",
+    "icon": "🗺️",
+    "parent_id": null,
+    "level": 1,
     "sort_order": 20,
     "is_active": true,
     "business_origin": "vietnamese"
