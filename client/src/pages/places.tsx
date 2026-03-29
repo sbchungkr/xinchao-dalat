@@ -1007,15 +1007,18 @@ const PlaceDetailView = memo(function PlaceDetailView({
                   </button>
                 )}
                 {(!place.mapUrl && place.kakaoUrl) ? (
-                  <button
-                    onClick={() => window.open(place.kakaoUrl, '_blank', 'noopener,noreferrer')}
-                    className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 text-white"
+                  <a
+                    href={place.kakaoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 no-underline"
                     style={{ backgroundColor: '#FEE500', color: '#3A1D1D' }}
                     data-testid="button-kakao-open"
+                    onClick={() => trackPlaceInteraction("kakao_click")}
                   >
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z"/></svg>
                     카카오톡 문의
-                  </button>
+                  </a>
                 ) : (
                   <button
                     onClick={place.mapUrl ? () => openGoogleMaps(place.mapUrl) : undefined}
