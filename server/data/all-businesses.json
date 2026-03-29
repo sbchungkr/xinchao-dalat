@@ -6301,10 +6301,10 @@
     "latitude": 16.070276,
     "longitude": 108.2351,
     "business_hours": {
-      "holiday": "",
-      "weekday": "매일 AM 10:30~PM 10:00",
+      "holiday": "매주 화요일",
+      "weekday": "매일 11:00~22:00",
       "weekend": "",
-      "breakTime": ""
+      "breakTime": "15:00~17:00"
     },
     "alerts": [
       {
@@ -6322,7 +6322,7 @@
     "order": 0,
     "view_count": 1,
     "created_at": "2026-01-15T14:13:29.194Z",
-    "updated_at": "2026-03-29T15:10:27.522Z",
+    "updated_at": "2026-03-29T16:01:18.701Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -6421,7 +6421,10 @@
     "latitude": 16.0689,
     "longitude": 108.2198,
     "business_hours": {
-      "weekday": "10:00 - 21:00"
+      "holiday": "",
+      "weekday": "매일 10:30~22:00",
+      "weekend": "",
+      "breakTime": "15:00~17:00"
     },
     "alerts": [],
     "status": "approved",
@@ -6431,7 +6434,7 @@
     "order": 0,
     "view_count": 1,
     "created_at": "2026-01-15T14:13:29.194Z",
-    "updated_at": "2026-03-29T12:07:49.140Z",
+    "updated_at": "2026-03-29T16:01:18.720Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -6474,7 +6477,10 @@
     "latitude": 16.0523,
     "longitude": 108.2445,
     "business_hours": {
-      "weekday": "11:00 - 21:00"
+      "holiday": "매주 토요일",
+      "weekday": "매일 10:30~20:20",
+      "weekend": "",
+      "breakTime": "15:30~17:00"
     },
     "alerts": [],
     "status": "approved",
@@ -6484,7 +6490,7 @@
     "order": 0,
     "view_count": 4,
     "created_at": "2026-01-15T14:13:29.194Z",
-    "updated_at": "2026-03-29T12:07:49.266Z",
+    "updated_at": "2026-03-29T16:01:18.716Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -7180,9 +7186,9 @@
     "longitude": 108.24344,
     "business_hours": {
       "holiday": "",
-      "weekday": "매일 AM 10:00~PM 3:00 / PM 4:00~10:00",
+      "weekday": "매일 10:00~22:00",
       "weekend": "",
-      "breakTime": ""
+      "breakTime": "15:00~16:00"
     },
     "alerts": [],
     "status": "approved",
@@ -7192,7 +7198,7 @@
     "order": 0,
     "view_count": 0,
     "created_at": "2026-03-29T13:59:37.741Z",
-    "updated_at": "2026-03-29T15:12:24.014Z",
+    "updated_at": "2026-03-29T16:01:18.727Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -7352,9 +7358,9 @@
     "longitude": 108.23838,
     "business_hours": {
       "holiday": "",
-      "weekday": "매일 AM 8:00~PM 2:30 / PM 4:30~AM 12:00",
+      "weekday": "매일 08:00~24:00",
       "weekend": "",
-      "breakTime": ""
+      "breakTime": "14:30~16:30"
     },
     "alerts": [],
     "status": "approved",
@@ -7364,7 +7370,7 @@
     "order": 0,
     "view_count": 0,
     "created_at": "2026-03-29T14:04:35.510Z",
-    "updated_at": "2026-03-29T15:12:24.122Z",
+    "updated_at": "2026-03-29T16:01:18.740Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -7481,9 +7487,9 @@
     "longitude": 108.23676,
     "business_hours": {
       "holiday": "",
-      "weekday": "매일 AM 11:00~PM 2:00 / PM 4:30~11:00",
+      "weekday": "매일 11:00~23:00",
       "weekend": "",
-      "breakTime": ""
+      "breakTime": "14:00~16:30"
     },
     "alerts": [],
     "status": "approved",
@@ -7493,7 +7499,7 @@
     "order": 0,
     "view_count": 0,
     "created_at": "2026-03-29T15:03:41.207Z",
-    "updated_at": "2026-03-29T15:10:27.492Z",
+    "updated_at": "2026-03-29T16:01:18.751Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -7653,9 +7659,9 @@
     "longitude": 108.237175,
     "business_hours": {
       "holiday": "",
-      "weekday": "매일 AM 10:50~PM 2:30 / PM 4:00~8:30",
+      "weekday": "매일 10:50~20:30",
       "weekend": "",
-      "breakTime": ""
+      "breakTime": "14:30~16:00"
     },
     "alerts": [],
     "status": "approved",
@@ -7665,7 +7671,7 @@
     "order": 0,
     "view_count": 0,
     "created_at": "2026-03-29T13:59:37.902Z",
-    "updated_at": "2026-03-29T15:12:24.090Z",
+    "updated_at": "2026-03-29T16:01:18.730Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -8470,9 +8476,9 @@
     "longitude": 108.23379,
     "business_hours": {
       "holiday": "",
-      "weekday": "매일 AM 10:30~PM 3:00 / PM 5:00~AM 1:00",
+      "weekday": "매일 10:30~01:00",
       "weekend": "",
-      "breakTime": ""
+      "breakTime": "15:00~17:00"
     },
     "alerts": [],
     "status": "approved",
@@ -8482,7 +8488,7 @@
     "order": 0,
     "view_count": 0,
     "created_at": "2026-03-29T13:59:38.106Z",
-    "updated_at": "2026-03-29T15:12:24.110Z",
+    "updated_at": "2026-03-29T16:01:18.737Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -8814,9 +8820,9 @@
     "longitude": null,
     "business_hours": {
       "holiday": "",
-      "weekday": "11:00-22:00",
+      "weekday": "매일 11:00~23:00",
       "weekend": "",
-      "breakTime": ""
+      "breakTime": "14:00~17:00"
     },
     "alerts": [],
     "status": "approved",
@@ -8826,7 +8832,7 @@
     "order": 0,
     "view_count": 0,
     "created_at": "2026-03-29T15:03:41.254Z",
-    "updated_at": "2026-03-29T15:03:41.254Z",
+    "updated_at": "2026-03-29T16:01:18.743Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -8857,9 +8863,9 @@
     "longitude": 108.242195,
     "business_hours": {
       "holiday": "",
-      "weekday": "매일 AM 10:30~PM 2:00 / PM 4:00~10:00",
+      "weekday": "매일 10:30~22:00",
       "weekend": "",
-      "breakTime": ""
+      "breakTime": "14:00~16:00"
     },
     "alerts": [],
     "status": "approved",
@@ -8869,7 +8875,7 @@
     "order": 0,
     "view_count": 0,
     "created_at": "2026-03-29T12:08:31.879Z",
-    "updated_at": "2026-03-29T15:10:27.544Z",
+    "updated_at": "2026-03-29T16:01:18.723Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -8943,9 +8949,9 @@
     "longitude": 108.23337,
     "business_hours": {
       "holiday": "",
-      "weekday": "매일 AM 11:00~PM 2:00 / PM 5:00~10:00",
+      "weekday": "매일 11:00~22:00",
       "weekend": "",
-      "breakTime": ""
+      "breakTime": "14:00~17:00"
     },
     "alerts": [],
     "status": "approved",
@@ -8955,7 +8961,7 @@
     "order": 0,
     "view_count": 0,
     "created_at": "2026-03-29T15:03:41.222Z",
-    "updated_at": "2026-03-29T15:10:27.482Z",
+    "updated_at": "2026-03-29T16:01:18.746Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -9115,9 +9121,9 @@
     "longitude": 108.235725,
     "business_hours": {
       "holiday": "",
-      "weekday": "매일 AM 10:30~PM 2:30 / PM 4:30~8:30",
+      "weekday": "매일 10:30~20:30",
       "weekend": "",
-      "breakTime": ""
+      "breakTime": "14:30~16:30"
     },
     "alerts": [],
     "status": "approved",
@@ -9127,7 +9133,7 @@
     "order": 0,
     "view_count": 0,
     "created_at": "2026-03-29T13:59:37.909Z",
-    "updated_at": "2026-03-29T15:12:24.095Z",
+    "updated_at": "2026-03-29T16:01:18.733Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,

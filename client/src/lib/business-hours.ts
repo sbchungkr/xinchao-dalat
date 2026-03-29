@@ -336,8 +336,26 @@ export function getBusinessStatus(
       return result;
     }
   }
+
+  // 2. Check holiday (second priority — show regardless of current time)
+  if (parsed.holidayText && isTodayHoliday(parsed.holidayText, now)) {
+    const ht = parsed.holidayText.trim();
+    let formattedHoliday = '';
+    if (ht.includes('휴무')) {
+      formattedHoliday = ht;
+    } else {
+      const lastChar = ht.slice(-1);
+      const hasJongseong = lastChar >= '가' && lastChar <= '힣' && ((lastChar.charCodeAt(0) - 0xAC00) % 28) !== 0;
+      const particle = hasJongseong ? '은' : '는';
+      formattedHoliday = `${ht}${particle} 휴무입니다`;
+    }
+    result.status = 'closed';
+    result.message = formattedHoliday;
+    result.nextTransitionAt = null;
+    return result;
+  }
   
-  // 2. Get operating hours for today
+  // 3. Get operating hours for today
   let todayHours: ParsedTimeRange | null = null;
   let hoursText = '';
   
@@ -356,27 +374,11 @@ export function getBusinessStatus(
     }
   }
   
-  // 3. Check if within operating hours
+  // 4. Check if within operating hours
   if (!todayHours || !isWithinRange(currentMinutes, todayHours)) {
     result.status = 'closed';
     // Format: "영업 종료\n(영업시간 : 평일 hh:mm-hh:mm)"
     result.message = hoursText ? `영업 종료\n(영업시간 : ${hoursText})` : '영업시간 정보 없음';
-    
-    // Add holiday info only if today matches the holiday
-    if (parsed.holidayText && isTodayHoliday(parsed.holidayText, now)) {
-      const holidayText = parsed.holidayText.trim();
-      let formattedHoliday = '';
-      if (holidayText.includes('휴무')) {
-        formattedHoliday = holidayText;
-      } else {
-        const lastChar = holidayText.slice(-1);
-        const hasJongseong = lastChar >= '가' && lastChar <= '힣' && ((lastChar.charCodeAt(0) - 0xAC00) % 28) !== 0;
-        const particle = hasJongseong ? '은' : '는';
-        formattedHoliday = `${holidayText}${particle} 휴무입니다`;
-      }
-      result.message = `${result.message}\n${formattedHoliday}`;
-    }
-    
     result.nextTransitionAt = getNextTransition(now, currentMinutes, parsed, dayOfWeek);
     return result;
   }
