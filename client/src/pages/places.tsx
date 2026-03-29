@@ -937,14 +937,12 @@ const PlaceDetailView = memo(function PlaceDetailView({
                     </span>
                   </div>
                   
-                  <div className="flex items-center gap-3 py-2">
-                    <Phone className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
-                    {place.phone ? (
+                  {place.phone && (
+                    <div className="flex items-center gap-3 py-2">
+                      <Phone className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                       <a href={`tel:${place.phone}`} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.phone}</a>
-                    ) : (
-                      <span className="text-sm text-[#999999]">전화번호 정보 없음</span>
-                    )}
-                  </div>
+                    </div>
+                  )}
                   
                   {place.website && (
                     <div className="flex items-center gap-3 py-2">
@@ -1008,17 +1006,29 @@ const PlaceDetailView = memo(function PlaceDetailView({
                     예약문의
                   </button>
                 )}
-                <button
-                  onClick={place.mapUrl ? () => openGoogleMaps(place.mapUrl) : undefined}
-                  className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 border ${
-                    place.mapUrl ? 'bg-white dark:bg-[#2A2C2E] text-[#1A1A1A] dark:text-[#ECEDEE] border-[#E0E0E0] dark:border-[#444]' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] border-transparent cursor-not-allowed'
-                  }`}
-                  disabled={!place.mapUrl}
-                  data-testid="button-detail-map"
-                >
-                  <MapPin className="w-4 h-4" />
-                  위치보기
-                </button>
+                {(!place.mapUrl && place.kakaoUrl) ? (
+                  <button
+                    onClick={() => window.open(place.kakaoUrl, '_blank', 'noopener,noreferrer')}
+                    className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 text-white"
+                    style={{ backgroundColor: '#FEE500', color: '#3A1D1D' }}
+                    data-testid="button-kakao-open"
+                  >
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z"/></svg>
+                    카카오톡 문의
+                  </button>
+                ) : (
+                  <button
+                    onClick={place.mapUrl ? () => openGoogleMaps(place.mapUrl) : undefined}
+                    className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 border ${
+                      place.mapUrl ? 'bg-white dark:bg-[#2A2C2E] text-[#1A1A1A] dark:text-[#ECEDEE] border-[#E0E0E0] dark:border-[#444]' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] border-transparent cursor-not-allowed'
+                    }`}
+                    disabled={!place.mapUrl}
+                    data-testid="button-detail-map"
+                  >
+                    <MapPin className="w-4 h-4" />
+                    위치보기
+                  </button>
+                )}
                 
                 <button
                   onClick={(place.latitude && place.longitude) || place.address ? openGrabApp : undefined}
