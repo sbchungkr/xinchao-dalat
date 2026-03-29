@@ -9526,12 +9526,18 @@
     "category_id": "vn-guide",
     "subcategory_id": "interpreter",
     "description": "다낭 현지 한국어 통역 및 관광 가이드 서비스를 제공합니다. 다낭, 호이안, 후에 등 베트남 중부 지역 전문 가이드입니다.",
-    "main_image": "/category-images/guide.jpg",
+    "main_image": "/guide-images/giahy-interpreter.jpg",
     "gallery_images": [],
-    "services": null,
+    "services": [
+      "일반통역",
+      "비즈니스통역",
+      "전화통역",
+      "긴급상황통역",
+      "관광가이드"
+    ],
     "phone": null,
-    "kakao_url": null,
-    "website": null,
+    "kakao_url": "https://open.kakao.com/o/sGPo7E6",
+    "website": "https://www.youtube.com/@dncolorgirls",
     "address": "다낭, 베트남",
     "map_url": null,
     "latitude": 16.0748,
@@ -9542,8 +9548,24 @@
       "weekend": "",
       "breakTime": ""
     },
-    "menu_title": null,
-    "menu_items": [],
+    "menu_title": "서비스 가격",
+    "menu_items": [
+      {
+        "name": "비즈니스 통역",
+        "price": "200달러/8시간",
+        "description": "비즈니스 미팅, 계약, 협상 통역"
+      },
+      {
+        "name": "일반 통역",
+        "price": "150달러/8시간",
+        "description": "일반 대화, 쇼핑, 병원 통역"
+      },
+      {
+        "name": "관광 가이드",
+        "price": "100달러/일",
+        "description": "다낭, 호이안, 후에 관광 가이드"
+      }
+    ],
     "alerts": [],
     "is_featured": false,
     "order": 0,
