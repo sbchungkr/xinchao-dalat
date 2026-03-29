@@ -102,6 +102,8 @@ const CATEGORY_ID_KO: Record<string, string> = {
   "vietnamese": "베트남식",
   "bbq": "고깃집/BBQ",
   "chicken": "치킨",
+  "nightfood": "야식",
+  "banchan": "반찬/김치",
 };
 
 // 썸네일 URL 생성 헬퍼 함수
