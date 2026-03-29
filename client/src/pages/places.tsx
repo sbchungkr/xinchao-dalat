@@ -93,6 +93,13 @@ const CATEGORY_ID_KO: Record<string, string> = {
   "vn-guide-guide": "가이드",
   "interpreter": "통역",
   "guide": "가이드",
+  "korean": "한식",
+  "chinese": "중식",
+  "japanese": "일식",
+  "western": "양식",
+  "snack": "분식",
+  "buffet": "뷔페",
+  "vietnamese": "베트남식",
 };
 
 // 썸네일 URL 생성 헬퍼 함수
