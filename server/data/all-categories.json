@@ -1512,18 +1512,6 @@
     "business_origin": "korean"
   },
   {
-    "id": "restaurant-western",
-    "name": "양식",
-    "icon": null,
-    "parent_id": "restaurant",
-    "level": 2,
-    "sort_order": 5,
-    "is_active": true,
-    "created_at": "2026-01-16T04:42:34.517Z",
-    "updated_at": "2026-03-25T11:29:24.003Z",
-    "business_origin": "korean"
-  },
-  {
     "id": "souvenir-etc",
     "name": "기타",
     "icon": null,
@@ -1617,18 +1605,6 @@
     "is_active": true,
     "created_at": "2026-01-16T04:42:34.517Z",
     "updated_at": "2026-03-25T11:29:24.025Z",
-    "business_origin": "korean"
-  },
-  {
-    "id": "restaurant-buffet",
-    "name": "뷔페",
-    "icon": null,
-    "parent_id": "restaurant",
-    "level": 2,
-    "sort_order": 7,
-    "is_active": true,
-    "created_at": "2026-01-16T04:42:34.517Z",
-    "updated_at": "2026-03-25T11:29:24.028Z",
     "business_origin": "korean"
   },
   {
