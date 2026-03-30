@@ -7,8 +7,8 @@
     "level": 1,
     "sort_order": 11,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.546189",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.546Z",
     "business_origin": "korean"
   },
   {
@@ -19,8 +19,8 @@
     "level": 2,
     "sort_order": 4,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.975459",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.975Z",
     "business_origin": "korean"
   },
   {
@@ -31,8 +31,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.823",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.823Z",
     "business_origin": "korean"
   },
   {
@@ -43,8 +43,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.897222",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.897Z",
     "business_origin": "korean"
   },
   {
@@ -55,8 +55,8 @@
     "level": 1,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-26 00:34:06.12483",
-    "updated_at": "2026-03-25 11:29:23.48156",
+    "created_at": "2026-01-26T00:34:06.124Z",
+    "updated_at": "2026-03-25T11:29:23.481Z",
     "business_origin": "korean"
   },
   {
@@ -67,8 +67,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-26 00:34:06.12483",
-    "updated_at": "2026-03-25 11:29:23.595496",
+    "created_at": "2026-01-26T00:34:06.124Z",
+    "updated_at": "2026-03-25T11:29:23.595Z",
     "business_origin": "korean"
   },
   {
@@ -79,8 +79,8 @@
     "level": 1,
     "sort_order": 3,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.489247",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.489Z",
     "business_origin": "korean"
   },
   {
@@ -91,8 +91,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-25 11:29:23.826022",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-25T11:29:23.826Z",
     "business_origin": "korean"
   },
   {
@@ -103,8 +103,8 @@
     "level": 2,
     "sort_order": 3,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-25 11:29:23.956492",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-25T11:29:23.956Z",
     "business_origin": "korean"
   },
   {
@@ -115,8 +115,8 @@
     "level": 2,
     "sort_order": 5,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-25 11:29:23.997263",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-25T11:29:23.997Z",
     "business_origin": "korean"
   },
   {
@@ -127,8 +127,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-25 11:29:23.900303",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-25T11:29:23.900Z",
     "business_origin": "korean"
   },
   {
@@ -139,8 +139,8 @@
     "level": 2,
     "sort_order": 7,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-25 11:29:24.02563",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-25T11:29:24.025Z",
     "business_origin": "korean"
   },
   {
@@ -151,8 +151,8 @@
     "level": 2,
     "sort_order": 6,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-25 11:29:24.012611",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-25T11:29:24.012Z",
     "business_origin": "korean"
   },
   {
@@ -163,8 +163,8 @@
     "level": 2,
     "sort_order": 4,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-25 11:29:23.977953",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-25T11:29:23.977Z",
     "business_origin": "korean"
   },
   {
@@ -175,8 +175,8 @@
     "level": 1,
     "sort_order": 17,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.5842",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.584Z",
     "business_origin": "korean"
   },
   {
@@ -187,8 +187,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.903054",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.903Z",
     "business_origin": "korean"
   },
   {
@@ -199,8 +199,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.82918",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.829Z",
     "business_origin": "korean"
   },
   {
@@ -211,8 +211,8 @@
     "level": 1,
     "sort_order": 8,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.52707",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.527Z",
     "business_origin": "korean"
   },
   {
@@ -223,8 +223,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.83188",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.831Z",
     "business_origin": "korean"
   },
   {
@@ -235,8 +235,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.905754",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.905Z",
     "business_origin": "korean"
   },
   {
@@ -247,8 +247,8 @@
     "level": 1,
     "sort_order": 7,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.521103",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.521Z",
     "business_origin": "korean"
   },
   {
@@ -259,8 +259,8 @@
     "level": 2,
     "sort_order": 3,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.95893",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.958Z",
     "business_origin": "korean"
   },
   {
@@ -271,8 +271,8 @@
     "level": 1,
     "sort_order": 10,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.543101",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.543Z",
     "business_origin": "korean"
   },
   {
@@ -283,8 +283,8 @@
     "level": 1,
     "sort_order": 13,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.560076",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.560Z",
     "business_origin": "korean"
   },
   {
@@ -295,8 +295,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.834056",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.834Z",
     "business_origin": "korean"
   },
   {
@@ -307,8 +307,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.908466",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.908Z",
     "business_origin": "korean"
   },
   {
@@ -319,8 +319,8 @@
     "level": 3,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:20.15252",
-    "updated_at": "2026-03-25 11:29:24.056793",
+    "created_at": "2026-01-16T04:43:20.152Z",
+    "updated_at": "2026-03-25T11:29:24.056Z",
     "business_origin": "korean"
   },
   {
@@ -331,8 +331,8 @@
     "level": 3,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:20.15252",
-    "updated_at": "2026-03-25 11:29:24.06203",
+    "created_at": "2026-01-16T04:43:20.152Z",
+    "updated_at": "2026-03-25T11:29:24.062Z",
     "business_origin": "korean"
   },
   {
@@ -343,8 +343,8 @@
     "level": 3,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:20.15252",
-    "updated_at": "2026-03-25 11:29:24.067594",
+    "created_at": "2026-01-16T04:43:20.152Z",
+    "updated_at": "2026-03-25T11:29:24.067Z",
     "business_origin": "korean"
   },
   {
@@ -355,8 +355,8 @@
     "level": 3,
     "sort_order": 6,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:20.15252",
-    "updated_at": "2026-03-25 11:29:24.089367",
+    "created_at": "2026-01-16T04:43:20.152Z",
+    "updated_at": "2026-03-25T11:29:24.089Z",
     "business_origin": "korean"
   },
   {
@@ -367,8 +367,8 @@
     "level": 3,
     "sort_order": 9,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:20.15252",
-    "updated_at": "2026-03-25 11:29:24.105788",
+    "created_at": "2026-01-16T04:43:20.152Z",
+    "updated_at": "2026-03-25T11:29:24.105Z",
     "business_origin": "korean"
   },
   {
@@ -379,8 +379,8 @@
     "level": 3,
     "sort_order": 10,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:20.15252",
-    "updated_at": "2026-03-25 11:29:24.11115",
+    "created_at": "2026-01-16T04:43:20.152Z",
+    "updated_at": "2026-03-25T11:29:24.111Z",
     "business_origin": "korean"
   },
   {
@@ -391,8 +391,8 @@
     "level": 3,
     "sort_order": 5,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:20.15252",
-    "updated_at": "2026-03-25 11:29:24.084095",
+    "created_at": "2026-01-16T04:43:20.152Z",
+    "updated_at": "2026-03-25T11:29:24.084Z",
     "business_origin": "korean"
   },
   {
@@ -403,8 +403,8 @@
     "level": 3,
     "sort_order": 3,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:20.15252",
-    "updated_at": "2026-03-25 11:29:24.073402",
+    "created_at": "2026-01-16T04:43:20.152Z",
+    "updated_at": "2026-03-25T11:29:24.073Z",
     "business_origin": "korean"
   },
   {
@@ -415,8 +415,8 @@
     "level": 3,
     "sort_order": 8,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:20.15252",
-    "updated_at": "2026-03-25 11:29:24.100226",
+    "created_at": "2026-01-16T04:43:20.152Z",
+    "updated_at": "2026-03-25T11:29:24.100Z",
     "business_origin": "korean"
   },
   {
@@ -427,8 +427,8 @@
     "level": 3,
     "sort_order": 7,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:20.15252",
-    "updated_at": "2026-03-25 11:29:24.095021",
+    "created_at": "2026-01-16T04:43:20.152Z",
+    "updated_at": "2026-03-25T11:29:24.095Z",
     "business_origin": "korean"
   },
   {
@@ -439,8 +439,8 @@
     "level": 3,
     "sort_order": 4,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:20.15252",
-    "updated_at": "2026-03-25 11:29:24.079065",
+    "created_at": "2026-01-16T04:43:20.152Z",
+    "updated_at": "2026-03-25T11:29:24.079Z",
     "business_origin": "korean"
   },
   {
@@ -451,8 +451,8 @@
     "level": 1,
     "sort_order": 5,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.503154",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.503Z",
     "business_origin": "korean"
   },
   {
@@ -463,8 +463,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.911188",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.911Z",
     "business_origin": "korean"
   },
   {
@@ -475,8 +475,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.843123",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.843Z",
     "business_origin": "korean"
   },
   {
@@ -487,8 +487,8 @@
     "level": 1,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.468448",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.468Z",
     "business_origin": "korean"
   },
   {
@@ -499,8 +499,8 @@
     "level": 2,
     "sort_order": 6,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-28 16:15:01.565141",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-28T16:15:01.565Z",
     "business_origin": "korean"
   },
   {
@@ -511,8 +511,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-25 11:29:23.845813",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-25T11:29:23.845Z",
     "business_origin": "korean"
   },
   {
@@ -523,8 +523,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-25 11:29:23.913799",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-25T11:29:23.913Z",
     "business_origin": "korean"
   },
   {
@@ -535,8 +535,8 @@
     "level": 1,
     "sort_order": 16,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.57847",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.578Z",
     "business_origin": "korean"
   },
   {
@@ -547,8 +547,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.848657",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.848Z",
     "business_origin": "korean"
   },
   {
@@ -559,8 +559,8 @@
     "level": 1,
     "sort_order": 14,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.566194",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.566Z",
     "business_origin": "korean"
   },
   {
@@ -571,8 +571,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.91579",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.915Z",
     "business_origin": "korean"
   },
   {
@@ -583,8 +583,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.854442",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.854Z",
     "business_origin": "korean"
   },
   {
@@ -595,8 +595,8 @@
     "level": 1,
     "sort_order": 6,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.515372",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.515Z",
     "business_origin": "korean"
   },
   {
@@ -607,8 +607,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.857884",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.857Z",
     "business_origin": "korean"
   },
   {
@@ -619,8 +619,8 @@
     "level": 1,
     "sort_order": 15,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.572457",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.572Z",
     "business_origin": "korean"
   },
   {
@@ -631,8 +631,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.860475",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.860Z",
     "business_origin": "korean"
   },
   {
@@ -643,8 +643,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.918897",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.918Z",
     "business_origin": "korean"
   },
   {
@@ -655,8 +655,8 @@
     "level": 1,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.475561",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.475Z",
     "business_origin": "korean"
   },
   {
@@ -667,8 +667,8 @@
     "level": 2,
     "sort_order": 13,
     "is_active": true,
-    "created_at": "2026-03-29 15:38:38.976613",
-    "updated_at": "2026-03-29 15:38:38.976613",
+    "created_at": "2026-03-29T15:38:38.976Z",
+    "updated_at": "2026-03-29T15:38:38.976Z",
     "business_origin": "korean"
   },
   {
@@ -679,8 +679,8 @@
     "level": 2,
     "sort_order": 10,
     "is_active": true,
-    "created_at": "2026-03-29 15:03:41.041392",
-    "updated_at": "2026-03-29 15:03:41.041392",
+    "created_at": "2026-03-29T15:03:41.041Z",
+    "updated_at": "2026-03-29T15:03:41.041Z",
     "business_origin": "korean"
   },
   {
@@ -691,8 +691,8 @@
     "level": 2,
     "sort_order": 11,
     "is_active": true,
-    "created_at": "2026-03-29 15:03:41.041392",
-    "updated_at": "2026-03-29 15:03:41.041392",
+    "created_at": "2026-03-29T15:03:41.041Z",
+    "updated_at": "2026-03-29T15:03:41.041Z",
     "business_origin": "korean"
   },
   {
@@ -703,8 +703,8 @@
     "level": 2,
     "sort_order": 4,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-25 11:29:23.983199",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-25T11:29:23.983Z",
     "business_origin": "korean"
   },
   {
@@ -715,8 +715,8 @@
     "level": 2,
     "sort_order": 3,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-25 11:29:23.96142",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-25T11:29:23.961Z",
     "business_origin": "korean"
   },
   {
@@ -727,8 +727,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-29 16:53:02.373222",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-29T16:53:02.373Z",
     "business_origin": "korean"
   },
   {
@@ -739,8 +739,8 @@
     "level": 2,
     "sort_order": 12,
     "is_active": true,
-    "created_at": "2026-03-29 15:38:38.976613",
-    "updated_at": "2026-03-29 15:38:38.976613",
+    "created_at": "2026-03-29T15:38:38.976Z",
+    "updated_at": "2026-03-29T15:38:38.976Z",
     "business_origin": "korean"
   },
   {
@@ -751,8 +751,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-25 11:29:23.921647",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-25T11:29:23.921Z",
     "business_origin": "korean"
   },
   {
@@ -763,8 +763,8 @@
     "level": 2,
     "sort_order": 6,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:34.517493",
-    "updated_at": "2026-03-25 11:29:24.017487",
+    "created_at": "2026-01-16T04:42:34.517Z",
+    "updated_at": "2026-03-25T11:29:24.017Z",
     "business_origin": "korean"
   },
   {
@@ -775,8 +775,8 @@
     "level": 2,
     "sort_order": 9,
     "is_active": true,
-    "created_at": "2026-03-29 13:59:37.719736",
-    "updated_at": "2026-03-29 13:59:37.719736",
+    "created_at": "2026-03-29T13:59:37.719Z",
+    "updated_at": "2026-03-29T13:59:37.719Z",
     "business_origin": "korean"
   },
   {
@@ -787,8 +787,8 @@
     "level": 2,
     "sort_order": 8,
     "is_active": true,
-    "created_at": "2026-03-29 13:59:37.719736",
-    "updated_at": "2026-03-29 13:59:37.719736",
+    "created_at": "2026-03-29T13:59:37.719Z",
+    "updated_at": "2026-03-29T13:59:37.719Z",
     "business_origin": "korean"
   },
   {
@@ -799,8 +799,8 @@
     "level": 1,
     "sort_order": 4,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.496101",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.496Z",
     "business_origin": "korean"
   },
   {
@@ -811,8 +811,8 @@
     "level": 2,
     "sort_order": 3,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.964325",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.964Z",
     "business_origin": "korean"
   },
   {
@@ -823,8 +823,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.924395",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.924Z",
     "business_origin": "korean"
   },
   {
@@ -835,8 +835,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.865509",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.865Z",
     "business_origin": "korean"
   },
   {
@@ -847,8 +847,8 @@
     "level": 1,
     "sort_order": 9,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.536433",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.536Z",
     "business_origin": "korean"
   },
   {
@@ -859,8 +859,8 @@
     "level": 2,
     "sort_order": 4,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.986402",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.986Z",
     "business_origin": "korean"
   },
   {
@@ -871,8 +871,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.927057",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.927Z",
     "business_origin": "korean"
   },
   {
@@ -883,8 +883,8 @@
     "level": 2,
     "sort_order": 3,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.968031",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.968Z",
     "business_origin": "korean"
   },
   {
@@ -895,8 +895,8 @@
     "level": 2,
     "sort_order": 5,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:24.005755",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:24.005Z",
     "business_origin": "korean"
   },
   {
@@ -907,8 +907,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.8677",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.867Z",
     "business_origin": "korean"
   },
   {
@@ -919,8 +919,8 @@
     "level": 1,
     "sort_order": 12,
     "is_active": true,
-    "created_at": "2026-01-16 04:42:11.796823",
-    "updated_at": "2026-03-25 11:29:23.552972",
+    "created_at": "2026-01-16T04:42:11.796Z",
+    "updated_at": "2026-03-25T11:29:23.552Z",
     "business_origin": "korean"
   },
   {
@@ -931,8 +931,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.874613",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.874Z",
     "business_origin": "korean"
   },
   {
@@ -943,8 +943,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 04:43:04.376986",
-    "updated_at": "2026-03-25 11:29:23.929638",
+    "created_at": "2026-01-16T04:43:04.376Z",
+    "updated_at": "2026-03-25T11:29:23.929Z",
     "business_origin": "korean"
   },
   {
@@ -955,8 +955,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-16 20:35:37.923032",
-    "updated_at": "2026-03-25 11:29:23.601267",
+    "created_at": "2026-01-16T20:35:37.923Z",
+    "updated_at": "2026-03-25T11:29:23.601Z",
     "business_origin": "vietnamese"
   },
   {
@@ -967,8 +967,8 @@
     "level": 1,
     "sort_order": 11,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.549286",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.549Z",
     "business_origin": "vietnamese"
   },
   {
@@ -979,8 +979,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-24 10:37:56.121",
-    "updated_at": "2026-03-25 11:29:23.604146",
+    "created_at": "2026-03-24T10:37:56.121Z",
+    "updated_at": "2026-03-25T11:29:23.604Z",
     "business_origin": "vietnamese"
   },
   {
@@ -991,8 +991,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-24 10:37:56.121",
-    "updated_at": "2026-03-25 11:29:23.606973",
+    "created_at": "2026-03-24T10:37:56.121Z",
+    "updated_at": "2026-03-25T11:29:23.606Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1003,8 +1003,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-24 10:37:56.121",
-    "updated_at": "2026-03-25 11:29:23.609785",
+    "created_at": "2026-03-24T10:37:56.121Z",
+    "updated_at": "2026-03-25T11:29:23.609Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1015,8 +1015,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-24 10:37:56.121",
-    "updated_at": "2026-03-25 11:29:23.612967",
+    "created_at": "2026-03-24T10:37:56.121Z",
+    "updated_at": "2026-03-25T11:29:23.612Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1027,8 +1027,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.932692",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.932Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1039,8 +1039,8 @@
     "level": 1,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-26 00:34:06.12483",
-    "updated_at": "2026-03-25 11:29:23.485549",
+    "created_at": "2026-01-26T00:34:06.124Z",
+    "updated_at": "2026-03-25T11:29:23.485Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1051,8 +1051,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-26 00:34:06.12483",
-    "updated_at": "2026-03-25 11:29:23.617058",
+    "created_at": "2026-01-26T00:34:06.124Z",
+    "updated_at": "2026-03-25T11:29:23.617Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1063,8 +1063,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-24 09:48:51.733",
-    "updated_at": "2026-03-25 11:29:23.620056",
+    "created_at": "2026-03-24T09:48:51.733Z",
+    "updated_at": "2026-03-25T11:29:23.620Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1075,8 +1075,8 @@
     "level": 1,
     "sort_order": 3,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.492206",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.492Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1087,8 +1087,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.877412",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.877Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1099,8 +1099,8 @@
     "level": 2,
     "sort_order": 13,
     "is_active": true,
-    "created_at": "2026-03-30 16:08:20.577896",
-    "updated_at": "2026-03-30 16:08:20.577896",
+    "created_at": "2026-03-30T16:08:20.577Z",
+    "updated_at": "2026-03-30T16:08:20.577Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1111,8 +1111,8 @@
     "level": 2,
     "sort_order": 20,
     "is_active": true,
-    "created_at": "2026-03-27 14:19:43.40828",
-    "updated_at": "2026-03-27 14:19:43.40828",
+    "created_at": "2026-03-27T14:19:43.408Z",
+    "updated_at": "2026-03-27T14:19:43.408Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1123,8 +1123,8 @@
     "level": 2,
     "sort_order": 11,
     "is_active": true,
-    "created_at": "2026-03-23 18:06:36.372569",
-    "updated_at": "2026-03-25 11:29:24.051908",
+    "created_at": "2026-03-23T18:06:36.372Z",
+    "updated_at": "2026-03-25T11:29:24.051Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1135,8 +1135,8 @@
     "level": 2,
     "sort_order": 12,
     "is_active": true,
-    "created_at": "2026-03-30 16:08:20.564803",
-    "updated_at": "2026-03-30 16:08:20.564803",
+    "created_at": "2026-03-30T16:08:20.564Z",
+    "updated_at": "2026-03-30T16:08:20.564Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1147,8 +1147,8 @@
     "level": 2,
     "sort_order": 8,
     "is_active": true,
-    "created_at": "2026-03-23 18:06:36.364915",
-    "updated_at": "2026-03-25 11:29:24.035961",
+    "created_at": "2026-03-23T18:06:36.364Z",
+    "updated_at": "2026-03-25T11:29:24.035Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1159,8 +1159,8 @@
     "level": 2,
     "sort_order": 7,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:24.031135",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:24.031Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1171,8 +1171,8 @@
     "level": 2,
     "sort_order": 9,
     "is_active": true,
-    "created_at": "2026-03-23 18:06:36.367321",
-    "updated_at": "2026-03-25 11:29:24.041845",
+    "created_at": "2026-03-23T18:06:36.367Z",
+    "updated_at": "2026-03-25T11:29:24.041Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1183,8 +1183,8 @@
     "level": 2,
     "sort_order": 12,
     "is_active": true,
-    "created_at": "2026-03-23 18:06:36.374839",
-    "updated_at": "2026-03-25 11:29:24.054372",
+    "created_at": "2026-03-23T18:06:36.374Z",
+    "updated_at": "2026-03-25T11:29:24.054Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1195,8 +1195,8 @@
     "level": 2,
     "sort_order": 6,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:24.02056",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:24.020Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1207,8 +1207,8 @@
     "level": 2,
     "sort_order": 11,
     "is_active": true,
-    "created_at": "2026-03-30 16:08:20.540189",
-    "updated_at": "2026-03-30 16:20:10.742488",
+    "created_at": "2026-03-30T16:08:20.540Z",
+    "updated_at": "2026-03-30T16:20:10.742Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1219,8 +1219,8 @@
     "level": 2,
     "sort_order": 10,
     "is_active": true,
-    "created_at": "2026-03-23 18:06:36.369706",
-    "updated_at": "2026-03-25 11:29:24.047124",
+    "created_at": "2026-03-23T18:06:36.369Z",
+    "updated_at": "2026-03-25T11:29:24.047Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1231,8 +1231,8 @@
     "level": 1,
     "sort_order": 17,
     "is_active": true,
-    "created_at": "2026-01-16 20:22:10.617095",
-    "updated_at": "2026-03-25 11:29:23.587626",
+    "created_at": "2026-01-16T20:22:10.617Z",
+    "updated_at": "2026-03-25T11:29:23.587Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1243,8 +1243,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-16 20:41:26.851315",
-    "updated_at": "2026-03-25 11:29:23.623127",
+    "created_at": "2026-01-16T20:41:26.851Z",
+    "updated_at": "2026-03-25T11:29:23.623Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1255,8 +1255,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-16 20:41:06.352681",
-    "updated_at": "2026-03-25 11:29:23.625963",
+    "created_at": "2026-01-16T20:41:06.352Z",
+    "updated_at": "2026-03-25T11:29:23.625Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1267,8 +1267,8 @@
     "level": 1,
     "sort_order": 18,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.590338",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.590Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1279,8 +1279,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.935515",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.935Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1291,8 +1291,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.880535",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.880Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1303,8 +1303,8 @@
     "level": 1,
     "sort_order": 8,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.533328",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.533Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1315,8 +1315,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.883862",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.883Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1327,8 +1327,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-16 20:36:45.736189",
-    "updated_at": "2026-03-25 11:29:23.629587",
+    "created_at": "2026-01-16T20:36:45.736Z",
+    "updated_at": "2026-03-25T11:29:23.629Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1339,8 +1339,8 @@
     "level": 1,
     "sort_order": 20,
     "is_active": true,
-    "created_at": "2026-03-29 09:17:55.615817",
-    "updated_at": "2026-03-29 09:17:55.615817",
+    "created_at": "2026-03-29T09:17:55.615Z",
+    "updated_at": "2026-03-29T09:17:55.615Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1351,8 +1351,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-03-29 09:17:55.957934",
-    "updated_at": "2026-03-29 09:17:55.957934",
+    "created_at": "2026-03-29T09:17:55.957Z",
+    "updated_at": "2026-03-29T09:17:55.957Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1363,8 +1363,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-03-29 09:17:55.94696",
-    "updated_at": "2026-03-29 09:17:55.94696",
+    "created_at": "2026-03-29T09:17:55.946Z",
+    "updated_at": "2026-03-29T09:17:55.946Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1375,8 +1375,8 @@
     "level": 1,
     "sort_order": 7,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.52395",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.523Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1387,8 +1387,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-18 14:33:39.063796",
-    "updated_at": "2026-03-25 11:29:23.773233",
+    "created_at": "2026-01-18T14:33:39.063Z",
+    "updated_at": "2026-03-25T11:29:23.773Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1399,8 +1399,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-16 20:34:44.089202",
-    "updated_at": "2026-03-25 11:29:23.776129",
+    "created_at": "2026-01-16T20:34:44.089Z",
+    "updated_at": "2026-03-25T11:29:23.776Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1411,8 +1411,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-16 20:34:24.979602",
-    "updated_at": "2026-03-25 11:29:23.778173",
+    "created_at": "2026-01-16T20:34:24.979Z",
+    "updated_at": "2026-03-25T11:29:23.778Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1423,8 +1423,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-16 20:34:03.480655",
-    "updated_at": "2026-03-25 11:29:23.780916",
+    "created_at": "2026-01-16T20:34:03.480Z",
+    "updated_at": "2026-03-25T11:29:23.780Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1435,8 +1435,8 @@
     "level": 1,
     "sort_order": 13,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.563052",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.563Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1447,8 +1447,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.886666",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.886Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1459,8 +1459,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-16 20:40:12.846588",
-    "updated_at": "2026-03-25 11:29:23.783919",
+    "created_at": "2026-01-16T20:40:12.846Z",
+    "updated_at": "2026-03-25T11:29:23.783Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1471,8 +1471,8 @@
     "level": 3,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:24.059459",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:24.059Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1483,8 +1483,8 @@
     "level": 3,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:24.064921",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:24.064Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1495,8 +1495,8 @@
     "level": 3,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:24.070755",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:24.070Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1507,8 +1507,8 @@
     "level": 3,
     "sort_order": 6,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:24.092323",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:24.092Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1519,8 +1519,8 @@
     "level": 3,
     "sort_order": 9,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:24.108435",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:24.108Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1531,8 +1531,8 @@
     "level": 3,
     "sort_order": 10,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:24.114011",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:24.114Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1543,8 +1543,8 @@
     "level": 3,
     "sort_order": 5,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:24.086793",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:24.086Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1555,8 +1555,8 @@
     "level": 3,
     "sort_order": 3,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:24.076463",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:24.076Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1567,8 +1567,8 @@
     "level": 3,
     "sort_order": 8,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:24.103165",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:24.103Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1579,8 +1579,8 @@
     "level": 3,
     "sort_order": 7,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:24.097527",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:24.097Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1591,8 +1591,8 @@
     "level": 3,
     "sort_order": 4,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:24.081995",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:24.081Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1603,8 +1603,8 @@
     "level": 1,
     "sort_order": 19,
     "is_active": true,
-    "created_at": "2026-03-24 10:31:00.599",
-    "updated_at": "2026-03-25 11:29:23.592772",
+    "created_at": "2026-03-24T10:31:00.599Z",
+    "updated_at": "2026-03-25T11:29:23.592Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1615,8 +1615,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-03-24 10:31:00.599",
-    "updated_at": "2026-03-25 11:29:23.938283",
+    "created_at": "2026-03-24T10:31:00.599Z",
+    "updated_at": "2026-03-25T11:29:23.938Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1627,8 +1627,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-03-24 10:31:00.599",
-    "updated_at": "2026-03-25 11:29:23.88939",
+    "created_at": "2026-03-24T10:31:00.599Z",
+    "updated_at": "2026-03-25T11:29:23.889Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1639,8 +1639,8 @@
     "level": 1,
     "sort_order": 5,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.512585",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.512Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1651,8 +1651,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-24 17:14:54.833",
-    "updated_at": "2026-03-25 11:29:23.786793",
+    "created_at": "2026-03-24T17:14:54.833Z",
+    "updated_at": "2026-03-25T11:29:23.786Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1663,8 +1663,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-24 17:14:54.833",
-    "updated_at": "2026-03-25 11:29:23.789017",
+    "created_at": "2026-03-24T17:14:54.833Z",
+    "updated_at": "2026-03-25T11:29:23.789Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1675,8 +1675,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-24 17:14:54.833",
-    "updated_at": "2026-03-25 11:29:23.792047",
+    "created_at": "2026-03-24T17:14:54.833Z",
+    "updated_at": "2026-03-25T11:29:23.792Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1687,8 +1687,8 @@
     "level": 1,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.471959",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.471Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1699,8 +1699,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-24 09:22:53.467",
-    "updated_at": "2026-03-25 11:29:23.794897",
+    "created_at": "2026-03-24T09:22:53.467Z",
+    "updated_at": "2026-03-25T11:29:23.794Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1711,8 +1711,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-24 09:22:53.467",
-    "updated_at": "2026-03-25 11:29:23.798752",
+    "created_at": "2026-03-24T09:22:53.467Z",
+    "updated_at": "2026-03-25T11:29:23.798Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1723,8 +1723,8 @@
     "level": 2,
     "sort_order": 10,
     "is_active": true,
-    "created_at": "2026-03-28 16:44:11.833627",
-    "updated_at": "2026-03-28 16:44:11.833627",
+    "created_at": "2026-03-28T16:44:11.833Z",
+    "updated_at": "2026-03-28T16:44:11.833Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1735,8 +1735,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-24 09:22:53.467",
-    "updated_at": "2026-03-25 11:29:23.801776",
+    "created_at": "2026-03-24T09:22:53.467Z",
+    "updated_at": "2026-03-25T11:29:23.801Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1747,8 +1747,8 @@
     "level": 1,
     "sort_order": 16,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.581149",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.581Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1759,8 +1759,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-03-27 13:43:29.190345",
-    "updated_at": "2026-03-27 13:43:29.190345",
+    "created_at": "2026-03-27T13:43:29.190Z",
+    "updated_at": "2026-03-27T13:43:29.190Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1771,8 +1771,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-27 13:43:29.18664",
-    "updated_at": "2026-03-27 13:43:29.18664",
+    "created_at": "2026-03-27T13:43:29.186Z",
+    "updated_at": "2026-03-27T13:43:29.186Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1783,8 +1783,8 @@
     "level": 1,
     "sort_order": 14,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.568893",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.568Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1795,8 +1795,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.940895",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.940Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1807,8 +1807,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.891579",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.891Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1819,8 +1819,8 @@
     "level": 1,
     "sort_order": 6,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.518791",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.518Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1831,8 +1831,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-27 12:29:58.207548",
-    "updated_at": "2026-03-27 12:35:28.850079",
+    "created_at": "2026-03-27T12:29:58.207Z",
+    "updated_at": "2026-03-27T12:35:28.850Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1843,8 +1843,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-03-27 12:29:58.207548",
-    "updated_at": "2026-03-27 12:35:28.850079",
+    "created_at": "2026-03-27T12:29:58.207Z",
+    "updated_at": "2026-03-27T12:35:28.850Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1855,8 +1855,8 @@
     "level": 1,
     "sort_order": 15,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.575646",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.575Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1867,8 +1867,8 @@
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.894171",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.894Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1879,8 +1879,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.943063",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.943Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1891,8 +1891,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-16 20:35:17.624921",
-    "updated_at": "2026-03-25 11:29:23.810129",
+    "created_at": "2026-01-16T20:35:17.624Z",
+    "updated_at": "2026-03-25T11:29:23.810Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1903,8 +1903,8 @@
     "level": 1,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.478441",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.478Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1915,8 +1915,8 @@
     "level": 2,
     "sort_order": 6,
     "is_active": true,
-    "created_at": "2026-03-12 17:34:51.690458",
-    "updated_at": "2026-03-25 11:29:24.022965",
+    "created_at": "2026-03-12T17:34:51.690Z",
+    "updated_at": "2026-03-25T11:29:24.022Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1927,8 +1927,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-03-12 17:21:15.308789",
-    "updated_at": "2026-03-25 11:29:23.945786",
+    "created_at": "2026-03-12T17:21:15.308Z",
+    "updated_at": "2026-03-25T11:29:23.945Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1939,8 +1939,8 @@
     "level": 2,
     "sort_order": 7,
     "is_active": true,
-    "created_at": "2026-03-12 17:34:51.690458",
-    "updated_at": "2026-03-25 11:29:24.033264",
+    "created_at": "2026-03-12T17:34:51.690Z",
+    "updated_at": "2026-03-25T11:29:24.033Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1951,8 +1951,8 @@
     "level": 2,
     "sort_order": 11,
     "is_active": true,
-    "created_at": "2026-03-26 08:20:54.230464",
-    "updated_at": "2026-03-26 08:20:54.230464",
+    "created_at": "2026-03-26T08:20:54.230Z",
+    "updated_at": "2026-03-26T08:20:54.230Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1963,8 +1963,8 @@
     "level": 2,
     "sort_order": 10,
     "is_active": true,
-    "created_at": "2026-03-23 17:12:40.697204",
-    "updated_at": "2026-03-25 11:29:24.049761",
+    "created_at": "2026-03-23T17:12:40.697Z",
+    "updated_at": "2026-03-25T11:29:24.049Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1975,8 +1975,8 @@
     "level": 2,
     "sort_order": 5,
     "is_active": true,
-    "created_at": "2026-03-12 17:34:51.690458",
-    "updated_at": "2026-03-25 11:29:24.008251",
+    "created_at": "2026-03-12T17:34:51.690Z",
+    "updated_at": "2026-03-25T11:29:24.008Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1987,8 +1987,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-25 11:29:23.014956",
-    "updated_at": "2026-03-25 11:29:23.813158",
+    "created_at": "2026-03-25T11:29:23.014Z",
+    "updated_at": "2026-03-25T11:29:23.813Z",
     "business_origin": "vietnamese"
   },
   {
@@ -1999,8 +1999,8 @@
     "level": 2,
     "sort_order": 3,
     "is_active": true,
-    "created_at": "2026-03-12 17:34:51.690458",
-    "updated_at": "2026-03-25 11:29:23.970292",
+    "created_at": "2026-03-12T17:34:51.690Z",
+    "updated_at": "2026-03-25T11:29:23.970Z",
     "business_origin": "vietnamese"
   },
   {
@@ -2011,8 +2011,8 @@
     "level": 2,
     "sort_order": 8,
     "is_active": true,
-    "created_at": "2026-03-12 17:34:51.690458",
-    "updated_at": "2026-03-25 11:29:24.039024",
+    "created_at": "2026-03-12T17:34:51.690Z",
+    "updated_at": "2026-03-25T11:29:24.039Z",
     "business_origin": "vietnamese"
   },
   {
@@ -2023,8 +2023,8 @@
     "level": 2,
     "sort_order": 4,
     "is_active": true,
-    "created_at": "2026-03-12 17:56:51.373609",
-    "updated_at": "2026-03-25 11:29:23.988949",
+    "created_at": "2026-03-12T17:56:51.373Z",
+    "updated_at": "2026-03-25T11:29:23.988Z",
     "business_origin": "vietnamese"
   },
   {
@@ -2035,8 +2035,8 @@
     "level": 2,
     "sort_order": 9,
     "is_active": true,
-    "created_at": "2026-03-12 17:34:51.690458",
-    "updated_at": "2026-03-25 11:29:24.044363",
+    "created_at": "2026-03-12T17:34:51.690Z",
+    "updated_at": "2026-03-25T11:29:24.044Z",
     "business_origin": "vietnamese"
   },
   {
@@ -2047,8 +2047,8 @@
     "level": 2,
     "sort_order": 4,
     "is_active": true,
-    "created_at": "2026-03-12 17:34:51.690458",
-    "updated_at": "2026-03-25 11:29:23.991753",
+    "created_at": "2026-03-12T17:34:51.690Z",
+    "updated_at": "2026-03-25T11:29:23.991Z",
     "business_origin": "vietnamese"
   },
   {
@@ -2059,8 +2059,8 @@
     "level": 1,
     "sort_order": 4,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.499756",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.499Z",
     "business_origin": "vietnamese"
   },
   {
@@ -2071,8 +2071,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-03-24 10:09:31.941",
-    "updated_at": "2026-03-25 11:29:23.815296",
+    "created_at": "2026-03-24T10:09:31.941Z",
+    "updated_at": "2026-03-25T11:29:23.815Z",
     "business_origin": "vietnamese"
   },
   {
@@ -2083,8 +2083,8 @@
     "level": 2,
     "sort_order": 2,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.948494",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.948Z",
     "business_origin": "vietnamese"
   },
   {
@@ -2095,8 +2095,8 @@
     "level": 1,
     "sort_order": 9,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-27 13:30:47.285196",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-27T13:30:47.285Z",
     "business_origin": "vietnamese"
   },
   {
@@ -2107,8 +2107,8 @@
     "level": 2,
     "sort_order": 12,
     "is_active": true,
-    "created_at": "2026-03-27 13:30:47.474813",
-    "updated_at": "2026-03-27 13:30:47.474813",
+    "created_at": "2026-03-27T13:30:47.474Z",
+    "updated_at": "2026-03-27T13:30:47.474Z",
     "business_origin": "vietnamese"
   },
   {
@@ -2119,8 +2119,8 @@
     "level": 2,
     "sort_order": 10,
     "is_active": true,
-    "created_at": "2026-03-27 13:30:47.318644",
-    "updated_at": "2026-03-27 13:30:47.318644",
+    "created_at": "2026-03-27T13:30:47.318Z",
+    "updated_at": "2026-03-27T13:30:47.318Z",
     "business_origin": "vietnamese"
   },
   {
@@ -2131,8 +2131,8 @@
     "level": 2,
     "sort_order": 11,
     "is_active": true,
-    "created_at": "2026-03-27 13:30:47.322753",
-    "updated_at": "2026-03-27 13:30:47.322753",
+    "created_at": "2026-03-27T13:30:47.322Z",
+    "updated_at": "2026-03-27T13:30:47.322Z",
     "business_origin": "vietnamese"
   },
   {
@@ -2143,8 +2143,8 @@
     "level": 1,
     "sort_order": 12,
     "is_active": true,
-    "created_at": "2026-01-16 20:05:13.719022",
-    "updated_at": "2026-03-25 11:29:23.556056",
+    "created_at": "2026-01-16T20:05:13.719Z",
+    "updated_at": "2026-03-25T11:29:23.556Z",
     "business_origin": "vietnamese"
   },
   {
@@ -2155,8 +2155,8 @@
     "level": 2,
     "sort_order": 0,
     "is_active": true,
-    "created_at": "2026-01-16 20:43:24.439304",
-    "updated_at": "2026-03-25 11:29:23.820522",
+    "created_at": "2026-01-16T20:43:24.439Z",
+    "updated_at": "2026-03-25T11:29:23.820Z",
     "business_origin": "vietnamese"
   }
 ]
