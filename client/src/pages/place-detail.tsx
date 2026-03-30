@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useParams, useLocation } from "wouter";
-import { ArrowLeft, Heart, Check, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Gift, X, Bell } from "lucide-react";
+import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, Car, ChevronDown, ChevronUp, CalendarPlus, Tag, Gift, Bell } from "lucide-react";
+import { FaMotorcycle } from "react-icons/fa";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
@@ -8,8 +9,7 @@ import { useSavedItems } from "@/hooks/use-saved-items";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import placesDetailData from "@/data/places-detail.json";
-import { usePlacesData } from "@/hooks/use-places-data";
+import { useBusinessStatus } from "@/hooks/use-business-status";
 import mikazukiImage from "@assets/미카즈키온천_1766918427816.jpg";
 import hotSpringParkImage from "@assets/핫스프링파크_1766918431636.jpg";
 
@@ -23,53 +23,11 @@ interface Alert {
   type: string;
   title: string;
   message: string;
+  details?: string;
+  linkUrl?: string;
+  linkLabel?: string;
+  discountRate?: string;
   isActive: boolean;
-}
-
-interface PlacesJsonPlace {
-  id: string;
-  name: string;
-  category: string;
-  subcategory?: string;
-  rating: number;
-  reviews: string;
-  description: string;
-  address: string;
-  phone: string;
-  hours: string;
-  mapUrl?: string;
-  services: string[];
-  menuTitle?: string;
-  menu?: MenuItem[];
-  alerts?: Alert[];
-  kakaoUrl?: string;
-  latitude?: number;
-  longitude?: number;
-}
-
-interface PriceItem {
-  name: string;
-  price: string;
-}
-
-interface PlaceDetail {
-  name: string;
-  category: string;
-  rating: number;
-  reviews: string;
-  description: string;
-  address: string;
-  hours: string;
-  phone: string;
-  website?: string;
-  mapUrl?: string;
-  services: string[];
-  image: string;
-  priceList?: PriceItem[];
-  priceListTitle?: string;
-  latitude?: number;
-  longitude?: number;
-  kakaoUrl?: string;
 }
 
 const PLACE_IMAGES_BY_ID: Record<string, string> = {
@@ -77,27 +35,10 @@ const PLACE_IMAGES_BY_ID: Record<string, string> = {
   "18": hotSpringParkImage,
 };
 
-const SAMPLE_IMAGES: Record<string, string> = {
-  "마사지": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&h=400&fit=crop",
-  "식당": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&h=400&fit=crop",
-  "호텔": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=400&fit=crop",
-  "카페": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&h=400&fit=crop",
-  "쇼핑": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=800&h=400&fit=crop",
-  "약국": "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=800&h=400&fit=crop",
-  "바이크렌탈": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop",
-  "클럽": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?w=800&h=400&fit=crop",
-  "주점": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&h=400&fit=crop",
-  "마트": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=800&h=400&fit=crop",
-  "워터파크": "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=400&fit=crop",
-};
-
-function getPlaceImage(placeId: string, category: string): string {
-  return PLACE_IMAGES_BY_ID[placeId] || SAMPLE_IMAGES[category] || SAMPLE_IMAGES["마사지"];
-}
-
 const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "massage": "마사지",
   "restaurant": "식당",
+  "vn-restaurant": "식당",
   "barbershop": "이발관",
   "cafe": "카페",
   "sauna": "사우나",
@@ -110,39 +51,36 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "exchange": "환전소",
 };
 
-function findPlaceFromPlacesJson(id: string, placesData: any): PlaceDetail | undefined {
-  const allPlaces = placesData?.places as PlacesJsonPlace[];
-  const found = allPlaces?.find((p: PlacesJsonPlace) => p.id === id);
-  if (!found) return undefined;
-
-  const translatedCategory = CATEGORY_TRANSLATIONS[found.category] || found.category;
-  
-  return {
-    name: found.name,
-    category: translatedCategory,
-    rating: found.rating,
-    reviews: found.reviews,
-    description: found.description,
-    address: found.address,
-    hours: found.hours,
-    phone: found.phone,
-    mapUrl: found.mapUrl,
-    services: found.services,
-    image: "",
-    priceList: found.menu?.map(m => ({ name: m.name, price: m.price })),
-    priceListTitle: found.menuTitle,
-    latitude: found.latitude,
-    longitude: found.longitude,
-    kakaoUrl: found.kakaoUrl,
-  };
-}
-
-function formatPrice(price: string): string {
-  if (/[a-zA-Z가-힣*×]/.test(price)) return price;
-  const num = price.replace(/[^0-9]/g, '');
-  if (!num) return price;
-  return Number(num).toLocaleString('ko-KR') + ' VND';
-}
+const SUBCATEGORY_ID_KO: Record<string, string> = {
+  "korean": "한식",
+  "chinese": "중식",
+  "japanese": "일식",
+  "vietnamese": "베트남식",
+  "snack": "분식",
+  "seafood": "씨푸드",
+  "steak": "스테이크",
+  "bbq": "고깃집/BBQ",
+  "chicken": "치킨",
+  "nightfood": "야식",
+  "banchan": "반찬/김치",
+  "cafe": "카페",
+  "guide": "가이드",
+  "interpreter": "통역",
+  "tour": "투어",
+  "realtor": "부동산중개",
+  "nail": "네일",
+  "hair": "헤어",
+  "lash": "속눈썹",
+  "massage": "마사지",
+  "yoga": "요가",
+  "pilates": "필라테스",
+  "swim": "수영",
+  "golf": "골프",
+  "mart": "마트",
+  "pharmacy": "약국",
+  "hospital": "병원",
+  "exchange": "환전",
+};
 
 export default function PlaceDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -151,78 +89,32 @@ export default function PlaceDetailPage() {
   const { toast } = useToast();
   const { user } = useAuth();
   const { isItemSaved, toggleItem: savedToggleItem } = useSavedItems();
-  const { data: placesData } = usePlacesData();
-  
+
+  const [expandedAlerts, setExpandedAlerts] = useState<string[]>([]);
   const [alertModalOpen, setAlertModalOpen] = useState(false);
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
-  
-  // Extract business ID (strip "business-" prefix if present)
+
   const businessId = id?.startsWith("business-") ? id.replace("business-", "") : null;
   const isApiBusiness = !!businessId;
-  
-  // Try to fetch from API first (for registered businesses)
+
   const { data: apiBusiness, isLoading: isApiLoading } = useQuery<any>({
     queryKey: ["/api/businesses", businessId],
     enabled: isApiBusiness,
   });
-  
-  // For static places, look up in JSON
-  const placeFromDetailJson: PlaceDetail | undefined = !isApiBusiness && id ? (placesDetailData as Record<string, PlaceDetail>)[id] : undefined;
-  const placeFromPlacesJson = !isApiBusiness && id ? findPlaceFromPlacesJson(id, placesData) : undefined;
-  
-  // Merge API business data into PlaceDetail format
-  const placeFromApi: PlaceDetail | undefined = apiBusiness ? {
-    name: apiBusiness.name || "",
-    category: CATEGORY_TRANSLATIONS[apiBusiness.categoryId] || apiBusiness.categoryId || "",
-    rating: 0,
-    reviews: "신규",
-    description: apiBusiness.description || "",
-    address: apiBusiness.address || "",
-    hours: (() => {
-      if (!apiBusiness.businessHours) return "";
-      try {
-        const bh = typeof apiBusiness.businessHours === "string" ? JSON.parse(apiBusiness.businessHours) : apiBusiness.businessHours;
-        const parts: string[] = [];
-        if (bh.weekday) parts.push(`평일: ${bh.weekday}`);
-        if (bh.weekend) parts.push(`주말: ${bh.weekend}`);
-        if (bh.breakTime) parts.push(`브레이크: ${bh.breakTime}`);
-        if (bh.holiday) parts.push(`휴무: ${bh.holiday}`);
-        return parts.join(" | ");
-      } catch { return ""; }
-    })(),
-    phone: apiBusiness.phone || "",
-    website: apiBusiness.website || undefined,
-    mapUrl: apiBusiness.mapUrl || undefined,
-    services: (() => {
-      if (!apiBusiness.services) return [];
-      try {
-        const svc = typeof apiBusiness.services === "string" ? JSON.parse(apiBusiness.services) : apiBusiness.services;
-        return Array.isArray(svc) ? svc.filter((s: any) => typeof s === "string" && s.trim()) : [];
-      } catch { return []; }
-    })(),
-    image: apiBusiness.mainImage || "",
-    priceList: (() => {
-      if (!apiBusiness.menuItems) return undefined;
-      try {
-        const mi = typeof apiBusiness.menuItems === "string" ? JSON.parse(apiBusiness.menuItems) : apiBusiness.menuItems;
-        if (!Array.isArray(mi) || mi.length === 0) return undefined;
-        return mi.map((item: any) => ({
-          name: String(item?.name || ""),
-          price: String(item?.price || ""),
-        })).filter((item: any) => item.name);
-      } catch { return undefined; }
-    })(),
-    priceListTitle: apiBusiness.menuTitle || undefined,
-    latitude: apiBusiness.latitude || undefined,
-    longitude: apiBusiness.longitude || undefined,
-    kakaoUrl: apiBusiness.kakaoUrl || undefined,
-  } : undefined;
-  
-  // Prefer API business data, then detail JSON, then places JSON
-  const place = placeFromApi || placeFromDetailJson || placeFromPlacesJson;
-  const heroImage = placeFromApi?.image || (place && id && !isApiBusiness ? getPlaceImage(id, place.category) : "") || apiBusiness?.mainImage || "";
-  
-  // Get alerts from API business if available
+
+  const businessHours = apiBusiness?.businessHours
+    ? (typeof apiBusiness.businessHours === "string" ? JSON.parse(apiBusiness.businessHours) : apiBusiness.businessHours)
+    : undefined;
+  const businessStatus = useBusinessStatus(businessHours);
+
+  const isFavorite = id ? isItemSaved(id, "place") : false;
+
+  const heroImage = apiBusiness?.mainImage
+    || (id ? PLACE_IMAGES_BY_ID[id] : undefined)
+    || "";
+
+  const subcategoryName = SUBCATEGORY_ID_KO[apiBusiness?.subcategoryId] || CATEGORY_TRANSLATIONS[apiBusiness?.categoryId] || "";
+
   const alerts: Alert[] = (() => {
     if (!apiBusiness?.alerts) return [];
     try {
@@ -231,392 +123,402 @@ export default function PlaceDetailPage() {
       return al.filter((a: Alert) => a.isActive);
     } catch { return []; }
   })();
-  const hasActiveAlerts = alerts.length > 0;
-  
-  // Track user interactions for analytics
+
+  const activeAlerts = [...alerts].sort((a, b) => {
+    const order: Record<string, number> = { notice: 0, event: 1, discount: 2, coupon: 3 };
+    return (order[a.type] ?? 4) - (order[b.type] ?? 4);
+  });
+
+  const services: string[] = (() => {
+    if (!apiBusiness?.services) return [];
+    try {
+      const svc = typeof apiBusiness.services === "string" ? JSON.parse(apiBusiness.services) : apiBusiness.services;
+      return Array.isArray(svc) ? svc.filter((s: any) => typeof s === "string" && s.trim()) : [];
+    } catch { return []; }
+  })();
+
+  const menuItems: MenuItem[] = (() => {
+    if (!apiBusiness?.menuItems) return [];
+    try {
+      const mi = typeof apiBusiness.menuItems === "string" ? JSON.parse(apiBusiness.menuItems) : apiBusiness.menuItems;
+      if (!Array.isArray(mi) || mi.length === 0) return [];
+      return mi.map((item: any) => ({ name: String(item?.name || ""), price: String(item?.price || "") })).filter((item: any) => item.name);
+    } catch { return []; }
+  })();
+
+  const hoursStr = (() => {
+    if (!businessHours) return "";
+    const parts: string[] = [];
+    if (businessHours.weekday) {
+      const label = businessHours.weekday.trim().startsWith("매일") ? "" : "평일: ";
+      parts.push(`${label}${businessHours.weekday}`);
+    }
+    if (businessHours.weekend) parts.push(`주말: ${businessHours.weekend}`);
+    if (businessHours.breakTime) parts.push(`브레이크: ${businessHours.breakTime}`);
+    if (businessHours.holiday) parts.push(`휴무: ${businessHours.holiday}`);
+    return parts.join(" | ");
+  })();
+
   const trackInteraction = async (eventType: string) => {
     if (!businessId) return;
-    try {
-      await apiRequest("POST", `/api/businesses/${businessId}/track`, { eventType });
-    } catch {
-      // Silent fail for tracking
-    }
+    try { await apiRequest("POST", `/api/businesses/${businessId}/track`, { eventType }); } catch {}
   };
 
-  const isFavorite = id ? isItemSaved(id, "place") : false;
+  const hasTrackedView = useRef(false);
+  useEffect(() => {
+    if (businessId && !hasTrackedView.current) {
+      hasTrackedView.current = true;
+      trackInteraction("detail_view");
+    }
+  }, [businessId]);
 
   const toggleFavorite = () => {
-    if (!id || !place) return;
-    const imageUrl = getPlaceImage(id, place.category);
-    savedToggleItem(id, place.name, "place", { 
-      category: place.category,
-      image: imageUrl,
-      address: place.address,
-      mapUrl: place.mapUrl,
-      latitude: place.latitude,
-      longitude: place.longitude
+    if (!id || !apiBusiness) return;
+    savedToggleItem(id, apiBusiness.name, "place", {
+      category: apiBusiness.categoryId,
+      image: heroImage,
+      address: apiBusiness.address,
+      mapUrl: apiBusiness.mapUrl,
+      latitude: apiBusiness.latitude,
+      longitude: apiBusiness.longitude,
     });
   };
 
-  const openMaps = () => {
+  const toggleAlert = (alertId: string) => {
+    setExpandedAlerts(prev =>
+      prev.includes(alertId) ? prev.filter(x => x !== alertId) : [...prev, alertId]
+    );
+  };
+
+  const openGoogleMaps = () => {
     trackInteraction("map_click");
-    if (place?.mapUrl) {
-      window.open(place.mapUrl, '_blank', 'noopener,noreferrer');
-    } else if (place) {
-      const query = encodeURIComponent(place.name + " Da Nang Vietnam");
-      window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank', 'noopener,noreferrer');
+    const mapUrl = apiBusiness?.mapUrl;
+    if (mapUrl) {
+      window.open(mapUrl, "_blank", "noopener,noreferrer");
+    } else if (apiBusiness?.name) {
+      window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(apiBusiness.name + " Da Nang")}`, "_blank");
     }
   };
 
-  const openKakaoTalk = () => {
-    trackInteraction("kakao_click");
-    if (place?.kakaoUrl) {
-      window.open(place.kakaoUrl, '_blank', 'noopener,noreferrer');
-    } else {
-      window.open("https://open.kakao.com", '_blank', 'noopener,noreferrer');
-    }
-  };
-
-  const openGrab = async () => {
+  const openGrabApp = () => {
+    const addressToCopy = apiBusiness?.address || apiBusiness?.name || "";
     trackInteraction("grab_click");
-    if (!place) return;
-    
-    // Use Vietnamese address for Grab compatibility
-    // Convert Korean address parts to Vietnamese/English
-    let locationText = place.address || `${place.name}, Da Nang, Vietnam`;
-    
-    // Korean to Vietnamese/English address translations
-    const translations: Record<string, string> = {
-      '다낭': 'Da Nang',
-      '꽝남성': 'Quang Nam',
-      '호이안': 'Hoi An',
-      '거리 선착장': 'Pier',
-      '거리': 'Street',
-    };
-    
-    for (const [korean, vietnamese] of Object.entries(translations)) {
-      locationText = locationText.replace(new RegExp(korean, 'g'), vietnamese);
-    }
-    
-    // Ensure it ends with Vietnam if not already
-    if (!locationText.toLowerCase().includes('vietnam')) {
-      locationText += ', Vietnam';
-    }
-    
-    try {
-      await navigator.clipboard.writeText(locationText);
-      toast({
-        title: "주소가 복사되었습니다",
-        description: "Grab 앱에서 목적지에 붙여넣기 하세요",
-      });
-      
-      // Open Grab app after short delay
-      setTimeout(() => {
-        window.location.href = "grab://open";
-      }, 500);
-    } catch (err) {
-      // Clipboard failed - show location in toast for manual copying, don't open Grab
-      toast({
-        title: "직접 복사해주세요",
-        description: locationText,
-        duration: 10000,
-      });
-    }
-  };
-
-  const openWebsite = (url: string) => {
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
-
-  const fromParam = new URLSearchParams(window.location.search).get('from');
-  const goBack = () => {
-    if (fromParam === 'currency') {
-      setLocation("/currency");
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(addressToCopy).catch(() => {});
     } else {
-      setLocation("/places");
+      try {
+        const el = document.createElement("textarea");
+        el.value = addressToCopy;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand("copy");
+        document.body.removeChild(el);
+      } catch {}
+    }
+    toast({
+      title: "📋 주소가 복사되었습니다",
+      description: "Grab 앱에서 목적지 검색창에 붙여넣기 하세요",
+      duration: 4000,
+    });
+    setTimeout(() => {
+      if (apiBusiness?.latitude && apiBusiness?.longitude) {
+        window.location.href = `grab://open?screenType=BOOKING&dropoffLatLng=${apiBusiness.latitude},${apiBusiness.longitude}&dropoffAddress=${encodeURIComponent(addressToCopy)}`;
+      } else {
+        window.location.href = `grab://open?screenType=BOOKING&dropoffAddress=${encodeURIComponent(addressToCopy)}`;
+      }
+    }, 300);
+  };
+
+  const getAlertTypeStyle = (type: string) => {
+    switch (type) {
+      case "notice": return { bg: "bg-blue-100 dark:bg-blue-900/30", text: "text-blue-700 dark:text-blue-300", label: "공지" };
+      case "event": return { bg: "bg-purple-100 dark:bg-purple-900/30", text: "text-purple-700 dark:text-purple-300", label: "이벤트" };
+      case "discount": return { bg: "bg-red-100 dark:bg-red-900/30", text: "text-red-700 dark:text-red-300", label: "할인" };
+      case "coupon": return { bg: "bg-green-100 dark:bg-green-900/30", text: "text-green-700 dark:text-green-300", label: "쿠폰" };
+      default: return { bg: "bg-gray-100 dark:bg-gray-800", text: "text-gray-700 dark:text-gray-300", label: "알림" };
     }
   };
+
+  const fromParam = new URLSearchParams(window.location.search).get("from");
+  const goBack = () => setLocation(fromParam === "currency" ? "/currency" : "/places");
+
+  const isRestaurant = apiBusiness?.categoryId === "restaurant" || apiBusiness?.categoryId === "vn-restaurant";
+  const deliverykUrl = apiBusiness?.deliverykUrl;
+  const mapUrl = apiBusiness?.mapUrl;
+  const kakaoUrl = apiBusiness?.kakaoUrl;
+  const hasGrab = !!(apiBusiness?.latitude && apiBusiness?.longitude) || !!apiBusiness?.address;
 
   if (isApiBusiness && isApiLoading) {
     return (
-      <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] flex items-center justify-center pb-20">
+      <div className="min-h-screen bg-[#E8E8E8] dark:bg-[#1A1A1A] flex items-center justify-center">
         <div className="text-center">
-          <div className="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin mx-auto mb-2" style={{ borderColor: primaryColor, borderTopColor: 'transparent' }} />
+          <div className="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin mx-auto mb-2" style={{ borderColor: primaryColor, borderTopColor: "transparent" }} />
           <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">로딩 중...</p>
         </div>
       </div>
     );
   }
 
-  if (!place) {
+  if (!apiBusiness) {
     return (
-      <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] flex items-center justify-center pb-20">
+      <div className="min-h-screen bg-[#E8E8E8] dark:bg-[#1A1A1A] flex items-center justify-center">
         <p className="text-[#666666] dark:text-[#BBBBBB]">업소 정보를 찾을 수 없습니다.</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-24">
+    <div className="min-h-screen bg-[#E8E8E8] dark:bg-[#1A1A1A]">
       <div className="max-w-4xl mx-auto">
-      <div className="relative h-[250px] md:h-[350px]">
-        <img
-          src={heroImage}
-          alt={place.name}
-          className="w-full h-full object-cover"
-          onError={(e) => {
-            (e.target as HTMLImageElement).style.display = 'none';
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-
-        <button 
-          onClick={goBack}
-          className="absolute top-4 left-4 w-11 h-11 rounded-full bg-black/30 flex items-center justify-center transition-opacity hover:opacity-80"
-          data-testid="button-back"
-        >
-          <ArrowLeft className="w-6 h-6 text-white" />
-        </button>
-
-        <button
-          onClick={toggleFavorite}
-          className="absolute top-4 right-4 w-11 h-11 rounded-full bg-black/30 flex items-center justify-center transition-opacity hover:opacity-80"
-          data-testid="button-favorite"
-        >
-          <Heart 
-            className={`w-6 h-6 ${isFavorite ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
+        <div className="relative w-full" style={{ aspectRatio: "3 / 1.95" }}>
+          <img
+            src={heroImage}
+            alt={apiBusiness.name}
+            className="w-full h-full object-cover"
+            onError={(e) => { (e.target as HTMLImageElement).src = ""; }}
           />
-        </button>
-      </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
 
-      <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] -mt-5 mx-4 md:mx-5 p-5 md:p-6 shadow-[0px_2px_4px_rgba(0,0,0,0.08)] relative z-10">
-        <div className="mb-4">
-          <h1 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
-            {place.name}
-          </h1>
-          <span className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-0.5 block">
-            {place.category}
-          </span>
-        </div>
-
-        <p className="text-[15px] text-[#666666] dark:text-[#BBBBBB] leading-[22px] mb-5">
-          {place.description}
-        </p>
-
-        {hasActiveAlerts && (
-          <div className="mb-5 flex flex-col gap-2">
-            {alerts.map((alert) => {
-              const isCoupon = alert.type === "coupon";
-              const isDiscount = alert.type === "discount";
-              const isEvent = alert.type === "event";
-              const isNotice = alert.type === "notice";
-              const bgColor = isCoupon ? "#FF6B6B" : isDiscount ? "#FF9F43" : isEvent ? "#6C5CE7" : "#00B894";
-
-              return (
-                <div
-                  key={alert.id}
-                  className="rounded-xl p-4 cursor-pointer transition-opacity hover:opacity-90"
-                  style={{ backgroundColor: `${bgColor}10` }}
-                  onClick={() => {
-                    trackInteraction(isCoupon ? "coupon_click" : isDiscount ? "discount_click" : "card_click");
-                    setSelectedAlert(alert);
-                    setAlertModalOpen(true);
-                  }}
-                  data-testid={`alert-inline-${alert.type}-${alert.id}`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-                      style={{ backgroundColor: bgColor }}
-                    >
-                      {isCoupon && <Gift className="w-4 h-4 text-white" />}
-                      {isDiscount && <Tag className="w-4 h-4 text-white" />}
-                      {isEvent && <Bell className="w-4 h-4 text-white" />}
-                      {isNotice && <Bell className="w-4 h-4 text-white" />}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium" style={{ color: bgColor }}>
-                        {alert.title}
-                      </p>
-                      {alert.message && (
-                        <p className="text-xs line-clamp-1 whitespace-pre-wrap" style={{ color: bgColor, opacity: 0.7 }}>
-                          {alert.message}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        <div className="mb-5">
-          <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
-            서비스
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            {place.services.map((service, index) => (
-              <div
-                key={index}
-                className="flex items-center gap-1 px-3 py-1 rounded-full"
-                style={{ backgroundColor: `${primaryColor}15` }}
-              >
-                <Check className="w-3.5 h-3.5" style={{ color: primaryColor }} />
-                <span 
-                  className="text-[13px] font-medium"
-                  style={{ color: primaryColor }}
-                >
-                  {service}
-                </span>
+          {businessStatus.status !== "open" && (
+            <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-[5]">
+              <div className="bg-black/70 px-5 py-4 rounded-xl text-center max-w-[85%]">
+                <Clock className="w-7 h-7 text-white mx-auto mb-2" />
+                <p className="text-white text-base font-medium leading-relaxed whitespace-pre-line">
+                  {businessStatus.message}
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mb-3">
-          <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
-            위치/연락처/영업시간
-          </h2>
-        </div>
-
-        <div className="flex flex-col gap-3">
-          <div className="flex items-start gap-3">
-            <MapPin className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-            <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
-              {place.address}
-            </span>
-          </div>
-          <div className="flex items-start gap-3">
-            <Clock className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-            <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
-              {place.hours}
-            </span>
-          </div>
-          {place.phone !== "해당없음" && (
-            <div className="flex items-start gap-3">
-              <Phone className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-              <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
-                {place.phone}
-              </span>
             </div>
-          )}
-          {place.website && (
-            <div 
-              className="flex items-start gap-3 cursor-pointer hover:opacity-70 transition-opacity"
-              onClick={() => openWebsite(place.website!)}
-            >
-              <Globe className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-              <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5 underline">
-                {place.website}
-              </span>
-            </div>
-          )}
-        </div>
-
-        <div className="flex gap-3 mt-8">
-          {place.category !== "환전소" && (
-          <button 
-            onClick={openKakaoTalk}
-            className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#FEE500] transition-opacity hover:opacity-80"
-            data-testid="button-kakao"
-          >
-            <MessageSquare className="w-5 h-5 text-[#3C1E1E] fill-[#3C1E1E]" />
-            <span className="text-sm font-semibold text-[#3C1E1E]">카톡문의</span>
-          </button>
           )}
 
           <button
-            onClick={openMaps}
-            className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity hover:opacity-80"
-            style={{ backgroundColor: primaryColor }}
-            data-testid="button-directions"
+            onClick={goBack}
+            className="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
+            data-testid="button-back"
           >
-            <MapPin className="w-5 h-5 text-white" />
-            <span className="text-sm font-semibold text-white">위치보기</span>
+            <ArrowLeft className="w-6 h-6 text-white" />
           </button>
 
-          <button 
-            onClick={openGrab}
-            className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#00B14F] transition-opacity hover:opacity-80"
-            data-testid="button-grab"
+          <button
+            onClick={toggleFavorite}
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
+            data-testid="button-favorite"
           >
-            <span className="text-[15px] font-bold text-white">Grab</span>
+            <Heart className={`w-6 h-6 ${isFavorite ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`} />
           </button>
         </div>
-      </div>
-      </div>
 
-      {/* Alert Modal */}
-      {alertModalOpen && selectedAlert && (
-        <div 
-          className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
-          onClick={() => setAlertModalOpen(false)}
-        >
-          <div 
-            className="bg-white dark:bg-[#1A1A1A] rounded-2xl w-full max-w-md p-6 relative"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setAlertModalOpen(false)}
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#F0F0F0] dark:bg-white/10 flex items-center justify-center"
-              data-testid="button-close-alert-modal"
-            >
-              <X className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
-            </button>
-            
-            <div className="flex items-center gap-3 mb-4">
-              <div 
-                className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                  selectedAlert.type === "coupon" ? "bg-[#FF6B6B]" : 
-                  selectedAlert.type === "discount" ? "bg-[#FF9F43]" : 
-                  selectedAlert.type === "event" ? "bg-[#6C5CE7]" :
-                  "bg-[#00B894]"
-                }`}
-              >
-                {selectedAlert.type === "coupon" && <Gift className="w-5 h-5 text-white" />}
-                {selectedAlert.type === "discount" && <Tag className="w-5 h-5 text-white" />}
-                {selectedAlert.type === "event" && <Bell className="w-5 h-5 text-white" />}
-                {selectedAlert.type === "notice" && <Bell className="w-5 h-5 text-white" />}
-              </div>
+        <div className="relative -mt-6 mx-3 bg-white dark:bg-[#2A2C2E] rounded-3xl shadow-2xl pb-6 z-10">
+          <div className="p-5 space-y-5">
+            <div>
+              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{apiBusiness.name}</h2>
+              <p className="text-xs text-[#999999] dark:text-[#888888] mt-0.5">{subcategoryName}</p>
+              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-3 leading-relaxed">{apiBusiness.description}</p>
+            </div>
+
+            {activeAlerts.length > 0 && (
               <div>
-                <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
-                  selectedAlert.type === "coupon" ? "bg-[#FF6B6B]/20 text-[#FF6B6B]" : 
-                  selectedAlert.type === "discount" ? "bg-[#FF9F43]/20 text-[#FF9F43]" : 
-                  selectedAlert.type === "event" ? "bg-[#6C5CE7]/20 text-[#6C5CE7]" :
-                  "bg-[#00B894]/20 text-[#00B894]"
-                }`}>
-                  {selectedAlert.type === "coupon" ? "쿠폰" : 
-                   selectedAlert.type === "discount" ? "할인" : 
-                   selectedAlert.type === "event" ? "이벤트" : "공지"}
-                </span>
+                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                  <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                  업소알림
+                </h3>
+                <div className="space-y-3">
+                  {activeAlerts.map((alert) => {
+                    const style = getAlertTypeStyle(alert.type);
+                    const isExpanded = expandedAlerts.includes(alert.id);
+                    const canExpand = !!(alert.message && alert.message.length > 30) || !!(alert.details || alert.linkUrl) || !!((alert.type === "discount" || alert.type === "coupon") && alert.discountRate);
+                    return (
+                      <div key={alert.id} className={`${style.bg} rounded-xl overflow-hidden`}>
+                        <button
+                          onClick={() => canExpand && toggleAlert(alert.id)}
+                          className={`w-full p-3 text-left ${canExpand ? "cursor-pointer" : "cursor-default"}`}
+                        >
+                          <div className="flex items-start gap-2">
+                            <span className={`text-[10px] px-2 py-0.5 rounded-full ${style.text} font-medium border border-current shrink-0`}>
+                              {style.label}
+                            </span>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center justify-between gap-2">
+                                <p className={`text-sm font-medium ${style.text}`}>{alert.title}</p>
+                                {canExpand && (isExpanded ? <ChevronUp className={`w-4 h-4 ${style.text} shrink-0`} /> : <ChevronDown className={`w-4 h-4 ${style.text} shrink-0`} />)}
+                              </div>
+                              {alert.message && (
+                                <p className={`text-xs ${style.text} opacity-80 mt-1 ${!isExpanded ? "line-clamp-1" : "whitespace-pre-line"}`}>{alert.message}</p>
+                              )}
+                            </div>
+                          </div>
+                        </button>
+                        {isExpanded && (alert.details || alert.linkUrl) && (
+                          <div className="px-3 pb-3 pt-0">
+                            <div className="border-t border-current/10 pt-3">
+                              {alert.details && <p className={`text-xs ${style.text} opacity-70 leading-relaxed whitespace-pre-line`}>{alert.details}</p>}
+                              {alert.linkUrl && alert.linkLabel && (
+                                <button onClick={() => window.open(alert.linkUrl!, "_blank")} className={`text-xs ${style.text} underline mt-3 font-medium`}>
+                                  {alert.linkLabel}
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <div>
+              <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                서비스
+              </h3>
+              {services.length > 0 ? (
+                <div className="flex flex-wrap gap-2">
+                  {services.map((service, idx) => (
+                    <span key={idx} className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E0E0E0] dark:border-[#444444] text-[#666666] dark:text-[#BBBBBB] bg-[#F8F9FA] dark:bg-[#333333]">
+                      {service}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-sm text-[#999999]">서비스 정보 없음</p>
+              )}
+            </div>
+
+            <div>
+              <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                {apiBusiness.menuTitle || "메뉴 가격표"}
+              </h3>
+              {menuItems.length > 0 ? (
+                <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl overflow-hidden">
+                  {menuItems.map((item, idx) => (
+                    <div key={idx} className={`flex justify-between items-center px-4 py-3 ${idx !== menuItems.length - 1 ? "border-b border-[#E8E8E8] dark:border-[#333333]" : ""}`}>
+                      <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
+                      <span className="text-sm font-medium" style={{ color: primaryColor }}>{item.price}</span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-sm text-[#999999]">메뉴 정보 없음</p>
+              )}
+            </div>
+
+            <div>
+              <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                위치 및 연락처
+              </h3>
+              <div className="space-y-1">
+                {apiBusiness.address && (
+                  <div className="flex items-center gap-3 py-2">
+                    <MapPin className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                    <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">{apiBusiness.address}</span>
+                  </div>
+                )}
+                {hoursStr && (
+                  <div className="flex items-center gap-3 py-2">
+                    <Clock className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                    <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{hoursStr}</span>
+                  </div>
+                )}
+                {apiBusiness.phone && (
+                  <div className="flex items-center gap-3 py-2">
+                    <Phone className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                    <a href={`tel:${apiBusiness.phone}`} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{apiBusiness.phone}</a>
+                  </div>
+                )}
+                {apiBusiness.website && (
+                  <div className="flex items-center gap-3 py-2">
+                    <Globe className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                    <a href={apiBusiness.website} target="_blank" rel="noopener noreferrer" className="text-sm underline" style={{ color: primaryColor }}>
+                      {apiBusiness.website}
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
-            
-            <h3 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">
-              {selectedAlert.title}
-            </h3>
-            
-            <p className="text-[#666666] dark:text-[#BBBBBB] leading-relaxed whitespace-pre-wrap">
-              {selectedAlert.message}
-            </p>
-            
-            {(selectedAlert.type === "coupon" || selectedAlert.type === "discount") && (
+
+            <div className="pt-4 border-t border-[#E8E8E8] dark:border-[#333] flex gap-2">
+              {isRestaurant ? (
+                <button
+                  onClick={() => { if (deliverykUrl) window.open(deliverykUrl, "_blank", "noopener,noreferrer"); }}
+                  className={`flex-1 py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2 text-white ${deliverykUrl ? "" : "opacity-50 cursor-not-allowed"}`}
+                  style={{ backgroundColor: "#1a237e" }}
+                  disabled={!deliverykUrl}
+                  data-testid="button-deliveryk"
+                >
+                  <FaMotorcycle size={16} color="white" />
+                  <span className="text-white">배달K</span>
+                </button>
+              ) : (
+                kakaoUrl ? (
+                  <a
+                    href={kakaoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 py-3.5 rounded-full text-sm font-semibold flex items-center justify-center gap-2 no-underline"
+                    style={{ backgroundColor: "#FEE500", color: "#3A1D1D" }}
+                    onClick={() => trackInteraction("kakao_click")}
+                    data-testid="button-kakao"
+                  >
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                    카카오톡 문의
+                  </a>
+                ) : (
+                  <button
+                    className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 text-white opacity-50 cursor-not-allowed"
+                    style={{ backgroundColor: "#1a237e" }}
+                    disabled
+                    data-testid="button-reservation"
+                  >
+                    <CalendarPlus className="w-4 h-4" />
+                    예약문의
+                  </button>
+                )
+              )}
+
               <button
-                onClick={() => {
-                  toast({
-                    title: selectedAlert.type === "coupon" ? "쿠폰이 저장되었습니다" : "할인 정보가 저장되었습니다",
-                    description: "업소 방문 시 직원에게 보여주세요",
-                  });
-                  setAlertModalOpen(false);
-                }}
-                className="w-full mt-6 py-3 rounded-xl font-semibold text-white transition-opacity hover:opacity-80"
-                style={{ backgroundColor: selectedAlert.type === "coupon" ? "#FF6B6B" : "#FF9F43" }}
-                data-testid="button-save-coupon"
+                onClick={mapUrl ? openGoogleMaps : undefined}
+                className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
+                  mapUrl
+                    ? "bg-[#60AFFF] text-white"
+                    : "bg-[#E5E5E5] dark:bg-[#333] text-[#999999] border-transparent cursor-not-allowed"
+                }`}
+                disabled={!mapUrl}
+                data-testid="button-detail-map"
               >
-                {selectedAlert.type === "coupon" ? "쿠폰 저장하기" : "할인 정보 저장"}
+                <MapPin className="w-4 h-4" />
+                위치보기
               </button>
-            )}
+
+              <button
+                onClick={hasGrab ? openGrabApp : undefined}
+                className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
+                  hasGrab ? "bg-[#00B14F] text-white" : "bg-[#E5E5E5] dark:bg-[#333] text-[#999999] cursor-not-allowed"
+                }`}
+                disabled={!hasGrab}
+                data-testid="button-grab"
+              >
+                <Car className="w-4 h-4" />
+                Grab
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="h-24 bg-[#E8E8E8] dark:bg-[#1A1A1A]" />
+      </div>
+
+      <BottomTabNav />
+
+      {alertModalOpen && selectedAlert && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={() => setAlertModalOpen(false)}>
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl w-full max-w-md p-6 relative" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setAlertModalOpen(false)} className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#F0F0F0] dark:bg-white/10 flex items-center justify-center">
+              <span className="text-[#666666] dark:text-[#BBBBBB] text-lg leading-none">×</span>
+            </button>
+            <h3 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">{selectedAlert.title}</h3>
+            <p className="text-[#666666] dark:text-[#BBBBBB] leading-relaxed whitespace-pre-wrap">{selectedAlert.message}</p>
           </div>
         </div>
       )}

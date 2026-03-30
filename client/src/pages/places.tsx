@@ -1031,8 +1031,8 @@ const PlaceDetailView = memo(function PlaceDetailView({
                 ) : (
                   <button
                     onClick={place.mapUrl ? () => openGoogleMaps(place.mapUrl) : undefined}
-                    className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 border ${
-                      place.mapUrl ? 'bg-white dark:bg-[#2A2C2E] text-[#1A1A1A] dark:text-[#ECEDEE] border-[#E0E0E0] dark:border-[#444]' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] border-transparent cursor-not-allowed'
+                    className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
+                      place.mapUrl ? 'bg-[#60AFFF] text-white' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] cursor-not-allowed'
                     }`}
                     disabled={!place.mapUrl}
                     data-testid="button-detail-map"
