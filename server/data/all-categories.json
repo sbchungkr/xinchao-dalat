@@ -1201,26 +1201,14 @@
   },
   {
     "id": "vn-cafe-modern",
-    "name": "모던 카페",
+    "name": "모던카페",
     "icon": "☕",
     "parent_id": "vn-cafe",
     "level": 2,
     "sort_order": 11,
     "is_active": true,
     "created_at": "2026-03-30 16:08:20.540189",
-    "updated_at": "2026-03-30 16:08:20.540189",
-    "business_origin": "vietnamese"
-  },
-  {
-    "id": "vn-cafe-rooftop",
-    "name": "루프탑/뷰카페",
-    "icon": "☕",
-    "parent_id": "vn-cafe",
-    "level": 2,
-    "sort_order": 10,
-    "is_active": true,
-    "created_at": "2026-03-30 16:08:20.16653",
-    "updated_at": "2026-03-30 16:08:20.16653",
+    "updated_at": "2026-03-30 16:20:10.742488",
     "business_origin": "vietnamese"
   },
   {
