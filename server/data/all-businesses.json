@@ -10389,95 +10389,6 @@
     "delivery_k_url": null
   },
   {
-    "id": "vn-985021a9-cd1b-4b90-8638-dc91740a522e",
-    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-    "name": "레전드 다낭 골프 리조트",
-    "category_id": "vn-golf",
-    "subcategory_id": "course",
-    "description": "다낭 최고급 골프 리조트입니다. 그렉 노먼과 잭 니클라우스가 설계한 2개의 월드클래스 코스(노먼코스 AB, 니클라우스코스 CD)를 보유하고 있습니다. 오션뷰 링크스 스타일의 아름다운 경관과 최상급 시설을 자랑합니다. 다낭 시내에서 약 20분 거리입니다.",
-    "main_image": "/golf-images/legend-golf.jpg",
-    "gallery_images": [],
-    "services": [
-      "36홀 (2코스)",
-      "그렉 노먼 설계",
-      "니클라우스 설계",
-      "캐디 포함",
-      "카트 포함",
-      "프로샵",
-      "레스토랑",
-      "라커룸"
-    ],
-    "menu_title": "그린피 요금 (캐디+카트 포함)",
-    "menu_items": [
-      {
-        "name": "노먼코스 평일 (18홀)",
-        "price": "2,950,000 VND"
-      },
-      {
-        "name": "노먼코스 주말 (18홀)",
-        "price": "3,550,000 VND"
-      },
-      {
-        "name": "니클라우스코스 평일 (18홀)",
-        "price": "3,250,000 VND"
-      },
-      {
-        "name": "니클라우스코스 주말 (18홀)",
-        "price": "3,850,000 VND"
-      },
-      {
-        "name": "캐디팁 (권장)",
-        "price": "450,000 - 500,000 VND"
-      }
-    ],
-    "phone": "+84-236-395-8111",
-    "kakao_url": "https://pf.kakao.com/legenddanang",
-    "website": "https://legenddananggolf.com",
-    "address": "Hòa Hải, Ngũ Hành Sơn, Đà Nẵng",
-    "map_url": "https://maps.app.goo.gl/legenddanang",
-    "latitude": 16.0234,
-    "longitude": 108.2345,
-    "business_hours": {
-      "holiday": "",
-      "weekday": "06:00 - 18:30 (티오프 06:00-12:30)",
-      "weekend": "",
-      "breakTime": ""
-    },
-    "alerts": [
-      {
-        "id": "alert-38-1",
-        "type": "discount",
-        "title": "얼리버드 20% 할인",
-        "details": "얼리버드 특가!\n\n• 티오프 시간: 06:00-07:00\n• 할인율: 그린피 20%\n• 사전 예약 필수\n• 두 코스 모두 적용\n\n아침 일찍 시원한 라운딩을 즐기세요!",
-        "message": "06:00-07:00 티오프 시 그린피 20% 할인",
-        "isActive": true
-      },
-      {
-        "id": "alert-38-2",
-        "type": "event",
-        "title": "숙박+골프 패키지",
-        "message": "리조트 숙박 시 그린피 할인",
-        "isActive": true
-      }
-    ],
-    "status": "approved",
-    "rejection_reason": null,
-    "is_active": true,
-    "is_featured": false,
-    "order": 38,
-    "view_count": 0,
-    "created_at": "2026-01-15T12:24:30.115Z",
-    "updated_at": "2026-03-25T11:29:24.560Z",
-    "approved_at": null,
-    "approved_by": null,
-    "is_premium": false,
-    "is_paid": false,
-    "business_origin": "vietnamese",
-    "gps_location": null,
-    "biz_number": 76,
-    "delivery_k_url": null
-  },
-  {
     "id": "985021a9-cd1b-4b90-8638-dc91740a522e",
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "레전드 다낭 골프 리조트",
@@ -10564,6 +10475,95 @@
     "business_origin": "korean",
     "gps_location": null,
     "biz_number": 75,
+    "delivery_k_url": null
+  },
+  {
+    "id": "vn-985021a9-cd1b-4b90-8638-dc91740a522e",
+    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
+    "name": "레전드 다낭 골프 리조트",
+    "category_id": "vn-golf",
+    "subcategory_id": "course",
+    "description": "다낭 최고급 골프 리조트입니다. 그렉 노먼과 잭 니클라우스가 설계한 2개의 월드클래스 코스(노먼코스 AB, 니클라우스코스 CD)를 보유하고 있습니다. 오션뷰 링크스 스타일의 아름다운 경관과 최상급 시설을 자랑합니다. 다낭 시내에서 약 20분 거리입니다.",
+    "main_image": "/golf-images/legend-golf.jpg",
+    "gallery_images": [],
+    "services": [
+      "36홀 (2코스)",
+      "그렉 노먼 설계",
+      "니클라우스 설계",
+      "캐디 포함",
+      "카트 포함",
+      "프로샵",
+      "레스토랑",
+      "라커룸"
+    ],
+    "menu_title": "그린피 요금 (캐디+카트 포함)",
+    "menu_items": [
+      {
+        "name": "노먼코스 평일 (18홀)",
+        "price": "2,950,000 VND"
+      },
+      {
+        "name": "노먼코스 주말 (18홀)",
+        "price": "3,550,000 VND"
+      },
+      {
+        "name": "니클라우스코스 평일 (18홀)",
+        "price": "3,250,000 VND"
+      },
+      {
+        "name": "니클라우스코스 주말 (18홀)",
+        "price": "3,850,000 VND"
+      },
+      {
+        "name": "캐디팁 (권장)",
+        "price": "450,000 - 500,000 VND"
+      }
+    ],
+    "phone": "+84-236-395-8111",
+    "kakao_url": "https://pf.kakao.com/legenddanang",
+    "website": "https://legenddananggolf.com",
+    "address": "Hòa Hải, Ngũ Hành Sơn, Đà Nẵng",
+    "map_url": "https://maps.app.goo.gl/legenddanang",
+    "latitude": 16.0234,
+    "longitude": 108.2345,
+    "business_hours": {
+      "holiday": "",
+      "weekday": "06:00 - 18:30 (티오프 06:00-12:30)",
+      "weekend": "",
+      "breakTime": ""
+    },
+    "alerts": [
+      {
+        "id": "alert-38-1",
+        "type": "discount",
+        "title": "얼리버드 20% 할인",
+        "details": "얼리버드 특가!\n\n• 티오프 시간: 06:00-07:00\n• 할인율: 그린피 20%\n• 사전 예약 필수\n• 두 코스 모두 적용\n\n아침 일찍 시원한 라운딩을 즐기세요!",
+        "message": "06:00-07:00 티오프 시 그린피 20% 할인",
+        "isActive": true
+      },
+      {
+        "id": "alert-38-2",
+        "type": "event",
+        "title": "숙박+골프 패키지",
+        "message": "리조트 숙박 시 그린피 할인",
+        "isActive": true
+      }
+    ],
+    "status": "approved",
+    "rejection_reason": null,
+    "is_active": true,
+    "is_featured": false,
+    "order": 38,
+    "view_count": 0,
+    "created_at": "2026-01-15T12:24:30.115Z",
+    "updated_at": "2026-03-25T11:29:24.560Z",
+    "approved_at": null,
+    "approved_by": null,
+    "is_premium": false,
+    "is_paid": false,
+    "business_origin": "vietnamese",
+    "gps_location": null,
+    "biz_number": 76,
     "delivery_k_url": null
   },
   {
@@ -14415,6 +14415,50 @@
     "delivery_k_url": null
   },
   {
+    "id": "b1a2c3d4-0020-4000-a001-000000000020",
+    "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
+    "name": "쥬스언니",
+    "category_id": "vn-cafe",
+    "subcategory_id": "juice",
+    "description": "블루비치 호텔 옆의 쥬스 가게",
+    "main_image": "/cafe-images/juice-unni.jpg",
+    "gallery_images": [],
+    "services": null,
+    "menu_title": "메뉴",
+    "menu_items": [],
+    "phone": null,
+    "kakao_url": null,
+    "website": null,
+    "address": "121 D. Đình Nghệ, An Hải, Sơn Trà, Đà Nẵng",
+    "map_url": "https://maps.app.goo.gl/L1oGwoghSHozQWZQ8",
+    "latitude": 16.068615,
+    "longitude": 108.238266,
+    "business_hours": {
+      "holiday": "",
+      "weekday": "매일 AM 7:00~PM 8:00",
+      "weekend": "",
+      "breakTime": "",
+      "emergencyClosure": ""
+    },
+    "alerts": [],
+    "status": "approved",
+    "rejection_reason": null,
+    "is_active": true,
+    "is_featured": false,
+    "order": 200,
+    "view_count": 0,
+    "created_at": "2026-03-23T18:06:36.423Z",
+    "updated_at": "2026-03-30T16:31:15.051Z",
+    "approved_at": null,
+    "approved_by": null,
+    "is_premium": false,
+    "is_paid": false,
+    "business_origin": "vietnamese",
+    "gps_location": "16.068615, 108.238267",
+    "biz_number": 485,
+    "delivery_k_url": null
+  },
+  {
     "id": "c2b3d4e5-0004-4000-b001-000000000004",
     "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
     "name": "포포인츠 바이 쉐라톤 (Four Points by Sheraton)",
@@ -14500,50 +14544,6 @@
     "business_origin": "vietnamese",
     "gps_location": "16.071042, 108.229146",
     "biz_number": 563,
-    "delivery_k_url": null
-  },
-  {
-    "id": "b1a2c3d4-0020-4000-a001-000000000020",
-    "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
-    "name": "쥬스언니",
-    "category_id": "vn-cafe",
-    "subcategory_id": "juice",
-    "description": "블루비치 호텔 옆의 쥬스 가게",
-    "main_image": "/cafe-images/juice-unni.jpg",
-    "gallery_images": [],
-    "services": null,
-    "menu_title": "메뉴",
-    "menu_items": [],
-    "phone": null,
-    "kakao_url": null,
-    "website": null,
-    "address": "121 D. Đình Nghệ, An Hải, Sơn Trà, Đà Nẵng",
-    "map_url": "https://maps.app.goo.gl/L1oGwoghSHozQWZQ8",
-    "latitude": 16.068615,
-    "longitude": 108.238266,
-    "business_hours": {
-      "holiday": "",
-      "weekday": "매일 AM 7:00~PM 8:00",
-      "weekend": "",
-      "breakTime": "",
-      "emergencyClosure": ""
-    },
-    "alerts": [],
-    "status": "approved",
-    "rejection_reason": null,
-    "is_active": true,
-    "is_featured": false,
-    "order": 200,
-    "view_count": 0,
-    "created_at": "2026-03-23T18:06:36.423Z",
-    "updated_at": "2026-03-30T16:31:15.051Z",
-    "approved_at": null,
-    "approved_by": null,
-    "is_premium": false,
-    "is_paid": false,
-    "business_origin": "vietnamese",
-    "gps_location": "16.068615, 108.238267",
-    "biz_number": 485,
     "delivery_k_url": null
   },
   {
@@ -16158,6 +16158,53 @@
     "delivery_k_url": null
   },
   {
+    "id": "kim-my-kim-exchange",
+    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
+    "name": "Prime환전소(안트엉)",
+    "category_id": "exchange",
+    "subcategory_id": null,
+    "description": "다낭 안트엉 외국인 거리에 위치한 환전소 입니다. 환전, 오토바이렌탈, 비자런 서비스등을 제공합니다. 환전율은 한시장과 거의 동일하거나 약간 좋을때가 있습니다.",
+    "main_image": "/currency-images/prime-exchange.jpg",
+    "gallery_images": [],
+    "services": [
+      "환전",
+      "오토바이렌탈",
+      "비자런서비스"
+    ],
+    "menu_title": null,
+    "menu_items": [],
+    "phone": "0395276967",
+    "kakao_url": null,
+    "website": null,
+    "address": "28 Le Lo, Ngũ Hanh Son, Da Nang",
+    "map_url": "https://maps.app.goo.gl/Bd9HmwFcMbRoovft9",
+    "latitude": 16.053247,
+    "longitude": 108.24497,
+    "business_hours": {
+      "holiday": "",
+      "weekday": "매일 08:00 ~ 19:00",
+      "weekend": "매일 08:00 ~ 19:00",
+      "breakTime": ""
+    },
+    "alerts": [],
+    "status": "approved",
+    "rejection_reason": null,
+    "is_active": true,
+    "is_featured": false,
+    "order": 205,
+    "view_count": 5,
+    "created_at": "2026-03-12T05:54:52.683Z",
+    "updated_at": "2026-03-25T11:29:24.216Z",
+    "approved_at": null,
+    "approved_by": null,
+    "is_premium": false,
+    "is_paid": false,
+    "business_origin": "vietnamese",
+    "gps_location": "16.053248264526324, 108.24497335765989",
+    "biz_number": 183,
+    "delivery_k_url": null
+  },
+  {
     "id": "29ffa008-d997-4da5-bb3e-fea59c35dbf8",
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "다낭스크린 골프",
@@ -16228,53 +16275,6 @@
     "business_origin": "korean",
     "gps_location": null,
     "biz_number": 91,
-    "delivery_k_url": null
-  },
-  {
-    "id": "kim-my-kim-exchange",
-    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-    "name": "Prime환전소(안트엉)",
-    "category_id": "exchange",
-    "subcategory_id": null,
-    "description": "다낭 안트엉 외국인 거리에 위치한 환전소 입니다. 환전, 오토바이렌탈, 비자런 서비스등을 제공합니다. 환전율은 한시장과 거의 동일하거나 약간 좋을때가 있습니다.",
-    "main_image": "/currency-images/prime-exchange.jpg",
-    "gallery_images": [],
-    "services": [
-      "환전",
-      "오토바이렌탈",
-      "비자런서비스"
-    ],
-    "menu_title": null,
-    "menu_items": [],
-    "phone": "0395276967",
-    "kakao_url": null,
-    "website": null,
-    "address": "28 Le Lo, Ngũ Hanh Son, Da Nang",
-    "map_url": "https://maps.app.goo.gl/Bd9HmwFcMbRoovft9",
-    "latitude": 16.053247,
-    "longitude": 108.24497,
-    "business_hours": {
-      "holiday": "",
-      "weekday": "매일 08:00 ~ 19:00",
-      "weekend": "매일 08:00 ~ 19:00",
-      "breakTime": ""
-    },
-    "alerts": [],
-    "status": "approved",
-    "rejection_reason": null,
-    "is_active": true,
-    "is_featured": false,
-    "order": 205,
-    "view_count": 5,
-    "created_at": "2026-03-12T05:54:52.683Z",
-    "updated_at": "2026-03-25T11:29:24.216Z",
-    "approved_at": null,
-    "approved_by": null,
-    "is_premium": false,
-    "is_paid": false,
-    "business_origin": "vietnamese",
-    "gps_location": "16.053248264526324, 108.24497335765989",
-    "biz_number": 183,
     "delivery_k_url": null
   },
   {
@@ -16770,90 +16770,6 @@
     "delivery_k_url": null
   },
   {
-    "id": "f844616a-ab34-409a-93f3-7f1f93bc9ae6",
-    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-    "name": "빈펄 남호이안 골프클럽",
-    "category_id": "golf",
-    "subcategory_id": "course",
-    "description": "2018년에 오픈한 빈펄 리조트 내 골프장입니다. 평지 코스로 중급 난이도이며, 페어웨이와 그린 관리가 우수합니다. 빈펄랜드 테마파크, 사파리와 함께 가족 여행객에게 인기가 높습니다. 다낭 시내에서 약 60분 거리입니다.",
-    "main_image": "/category-images/golf.webp",
-    "gallery_images": [],
-    "services": [
-      "18홀",
-      "평지 코스",
-      "중급 난이도",
-      "캐디 포함",
-      "카트 포함",
-      "빈펄랜드 인접",
-      "사파리 인접"
-    ],
-    "menu_title": "그린피 요금 (캐디+카트 포함)",
-    "menu_items": [
-      {
-        "name": "평일 (18홀)",
-        "price": "2,950,000 VND"
-      },
-      {
-        "name": "주말/공휴일 (18홀)",
-        "price": "3,550,000 VND"
-      },
-      {
-        "name": "트와일라잇 (14시 이후)",
-        "price": "1,600,000 VND"
-      },
-      {
-        "name": "캐디팁 (권장)",
-        "price": "400,000 - 500,000 VND"
-      }
-    ],
-    "phone": "+84-235-367-9999",
-    "kakao_url": null,
-    "website": "https://vinpearl.com/golf",
-    "address": "Bình Minh, Thăng Bình, Quảng Nam",
-    "map_url": "https://maps.app.goo.gl/vinpearlhoian",
-    "latitude": 15.8234,
-    "longitude": 108.3567,
-    "business_hours": {
-      "holiday": "",
-      "weekday": "06:00 - 18:00 (티오프 06:00-12:30)",
-      "weekend": "",
-      "breakTime": ""
-    },
-    "alerts": [
-      {
-        "id": "alert-210-1",
-        "type": "discount",
-        "title": "빈펄 투숙객 할인",
-        "details": "빈펄 리조트 투숙객 혜택!\n\n• 그린피 30% 할인\n• 빈펄랜드 무료 입장\n• 사파리 할인\n• 셔틀버스 무료\n\n골프+리조트+테마파크 올인원!",
-        "message": "빈펄 리조트 투숙 시 30% 할인",
-        "isActive": true
-      },
-      {
-        "id": "alert-210-2",
-        "type": "event",
-        "title": "가족 패키지",
-        "message": "골프+빈펄랜드+사파리 패키지 할인",
-        "isActive": true
-      }
-    ],
-    "status": "approved",
-    "rejection_reason": null,
-    "is_active": true,
-    "is_featured": false,
-    "order": 210,
-    "view_count": 0,
-    "created_at": "2026-01-15T12:24:30.123Z",
-    "updated_at": "2026-03-25T11:29:24.244Z",
-    "approved_at": null,
-    "approved_by": null,
-    "is_premium": false,
-    "is_paid": false,
-    "business_origin": "korean",
-    "gps_location": null,
-    "biz_number": 81,
-    "delivery_k_url": null
-  },
-  {
     "id": "vn-f844616a-ab34-409a-93f3-7f1f93bc9ae6",
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "빈펄 남호이안 골프클럽",
@@ -16938,48 +16854,49 @@
     "delivery_k_url": null
   },
   {
-    "id": "vn-1f8cc50c-d38c-4989-810e-ea355f752979",
+    "id": "f844616a-ab34-409a-93f3-7f1f93bc9ae6",
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-    "name": "호이아나 쇼어스 골프클럽",
-    "category_id": "vn-golf",
+    "name": "빈펄 남호이안 골프클럽",
+    "category_id": "golf",
     "subcategory_id": "course",
-    "description": "다낭/호이안 지역에서 최고 품질과 최신 시설을 자랑하는 프리미엄 골프장입니다. 대형 복합 리조트 내에 위치하며, 빠르게 예약이 마감될 정도로 인기가 높습니다. 다낭 시내에서 약 60분 거리이지만 그만한 가치가 있는 코스입니다.",
-    "main_image": "/objects/uploads/8b3383fe-e2be-4995-98b7-0bc3d4f5e1e6.jpg",
+    "description": "2018년에 오픈한 빈펄 리조트 내 골프장입니다. 평지 코스로 중급 난이도이며, 페어웨이와 그린 관리가 우수합니다. 빈펄랜드 테마파크, 사파리와 함께 가족 여행객에게 인기가 높습니다. 다낭 시내에서 약 60분 거리입니다.",
+    "main_image": "/category-images/golf.webp",
     "gallery_images": [],
     "services": [
       "18홀",
-      "프리미엄 시설",
-      "복합 리조트",
+      "평지 코스",
+      "중급 난이도",
       "캐디 포함",
       "카트 포함",
-      "카지노 리조트 인접"
+      "빈펄랜드 인접",
+      "사파리 인접"
     ],
     "menu_title": "그린피 요금 (캐디+카트 포함)",
     "menu_items": [
       {
         "name": "평일 (18홀)",
-        "price": "3,600,000 VND"
+        "price": "2,950,000 VND"
       },
       {
         "name": "주말/공휴일 (18홀)",
-        "price": "4,200,000 VND"
+        "price": "3,550,000 VND"
       },
       {
         "name": "트와일라잇 (14시 이후)",
-        "price": "2,200,000 VND"
+        "price": "1,600,000 VND"
       },
       {
         "name": "캐디팁 (권장)",
-        "price": "450,000 - 500,000 VND"
+        "price": "400,000 - 500,000 VND"
       }
     ],
-    "phone": "+84-235-362-8888",
-    "kakao_url": "https://pf.kakao.com/hoianashores",
-    "website": "https://hoianashoresgolf.com",
-    "address": "Duy Xuyên, Quảng Nam",
-    "map_url": "https://maps.app.goo.gl/hoianashores",
-    "latitude": 15.8567,
-    "longitude": 108.3234,
+    "phone": "+84-235-367-9999",
+    "kakao_url": null,
+    "website": "https://vinpearl.com/golf",
+    "address": "Bình Minh, Thăng Bình, Quảng Nam",
+    "map_url": "https://maps.app.goo.gl/vinpearlhoian",
+    "latitude": 15.8234,
+    "longitude": 108.3567,
     "business_hours": {
       "holiday": "",
       "weekday": "06:00 - 18:00 (티오프 06:00-12:30)",
@@ -16988,18 +16905,18 @@
     },
     "alerts": [
       {
-        "id": "alert-211-1",
-        "type": "notice",
-        "title": "조기 예약 필수",
-        "details": "호이아나 쇼어스 예약 안내\n\n• 최소 1주일 전 예약 권장\n• 주말/공휴일 조기 마감\n• 온라인 사전 예약 필수\n\n다낭 지역 최고 품질의 코스!",
-        "message": "인기 코스로 조기 마감됩니다",
+        "id": "alert-210-1",
+        "type": "discount",
+        "title": "빈펄 투숙객 할인",
+        "details": "빈펄 리조트 투숙객 혜택!\n\n• 그린피 30% 할인\n• 빈펄랜드 무료 입장\n• 사파리 할인\n• 셔틀버스 무료\n\n골프+리조트+테마파크 올인원!",
+        "message": "빈펄 리조트 투숙 시 30% 할인",
         "isActive": true
       },
       {
-        "id": "alert-211-2",
+        "id": "alert-210-2",
         "type": "event",
-        "title": "리조트 패키지",
-        "message": "호이아나 리조트 숙박+골프 패키지 가능",
+        "title": "가족 패키지",
+        "message": "골프+빈펄랜드+사파리 패키지 할인",
         "isActive": true
       }
     ],
@@ -17007,17 +16924,17 @@
     "rejection_reason": null,
     "is_active": true,
     "is_featured": false,
-    "order": 211,
+    "order": 210,
     "view_count": 0,
-    "created_at": "2026-01-15T12:24:30.127Z",
-    "updated_at": "2026-03-25T11:29:24.582Z",
+    "created_at": "2026-01-15T12:24:30.123Z",
+    "updated_at": "2026-03-25T11:29:24.244Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
     "is_paid": false,
-    "business_origin": "vietnamese",
+    "business_origin": "korean",
     "gps_location": null,
-    "biz_number": 84,
+    "biz_number": 81,
     "delivery_k_url": null
   },
   {
@@ -17101,6 +17018,89 @@
     "business_origin": "korean",
     "gps_location": null,
     "biz_number": 83,
+    "delivery_k_url": null
+  },
+  {
+    "id": "vn-1f8cc50c-d38c-4989-810e-ea355f752979",
+    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
+    "name": "호이아나 쇼어스 골프클럽",
+    "category_id": "vn-golf",
+    "subcategory_id": "course",
+    "description": "다낭/호이안 지역에서 최고 품질과 최신 시설을 자랑하는 프리미엄 골프장입니다. 대형 복합 리조트 내에 위치하며, 빠르게 예약이 마감될 정도로 인기가 높습니다. 다낭 시내에서 약 60분 거리이지만 그만한 가치가 있는 코스입니다.",
+    "main_image": "/objects/uploads/8b3383fe-e2be-4995-98b7-0bc3d4f5e1e6.jpg",
+    "gallery_images": [],
+    "services": [
+      "18홀",
+      "프리미엄 시설",
+      "복합 리조트",
+      "캐디 포함",
+      "카트 포함",
+      "카지노 리조트 인접"
+    ],
+    "menu_title": "그린피 요금 (캐디+카트 포함)",
+    "menu_items": [
+      {
+        "name": "평일 (18홀)",
+        "price": "3,600,000 VND"
+      },
+      {
+        "name": "주말/공휴일 (18홀)",
+        "price": "4,200,000 VND"
+      },
+      {
+        "name": "트와일라잇 (14시 이후)",
+        "price": "2,200,000 VND"
+      },
+      {
+        "name": "캐디팁 (권장)",
+        "price": "450,000 - 500,000 VND"
+      }
+    ],
+    "phone": "+84-235-362-8888",
+    "kakao_url": "https://pf.kakao.com/hoianashores",
+    "website": "https://hoianashoresgolf.com",
+    "address": "Duy Xuyên, Quảng Nam",
+    "map_url": "https://maps.app.goo.gl/hoianashores",
+    "latitude": 15.8567,
+    "longitude": 108.3234,
+    "business_hours": {
+      "holiday": "",
+      "weekday": "06:00 - 18:00 (티오프 06:00-12:30)",
+      "weekend": "",
+      "breakTime": ""
+    },
+    "alerts": [
+      {
+        "id": "alert-211-1",
+        "type": "notice",
+        "title": "조기 예약 필수",
+        "details": "호이아나 쇼어스 예약 안내\n\n• 최소 1주일 전 예약 권장\n• 주말/공휴일 조기 마감\n• 온라인 사전 예약 필수\n\n다낭 지역 최고 품질의 코스!",
+        "message": "인기 코스로 조기 마감됩니다",
+        "isActive": true
+      },
+      {
+        "id": "alert-211-2",
+        "type": "event",
+        "title": "리조트 패키지",
+        "message": "호이아나 리조트 숙박+골프 패키지 가능",
+        "isActive": true
+      }
+    ],
+    "status": "approved",
+    "rejection_reason": null,
+    "is_active": true,
+    "is_featured": false,
+    "order": 211,
+    "view_count": 0,
+    "created_at": "2026-01-15T12:24:30.127Z",
+    "updated_at": "2026-03-25T11:29:24.582Z",
+    "approved_at": null,
+    "approved_by": null,
+    "is_premium": false,
+    "is_paid": false,
+    "business_origin": "vietnamese",
+    "gps_location": null,
+    "biz_number": 84,
     "delivery_k_url": null
   },
   {
@@ -18075,7 +18075,7 @@
     "category_id": "vn-cafe",
     "subcategory_id": "modern",
     "description": "레홍퐁에 위치한 레트로 감성 카페. 한국 드라마 응답하라 1988을 테마로 한 빈티지 소품들로 가득 찬 카페입니다.",
-    "main_image": "",
+    "main_image": "/cafe-images/reply1988.jpg",
     "gallery_images": [],
     "services": [],
     "menu_title": "메뉴",
@@ -18101,7 +18101,7 @@
     "order": 233,
     "view_count": 0,
     "created_at": "2026-03-30T16:08:20.814Z",
-    "updated_at": "2026-03-30T16:31:15.059Z",
+    "updated_at": "2026-03-30T16:40:54.816Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -18161,7 +18161,7 @@
     "category_id": "vn-cafe",
     "subcategory_id": "modern",
     "description": "레홍퐁에 위치한 카페. 새벽 3시까지 운영하는 올빼미 카페로 늦은 시간에도 편하게 이용할 수 있습니다.",
-    "main_image": "",
+    "main_image": "/cafe-images/ge-cafe.jpg",
     "gallery_images": [],
     "services": [],
     "menu_title": "메뉴",
@@ -18187,7 +18187,7 @@
     "order": 235,
     "view_count": 0,
     "created_at": "2026-03-30T16:08:20.821Z",
-    "updated_at": "2026-03-30T16:31:15.059Z",
+    "updated_at": "2026-03-30T16:40:54.855Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -18333,7 +18333,7 @@
     "category_id": "vn-cafe",
     "subcategory_id": "emotional",
     "description": "레홍퐁 골목 안쪽에 위치한 하우스 카페. 조용한 주택가 골목에 숨어있는 아늑한 분위기의 카페입니다.",
-    "main_image": "",
+    "main_image": "/cafe-images/nam-house-cafe.jpg",
     "gallery_images": [],
     "services": [],
     "menu_title": "메뉴",
@@ -18359,7 +18359,7 @@
     "order": 239,
     "view_count": 0,
     "created_at": "2026-03-30T16:08:20.945Z",
-    "updated_at": "2026-03-30T16:31:15.035Z",
+    "updated_at": "2026-03-30T16:40:54.870Z",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
