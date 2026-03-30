@@ -9291,136 +9291,6 @@
     "delivery_k_url": null
   },
   {
-    "id": "vn-kim-gia-exchange",
-    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-    "name": "Kim Gia 환전소",
-    "category_id": "vn-exchange",
-    "subcategory_id": null,
-    "description": "한시장 인근 환전소, 한국계좌이체 환전도 가능합니다. 다낭에서 가장 인기있는 환전소 중 하나입니다.",
-    "main_image": "/objects/uploads/7b68629d-7cd1-4669-9f70-ddf22c22b5a0",
-    "gallery_images": [],
-    "services": [
-      "달러환전",
-      "원화환전",
-      "계좌이체환전",
-      "한국어 가능"
-    ],
-    "menu_title": "환전 시세",
-    "menu_items": [
-      {
-        "name": "100달러",
-        "price": "2,650,000"
-      },
-      {
-        "name": "5만원",
-        "price": "910,000"
-      },
-      {
-        "name": "계좌이체",
-        "price": "175"
-      }
-    ],
-    "phone": "+84-123-456-789",
-    "kakao_url": "https://pf.kakao.com/kimgia",
-    "website": null,
-    "address": "한시장 인근, 다낭",
-    "map_url": "https://maps.app.goo.gl/fn9eZJBNLokd6i1T7",
-    "latitude": 16.0678,
-    "longitude": 108.2123,
-    "business_hours": {
-      "holiday": "",
-      "weekday": "08:00 - 18:00",
-      "weekend": "08:00 - 17:00",
-      "breakTime": ""
-    },
-    "alerts": [],
-    "status": "approved",
-    "rejection_reason": null,
-    "is_active": true,
-    "is_featured": false,
-    "order": 1,
-    "view_count": 6,
-    "created_at": "2026-01-15 14:57:22.790308",
-    "updated_at": "2026-03-25 11:29:24.553749",
-    "approved_at": null,
-    "approved_by": null,
-    "is_premium": false,
-    "is_paid": false,
-    "business_origin": "vietnamese",
-    "gps_location": null,
-    "biz_number": 151,
-    "delivery_k_url": null
-  },
-  {
-    "id": "kim-gia-exchange",
-    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-    "name": "Kim Gia 환전소",
-    "category_id": "exchange",
-    "subcategory_id": null,
-    "description": "한시장 인근 환전소, 한국계좌이체 환전도 가능합니다. 다낭에서 가장 인기있는 환전소 중 하나입니다.",
-    "main_image": "/objects/uploads/7b68629d-7cd1-4669-9f70-ddf22c22b5a0",
-    "gallery_images": [],
-    "services": [
-      "달러환전",
-      "원화환전",
-      "계좌이체환전",
-      "한국어 가능"
-    ],
-    "menu_title": "환전 시세",
-    "menu_items": [
-      {
-        "name": "100달러",
-        "price": "2,610,000"
-      },
-      {
-        "name": "5만원",
-        "price": "880,000"
-      },
-      {
-        "name": "계좌이체",
-        "price": "원화 * 17.2"
-      }
-    ],
-    "phone": "84934777005",
-    "kakao_url": "https://pf.kakao.com/kimgia",
-    "website": null,
-    "address": "Kiot 19-20 chợ Hàn, nặt tiền Hùng Vương 한시장, Đà Nẵng",
-    "map_url": "https://maps.app.goo.gl/fn9eZJBNLokd6i1T7",
-    "latitude": 16.06849,
-    "longitude": 108.22401,
-    "business_hours": {
-      "holiday": "",
-      "weekday": "09:00 - 18:00",
-      "weekend": "09:00 - 18:00",
-      "breakTime": ""
-    },
-    "alerts": [
-      {
-        "id": "1770625226061",
-        "type": "notice",
-        "title": "Tet(설날) 휴무 안내",
-        "message": "Tet(설날) 휴무 : 2/14 ~ 2/20\n\n2/13 18:00까지 오픈\n2/21 09:00 업무재개",
-        "isActive": true
-      }
-    ],
-    "status": "approved",
-    "rejection_reason": null,
-    "is_active": true,
-    "is_featured": false,
-    "order": 1,
-    "view_count": 29,
-    "created_at": "2026-01-15 14:57:22.790308",
-    "updated_at": "2026-03-25 11:29:24.211651",
-    "approved_at": null,
-    "approved_by": null,
-    "is_premium": false,
-    "is_paid": false,
-    "business_origin": "korean",
-    "gps_location": "16.068580112614256, 108.22443112052902",
-    "biz_number": 149,
-    "delivery_k_url": null
-  },
-  {
     "id": "vn-chao-hoi-an",
     "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
     "name": "호이안 조개죽 (Cháo Nghêu Hội An)",
@@ -9509,10 +9379,140 @@
     "delivery_k_url": null
   },
   {
-    "id": "vn-kim-yen-exchange",
+    "id": "kim-gia-exchange",
+    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
+    "name": "Kim Gia 환전소",
+    "category_id": "exchange",
+    "subcategory_id": null,
+    "description": "한시장 인근 환전소, 한국계좌이체 환전도 가능합니다. 다낭에서 가장 인기있는 환전소 중 하나입니다.",
+    "main_image": "/objects/uploads/7b68629d-7cd1-4669-9f70-ddf22c22b5a0",
+    "gallery_images": [],
+    "services": [
+      "달러환전",
+      "원화환전",
+      "계좌이체환전",
+      "한국어 가능"
+    ],
+    "menu_title": "환전 시세",
+    "menu_items": [
+      {
+        "name": "100달러",
+        "price": "2,610,000"
+      },
+      {
+        "name": "5만원",
+        "price": "880,000"
+      },
+      {
+        "name": "계좌이체",
+        "price": "원화 * 17.2"
+      }
+    ],
+    "phone": "84934777005",
+    "kakao_url": "https://pf.kakao.com/kimgia",
+    "website": null,
+    "address": "Kiot 19-20 chợ Hàn, nặt tiền Hùng Vương 한시장, Đà Nẵng",
+    "map_url": "https://maps.app.goo.gl/fn9eZJBNLokd6i1T7",
+    "latitude": 16.06849,
+    "longitude": 108.22401,
+    "business_hours": {
+      "holiday": "",
+      "weekday": "09:00 - 18:00",
+      "weekend": "09:00 - 18:00",
+      "breakTime": ""
+    },
+    "alerts": [
+      {
+        "id": "1770625226061",
+        "type": "notice",
+        "title": "Tet(설날) 휴무 안내",
+        "message": "Tet(설날) 휴무 : 2/14 ~ 2/20\n\n2/13 18:00까지 오픈\n2/21 09:00 업무재개",
+        "isActive": true
+      }
+    ],
+    "status": "approved",
+    "rejection_reason": null,
+    "is_active": true,
+    "is_featured": false,
+    "order": 1,
+    "view_count": 29,
+    "created_at": "2026-01-15 14:57:22.790308",
+    "updated_at": "2026-03-25 11:29:24.211651",
+    "approved_at": null,
+    "approved_by": null,
+    "is_premium": false,
+    "is_paid": false,
+    "business_origin": "korean",
+    "gps_location": "16.068580112614256, 108.22443112052902",
+    "biz_number": 149,
+    "delivery_k_url": null
+  },
+  {
+    "id": "vn-kim-gia-exchange",
+    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
+    "name": "Kim Gia 환전소",
+    "category_id": "vn-exchange",
+    "subcategory_id": null,
+    "description": "한시장 인근 환전소, 한국계좌이체 환전도 가능합니다. 다낭에서 가장 인기있는 환전소 중 하나입니다.",
+    "main_image": "/objects/uploads/7b68629d-7cd1-4669-9f70-ddf22c22b5a0",
+    "gallery_images": [],
+    "services": [
+      "달러환전",
+      "원화환전",
+      "계좌이체환전",
+      "한국어 가능"
+    ],
+    "menu_title": "환전 시세",
+    "menu_items": [
+      {
+        "name": "100달러",
+        "price": "2,650,000"
+      },
+      {
+        "name": "5만원",
+        "price": "910,000"
+      },
+      {
+        "name": "계좌이체",
+        "price": "175"
+      }
+    ],
+    "phone": "+84-123-456-789",
+    "kakao_url": "https://pf.kakao.com/kimgia",
+    "website": null,
+    "address": "한시장 인근, 다낭",
+    "map_url": "https://maps.app.goo.gl/fn9eZJBNLokd6i1T7",
+    "latitude": 16.0678,
+    "longitude": 108.2123,
+    "business_hours": {
+      "holiday": "",
+      "weekday": "08:00 - 18:00",
+      "weekend": "08:00 - 17:00",
+      "breakTime": ""
+    },
+    "alerts": [],
+    "status": "approved",
+    "rejection_reason": null,
+    "is_active": true,
+    "is_featured": false,
+    "order": 1,
+    "view_count": 6,
+    "created_at": "2026-01-15 14:57:22.790308",
+    "updated_at": "2026-03-25 11:29:24.553749",
+    "approved_at": null,
+    "approved_by": null,
+    "is_premium": false,
+    "is_paid": false,
+    "business_origin": "vietnamese",
+    "gps_location": null,
+    "biz_number": 151,
+    "delivery_k_url": null
+  },
+  {
+    "id": "kim-yen-exchange",
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "Kim Yen 환전소",
-    "category_id": "vn-exchange",
+    "category_id": "exchange",
     "subcategory_id": null,
     "description": "한시장 인근 환전소, 환전율이 좋습니다. 친절한 서비스와 빠른 환전이 장점입니다.",
     "main_image": "/objects/uploads/72ec76a7-ab58-41c2-bf32-422689fa3495",
@@ -9534,7 +9534,7 @@
       },
       {
         "name": "계좌이체",
-        "price": "17"
+        "price": "원화 * 17.5"
       }
     ],
     "phone": "+84-234-567-890",
@@ -9542,30 +9542,38 @@
     "website": null,
     "address": "한시장 인근, 다낭",
     "map_url": "https://maps.app.goo.gl/85hNfVRUSK49ZqVT6",
-    "latitude": 16.0682,
-    "longitude": 108.2127,
+    "latitude": 16.067942,
+    "longitude": 108.224785,
     "business_hours": {
       "holiday": "",
       "weekday": "08:00 - 18:00",
       "weekend": "08:00 - 17:00",
       "breakTime": ""
     },
-    "alerts": [],
+    "alerts": [
+      {
+        "id": "1770627146960",
+        "type": "notice",
+        "title": "Tet(설날) 휴무안내 ",
+        "message": "Tet(설날) 휴무 : 2/14 ~ 20",
+        "isActive": true
+      }
+    ],
     "status": "approved",
     "rejection_reason": null,
     "is_active": true,
     "is_featured": false,
     "order": 2,
-    "view_count": 3,
+    "view_count": 8,
     "created_at": "2026-01-15 14:57:22.790308",
-    "updated_at": "2026-03-25 11:29:24.556432",
+    "updated_at": "2026-03-25 11:29:24.213894",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
     "is_paid": false,
-    "business_origin": "vietnamese",
+    "business_origin": "korean",
     "gps_location": null,
-    "biz_number": 152,
+    "biz_number": 150,
     "delivery_k_url": null
   },
   {
@@ -9657,10 +9665,10 @@
     "delivery_k_url": null
   },
   {
-    "id": "kim-yen-exchange",
+    "id": "vn-kim-yen-exchange",
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "Kim Yen 환전소",
-    "category_id": "exchange",
+    "category_id": "vn-exchange",
     "subcategory_id": null,
     "description": "한시장 인근 환전소, 환전율이 좋습니다. 친절한 서비스와 빠른 환전이 장점입니다.",
     "main_image": "/objects/uploads/72ec76a7-ab58-41c2-bf32-422689fa3495",
@@ -9682,7 +9690,7 @@
       },
       {
         "name": "계좌이체",
-        "price": "원화 * 17.5"
+        "price": "17"
       }
     ],
     "phone": "+84-234-567-890",
@@ -9690,38 +9698,30 @@
     "website": null,
     "address": "한시장 인근, 다낭",
     "map_url": "https://maps.app.goo.gl/85hNfVRUSK49ZqVT6",
-    "latitude": 16.067942,
-    "longitude": 108.224785,
+    "latitude": 16.0682,
+    "longitude": 108.2127,
     "business_hours": {
       "holiday": "",
       "weekday": "08:00 - 18:00",
       "weekend": "08:00 - 17:00",
       "breakTime": ""
     },
-    "alerts": [
-      {
-        "id": "1770627146960",
-        "type": "notice",
-        "title": "Tet(설날) 휴무안내 ",
-        "message": "Tet(설날) 휴무 : 2/14 ~ 20",
-        "isActive": true
-      }
-    ],
+    "alerts": [],
     "status": "approved",
     "rejection_reason": null,
     "is_active": true,
     "is_featured": false,
     "order": 2,
-    "view_count": 8,
+    "view_count": 3,
     "created_at": "2026-01-15 14:57:22.790308",
-    "updated_at": "2026-03-25 11:29:24.213894",
+    "updated_at": "2026-03-25 11:29:24.556432",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
     "is_paid": false,
-    "business_origin": "korean",
+    "business_origin": "vietnamese",
     "gps_location": null,
-    "biz_number": 150,
+    "biz_number": 152,
     "delivery_k_url": null
   },
   {
@@ -10793,82 +10793,6 @@
     "delivery_k_url": null
   },
   {
-    "id": "a011327a-6643-4b65-8b09-6b9b86ba8a4a",
-    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-    "name": "이미테이션 마켓",
-    "category_id": "imitation",
-    "subcategory_id": null,
-    "description": "다낭에서 유명한 이미테이션 상품 쇼핑 거리입니다. 가방, 시계, 의류, 신발 등 다양한 스타일 상품을 저렴한 가격에 구매할 수 있습니다. 흥정은 필수입니다.",
-    "main_image": "/category-images/luxury.jpg",
-    "gallery_images": [],
-    "services": [
-      "가방",
-      "시계",
-      "의류",
-      "신발",
-      "액세서리",
-      "흥정 가능"
-    ],
-    "menu_title": "상품 시세",
-    "menu_items": [
-      {
-        "name": "가방 (스타일)",
-        "price": "300,000 - 800,000 VND"
-      },
-      {
-        "name": "시계 (스타일)",
-        "price": "200,000 - 500,000 VND"
-      },
-      {
-        "name": "신발 (스타일)",
-        "price": "250,000 - 600,000 VND"
-      },
-      {
-        "name": "벨트 (스타일)",
-        "price": "100,000 - 250,000 VND"
-      }
-    ],
-    "phone": "+84-905-800-8002",
-    "kakao_url": null,
-    "website": null,
-    "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
-    "map_url": "https://maps.app.goo.gl/imitationmarket",
-    "latitude": 16.0501,
-    "longitude": 108.2467,
-    "business_hours": {
-      "holiday": "",
-      "weekday": "09:00 - 22:00",
-      "weekend": "",
-      "breakTime": ""
-    },
-    "alerts": [
-      {
-        "id": "alert-46-1",
-        "type": "notice",
-        "title": "품질 확인 필수",
-        "details": "이미테이션 쇼핑 팁!\n\n• 품질 꼼꼼히 확인\n• 여러 가게 가격 비교\n• 처음 가격의 40-60%로 흥정\n• 대량 구매 시 더 큰 할인\n\n교환/환불 어려우니 주의하세요.",
-        "message": "구매 전 꼼꼼히 확인하세요",
-        "isActive": true
-      }
-    ],
-    "status": "approved",
-    "rejection_reason": null,
-    "is_active": true,
-    "is_featured": false,
-    "order": 46,
-    "view_count": 3,
-    "created_at": "2026-01-15 12:24:30.168569",
-    "updated_at": "2026-03-25 11:29:24.258282",
-    "approved_at": null,
-    "approved_by": null,
-    "is_premium": false,
-    "is_paid": false,
-    "business_origin": "korean",
-    "gps_location": null,
-    "biz_number": 100,
-    "delivery_k_url": null
-  },
-  {
     "id": "vn-a011327a-6643-4b65-8b09-6b9b86ba8a4a",
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "이미테이션 마켓",
@@ -10942,6 +10866,82 @@
     "business_origin": "vietnamese",
     "gps_location": null,
     "biz_number": 101,
+    "delivery_k_url": null
+  },
+  {
+    "id": "a011327a-6643-4b65-8b09-6b9b86ba8a4a",
+    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
+    "name": "이미테이션 마켓",
+    "category_id": "imitation",
+    "subcategory_id": null,
+    "description": "다낭에서 유명한 이미테이션 상품 쇼핑 거리입니다. 가방, 시계, 의류, 신발 등 다양한 스타일 상품을 저렴한 가격에 구매할 수 있습니다. 흥정은 필수입니다.",
+    "main_image": "/category-images/luxury.jpg",
+    "gallery_images": [],
+    "services": [
+      "가방",
+      "시계",
+      "의류",
+      "신발",
+      "액세서리",
+      "흥정 가능"
+    ],
+    "menu_title": "상품 시세",
+    "menu_items": [
+      {
+        "name": "가방 (스타일)",
+        "price": "300,000 - 800,000 VND"
+      },
+      {
+        "name": "시계 (스타일)",
+        "price": "200,000 - 500,000 VND"
+      },
+      {
+        "name": "신발 (스타일)",
+        "price": "250,000 - 600,000 VND"
+      },
+      {
+        "name": "벨트 (스타일)",
+        "price": "100,000 - 250,000 VND"
+      }
+    ],
+    "phone": "+84-905-800-8002",
+    "kakao_url": null,
+    "website": null,
+    "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
+    "map_url": "https://maps.app.goo.gl/imitationmarket",
+    "latitude": 16.0501,
+    "longitude": 108.2467,
+    "business_hours": {
+      "holiday": "",
+      "weekday": "09:00 - 22:00",
+      "weekend": "",
+      "breakTime": ""
+    },
+    "alerts": [
+      {
+        "id": "alert-46-1",
+        "type": "notice",
+        "title": "품질 확인 필수",
+        "details": "이미테이션 쇼핑 팁!\n\n• 품질 꼼꼼히 확인\n• 여러 가게 가격 비교\n• 처음 가격의 40-60%로 흥정\n• 대량 구매 시 더 큰 할인\n\n교환/환불 어려우니 주의하세요.",
+        "message": "구매 전 꼼꼼히 확인하세요",
+        "isActive": true
+      }
+    ],
+    "status": "approved",
+    "rejection_reason": null,
+    "is_active": true,
+    "is_featured": false,
+    "order": 46,
+    "view_count": 3,
+    "created_at": "2026-01-15 12:24:30.168569",
+    "updated_at": "2026-03-25 11:29:24.258282",
+    "approved_at": null,
+    "approved_by": null,
+    "is_premium": false,
+    "is_paid": false,
+    "business_origin": "korean",
+    "gps_location": null,
+    "biz_number": 100,
     "delivery_k_url": null
   },
   {
@@ -11319,89 +11319,6 @@
     "delivery_k_url": null
   },
   {
-    "id": "vn-5c3ebe00-7574-46b2-ad86-4d9ed4b8b732",
-    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-    "name": "다낭 프라이빗 풀빌라",
-    "category_id": "vn-poolvilla",
-    "subcategory_id": "private",
-    "description": "커플과 가족을 위한 프라이빗 풀빌라입니다. 개인 수영장과 넓은 정원, 풀옵션 주방을 갖추고 있습니다. 조용하고 프라이빗한 휴식을 원하시는 분께 추천합니다.",
-    "main_image": "/objects/uploads/0a7e1fae-d947-4ffe-aa67-0bc992474c68.jpg",
-    "gallery_images": [],
-    "services": [
-      "프라이빗 풀",
-      "정원",
-      "풀옵션 주방",
-      "BBQ 시설",
-      "에어컨",
-      "와이파이"
-    ],
-    "menu_title": "숙박 요금 (1박)",
-    "menu_items": [
-      {
-        "name": "2베드룸 풀빌라",
-        "price": "4,000,000 VND"
-      },
-      {
-        "name": "3베드룸 풀빌라",
-        "price": "5,500,000 VND"
-      },
-      {
-        "name": "4베드룸 풀빌라",
-        "price": "7,000,000 VND"
-      },
-      {
-        "name": "BBQ 세트 (추가)",
-        "price": "800,000 VND"
-      }
-    ],
-    "phone": "+84-905-800-8011",
-    "kakao_url": "https://pf.kakao.com/privatevilla",
-    "website": null,
-    "address": "Ngũ Hành Sơn, Đà Nẵng",
-    "map_url": "https://maps.app.goo.gl/privatevilla",
-    "latitude": 16.0456,
-    "longitude": 108.2345,
-    "business_hours": {
-      "holiday": "",
-      "weekday": "체크인 14:00 / 체크아웃 12:00",
-      "weekend": "",
-      "breakTime": ""
-    },
-    "alerts": [
-      {
-        "id": "alert-55-1",
-        "type": "discount",
-        "title": "연박 할인",
-        "details": "연박 할인 안내\n\n• 3박 이상: 15% 할인\n• 7박 이상: 25% 할인\n• 30박 이상: 40% 할인\n\n장기 체류도 환영합니다!",
-        "message": "3박 이상 시 15% 할인",
-        "isActive": true
-      },
-      {
-        "id": "alert-55-2",
-        "type": "notice",
-        "title": "조용한 시간 안내",
-        "message": "22시 이후 소음 자제 부탁드립니다",
-        "isActive": true
-      }
-    ],
-    "status": "approved",
-    "rejection_reason": null,
-    "is_active": true,
-    "is_featured": false,
-    "order": 55,
-    "view_count": 0,
-    "created_at": "2026-01-15 12:24:30.204999",
-    "updated_at": "2026-03-25 11:29:24.692951",
-    "approved_at": null,
-    "approved_by": null,
-    "is_premium": false,
-    "is_paid": false,
-    "business_origin": "vietnamese",
-    "gps_location": null,
-    "biz_number": 120,
-    "delivery_k_url": null
-  },
-  {
     "id": "5c3ebe00-7574-46b2-ad86-4d9ed4b8b732",
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "다낭 프라이빗 풀빌라",
@@ -11482,6 +11399,89 @@
     "business_origin": "korean",
     "gps_location": null,
     "biz_number": 119,
+    "delivery_k_url": null
+  },
+  {
+    "id": "vn-5c3ebe00-7574-46b2-ad86-4d9ed4b8b732",
+    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
+    "name": "다낭 프라이빗 풀빌라",
+    "category_id": "vn-poolvilla",
+    "subcategory_id": "private",
+    "description": "커플과 가족을 위한 프라이빗 풀빌라입니다. 개인 수영장과 넓은 정원, 풀옵션 주방을 갖추고 있습니다. 조용하고 프라이빗한 휴식을 원하시는 분께 추천합니다.",
+    "main_image": "/objects/uploads/0a7e1fae-d947-4ffe-aa67-0bc992474c68.jpg",
+    "gallery_images": [],
+    "services": [
+      "프라이빗 풀",
+      "정원",
+      "풀옵션 주방",
+      "BBQ 시설",
+      "에어컨",
+      "와이파이"
+    ],
+    "menu_title": "숙박 요금 (1박)",
+    "menu_items": [
+      {
+        "name": "2베드룸 풀빌라",
+        "price": "4,000,000 VND"
+      },
+      {
+        "name": "3베드룸 풀빌라",
+        "price": "5,500,000 VND"
+      },
+      {
+        "name": "4베드룸 풀빌라",
+        "price": "7,000,000 VND"
+      },
+      {
+        "name": "BBQ 세트 (추가)",
+        "price": "800,000 VND"
+      }
+    ],
+    "phone": "+84-905-800-8011",
+    "kakao_url": "https://pf.kakao.com/privatevilla",
+    "website": null,
+    "address": "Ngũ Hành Sơn, Đà Nẵng",
+    "map_url": "https://maps.app.goo.gl/privatevilla",
+    "latitude": 16.0456,
+    "longitude": 108.2345,
+    "business_hours": {
+      "holiday": "",
+      "weekday": "체크인 14:00 / 체크아웃 12:00",
+      "weekend": "",
+      "breakTime": ""
+    },
+    "alerts": [
+      {
+        "id": "alert-55-1",
+        "type": "discount",
+        "title": "연박 할인",
+        "details": "연박 할인 안내\n\n• 3박 이상: 15% 할인\n• 7박 이상: 25% 할인\n• 30박 이상: 40% 할인\n\n장기 체류도 환영합니다!",
+        "message": "3박 이상 시 15% 할인",
+        "isActive": true
+      },
+      {
+        "id": "alert-55-2",
+        "type": "notice",
+        "title": "조용한 시간 안내",
+        "message": "22시 이후 소음 자제 부탁드립니다",
+        "isActive": true
+      }
+    ],
+    "status": "approved",
+    "rejection_reason": null,
+    "is_active": true,
+    "is_featured": false,
+    "order": 55,
+    "view_count": 0,
+    "created_at": "2026-01-15 12:24:30.204999",
+    "updated_at": "2026-03-25 11:29:24.692951",
+    "approved_at": null,
+    "approved_by": null,
+    "is_premium": false,
+    "is_paid": false,
+    "business_origin": "vietnamese",
+    "gps_location": null,
+    "biz_number": 120,
     "delivery_k_url": null
   },
   {
@@ -12714,6 +12714,50 @@
     "delivery_k_url": null
   },
   {
+    "id": "b1a2c3d4-0009-4000-a001-000000000009",
+    "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
+    "name": "43 Factory(43 Factory Coffee Roaster)",
+    "category_id": "vn-cafe",
+    "subcategory_id": "specialty",
+    "description": "수입 아라비카 스페셜티 원두를 직접 로스팅한 커피를 맛볼 수 있는 고급 커피샵",
+    "main_image": "/cafe-images/43-factory.jpg",
+    "gallery_images": [],
+    "services": null,
+    "menu_title": "메뉴",
+    "menu_items": [],
+    "phone": null,
+    "kakao_url": null,
+    "website": null,
+    "address": "422 Ngô Thì Sĩ, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng",
+    "map_url": "https://maps.app.goo.gl/qZ8rHc4NjtrHcnmv9",
+    "latitude": 16.048275,
+    "longitude": 108.24604,
+    "business_hours": {
+      "holiday": "",
+      "weekday": "매일 AM 6:30~PM 10:30",
+      "weekend": "",
+      "breakTime": "",
+      "emergencyClosure": ""
+    },
+    "alerts": [],
+    "status": "approved",
+    "rejection_reason": null,
+    "is_active": true,
+    "is_featured": false,
+    "order": 200,
+    "view_count": 0,
+    "created_at": "2026-03-23 18:06:36.3966",
+    "updated_at": "2026-03-25 11:29:24.496361",
+    "approved_at": null,
+    "approved_by": null,
+    "is_premium": false,
+    "is_paid": false,
+    "business_origin": "vietnamese",
+    "gps_location": "16.048275, 108.246041",
+    "biz_number": 474,
+    "delivery_k_url": null
+  },
+  {
     "id": "b1a2c3d4-0002-4000-a001-000000000002",
     "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
     "name": "콩카페 (Cong Ca Phe)",
@@ -13550,50 +13594,6 @@
     "delivery_k_url": null
   },
   {
-    "id": "c2b3d4e5-0005-4000-b001-000000000005",
-    "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
-    "name": "멜리아빈펄 호텔 (Melia Vinpearl Danang Riverside)",
-    "category_id": "vn-hotel",
-    "subcategory_id": "5star",
-    "description": "한강 근처의 호텔, 한국인 관광객들이 많이 숙박하는 호텔",
-    "main_image": "/hotel-images/melia-vinpearl.jpg",
-    "gallery_images": [],
-    "services": null,
-    "menu_title": "메뉴",
-    "menu_items": [],
-    "phone": null,
-    "kakao_url": null,
-    "website": null,
-    "address": "341 Trần Hưng Đạo, Sơn Trà, Đà Nẵng",
-    "map_url": "https://maps.app.goo.gl/MuiaBfiSCzzDynjv7",
-    "latitude": 16.071041,
-    "longitude": 108.22915,
-    "business_hours": {
-      "holiday": "",
-      "weekday": "체크인: PM 2:00 체크아웃: PM 12:00",
-      "weekend": "",
-      "breakTime": "",
-      "emergencyClosure": ""
-    },
-    "alerts": [],
-    "status": "approved",
-    "rejection_reason": null,
-    "is_active": true,
-    "is_featured": false,
-    "order": 200,
-    "view_count": 0,
-    "created_at": "2026-03-24 04:11:43.825291",
-    "updated_at": "2026-03-25 11:29:24.598235",
-    "approved_at": null,
-    "approved_by": null,
-    "is_premium": false,
-    "is_paid": false,
-    "business_origin": "vietnamese",
-    "gps_location": "16.071042, 108.229146",
-    "biz_number": 563,
-    "delivery_k_url": null
-  },
-  {
     "id": "b1a2c3d4-0001-4000-a001-000000000001",
     "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
     "name": "하이랜드커피 (Highlands Coffee)",
@@ -14170,13 +14170,13 @@
     "delivery_k_url": null
   },
   {
-    "id": "b1a2c3d4-0009-4000-a001-000000000009",
+    "id": "c2b3d4e5-0005-4000-b001-000000000005",
     "user_id": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
-    "name": "43 Factory(43 Factory Coffee Roaster)",
-    "category_id": "vn-cafe",
-    "subcategory_id": "specialty",
-    "description": "수입 아라비카 스페셜티 원두를 직접 로스팅한 커피를 맛볼 수 있는 고급 커피샵",
-    "main_image": "/cafe-images/43-factory.jpg",
+    "name": "멜리아빈펄 호텔 (Melia Vinpearl Danang Riverside)",
+    "category_id": "vn-hotel",
+    "subcategory_id": "5star",
+    "description": "한강 근처의 호텔, 한국인 관광객들이 많이 숙박하는 호텔",
+    "main_image": "/hotel-images/melia-vinpearl.jpg",
     "gallery_images": [],
     "services": null,
     "menu_title": "메뉴",
@@ -14184,13 +14184,13 @@
     "phone": null,
     "kakao_url": null,
     "website": null,
-    "address": "422 Ngô Thì Sĩ, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng",
-    "map_url": "https://maps.app.goo.gl/qZ8rHc4NjtrHcnmv9",
-    "latitude": 16.048275,
-    "longitude": 108.24604,
+    "address": "341 Trần Hưng Đạo, Sơn Trà, Đà Nẵng",
+    "map_url": "https://maps.app.goo.gl/MuiaBfiSCzzDynjv7",
+    "latitude": 16.071041,
+    "longitude": 108.22915,
     "business_hours": {
       "holiday": "",
-      "weekday": "매일 AM 6:30~PM 10:30",
+      "weekday": "체크인: PM 2:00 체크아웃: PM 12:00",
       "weekend": "",
       "breakTime": "",
       "emergencyClosure": ""
@@ -14202,15 +14202,15 @@
     "is_featured": false,
     "order": 200,
     "view_count": 0,
-    "created_at": "2026-03-23 18:06:36.3966",
-    "updated_at": "2026-03-25 11:29:24.496361",
+    "created_at": "2026-03-24 04:11:43.825291",
+    "updated_at": "2026-03-25 11:29:24.598235",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
     "is_paid": false,
     "business_origin": "vietnamese",
-    "gps_location": "16.048275, 108.246041",
-    "biz_number": 474,
+    "gps_location": "16.071042, 108.229146",
+    "biz_number": 563,
     "delivery_k_url": null
   },
   {
@@ -15930,79 +15930,6 @@
     "delivery_k_url": null
   },
   {
-    "id": "155b8cb2-53fb-466c-984a-191b50dd2d87",
-    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-    "name": "몽고메리 CC 연습장",
-    "category_id": "golf",
-    "subcategory_id": "screen",
-    "description": "몽고메리 골프장 내 위치한 프리미엄 드라이빙 레인지입니다. 실제 코스와 같은 잔디에서 연습할 수 있으며, 클럽하우스 시설도 이용 가능합니다.",
-    "main_image": "/category-images/golf.webp",
-    "gallery_images": [],
-    "services": [
-      "CC 내 연습장",
-      "프리미엄 시설",
-      "잔디 타석",
-      "클럽하우스"
-    ],
-    "menu_title": "이용 요금",
-    "menu_items": [
-      {
-        "name": "50볼",
-        "price": "130,000 VND"
-      },
-      {
-        "name": "100볼",
-        "price": "200,000 VND"
-      },
-      {
-        "name": "잔디 타석 (추가)",
-        "price": "50,000 VND"
-      },
-      {
-        "name": "프로 레슨 (1시간)",
-        "price": "500,000 VND"
-      }
-    ],
-    "phone": "+84-235-394-1111",
-    "kakao_url": "https://pf.kakao.com/montgomery",
-    "website": null,
-    "address": "Điện Ngọc, Điện Bàn, Quảng Nam",
-    "map_url": "https://maps.app.goo.gl/AaBGN1stHe6YnQQ48",
-    "latitude": 15.9234,
-    "longitude": 108.2567,
-    "business_hours": {
-      "holiday": "",
-      "weekday": "06:00 - 18:00",
-      "weekend": "",
-      "breakTime": ""
-    },
-    "alerts": [
-      {
-        "id": "alert-203-1",
-        "type": "discount",
-        "title": "라운딩 고객 연습 할인",
-        "message": "당일 라운딩 예약 시 연습볼 50% 할인",
-        "isActive": true
-      }
-    ],
-    "status": "approved",
-    "rejection_reason": null,
-    "is_active": true,
-    "is_featured": false,
-    "order": 203,
-    "view_count": 0,
-    "created_at": "2026-01-15 12:24:30.139411",
-    "updated_at": "2026-03-25 11:29:24.222802",
-    "approved_at": null,
-    "approved_by": null,
-    "is_premium": false,
-    "is_paid": false,
-    "business_origin": "korean",
-    "gps_location": null,
-    "biz_number": 88,
-    "delivery_k_url": null
-  },
-  {
     "id": "vn-155b8cb2-53fb-466c-984a-191b50dd2d87",
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "몽고메리 CC 연습장",
@@ -16073,6 +16000,79 @@
     "business_origin": "vietnamese",
     "gps_location": null,
     "biz_number": 89,
+    "delivery_k_url": null
+  },
+  {
+    "id": "155b8cb2-53fb-466c-984a-191b50dd2d87",
+    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
+    "name": "몽고메리 CC 연습장",
+    "category_id": "golf",
+    "subcategory_id": "screen",
+    "description": "몽고메리 골프장 내 위치한 프리미엄 드라이빙 레인지입니다. 실제 코스와 같은 잔디에서 연습할 수 있으며, 클럽하우스 시설도 이용 가능합니다.",
+    "main_image": "/category-images/golf.webp",
+    "gallery_images": [],
+    "services": [
+      "CC 내 연습장",
+      "프리미엄 시설",
+      "잔디 타석",
+      "클럽하우스"
+    ],
+    "menu_title": "이용 요금",
+    "menu_items": [
+      {
+        "name": "50볼",
+        "price": "130,000 VND"
+      },
+      {
+        "name": "100볼",
+        "price": "200,000 VND"
+      },
+      {
+        "name": "잔디 타석 (추가)",
+        "price": "50,000 VND"
+      },
+      {
+        "name": "프로 레슨 (1시간)",
+        "price": "500,000 VND"
+      }
+    ],
+    "phone": "+84-235-394-1111",
+    "kakao_url": "https://pf.kakao.com/montgomery",
+    "website": null,
+    "address": "Điện Ngọc, Điện Bàn, Quảng Nam",
+    "map_url": "https://maps.app.goo.gl/AaBGN1stHe6YnQQ48",
+    "latitude": 15.9234,
+    "longitude": 108.2567,
+    "business_hours": {
+      "holiday": "",
+      "weekday": "06:00 - 18:00",
+      "weekend": "",
+      "breakTime": ""
+    },
+    "alerts": [
+      {
+        "id": "alert-203-1",
+        "type": "discount",
+        "title": "라운딩 고객 연습 할인",
+        "message": "당일 라운딩 예약 시 연습볼 50% 할인",
+        "isActive": true
+      }
+    ],
+    "status": "approved",
+    "rejection_reason": null,
+    "is_active": true,
+    "is_featured": false,
+    "order": 203,
+    "view_count": 0,
+    "created_at": "2026-01-15 12:24:30.139411",
+    "updated_at": "2026-03-25 11:29:24.222802",
+    "approved_at": null,
+    "approved_by": null,
+    "is_premium": false,
+    "is_paid": false,
+    "business_origin": "korean",
+    "gps_location": null,
+    "biz_number": 88,
     "delivery_k_url": null
   },
   {
@@ -16158,6 +16158,53 @@
     "delivery_k_url": null
   },
   {
+    "id": "kim-my-kim-exchange",
+    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
+    "name": "Prime환전소(안트엉)",
+    "category_id": "exchange",
+    "subcategory_id": null,
+    "description": "다낭 안트엉 외국인 거리에 위치한 환전소 입니다. 환전, 오토바이렌탈, 비자런 서비스등을 제공합니다. 환전율은 한시장과 거의 동일하거나 약간 좋을때가 있습니다.",
+    "main_image": "/currency-images/prime-exchange.jpg",
+    "gallery_images": [],
+    "services": [
+      "환전",
+      "오토바이렌탈",
+      "비자런서비스"
+    ],
+    "menu_title": null,
+    "menu_items": [],
+    "phone": "0395276967",
+    "kakao_url": null,
+    "website": null,
+    "address": "28 Le Lo, Ngũ Hanh Son, Da Nang",
+    "map_url": "https://maps.app.goo.gl/Bd9HmwFcMbRoovft9",
+    "latitude": 16.053247,
+    "longitude": 108.24497,
+    "business_hours": {
+      "holiday": "",
+      "weekday": "매일 08:00 ~ 19:00",
+      "weekend": "매일 08:00 ~ 19:00",
+      "breakTime": ""
+    },
+    "alerts": [],
+    "status": "approved",
+    "rejection_reason": null,
+    "is_active": true,
+    "is_featured": false,
+    "order": 205,
+    "view_count": 5,
+    "created_at": "2026-03-12 05:54:52.68387",
+    "updated_at": "2026-03-25 11:29:24.216819",
+    "approved_at": null,
+    "approved_by": null,
+    "is_premium": false,
+    "is_paid": false,
+    "business_origin": "vietnamese",
+    "gps_location": "16.053248264526324, 108.24497335765989",
+    "biz_number": 183,
+    "delivery_k_url": null
+  },
+  {
     "id": "29ffa008-d997-4da5-bb3e-fea59c35dbf8",
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "다낭스크린 골프",
@@ -16228,53 +16275,6 @@
     "business_origin": "korean",
     "gps_location": null,
     "biz_number": 91,
-    "delivery_k_url": null
-  },
-  {
-    "id": "kim-my-kim-exchange",
-    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-    "name": "Prime환전소(안트엉)",
-    "category_id": "exchange",
-    "subcategory_id": null,
-    "description": "다낭 안트엉 외국인 거리에 위치한 환전소 입니다. 환전, 오토바이렌탈, 비자런 서비스등을 제공합니다. 환전율은 한시장과 거의 동일하거나 약간 좋을때가 있습니다.",
-    "main_image": "/currency-images/prime-exchange.jpg",
-    "gallery_images": [],
-    "services": [
-      "환전",
-      "오토바이렌탈",
-      "비자런서비스"
-    ],
-    "menu_title": null,
-    "menu_items": [],
-    "phone": "0395276967",
-    "kakao_url": null,
-    "website": null,
-    "address": "28 Le Lo, Ngũ Hanh Son, Da Nang",
-    "map_url": "https://maps.app.goo.gl/Bd9HmwFcMbRoovft9",
-    "latitude": 16.053247,
-    "longitude": 108.24497,
-    "business_hours": {
-      "holiday": "",
-      "weekday": "매일 08:00 ~ 19:00",
-      "weekend": "매일 08:00 ~ 19:00",
-      "breakTime": ""
-    },
-    "alerts": [],
-    "status": "approved",
-    "rejection_reason": null,
-    "is_active": true,
-    "is_featured": false,
-    "order": 205,
-    "view_count": 5,
-    "created_at": "2026-03-12 05:54:52.68387",
-    "updated_at": "2026-03-25 11:29:24.216819",
-    "approved_at": null,
-    "approved_by": null,
-    "is_premium": false,
-    "is_paid": false,
-    "business_origin": "vietnamese",
-    "gps_location": "16.053248264526324, 108.24497335765989",
-    "biz_number": 183,
     "delivery_k_url": null
   },
   {
@@ -16770,90 +16770,6 @@
     "delivery_k_url": null
   },
   {
-    "id": "f844616a-ab34-409a-93f3-7f1f93bc9ae6",
-    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-    "name": "빈펄 남호이안 골프클럽",
-    "category_id": "golf",
-    "subcategory_id": "course",
-    "description": "2018년에 오픈한 빈펄 리조트 내 골프장입니다. 평지 코스로 중급 난이도이며, 페어웨이와 그린 관리가 우수합니다. 빈펄랜드 테마파크, 사파리와 함께 가족 여행객에게 인기가 높습니다. 다낭 시내에서 약 60분 거리입니다.",
-    "main_image": "/category-images/golf.webp",
-    "gallery_images": [],
-    "services": [
-      "18홀",
-      "평지 코스",
-      "중급 난이도",
-      "캐디 포함",
-      "카트 포함",
-      "빈펄랜드 인접",
-      "사파리 인접"
-    ],
-    "menu_title": "그린피 요금 (캐디+카트 포함)",
-    "menu_items": [
-      {
-        "name": "평일 (18홀)",
-        "price": "2,950,000 VND"
-      },
-      {
-        "name": "주말/공휴일 (18홀)",
-        "price": "3,550,000 VND"
-      },
-      {
-        "name": "트와일라잇 (14시 이후)",
-        "price": "1,600,000 VND"
-      },
-      {
-        "name": "캐디팁 (권장)",
-        "price": "400,000 - 500,000 VND"
-      }
-    ],
-    "phone": "+84-235-367-9999",
-    "kakao_url": null,
-    "website": "https://vinpearl.com/golf",
-    "address": "Bình Minh, Thăng Bình, Quảng Nam",
-    "map_url": "https://maps.app.goo.gl/vinpearlhoian",
-    "latitude": 15.8234,
-    "longitude": 108.3567,
-    "business_hours": {
-      "holiday": "",
-      "weekday": "06:00 - 18:00 (티오프 06:00-12:30)",
-      "weekend": "",
-      "breakTime": ""
-    },
-    "alerts": [
-      {
-        "id": "alert-210-1",
-        "type": "discount",
-        "title": "빈펄 투숙객 할인",
-        "details": "빈펄 리조트 투숙객 혜택!\n\n• 그린피 30% 할인\n• 빈펄랜드 무료 입장\n• 사파리 할인\n• 셔틀버스 무료\n\n골프+리조트+테마파크 올인원!",
-        "message": "빈펄 리조트 투숙 시 30% 할인",
-        "isActive": true
-      },
-      {
-        "id": "alert-210-2",
-        "type": "event",
-        "title": "가족 패키지",
-        "message": "골프+빈펄랜드+사파리 패키지 할인",
-        "isActive": true
-      }
-    ],
-    "status": "approved",
-    "rejection_reason": null,
-    "is_active": true,
-    "is_featured": false,
-    "order": 210,
-    "view_count": 0,
-    "created_at": "2026-01-15 12:24:30.12358",
-    "updated_at": "2026-03-25 11:29:24.244222",
-    "approved_at": null,
-    "approved_by": null,
-    "is_premium": false,
-    "is_paid": false,
-    "business_origin": "korean",
-    "gps_location": null,
-    "biz_number": 81,
-    "delivery_k_url": null
-  },
-  {
     "id": "vn-f844616a-ab34-409a-93f3-7f1f93bc9ae6",
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "빈펄 남호이안 골프클럽",
@@ -16938,48 +16854,49 @@
     "delivery_k_url": null
   },
   {
-    "id": "1f8cc50c-d38c-4989-810e-ea355f752979",
+    "id": "f844616a-ab34-409a-93f3-7f1f93bc9ae6",
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-    "name": "호이아나 쇼어스 골프클럽",
+    "name": "빈펄 남호이안 골프클럽",
     "category_id": "golf",
     "subcategory_id": "course",
-    "description": "다낭/호이안 지역에서 최고 품질과 최신 시설을 자랑하는 프리미엄 골프장입니다. 대형 복합 리조트 내에 위치하며, 빠르게 예약이 마감될 정도로 인기가 높습니다. 다낭 시내에서 약 60분 거리이지만 그만한 가치가 있는 코스입니다.",
+    "description": "2018년에 오픈한 빈펄 리조트 내 골프장입니다. 평지 코스로 중급 난이도이며, 페어웨이와 그린 관리가 우수합니다. 빈펄랜드 테마파크, 사파리와 함께 가족 여행객에게 인기가 높습니다. 다낭 시내에서 약 60분 거리입니다.",
     "main_image": "/category-images/golf.webp",
     "gallery_images": [],
     "services": [
       "18홀",
-      "프리미엄 시설",
-      "복합 리조트",
+      "평지 코스",
+      "중급 난이도",
       "캐디 포함",
       "카트 포함",
-      "카지노 리조트 인접"
+      "빈펄랜드 인접",
+      "사파리 인접"
     ],
     "menu_title": "그린피 요금 (캐디+카트 포함)",
     "menu_items": [
       {
         "name": "평일 (18홀)",
-        "price": "3,600,000 VND"
+        "price": "2,950,000 VND"
       },
       {
         "name": "주말/공휴일 (18홀)",
-        "price": "4,200,000 VND"
+        "price": "3,550,000 VND"
       },
       {
         "name": "트와일라잇 (14시 이후)",
-        "price": "2,200,000 VND"
+        "price": "1,600,000 VND"
       },
       {
         "name": "캐디팁 (권장)",
-        "price": "450,000 - 500,000 VND"
+        "price": "400,000 - 500,000 VND"
       }
     ],
-    "phone": "+84-235-362-8888",
-    "kakao_url": "https://pf.kakao.com/hoianashores",
-    "website": "https://hoianashoresgolf.com",
-    "address": "Duy Xuyên, Quảng Nam",
-    "map_url": "https://maps.app.goo.gl/hoianashores",
-    "latitude": 15.8567,
-    "longitude": 108.3234,
+    "phone": "+84-235-367-9999",
+    "kakao_url": null,
+    "website": "https://vinpearl.com/golf",
+    "address": "Bình Minh, Thăng Bình, Quảng Nam",
+    "map_url": "https://maps.app.goo.gl/vinpearlhoian",
+    "latitude": 15.8234,
+    "longitude": 108.3567,
     "business_hours": {
       "holiday": "",
       "weekday": "06:00 - 18:00 (티오프 06:00-12:30)",
@@ -16988,18 +16905,18 @@
     },
     "alerts": [
       {
-        "id": "alert-211-1",
-        "type": "notice",
-        "title": "조기 예약 필수",
-        "details": "호이아나 쇼어스 예약 안내\n\n• 최소 1주일 전 예약 권장\n• 주말/공휴일 조기 마감\n• 온라인 사전 예약 필수\n\n다낭 지역 최고 품질의 코스!",
-        "message": "인기 코스로 조기 마감됩니다",
+        "id": "alert-210-1",
+        "type": "discount",
+        "title": "빈펄 투숙객 할인",
+        "details": "빈펄 리조트 투숙객 혜택!\n\n• 그린피 30% 할인\n• 빈펄랜드 무료 입장\n• 사파리 할인\n• 셔틀버스 무료\n\n골프+리조트+테마파크 올인원!",
+        "message": "빈펄 리조트 투숙 시 30% 할인",
         "isActive": true
       },
       {
-        "id": "alert-211-2",
+        "id": "alert-210-2",
         "type": "event",
-        "title": "리조트 패키지",
-        "message": "호이아나 리조트 숙박+골프 패키지 가능",
+        "title": "가족 패키지",
+        "message": "골프+빈펄랜드+사파리 패키지 할인",
         "isActive": true
       }
     ],
@@ -17007,17 +16924,17 @@
     "rejection_reason": null,
     "is_active": true,
     "is_featured": false,
-    "order": 211,
+    "order": 210,
     "view_count": 0,
-    "created_at": "2026-01-15 12:24:30.127298",
-    "updated_at": "2026-03-25 11:29:24.247346",
+    "created_at": "2026-01-15 12:24:30.12358",
+    "updated_at": "2026-03-25 11:29:24.244222",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
     "is_paid": false,
     "business_origin": "korean",
     "gps_location": null,
-    "biz_number": 83,
+    "biz_number": 81,
     "delivery_k_url": null
   },
   {
@@ -17101,6 +17018,89 @@
     "business_origin": "vietnamese",
     "gps_location": null,
     "biz_number": 84,
+    "delivery_k_url": null
+  },
+  {
+    "id": "1f8cc50c-d38c-4989-810e-ea355f752979",
+    "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
+    "name": "호이아나 쇼어스 골프클럽",
+    "category_id": "golf",
+    "subcategory_id": "course",
+    "description": "다낭/호이안 지역에서 최고 품질과 최신 시설을 자랑하는 프리미엄 골프장입니다. 대형 복합 리조트 내에 위치하며, 빠르게 예약이 마감될 정도로 인기가 높습니다. 다낭 시내에서 약 60분 거리이지만 그만한 가치가 있는 코스입니다.",
+    "main_image": "/category-images/golf.webp",
+    "gallery_images": [],
+    "services": [
+      "18홀",
+      "프리미엄 시설",
+      "복합 리조트",
+      "캐디 포함",
+      "카트 포함",
+      "카지노 리조트 인접"
+    ],
+    "menu_title": "그린피 요금 (캐디+카트 포함)",
+    "menu_items": [
+      {
+        "name": "평일 (18홀)",
+        "price": "3,600,000 VND"
+      },
+      {
+        "name": "주말/공휴일 (18홀)",
+        "price": "4,200,000 VND"
+      },
+      {
+        "name": "트와일라잇 (14시 이후)",
+        "price": "2,200,000 VND"
+      },
+      {
+        "name": "캐디팁 (권장)",
+        "price": "450,000 - 500,000 VND"
+      }
+    ],
+    "phone": "+84-235-362-8888",
+    "kakao_url": "https://pf.kakao.com/hoianashores",
+    "website": "https://hoianashoresgolf.com",
+    "address": "Duy Xuyên, Quảng Nam",
+    "map_url": "https://maps.app.goo.gl/hoianashores",
+    "latitude": 15.8567,
+    "longitude": 108.3234,
+    "business_hours": {
+      "holiday": "",
+      "weekday": "06:00 - 18:00 (티오프 06:00-12:30)",
+      "weekend": "",
+      "breakTime": ""
+    },
+    "alerts": [
+      {
+        "id": "alert-211-1",
+        "type": "notice",
+        "title": "조기 예약 필수",
+        "details": "호이아나 쇼어스 예약 안내\n\n• 최소 1주일 전 예약 권장\n• 주말/공휴일 조기 마감\n• 온라인 사전 예약 필수\n\n다낭 지역 최고 품질의 코스!",
+        "message": "인기 코스로 조기 마감됩니다",
+        "isActive": true
+      },
+      {
+        "id": "alert-211-2",
+        "type": "event",
+        "title": "리조트 패키지",
+        "message": "호이아나 리조트 숙박+골프 패키지 가능",
+        "isActive": true
+      }
+    ],
+    "status": "approved",
+    "rejection_reason": null,
+    "is_active": true,
+    "is_featured": false,
+    "order": 211,
+    "view_count": 0,
+    "created_at": "2026-01-15 12:24:30.127298",
+    "updated_at": "2026-03-25 11:29:24.247346",
+    "approved_at": null,
+    "approved_by": null,
+    "is_premium": false,
+    "is_paid": false,
+    "business_origin": "korean",
+    "gps_location": null,
+    "biz_number": 83,
     "delivery_k_url": null
   },
   {
@@ -18245,7 +18245,7 @@
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "노이카페(Nối Café)",
     "category_id": "vn-cafe",
-    "subcategory_id": "vn-cafe-local",
+    "subcategory_id": "vn-cafe-emotional",
     "description": "응우옌찌탄 골목에 위치한 베트남 레트로 카페. 빈티지 소품과 식물로 가득한 베트남 전통 감성의 분위기를 물씬 풍기는 카페입니다.",
     "main_image": "/cafe-images/noi-cafe.jpg",
     "gallery_images": [],
@@ -18273,7 +18273,7 @@
     "order": 237,
     "view_count": 0,
     "created_at": "2026-03-30 16:08:20.828055",
-    "updated_at": "2026-03-30 16:08:20.828055",
+    "updated_at": "2026-03-30 16:15:18.964678",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -18288,7 +18288,7 @@
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "루스트커피(Roost Coffee Roasters)",
     "category_id": "vn-cafe",
-    "subcategory_id": "vn-cafe-specialty",
+    "subcategory_id": "vn-cafe-emotional",
     "description": "바후옌탄쾐에 위치한 스페셜티 커피 전문점. 부겐빌레아 꽃과 정원이 아름다운 다낭의 인기 로컬 커피 로스터리입니다.",
     "main_image": "/cafe-images/roost-coffee.jpg",
     "gallery_images": [],
@@ -18316,7 +18316,7 @@
     "order": 238,
     "view_count": 0,
     "created_at": "2026-03-30 16:08:20.942518",
-    "updated_at": "2026-03-30 16:08:20.942518",
+    "updated_at": "2026-03-30 16:15:18.964678",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -18331,7 +18331,7 @@
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "남 하우스카페(NAM house Café)",
     "category_id": "vn-cafe",
-    "subcategory_id": "vn-cafe-local",
+    "subcategory_id": "vn-cafe-emotional",
     "description": "레홍퐁 골목 안쪽에 위치한 하우스 카페. 조용한 주택가 골목에 숨어있는 아늑한 분위기의 카페입니다.",
     "main_image": "",
     "gallery_images": [],
@@ -18359,7 +18359,7 @@
     "order": 239,
     "view_count": 0,
     "created_at": "2026-03-30 16:08:20.94583",
-    "updated_at": "2026-03-30 16:08:20.94583",
+    "updated_at": "2026-03-30 16:15:18.964678",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -18374,7 +18374,7 @@
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "선짜 마리나(Sơn Trà Marina)",
     "category_id": "vn-cafe",
-    "subcategory_id": "vn-cafe-rooftop",
+    "subcategory_id": "vn-cafe-emotional",
     "description": "선짜 호 자인(녹색 호수)에 위치한 뷰포인트 카페. 산토리니를 연상케 하는 흰색·파란색 건물이 인상적이며 바다 전망이 아름다운 인기 포토스팟입니다.",
     "main_image": "/cafe-images/sontra-marina.jpg",
     "gallery_images": [],
@@ -18402,7 +18402,7 @@
     "order": 240,
     "view_count": 0,
     "created_at": "2026-03-30 16:08:20.949757",
-    "updated_at": "2026-03-30 16:08:20.949757",
+    "updated_at": "2026-03-30 16:15:18.964678",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -18417,7 +18417,7 @@
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "노이-더케빈(Nối - The Cabin)",
     "category_id": "vn-cafe",
-    "subcategory_id": "vn-cafe-local",
+    "subcategory_id": "vn-cafe-emotional",
     "description": "쭈후이만에 위치한 앤티크 카페. 온갖 빈티지 소품과 골동품으로 가득 찬 특별한 분위기의 대형 카페입니다.",
     "main_image": "/cafe-images/noi-the-cabin.jpg",
     "gallery_images": [],
@@ -18445,7 +18445,7 @@
     "order": 241,
     "view_count": 0,
     "created_at": "2026-03-30 16:08:20.95362",
-    "updated_at": "2026-03-30 16:08:20.95362",
+    "updated_at": "2026-03-30 16:15:18.964678",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
@@ -18460,7 +18460,7 @@
     "user_id": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
     "name": "끄어응오카페(Cửa Ngõ Café)",
     "category_id": "vn-cafe",
-    "subcategory_id": "vn-cafe-garden",
+    "subcategory_id": "vn-cafe-emotional",
     "description": "트란박당에 위치한 정원 카페. 울창한 나무와 식물로 가득한 빈티지 분위기의 야외 정원 카페로 현지인들에게 인기가 많습니다.",
     "main_image": "/cafe-images/cua-ngo-cafe.jpg",
     "gallery_images": [],
@@ -18488,7 +18488,7 @@
     "order": 242,
     "view_count": 0,
     "created_at": "2026-03-30 16:08:20.957602",
-    "updated_at": "2026-03-30 16:08:20.957602",
+    "updated_at": "2026-03-30 16:15:18.964678",
     "approved_at": null,
     "approved_by": null,
     "is_premium": false,
