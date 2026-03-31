@@ -2075,7 +2075,7 @@ export default function Places() {
             <Button
               onClick={() => setShowDiscountEventOnly(!showDiscountEventOnly)}
               variant="outline"
-              className={`flex-1 py-1.5 px-1.5 h-auto text-sm font-semibold border-0 justify-start ${showDiscountEventOnly ? 'bg-purple-500 text-white hover:bg-purple-600' : ''}`}
+              className={`hidden flex-1 py-1.5 px-1.5 h-auto text-sm font-semibold border-0 justify-start ${showDiscountEventOnly ? 'bg-purple-500 text-white hover:bg-purple-600' : ''}`}
               data-testid="button-discount-event"
             >
               <span className="flex items-center gap-0.5">
