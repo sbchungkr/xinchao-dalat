@@ -192,6 +192,18 @@
     "business_origin": "korean"
   },
   {
+    "id": "golf-booking",
+    "name": "골프부킹",
+    "icon": "📋",
+    "parent_id": "golf",
+    "level": 2,
+    "sort_order": 4,
+    "is_active": true,
+    "created_at": "2026-03-31T09:50:12.668Z",
+    "updated_at": "2026-03-31T09:50:12.668Z",
+    "business_origin": "korean"
+  },
+  {
     "id": "golf-screen",
     "name": "스크린골프",
     "icon": null,
