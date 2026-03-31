@@ -216,6 +216,18 @@
     "business_origin": "korean"
   },
   {
+    "id": "hotel-korean-apt",
+    "name": "한인운영 아파트",
+    "icon": "🏢",
+    "parent_id": "hotel",
+    "level": 2,
+    "sort_order": 2,
+    "is_active": true,
+    "created_at": "2026-03-31T08:36:04.428Z",
+    "updated_at": "2026-03-31T08:36:04.428Z",
+    "business_origin": "korean"
+  },
+  {
     "id": "hotel-korean-run",
     "name": "한국인운영 호텔",
     "icon": null,
