@@ -828,63 +828,15 @@
     "business_origin": "korean"
   },
   {
-    "id": "souvenir-clothing",
-    "name": "의류",
-    "icon": null,
-    "parent_id": "souvenir",
-    "level": 2,
-    "sort_order": 4,
-    "is_active": true,
-    "created_at": "2026-01-16T04:43:04.376Z",
-    "updated_at": "2026-03-25T11:29:23.986Z",
-    "business_origin": "korean"
-  },
-  {
-    "id": "souvenir-coffee-tea",
-    "name": "커피/차",
-    "icon": null,
-    "parent_id": "souvenir",
-    "level": 2,
-    "sort_order": 2,
-    "is_active": true,
-    "created_at": "2026-01-16T04:43:04.376Z",
-    "updated_at": "2026-03-25T11:29:23.927Z",
-    "business_origin": "korean"
-  },
-  {
-    "id": "souvenir-craft",
-    "name": "공예품",
-    "icon": null,
-    "parent_id": "souvenir",
-    "level": 2,
-    "sort_order": 3,
-    "is_active": true,
-    "created_at": "2026-01-16T04:43:04.376Z",
-    "updated_at": "2026-03-25T11:29:23.968Z",
-    "business_origin": "korean"
-  },
-  {
-    "id": "souvenir-etc",
-    "name": "기타",
-    "icon": null,
-    "parent_id": "souvenir",
-    "level": 2,
-    "sort_order": 5,
-    "is_active": true,
-    "created_at": "2026-01-16T04:43:04.376Z",
-    "updated_at": "2026-03-25T11:29:24.005Z",
-    "business_origin": "korean"
-  },
-  {
-    "id": "souvenir-korean",
-    "name": "한국인 기념품샵",
-    "icon": null,
+    "id": "souvenir-shop",
+    "name": "기념품샵",
+    "icon": "🎁",
     "parent_id": "souvenir",
     "level": 2,
     "sort_order": 1,
     "is_active": true,
-    "created_at": "2026-01-16T04:43:04.376Z",
-    "updated_at": "2026-03-25T11:29:23.867Z",
+    "created_at": "2026-03-31T09:27:11.848Z",
+    "updated_at": "2026-03-31T09:27:11.848Z",
     "business_origin": "korean"
   },
   {
