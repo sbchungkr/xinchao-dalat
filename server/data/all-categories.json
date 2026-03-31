@@ -421,14 +421,14 @@
   },
   {
     "id": "mart-korean-conv",
-    "name": "한국편의점",
+    "name": "한인마트",
     "icon": null,
     "parent_id": "mart",
     "level": 2,
     "sort_order": 2,
     "is_active": true,
     "created_at": "2026-01-16T04:43:04.376Z",
-    "updated_at": "2026-03-25T11:29:23.911Z",
+    "updated_at": "2026-03-31T07:56:27.889Z",
     "business_origin": "korean"
   },
   {
