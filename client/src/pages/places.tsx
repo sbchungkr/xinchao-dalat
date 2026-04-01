@@ -1182,7 +1182,7 @@ const SAMPLE_IMAGES_VN: Record<string, string> = {
   "vn-club": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
   "vn-language": "/category-images/language.jpg",
   "vn-guide": "/category-images/guide.jpg",
-  "vn-visarun": "/visarun-images/lynn-visa.jpg",
+  "vn-visarun": "/visarun-images/visarun-card.jpg",
 };
 
 // 카테고리 기반 fallback 이미지 가져오기 헬퍼 함수
