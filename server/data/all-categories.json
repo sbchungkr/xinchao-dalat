@@ -290,16 +290,6 @@
     "businessOrigin": "korean"
   },
   {
-    "id": "poolvilla",
-    "name": "풀빌라",
-    "icon": "Waves",
-    "parentId": null,
-    "level": 1,
-    "sortOrder": 14,
-    "isActive": true,
-    "businessOrigin": "korean"
-  },
-  {
     "id": "vn-poolvilla",
     "name": "풀빌라",
     "icon": "Waves",
@@ -740,16 +730,6 @@
     "businessOrigin": "korean"
   },
   {
-    "id": "poolvilla-private",
-    "name": "프라이빗 풀빌라",
-    "icon": null,
-    "parentId": "poolvilla",
-    "level": 2,
-    "sortOrder": 1,
-    "isActive": true,
-    "businessOrigin": "korean"
-  },
-  {
     "id": "realestate-korean",
     "name": "한국인 부동산",
     "icon": null,
@@ -964,16 +944,6 @@
     "name": "가성비 마사지샵",
     "icon": null,
     "parentId": "massage",
-    "level": 2,
-    "sortOrder": 2,
-    "isActive": true,
-    "businessOrigin": "korean"
-  },
-  {
-    "id": "poolvilla-group",
-    "name": "단체 풀빌라",
-    "icon": null,
-    "parentId": "poolvilla",
     "level": 2,
     "sortOrder": 2,
     "isActive": true,
