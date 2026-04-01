@@ -4090,8 +4090,8 @@ ${relationContext}
       }
 
       // Validate menu items (최대 5개)
-      if (menuItems && menuItems.length > 5) {
-        return res.status(400).json({ error: "메뉴 항목은 최대 5개까지 등록 가능합니다" });
+      if (menuItems && menuItems.length > 10) {
+        return res.status(400).json({ error: "메뉴 항목은 최대 10개까지 등록 가능합니다" });
       }
 
       // Validate gallery images (최대 8장)
@@ -4169,8 +4169,8 @@ ${relationContext}
       }
 
       // Validate menu items
-      if (menuItems && menuItems.length > 5) {
-        return res.status(400).json({ error: "메뉴 항목은 최대 5개까지 등록 가능합니다" });
+      if (menuItems && menuItems.length > 10) {
+        return res.status(400).json({ error: "메뉴 항목은 최대 10개까지 등록 가능합니다" });
       }
 
       // Validate gallery images (최대 8장)

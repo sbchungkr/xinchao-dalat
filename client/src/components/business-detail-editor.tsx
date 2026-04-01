@@ -912,13 +912,13 @@ export function BusinessDetailEditor({
                   <div className="flex items-start gap-3">
                     <List className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
                     <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
-                      대표메뉴 항목은 최대 5개까지 가능합니다
+                      대표메뉴 항목은 최대 10개까지 가능합니다
                     </span>
                   </div>
                 )}
               </div>
               
-              {editingSection === "menu" && formData.menuItems.length < 5 && (
+              {editingSection === "menu" && formData.menuItems.length < 10 && (
                 <Button onClick={addMenuItem} variant="outline" size="sm" className="mt-2 w-full" data-testid="button-add-menu">
                   <Plus className="w-4 h-4 mr-1" /> 메뉴 추가
                 </Button>
@@ -929,7 +929,7 @@ export function BusinessDetailEditor({
           {/* Contact Info Section */}
           <div className="mb-5">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">연락처/위치/영업시간</h2>
+              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">연락처/위치</h2>
               <SectionEditButton section="contact" />
             </div>
             
@@ -976,11 +976,11 @@ export function BusinessDetailEditor({
                   />
                 </div>
                 <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">카카오톡 단톡방 URL</Label>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">카카오톡 예약방 URL</Label>
                   <Input
                     value={formData.kakaoGroupUrl}
                     onChange={(e) => setFormData({ ...formData, kakaoGroupUrl: e.target.value })}
-                    placeholder="https://open.kakao.com/... (단톡방)"
+                    placeholder="https://open.kakao.com/... (예약방)"
                     className="mt-1"
                     data-testid="input-kakao-group-url"
                   />

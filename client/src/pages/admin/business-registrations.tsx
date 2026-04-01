@@ -335,7 +335,7 @@ export default function BusinessRegistrations() {
       youtubeUrl: (business as any).youtubeUrl || "",
       website: business.website || "",
       deliverykUrl: (business as any).deliverykUrl || "",
-      gpsLocation: (business as any).gpsLocation || "",
+      gpsLocation: (business as any).gpsLocation || (business.latitude && business.longitude ? `${business.latitude}, ${business.longitude}` : ""),
       address: business.address || "",
       mapUrl: business.mapUrl || "",
       latitude: business.latitude,

@@ -272,7 +272,7 @@ export default function MyBusiness() {
       deliverykUrl: (business as any).deliverykUrl || "",
       address: business.address || "",
       mapUrl: business.mapUrl || "",
-      gpsLocation: business.gpsLocation || "",
+      gpsLocation: business.gpsLocation || (business.latitude && business.longitude ? `${business.latitude}, ${business.longitude}` : ""),
       businessHours: {
         weekday: business.businessHours?.weekday || "",
         weekend: business.businessHours?.weekend || "",
