@@ -49,6 +49,11 @@ interface BusinessFormData {
   menuItems: MenuItem[];
   phone: string;
   kakaoUrl: string;
+  kakaoChannelUrl: string;
+  kakaoGroupUrl: string;
+  zaloUrl: string;
+  naverCafeUrl: string;
+  youtubeUrl: string;
   website: string;
   deliverykUrl: string;
   address: string;
@@ -958,6 +963,56 @@ export function BusinessDetailEditor({
                     placeholder="https://open.kakao.com/..."
                     className="mt-1"
                     data-testid="input-kakao-url"
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">카카오톡 채널 URL</Label>
+                  <Input
+                    value={formData.kakaoChannelUrl}
+                    onChange={(e) => setFormData({ ...formData, kakaoChannelUrl: e.target.value })}
+                    placeholder="https://pf.kakao.com/..."
+                    className="mt-1"
+                    data-testid="input-kakao-channel-url"
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">카카오톡 단톡방 URL</Label>
+                  <Input
+                    value={formData.kakaoGroupUrl}
+                    onChange={(e) => setFormData({ ...formData, kakaoGroupUrl: e.target.value })}
+                    placeholder="https://open.kakao.com/... (단톡방)"
+                    className="mt-1"
+                    data-testid="input-kakao-group-url"
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">Zalo URL</Label>
+                  <Input
+                    value={formData.zaloUrl}
+                    onChange={(e) => setFormData({ ...formData, zaloUrl: e.target.value })}
+                    placeholder="https://zalo.me/..."
+                    className="mt-1"
+                    data-testid="input-zalo-url"
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">네이버 카페 URL</Label>
+                  <Input
+                    value={formData.naverCafeUrl}
+                    onChange={(e) => setFormData({ ...formData, naverCafeUrl: e.target.value })}
+                    placeholder="https://cafe.naver.com/..."
+                    className="mt-1"
+                    data-testid="input-naver-cafe-url"
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#666] dark:text-[#BBB]">유튜브 채널 URL</Label>
+                  <Input
+                    value={formData.youtubeUrl}
+                    onChange={(e) => setFormData({ ...formData, youtubeUrl: e.target.value })}
+                    placeholder="https://youtube.com/@..."
+                    className="mt-1"
+                    data-testid="input-youtube-url"
                   />
                 </div>
                 <div>

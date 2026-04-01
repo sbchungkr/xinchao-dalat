@@ -113,6 +113,11 @@ interface BusinessFormData {
   menuItems: MenuItem[];
   phone: string;
   kakaoUrl: string;
+  kakaoChannelUrl: string;
+  kakaoGroupUrl: string;
+  zaloUrl: string;
+  naverCafeUrl: string;
+  youtubeUrl: string;
   website: string;
   deliverykUrl: string;
   address: string;
@@ -141,6 +146,11 @@ const initialFormData: BusinessFormData = {
   menuItems: [{ name: "", price: "" }],
   phone: "",
   kakaoUrl: "",
+  kakaoChannelUrl: "",
+  kakaoGroupUrl: "",
+  zaloUrl: "",
+  naverCafeUrl: "",
+  youtubeUrl: "",
   website: "",
   deliverykUrl: "",
   address: "",
@@ -253,6 +263,11 @@ export default function MyBusiness() {
       menuItems: business.menuItems?.length ? business.menuItems : [{ name: "", price: "" }],
       phone: business.phone || "",
       kakaoUrl: business.kakaoUrl || "",
+      kakaoChannelUrl: (business as any).kakaoChannelUrl || "",
+      kakaoGroupUrl: (business as any).kakaoGroupUrl || "",
+      zaloUrl: (business as any).zaloUrl || "",
+      naverCafeUrl: (business as any).naverCafeUrl || "",
+      youtubeUrl: (business as any).youtubeUrl || "",
       website: business.website || "",
       deliverykUrl: (business as any).deliverykUrl || "",
       address: business.address || "",

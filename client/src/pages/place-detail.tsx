@@ -246,6 +246,11 @@ export default function PlaceDetailPage() {
   const deliverykUrl = apiBusiness?.deliverykUrl;
   const mapUrl = apiBusiness?.mapUrl;
   const kakaoUrl = apiBusiness?.kakaoUrl;
+  const kakaoChannelUrl = apiBusiness?.kakaoChannelUrl;
+  const kakaoGroupUrl = apiBusiness?.kakaoGroupUrl;
+  const zaloUrl = apiBusiness?.zaloUrl;
+  const naverCafeUrl = apiBusiness?.naverCafeUrl;
+  const youtubeUrl = apiBusiness?.youtubeUrl;
   const hasGrab = !!(apiBusiness?.latitude && apiBusiness?.longitude) || !!apiBusiness?.address;
 
   if (isApiBusiness && isApiLoading) {
@@ -432,6 +437,46 @@ export default function PlaceDetailPage() {
                     <Globe className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                     <a href={apiBusiness.website} target="_blank" rel="noopener noreferrer" className="text-sm underline" style={{ color: primaryColor }}>
                       {apiBusiness.website}
+                    </a>
+                  </div>
+                )}
+                {kakaoChannelUrl && (
+                  <div className="flex items-center gap-3 py-2">
+                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                    <a href={kakaoChannelUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
+                      카카오톡 채널
+                    </a>
+                  </div>
+                )}
+                {kakaoGroupUrl && (
+                  <div className="flex items-center gap-3 py-2">
+                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                    <a href={kakaoGroupUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
+                      카카오톡 단톡방
+                    </a>
+                  </div>
+                )}
+                {zaloUrl && (
+                  <div className="flex items-center gap-3 py-2">
+                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#0068FF"/><text x="4" y="17" fontSize="10" fill="white" fontWeight="bold">Zalo</text></svg>
+                    <a href={zaloUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
+                      Zalo
+                    </a>
+                  </div>
+                )}
+                {naverCafeUrl && (
+                  <div className="flex items-center gap-3 py-2">
+                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#03C75A"/><text x="4" y="17" fontSize="9" fill="white" fontWeight="bold">N</text></svg>
+                    <a href={naverCafeUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
+                      네이버 카페
+                    </a>
+                  </div>
+                )}
+                {youtubeUrl && (
+                  <div className="flex items-center gap-3 py-2">
+                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+                    <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
+                      유튜브 채널
                     </a>
                   </div>
                 )}

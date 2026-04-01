@@ -4067,7 +4067,7 @@ ${relationContext}
         name, categoryId, subcategoryId, description,
         mainImage, galleryImages, services,
         menuTitle, menuItems,
-        phone, kakaoUrl, website, deliverykUrl,
+        phone, kakaoUrl, kakaoChannelUrl, kakaoGroupUrl, zaloUrl, naverCafeUrl, youtubeUrl, website, deliverykUrl,
         address, mapUrl, latitude, longitude,
         businessHours, alerts
       } = req.body;
@@ -4112,6 +4112,11 @@ ${relationContext}
         menuItems: menuItems || null,
         phone: phone || null,
         kakaoUrl: kakaoUrl || null,
+        kakaoChannelUrl: kakaoChannelUrl || null,
+        kakaoGroupUrl: kakaoGroupUrl || null,
+        zaloUrl: zaloUrl || null,
+        naverCafeUrl: naverCafeUrl || null,
+        youtubeUrl: youtubeUrl || null,
         website: website || null,
         deliverykUrl: deliverykUrl || null,
         address: address || null,
@@ -4148,7 +4153,7 @@ ${relationContext}
         name, categoryId, subcategoryId, description,
         mainImage, galleryImages, services,
         menuTitle, menuItems,
-        phone, kakaoUrl, website, deliverykUrl,
+        phone, kakaoUrl, kakaoChannelUrl, kakaoGroupUrl, zaloUrl, naverCafeUrl, youtubeUrl, website, deliverykUrl,
         address, mapUrl, latitude, longitude,
         businessHours, alerts
       } = req.body;
@@ -4200,6 +4205,11 @@ ${relationContext}
       if (menuItems !== undefined && isSet(menuItems)) updateData.menuItems = menuItems;
       if (phone !== undefined) updateData.phone = phone;
       if (kakaoUrl !== undefined) updateData.kakaoUrl = kakaoUrl;
+      if (kakaoChannelUrl !== undefined) updateData.kakaoChannelUrl = kakaoChannelUrl;
+      if (kakaoGroupUrl !== undefined) updateData.kakaoGroupUrl = kakaoGroupUrl;
+      if (zaloUrl !== undefined) updateData.zaloUrl = zaloUrl;
+      if (naverCafeUrl !== undefined) updateData.naverCafeUrl = naverCafeUrl;
+      if (youtubeUrl !== undefined) updateData.youtubeUrl = youtubeUrl;
       if (website !== undefined) updateData.website = website;
       if (deliverykUrl !== undefined) updateData.deliverykUrl = deliverykUrl;
       if (address !== undefined) updateData.address = address;
