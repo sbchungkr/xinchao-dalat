@@ -42,7 +42,7 @@ export const DEFAULT_EXCHANGE_RATES: ExchangeRates = {
 export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
   {
     id: "1",
-    name: "Kim Gia 환전소(한시장)",
+    name: "KimGia 환전소(한시장)",
     description: "한시장 인근 환전소, 한국계좌이체 환전도 가능합니다.",
     address: "한시장 인근, 다낭",
     image: "/attached_assets/Kim_Gia_1766911161335.png",

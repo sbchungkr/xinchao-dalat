@@ -403,7 +403,7 @@ export class MemStorage implements IStorage {
 
     const exchangeRatesData: InsertExchangeRate[] = [
       {
-        shopName: "Kim Gia 환전소(한시장)",
+        shopName: "KimGia 환전소(한시장)",
         usdAmount: 100,
         usdToVnd: "2,665,000",
         krwAmount: 50000,

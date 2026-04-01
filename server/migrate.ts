@@ -172,12 +172,12 @@ async function migrateExchangeShopNames(pool: pg.Pool) {
     const mn = String(ictNow.getUTCMinutes()).padStart(2, '0');
     const ictStr = `${y}.${mo}.${d} ${hh}:${mn}`;
 
-    // Fix Kim Gia: add (한시장) suffix if missing
+    // Fix Kim Gia: normalize to 'KimGia 환전소(한시장)' from any old variant
     const kimGiaResult = await pool.query(
-      "UPDATE exchange_rates SET shop_name = 'Kim Gia 환전소(한시장)' WHERE id = 'kim-gia' AND shop_name NOT LIKE '%(한시장)%'"
+      "UPDATE exchange_rates SET shop_name = 'KimGia 환전소(한시장)' WHERE id = 'kim-gia' AND shop_name != 'KimGia 환전소(한시장)'"
     );
     if (kimGiaResult.rowCount && kimGiaResult.rowCount > 0) {
-      console.log("Updated exchange_rates shop name: Kim Gia → Kim Gia 환전소(한시장)");
+      console.log("Updated exchange_rates shop name → KimGia 환전소(한시장)");
     }
 
     // Fix Prime: normalize to 'Prime 환전소(안트엉)' (with space) from any old variant
@@ -202,9 +202,14 @@ async function migrateExchangeShopNames(pool: pg.Pool) {
       "UPDATE shop_exchange_rate_history SET shop_name = 'Prime 환전소(안트엉)' WHERE shop_name IN ('Kim Yen 환전소', 'Kim My Kim 환전소', 'Prime환전소(안트엉)')"
     );
 
-    // Update history table: normalize Kim Gia name to include (한시장)
+    // Update history table: normalize Kim Gia name to 'KimGia 환전소(한시장)'
     await pool.query(
-      "UPDATE shop_exchange_rate_history SET shop_name = 'Kim Gia 환전소(한시장)' WHERE shop_name = 'Kim Gia 환전소'"
+      "UPDATE shop_exchange_rate_history SET shop_name = 'KimGia 환전소(한시장)' WHERE shop_name IN ('Kim Gia 환전소', 'Kim Gia 환전소(한시장)')"
+    );
+
+    // Update business_registrations name for Kim Gia exchange listings
+    await pool.query(
+      "UPDATE business_registrations SET name = 'KimGia 환전소(한시장)' WHERE id IN ('kim-gia-exchange', 'vn-kim-gia-exchange') AND name != 'KimGia 환전소(한시장)'"
     );
   } catch (error: any) {
     console.log("Exchange shop name migration skipped:", error.message);
@@ -606,7 +611,7 @@ async function seedExchangeRates(pool: pg.Pool) {
       await pool.query(
         `INSERT INTO exchange_rates (id, shop_name, usd_amount, usd_to_vnd, krw_amount, krw_to_vnd, last_updated)
          VALUES 
-           ('kim-gia', 'Kim Gia 환전소(한시장)', 100, '2,630,000', 50000, '900,000', $1),
+           ('kim-gia', 'KimGia 환전소(한시장)', 100, '2,630,000', 50000, '900,000', $1),
            ('kim-yen', 'Prime 환전소(안트엉)', 100, '2,650,000', 50000, '910,000', $1)
          ON CONFLICT (id) DO NOTHING`,
         [ictStr]
