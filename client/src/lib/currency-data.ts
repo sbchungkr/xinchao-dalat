@@ -66,7 +66,7 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
   },
   {
     id: "4",
-    name: "Prime환전소(안트엉)",
+    name: "Prime 환전소(안트엉)",
     description: "다낭 응우하인선(Ngu Hanh Son) 지역에 위치한 환전소입니다. 환전, 항공권, 기차표, 렌터카 서비스를 함께 제공합니다.",
     address: "26 Lê Lộ, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
     image: "/currency-images/prime-exchange.jpg",

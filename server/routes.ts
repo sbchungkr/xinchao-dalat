@@ -1955,7 +1955,15 @@ ${relationContext}
       }
       
       const now = new Date();
-      const dateStr = now.toISOString().split('T')[0];
+      // UTC+7 (Vietnam/ICT) 기준 날짜+시간
+      const ictOffset = 7 * 60;
+      const ictNow = new Date(now.getTime() + ictOffset * 60000);
+      const y = ictNow.getUTCFullYear();
+      const m = ictNow.getUTCMonth() + 1;
+      const d = ictNow.getUTCDate();
+      const hh = String(ictNow.getUTCHours()).padStart(2, '0');
+      const mm = String(ictNow.getUTCMinutes()).padStart(2, '0');
+      const dateStr = `${y}.${m}.${d} ${hh}:${mm}`;
       
       const updatedRate = await storage.upsertExchangeRate({
         shopName: existingRate.shopName,
