@@ -4730,7 +4730,7 @@ ${relationContext}
   // Falls back to JSON file if database has no businesses (e.g., new production deployment)
   app.get("/api/businesses", async (req, res) => {
     try {
-      const { categoryId, subcategoryId, featured, origin, page, limit } = req.query;
+      const { categoryId, subcategoryId, featured, origin, page, limit, skipCount } = req.query;
       const result = await storage.getApprovedBusinesses({
         categoryId: categoryId as string,
         subcategoryId: subcategoryId as string,
@@ -4738,6 +4738,7 @@ ${relationContext}
         businessOrigin: origin as string,
         page: page ? parseInt(page as string) : 1,
         limit: limit ? parseInt(limit as string) : 500,
+        skipCount: skipCount === "1" || skipCount === "true",
       });
       
       // If database has businesses, return them

@@ -746,8 +746,9 @@ export class DatabaseStorage implements IStorage {
     businessOrigin?: string;
     page?: number;
     limit?: number;
+    skipCount?: boolean;
   }): Promise<{ businesses: BusinessRegistration[]; total: number }> {
-    const { categoryId, subcategoryId, isFeatured, businessOrigin, page = 1, limit = 20 } = options;
+    const { categoryId, subcategoryId, isFeatured, businessOrigin, page = 1, limit = 20, skipCount = false } = options;
     
     const conditions = [
       eq(businessRegistrations.status, "approved"),
@@ -770,8 +771,11 @@ export class DatabaseStorage implements IStorage {
     const offset = (page - 1) * limit;
     const whereClause = and(...conditions);
     
-    const [countResult] = await db.select({ count: count() }).from(businessRegistrations).where(whereClause);
-    const total = countResult?.count || 0;
+    // Skip COUNT query when not needed (saves one DB round-trip)
+    const total = skipCount ? -1 : (() => {
+      return db.select({ count: count() }).from(businessRegistrations).where(whereClause)
+        .then(([r]) => r?.count || 0);
+    })();
     
     const businesses = await db.select().from(businessRegistrations)
       .where(whereClause)
@@ -779,7 +783,7 @@ export class DatabaseStorage implements IStorage {
       .limit(limit)
       .offset(offset);
     
-    return { businesses, total };
+    return { businesses, total: skipCount ? businesses.length : await total };
   }
 
   async createBusinessRegistration(data: InsertBusinessRegistration): Promise<BusinessRegistration> {

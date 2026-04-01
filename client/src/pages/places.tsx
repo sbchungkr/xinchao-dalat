@@ -1490,10 +1490,23 @@ export default function Places() {
     }));
   }, [categoriesData]);
 
-  // Fetch approved business registrations from API filtered by origin tab
-  const { data: approvedBusinesses } = useQuery<{ businesses: any[]; total: number }>({
-    queryKey: [`/api/businesses?limit=500&origin=${businessOriginTab}`],
-    staleTime: 1000 * 60 * 1, // 1 minute - refresh more frequently for admin changes
+  // Fetch businesses per-category (lazy: only when a category is expanded)
+  // This avoids loading all 400+ businesses upfront, loading only the selected category instead
+  const { data: approvedBusinesses, isLoading: businessesLoading } = useQuery<{ businesses: any[]; total: number }>({
+    queryKey: ['/api/businesses', expandedCategory, businessOriginTab],
+    queryFn: async () => {
+      if (!expandedCategory) return { businesses: [], total: 0 };
+      const params = new URLSearchParams({
+        categoryId: expandedCategory,
+        origin: businessOriginTab,
+        skipCount: '1',
+      });
+      const res = await fetch(`/api/businesses?${params}`);
+      if (!res.ok) throw new Error('Failed to fetch businesses');
+      return res.json();
+    },
+    staleTime: 1000 * 60 * 5, // 5 minutes cache per category
+    enabled: !!expandedCategory,
   });
 
   // Merge static places with approved businesses
@@ -2364,7 +2377,21 @@ export default function Places() {
               </div>
             )}
 
-            {filteredPlaces.length > 0 && (
+            {businessesLoading && expandedCategory && (
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm animate-pulse">
+                    <div className="aspect-[16/9] bg-[#E0E0E0] dark:bg-[#3A3C3E]" />
+                    <div className="px-2 py-1.5 space-y-1.5">
+                      <div className="h-3.5 bg-[#E0E0E0] dark:bg-[#3A3C3E] rounded w-3/4" />
+                      <div className="h-2.5 bg-[#E0E0E0] dark:bg-[#3A3C3E] rounded w-1/2" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {!businessesLoading && filteredPlaces.length > 0 && (
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
                 {filteredPlaces.map((place) => (
                   <div
@@ -2401,7 +2428,7 @@ export default function Places() {
               </div>
             )}
 
-            {filteredPlaces.length === 0 && (
+            {!businessesLoading && filteredPlaces.length === 0 && (
               <div className="text-center py-12">
                 <Building2 className="w-12 h-12 mx-auto text-[#CCCCCC] mb-3" />
                 <p className="text-[#999999]">등록된 업소가 없습니다</p>
