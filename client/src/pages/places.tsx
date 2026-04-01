@@ -1509,6 +1509,21 @@ export default function Places() {
     enabled: !!expandedCategory,
   });
 
+  // Lightweight query for total business count (shown in subtitle when no category expanded)
+  // Uses limit=1 + COUNT query to avoid loading all businesses upfront
+  const { data: totalCountData } = useQuery<{ total: number }>({
+    queryKey: ['/api/businesses/total-count', businessOriginTab],
+    queryFn: async () => {
+      const params = new URLSearchParams({ origin: businessOriginTab, limit: '1' });
+      const res = await fetch(`/api/businesses?${params}`);
+      if (!res.ok) return { total: 0 };
+      const data = await res.json();
+      return { total: data.total ?? 0 };
+    },
+    staleTime: 1000 * 60 * 10, // 10 minutes - changes rarely
+    enabled: !expandedCategory,
+  });
+
   // Merge static places with approved businesses
   const places = useMemo(() => {
     const registrations = approvedBusinesses?.businesses || [];
@@ -1965,10 +1980,8 @@ export default function Places() {
   };
 
   const getTotalPlacesCount = () => {
-    // Count only database businesses (non-exchange) to match admin dashboard
-    const registrations = approvedBusinesses?.businesses || [];
-    const nonExchangeBusinessCount = registrations.filter((b: any) => b.categoryId !== "exchange").length;
-    return nonExchangeBusinessCount;
+    // Use the dedicated total count query (available before any category is expanded)
+    return totalCountData?.total ?? 0;
   };
 
   const handleBackPress = () => {
