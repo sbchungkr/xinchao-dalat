@@ -785,10 +785,12 @@ async function migrateAllCategories(pool: pg.Pool) {
     const categories: any[] = JSON.parse(readFileSync(dataPath, "utf-8"));
     let upserted = 0;
     for (const cat of categories) {
-      // business_origin: JSON에 있으면 사용, 없으면 ID 접두어로 판단 (vn-* → vietnamese)
-      const businessOrigin =
-        cat.business_origin ||
-        (cat.id.startsWith("vn-") ? "vietnamese" : "korean");
+      // camelCase(신규) 또는 snake_case(구버전) 둘 다 지원
+      const parentId    = cat.parentId    ?? cat.parent_id    ?? null;
+      const sortOrder   = cat.sortOrder   ?? cat.sort_order   ?? 0;
+      const isActive    = cat.isActive    ?? cat.is_active    ?? true;
+      const rawOrigin   = cat.businessOrigin || cat.business_origin || null;
+      const businessOrigin = rawOrigin || (cat.id.startsWith("vn-") ? "vietnamese" : "korean");
 
       await pool.query(
         `INSERT INTO categories (id, name, icon, parent_id, level, sort_order, is_active, business_origin, created_at, updated_at)
@@ -806,10 +808,10 @@ async function migrateAllCategories(pool: pg.Pool) {
           cat.id,
           cat.name,
           cat.icon || null,
-          cat.parent_id || null,
+          parentId,
           cat.level ?? 1,
-          cat.sort_order ?? 0,
-          cat.is_active !== false,
+          sortOrder,
+          isActive !== false,
           businessOrigin,
         ]
       );
@@ -833,16 +835,38 @@ async function migrateAllBusinesses(pool: pg.Pool) {
     let upserted = 0;
 
     for (const b of businesses) {
-      const gallery = Array.isArray(b.gallery_images) && b.gallery_images.length > 0
-        ? b.gallery_images : [];
-      const services = Array.isArray(b.services) && b.services.length > 0
-        ? b.services : null;
-      const menuItems = Array.isArray(b.menu_items) && b.menu_items.length > 0
-        ? JSON.stringify(b.menu_items) : "[]";
+      // camelCase(신규) 또는 snake_case(구버전) 둘 다 지원
+      const userId        = b.userId        || b.user_id        || "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3";
+      const categoryId    = b.categoryId    || b.category_id    || null;
+      const subcategoryId = b.subcategoryId || b.subcategory_id || null;
+      const mainImage     = b.mainImage     || b.main_image     || null;
+      const galleryRaw    = b.galleryImages || b.gallery_images || [];
+      const kakaoUrl      = b.kakaoUrl      || b.kakao_url      || null;
+      const kakaoChannel  = b.kakaoChannelUrl || b.kakao_channel_url || null;
+      const kakaoGroup    = b.kakaoGroupUrl || b.kakao_group_url || null;
+      const zaloUrl       = b.zaloUrl       || b.zalo_url       || null;
+      const naverCafe     = b.naverCafeUrl  || b.naver_cafe_url || null;
+      const youtubeUrl    = b.youtubeUrl    || b.youtube_url    || null;
+      const deliveryK     = b.deliverykUrl  || b.delivery_k_url || null;
+      const mapUrl        = b.mapUrl        || b.map_url        || null;
+      const gpsLocation   = b.gpsLocation   || b.gps_location   || null;
+      const businessHoursRaw = b.businessHours || b.business_hours || null;
+      const menuTitle     = b.menuTitle     || b.menu_title     || null;
+      const menuItemsRaw  = b.menuItems     || b.menu_items     || [];
+      const isActive      = b.isActive      ?? b.is_active      ?? true;
+      const isFeatured    = b.isFeatured    ?? b.is_featured    ?? false;
+      const isPremium     = b.isPremium     ?? b.is_premium     ?? false;
+      const isPaid        = b.isPaid        ?? b.is_paid        ?? false;
+      const businessOrigin = b.businessOrigin || b.business_origin || "korean";
+
+      const gallery = Array.isArray(galleryRaw) && galleryRaw.length > 0 ? galleryRaw : [];
+      const services = Array.isArray(b.services) && b.services.length > 0 ? b.services : null;
+      const menuItems = Array.isArray(menuItemsRaw) && menuItemsRaw.length > 0
+        ? JSON.stringify(menuItemsRaw) : "[]";
       const alerts = Array.isArray(b.alerts) && b.alerts.length > 0
         ? JSON.stringify(b.alerts) : (b.alerts && typeof b.alerts === 'object' ? JSON.stringify(b.alerts) : "[]");
-      const hours = b.business_hours
-        ? (typeof b.business_hours === "string" ? b.business_hours : JSON.stringify(b.business_hours))
+      const hours = businessHoursRaw
+        ? (typeof businessHoursRaw === "string" ? businessHoursRaw : JSON.stringify(businessHoursRaw))
         : null;
 
       await pool.query(
@@ -893,33 +917,33 @@ async function migrateAllBusinesses(pool: pg.Pool) {
           updated_at      = NOW()`,
         [
           b.id,
-          b.user_id || "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
+          userId,
           b.name,
-          b.category_id,
-          b.subcategory_id || null,
+          categoryId,
+          subcategoryId,
           b.description || "",
-          b.main_image || null,
+          mainImage,
           gallery,
           services,
           b.phone || null,
-          b.kakao_url || null,
+          kakaoUrl,
           b.website || null,
           b.address || "",
-          b.map_url || null,
+          mapUrl,
           b.latitude || null,
           b.longitude || null,
           hours,
-          b.menu_title || null,
+          menuTitle,
           menuItems,
           alerts,
           b.status || "approved",
-          b.is_active !== false,
-          b.is_featured || false,
+          isActive !== false,
+          isFeatured || false,
           b.order ?? 0,
-          b.business_origin || "korean",
-          b.gps_location || null,
-          b.is_premium || false,
-          b.is_paid || false,
+          businessOrigin,
+          gpsLocation,
+          isPremium || false,
+          isPaid || false,
         ]
       );
       upserted++;
