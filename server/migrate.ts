@@ -163,22 +163,48 @@ async function migratePostNumbers(pool: pg.Pool) {
 
 async function migrateExchangeShopNames(pool: pg.Pool) {
   try {
-    // Update "Kim Yen 환전소" → "Kim My Kim 환전소" (legacy)
-    await pool.query(
-      "UPDATE exchange_rates SET shop_name = 'Kim My Kim 환전소' WHERE id = 'kim-yen' AND shop_name = 'Kim Yen 환전소'"
-    );
+    // Compute current ICT (UTC+7) timestamp string for last_updated
+    const ictNow = new Date(Date.now() + 7 * 60 * 60 * 1000);
+    const y = ictNow.getUTCFullYear();
+    const mo = ictNow.getUTCMonth() + 1;
+    const d = ictNow.getUTCDate();
+    const hh = String(ictNow.getUTCHours()).padStart(2, '0');
+    const mn = String(ictNow.getUTCMinutes()).padStart(2, '0');
+    const ictStr = `${y}.${mo}.${d} ${hh}:${mn}`;
 
-    // Update "Kim My Kim 환전소" → "Prime환전소(안트엉)"
-    const rateResult = await pool.query(
-      "UPDATE exchange_rates SET shop_name = 'Prime환전소(안트엉)' WHERE id = 'kim-yen' AND shop_name != 'Prime환전소(안트엉)'"
+    // Fix Kim Gia: add (한시장) suffix if missing
+    const kimGiaResult = await pool.query(
+      "UPDATE exchange_rates SET shop_name = 'Kim Gia 환전소(한시장)' WHERE id = 'kim-gia' AND shop_name NOT LIKE '%(한시장)%'"
     );
-    if (rateResult.rowCount && rateResult.rowCount > 0) {
-      console.log("Updated exchange_rates shop name: Kim My Kim → Prime환전소(안트엉)");
+    if (kimGiaResult.rowCount && kimGiaResult.rowCount > 0) {
+      console.log("Updated exchange_rates shop name: Kim Gia → Kim Gia 환전소(한시장)");
     }
 
-    // Update history table
+    // Fix Prime: normalize to 'Prime 환전소(안트엉)' (with space) from any old variant
+    const primeResult = await pool.query(
+      "UPDATE exchange_rates SET shop_name = 'Prime 환전소(안트엉)' WHERE id = 'kim-yen' AND shop_name != 'Prime 환전소(안트엉)'"
+    );
+    if (primeResult.rowCount && primeResult.rowCount > 0) {
+      console.log("Updated exchange_rates shop name → Prime 환전소(안트엉)");
+    }
+
+    // Fix last_updated: if it's date-only format (YYYY-MM-DD, 10 chars), add ICT time
+    const timeFixResult = await pool.query(
+      `UPDATE exchange_rates SET last_updated = $1 WHERE last_updated ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'`,
+      [ictStr]
+    );
+    if (timeFixResult.rowCount && timeFixResult.rowCount > 0) {
+      console.log(`Fixed last_updated format to include time: ${ictStr}`);
+    }
+
+    // Update history table: normalize all legacy Prime names
     await pool.query(
-      "UPDATE shop_exchange_rate_history SET shop_name = 'Prime환전소(안트엉)' WHERE shop_name IN ('Kim Yen 환전소', 'Kim My Kim 환전소')"
+      "UPDATE shop_exchange_rate_history SET shop_name = 'Prime 환전소(안트엉)' WHERE shop_name IN ('Kim Yen 환전소', 'Kim My Kim 환전소', 'Prime환전소(안트엉)')"
+    );
+
+    // Update history table: normalize Kim Gia name to include (한시장)
+    await pool.query(
+      "UPDATE shop_exchange_rate_history SET shop_name = 'Kim Gia 환전소(한시장)' WHERE shop_name = 'Kim Gia 환전소'"
     );
   } catch (error: any) {
     console.log("Exchange shop name migration skipped:", error.message);
@@ -197,7 +223,7 @@ async function migratePrimeExchangeBusiness(pool: pg.Pool) {
       ) VALUES (
         'kim-my-kim-exchange',
         'b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac',
-        'Prime환전소(안트엉)',
+        'Prime 환전소(안트엉)',
         'exchange',
         NULL,
         '다낭 안트엉 외국인 거리에 위치한 환전소 입니다. 환전, 오토바이렌탈, 비자런 서비스등을 제공합니다. 환전율은 한시장과 거의 동일하거나 약간 좋을때가 있습니다.',
@@ -568,14 +594,23 @@ async function seedExchangeRates(pool: pg.Pool) {
     if (count === 0) {
       console.log("Seeding default exchange rates...");
       
-      // Insert default exchange rates for Kim Gia and Kim Yen
-      await pool.query(`
-        INSERT INTO exchange_rates (id, shop_name, usd_amount, usd_to_vnd, krw_amount, krw_to_vnd, last_updated)
-        VALUES 
-          ('kim-gia', 'Kim Gia 환전소', 100, '2,630,000', 50000, '900,000', CURRENT_DATE),
-          ('kim-yen', 'Kim My Kim 환전소', 100, '2,650,000', 50000, '910,000', CURRENT_DATE)
-        ON CONFLICT (id) DO NOTHING
-      `);
+      // Compute ICT (UTC+7) timestamp for last_updated
+      const ictNow = new Date(Date.now() + 7 * 60 * 60 * 1000);
+      const y = ictNow.getUTCFullYear();
+      const mo = ictNow.getUTCMonth() + 1;
+      const d = ictNow.getUTCDate();
+      const hh = String(ictNow.getUTCHours()).padStart(2, '0');
+      const mn = String(ictNow.getUTCMinutes()).padStart(2, '0');
+      const ictStr = `${y}.${mo}.${d} ${hh}:${mn}`;
+
+      await pool.query(
+        `INSERT INTO exchange_rates (id, shop_name, usd_amount, usd_to_vnd, krw_amount, krw_to_vnd, last_updated)
+         VALUES 
+           ('kim-gia', 'Kim Gia 환전소(한시장)', 100, '2,630,000', 50000, '900,000', $1),
+           ('kim-yen', 'Prime 환전소(안트엉)', 100, '2,650,000', 50000, '910,000', $1)
+         ON CONFLICT (id) DO NOTHING`,
+        [ictStr]
+      );
       
       console.log("Exchange rates seeded successfully");
     }

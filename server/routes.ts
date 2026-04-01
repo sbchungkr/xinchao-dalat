@@ -2020,7 +2020,7 @@ ${relationContext}
       const history = await db
         .select()
         .from(shopExchangeRateHistory)
-        .where(eq(shopExchangeRateHistory.shopName, "Kim Gia 환전소"))
+        .where(eq(shopExchangeRateHistory.shopName, "Kim Gia 환전소(한시장)"))
         .orderBy(asc(shopExchangeRateHistory.recordedAt));
       
       // Filter by date range
