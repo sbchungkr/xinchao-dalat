@@ -1154,6 +1154,7 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "motorbike": "/category-images/motorbike.jpg",
   "exchange": "/category-images/exchange.webp",
   "club": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
+  "clinic": "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=400&h=300&fit=crop",
 };
 
 const FLAG_KOREAN = "https://flagcdn.com/w40/kr.png";

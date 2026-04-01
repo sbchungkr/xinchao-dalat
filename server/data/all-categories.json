@@ -390,6 +390,16 @@
     "businessOrigin": "vietnamese"
   },
   {
+    "id": "clinic",
+    "name": "약국/의원",
+    "icon": "Stethoscope",
+    "parentId": null,
+    "level": 1,
+    "sortOrder": 21,
+    "isActive": true,
+    "businessOrigin": "korean"
+  },
+  {
     "id": "barbershop-korean",
     "name": "한국식 이발관",
     "icon": null,
@@ -680,6 +690,16 @@
     "businessOrigin": "korean"
   },
   {
+    "id": "clinic-clinic",
+    "name": "의원",
+    "icon": "Stethoscope",
+    "parentId": "clinic",
+    "level": 2,
+    "sortOrder": 1,
+    "isActive": true,
+    "businessOrigin": "korean"
+  },
+  {
     "id": "exchange-hanmarket",
     "name": "한시장 인근",
     "icon": null,
@@ -884,6 +904,16 @@
     "name": "디저트카페",
     "icon": null,
     "parentId": "cafe",
+    "level": 2,
+    "sortOrder": 2,
+    "isActive": true,
+    "businessOrigin": "korean"
+  },
+  {
+    "id": "clinic-pharmacy",
+    "name": "약국",
+    "icon": "Pill",
+    "parentId": "clinic",
     "level": 2,
     "sortOrder": 2,
     "isActive": true,
