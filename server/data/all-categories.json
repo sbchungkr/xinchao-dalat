@@ -400,6 +400,16 @@
     "businessOrigin": "korean"
   },
   {
+    "id": "vn-visarun",
+    "name": "비자런",
+    "icon": "Plane",
+    "parentId": null,
+    "level": 1,
+    "sortOrder": 21,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
     "id": "barbershop-korean",
     "name": "한국식 이발관",
     "icon": null,
@@ -894,6 +904,16 @@
     "name": "한국어가능기사",
     "icon": null,
     "parentId": "vn-rentcar",
+    "level": 2,
+    "sortOrder": 1,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-visarun-service",
+    "name": "비자런 서비스",
+    "icon": "Plane",
+    "parentId": "vn-visarun",
     "level": 2,
     "sortOrder": 1,
     "isActive": true,
