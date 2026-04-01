@@ -5,12 +5,30 @@
       "name": "마사지&네일샵",
       "icon": "Sparkles",
       "subcategories": [
-        { "id": "premium", "name": "프리미엄 마사지샵" },
-        { "id": "value", "name": "가성비 마사지샵" },
-        { "id": "local", "name": "로컬 마사지샵" },
-        { "id": "nail", "name": "네일/풋마사지샵" },
-        { "id": "face", "name": "페이스관리 전문샵" },
-        { "id": "men", "name": "남성 전문샵" }
+        {
+          "id": "premium",
+          "name": "프리미엄 마사지샵"
+        },
+        {
+          "id": "value",
+          "name": "가성비 마사지샵"
+        },
+        {
+          "id": "local",
+          "name": "로컬 마사지샵"
+        },
+        {
+          "id": "nail",
+          "name": "네일/풋마사지샵"
+        },
+        {
+          "id": "face",
+          "name": "페이스관리 전문샵"
+        },
+        {
+          "id": "men",
+          "name": "남성 전문샵"
+        }
       ]
     },
     {
@@ -18,20 +36,56 @@
       "name": "식당",
       "icon": "Utensils",
       "subcategories": [
-        { 
-          "id": "korean", 
+        {
+          "id": "korean",
           "name": "한식",
           "hasSubcategories": true,
-          "subSubcategories": ["전체", "한정식/백반", "분식", "삼겹살/고기", "탕/국물", "족발/보쌈", "중식", "횟집", "포차", "돈까스", "기타"]
+          "subSubcategories": [
+            "전체",
+            "한정식/백반",
+            "분식",
+            "삼겹살/고기",
+            "탕/국물",
+            "족발/보쌈",
+            "중식",
+            "횟집",
+            "포차",
+            "돈까스",
+            "기타"
+          ]
         },
-        { "id": "seafood", "name": "씨푸드" },
-        { "id": "japanese", "name": "일식" },
-        { "id": "chinese", "name": "중식" },
-        { "id": "western", "name": "양식" },
-        { "id": "snack", "name": "분식" },
-        { "id": "buffet", "name": "뷔페" },
-        { "id": "vietnam-tourist", "name": "베트남 관광식당" },
-        { "id": "vietnam-local", "name": "베트남 로컬식당" }
+        {
+          "id": "seafood",
+          "name": "씨푸드"
+        },
+        {
+          "id": "japanese",
+          "name": "일식"
+        },
+        {
+          "id": "chinese",
+          "name": "중식"
+        },
+        {
+          "id": "western",
+          "name": "양식"
+        },
+        {
+          "id": "snack",
+          "name": "분식"
+        },
+        {
+          "id": "buffet",
+          "name": "뷔페"
+        },
+        {
+          "id": "vietnam-tourist",
+          "name": "베트남 관광식당"
+        },
+        {
+          "id": "vietnam-local",
+          "name": "베트남 로컬식당"
+        }
       ]
     },
     {
@@ -39,10 +93,22 @@
       "name": "이발관",
       "icon": "Scissors",
       "subcategories": [
-        { "id": "men-package", "name": "남성전문 패키지" },
-        { "id": "unisex", "name": "남녀공용" },
-        { "id": "local", "name": "로컬 이발관" },
-        { "id": "haircut-only", "name": "이발만" }
+        {
+          "id": "men-package",
+          "name": "남성전문 패키지"
+        },
+        {
+          "id": "unisex",
+          "name": "남녀공용"
+        },
+        {
+          "id": "local",
+          "name": "로컬 이발관"
+        },
+        {
+          "id": "haircut-only",
+          "name": "이발만"
+        }
       ]
     },
     {
@@ -50,13 +116,34 @@
       "name": "카페/디저트",
       "icon": "Coffee",
       "subcategories": [
-        { "id": "bakery", "name": "베이커리 카페" },
-        { "id": "dessert", "name": "디저트카페" },
-        { "id": "bingsu", "name": "빙수카페" },
-        { "id": "rooftop", "name": "루프탑카페" },
-        { "id": "brunch", "name": "브런치카페" },
-        { "id": "local", "name": "로컬카페" },
-        { "id": "fruit", "name": "과일디저트" }
+        {
+          "id": "bakery",
+          "name": "베이커리 카페"
+        },
+        {
+          "id": "dessert",
+          "name": "디저트카페"
+        },
+        {
+          "id": "bingsu",
+          "name": "빙수카페"
+        },
+        {
+          "id": "rooftop",
+          "name": "루프탑카페"
+        },
+        {
+          "id": "brunch",
+          "name": "브런치카페"
+        },
+        {
+          "id": "local",
+          "name": "로컬카페"
+        },
+        {
+          "id": "fruit",
+          "name": "과일디저트"
+        }
       ]
     },
     {
@@ -64,10 +151,22 @@
       "name": "사우나/찜질방",
       "icon": "Flame",
       "subcategories": [
-        { "id": "korean-scrub", "name": "한국식 때밀이" },
-        { "id": "jjimjilbang", "name": "찜질방" },
-        { "id": "japanese", "name": "일본식 사우나" },
-        { "id": "foreign", "name": "외국 사우나" }
+        {
+          "id": "korean-scrub",
+          "name": "한국식 때밀이"
+        },
+        {
+          "id": "jjimjilbang",
+          "name": "찜질방"
+        },
+        {
+          "id": "japanese",
+          "name": "일본식 사우나"
+        },
+        {
+          "id": "foreign",
+          "name": "외국 사우나"
+        }
       ]
     },
     {
@@ -75,9 +174,18 @@
       "name": "마트",
       "icon": "ShoppingCart",
       "subcategories": [
-        { "id": "large", "name": "대형마트" },
-        { "id": "korean-conv", "name": "한국편의점" },
-        { "id": "local-conv", "name": "로컬편의점" }
+        {
+          "id": "large",
+          "name": "대형마트"
+        },
+        {
+          "id": "korean-conv",
+          "name": "한국편의점"
+        },
+        {
+          "id": "local-conv",
+          "name": "로컬편의점"
+        }
       ]
     },
     {
@@ -85,8 +193,14 @@
       "name": "부동산",
       "icon": "Building",
       "subcategories": [
-        { "id": "korean", "name": "한국인 부동산" },
-        { "id": "local", "name": "로컬 부동산" }
+        {
+          "id": "korean",
+          "name": "한국인 부동산"
+        },
+        {
+          "id": "local",
+          "name": "로컬 부동산"
+        }
       ]
     },
     {
@@ -94,10 +208,22 @@
       "name": "호텔/리조트",
       "icon": "Hotel",
       "subcategories": [
-        { "id": "5star", "name": "5성급 호텔" },
-        { "id": "4star", "name": "4성급 호텔" },
-        { "id": "korean-run", "name": "한국인운영 호텔" },
-        { "id": "resort", "name": "리조트" }
+        {
+          "id": "5star",
+          "name": "5성급 호텔"
+        },
+        {
+          "id": "4star",
+          "name": "4성급 호텔"
+        },
+        {
+          "id": "korean-run",
+          "name": "한국인운영 호텔"
+        },
+        {
+          "id": "resort",
+          "name": "리조트"
+        }
       ]
     },
     {
@@ -105,9 +231,18 @@
       "name": "골프",
       "icon": "Flag",
       "subcategories": [
-        { "id": "course", "name": "골프장" },
-        { "id": "screen", "name": "스크린골프" },
-        { "id": "practice", "name": "골프연습장" }
+        {
+          "id": "course",
+          "name": "골프장"
+        },
+        {
+          "id": "screen",
+          "name": "스크린골프"
+        },
+        {
+          "id": "practice",
+          "name": "골프연습장"
+        }
       ]
     },
     {
@@ -115,11 +250,26 @@
       "name": "기념품샵",
       "icon": "Gift",
       "subcategories": [
-        { "id": "korean", "name": "한국인 기념품샵" },
-        { "id": "coffee-tea", "name": "커피/차" },
-        { "id": "craft", "name": "공예품" },
-        { "id": "clothing", "name": "의류" },
-        { "id": "etc", "name": "기타" }
+        {
+          "id": "korean",
+          "name": "한국인 기념품샵"
+        },
+        {
+          "id": "coffee-tea",
+          "name": "커피/차"
+        },
+        {
+          "id": "craft",
+          "name": "공예품"
+        },
+        {
+          "id": "clothing",
+          "name": "의류"
+        },
+        {
+          "id": "etc",
+          "name": "기타"
+        }
       ]
     },
     {
@@ -133,10 +283,22 @@
       "name": "포차/주점",
       "icon": "Wine",
       "subcategories": [
-        { "id": "korean-pocha", "name": "한국식포차" },
-        { "id": "rooftop", "name": "루프탑바" },
-        { "id": "live-pub", "name": "라이브공연펍" },
-        { "id": "cocktail", "name": "칵테일바" }
+        {
+          "id": "korean-pocha",
+          "name": "한국식포차"
+        },
+        {
+          "id": "rooftop",
+          "name": "루프탑바"
+        },
+        {
+          "id": "live-pub",
+          "name": "라이브공연펍"
+        },
+        {
+          "id": "cocktail",
+          "name": "칵테일바"
+        }
       ]
     },
     {
@@ -144,8 +306,14 @@
       "name": "토킹바",
       "icon": "MessageCircle",
       "subcategories": [
-        { "id": "korean-run", "name": "한국인운영 토킹바" },
-        { "id": "lounge", "name": "라운지" }
+        {
+          "id": "korean-run",
+          "name": "한국인운영 토킹바"
+        },
+        {
+          "id": "lounge",
+          "name": "라운지"
+        }
       ]
     },
     {
@@ -153,8 +321,14 @@
       "name": "가라오케",
       "icon": "Mic",
       "subcategories": [
-        { "id": "karaoke", "name": "가라오케" },
-        { "id": "korean-noraebang", "name": "한국식 노래방" }
+        {
+          "id": "karaoke",
+          "name": "가라오케"
+        },
+        {
+          "id": "korean-noraebang",
+          "name": "한국식 노래방"
+        }
       ]
     },
     {
@@ -162,8 +336,14 @@
       "name": "클럽",
       "icon": "Music",
       "subcategories": [
-        { "id": "edm-dj", "name": "EDM/DJ클럽" },
-        { "id": "live-band", "name": "라이브밴드클럽" }
+        {
+          "id": "edm-dj",
+          "name": "EDM/DJ클럽"
+        },
+        {
+          "id": "live-band",
+          "name": "라이브밴드클럽"
+        }
       ]
     },
     {
@@ -171,17 +351,14 @@
       "name": "풀빌라",
       "icon": "Waves",
       "subcategories": [
-        { "id": "private", "name": "프라이빗 풀빌라" },
-        { "id": "group", "name": "단체 풀빌라" }
-      ]
-    },
-    {
-      "id": "rentcar",
-      "name": "렌트카",
-      "icon": "Car",
-      "subcategories": [
-        { "id": "korean-driver", "name": "한국어가능기사" },
-        { "id": "vietnamese-driver", "name": "베트남어기사" }
+        {
+          "id": "private",
+          "name": "프라이빗 풀빌라"
+        },
+        {
+          "id": "group",
+          "name": "단체 풀빌라"
+        }
       ]
     },
     {
@@ -189,8 +366,14 @@
       "name": "오토바이렌탈",
       "icon": "Bike",
       "subcategories": [
-        { "id": "korean-run", "name": "한국인운영 렌탈샵" },
-        { "id": "local", "name": "로컬 렌탈샵" }
+        {
+          "id": "korean-run",
+          "name": "한국인운영 렌탈샵"
+        },
+        {
+          "id": "local",
+          "name": "로컬 렌탈샵"
+        }
       ]
     },
     {
@@ -198,9 +381,18 @@
       "name": "환전소",
       "icon": "Coins",
       "subcategories": [
-        { "id": "hanmarket", "name": "한시장 인근" },
-        { "id": "dragon-bridge", "name": "용다리 인근" },
-        { "id": "myke-beach", "name": "미케비치 인근" }
+        {
+          "id": "hanmarket",
+          "name": "한시장 인근"
+        },
+        {
+          "id": "dragon-bridge",
+          "name": "용다리 인근"
+        },
+        {
+          "id": "myke-beach",
+          "name": "미케비치 인근"
+        }
       ]
     }
   ],
@@ -224,13 +416,31 @@
       "phone": "+84-236-123-4567",
       "website": "https://heraspa.vn",
       "hours": "09:00 - 23:00 (연중무휴)",
-      "services": ["한국어 가능", "커플룸", "개인실", "무료 음료", "발렛파킹"],
+      "services": [
+        "한국어 가능",
+        "커플룸",
+        "개인실",
+        "무료 음료",
+        "발렛파킹"
+      ],
       "menuTitle": "마사지 메뉴",
       "menu": [
-        {"name": "아로마 전신 마사지 60분", "price": "450,000 VND"},
-        {"name": "타이 전신 마사지 90분", "price": "600,000 VND"},
-        {"name": "핫스톤 테라피 120분", "price": "850,000 VND"},
-        {"name": "커플 스파 패키지", "price": "1,500,000 VND"}
+        {
+          "name": "아로마 전신 마사지 60분",
+          "price": "450,000 VND"
+        },
+        {
+          "name": "타이 전신 마사지 90분",
+          "price": "600,000 VND"
+        },
+        {
+          "name": "핫스톤 테라피 120분",
+          "price": "850,000 VND"
+        },
+        {
+          "name": "커플 스파 패키지",
+          "price": "1,500,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -267,12 +477,26 @@
       "mapUrl": "https://maps.google.com/?q=16.0512,108.2478",
       "phone": "+84-236-234-5678",
       "hours": "10:00 - 22:00",
-      "services": ["한국어 가능", "깨끗한 시설", "친절한 서비스", "미케비치 도보 5분"],
+      "services": [
+        "한국어 가능",
+        "깨끗한 시설",
+        "친절한 서비스",
+        "미케비치 도보 5분"
+      ],
       "menuTitle": "마사지 메뉴",
       "menu": [
-        {"name": "전신 마사지 60분", "price": "250,000 VND"},
-        {"name": "발 마사지 45분", "price": "150,000 VND"},
-        {"name": "등/어깨 마사지 30분", "price": "120,000 VND"}
+        {
+          "name": "전신 마사지 60분",
+          "price": "250,000 VND"
+        },
+        {
+          "name": "발 마사지 45분",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "등/어깨 마사지 30분",
+          "price": "120,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -308,12 +532,26 @@
       "mapUrl": "https://maps.google.com/?q=16.0689,108.2201",
       "phone": "+84-236-345-6789",
       "hours": "08:00 - 21:00",
-      "services": ["정통 타이 마사지", "저렴한 가격", "현지인 추천", "영어 소통 가능"],
+      "services": [
+        "정통 타이 마사지",
+        "저렴한 가격",
+        "현지인 추천",
+        "영어 소통 가능"
+      ],
       "menuTitle": "마사지 메뉴",
       "menu": [
-        {"name": "타이 전신 마사지 60분", "price": "180,000 VND"},
-        {"name": "발 마사지 30분", "price": "80,000 VND"},
-        {"name": "등/어깨 집중 45분", "price": "130,000 VND"}
+        {
+          "name": "타이 전신 마사지 60분",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "발 마사지 30분",
+          "price": "80,000 VND"
+        },
+        {
+          "name": "등/어깨 집중 45분",
+          "price": "130,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -355,13 +593,30 @@
       "phone": "+84-236-456-7890",
       "website": "https://beautynailspa.vn",
       "hours": "09:00 - 20:00 (일요일 휴무)",
-      "services": ["한국인 네일아티스트", "최신 트렌드", "위생적인 도구", "풋마사지"],
+      "services": [
+        "한국인 네일아티스트",
+        "최신 트렌드",
+        "위생적인 도구",
+        "풋마사지"
+      ],
       "menuTitle": "네일 & 케어 메뉴",
       "menu": [
-        {"name": "젤네일 풀세트", "price": "300,000 VND"},
-        {"name": "페디큐어 + 풋마사지", "price": "250,000 VND"},
-        {"name": "네일아트 (디자인별)", "price": "50,000~150,000 VND"},
-        {"name": "젤 제거", "price": "50,000 VND"}
+        {
+          "name": "젤네일 풀세트",
+          "price": "300,000 VND"
+        },
+        {
+          "name": "페디큐어 + 풋마사지",
+          "price": "250,000 VND"
+        },
+        {
+          "name": "네일아트 (디자인별)",
+          "price": "50,000~150,000 VND"
+        },
+        {
+          "name": "젤 제거",
+          "price": "50,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -398,13 +653,30 @@
       "mapUrl": "https://maps.google.com/?q=16.0698,108.2234",
       "phone": "+84-236-567-8901",
       "hours": "10:00 - 19:00",
-      "services": ["한국식 피부관리", "한국 정품 화장품", "피부 타입별 맞춤", "개인 위생"],
+      "services": [
+        "한국식 피부관리",
+        "한국 정품 화장품",
+        "피부 타입별 맞춤",
+        "개인 위생"
+      ],
       "menuTitle": "스킨케어 메뉴",
       "menu": [
-        {"name": "기본 페이셜 케어", "price": "400,000 VND"},
-        {"name": "딥클렌징 + 수분관리", "price": "550,000 VND"},
-        {"name": "안티에이징 스페셜", "price": "750,000 VND"},
-        {"name": "여드름 집중 케어", "price": "600,000 VND"}
+        {
+          "name": "기본 페이셜 케어",
+          "price": "400,000 VND"
+        },
+        {
+          "name": "딥클렌징 + 수분관리",
+          "price": "550,000 VND"
+        },
+        {
+          "name": "안티에이징 스페셜",
+          "price": "750,000 VND"
+        },
+        {
+          "name": "여드름 집중 케어",
+          "price": "600,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -441,13 +713,30 @@
       "mapUrl": "https://maps.google.com/?q=16.0567,108.2156",
       "phone": "+84-236-678-9012",
       "hours": "11:00 - 24:00",
-      "services": ["남성 전용", "개인실 보장", "심야 영업", "주차 가능"],
+      "services": [
+        "남성 전용",
+        "개인실 보장",
+        "심야 영업",
+        "주차 가능"
+      ],
       "menuTitle": "남성 전용 마사지",
       "menu": [
-        {"name": "남성 전신 마사지 60분", "price": "350,000 VND"},
-        {"name": "스포츠 마사지 90분", "price": "500,000 VND"},
-        {"name": "VIP 패키지 120분", "price": "800,000 VND"},
-        {"name": "두피 & 어깨 집중 45분", "price": "280,000 VND"}
+        {
+          "name": "남성 전신 마사지 60분",
+          "price": "350,000 VND"
+        },
+        {
+          "name": "스포츠 마사지 90분",
+          "price": "500,000 VND"
+        },
+        {
+          "name": "VIP 패키지 120분",
+          "price": "800,000 VND"
+        },
+        {
+          "name": "두피 & 어깨 집중 45분",
+          "price": "280,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -484,13 +773,31 @@
       "phone": "+84-236-393-8888",
       "website": "https://haisanquan.vn",
       "hours": "10:00 - 22:00",
-      "services": ["바다 전망", "신선한 해산물", "단체석", "주차 가능", "영어 메뉴"],
+      "services": [
+        "바다 전망",
+        "신선한 해산물",
+        "단체석",
+        "주차 가능",
+        "영어 메뉴"
+      ],
       "menuTitle": "해산물 요리",
       "menu": [
-        {"name": "킹크랩 (1kg)", "price": "1,800,000 VND"},
-        {"name": "랍스터 구이 (마리)", "price": "1,200,000 VND"},
-        {"name": "새우 버터구이 (6마리)", "price": "350,000 VND"},
-        {"name": "해산물 모둠 (2인)", "price": "800,000 VND"}
+        {
+          "name": "킹크랩 (1kg)",
+          "price": "1,800,000 VND"
+        },
+        {
+          "name": "랍스터 구이 (마리)",
+          "price": "1,200,000 VND"
+        },
+        {
+          "name": "새우 버터구이 (6마리)",
+          "price": "350,000 VND"
+        },
+        {
+          "name": "해산물 모둠 (2인)",
+          "price": "800,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -527,13 +834,31 @@
       "phone": "+84-236-356-7890",
       "website": "https://sushiharu.vn",
       "hours": "11:30 - 14:00, 17:30 - 22:00 (월요일 휴무)",
-      "services": ["오마카세", "프라이빗룸", "사케 바", "예약 필수", "주차 가능"],
+      "services": [
+        "오마카세",
+        "프라이빗룸",
+        "사케 바",
+        "예약 필수",
+        "주차 가능"
+      ],
       "menuTitle": "스시 & 사시미",
       "menu": [
-        {"name": "런치 오마카세 (10pc)", "price": "650,000 VND"},
-        {"name": "디너 오마카세 (15pc)", "price": "1,200,000 VND"},
-        {"name": "프리미엄 오마카세", "price": "2,000,000 VND"},
-        {"name": "사시미 모둠 (2인)", "price": "800,000 VND"}
+        {
+          "name": "런치 오마카세 (10pc)",
+          "price": "650,000 VND"
+        },
+        {
+          "name": "디너 오마카세 (15pc)",
+          "price": "1,200,000 VND"
+        },
+        {
+          "name": "프리미엄 오마카세",
+          "price": "2,000,000 VND"
+        },
+        {
+          "name": "사시미 모둠 (2인)",
+          "price": "800,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -568,13 +893,31 @@
       "mapUrl": "https://maps.google.com/?q=16.0534,108.2134",
       "phone": "+84-236-362-8888",
       "hours": "11:00 - 22:00",
-      "services": ["단체석", "개인실", "주차 가능", "영어/중국어 메뉴", "테이크아웃"],
+      "services": [
+        "단체석",
+        "개인실",
+        "주차 가능",
+        "영어/중국어 메뉴",
+        "테이크아웃"
+      ],
       "menuTitle": "중화요리",
       "menu": [
-        {"name": "베이징 오리구이 (통)", "price": "1,500,000 VND"},
-        {"name": "베이징 오리구이 (반)", "price": "800,000 VND"},
-        {"name": "딤섬 모둠 (8종)", "price": "450,000 VND"},
-        {"name": "마파두부", "price": "180,000 VND"}
+        {
+          "name": "베이징 오리구이 (통)",
+          "price": "1,500,000 VND"
+        },
+        {
+          "name": "베이징 오리구이 (반)",
+          "price": "800,000 VND"
+        },
+        {
+          "name": "딤섬 모둠 (8종)",
+          "price": "450,000 VND"
+        },
+        {
+          "name": "마파두부",
+          "price": "180,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -602,13 +945,31 @@
       "phone": "+84-236-358-9999",
       "website": "https://lamaison-danang.com",
       "hours": "18:00 - 23:00 (일요일 휴무)",
-      "services": ["와인 페어링", "프라이빗룸", "기념일 이벤트", "발렛파킹", "드레스코드"],
+      "services": [
+        "와인 페어링",
+        "프라이빗룸",
+        "기념일 이벤트",
+        "발렛파킹",
+        "드레스코드"
+      ],
       "menuTitle": "프렌치 코스",
       "menu": [
-        {"name": "런치 코스 (3코스)", "price": "850,000 VND"},
-        {"name": "디너 코스 (5코스)", "price": "1,500,000 VND"},
-        {"name": "셰프 테이스팅 (7코스)", "price": "2,500,000 VND"},
-        {"name": "와인 페어링 추가", "price": "800,000 VND"}
+        {
+          "name": "런치 코스 (3코스)",
+          "price": "850,000 VND"
+        },
+        {
+          "name": "디너 코스 (5코스)",
+          "price": "1,500,000 VND"
+        },
+        {
+          "name": "셰프 테이스팅 (7코스)",
+          "price": "2,500,000 VND"
+        },
+        {
+          "name": "와인 페어링 추가",
+          "price": "800,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -645,14 +1006,34 @@
       "mapUrl": "https://maps.google.com/?q=16.0508,108.2467",
       "phone": "+84-905-234-5678",
       "hours": "11:00 - 21:00",
-      "services": ["한국인 운영", "배달 가능", "테이크아웃", "한국어 메뉴"],
+      "services": [
+        "한국인 운영",
+        "배달 가능",
+        "테이크아웃",
+        "한국어 메뉴"
+      ],
       "menuTitle": "분식 메뉴",
       "menu": [
-        {"name": "떡볶이", "price": "75,000 VND"},
-        {"name": "순대", "price": "65,000 VND"},
-        {"name": "튀김 모둠", "price": "80,000 VND"},
-        {"name": "라볶이", "price": "90,000 VND"},
-        {"name": "김밥", "price": "60,000 VND"}
+        {
+          "name": "떡볶이",
+          "price": "75,000 VND"
+        },
+        {
+          "name": "순대",
+          "price": "65,000 VND"
+        },
+        {
+          "name": "튀김 모둠",
+          "price": "80,000 VND"
+        },
+        {
+          "name": "라볶이",
+          "price": "90,000 VND"
+        },
+        {
+          "name": "김밥",
+          "price": "60,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -689,13 +1070,31 @@
       "phone": "+84-236-396-8888",
       "website": "https://bababuffet.vn",
       "hours": "11:00 - 14:00, 18:00 - 21:30",
-      "services": ["뷔페", "해산물 무제한", "단체석", "어린이 메뉴", "주차 가능"],
+      "services": [
+        "뷔페",
+        "해산물 무제한",
+        "단체석",
+        "어린이 메뉴",
+        "주차 가능"
+      ],
       "menuTitle": "뷔페 요금",
       "menu": [
-        {"name": "런치 뷔페 (성인)", "price": "399,000 VND"},
-        {"name": "디너 뷔페 (성인)", "price": "499,000 VND"},
-        {"name": "어린이 (4-10세)", "price": "199,000 VND"},
-        {"name": "프리미엄 뷔페 (랍스터 포함)", "price": "699,000 VND"}
+        {
+          "name": "런치 뷔페 (성인)",
+          "price": "399,000 VND"
+        },
+        {
+          "name": "디너 뷔페 (성인)",
+          "price": "499,000 VND"
+        },
+        {
+          "name": "어린이 (4-10세)",
+          "price": "199,000 VND"
+        },
+        {
+          "name": "프리미엄 뷔페 (랍스터 포함)",
+          "price": "699,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -732,13 +1131,31 @@
       "phone": "+84-236-351-8888",
       "website": "https://michelin-vietnam.com",
       "hours": "18:00 - 22:00 (월, 화 휴무)",
-      "services": ["미슐랭 스타", "파인다이닝", "와인 셀러", "프라이빗룸", "발렛파킹"],
+      "services": [
+        "미슐랭 스타",
+        "파인다이닝",
+        "와인 셀러",
+        "프라이빗룸",
+        "발렛파킹"
+      ],
       "menuTitle": "테이스팅 메뉴",
       "menu": [
-        {"name": "시그니처 코스 (7코스)", "price": "3,500,000 VND"},
-        {"name": "프리미엄 코스 (10코스)", "price": "5,500,000 VND"},
-        {"name": "와인 페어링", "price": "1,500,000 VND"},
-        {"name": "프리미엄 와인 페어링", "price": "3,000,000 VND"}
+        {
+          "name": "시그니처 코스 (7코스)",
+          "price": "3,500,000 VND"
+        },
+        {
+          "name": "프리미엄 코스 (10코스)",
+          "price": "5,500,000 VND"
+        },
+        {
+          "name": "와인 페어링",
+          "price": "1,500,000 VND"
+        },
+        {
+          "name": "프리미엄 와인 페어링",
+          "price": "3,000,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -775,14 +1192,35 @@
       "phone": "+84-236-356-1234",
       "website": "https://madamlan.vn",
       "hours": "10:00 - 22:00",
-      "services": ["영어 메뉴", "관광객 추천", "단체석", "에어컨", "깔끔한 화장실"],
+      "services": [
+        "영어 메뉴",
+        "관광객 추천",
+        "단체석",
+        "에어컨",
+        "깔끔한 화장실"
+      ],
       "menuTitle": "베트남 정통 요리",
       "menu": [
-        {"name": "쌀국수 (Phở)", "price": "85,000 VND"},
-        {"name": "분짜 (Bún Chả)", "price": "95,000 VND"},
-        {"name": "반미 (Bánh Mì)", "price": "45,000 VND"},
-        {"name": "스프링롤 모둠", "price": "120,000 VND"},
-        {"name": "까오러우 (Cao Lầu)", "price": "90,000 VND"}
+        {
+          "name": "쌀국수 (Phở)",
+          "price": "85,000 VND"
+        },
+        {
+          "name": "분짜 (Bún Chả)",
+          "price": "95,000 VND"
+        },
+        {
+          "name": "반미 (Bánh Mì)",
+          "price": "45,000 VND"
+        },
+        {
+          "name": "스프링롤 모둠",
+          "price": "120,000 VND"
+        },
+        {
+          "name": "까오러우 (Cao Lầu)",
+          "price": "90,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -817,13 +1255,30 @@
       "mapUrl": "https://maps.google.com/?q=16.0745,108.2156",
       "phone": "+84-905-678-1234",
       "hours": "06:00 - 15:00 (재료 소진 시 조기 마감)",
-      "services": ["현지인 맛집", "저렴한 가격", "테이크아웃 전문", "40년 전통"],
+      "services": [
+        "현지인 맛집",
+        "저렴한 가격",
+        "테이크아웃 전문",
+        "40년 전통"
+      ],
       "menuTitle": "반미 & 현지 음식",
       "menu": [
-        {"name": "반미 클래식", "price": "25,000 VND"},
-        {"name": "반미 스페셜 (에그)", "price": "35,000 VND"},
-        {"name": "반미 파테", "price": "30,000 VND"},
-        {"name": "쌀국수 (Phở)", "price": "40,000 VND"}
+        {
+          "name": "반미 클래식",
+          "price": "25,000 VND"
+        },
+        {
+          "name": "반미 스페셜 (에그)",
+          "price": "35,000 VND"
+        },
+        {
+          "name": "반미 파테",
+          "price": "30,000 VND"
+        },
+        {
+          "name": "쌀국수 (Phở)",
+          "price": "40,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -857,13 +1312,31 @@
       "phone": "+84-905-100-1001",
       "hours": "09:00 - 20:00",
       "mapUrl": "https://maps.app.goo.gl/8wpuEZRYuHfX1PK78",
-      "services": ["한국인 원장", "남성 전문", "면도", "스킨케어", "한국어 가능"],
+      "services": [
+        "한국인 원장",
+        "남성 전문",
+        "면도",
+        "스킨케어",
+        "한국어 가능"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "150,000 VND"},
-        {"name": "컷 + 면도", "price": "220,000 VND"},
-        {"name": "컷 + 스킨케어", "price": "280,000 VND"},
-        {"name": "풀패키지 (컷+면도+스킨케어)", "price": "350,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "컷 + 면도",
+          "price": "220,000 VND"
+        },
+        {
+          "name": "컷 + 스킨케어",
+          "price": "280,000 VND"
+        },
+        {
+          "name": "풀패키지 (컷+면도+스킨케어)",
+          "price": "350,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -890,13 +1363,30 @@
       "phone": "+84-905-100-1002",
       "hours": "09:30 - 20:30",
       "mapUrl": "https://maps.app.goo.gl/FXUbvvjDrXgeKfLU8",
-      "services": ["남성 전문", "펌", "스킨케어", "휴식 공간"],
+      "services": [
+        "남성 전문",
+        "펌",
+        "스킨케어",
+        "휴식 공간"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "140,000 VND"},
-        {"name": "남성 펌", "price": "350,000 VND"},
-        {"name": "컷 + 면도", "price": "200,000 VND"},
-        {"name": "프리미엄 패키지", "price": "400,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "140,000 VND"
+        },
+        {
+          "name": "남성 펌",
+          "price": "350,000 VND"
+        },
+        {
+          "name": "컷 + 면도",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "프리미엄 패키지",
+          "price": "400,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -922,13 +1412,30 @@
       "phone": "+84-905-100-1003",
       "hours": "08:30 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/B4GZuxCt97vs9Ang9",
-      "services": ["원조 본점", "부산 스타일", "면도 전문", "한국어 가능"],
+      "services": [
+        "원조 본점",
+        "부산 스타일",
+        "면도 전문",
+        "한국어 가능"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "130,000 VND"},
-        {"name": "컷 + 면도", "price": "180,000 VND"},
-        {"name": "컷 + 샴푸", "price": "160,000 VND"},
-        {"name": "풀패키지", "price": "300,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "130,000 VND"
+        },
+        {
+          "name": "컷 + 면도",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "컷 + 샴푸",
+          "price": "160,000 VND"
+        },
+        {
+          "name": "풀패키지",
+          "price": "300,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -955,13 +1462,31 @@
       "phone": "+84-905-100-1004",
       "hours": "09:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/hVf1RXabGMk7rPbJ9",
-      "services": ["이발+스파", "마사지", "스킨케어", "프리미엄 시설", "한국어 가능"],
+      "services": [
+        "이발+스파",
+        "마사지",
+        "스킨케어",
+        "프리미엄 시설",
+        "한국어 가능"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "150,000 VND"},
-        {"name": "컷 + 스파 (60분)", "price": "400,000 VND"},
-        {"name": "컷 + 페이셜", "price": "300,000 VND"},
-        {"name": "VIP 풀패키지", "price": "600,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "컷 + 스파 (60분)",
+          "price": "400,000 VND"
+        },
+        {
+          "name": "컷 + 페이셜",
+          "price": "300,000 VND"
+        },
+        {
+          "name": "VIP 풀패키지",
+          "price": "600,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -989,13 +1514,30 @@
       "phone": "+84-905-100-1005",
       "hours": "09:00 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/T5VJb9ZSeb6Ce4XB7",
-      "services": ["이발", "네일", "발마사지", "복합 서비스"],
+      "services": [
+        "이발",
+        "네일",
+        "발마사지",
+        "복합 서비스"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "120,000 VND"},
-        {"name": "컷 + 네일케어", "price": "200,000 VND"},
-        {"name": "컷 + 발마사지", "price": "220,000 VND"},
-        {"name": "올인원 패키지", "price": "300,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "120,000 VND"
+        },
+        {
+          "name": "컷 + 네일케어",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "컷 + 발마사지",
+          "price": "220,000 VND"
+        },
+        {
+          "name": "올인원 패키지",
+          "price": "300,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1006,7 +1548,7 @@
           "isActive": true
         }
       ],
-      "latitude": 16.0680,
+      "latitude": 16.068,
       "longitude": 108.2203
     },
     {
@@ -1021,13 +1563,30 @@
       "phone": "+84-905-100-1006",
       "hours": "09:00 - 21:30",
       "mapUrl": "https://maps.app.goo.gl/zQJYFGCBs19VEDhv5",
-      "services": ["스파", "네일", "이발", "종합 뷰티"],
+      "services": [
+        "스파",
+        "네일",
+        "이발",
+        "종합 뷰티"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "130,000 VND"},
-        {"name": "컷 + 네일", "price": "210,000 VND"},
-        {"name": "컷 + 스파 마사지", "price": "350,000 VND"},
-        {"name": "프리미엄 패키지", "price": "450,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "130,000 VND"
+        },
+        {
+          "name": "컷 + 네일",
+          "price": "210,000 VND"
+        },
+        {
+          "name": "컷 + 스파 마사지",
+          "price": "350,000 VND"
+        },
+        {
+          "name": "프리미엄 패키지",
+          "price": "450,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1053,13 +1612,30 @@
       "phone": "+84-905-100-1007",
       "hours": "08:30 - 20:30",
       "mapUrl": "https://maps.app.goo.gl/VDsbXupHYrbN3KZp7",
-      "services": ["1호점", "단골 추천", "남성 전문", "한국어 가능"],
+      "services": [
+        "1호점",
+        "단골 추천",
+        "남성 전문",
+        "한국어 가능"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "140,000 VND"},
-        {"name": "컷 + 면도", "price": "190,000 VND"},
-        {"name": "컷 + 샴푸 + 마사지", "price": "250,000 VND"},
-        {"name": "VIP 패키지", "price": "350,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "140,000 VND"
+        },
+        {
+          "name": "컷 + 면도",
+          "price": "190,000 VND"
+        },
+        {
+          "name": "컷 + 샴푸 + 마사지",
+          "price": "250,000 VND"
+        },
+        {
+          "name": "VIP 패키지",
+          "price": "350,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1086,13 +1662,30 @@
       "phone": "+84-905-100-1008",
       "hours": "09:00 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/RgA2McKEHDq7XeMdA",
-      "services": ["VIP 서비스", "프리미엄", "웰컴 음료", "고급 인테리어"],
+      "services": [
+        "VIP 서비스",
+        "프리미엄",
+        "웰컴 음료",
+        "고급 인테리어"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "180,000 VND"},
-        {"name": "황제 컷 (음료+스낵)", "price": "250,000 VND"},
-        {"name": "황제 풀패키지", "price": "500,000 VND"},
-        {"name": "VIP 스페셜", "price": "700,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "황제 컷 (음료+스낵)",
+          "price": "250,000 VND"
+        },
+        {
+          "name": "황제 풀패키지",
+          "price": "500,000 VND"
+        },
+        {
+          "name": "VIP 스페셜",
+          "price": "700,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1105,7 +1698,7 @@
         }
       ],
       "kakaoUrl": "https://pf.kakao.com/hwangje",
-      "latitude": 16.0670,
+      "latitude": 16.067,
       "longitude": 108.2188
     },
     {
@@ -1120,13 +1713,30 @@
       "phone": "+84-905-100-1009",
       "hours": "09:30 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/pP1nD58r5eoCKuzF8",
-      "services": ["네일", "이발", "커플 추천", "복합 서비스"],
+      "services": [
+        "네일",
+        "이발",
+        "커플 추천",
+        "복합 서비스"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "130,000 VND"},
-        {"name": "컷 + 손톱 케어", "price": "180,000 VND"},
-        {"name": "컷 + 발 마사지", "price": "230,000 VND"},
-        {"name": "커플 패키지", "price": "400,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "130,000 VND"
+        },
+        {
+          "name": "컷 + 손톱 케어",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "컷 + 발 마사지",
+          "price": "230,000 VND"
+        },
+        {
+          "name": "커플 패키지",
+          "price": "400,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1152,13 +1762,30 @@
       "phone": "+84-905-100-1010",
       "hours": "10:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/zQJYFGCBs19VEDhv5",
-      "services": ["스파", "이발", "네일", "힐링 공간"],
+      "services": [
+        "스파",
+        "이발",
+        "네일",
+        "힐링 공간"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "135,000 VND"},
-        {"name": "컷 + 두피 마사지", "price": "200,000 VND"},
-        {"name": "컷 + 바디 마사지 (60분)", "price": "400,000 VND"},
-        {"name": "하루 힐링 패키지", "price": "550,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "135,000 VND"
+        },
+        {
+          "name": "컷 + 두피 마사지",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "컷 + 바디 마사지 (60분)",
+          "price": "400,000 VND"
+        },
+        {
+          "name": "하루 힐링 패키지",
+          "price": "550,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1171,7 +1798,7 @@
       ],
       "kakaoUrl": "https://pf.kakao.com/haruspa",
       "latitude": 16.0683,
-      "longitude": 108.2210
+      "longitude": 108.221
     },
     {
       "id": "106",
@@ -1185,13 +1812,30 @@
       "phone": "+84-905-200-2001",
       "hours": "09:00 - 20:30",
       "mapUrl": "https://maps.app.goo.gl/JrRJ5V2rkQH8eVtp7",
-      "services": ["한국인 운영", "남성 전문", "면도", "한국어 가능"],
+      "services": [
+        "한국인 운영",
+        "남성 전문",
+        "면도",
+        "한국어 가능"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "140,000 VND"},
-        {"name": "컷 + 면도", "price": "200,000 VND"},
-        {"name": "컷 + 스킨케어", "price": "270,000 VND"},
-        {"name": "제일 풀패키지", "price": "380,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "140,000 VND"
+        },
+        {
+          "name": "컷 + 면도",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "컷 + 스킨케어",
+          "price": "270,000 VND"
+        },
+        {
+          "name": "제일 풀패키지",
+          "price": "380,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1219,13 +1863,29 @@
       "phone": "+84-905-200-2002",
       "hours": "09:00 - 20:00",
       "mapUrl": "https://maps.app.goo.gl/mGpWcEXkAK5ggeDk7",
-      "services": ["편안한 분위기", "합리적 가격", "장기체류 추천"],
+      "services": [
+        "편안한 분위기",
+        "합리적 가격",
+        "장기체류 추천"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "120,000 VND"},
-        {"name": "컷 + 면도", "price": "170,000 VND"},
-        {"name": "컷 + 샴푸", "price": "150,000 VND"},
-        {"name": "고향 패키지", "price": "280,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "120,000 VND"
+        },
+        {
+          "name": "컷 + 면도",
+          "price": "170,000 VND"
+        },
+        {
+          "name": "컷 + 샴푸",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "고향 패키지",
+          "price": "280,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1251,13 +1911,30 @@
       "phone": "+84-905-200-2003",
       "hours": "09:00 - 21:30",
       "mapUrl": "https://maps.app.goo.gl/iWTiV9HxehYnh1wQ9",
-      "services": ["프리미엄", "이발+스파", "세련된 인테리어", "한국어 가능"],
+      "services": [
+        "프리미엄",
+        "이발+스파",
+        "세련된 인테리어",
+        "한국어 가능"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "160,000 VND"},
-        {"name": "보스 컷 (음료 포함)", "price": "220,000 VND"},
-        {"name": "컷 + 스파 마사지", "price": "400,000 VND"},
-        {"name": "보스 VIP 패키지", "price": "600,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "160,000 VND"
+        },
+        {
+          "name": "보스 컷 (음료 포함)",
+          "price": "220,000 VND"
+        },
+        {
+          "name": "컷 + 스파 마사지",
+          "price": "400,000 VND"
+        },
+        {
+          "name": "보스 VIP 패키지",
+          "price": "600,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1285,13 +1962,29 @@
       "phone": "+84-905-200-2004",
       "hours": "09:30 - 20:30",
       "mapUrl": "https://maps.app.goo.gl/mSz6hBUQHVMQCrVJ9",
-      "services": ["스타일 컨설팅", "정성 시술", "품격 서비스"],
+      "services": [
+        "스타일 컨설팅",
+        "정성 시술",
+        "품격 서비스"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "150,000 VND"},
-        {"name": "컷 + 스타일링", "price": "200,000 VND"},
-        {"name": "컷 + 두피케어", "price": "280,000 VND"},
-        {"name": "크라운 패키지", "price": "400,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "컷 + 스타일링",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "컷 + 두피케어",
+          "price": "280,000 VND"
+        },
+        {
+          "name": "크라운 패키지",
+          "price": "400,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1317,13 +2010,30 @@
       "phone": "+84-905-200-2005",
       "hours": "09:00 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/WiFJCSA3Gn9SjpbZ9",
-      "services": ["이발", "스파", "마사지", "여행자 추천"],
+      "services": [
+        "이발",
+        "스파",
+        "마사지",
+        "여행자 추천"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "130,000 VND"},
-        {"name": "컷 + 어깨 마사지", "price": "200,000 VND"},
-        {"name": "컷 + 전신 마사지 (60분)", "price": "380,000 VND"},
-        {"name": "여행자 힐링 패키지", "price": "500,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "130,000 VND"
+        },
+        {
+          "name": "컷 + 어깨 마사지",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "컷 + 전신 마사지 (60분)",
+          "price": "380,000 VND"
+        },
+        {
+          "name": "여행자 힐링 패키지",
+          "price": "500,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1350,13 +2060,30 @@
       "phone": "+84-905-200-2006",
       "hours": "09:00 - 20:00",
       "mapUrl": "https://maps.app.goo.gl/MnCfN7LYrwQXsUDT8",
-      "services": ["이발", "네일", "합리적 가격", "워크인 가능"],
+      "services": [
+        "이발",
+        "네일",
+        "합리적 가격",
+        "워크인 가능"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "110,000 VND"},
-        {"name": "컷 + 네일케어", "price": "170,000 VND"},
-        {"name": "컷 + 면도", "price": "160,000 VND"},
-        {"name": "올케어 패키지", "price": "250,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "110,000 VND"
+        },
+        {
+          "name": "컷 + 네일케어",
+          "price": "170,000 VND"
+        },
+        {
+          "name": "컷 + 면도",
+          "price": "160,000 VND"
+        },
+        {
+          "name": "올케어 패키지",
+          "price": "250,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1383,13 +2110,29 @@
       "phone": "+84-905-200-2007",
       "hours": "08:30 - 20:00",
       "mapUrl": "https://maps.app.goo.gl/LBmC9n1BvYUk71Wd6",
-      "services": ["트렌디 스타일", "클래식 컷", "한국인 원장"],
+      "services": [
+        "트렌디 스타일",
+        "클래식 컷",
+        "한국인 원장"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "140,000 VND"},
-        {"name": "트렌디 컷 (스타일링)", "price": "180,000 VND"},
-        {"name": "컷 + 면도 + 샴푸", "price": "230,000 VND"},
-        {"name": "하늘 프리미엄", "price": "350,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "140,000 VND"
+        },
+        {
+          "name": "트렌디 컷 (스타일링)",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "컷 + 면도 + 샴푸",
+          "price": "230,000 VND"
+        },
+        {
+          "name": "하늘 프리미엄",
+          "price": "350,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1416,13 +2159,29 @@
       "phone": "+84-905-300-3001",
       "hours": "09:00 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/ibRkcRwZFrT2VD4eA",
-      "services": ["해변 인근", "여유로운 분위기", "남성 전문"],
+      "services": [
+        "해변 인근",
+        "여유로운 분위기",
+        "남성 전문"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "145,000 VND"},
-        {"name": "컷 + 면도", "price": "200,000 VND"},
-        {"name": "컷 + 두피마사지", "price": "250,000 VND"},
-        {"name": "낙원 힐링 패키지", "price": "380,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "145,000 VND"
+        },
+        {
+          "name": "컷 + 면도",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "컷 + 두피마사지",
+          "price": "250,000 VND"
+        },
+        {
+          "name": "낙원 힐링 패키지",
+          "price": "380,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1449,13 +2208,30 @@
       "phone": "+84-905-300-3002",
       "hours": "10:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/n5sF9jvhmQjT2ETR9",
-      "services": ["VIP 서비스", "프라이빗 룸", "최고급 시설", "한국어 가능"],
+      "services": [
+        "VIP 서비스",
+        "프라이빗 룸",
+        "최고급 시설",
+        "한국어 가능"
+      ],
       "menuTitle": "남성 패키지 메뉴",
       "menu": [
-        {"name": "남성 컷", "price": "200,000 VND"},
-        {"name": "럭셔리 컷 (음료+스낵)", "price": "300,000 VND"},
-        {"name": "컷 + VIP 페이셜", "price": "450,000 VND"},
-        {"name": "럭셔리 올인원", "price": "800,000 VND"}
+        {
+          "name": "남성 컷",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "럭셔리 컷 (음료+스낵)",
+          "price": "300,000 VND"
+        },
+        {
+          "name": "컷 + VIP 페이셜",
+          "price": "450,000 VND"
+        },
+        {
+          "name": "럭셔리 올인원",
+          "price": "800,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1483,12 +2259,29 @@
       "phone": "+84-236-396-2020",
       "hours": "07:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/example20",
-      "services": ["베이커리", "케이크 주문", "테이크아웃", "에어컨"],
+      "services": [
+        "베이커리",
+        "케이크 주문",
+        "테이크아웃",
+        "에어컨"
+      ],
       "menu": [
-        {"name": "아메리카노", "price": "45,000 VND"},
-        {"name": "카페라떼", "price": "55,000 VND"},
-        {"name": "크로아상", "price": "35,000 VND"},
-        {"name": "생크림 케이크", "price": "85,000 VND"}
+        {
+          "name": "아메리카노",
+          "price": "45,000 VND"
+        },
+        {
+          "name": "카페라떼",
+          "price": "55,000 VND"
+        },
+        {
+          "name": "크로아상",
+          "price": "35,000 VND"
+        },
+        {
+          "name": "생크림 케이크",
+          "price": "85,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1515,12 +2308,29 @@
       "phone": "+84-905-212-3456",
       "hours": "09:00 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/example21",
-      "services": ["디저트 전문", "케이크 주문제작", "포장 가능", "와이파이"],
+      "services": [
+        "디저트 전문",
+        "케이크 주문제작",
+        "포장 가능",
+        "와이파이"
+      ],
       "menu": [
-        {"name": "마카롱 (6개)", "price": "120,000 VND"},
-        {"name": "티라미수", "price": "75,000 VND"},
-        {"name": "딸기 케이크", "price": "85,000 VND"},
-        {"name": "녹차 라떼", "price": "55,000 VND"}
+        {
+          "name": "마카롱 (6개)",
+          "price": "120,000 VND"
+        },
+        {
+          "name": "티라미수",
+          "price": "75,000 VND"
+        },
+        {
+          "name": "딸기 케이크",
+          "price": "85,000 VND"
+        },
+        {
+          "name": "녹차 라떼",
+          "price": "55,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1548,12 +2358,29 @@
       "phone": "+84-236-397-2222",
       "hours": "10:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/example22",
-      "services": ["한국 빙수", "토스트", "에어컨", "넓은 좌석"],
+      "services": [
+        "한국 빙수",
+        "토스트",
+        "에어컨",
+        "넓은 좌석"
+      ],
       "menu": [
-        {"name": "인절미 빙수", "price": "89,000 VND"},
-        {"name": "망고치즈 빙수", "price": "99,000 VND"},
-        {"name": "생딸기 빙수", "price": "109,000 VND"},
-        {"name": "초코 빙수", "price": "89,000 VND"}
+        {
+          "name": "인절미 빙수",
+          "price": "89,000 VND"
+        },
+        {
+          "name": "망고치즈 빙수",
+          "price": "99,000 VND"
+        },
+        {
+          "name": "생딸기 빙수",
+          "price": "109,000 VND"
+        },
+        {
+          "name": "초코 빙수",
+          "price": "89,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1580,12 +2407,29 @@
       "phone": "+84-236-398-2323",
       "hours": "15:00 - 24:00",
       "mapUrl": "https://maps.app.goo.gl/example23",
-      "services": ["루프탑", "전망", "칵테일", "라이브 음악"],
+      "services": [
+        "루프탑",
+        "전망",
+        "칵테일",
+        "라이브 음악"
+      ],
       "menu": [
-        {"name": "아메리카노", "price": "65,000 VND"},
-        {"name": "카푸치노", "price": "75,000 VND"},
-        {"name": "모히또", "price": "120,000 VND"},
-        {"name": "선셋 칵테일", "price": "150,000 VND"}
+        {
+          "name": "아메리카노",
+          "price": "65,000 VND"
+        },
+        {
+          "name": "카푸치노",
+          "price": "75,000 VND"
+        },
+        {
+          "name": "모히또",
+          "price": "120,000 VND"
+        },
+        {
+          "name": "선셋 칵테일",
+          "price": "150,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1613,12 +2457,29 @@
       "phone": "+84-905-242-4242",
       "hours": "08:00 - 16:00",
       "mapUrl": "https://maps.app.goo.gl/example24",
-      "services": ["브런치 전문", "올데이", "와이파이", "반려동물 동반"],
+      "services": [
+        "브런치 전문",
+        "올데이",
+        "와이파이",
+        "반려동물 동반"
+      ],
       "menu": [
-        {"name": "에그 베네딕트", "price": "135,000 VND"},
-        {"name": "팬케이크", "price": "95,000 VND"},
-        {"name": "아보카도 토스트", "price": "110,000 VND"},
-        {"name": "브런치 플래터", "price": "185,000 VND"}
+        {
+          "name": "에그 베네딕트",
+          "price": "135,000 VND"
+        },
+        {
+          "name": "팬케이크",
+          "price": "95,000 VND"
+        },
+        {
+          "name": "아보카도 토스트",
+          "price": "110,000 VND"
+        },
+        {
+          "name": "브런치 플래터",
+          "price": "185,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1645,12 +2506,29 @@
       "phone": "+84-236-399-4343",
       "hours": "07:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/example25",
-      "services": ["스페셜티 커피", "직접 로스팅", "포토존", "넓은 공간"],
+      "services": [
+        "스페셜티 커피",
+        "직접 로스팅",
+        "포토존",
+        "넓은 공간"
+      ],
       "menu": [
-        {"name": "스페셜티 아메리카노", "price": "55,000 VND"},
-        {"name": "에스프레소", "price": "45,000 VND"},
-        {"name": "콜드브루", "price": "65,000 VND"},
-        {"name": "코코넛 커피", "price": "60,000 VND"}
+        {
+          "name": "스페셜티 아메리카노",
+          "price": "55,000 VND"
+        },
+        {
+          "name": "에스프레소",
+          "price": "45,000 VND"
+        },
+        {
+          "name": "콜드브루",
+          "price": "65,000 VND"
+        },
+        {
+          "name": "코코넛 커피",
+          "price": "60,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1677,12 +2555,29 @@
       "phone": "+84-905-601-1111",
       "hours": "08:00 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/crATbWZ4eSdtYxcR7",
-      "services": ["한국인 운영", "과일 배달", "컵과일", "스무디"],
+      "services": [
+        "한국인 운영",
+        "과일 배달",
+        "컵과일",
+        "스무디"
+      ],
       "menu": [
-        {"name": "망고 컵과일", "price": "50,000 VND"},
-        {"name": "과일 믹스 (대)", "price": "80,000 VND"},
-        {"name": "망고 스무디", "price": "45,000 VND"},
-        {"name": "코코넛 아이스크림", "price": "60,000 VND"}
+        {
+          "name": "망고 컵과일",
+          "price": "50,000 VND"
+        },
+        {
+          "name": "과일 믹스 (대)",
+          "price": "80,000 VND"
+        },
+        {
+          "name": "망고 스무디",
+          "price": "45,000 VND"
+        },
+        {
+          "name": "코코넛 아이스크림",
+          "price": "60,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1709,12 +2604,29 @@
       "phone": "+84-905-612-2222",
       "hours": "08:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/h2UTZCNQgnKCyw4T7",
-      "services": ["한국인 운영", "해변 배달", "컵과일", "스무디"],
+      "services": [
+        "한국인 운영",
+        "해변 배달",
+        "컵과일",
+        "스무디"
+      ],
       "menu": [
-        {"name": "망고 컵과일", "price": "50,000 VND"},
-        {"name": "두리안 (1kg)", "price": "150,000 VND"},
-        {"name": "코코넛 스무디", "price": "45,000 VND"},
-        {"name": "열대과일 믹스", "price": "70,000 VND"}
+        {
+          "name": "망고 컵과일",
+          "price": "50,000 VND"
+        },
+        {
+          "name": "두리안 (1kg)",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "코코넛 스무디",
+          "price": "45,000 VND"
+        },
+        {
+          "name": "열대과일 믹스",
+          "price": "70,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1742,12 +2654,29 @@
       "phone": "+84-905-623-3333",
       "hours": "09:00 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/TsZaZ3KavEdH1V8h6",
-      "services": ["과일빙수", "스무디", "테이크아웃", "가성비"],
+      "services": [
+        "과일빙수",
+        "스무디",
+        "테이크아웃",
+        "가성비"
+      ],
       "menu": [
-        {"name": "망고 빙수", "price": "65,000 VND"},
-        {"name": "과일 빙수 (대)", "price": "85,000 VND"},
-        {"name": "망고 스틱", "price": "40,000 VND"},
-        {"name": "수박 주스", "price": "35,000 VND"}
+        {
+          "name": "망고 빙수",
+          "price": "65,000 VND"
+        },
+        {
+          "name": "과일 빙수 (대)",
+          "price": "85,000 VND"
+        },
+        {
+          "name": "망고 스틱",
+          "price": "40,000 VND"
+        },
+        {
+          "name": "수박 주스",
+          "price": "35,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1774,12 +2703,29 @@
       "phone": "+84-905-634-4444",
       "hours": "08:30 - 21:30",
       "mapUrl": "https://maps.app.goo.gl/bpQQURDHZS8QSDee7",
-      "services": ["과일빙수", "컵과일", "포장 가능", "에어컨"],
+      "services": [
+        "과일빙수",
+        "컵과일",
+        "포장 가능",
+        "에어컨"
+      ],
       "menu": [
-        {"name": "과일 모듬 (대)", "price": "90,000 VND"},
-        {"name": "망고 아이스크림", "price": "55,000 VND"},
-        {"name": "패션후르츠 스무디", "price": "45,000 VND"},
-        {"name": "코코넛 아이스크림", "price": "60,000 VND"}
+        {
+          "name": "과일 모듬 (대)",
+          "price": "90,000 VND"
+        },
+        {
+          "name": "망고 아이스크림",
+          "price": "55,000 VND"
+        },
+        {
+          "name": "패션후르츠 스무디",
+          "price": "45,000 VND"
+        },
+        {
+          "name": "코코넛 아이스크림",
+          "price": "60,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1806,12 +2752,29 @@
       "phone": "+84-905-645-5555",
       "hours": "07:00 - 20:00",
       "mapUrl": "https://maps.app.goo.gl/a2pFhxExEpbFKebe8",
-      "services": ["로컬 가격", "과일 kg 판매", "즉석 과일", "현금 할인"],
+      "services": [
+        "로컬 가격",
+        "과일 kg 판매",
+        "즉석 과일",
+        "현금 할인"
+      ],
       "menu": [
-        {"name": "망고 (1kg)", "price": "50,000 VND"},
-        {"name": "드래곤프룻 (1kg)", "price": "35,000 VND"},
-        {"name": "파인애플", "price": "25,000 VND"},
-        {"name": "과일 스무디", "price": "30,000 VND"}
+        {
+          "name": "망고 (1kg)",
+          "price": "50,000 VND"
+        },
+        {
+          "name": "드래곤프룻 (1kg)",
+          "price": "35,000 VND"
+        },
+        {
+          "name": "파인애플",
+          "price": "25,000 VND"
+        },
+        {
+          "name": "과일 스무디",
+          "price": "30,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1838,12 +2801,29 @@
       "phone": "+84-905-656-6666",
       "hours": "06:30 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/CcxFnEp2GuvdFooGA",
-      "services": ["로컬 가격", "친절한 서비스", "컵과일", "이른 아침 영업"],
+      "services": [
+        "로컬 가격",
+        "친절한 서비스",
+        "컵과일",
+        "이른 아침 영업"
+      ],
       "menu": [
-        {"name": "망고 컵", "price": "35,000 VND"},
-        {"name": "과일 믹스 컵", "price": "45,000 VND"},
-        {"name": "수박 (반통)", "price": "40,000 VND"},
-        {"name": "바나나 (1다발)", "price": "20,000 VND"}
+        {
+          "name": "망고 컵",
+          "price": "35,000 VND"
+        },
+        {
+          "name": "과일 믹스 컵",
+          "price": "45,000 VND"
+        },
+        {
+          "name": "수박 (반통)",
+          "price": "40,000 VND"
+        },
+        {
+          "name": "바나나 (1다발)",
+          "price": "20,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1871,13 +2851,31 @@
       "phone": "+84-905-400-4001",
       "hours": "10:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/example26",
-      "services": ["한국인 때밀이사", "정통 한국식", "피부관리", "남녀 분리", "한국어 가능"],
+      "services": [
+        "한국인 때밀이사",
+        "정통 한국식",
+        "피부관리",
+        "남녀 분리",
+        "한국어 가능"
+      ],
       "menuTitle": "때밀이 & 스파 메뉴",
       "menu": [
-        {"name": "기본 때밀이", "price": "300,000 VND"},
-        {"name": "때밀이 + 오일 마사지 (60분)", "price": "500,000 VND"},
-        {"name": "때밀이 + 전신 마사지 (90분)", "price": "700,000 VND"},
-        {"name": "프리미엄 풀코스 (때밀이+마사지+팩)", "price": "900,000 VND"}
+        {
+          "name": "기본 때밀이",
+          "price": "300,000 VND"
+        },
+        {
+          "name": "때밀이 + 오일 마사지 (60분)",
+          "price": "500,000 VND"
+        },
+        {
+          "name": "때밀이 + 전신 마사지 (90분)",
+          "price": "700,000 VND"
+        },
+        {
+          "name": "프리미엄 풀코스 (때밀이+마사지+팩)",
+          "price": "900,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1912,13 +2910,32 @@
       "phone": "+84-905-400-4002",
       "hours": "24시간 영업",
       "mapUrl": "https://maps.app.goo.gl/example27",
-      "services": ["24시간", "불가마", "얼음방", "소금방", "식혜/계란", "수면실"],
+      "services": [
+        "24시간",
+        "불가마",
+        "얼음방",
+        "소금방",
+        "식혜/계란",
+        "수면실"
+      ],
       "menuTitle": "찜질방 이용 요금",
       "menu": [
-        {"name": "기본 입장 (무제한)", "price": "200,000 VND"},
-        {"name": "찜질복 대여", "price": "30,000 VND"},
-        {"name": "때밀이 추가", "price": "250,000 VND"},
-        {"name": "식혜 + 구운계란 세트", "price": "50,000 VND"}
+        {
+          "name": "기본 입장 (무제한)",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "찜질복 대여",
+          "price": "30,000 VND"
+        },
+        {
+          "name": "때밀이 추가",
+          "price": "250,000 VND"
+        },
+        {
+          "name": "식혜 + 구운계란 세트",
+          "price": "50,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1954,13 +2971,31 @@
       "hours": "06:00 - 23:00",
       "mapUrl": "https://maps.app.goo.gl/mikazuki",
       "website": "https://mikazuki.com.vn",
-      "services": ["정통 일본 온천", "노천탕", "워터파크", "해변 전망", "레스토랑"],
+      "services": [
+        "정통 일본 온천",
+        "노천탕",
+        "워터파크",
+        "해변 전망",
+        "레스토랑"
+      ],
       "menuTitle": "온천 이용 요금",
       "menu": [
-        {"name": "온천 입장 (성인)", "price": "450,000 VND"},
-        {"name": "온천 입장 (어린이)", "price": "250,000 VND"},
-        {"name": "온천 + 워터파크 패키지", "price": "650,000 VND"},
-        {"name": "프라이빗 온천룸 (2인)", "price": "1,200,000 VND"}
+        {
+          "name": "온천 입장 (성인)",
+          "price": "450,000 VND"
+        },
+        {
+          "name": "온천 입장 (어린이)",
+          "price": "250,000 VND"
+        },
+        {
+          "name": "온천 + 워터파크 패키지",
+          "price": "650,000 VND"
+        },
+        {
+          "name": "프라이빗 온천룸 (2인)",
+          "price": "1,200,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -1995,13 +3030,32 @@
       "hours": "08:00 - 18:00",
       "mapUrl": "https://maps.app.goo.gl/hotspring",
       "website": "https://hotspringpark.vn",
-      "services": ["천연 온천", "머드 스파", "허브 스파", "워터슬라이드", "셔틀버스", "가족 추천"],
+      "services": [
+        "천연 온천",
+        "머드 스파",
+        "허브 스파",
+        "워터슬라이드",
+        "셔틀버스",
+        "가족 추천"
+      ],
       "menuTitle": "온천파크 이용 요금",
       "menu": [
-        {"name": "종일권 (성인)", "price": "600,000 VND"},
-        {"name": "종일권 (어린이)", "price": "350,000 VND"},
-        {"name": "머드 스파 추가", "price": "200,000 VND"},
-        {"name": "프라이빗 빌라 (4인)", "price": "2,500,000 VND"}
+        {
+          "name": "종일권 (성인)",
+          "price": "600,000 VND"
+        },
+        {
+          "name": "종일권 (어린이)",
+          "price": "350,000 VND"
+        },
+        {
+          "name": "머드 스파 추가",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "프라이빗 빌라 (4인)",
+          "price": "2,500,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2037,13 +3091,31 @@
       "phone": "+84-236-355-6666",
       "hours": "08:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/lottemart",
-      "services": ["한국 식품", "대형마트", "푸드코트", "주차장", "ATM"],
+      "services": [
+        "한국 식품",
+        "대형마트",
+        "푸드코트",
+        "주차장",
+        "ATM"
+      ],
       "menuTitle": "인기 상품 가격",
       "menu": [
-        {"name": "신라면 (5개입)", "price": "85,000 VND"},
-        {"name": "진라면 (5개입)", "price": "80,000 VND"},
-        {"name": "삼양라면 (5개입)", "price": "75,000 VND"},
-        {"name": "고추장 (500g)", "price": "120,000 VND"}
+        {
+          "name": "신라면 (5개입)",
+          "price": "85,000 VND"
+        },
+        {
+          "name": "진라면 (5개입)",
+          "price": "80,000 VND"
+        },
+        {
+          "name": "삼양라면 (5개입)",
+          "price": "75,000 VND"
+        },
+        {
+          "name": "고추장 (500g)",
+          "price": "120,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2077,13 +3149,30 @@
       "phone": "지점별 상이",
       "hours": "24시간 영업",
       "mapUrl": "https://maps.app.goo.gl/jfHcxbFttNV2FRZL7",
-      "services": ["24시간", "로컬 편의점", "저렴한 가격", "다양한 지점"],
+      "services": [
+        "24시간",
+        "로컬 편의점",
+        "저렴한 가격",
+        "다양한 지점"
+      ],
       "menuTitle": "인기 상품 가격",
       "menu": [
-        {"name": "베트남 커피 (캔)", "price": "12,000 VND"},
-        {"name": "반미 (샌드위치)", "price": "20,000 VND"},
-        {"name": "물 (500ml)", "price": "8,000 VND"},
-        {"name": "베트남 과자", "price": "15,000 VND"}
+        {
+          "name": "베트남 커피 (캔)",
+          "price": "12,000 VND"
+        },
+        {
+          "name": "반미 (샌드위치)",
+          "price": "20,000 VND"
+        },
+        {
+          "name": "물 (500ml)",
+          "price": "8,000 VND"
+        },
+        {
+          "name": "베트남 과자",
+          "price": "15,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2116,13 +3205,31 @@
       "phone": "+84-236-357-8888",
       "hours": "07:30 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/gomart",
-      "services": ["대형마트", "신선식품", "생활용품", "주차장", "카드결제"],
+      "services": [
+        "대형마트",
+        "신선식품",
+        "생활용품",
+        "주차장",
+        "카드결제"
+      ],
       "menuTitle": "인기 상품 가격",
       "menu": [
-        {"name": "쌀 (5kg)", "price": "150,000 VND"},
-        {"name": "계란 (30개)", "price": "85,000 VND"},
-        {"name": "생수 (24개입)", "price": "95,000 VND"},
-        {"name": "식용유 (1L)", "price": "45,000 VND"}
+        {
+          "name": "쌀 (5kg)",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "계란 (30개)",
+          "price": "85,000 VND"
+        },
+        {
+          "name": "생수 (24개입)",
+          "price": "95,000 VND"
+        },
+        {
+          "name": "식용유 (1L)",
+          "price": "45,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2156,13 +3263,31 @@
       "phone": "+84-236-358-9999",
       "hours": "08:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/megamart",
-      "services": ["대형마트", "수입식품", "아시아 코너", "주차장", "배달서비스"],
+      "services": [
+        "대형마트",
+        "수입식품",
+        "아시아 코너",
+        "주차장",
+        "배달서비스"
+      ],
       "menuTitle": "인기 상품 가격",
       "menu": [
-        {"name": "일본 라멘 (5개입)", "price": "120,000 VND"},
-        {"name": "태국 커리 페이스트", "price": "55,000 VND"},
-        {"name": "한국 김 (10봉)", "price": "80,000 VND"},
-        {"name": "수입 과자 세트", "price": "150,000 VND"}
+        {
+          "name": "일본 라멘 (5개입)",
+          "price": "120,000 VND"
+        },
+        {
+          "name": "태국 커리 페이스트",
+          "price": "55,000 VND"
+        },
+        {
+          "name": "한국 김 (10봉)",
+          "price": "80,000 VND"
+        },
+        {
+          "name": "수입 과자 세트",
+          "price": "150,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2196,13 +3321,30 @@
       "phone": "+84-905-123-4567",
       "hours": "08:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/kmart",
-      "services": ["한국 식품", "한국어 가능", "냉동식품", "라면/과자"],
+      "services": [
+        "한국 식품",
+        "한국어 가능",
+        "냉동식품",
+        "라면/과자"
+      ],
       "menuTitle": "인기 상품 가격",
       "menu": [
-        {"name": "신라면 (5개입)", "price": "90,000 VND"},
-        {"name": "비비고 만두", "price": "120,000 VND"},
-        {"name": "바나나우유 (6개)", "price": "85,000 VND"},
-        {"name": "새우깡 (대)", "price": "35,000 VND"}
+        {
+          "name": "신라면 (5개입)",
+          "price": "90,000 VND"
+        },
+        {
+          "name": "비비고 만두",
+          "price": "120,000 VND"
+        },
+        {
+          "name": "바나나우유 (6개)",
+          "price": "85,000 VND"
+        },
+        {
+          "name": "새우깡 (대)",
+          "price": "35,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2237,13 +3379,30 @@
       "phone": "+84-905-234-5678",
       "hours": "07:30 - 21:30",
       "mapUrl": "https://maps.app.goo.gl/kmarket",
-      "services": ["한국 식품", "신선 야채", "김치/반찬", "냉장/냉동식품"],
+      "services": [
+        "한국 식품",
+        "신선 야채",
+        "김치/반찬",
+        "냉장/냉동식품"
+      ],
       "menuTitle": "인기 상품 가격",
       "menu": [
-        {"name": "배추김치 (1kg)", "price": "150,000 VND"},
-        {"name": "깍두기 (500g)", "price": "80,000 VND"},
-        {"name": "삼겹살 (500g)", "price": "180,000 VND"},
-        {"name": "두부 (2개입)", "price": "45,000 VND"}
+        {
+          "name": "배추김치 (1kg)",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "깍두기 (500g)",
+          "price": "80,000 VND"
+        },
+        {
+          "name": "삼겹살 (500g)",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "두부 (2개입)",
+          "price": "45,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2278,13 +3437,30 @@
       "phone": "+84-905-345-6789",
       "hours": "07:00 - 23:00",
       "mapUrl": "https://maps.app.goo.gl/himart",
-      "services": ["간편식", "즉석조리", "도시락", "24시간 근접"],
+      "services": [
+        "간편식",
+        "즉석조리",
+        "도시락",
+        "24시간 근접"
+      ],
       "menuTitle": "인기 상품 가격",
       "menu": [
-        {"name": "삼각김밥 (2개)", "price": "40,000 VND"},
-        {"name": "불고기 도시락", "price": "65,000 VND"},
-        {"name": "컵라면 (진라면)", "price": "30,000 VND"},
-        {"name": "김밥 (1줄)", "price": "50,000 VND"}
+        {
+          "name": "삼각김밥 (2개)",
+          "price": "40,000 VND"
+        },
+        {
+          "name": "불고기 도시락",
+          "price": "65,000 VND"
+        },
+        {
+          "name": "컵라면 (진라면)",
+          "price": "30,000 VND"
+        },
+        {
+          "name": "김밥 (1줄)",
+          "price": "50,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2318,13 +3494,30 @@
       "phone": "지점별 상이",
       "hours": "06:30 - 23:00",
       "mapUrl": "https://maps.app.goo.gl/CajAtA4sjT7HZH5m6",
-      "services": ["로컬 편의점", "저렴한 가격", "다양한 지점", "생필품"],
+      "services": [
+        "로컬 편의점",
+        "저렴한 가격",
+        "다양한 지점",
+        "생필품"
+      ],
       "menuTitle": "인기 상품 가격",
       "menu": [
-        {"name": "베트남 커피 (캔)", "price": "10,000 VND"},
-        {"name": "반미 (샌드위치)", "price": "18,000 VND"},
-        {"name": "쌀국수 (컵)", "price": "25,000 VND"},
-        {"name": "망고 주스 (1L)", "price": "35,000 VND"}
+        {
+          "name": "베트남 커피 (캔)",
+          "price": "10,000 VND"
+        },
+        {
+          "name": "반미 (샌드위치)",
+          "price": "18,000 VND"
+        },
+        {
+          "name": "쌀국수 (컵)",
+          "price": "25,000 VND"
+        },
+        {
+          "name": "망고 주스 (1L)",
+          "price": "35,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2358,13 +3551,32 @@
       "phone": "+84-905-500-5001",
       "hours": "09:00 - 18:00 (일요일 휴무)",
       "mapUrl": "https://maps.app.goo.gl/example33",
-      "services": ["한국어 상담", "장기렌탈", "단기렌탈", "빌라 매매", "상가 임대", "공항 픽업"],
+      "services": [
+        "한국어 상담",
+        "장기렌탈",
+        "단기렌탈",
+        "빌라 매매",
+        "상가 임대",
+        "공항 픽업"
+      ],
       "menuTitle": "부동산 서비스 요금",
       "menu": [
-        {"name": "원룸 월세 (시세)", "price": "6,000,000 - 10,000,000 VND"},
-        {"name": "투룸 월세 (시세)", "price": "10,000,000 - 18,000,000 VND"},
-        {"name": "빌라 월세 (시세)", "price": "25,000,000 VND ~"},
-        {"name": "중개 수수료", "price": "월세의 50%"}
+        {
+          "name": "원룸 월세 (시세)",
+          "price": "6,000,000 - 10,000,000 VND"
+        },
+        {
+          "name": "투룸 월세 (시세)",
+          "price": "10,000,000 - 18,000,000 VND"
+        },
+        {
+          "name": "빌라 월세 (시세)",
+          "price": "25,000,000 VND ~"
+        },
+        {
+          "name": "중개 수수료",
+          "price": "월세의 50%"
+        }
       ],
       "alerts": [
         {
@@ -2399,13 +3611,30 @@
       "phone": "+84-236-356-7890",
       "hours": "08:00 - 17:00 (토/일 휴무)",
       "mapUrl": "https://maps.app.goo.gl/example34",
-      "services": ["저렴한 중개료", "로컬 매물", "영어 상담", "현지 시세"],
+      "services": [
+        "저렴한 중개료",
+        "로컬 매물",
+        "영어 상담",
+        "현지 시세"
+      ],
       "menuTitle": "부동산 서비스 요금",
       "menu": [
-        {"name": "원룸 월세 (시세)", "price": "4,000,000 - 7,000,000 VND"},
-        {"name": "투룸 월세 (시세)", "price": "7,000,000 - 12,000,000 VND"},
-        {"name": "로컬 빌라 월세", "price": "15,000,000 VND ~"},
-        {"name": "중개 수수료", "price": "월세의 30%"}
+        {
+          "name": "원룸 월세 (시세)",
+          "price": "4,000,000 - 7,000,000 VND"
+        },
+        {
+          "name": "투룸 월세 (시세)",
+          "price": "7,000,000 - 12,000,000 VND"
+        },
+        {
+          "name": "로컬 빌라 월세",
+          "price": "15,000,000 VND ~"
+        },
+        {
+          "name": "중개 수수료",
+          "price": "월세의 30%"
+        }
       ],
       "alerts": [
         {
@@ -2439,13 +3668,32 @@
       "hours": "24시간 (체크인 15:00 / 체크아웃 12:00)",
       "mapUrl": "https://maps.app.goo.gl/intercontinental",
       "website": "https://danang.intercontinental.com",
-      "services": ["5성급", "프라이빗 비치", "인피니티 풀", "월드클래스 스파", "미슐랭 레스토랑", "공항 픽업"],
+      "services": [
+        "5성급",
+        "프라이빗 비치",
+        "인피니티 풀",
+        "월드클래스 스파",
+        "미슐랭 레스토랑",
+        "공항 픽업"
+      ],
       "menuTitle": "객실 요금 (1박 기준)",
       "menu": [
-        {"name": "클래식룸 (오션뷰)", "price": "8,500,000 VND ~"},
-        {"name": "클럽룸 (라운지 이용)", "price": "12,000,000 VND ~"},
-        {"name": "스위트룸", "price": "18,000,000 VND ~"},
-        {"name": "프라이빗 빌라", "price": "35,000,000 VND ~"}
+        {
+          "name": "클래식룸 (오션뷰)",
+          "price": "8,500,000 VND ~"
+        },
+        {
+          "name": "클럽룸 (라운지 이용)",
+          "price": "12,000,000 VND ~"
+        },
+        {
+          "name": "스위트룸",
+          "price": "18,000,000 VND ~"
+        },
+        {
+          "name": "프라이빗 빌라",
+          "price": "35,000,000 VND ~"
+        }
       ],
       "alerts": [
         {
@@ -2480,13 +3728,32 @@
       "hours": "24시간 (체크인 14:00 / 체크아웃 12:00)",
       "mapUrl": "https://maps.app.goo.gl/hyattdanang",
       "website": "https://www.hyatt.com/danang",
-      "services": ["4성급", "비치프론트", "오션뷰", "수영장", "피트니스", "키즈클럽"],
+      "services": [
+        "4성급",
+        "비치프론트",
+        "오션뷰",
+        "수영장",
+        "피트니스",
+        "키즈클럽"
+      ],
       "menuTitle": "객실 요금 (1박 기준)",
       "menu": [
-        {"name": "스탠다드룸", "price": "3,500,000 VND ~"},
-        {"name": "디럭스 오션뷰", "price": "4,500,000 VND ~"},
-        {"name": "리젠시 스위트", "price": "7,000,000 VND ~"},
-        {"name": "프레지덴셜 스위트", "price": "15,000,000 VND ~"}
+        {
+          "name": "스탠다드룸",
+          "price": "3,500,000 VND ~"
+        },
+        {
+          "name": "디럭스 오션뷰",
+          "price": "4,500,000 VND ~"
+        },
+        {
+          "name": "리젠시 스위트",
+          "price": "7,000,000 VND ~"
+        },
+        {
+          "name": "프레지덴셜 스위트",
+          "price": "15,000,000 VND ~"
+        }
       ],
       "alerts": [
         {
@@ -2519,13 +3786,32 @@
       "phone": "+84-905-600-6001",
       "hours": "24시간 (체크인 14:00 / 체크아웃 11:00)",
       "mapUrl": "https://maps.app.goo.gl/example37",
-      "services": ["한국인 운영", "한국어 가능", "한인타운 위치", "공용 주방", "세탁기", "와이파이"],
+      "services": [
+        "한국인 운영",
+        "한국어 가능",
+        "한인타운 위치",
+        "공용 주방",
+        "세탁기",
+        "와이파이"
+      ],
       "menuTitle": "객실 요금 (1박 기준)",
       "menu": [
-        {"name": "도미토리 (1인)", "price": "250,000 VND"},
-        {"name": "싱글룸", "price": "450,000 VND"},
-        {"name": "더블룸", "price": "600,000 VND"},
-        {"name": "장기 체류 (월)", "price": "6,000,000 VND"}
+        {
+          "name": "도미토리 (1인)",
+          "price": "250,000 VND"
+        },
+        {
+          "name": "싱글룸",
+          "price": "450,000 VND"
+        },
+        {
+          "name": "더블룸",
+          "price": "600,000 VND"
+        },
+        {
+          "name": "장기 체류 (월)",
+          "price": "6,000,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2561,13 +3847,32 @@
       "hours": "24시간 (체크인 14:00 / 체크아웃 12:00)",
       "mapUrl": "https://maps.app.goo.gl/vinpearldanang",
       "website": "https://vinpearl.com/danang",
-      "services": ["5성급", "프라이빗 비치", "워터파크", "골프장", "키즈클럽", "스파"],
+      "services": [
+        "5성급",
+        "프라이빗 비치",
+        "워터파크",
+        "골프장",
+        "키즈클럽",
+        "스파"
+      ],
       "menuTitle": "객실 요금 (1박 기준)",
       "menu": [
-        {"name": "디럭스 가든뷰", "price": "4,500,000 VND ~"},
-        {"name": "디럭스 오션뷰", "price": "5,500,000 VND ~"},
-        {"name": "빌라 (2베드룸)", "price": "12,000,000 VND ~"},
-        {"name": "비치프론트 빌라", "price": "20,000,000 VND ~"}
+        {
+          "name": "디럭스 가든뷰",
+          "price": "4,500,000 VND ~"
+        },
+        {
+          "name": "디럭스 오션뷰",
+          "price": "5,500,000 VND ~"
+        },
+        {
+          "name": "빌라 (2베드룸)",
+          "price": "12,000,000 VND ~"
+        },
+        {
+          "name": "비치프론트 빌라",
+          "price": "20,000,000 VND ~"
+        }
       ],
       "alerts": [
         {
@@ -2602,13 +3907,32 @@
       "hours": "24시간 (체크인 15:00 / 체크아웃 12:00)",
       "mapUrl": "https://maps.app.goo.gl/premiervillage",
       "website": "https://www.premiervillage-danang.com",
-      "services": ["럭셔리 풀빌라", "프라이빗 풀", "비치프론트", "버틀러 서비스", "스파", "요리 클래스"],
+      "services": [
+        "럭셔리 풀빌라",
+        "프라이빗 풀",
+        "비치프론트",
+        "버틀러 서비스",
+        "스파",
+        "요리 클래스"
+      ],
       "menuTitle": "빌라 요금 (1박 기준)",
       "menu": [
-        {"name": "2베드룸 가든 풀빌라", "price": "12,000,000 VND ~"},
-        {"name": "2베드룸 오션 풀빌라", "price": "15,000,000 VND ~"},
-        {"name": "3베드룸 비치프론트 빌라", "price": "25,000,000 VND ~"},
-        {"name": "4베드룸 프레지덴셜 빌라", "price": "45,000,000 VND ~"}
+        {
+          "name": "2베드룸 가든 풀빌라",
+          "price": "12,000,000 VND ~"
+        },
+        {
+          "name": "2베드룸 오션 풀빌라",
+          "price": "15,000,000 VND ~"
+        },
+        {
+          "name": "3베드룸 비치프론트 빌라",
+          "price": "25,000,000 VND ~"
+        },
+        {
+          "name": "4베드룸 프레지덴셜 빌라",
+          "price": "45,000,000 VND ~"
+        }
       ],
       "alerts": [
         {
@@ -2643,14 +3967,38 @@
       "hours": "06:00 - 18:30 (티오프 06:00-12:30)",
       "mapUrl": "https://maps.app.goo.gl/legenddanang",
       "website": "https://legenddananggolf.com",
-      "services": ["36홀 (2코스)", "그렉 노먼 설계", "니클라우스 설계", "캐디 포함", "카트 포함", "프로샵", "레스토랑", "라커룸"],
+      "services": [
+        "36홀 (2코스)",
+        "그렉 노먼 설계",
+        "니클라우스 설계",
+        "캐디 포함",
+        "카트 포함",
+        "프로샵",
+        "레스토랑",
+        "라커룸"
+      ],
       "menuTitle": "그린피 요금 (캐디+카트 포함)",
       "menu": [
-        {"name": "노먼코스 평일 (18홀)", "price": "2,950,000 VND"},
-        {"name": "노먼코스 주말 (18홀)", "price": "3,550,000 VND"},
-        {"name": "니클라우스코스 평일 (18홀)", "price": "3,250,000 VND"},
-        {"name": "니클라우스코스 주말 (18홀)", "price": "3,850,000 VND"},
-        {"name": "캐디팁 (권장)", "price": "450,000 - 500,000 VND"}
+        {
+          "name": "노먼코스 평일 (18홀)",
+          "price": "2,950,000 VND"
+        },
+        {
+          "name": "노먼코스 주말 (18홀)",
+          "price": "3,550,000 VND"
+        },
+        {
+          "name": "니클라우스코스 평일 (18홀)",
+          "price": "3,250,000 VND"
+        },
+        {
+          "name": "니클라우스코스 주말 (18홀)",
+          "price": "3,850,000 VND"
+        },
+        {
+          "name": "캐디팁 (권장)",
+          "price": "450,000 - 500,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2686,13 +4034,34 @@
       "hours": "06:00 - 18:00 (티오프 06:00-12:30)",
       "mapUrl": "https://maps.app.goo.gl/montgomerilinks",
       "website": "https://montgomerielinks.com",
-      "services": ["18홀", "콜린 몽고메리 설계", "링크스 스타일", "캐디 포함", "카트 포함", "프로샵", "레스토랑", "연습장"],
+      "services": [
+        "18홀",
+        "콜린 몽고메리 설계",
+        "링크스 스타일",
+        "캐디 포함",
+        "카트 포함",
+        "프로샵",
+        "레스토랑",
+        "연습장"
+      ],
       "menuTitle": "그린피 요금 (캐디+카트 포함)",
       "menu": [
-        {"name": "평일 (18홀)", "price": "2,950,000 VND"},
-        {"name": "주말/공휴일 (18홀)", "price": "3,550,000 VND"},
-        {"name": "트와일라잇 (14시 이후)", "price": "1,800,000 VND"},
-        {"name": "캐디팁 (권장)", "price": "400,000 - 500,000 VND"}
+        {
+          "name": "평일 (18홀)",
+          "price": "2,950,000 VND"
+        },
+        {
+          "name": "주말/공휴일 (18홀)",
+          "price": "3,550,000 VND"
+        },
+        {
+          "name": "트와일라잇 (14시 이후)",
+          "price": "1,800,000 VND"
+        },
+        {
+          "name": "캐디팁 (권장)",
+          "price": "400,000 - 500,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2728,13 +4097,33 @@
       "hours": "06:00 - 21:00 (야간 골프 가능)",
       "mapUrl": "https://maps.app.goo.gl/banahillsgolf",
       "website": "https://banahillsgolf.com",
-      "services": ["18홀", "루크 도널드 설계", "산악 코스", "야간 골프", "캐디 포함", "카트 포함", "바나힐 인접"],
+      "services": [
+        "18홀",
+        "루크 도널드 설계",
+        "산악 코스",
+        "야간 골프",
+        "캐디 포함",
+        "카트 포함",
+        "바나힐 인접"
+      ],
       "menuTitle": "그린피 요금 (캐디+카트 포함)",
       "menu": [
-        {"name": "주중/주말 동일 (18홀)", "price": "2,950,000 VND"},
-        {"name": "야간 골프 (9홀)", "price": "1,800,000 VND"},
-        {"name": "야간 골프 (18홀)", "price": "3,200,000 VND"},
-        {"name": "캐디팁 (권장)", "price": "400,000 - 500,000 VND"}
+        {
+          "name": "주중/주말 동일 (18홀)",
+          "price": "2,950,000 VND"
+        },
+        {
+          "name": "야간 골프 (9홀)",
+          "price": "1,800,000 VND"
+        },
+        {
+          "name": "야간 골프 (18홀)",
+          "price": "3,200,000 VND"
+        },
+        {
+          "name": "캐디팁 (권장)",
+          "price": "400,000 - 500,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2769,13 +4158,33 @@
       "hours": "06:00 - 18:00 (티오프 06:00-12:30)",
       "mapUrl": "https://maps.app.goo.gl/vinpearlhoian",
       "website": "https://vinpearl.com/golf",
-      "services": ["18홀", "평지 코스", "중급 난이도", "캐디 포함", "카트 포함", "빈펄랜드 인접", "사파리 인접"],
+      "services": [
+        "18홀",
+        "평지 코스",
+        "중급 난이도",
+        "캐디 포함",
+        "카트 포함",
+        "빈펄랜드 인접",
+        "사파리 인접"
+      ],
       "menuTitle": "그린피 요금 (캐디+카트 포함)",
       "menu": [
-        {"name": "평일 (18홀)", "price": "2,950,000 VND"},
-        {"name": "주말/공휴일 (18홀)", "price": "3,550,000 VND"},
-        {"name": "트와일라잇 (14시 이후)", "price": "1,600,000 VND"},
-        {"name": "캐디팁 (권장)", "price": "400,000 - 500,000 VND"}
+        {
+          "name": "평일 (18홀)",
+          "price": "2,950,000 VND"
+        },
+        {
+          "name": "주말/공휴일 (18홀)",
+          "price": "3,550,000 VND"
+        },
+        {
+          "name": "트와일라잇 (14시 이후)",
+          "price": "1,600,000 VND"
+        },
+        {
+          "name": "캐디팁 (권장)",
+          "price": "400,000 - 500,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2810,13 +4219,32 @@
       "hours": "06:00 - 18:00 (티오프 06:00-12:30)",
       "mapUrl": "https://maps.app.goo.gl/hoianashores",
       "website": "https://hoianashoresgolf.com",
-      "services": ["18홀", "프리미엄 시설", "복합 리조트", "캐디 포함", "카트 포함", "카지노 리조트 인접"],
+      "services": [
+        "18홀",
+        "프리미엄 시설",
+        "복합 리조트",
+        "캐디 포함",
+        "카트 포함",
+        "카지노 리조트 인접"
+      ],
       "menuTitle": "그린피 요금 (캐디+카트 포함)",
       "menu": [
-        {"name": "평일 (18홀)", "price": "3,600,000 VND"},
-        {"name": "주말/공휴일 (18홀)", "price": "4,200,000 VND"},
-        {"name": "트와일라잇 (14시 이후)", "price": "2,200,000 VND"},
-        {"name": "캐디팁 (권장)", "price": "450,000 - 500,000 VND"}
+        {
+          "name": "평일 (18홀)",
+          "price": "3,600,000 VND"
+        },
+        {
+          "name": "주말/공휴일 (18홀)",
+          "price": "4,200,000 VND"
+        },
+        {
+          "name": "트와일라잇 (14시 이후)",
+          "price": "2,200,000 VND"
+        },
+        {
+          "name": "캐디팁 (권장)",
+          "price": "450,000 - 500,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2851,13 +4279,30 @@
       "phone": "+84-905-700-7001",
       "hours": "06:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/6kFgjq8xVPpnmEJ29",
-      "services": ["인도어", "드라이빙 레인지", "저렴한 가격", "주차 가능"],
+      "services": [
+        "인도어",
+        "드라이빙 레인지",
+        "저렴한 가격",
+        "주차 가능"
+      ],
       "menuTitle": "이용 요금",
       "menu": [
-        {"name": "50볼", "price": "100,000 VND"},
-        {"name": "100볼", "price": "160,000 VND"},
-        {"name": "클럽 대여", "price": "50,000 VND"},
-        {"name": "장갑", "price": "30,000 VND"}
+        {
+          "name": "50볼",
+          "price": "100,000 VND"
+        },
+        {
+          "name": "100볼",
+          "price": "160,000 VND"
+        },
+        {
+          "name": "클럽 대여",
+          "price": "50,000 VND"
+        },
+        {
+          "name": "장갑",
+          "price": "30,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2883,13 +4328,30 @@
       "phone": "+84-236-384-5678",
       "hours": "05:30 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/FnGUCvUyAguZ3Vtx7",
-      "services": ["야외 연습장", "넓은 레인지", "저렴한 가격", "새벽 오픈"],
+      "services": [
+        "야외 연습장",
+        "넓은 레인지",
+        "저렴한 가격",
+        "새벽 오픈"
+      ],
       "menuTitle": "이용 요금",
       "menu": [
-        {"name": "150볼", "price": "150,000 VND"},
-        {"name": "300볼", "price": "280,000 VND"},
-        {"name": "클럽 대여", "price": "40,000 VND"},
-        {"name": "레슨 (1시간)", "price": "300,000 VND"}
+        {
+          "name": "150볼",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "300볼",
+          "price": "280,000 VND"
+        },
+        {
+          "name": "클럽 대여",
+          "price": "40,000 VND"
+        },
+        {
+          "name": "레슨 (1시간)",
+          "price": "300,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2915,13 +4377,30 @@
       "phone": "+84-236-392-3456",
       "hours": "06:00 - 21:30",
       "mapUrl": "https://maps.app.goo.gl/BE2EYDVYSwUsDKtL8",
-      "services": ["인도어", "시내 위치", "레슨 가능", "에어컨"],
+      "services": [
+        "인도어",
+        "시내 위치",
+        "레슨 가능",
+        "에어컨"
+      ],
       "menuTitle": "이용 요금",
       "menu": [
-        {"name": "50볼", "price": "180,000 VND"},
-        {"name": "100볼", "price": "200,000 VND"},
-        {"name": "레슨 (30분)", "price": "200,000 VND"},
-        {"name": "레슨 (1시간)", "price": "350,000 VND"}
+        {
+          "name": "50볼",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "100볼",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "레슨 (30분)",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "레슨 (1시간)",
+          "price": "350,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2948,13 +4427,30 @@
       "phone": "+84-235-394-1111",
       "hours": "06:00 - 18:00",
       "mapUrl": "https://maps.app.goo.gl/AaBGN1stHe6YnQQ48",
-      "services": ["CC 내 연습장", "프리미엄 시설", "잔디 타석", "클럽하우스"],
+      "services": [
+        "CC 내 연습장",
+        "프리미엄 시설",
+        "잔디 타석",
+        "클럽하우스"
+      ],
       "menuTitle": "이용 요금",
       "menu": [
-        {"name": "50볼", "price": "130,000 VND"},
-        {"name": "100볼", "price": "200,000 VND"},
-        {"name": "잔디 타석 (추가)", "price": "50,000 VND"},
-        {"name": "프로 레슨 (1시간)", "price": "500,000 VND"}
+        {
+          "name": "50볼",
+          "price": "130,000 VND"
+        },
+        {
+          "name": "100볼",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "잔디 타석 (추가)",
+          "price": "50,000 VND"
+        },
+        {
+          "name": "프로 레슨 (1시간)",
+          "price": "500,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -2981,13 +4477,31 @@
       "phone": "+84-905-700-7004",
       "hours": "09:00 - 24:00",
       "mapUrl": "https://maps.app.goo.gl/dhPpN83VkEr6itmDA",
-      "services": ["골프존 시스템", "한국어 서비스", "음료 제공", "주차 가능", "GDR"],
+      "services": [
+        "골프존 시스템",
+        "한국어 서비스",
+        "음료 제공",
+        "주차 가능",
+        "GDR"
+      ],
       "menuTitle": "이용 요금",
       "menu": [
-        {"name": "평일 (1시간)", "price": "200,000 VND"},
-        {"name": "주말 (1시간)", "price": "300,000 VND"},
-        {"name": "평일 18홀 (약 4시간)", "price": "500,000 VND"},
-        {"name": "주말 18홀 (약 4시간)", "price": "700,000 VND"}
+        {
+          "name": "평일 (1시간)",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "주말 (1시간)",
+          "price": "300,000 VND"
+        },
+        {
+          "name": "평일 18홀 (약 4시간)",
+          "price": "500,000 VND"
+        },
+        {
+          "name": "주말 18홀 (약 4시간)",
+          "price": "700,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3022,13 +4536,30 @@
       "phone": "+84-905-700-7005",
       "hours": "10:00 - 23:00",
       "mapUrl": "https://maps.app.goo.gl/QdfWfMbbPnqiNH897",
-      "services": ["스크린골프", "한인타운", "맥주/안주", "편안한 분위기"],
+      "services": [
+        "스크린골프",
+        "한인타운",
+        "맥주/안주",
+        "편안한 분위기"
+      ],
       "menuTitle": "이용 요금",
       "menu": [
-        {"name": "평일 (1시간)", "price": "180,000 VND"},
-        {"name": "주말 (1시간)", "price": "250,000 VND"},
-        {"name": "9홀 패키지", "price": "300,000 VND"},
-        {"name": "맥주 (생맥주)", "price": "40,000 VND"}
+        {
+          "name": "평일 (1시간)",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "주말 (1시간)",
+          "price": "250,000 VND"
+        },
+        {
+          "name": "9홀 패키지",
+          "price": "300,000 VND"
+        },
+        {
+          "name": "맥주 (생맥주)",
+          "price": "40,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3054,13 +4585,30 @@
       "phone": "+84-905-700-7006",
       "hours": "11:00 - 23:00",
       "mapUrl": "https://maps.app.goo.gl/Azn37dJf2stFRqBu5",
-      "services": ["프라이빗 룸", "다양한 코스", "음료 서비스", "그룹 추천"],
+      "services": [
+        "프라이빗 룸",
+        "다양한 코스",
+        "음료 서비스",
+        "그룹 추천"
+      ],
       "menuTitle": "이용 요금",
       "menu": [
-        {"name": "평일 (1시간)", "price": "200,000 VND"},
-        {"name": "주말 (1시간)", "price": "280,000 VND"},
-        {"name": "프라이빗 룸 (추가)", "price": "100,000 VND"},
-        {"name": "음료 세트 (4인)", "price": "200,000 VND"}
+        {
+          "name": "평일 (1시간)",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "주말 (1시간)",
+          "price": "280,000 VND"
+        },
+        {
+          "name": "프라이빗 룸 (추가)",
+          "price": "100,000 VND"
+        },
+        {
+          "name": "음료 세트 (4인)",
+          "price": "200,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3086,13 +4634,30 @@
       "phone": "+84-905-700-7007",
       "hours": "09:00 - 24:00",
       "mapUrl": "https://maps.app.goo.gl/QDvN2QMCCPZBu5uA7",
-      "services": ["골프존 공식", "VIP룸", "정기 회원", "프리미엄 시설"],
+      "services": [
+        "골프존 공식",
+        "VIP룸",
+        "정기 회원",
+        "프리미엄 시설"
+      ],
       "menuTitle": "이용 요금",
       "menu": [
-        {"name": "평일 (1시간)", "price": "220,000 VND"},
-        {"name": "주말 (1시간)", "price": "320,000 VND"},
-        {"name": "VIP룸 (1시간)", "price": "400,000 VND"},
-        {"name": "월정액 (무제한)", "price": "3,000,000 VND"}
+        {
+          "name": "평일 (1시간)",
+          "price": "220,000 VND"
+        },
+        {
+          "name": "주말 (1시간)",
+          "price": "320,000 VND"
+        },
+        {
+          "name": "VIP룸 (1시간)",
+          "price": "400,000 VND"
+        },
+        {
+          "name": "월정액 (무제한)",
+          "price": "3,000,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3127,13 +4692,30 @@
       "phone": "+84-905-800-8001",
       "hours": "09:00 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/example41",
-      "services": ["한국어 가능", "카드 결제", "포장 서비스", "호텔 배송"],
+      "services": [
+        "한국어 가능",
+        "카드 결제",
+        "포장 서비스",
+        "호텔 배송"
+      ],
       "menuTitle": "인기 상품",
       "menu": [
-        {"name": "G7 커피 (20개입)", "price": "80,000 VND"},
-        {"name": "캐슈넛 (500g)", "price": "150,000 VND"},
-        {"name": "논라 (베트남 모자)", "price": "50,000 VND"},
-        {"name": "아오자이 기념품 인형", "price": "100,000 VND"}
+        {
+          "name": "G7 커피 (20개입)",
+          "price": "80,000 VND"
+        },
+        {
+          "name": "캐슈넛 (500g)",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "논라 (베트남 모자)",
+          "price": "50,000 VND"
+        },
+        {
+          "name": "아오자이 기념품 인형",
+          "price": "100,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3160,13 +4742,30 @@
       "phone": "+84-236-356-7890",
       "hours": "07:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/trungnguyen",
-      "services": ["공식 매장", "선물 포장", "시음 가능", "카드 결제"],
+      "services": [
+        "공식 매장",
+        "선물 포장",
+        "시음 가능",
+        "카드 결제"
+      ],
       "menuTitle": "커피 제품",
       "menu": [
-        {"name": "G7 3in1 (50개입)", "price": "180,000 VND"},
-        {"name": "위즐 커피 (250g)", "price": "350,000 VND"},
-        {"name": "S 커피 원두 (500g)", "price": "250,000 VND"},
-        {"name": "핀 드립 세트", "price": "80,000 VND"}
+        {
+          "name": "G7 3in1 (50개입)",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "위즐 커피 (250g)",
+          "price": "350,000 VND"
+        },
+        {
+          "name": "S 커피 원두 (500g)",
+          "price": "250,000 VND"
+        },
+        {
+          "name": "핀 드립 세트",
+          "price": "80,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3192,13 +4791,30 @@
       "phone": "+84-235-391-1234",
       "hours": "08:00 - 20:00",
       "mapUrl": "https://maps.app.goo.gl/hoiancraft",
-      "services": ["수공예품", "핸드메이드", "주문 제작", "해외 배송"],
+      "services": [
+        "수공예품",
+        "핸드메이드",
+        "주문 제작",
+        "해외 배송"
+      ],
       "menuTitle": "공예품 가격",
       "menu": [
-        {"name": "도자기 찻잔 세트", "price": "300,000 VND"},
-        {"name": "자수 테이블보", "price": "250,000 VND"},
-        {"name": "대나무 바구니", "price": "150,000 VND"},
-        {"name": "호이안 등불 (미니)", "price": "100,000 VND"}
+        {
+          "name": "도자기 찻잔 세트",
+          "price": "300,000 VND"
+        },
+        {
+          "name": "자수 테이블보",
+          "price": "250,000 VND"
+        },
+        {
+          "name": "대나무 바구니",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "호이안 등불 (미니)",
+          "price": "100,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3209,8 +4825,8 @@
           "isActive": true
         }
       ],
-      "latitude": 15.8800,
-      "longitude": 108.3380
+      "latitude": 15.88,
+      "longitude": 108.338
     },
     {
       "id": "44",
@@ -3224,13 +4840,30 @@
       "phone": "+84-236-388-9999",
       "hours": "08:00 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/aodaiboutique",
-      "services": ["맞춤 제작", "24시간 제작", "다양한 원단", "호텔 픽업/배달"],
+      "services": [
+        "맞춤 제작",
+        "24시간 제작",
+        "다양한 원단",
+        "호텔 픽업/배달"
+      ],
       "menuTitle": "아오자이 가격",
       "menu": [
-        {"name": "여성 아오자이 (기본)", "price": "800,000 VND"},
-        {"name": "여성 아오자이 (실크)", "price": "1,500,000 VND"},
-        {"name": "남성 아오자이", "price": "700,000 VND"},
-        {"name": "아동 아오자이", "price": "500,000 VND"}
+        {
+          "name": "여성 아오자이 (기본)",
+          "price": "800,000 VND"
+        },
+        {
+          "name": "여성 아오자이 (실크)",
+          "price": "1,500,000 VND"
+        },
+        {
+          "name": "남성 아오자이",
+          "price": "700,000 VND"
+        },
+        {
+          "name": "아동 아오자이",
+          "price": "500,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3263,13 +4896,30 @@
       "phone": "+84-236-382-1234",
       "hours": "06:00 - 19:00",
       "mapUrl": "https://maps.app.goo.gl/hanmarket",
-      "services": ["재래시장", "흥정 가능", "저렴한 가격", "현금 결제 할인"],
+      "services": [
+        "재래시장",
+        "흥정 가능",
+        "저렴한 가격",
+        "현금 결제 할인"
+      ],
       "menuTitle": "기념품 시세",
       "menu": [
-        {"name": "자석/열쇠고리", "price": "20,000 - 50,000 VND"},
-        {"name": "티셔츠", "price": "80,000 - 150,000 VND"},
-        {"name": "캐슈넛 (1kg)", "price": "200,000 - 300,000 VND"},
-        {"name": "라탄 가방", "price": "150,000 - 300,000 VND"}
+        {
+          "name": "자석/열쇠고리",
+          "price": "20,000 - 50,000 VND"
+        },
+        {
+          "name": "티셔츠",
+          "price": "80,000 - 150,000 VND"
+        },
+        {
+          "name": "캐슈넛 (1kg)",
+          "price": "200,000 - 300,000 VND"
+        },
+        {
+          "name": "라탄 가방",
+          "price": "150,000 - 300,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3289,20 +4939,39 @@
       "name": "이미테이션 마켓",
       "category": "imitation",
       "subcategory": "",
-      "rating": 4.0,
+      "rating": 4,
       "reviews": "320개 리뷰",
       "description": "다낭에서 유명한 이미테이션 상품 쇼핑 거리입니다. 가방, 시계, 의류, 신발 등 다양한 스타일 상품을 저렴한 가격에 구매할 수 있습니다. 흥정은 필수입니다.",
       "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-800-8002",
       "hours": "09:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/imitationmarket",
-      "services": ["가방", "시계", "의류", "신발", "액세서리", "흥정 가능"],
+      "services": [
+        "가방",
+        "시계",
+        "의류",
+        "신발",
+        "액세서리",
+        "흥정 가능"
+      ],
       "menuTitle": "상품 시세",
       "menu": [
-        {"name": "가방 (스타일)", "price": "300,000 - 800,000 VND"},
-        {"name": "시계 (스타일)", "price": "200,000 - 500,000 VND"},
-        {"name": "신발 (스타일)", "price": "250,000 - 600,000 VND"},
-        {"name": "벨트 (스타일)", "price": "100,000 - 250,000 VND"}
+        {
+          "name": "가방 (스타일)",
+          "price": "300,000 - 800,000 VND"
+        },
+        {
+          "name": "시계 (스타일)",
+          "price": "200,000 - 500,000 VND"
+        },
+        {
+          "name": "신발 (스타일)",
+          "price": "250,000 - 600,000 VND"
+        },
+        {
+          "name": "벨트 (스타일)",
+          "price": "100,000 - 250,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3329,14 +4998,34 @@
       "phone": "+84-905-800-8003",
       "hours": "17:00 - 02:00",
       "mapUrl": "https://maps.app.goo.gl/koreanpocha",
-      "services": ["한국식 포차", "소주/맥주", "한국 안주", "야외 테이블"],
+      "services": [
+        "한국식 포차",
+        "소주/맥주",
+        "한국 안주",
+        "야외 테이블"
+      ],
       "menuTitle": "메뉴 가격",
       "menu": [
-        {"name": "소주 (참이슬)", "price": "80,000 VND"},
-        {"name": "생맥주 (500ml)", "price": "40,000 VND"},
-        {"name": "오뎅탕", "price": "150,000 VND"},
-        {"name": "닭발", "price": "180,000 VND"},
-        {"name": "계란말이", "price": "80,000 VND"}
+        {
+          "name": "소주 (참이슬)",
+          "price": "80,000 VND"
+        },
+        {
+          "name": "생맥주 (500ml)",
+          "price": "40,000 VND"
+        },
+        {
+          "name": "오뎅탕",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "닭발",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "계란말이",
+          "price": "80,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3364,13 +5053,31 @@
       "hours": "17:00 - 02:00",
       "mapUrl": "https://maps.app.goo.gl/sky36bar",
       "website": "https://sky36.vn",
-      "services": ["루프탑 바", "칵테일", "야경 명소", "DJ 공연", "드레스코드"],
+      "services": [
+        "루프탑 바",
+        "칵테일",
+        "야경 명소",
+        "DJ 공연",
+        "드레스코드"
+      ],
       "menuTitle": "음료 가격",
       "menu": [
-        {"name": "시그니처 칵테일", "price": "250,000 - 350,000 VND"},
-        {"name": "맥주 (하이네켄)", "price": "80,000 VND"},
-        {"name": "와인 (글라스)", "price": "180,000 VND"},
-        {"name": "위스키 (글라스)", "price": "200,000 - 400,000 VND"}
+        {
+          "name": "시그니처 칵테일",
+          "price": "250,000 - 350,000 VND"
+        },
+        {
+          "name": "맥주 (하이네켄)",
+          "price": "80,000 VND"
+        },
+        {
+          "name": "와인 (글라스)",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "위스키 (글라스)",
+          "price": "200,000 - 400,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3397,13 +5104,30 @@
       "phone": "+84-236-394-5678",
       "hours": "16:00 - 24:00",
       "mapUrl": "https://maps.app.goo.gl/7bridgespub",
-      "services": ["수제 맥주", "라이브 밴드", "야외 테라스", "스포츠 중계"],
+      "services": [
+        "수제 맥주",
+        "라이브 밴드",
+        "야외 테라스",
+        "스포츠 중계"
+      ],
       "menuTitle": "메뉴 가격",
       "menu": [
-        {"name": "수제 맥주 (파인트)", "price": "80,000 - 120,000 VND"},
-        {"name": "맥주 플라이트 (4종)", "price": "150,000 VND"},
-        {"name": "피자", "price": "200,000 VND"},
-        {"name": "버거", "price": "180,000 VND"}
+        {
+          "name": "수제 맥주 (파인트)",
+          "price": "80,000 - 120,000 VND"
+        },
+        {
+          "name": "맥주 플라이트 (4종)",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "피자",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "버거",
+          "price": "180,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3429,13 +5153,30 @@
       "phone": "+84-905-800-8005",
       "hours": "18:00 - 02:00",
       "mapUrl": "https://maps.app.goo.gl/madamlan",
-      "services": ["시그니처 칵테일", "스피크이지", "프라이빗", "예약 추천"],
+      "services": [
+        "시그니처 칵테일",
+        "스피크이지",
+        "프라이빗",
+        "예약 추천"
+      ],
       "menuTitle": "칵테일 가격",
       "menu": [
-        {"name": "클래식 칵테일", "price": "150,000 - 200,000 VND"},
-        {"name": "시그니처 칵테일", "price": "200,000 - 300,000 VND"},
-        {"name": "목테일 (무알콜)", "price": "100,000 VND"},
-        {"name": "안주 플레이트", "price": "180,000 VND"}
+        {
+          "name": "클래식 칵테일",
+          "price": "150,000 - 200,000 VND"
+        },
+        {
+          "name": "시그니처 칵테일",
+          "price": "200,000 - 300,000 VND"
+        },
+        {
+          "name": "목테일 (무알콜)",
+          "price": "100,000 VND"
+        },
+        {
+          "name": "안주 플레이트",
+          "price": "180,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3461,13 +5202,30 @@
       "phone": "+84-905-800-8006",
       "hours": "19:00 - 03:00",
       "mapUrl": "https://maps.app.goo.gl/danangtalkingbar",
-      "services": ["한국인 운영", "한국어 가능", "토킹 서비스", "다양한 주류"],
+      "services": [
+        "한국인 운영",
+        "한국어 가능",
+        "토킹 서비스",
+        "다양한 주류"
+      ],
       "menuTitle": "주류 가격",
       "menu": [
-        {"name": "맥주 (타이거)", "price": "50,000 VND"},
-        {"name": "소주 (참이슬)", "price": "100,000 VND"},
-        {"name": "양주 (조니워커)", "price": "1,500,000 VND"},
-        {"name": "과일 안주", "price": "200,000 VND"}
+        {
+          "name": "맥주 (타이거)",
+          "price": "50,000 VND"
+        },
+        {
+          "name": "소주 (참이슬)",
+          "price": "100,000 VND"
+        },
+        {
+          "name": "양주 (조니워커)",
+          "price": "1,500,000 VND"
+        },
+        {
+          "name": "과일 안주",
+          "price": "200,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3494,13 +5252,30 @@
       "phone": "+84-905-800-8007",
       "hours": "20:00 - 04:00",
       "mapUrl": "https://maps.app.goo.gl/viplounge",
-      "services": ["프라이빗 룸", "VIP 서비스", "프리미엄 주류", "예약 필수"],
+      "services": [
+        "프라이빗 룸",
+        "VIP 서비스",
+        "프리미엄 주류",
+        "예약 필수"
+      ],
       "menuTitle": "주류 가격",
       "menu": [
-        {"name": "룸 예약 (기본)", "price": "500,000 VND"},
-        {"name": "양주 세트 (조니워커)", "price": "2,000,000 VND"},
-        {"name": "샴페인 (모엣)", "price": "3,500,000 VND"},
-        {"name": "안주 플레이트", "price": "300,000 VND"}
+        {
+          "name": "룸 예약 (기본)",
+          "price": "500,000 VND"
+        },
+        {
+          "name": "양주 세트 (조니워커)",
+          "price": "2,000,000 VND"
+        },
+        {
+          "name": "샴페인 (모엣)",
+          "price": "3,500,000 VND"
+        },
+        {
+          "name": "안주 플레이트",
+          "price": "300,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3526,13 +5301,30 @@
       "phone": "+84-905-800-8008",
       "hours": "18:00 - 04:00",
       "mapUrl": "https://maps.app.goo.gl/premiumkaraoke",
-      "services": ["프라이빗 룸", "VIP룸", "최신 기기", "음료 서비스"],
+      "services": [
+        "프라이빗 룸",
+        "VIP룸",
+        "최신 기기",
+        "음료 서비스"
+      ],
       "menuTitle": "이용 요금",
       "menu": [
-        {"name": "스탠다드룸 (시간)", "price": "300,000 VND"},
-        {"name": "VIP룸 (시간)", "price": "500,000 VND"},
-        {"name": "맥주 (6캔)", "price": "180,000 VND"},
-        {"name": "양주 세트", "price": "1,500,000 VND"}
+        {
+          "name": "스탠다드룸 (시간)",
+          "price": "300,000 VND"
+        },
+        {
+          "name": "VIP룸 (시간)",
+          "price": "500,000 VND"
+        },
+        {
+          "name": "맥주 (6캔)",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "양주 세트",
+          "price": "1,500,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3565,13 +5357,30 @@
       "phone": "+84-905-800-8009",
       "hours": "10:00 - 02:00",
       "mapUrl": "https://maps.app.goo.gl/coinnoraebang",
-      "services": ["TJ 시스템", "코인제", "한국 최신곡", "1-2인 부스"],
+      "services": [
+        "TJ 시스템",
+        "코인제",
+        "한국 최신곡",
+        "1-2인 부스"
+      ],
       "menuTitle": "이용 요금",
       "menu": [
-        {"name": "1곡", "price": "10,000 VND"},
-        {"name": "30분 패키지", "price": "100,000 VND"},
-        {"name": "1시간 패키지", "price": "180,000 VND"},
-        {"name": "음료 (콜라/사이다)", "price": "20,000 VND"}
+        {
+          "name": "1곡",
+          "price": "10,000 VND"
+        },
+        {
+          "name": "30분 패키지",
+          "price": "100,000 VND"
+        },
+        {
+          "name": "1시간 패키지",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "음료 (콜라/사이다)",
+          "price": "20,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3598,13 +5407,31 @@
       "hours": "21:00 - 03:00 (금/토 04:00)",
       "mapUrl": "https://maps.app.goo.gl/sky36club",
       "website": "https://sky36.vn",
-      "services": ["루프탑 클럽", "EDM/DJ", "야경 명소", "VIP 테이블", "드레스코드"],
+      "services": [
+        "루프탑 클럽",
+        "EDM/DJ",
+        "야경 명소",
+        "VIP 테이블",
+        "드레스코드"
+      ],
       "menuTitle": "가격 정보",
       "menu": [
-        {"name": "입장료 (일반)", "price": "200,000 VND (음료 1잔 포함)"},
-        {"name": "입장료 (특별 이벤트)", "price": "300,000 - 500,000 VND"},
-        {"name": "VIP 테이블 (4인)", "price": "3,000,000 VND ~"},
-        {"name": "칵테일", "price": "250,000 - 350,000 VND"}
+        {
+          "name": "입장료 (일반)",
+          "price": "200,000 VND (음료 1잔 포함)"
+        },
+        {
+          "name": "입장료 (특별 이벤트)",
+          "price": "300,000 - 500,000 VND"
+        },
+        {
+          "name": "VIP 테이블 (4인)",
+          "price": "3,000,000 VND ~"
+        },
+        {
+          "name": "칵테일",
+          "price": "250,000 - 350,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3638,13 +5465,31 @@
       "phone": "+84-236-389-8888",
       "hours": "21:00 - 04:00",
       "mapUrl": "https://maps.app.goo.gl/newphuongdong",
-      "services": ["대형 클럽", "EDM", "최신 사운드", "VIP 룸", "무료 주차"],
+      "services": [
+        "대형 클럽",
+        "EDM",
+        "최신 사운드",
+        "VIP 룸",
+        "무료 주차"
+      ],
       "menuTitle": "가격 정보",
       "menu": [
-        {"name": "입장료", "price": "무료 - 150,000 VND"},
-        {"name": "VIP 테이블 (4인)", "price": "2,000,000 VND ~"},
-        {"name": "맥주 세트 (6캔)", "price": "300,000 VND"},
-        {"name": "양주 세트", "price": "2,500,000 VND ~"}
+        {
+          "name": "입장료",
+          "price": "무료 - 150,000 VND"
+        },
+        {
+          "name": "VIP 테이블 (4인)",
+          "price": "2,000,000 VND ~"
+        },
+        {
+          "name": "맥주 세트 (6캔)",
+          "price": "300,000 VND"
+        },
+        {
+          "name": "양주 세트",
+          "price": "2,500,000 VND ~"
+        }
       ],
       "alerts": [
         {
@@ -3671,13 +5516,30 @@
       "hours": "16:00 - 24:00 (금/토 01:00)",
       "mapUrl": "https://maps.app.goo.gl/7bridges",
       "website": "https://7bridges.vn",
-      "services": ["수제 맥주", "라이브 밴드", "브루어리", "야외 테라스"],
+      "services": [
+        "수제 맥주",
+        "라이브 밴드",
+        "브루어리",
+        "야외 테라스"
+      ],
       "menuTitle": "메뉴 가격",
       "menu": [
-        {"name": "수제 맥주 (파인트)", "price": "80,000 - 120,000 VND"},
-        {"name": "맥주 플라이트 (4종)", "price": "150,000 VND"},
-        {"name": "피자", "price": "200,000 VND"},
-        {"name": "나초 플레이트", "price": "150,000 VND"}
+        {
+          "name": "수제 맥주 (파인트)",
+          "price": "80,000 - 120,000 VND"
+        },
+        {
+          "name": "맥주 플라이트 (4종)",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "피자",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "나초 플레이트",
+          "price": "150,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3710,13 +5572,30 @@
       "phone": "+84-905-800-8010",
       "hours": "17:00 - 01:00",
       "mapUrl": "https://maps.app.goo.gl/ontheradio",
-      "services": ["라이브 밴드", "필리핀 밴드", "비치 근처", "야외석"],
+      "services": [
+        "라이브 밴드",
+        "필리핀 밴드",
+        "비치 근처",
+        "야외석"
+      ],
       "menuTitle": "메뉴 가격",
       "menu": [
-        {"name": "맥주 (타이거)", "price": "40,000 VND"},
-        {"name": "맥주 버킷 (5병)", "price": "180,000 VND"},
-        {"name": "칵테일", "price": "120,000 VND"},
-        {"name": "피자", "price": "180,000 VND"}
+        {
+          "name": "맥주 (타이거)",
+          "price": "40,000 VND"
+        },
+        {
+          "name": "맥주 버킷 (5병)",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "칵테일",
+          "price": "120,000 VND"
+        },
+        {
+          "name": "피자",
+          "price": "180,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3742,13 +5621,32 @@
       "phone": "+84-905-800-8011",
       "hours": "체크인 14:00 / 체크아웃 12:00",
       "mapUrl": "https://maps.app.goo.gl/privatevilla",
-      "services": ["프라이빗 풀", "정원", "풀옵션 주방", "BBQ 시설", "에어컨", "와이파이"],
+      "services": [
+        "프라이빗 풀",
+        "정원",
+        "풀옵션 주방",
+        "BBQ 시설",
+        "에어컨",
+        "와이파이"
+      ],
       "menuTitle": "숙박 요금 (1박)",
       "menu": [
-        {"name": "2베드룸 풀빌라", "price": "4,000,000 VND"},
-        {"name": "3베드룸 풀빌라", "price": "5,500,000 VND"},
-        {"name": "4베드룸 풀빌라", "price": "7,000,000 VND"},
-        {"name": "BBQ 세트 (추가)", "price": "800,000 VND"}
+        {
+          "name": "2베드룸 풀빌라",
+          "price": "4,000,000 VND"
+        },
+        {
+          "name": "3베드룸 풀빌라",
+          "price": "5,500,000 VND"
+        },
+        {
+          "name": "4베드룸 풀빌라",
+          "price": "7,000,000 VND"
+        },
+        {
+          "name": "BBQ 세트 (추가)",
+          "price": "800,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3783,13 +5681,32 @@
       "phone": "+84-905-800-8012",
       "hours": "체크인 14:00 / 체크아웃 12:00",
       "mapUrl": "https://maps.app.goo.gl/partyvilla",
-      "services": ["대형 풀", "파티 가능", "BBQ 시설", "DJ 장비 대여", "케이터링 가능", "최대 20명"],
+      "services": [
+        "대형 풀",
+        "파티 가능",
+        "BBQ 시설",
+        "DJ 장비 대여",
+        "케이터링 가능",
+        "최대 20명"
+      ],
       "menuTitle": "대관 요금 (1박)",
       "menu": [
-        {"name": "평일 (일-목)", "price": "8,000,000 VND"},
-        {"name": "주말 (금-토)", "price": "10,000,000 VND"},
-        {"name": "BBQ 세트 (10인)", "price": "1,500,000 VND"},
-        {"name": "DJ 장비 대여", "price": "500,000 VND"}
+        {
+          "name": "평일 (일-목)",
+          "price": "8,000,000 VND"
+        },
+        {
+          "name": "주말 (금-토)",
+          "price": "10,000,000 VND"
+        },
+        {
+          "name": "BBQ 세트 (10인)",
+          "price": "1,500,000 VND"
+        },
+        {
+          "name": "DJ 장비 대여",
+          "price": "500,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -3813,177 +5730,6 @@
       "longitude": 108.2356
     },
     {
-      "id": "rc1",
-      "name": "다낭 VIP 렌트카",
-      "category": "rentcar",
-      "subcategory": "korean-driver",
-      "rating": 4.9,
-      "reviews": "320개 리뷰",
-      "description": "한국어 가능 기사가 운전하는 프리미엄 렌트카 서비스입니다. 공항 픽업부터 호이안, 바나힐, 후에 등 주요 관광지 투어까지 안전하고 편안하게 이동할 수 있습니다. 차량은 최신 모델로 깨끗하게 관리되며, 기사님의 친절한 서비스가 인상적입니다.",
-      "galleryImages": [
-        "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&h=600&fit=crop",
-        "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=600&h=600&fit=crop",
-        "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=600&fit=crop",
-        "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&h=600&fit=crop"
-      ],
-      "address": "123 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
-      "phone": "+84-905-111-2222",
-      "hours": "24시간 운영",
-      "mapUrl": "https://maps.app.goo.gl/rentcarvip",
-      "services": ["한국어 가능 기사", "공항 픽업", "호텔 픽업", "장거리 투어", "최신 차량", "24시간 운영"],
-      "menuTitle": "렌트카 요금표",
-      "menu": [
-        {"name": "공항 ↔ 시내 (편도)", "price": "350,000 VND"},
-        {"name": "반일 투어 (4시간)", "price": "800,000 VND"},
-        {"name": "1일 투어 (8시간)", "price": "1,400,000 VND"},
-        {"name": "호이안 왕복 (반일)", "price": "700,000 VND"},
-        {"name": "바나힐 왕복 (1일)", "price": "1,200,000 VND"},
-        {"name": "후에 투어 (1일)", "price": "2,500,000 VND"}
-      ],
-      "alerts": [
-        {
-          "id": "alert-rc1-1",
-          "type": "discount",
-          "title": "신짜오 다낭 회원 할인",
-          "message": "회원 쿠폰 제시 시 10% 할인",
-          "details": "신짜오 다낭 회원이 쿠폰을 제시하면 모든 렌트카 서비스 10% 할인을 받으실 수 있습니다.\n\n• 적용 대상: 신짜오 다낭 회원\n• 할인율: 전 서비스 10%\n• 예약 시 쿠폰 코드 제시 필수",
-          "discountRate": "10%",
-          "isActive": true
-        },
-        {
-          "id": "alert-rc1-2",
-          "type": "notice",
-          "title": "사전 예약 필수",
-          "message": "이용 1일 전까지 카카오톡 예약 권장",
-          "isActive": true
-        }
-      ],
-      "kakaoUrl": "https://pf.kakao.com/viprentcar",
-      "latitude": 16.0544,
-      "longitude": 108.2022
-    },
-    {
-      "id": "rc2",
-      "name": "썬라이즈 렌트카",
-      "category": "rentcar",
-      "subcategory": "korean-driver",
-      "rating": 4.8,
-      "reviews": "280개 리뷰",
-      "description": "한국어 능통 기사님이 안전하게 모셔드립니다. 7인승 미니밴부터 16인승 버스까지 다양한 차량을 보유하고 있어 가족 여행, 단체 여행에 적합합니다. 여행 일정 상담도 가능합니다.",
-      "galleryImages": [
-        "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=600&h=600&fit=crop",
-        "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&h=600&fit=crop",
-        "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=600&fit=crop",
-        "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&h=600&fit=crop"
-      ],
-      "address": "45 Trần Phú, Hải Châu, Đà Nẵng",
-      "phone": "+84-905-333-4444",
-      "hours": "06:00 - 22:00",
-      "mapUrl": "https://maps.app.goo.gl/sunriserent",
-      "services": ["한국어 가능", "7인승 미니밴", "16인승 버스", "단체 할인", "일정 상담", "보험 포함"],
-      "menuTitle": "차량별 요금 (8시간 기준)",
-      "menu": [
-        {"name": "4인승 세단", "price": "1,200,000 VND"},
-        {"name": "7인승 미니밴", "price": "1,500,000 VND"},
-        {"name": "16인승 버스", "price": "2,200,000 VND"},
-        {"name": "공항 픽업 (4인승)", "price": "300,000 VND"},
-        {"name": "공항 픽업 (7인승)", "price": "400,000 VND"}
-      ],
-      "alerts": [
-        {
-          "id": "alert-rc2-1",
-          "type": "event",
-          "title": "단체 투어 특가",
-          "message": "10인 이상 단체 15% 할인",
-          "details": "단체 여행 고객을 위한 특별 할인!\n\n• 10인 이상: 15% 할인\n• 20인 이상: 20% 할인\n• 무료 일정 상담 포함\n\n회사 워크샵, 동창회 여행에 추천!",
-          "isActive": true
-        }
-      ],
-      "kakaoUrl": "https://pf.kakao.com/sunriserent",
-      "latitude": 16.0611,
-      "longitude": 108.2189
-    },
-    {
-      "id": "rc3",
-      "name": "로컬 드라이버 렌트카",
-      "category": "rentcar",
-      "subcategory": "vietnamese-driver",
-      "rating": 4.6,
-      "reviews": "450개 리뷰",
-      "description": "경험 많은 베트남 기사가 운전하는 경제적인 렌트카 서비스입니다. 기본적인 영어 소통이 가능하며, 가격 대비 훌륭한 서비스를 제공합니다. 로컬 맛집과 숨은 명소까지 안내받을 수 있는 장점이 있습니다.",
-      "galleryImages": [
-        "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=600&fit=crop",
-        "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&h=600&fit=crop",
-        "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=600&h=600&fit=crop"
-      ],
-      "address": "78 Lê Duẩn, Hải Châu, Đà Nẵng",
-      "phone": "+84-236-789-0123",
-      "hours": "05:00 - 23:00",
-      "mapUrl": "https://maps.app.goo.gl/localdriver",
-      "services": ["영어 가능", "저렴한 가격", "로컬 추천", "유연한 일정", "안전 운전"],
-      "menuTitle": "렌트카 요금표",
-      "menu": [
-        {"name": "공항 픽업 (4인승)", "price": "200,000 VND"},
-        {"name": "반일 투어 (4시간)", "price": "500,000 VND"},
-        {"name": "1일 투어 (8시간)", "price": "900,000 VND"},
-        {"name": "호이안 왕복", "price": "500,000 VND"},
-        {"name": "바나힐 왕복", "price": "800,000 VND"}
-      ],
-      "alerts": [
-        {
-          "id": "alert-rc3-1",
-          "type": "notice",
-          "title": "영어 소통 가능",
-          "message": "기사님께서 기본 영어로 소통 가능합니다",
-          "isActive": true
-        }
-      ],
-      "kakaoUrl": "https://pf.kakao.com/localdriver",
-      "latitude": 16.0678,
-      "longitude": 108.2234
-    },
-    {
-      "id": "rc4",
-      "name": "빈트립 렌트카",
-      "category": "rentcar",
-      "subcategory": "vietnamese-driver",
-      "rating": 4.5,
-      "reviews": "380개 리뷰",
-      "description": "베트남 현지 대형 렌트카 업체로 다양한 차량과 합리적인 가격이 장점입니다. 번역 앱을 활용한 소통으로 언어 장벽을 최소화하며, 정시 운행과 안전 운전으로 신뢰를 받고 있습니다.",
-      "galleryImages": [
-        "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&h=600&fit=crop",
-        "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=600&fit=crop",
-        "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&h=600&fit=crop"
-      ],
-      "address": "156 Hoàng Diệu, Hải Châu, Đà Nẵng",
-      "phone": "+84-236-456-7890",
-      "hours": "06:00 - 22:00",
-      "mapUrl": "https://maps.app.goo.gl/vintrip",
-      "services": ["번역앱 소통", "다양한 차량", "정시 운행", "안전 운전", "저렴한 가격"],
-      "menuTitle": "차량 요금표 (1일 8시간)",
-      "menu": [
-        {"name": "4인승 세단", "price": "800,000 VND"},
-        {"name": "7인승 SUV", "price": "1,000,000 VND"},
-        {"name": "7인승 미니밴", "price": "1,100,000 VND"},
-        {"name": "16인승 버스", "price": "1,800,000 VND"},
-        {"name": "공항 픽업 (4인승)", "price": "180,000 VND"}
-      ],
-      "alerts": [
-        {
-          "id": "alert-rc4-1",
-          "type": "discount",
-          "title": "온라인 예약 할인",
-          "message": "웹사이트 예약 시 5% 할인",
-          "details": "빈트립 웹사이트에서 직접 예약하시면 5% 할인 혜택을 드립니다.\n\n• 적용 조건: 웹사이트 사전 예약\n• 할인율: 5%\n• 결제: 현장 결제 가능",
-          "discountRate": "5%",
-          "isActive": true
-        }
-      ],
-      "website": "https://vintrip.vn",
-      "latitude": 16.0534,
-      "longitude": 108.2156
-    },
-    {
       "id": "57",
       "name": "JP Motors 렌탈샵",
       "category": "motorbike",
@@ -3996,15 +5742,40 @@
       "hours": "매일 07:00 - 22:00",
       "mapUrl": "https://maps.app.goo.gl/bFPsiv9Nd5DVz7AL8",
       "website": "https://jpmotors.vn",
-      "services": ["한국인 운영", "24시간 긴급출동", "무료 헬멧/우비", "호텔 배달", "공항 픽업", "장기렌탈 할인"],
+      "services": [
+        "한국인 운영",
+        "24시간 긴급출동",
+        "무료 헬멧/우비",
+        "호텔 배달",
+        "공항 픽업",
+        "장기렌탈 할인"
+      ],
       "menuTitle": "렌탈 요금표",
       "menu": [
-        {"name": "스쿠터 (반일/4시간)", "price": "150,000 VND"},
-        {"name": "스쿠터 (1일)", "price": "200,000 VND"},
-        {"name": "오토바이 125cc (1일)", "price": "250,000 VND"},
-        {"name": "오토바이 150cc (1일)", "price": "300,000 VND"},
-        {"name": "장기 렌탈 (1주)", "price": "1,200,000 VND"},
-        {"name": "장기 렌탈 (1개월)", "price": "4,000,000 VND"}
+        {
+          "name": "스쿠터 (반일/4시간)",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "스쿠터 (1일)",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "오토바이 125cc (1일)",
+          "price": "250,000 VND"
+        },
+        {
+          "name": "오토바이 150cc (1일)",
+          "price": "300,000 VND"
+        },
+        {
+          "name": "장기 렌탈 (1주)",
+          "price": "1,200,000 VND"
+        },
+        {
+          "name": "장기 렌탈 (1개월)",
+          "price": "4,000,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4042,14 +5813,34 @@
       "hours": "오전 8:00 - 오후 8:00",
       "kakaoUrl": "https://pf.kakao.com/_example",
       "website": "https://kapt-danang.com",
-      "services": ["한국어 상담", "아파트 중개", "장기렌탈 할인", "공항 픽업"],
+      "services": [
+        "한국어 상담",
+        "아파트 중개",
+        "장기렌탈 할인",
+        "공항 픽업"
+      ],
       "menuTitle": "오토바이 월렌탈 & 서비스",
       "menu": [
-        { "name": "Honda Vision 110cc", "price": "1,400,000 VND/월" },
-        { "name": "Honda Air Blade 125cc", "price": "1,700,000 VND/월" },
-        { "name": "Yamaha Exciter 155cc", "price": "2,000,000 VND/월" },
-        { "name": "Honda SH 125cc", "price": "2,800,000 VND/월" },
-        { "name": "아파트 중개 서비스", "price": "별도 문의" }
+        {
+          "name": "Honda Vision 110cc",
+          "price": "1,400,000 VND/월"
+        },
+        {
+          "name": "Honda Air Blade 125cc",
+          "price": "1,700,000 VND/월"
+        },
+        {
+          "name": "Yamaha Exciter 155cc",
+          "price": "2,000,000 VND/월"
+        },
+        {
+          "name": "Honda SH 125cc",
+          "price": "2,800,000 VND/월"
+        },
+        {
+          "name": "아파트 중개 서비스",
+          "price": "별도 문의"
+        }
       ],
       "alerts": [
         {
@@ -4094,14 +5885,35 @@
       "phone": "+84-935-456-7890",
       "hours": "06:00 - 21:00",
       "mapUrl": "https://maps.app.goo.gl/localmotor",
-      "services": ["저렴한 가격", "다양한 차종", "현장 수리", "영어 가능", "현금 결제"],
+      "services": [
+        "저렴한 가격",
+        "다양한 차종",
+        "현장 수리",
+        "영어 가능",
+        "현금 결제"
+      ],
       "menuTitle": "렌탈 요금표",
       "menu": [
-        {"name": "혼다 웨이브 (1일)", "price": "120,000 VND"},
-        {"name": "혼다 비전 (1일)", "price": "150,000 VND"},
-        {"name": "혼다 에어블레이드 (1일)", "price": "180,000 VND"},
-        {"name": "야마하 엑시터 (1일)", "price": "220,000 VND"},
-        {"name": "장기 렌탈 (1개월)", "price": "3,000,000 VND"}
+        {
+          "name": "혼다 웨이브 (1일)",
+          "price": "120,000 VND"
+        },
+        {
+          "name": "혼다 비전 (1일)",
+          "price": "150,000 VND"
+        },
+        {
+          "name": "혼다 에어블레이드 (1일)",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "야마하 엑시터 (1일)",
+          "price": "220,000 VND"
+        },
+        {
+          "name": "장기 렌탈 (1개월)",
+          "price": "3,000,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4134,11 +5946,24 @@
       "address": "An Thượng 4, Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-111-2222",
       "hours": "10:00 - 21:00",
-      "services": ["한국인 운영", "배달 가능", "테이크아웃"],
+      "services": [
+        "한국인 운영",
+        "배달 가능",
+        "테이크아웃"
+      ],
       "menuItems": [
-        {"name": "떡볶이", "price": "70,000 VND"},
-        {"name": "김밥", "price": "55,000 VND"},
-        {"name": "라볶이", "price": "85,000 VND"}
+        {
+          "name": "떡볶이",
+          "price": "70,000 VND"
+        },
+        {
+          "name": "김밥",
+          "price": "55,000 VND"
+        },
+        {
+          "name": "라볶이",
+          "price": "85,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4162,11 +5987,25 @@
       "address": "Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-222-3333",
       "hours": "11:00 - 21:30",
-      "services": ["한정식", "단체석", "예약 가능", "주차 가능"],
+      "services": [
+        "한정식",
+        "단체석",
+        "예약 가능",
+        "주차 가능"
+      ],
       "menuItems": [
-        {"name": "생선구이 정식", "price": "180,000 VND"},
-        {"name": "떡갈비 정식", "price": "160,000 VND"},
-        {"name": "알탕", "price": "120,000 VND"}
+        {
+          "name": "생선구이 정식",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "떡갈비 정식",
+          "price": "160,000 VND"
+        },
+        {
+          "name": "알탕",
+          "price": "120,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4191,11 +6030,24 @@
       "address": "Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-333-4444",
       "hours": "10:30 - 22:00",
-      "services": ["가정식", "단체석", "샤브샤브"],
+      "services": [
+        "가정식",
+        "단체석",
+        "샤브샤브"
+      ],
       "menuItems": [
-        {"name": "감자탕 (2인)", "price": "280,000 VND"},
-        {"name": "샤브전골 (2인)", "price": "350,000 VND"},
-        {"name": "비빔밥", "price": "90,000 VND"}
+        {
+          "name": "감자탕 (2인)",
+          "price": "280,000 VND"
+        },
+        {
+          "name": "샤브전골 (2인)",
+          "price": "350,000 VND"
+        },
+        {
+          "name": "비빔밥",
+          "price": "90,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4218,11 +6070,24 @@
       "address": "Hải Châu, Đà Nẵng",
       "phone": "+84-905-444-5555",
       "hours": "07:00 - 21:00",
-      "services": ["아침 식사 가능", "진한 국물", "해장 추천"],
+      "services": [
+        "아침 식사 가능",
+        "진한 국물",
+        "해장 추천"
+      ],
       "menuItems": [
-        {"name": "추어탕", "price": "100,000 VND"},
-        {"name": "나주곰탕", "price": "110,000 VND"},
-        {"name": "수육", "price": "150,000 VND"}
+        {
+          "name": "추어탕",
+          "price": "100,000 VND"
+        },
+        {
+          "name": "나주곰탕",
+          "price": "110,000 VND"
+        },
+        {
+          "name": "수육",
+          "price": "150,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4245,11 +6110,24 @@
       "address": "Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-555-6666",
       "hours": "11:00 - 22:00",
-      "services": ["삼계탕 전문", "보양식", "단체석"],
+      "services": [
+        "삼계탕 전문",
+        "보양식",
+        "단체석"
+      ],
       "menuItems": [
-        {"name": "삼계탕", "price": "180,000 VND"},
-        {"name": "닭볶음탕 (2인)", "price": "320,000 VND"},
-        {"name": "갈비탕", "price": "140,000 VND"}
+        {
+          "name": "삼계탕",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "닭볶음탕 (2인)",
+          "price": "320,000 VND"
+        },
+        {
+          "name": "갈비탕",
+          "price": "140,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4274,11 +6152,25 @@
       "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-666-7777",
       "hours": "11:30 - 23:00",
-      "services": ["프리미엄 고기", "숯불구이", "냉면", "주차 가능"],
+      "services": [
+        "프리미엄 고기",
+        "숯불구이",
+        "냉면",
+        "주차 가능"
+      ],
       "menuItems": [
-        {"name": "소갈비 (200g)", "price": "280,000 VND"},
-        {"name": "된장찌개", "price": "80,000 VND"},
-        {"name": "물냉면", "price": "90,000 VND"}
+        {
+          "name": "소갈비 (200g)",
+          "price": "280,000 VND"
+        },
+        {
+          "name": "된장찌개",
+          "price": "80,000 VND"
+        },
+        {
+          "name": "물냉면",
+          "price": "90,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4302,11 +6194,24 @@
       "address": "An Thượng 4, Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-234-5678",
       "hours": "10:00 - 21:00",
-      "services": ["분식 전문", "테이크아웃", "배달 가능"],
+      "services": [
+        "분식 전문",
+        "테이크아웃",
+        "배달 가능"
+      ],
       "menuItems": [
-        {"name": "떡볶이", "price": "65,000 VND"},
-        {"name": "순대", "price": "55,000 VND"},
-        {"name": "김밥", "price": "50,000 VND"}
+        {
+          "name": "떡볶이",
+          "price": "65,000 VND"
+        },
+        {
+          "name": "순대",
+          "price": "55,000 VND"
+        },
+        {
+          "name": "김밥",
+          "price": "50,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4330,11 +6235,24 @@
       "address": "Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-777-8888",
       "hours": "08:00 - 20:00",
-      "services": ["김밥 전문", "아침 영업", "테이크아웃"],
+      "services": [
+        "김밥 전문",
+        "아침 영업",
+        "테이크아웃"
+      ],
       "menuItems": [
-        {"name": "참치김밥", "price": "55,000 VND"},
-        {"name": "소고기김밥", "price": "60,000 VND"},
-        {"name": "야채김밥", "price": "45,000 VND"}
+        {
+          "name": "참치김밥",
+          "price": "55,000 VND"
+        },
+        {
+          "name": "소고기김밥",
+          "price": "60,000 VND"
+        },
+        {
+          "name": "야채김밥",
+          "price": "45,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4357,11 +6275,25 @@
       "address": "Võ Nguyên Giáp, Sơn Trà, Đà Nẵng",
       "phone": "+84-236-396-8888",
       "hours": "11:00 - 14:00, 18:00 - 21:30",
-      "services": ["뷔페", "단체석", "어린이 메뉴", "주차 가능"],
+      "services": [
+        "뷔페",
+        "단체석",
+        "어린이 메뉴",
+        "주차 가능"
+      ],
       "menuItems": [
-        {"name": "런치 뷔페", "price": "399,000 VND"},
-        {"name": "디너 뷔페", "price": "499,000 VND"},
-        {"name": "어린이", "price": "199,000 VND"}
+        {
+          "name": "런치 뷔페",
+          "price": "399,000 VND"
+        },
+        {
+          "name": "디너 뷔페",
+          "price": "499,000 VND"
+        },
+        {
+          "name": "어린이",
+          "price": "199,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4385,11 +6317,24 @@
       "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-888-9999",
       "hours": "16:00 - 24:00",
-      "services": ["족발 전문", "야식 추천", "배달 가능"],
+      "services": [
+        "족발 전문",
+        "야식 추천",
+        "배달 가능"
+      ],
       "menuItems": [
-        {"name": "족발 (소)", "price": "280,000 VND"},
-        {"name": "보쌈 (소)", "price": "260,000 VND"},
-        {"name": "뼈해장국", "price": "100,000 VND"}
+        {
+          "name": "족발 (소)",
+          "price": "280,000 VND"
+        },
+        {
+          "name": "보쌈 (소)",
+          "price": "260,000 VND"
+        },
+        {
+          "name": "뼈해장국",
+          "price": "100,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4414,11 +6359,24 @@
       "address": "Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-999-0000",
       "hours": "17:00 - 23:00",
-      "services": ["족발", "막국수", "야식"],
+      "services": [
+        "족발",
+        "막국수",
+        "야식"
+      ],
       "menuItems": [
-        {"name": "족발 (중)", "price": "350,000 VND"},
-        {"name": "막국수", "price": "85,000 VND"},
-        {"name": "보쌈 (중)", "price": "320,000 VND"}
+        {
+          "name": "족발 (중)",
+          "price": "350,000 VND"
+        },
+        {
+          "name": "막국수",
+          "price": "85,000 VND"
+        },
+        {
+          "name": "보쌈 (중)",
+          "price": "320,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4442,11 +6400,24 @@
       "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-247-2424",
       "hours": "24시간 영업",
-      "services": ["24시간", "야외석", "다양한 라면"],
+      "services": [
+        "24시간",
+        "야외석",
+        "다양한 라면"
+      ],
       "menuItems": [
-        {"name": "신라면", "price": "45,000 VND"},
-        {"name": "짜파게티", "price": "50,000 VND"},
-        {"name": "불닭볶음면", "price": "55,000 VND"}
+        {
+          "name": "신라면",
+          "price": "45,000 VND"
+        },
+        {
+          "name": "짜파게티",
+          "price": "50,000 VND"
+        },
+        {
+          "name": "불닭볶음면",
+          "price": "55,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4470,11 +6441,24 @@
       "address": "Hải Châu, Đà Nẵng",
       "phone": "+84-905-111-3333",
       "hours": "10:00 - 21:00",
-      "services": ["가정식 백반", "반찬 무한리필", "도시락"],
+      "services": [
+        "가정식 백반",
+        "반찬 무한리필",
+        "도시락"
+      ],
       "menuItems": [
-        {"name": "된장찌개 백반", "price": "85,000 VND"},
-        {"name": "김치찌개 백반", "price": "90,000 VND"},
-        {"name": "제육볶음 백반", "price": "100,000 VND"}
+        {
+          "name": "된장찌개 백반",
+          "price": "85,000 VND"
+        },
+        {
+          "name": "김치찌개 백반",
+          "price": "90,000 VND"
+        },
+        {
+          "name": "제육볶음 백반",
+          "price": "100,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4497,11 +6481,24 @@
       "address": "Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-222-4444",
       "hours": "11:00 - 21:00",
-      "services": ["수제 돈까스", "우동", "카레"],
+      "services": [
+        "수제 돈까스",
+        "우동",
+        "카레"
+      ],
       "menuItems": [
-        {"name": "등심 돈까스", "price": "120,000 VND"},
-        {"name": "안심 돈까스", "price": "130,000 VND"},
-        {"name": "치즈 돈까스", "price": "140,000 VND"}
+        {
+          "name": "등심 돈까스",
+          "price": "120,000 VND"
+        },
+        {
+          "name": "안심 돈까스",
+          "price": "130,000 VND"
+        },
+        {
+          "name": "치즈 돈까스",
+          "price": "140,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4525,11 +6522,24 @@
       "address": "Hải Châu, Đà Nẵng",
       "phone": "+84-905-333-5555",
       "hours": "06:30 - 21:00",
-      "services": ["해장", "아침 식사", "수육"],
+      "services": [
+        "해장",
+        "아침 식사",
+        "수육"
+      ],
       "menuItems": [
-        {"name": "돼지국밥", "price": "85,000 VND"},
-        {"name": "순대국밥", "price": "90,000 VND"},
-        {"name": "수육 (소)", "price": "150,000 VND"}
+        {
+          "name": "돼지국밥",
+          "price": "85,000 VND"
+        },
+        {
+          "name": "순대국밥",
+          "price": "90,000 VND"
+        },
+        {
+          "name": "수육 (소)",
+          "price": "150,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4552,11 +6562,24 @@
       "address": "Sơn Trà, Đà Nẵng",
       "phone": "+84-905-444-6666",
       "hours": "07:00 - 21:00",
-      "services": ["설렁탕", "곰탕", "해장"],
+      "services": [
+        "설렁탕",
+        "곰탕",
+        "해장"
+      ],
       "menuItems": [
-        {"name": "설렁탕", "price": "100,000 VND"},
-        {"name": "곰탕", "price": "110,000 VND"},
-        {"name": "뼈해장국", "price": "95,000 VND"}
+        {
+          "name": "설렁탕",
+          "price": "100,000 VND"
+        },
+        {
+          "name": "곰탕",
+          "price": "110,000 VND"
+        },
+        {
+          "name": "뼈해장국",
+          "price": "95,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4579,11 +6602,24 @@
       "address": "Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-555-7777",
       "hours": "08:00 - 21:00",
-      "services": ["백반", "순대국", "해장국"],
+      "services": [
+        "백반",
+        "순대국",
+        "해장국"
+      ],
       "menuItems": [
-        {"name": "순대국", "price": "85,000 VND"},
-        {"name": "해장국", "price": "90,000 VND"},
-        {"name": "제육백반", "price": "95,000 VND"}
+        {
+          "name": "순대국",
+          "price": "85,000 VND"
+        },
+        {
+          "name": "해장국",
+          "price": "90,000 VND"
+        },
+        {
+          "name": "제육백반",
+          "price": "95,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4606,11 +6642,25 @@
       "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-666-8888",
       "hours": "11:00 - 23:00",
-      "services": ["삼겹살", "무쇠철판", "냉면", "소주"],
+      "services": [
+        "삼겹살",
+        "무쇠철판",
+        "냉면",
+        "소주"
+      ],
       "menuItems": [
-        {"name": "삼겹살 (200g)", "price": "180,000 VND"},
-        {"name": "목살 (200g)", "price": "170,000 VND"},
-        {"name": "김치찌개", "price": "80,000 VND"}
+        {
+          "name": "삼겹살 (200g)",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "목살 (200g)",
+          "price": "170,000 VND"
+        },
+        {
+          "name": "김치찌개",
+          "price": "80,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4634,11 +6684,24 @@
       "address": "Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-777-9999",
       "hours": "11:00 - 21:00",
-      "services": ["냉면 전문", "육전", "온면"],
+      "services": [
+        "냉면 전문",
+        "육전",
+        "온면"
+      ],
       "menuItems": [
-        {"name": "물냉면", "price": "90,000 VND"},
-        {"name": "비빔냉면", "price": "90,000 VND"},
-        {"name": "육전", "price": "120,000 VND"}
+        {
+          "name": "물냉면",
+          "price": "90,000 VND"
+        },
+        {
+          "name": "비빔냉면",
+          "price": "90,000 VND"
+        },
+        {
+          "name": "육전",
+          "price": "120,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4661,11 +6724,24 @@
       "address": "Hải Châu, Đà Nẵng",
       "phone": "+84-905-888-0000",
       "hours": "11:00 - 21:30",
-      "services": ["한정식", "쌈채소 무한", "단체석"],
+      "services": [
+        "한정식",
+        "쌈채소 무한",
+        "단체석"
+      ],
       "menuItems": [
-        {"name": "삼겹살 정식", "price": "180,000 VND"},
-        {"name": "소불고기 정식", "price": "200,000 VND"},
-        {"name": "한정식 코스", "price": "350,000 VND"}
+        {
+          "name": "삼겹살 정식",
+          "price": "180,000 VND"
+        },
+        {
+          "name": "소불고기 정식",
+          "price": "200,000 VND"
+        },
+        {
+          "name": "한정식 코스",
+          "price": "350,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4689,11 +6765,24 @@
       "address": "Sơn Trà, Đà Nẵng",
       "phone": "+84-905-999-1111",
       "hours": "11:00 - 22:00",
-      "services": ["고급 한정식", "프라이빗룸", "비즈니스 미팅"],
+      "services": [
+        "고급 한정식",
+        "프라이빗룸",
+        "비즈니스 미팅"
+      ],
       "menuItems": [
-        {"name": "런치 한정식", "price": "280,000 VND"},
-        {"name": "디너 한정식", "price": "450,000 VND"},
-        {"name": "스페셜 코스", "price": "650,000 VND"}
+        {
+          "name": "런치 한정식",
+          "price": "280,000 VND"
+        },
+        {
+          "name": "디너 한정식",
+          "price": "450,000 VND"
+        },
+        {
+          "name": "스페셜 코스",
+          "price": "650,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4718,11 +6807,24 @@
       "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-000-2222",
       "hours": "11:00 - 22:00",
-      "services": ["볶음요리", "덮밥", "소주"],
+      "services": [
+        "볶음요리",
+        "덮밥",
+        "소주"
+      ],
       "menuItems": [
-        {"name": "쭈꾸미삼겹살 (2인)", "price": "320,000 VND"},
-        {"name": "오삼불고기 (2인)", "price": "280,000 VND"},
-        {"name": "제육덮밥", "price": "95,000 VND"}
+        {
+          "name": "쭈꾸미삼겹살 (2인)",
+          "price": "320,000 VND"
+        },
+        {
+          "name": "오삼불고기 (2인)",
+          "price": "280,000 VND"
+        },
+        {
+          "name": "제육덮밥",
+          "price": "95,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4745,11 +6847,24 @@
       "address": "Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-111-3333",
       "hours": "11:00 - 22:00",
-      "services": ["닭요리 전문", "참나무 조리", "단체석"],
+      "services": [
+        "닭요리 전문",
+        "참나무 조리",
+        "단체석"
+      ],
       "menuItems": [
-        {"name": "닭볶음탕 (2인)", "price": "300,000 VND"},
-        {"name": "닭한마리 (2인)", "price": "350,000 VND"},
-        {"name": "초계국수", "price": "100,000 VND"}
+        {
+          "name": "닭볶음탕 (2인)",
+          "price": "300,000 VND"
+        },
+        {
+          "name": "닭한마리 (2인)",
+          "price": "350,000 VND"
+        },
+        {
+          "name": "초계국수",
+          "price": "100,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4773,11 +6888,24 @@
       "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-222-4444",
       "hours": "11:00 - 22:00",
-      "services": ["등갈비 전문", "김치찜", "단체석"],
+      "services": [
+        "등갈비 전문",
+        "김치찜",
+        "단체석"
+      ],
       "menuItems": [
-        {"name": "김치등갈비찜 (2인)", "price": "380,000 VND"},
-        {"name": "등갈비구이 (2인)", "price": "350,000 VND"},
-        {"name": "된장찌개", "price": "70,000 VND"}
+        {
+          "name": "김치등갈비찜 (2인)",
+          "price": "380,000 VND"
+        },
+        {
+          "name": "등갈비구이 (2인)",
+          "price": "350,000 VND"
+        },
+        {
+          "name": "된장찌개",
+          "price": "70,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4801,11 +6929,24 @@
       "address": "An Thượng, Ngũ Hành Sơn, Đà Nẵng",
       "phone": "+84-905-333-5555",
       "hours": "17:00 - 24:00",
-      "services": ["삼겹살", "야식", "소주"],
+      "services": [
+        "삼겹살",
+        "야식",
+        "소주"
+      ],
       "menuItems": [
-        {"name": "삼겹살 (200g)", "price": "170,000 VND"},
-        {"name": "항정살 (200g)", "price": "190,000 VND"},
-        {"name": "된장찌개", "price": "70,000 VND"}
+        {
+          "name": "삼겹살 (200g)",
+          "price": "170,000 VND"
+        },
+        {
+          "name": "항정살 (200g)",
+          "price": "190,000 VND"
+        },
+        {
+          "name": "된장찌개",
+          "price": "70,000 VND"
+        }
       ],
       "alerts": [
         {
@@ -4822,5 +6963,17 @@
       "longitude": 108.2478
     }
   ],
-  "koreanRestaurantCategories": ["전체", "한정식/백반", "분식", "삼겹살/고기", "탕/국물", "족발/보쌈", "중식", "횟집", "포차", "돈까스", "기타"]
+  "koreanRestaurantCategories": [
+    "전체",
+    "한정식/백반",
+    "분식",
+    "삼겹살/고기",
+    "탕/국물",
+    "족발/보쌈",
+    "중식",
+    "횟집",
+    "포차",
+    "돈까스",
+    "기타"
+  ]
 }
