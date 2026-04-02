@@ -1183,6 +1183,7 @@ const SAMPLE_IMAGES_VN: Record<string, string> = {
   "vn-language": "/category-images/language.jpg",
   "vn-guide": "/category-images/guide.jpg",
   "vn-visarun": "/visarun-images/visarun-card.jpg",
+  "vn-clinic": "/clinic-images/vn-vinmec-hospital.jpg",
 };
 
 // 카테고리 기반 fallback 이미지 가져오기 헬퍼 함수
