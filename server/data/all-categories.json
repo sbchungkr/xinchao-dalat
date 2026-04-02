@@ -1110,6 +1110,16 @@
     "businessOrigin": "vietnamese"
   },
   {
+    "id": "bar-beachbar",
+    "name": "비치바",
+    "icon": "Waves",
+    "parentId": "bar",
+    "level": 2,
+    "sortOrder": 3,
+    "isActive": true,
+    "businessOrigin": "korean"
+  },
+  {
     "id": "cafe-bingsu",
     "name": "빙수카페",
     "icon": null,
