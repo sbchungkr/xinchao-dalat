@@ -1,7 +1,7 @@
 [
   {
     "id": "massage",
-    "name": "마사지&네일샵",
+    "name": "마사지&네일",
     "icon": "Sparkles",
     "parentId": null,
     "level": 1,
@@ -11,7 +11,7 @@
   },
   {
     "id": "vn-massage",
-    "name": "마사지&네일샵",
+    "name": "마사지&네일",
     "icon": "Sparkles",
     "parentId": null,
     "level": 1,
