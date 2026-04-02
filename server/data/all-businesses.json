@@ -9794,9 +9794,9 @@
     "deliverykUrl": null,
     "address": "86 Phạm Văn Đồng, P. An Hải, Đà Nẵng",
     "mapUrl": "https://maps.app.goo.gl/RfdG9QCsNMxwCq9KA",
-    "gpsLocation": null,
-    "latitude": null,
-    "longitude": null,
+    "gpsLocation": "16.071510002368047, 108.23435271163957",
+    "latitude": 16.07151,
+    "longitude": 108.23435,
     "businessHours": {
       "holiday": "",
       "weekday": "매일 PM 12:00 ~ AM 12:00",
@@ -9812,7 +9812,7 @@
     "order": 108,
     "viewCount": 0,
     "createdAt": "2026-04-01T08:02:56.244Z",
-    "updatedAt": "2026-04-01T08:02:56.244Z"
+    "updatedAt": "2026-04-02T04:24:43.636Z"
   },
   {
     "id": "kor-karaoke-emperor",
@@ -17419,9 +17419,9 @@
     "deliverykUrl": null,
     "address": "Lô 31+32 Phạm Văn Đồng, An Hải Bắc, Sơn Trà, Đà Nẵng",
     "mapUrl": "https://maps.app.goo.gl/YC9fRvXdcNhJ5pRw6",
-    "gpsLocation": null,
-    "latitude": null,
-    "longitude": null,
+    "gpsLocation": "16.070706395103844, 108.23766326664534",
+    "latitude": 16.070707,
+    "longitude": 108.23766,
     "businessHours": {
       "fri": {
         "open": "09:00",
@@ -17468,7 +17468,7 @@
     "order": 262,
     "viewCount": 0,
     "createdAt": "2026-03-31T07:10:04.131Z",
-    "updatedAt": "2026-03-31T07:10:04.131Z"
+    "updatedAt": "2026-04-02T04:24:43.672Z"
   },
   {
     "id": "ebe3953f-60a4-47fb-b64f-e6d51bb91662",
@@ -17494,9 +17494,9 @@
     "deliverykUrl": null,
     "address": "160 Đỗ Bá, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng 550000",
     "mapUrl": "https://maps.app.goo.gl/kT9Cjf9MKAXFYFMv6",
-    "gpsLocation": null,
-    "latitude": null,
-    "longitude": null,
+    "gpsLocation": "16.051815593148152, 108.24276468462881",
+    "latitude": 16.051815,
+    "longitude": 108.24277,
     "businessHours": {
       "fri": {
         "open": "00:00",
@@ -17543,7 +17543,7 @@
     "order": 263,
     "viewCount": 0,
     "createdAt": "2026-03-31T07:30:56.308Z",
-    "updatedAt": "2026-04-02T04:12:54.039Z"
+    "updatedAt": "2026-04-02T04:24:43.683Z"
   },
   {
     "id": "6a9283aa-d4fe-48d5-9b65-56084f18b4f3",
