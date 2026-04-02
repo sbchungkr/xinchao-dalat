@@ -770,6 +770,16 @@
     "businessOrigin": "vietnamese"
   },
   {
+    "id": "vn-clinic-prescription",
+    "name": "조제약국",
+    "icon": null,
+    "parentId": "vn-clinic",
+    "level": 2,
+    "sortOrder": 2,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
     "id": "vn-exchange-dragon-bridge",
     "name": "용다리 인근",
     "icon": null,
@@ -935,6 +945,16 @@
     "icon": "Coffee",
     "parentId": null,
     "level": 1,
+    "sortOrder": 3,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-clinic-shopping",
+    "name": "약쇼핑",
+    "icon": null,
+    "parentId": "vn-clinic",
+    "level": 2,
     "sortOrder": 3,
     "isActive": true,
     "businessOrigin": "vietnamese"
@@ -1791,7 +1811,7 @@
   },
   {
     "id": "vn-clinic",
-    "name": "병원",
+    "name": "병원/약국",
     "icon": "Stethoscope",
     "parentId": null,
     "level": 1,
