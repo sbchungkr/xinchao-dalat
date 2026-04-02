@@ -1170,7 +1170,7 @@ const SAMPLE_IMAGES_VN: Record<string, string> = {
   "vn-realestate": "/category-images/realestate.jpeg",
   "vn-hotel": "/category-images/hotel.jpg",
   "vn-golf": "/category-images/golf.webp",
-  "vn-souvenir": "/category-images/souvenir.jpg",
+  "vn-souvenir": "/category-images/crocs.jpg",
   "vn-imitation": "/category-images/luxury.jpg",
   "vn-bar": "/category-images/bar.jpg",
   "vn-talkingbar": "/category-images/talkingbar.jpg",
