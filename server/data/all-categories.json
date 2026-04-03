@@ -1831,7 +1831,7 @@
   },
   {
     "id": "vn-electronics-appliance",
-    "name": "가전/대형전자마트",
+    "name": "전자제품 대형마트",
     "icon": null,
     "parentId": "vn-electronics",
     "level": 2,
@@ -1876,6 +1876,16 @@
     "parentId": "vn-electronics",
     "level": 2,
     "sortOrder": 5,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-electronics-samsung",
+    "name": "삼성 AS센터",
+    "icon": null,
+    "parentId": "vn-electronics",
+    "level": 2,
+    "sortOrder": 6,
     "isActive": true,
     "businessOrigin": "vietnamese"
   }
