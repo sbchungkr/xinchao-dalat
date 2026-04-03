@@ -21966,11 +21966,11 @@
     "isActive": true
   },
   {
-    "id": "vn-sports-pinpon",
+    "id": "sports-pinpon",
     "name": "핀퐁 스포츠 (PINPON SPORT)",
-    "categoryId": "vn-sports",
+    "categoryId": "sports",
     "subcategoryId": "badminton",
-    "businessOrigin": "vietnamese",
+    "businessOrigin": "korean",
     "address": "Đường Số 6, An Hải, Sơn Trà, Đà Nẵng",
     "phone": "0905 09 09 09",
     "main_image": "/sports-images/pinpon-sport.jpg",
@@ -21983,7 +21983,8 @@
       "holiday": "",
       "breakTime": ""
     },
-    "isActive": true
+    "isActive": true,
+    "description": "다낭 한인 커뮤니티의 배드민턴 복합 스포츠 시설. 24시간 운영으로 이른 새벽 배드민턴 동호회 '다콕'의 아침 훈련장(07:00~09:00)으로 유명하며, 수준별 그룹 레슨과 개인 연습도 가능합니다. 코트 예약은 카카오톡 오픈채팅 '다낭배드민턴'에서 사전 확인 후 방문하세요."
   },
   {
     "id": "vn-sports-aurora",
@@ -22762,5 +22763,26 @@
     "isActive": true,
     "userId": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
     "imageUrl": "/sports-images/sup-danang.jpg"
+  },
+  {
+    "id": "sports-phansurf",
+    "name": "다낭 판서프 (Đà Nẵng PhanSurf)",
+    "categoryId": "sports",
+    "subcategoryId": "surfing",
+    "businessOrigin": "korean",
+    "description": "다낭 미케 해변 인근 한인 운영 서핑 전문샵. 초보자부터 중급자까지 체계적인 서핑 레슨을 한국어로 제공하며, 오글로(OLAIAN) 브랜드 롱보드·숏보드를 포함한 다양한 서프보드를 대여할 수 있습니다. 실내는 라탄 가구와 열대식물로 꾸며진 아늑한 로비에서 레슨 대기 및 휴식이 가능하며, 스노클링·수중카메라 장비도 구비되어 있습니다. 이른 아침 잔잔한 파도와 오후 일몰 서핑 모두 즐길 수 있어 다낭을 찾는 한인 여행객들에게 특히 인기 있는 스팟입니다.",
+    "address": "10 Hoàng Sa, Mân Thái, Sơn Trà, Đà Nẵng",
+    "phone": "",
+    "map_url": "https://maps.app.goo.gl/WaVNAEQPNrXEK8dR6",
+    "latitude": 16.090057273006856,
+    "longitude": 108.24978866664561,
+    "main_image": "/sports-images/danang-phansurf.jpg",
+    "business_hours": {
+      "weekday": "09:00 - 17:00",
+      "weekend": "09:00 - 17:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
   }
 ]

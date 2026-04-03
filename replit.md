@@ -279,9 +279,16 @@ React Query 기반 훅으로 모든 일정표 관련 기능 제공:
 - 스마트폰에서 "홈 화면에 추가" → 네이티브 앱처럼 standalone 모드로 실행
 - **절대 수정하거나 재구현하지 말 것**
 
+## Korean sports (취미/스포츠) 카테고리 — sortOrder:22
+- id: `sports`, businessOrigin: `korean`, 부모: null
+- 하위: `sports-badminton`(배드민턴), `sports-surfing`(서핑샵)
+- 업소: `sports-pinpon`(PINPON SPORT, 배드민턴), `sports-phansurf`(다낭 판서프, 서핑샵)
+- 이미지: `/sports-images/pinpon-sport.jpg`, `/sports-images/danang-phansurf.jpg`
+- **PINPON Sport는 vn-sports에서 한인 sports로 이동됨** (구 id `vn-sports-pinpon` 삭제 완료)
+
 ## vn-sports (취미/스포츠) 카테고리 — sortOrder:24
 현재 등록된 하위 카테고리 및 업소 현황:
-- **배드민턴(badminton)**: 3개 (PINPON SPORT, Aurora Sport, BetaEra)
+- **배드민턴(badminton)**: 2개 (Aurora Sport, BetaEra) — PINPON은 한인 sports로 이동됨
 - **피클볼(pickleball)**: 3개 (Union, Pikaball, Picklehead)
 - **당구장(billiards)**: 5개
 - **헬스클럽(gym)**: 6개

@@ -1160,6 +1160,7 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "exchange": "/category-images/exchange.webp",
   "club": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
   "clinic": "/category-images/clinic.jpg",
+  "sports": "/sports-images/danang-phansurf.jpg",
 };
 
 const FLAG_KOREAN = "https://flagcdn.com/w40/kr.png";

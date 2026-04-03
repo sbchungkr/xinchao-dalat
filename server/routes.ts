@@ -559,17 +559,17 @@ async function seedVietnameseBusinessesIfEmpty() {
               subcategoryId: biz.subcategoryId || null,
               description: biz.description || '',
               businessOrigin: biz.businessOrigin || 'vietnamese',
-              mainImage: biz.imageUrl || null,
+              mainImage: biz.main_image || biz.imageUrl || null,
               galleryImages: [],
               services: [],
               menuItems: [],
               menuTitle: '메뉴',
               phone: biz.phone || null,
               address: biz.address || null,
-              googleMapUrl: biz.googleMapUrl || null,
+              googleMapUrl: biz.map_url || biz.googleMapUrl || null,
               latitude: biz.latitude ? String(biz.latitude) : null,
               longitude: biz.longitude ? String(biz.longitude) : null,
-              businessHours: biz.businessHours || null,
+              businessHours: biz.business_hours || biz.businessHours || null,
               status: 'approved' as const,
               isActive: true,
             });
@@ -578,6 +578,54 @@ async function seedVietnameseBusinessesIfEmpty() {
           }
         }
         console.log(`[seed] vn-sports seeding done`);
+      }
+
+      // Seed Korean sports businesses (categoryId: 'sports')
+      const korSportsResult = await db.select({ count: sql<number>`count(*)` }).from(businessRegistrations)
+        .where(eq(businessRegistrations.categoryId, 'sports'));
+      const korSportsCount = Number(korSportsResult[0]?.count || 0);
+      const korSportsBiz = allBiz.filter((b: any) => b.categoryId === 'sports');
+      
+      if (korSportsCount < korSportsBiz.length) {
+        console.log(`[seed] korean sports: DB(${korSportsCount}) < JSON(${korSportsBiz.length}), seeding missing...`);
+        const existingKor = await db.select({ id: businessRegistrations.id }).from(businessRegistrations)
+          .where(eq(businessRegistrations.categoryId, 'sports'));
+        const existingKorIds = new Set(existingKor.map((r: any) => r.id));
+        
+        const adminUsersKor = await db.select().from(users).where(eq(users.role, 'admin')).limit(1);
+        const seedUserIdKor = adminUsersKor[0]?.id || '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3';
+        
+        for (const biz of korSportsBiz) {
+          if (existingKorIds.has(biz.id)) continue;
+          try {
+            await db.insert(businessRegistrations).values({
+              id: String(biz.id),
+              userId: seedUserIdKor,
+              name: biz.name,
+              categoryId: biz.categoryId,
+              subcategoryId: biz.subcategoryId || null,
+              description: biz.description || '',
+              businessOrigin: 'korean',
+              mainImage: biz.main_image || null,
+              galleryImages: [],
+              services: [],
+              menuItems: [],
+              menuTitle: '메뉴',
+              phone: biz.phone || null,
+              address: biz.address || null,
+              googleMapUrl: biz.map_url || null,
+              latitude: biz.latitude ? String(biz.latitude) : null,
+              longitude: biz.longitude ? String(biz.longitude) : null,
+              businessHours: biz.business_hours || null,
+              status: 'approved' as const,
+              isActive: true,
+            });
+            console.log(`[seed] Inserted korean sports: ${biz.name}`);
+          } catch (insertErr: any) {
+            console.error(`[seed] Failed to insert ${biz.name}:`, insertErr.message);
+          }
+        }
+        console.log(`[seed] korean sports seeding done`);
       }
     }
   } catch (e) {

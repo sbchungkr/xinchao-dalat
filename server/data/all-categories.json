@@ -2018,5 +2018,35 @@
     "sortOrder": 12,
     "isActive": true,
     "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "sports",
+    "name": "취미/스포츠",
+    "icon": "Dumbbell",
+    "parentId": null,
+    "level": 1,
+    "sortOrder": 22,
+    "isActive": true,
+    "businessOrigin": "korean"
+  },
+  {
+    "id": "sports-badminton",
+    "name": "배드민턴",
+    "icon": "🏸",
+    "parentId": "sports",
+    "level": 2,
+    "sortOrder": 1,
+    "isActive": true,
+    "businessOrigin": "korean"
+  },
+  {
+    "id": "sports-surfing",
+    "name": "서핑샵",
+    "icon": "🏄",
+    "parentId": "sports",
+    "level": 2,
+    "sortOrder": 2,
+    "isActive": true,
+    "businessOrigin": "korean"
   }
 ]
