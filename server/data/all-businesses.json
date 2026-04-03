@@ -21628,5 +21628,341 @@
     "viewCount": 0,
     "createdAt": "2026-04-02T03:46:46.601Z",
     "updatedAt": "2026-04-02T04:12:53.890Z"
+  },
+  {
+    "id": "vn-electronics-dienmayxanh",
+    "name": "디엔마이싼 (Điện Máy XANH)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "appliance",
+    "businessOrigin": "vietnamese",
+    "address": "Lô A8 Võ Văn Kiệt, An Hải, Đà Nẵng",
+    "phone": "1800 1540",
+    "description": "베트남 최대 가전/전자제품 전국 체인 매장. 삼성·LG·Sony·Panasonic 등 주요 브랜드 TV, 냉장고, 세탁기, 에어컨, 스마트폰을 한 곳에서 구입 가능. 정품 보증, 할부 구매 가능하며 가격이 투명하게 표시됨. 영어·구글 번역으로 소통 가능하고 한국 관광객도 편리하게 이용할 수 있는 대형 마트 형태의 전자상가.",
+    "main_image": "/electronics-images/dienmayxanh.jpg",
+    "map_url": "https://maps.app.goo.gl/FNbBXPi8zsaUfFnQ8",
+    "latitude": 16.06220151054721,
+    "longitude": 108.23467347262245,
+    "business_hours": {
+      "weekday": "07:30~22:00",
+      "weekend": "07:30~22:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-fptshop",
+    "name": "FPT샵 (FPT Shop)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "appliance",
+    "businessOrigin": "vietnamese",
+    "address": "7-9 Nguyễn Văn Thoại, Bắc Mỹ Phú, An Hải, Đà Nẵng",
+    "phone": "1800 6601",
+    "description": "베트남 최대 IT 그룹 FPT가 운영하는 공식 전자제품 체인. 스마트폰(iPhone·Samsung·Oppo·Xiaomi), 노트북(Dell·HP·Asus·Lenovo), 태블릿, 액세서리, 가전제품 등을 정품으로 판매. 할부·카드 결제 지원, 24개월 보증. 응우옌반토아이 거리 한인 밀집 지역 인근에 위치해 접근성 우수.",
+    "main_image": "/electronics-images/fpt-shop.jpg",
+    "map_url": "https://maps.app.goo.gl/svUHw6ne55xDwHio6",
+    "latitude": 16.05543698853843,
+    "longitude": 108.23701505652353,
+    "business_hours": {
+      "weekday": "08:00~22:00",
+      "weekend": "08:00~22:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-thegioidong",
+    "name": "테져이이동 (Thế Giới Di Động)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "appliance",
+    "businessOrigin": "vietnamese",
+    "address": "23 Nguyễn Văn Thoại, An Hải, Đà Nẵng",
+    "phone": "1800 1060",
+    "description": "\"이동통신 세계\"라는 뜻의 베트남 No.1 스마트폰 전국 체인. iPhone·Samsung·Oppo·Vivo·Xiaomi 등 모든 브랜드를 최신 모델부터 보급형까지 취급. 중고폰 매입·교환 서비스, 24개월 무이자 할부, 부품 교체까지 원스톱 처리. 응우옌반토아이 거리 한인타운 바로 인근에 위치.",
+    "main_image": "/electronics-images/thegioidong.jpg",
+    "map_url": "https://maps.app.goo.gl/nn9eAHx9tfVtMkp86",
+    "latitude": 16.053892592402434,
+    "longitude": 108.23722889999662,
+    "business_hours": {
+      "weekday": "08:00~22:00",
+      "weekend": "08:00~22:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-hoangha",
+    "name": "황하 모바일 (Hoàng Hà Mobile)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "phone",
+    "businessOrigin": "vietnamese",
+    "address": "153-155 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+    "phone": "0236 3822 222",
+    "description": "다낭 시내 중심부에 위치한 스마트폰 전문 판매점. iPhone 신형부터 중고 리퍼폰까지 다양한 가격대로 구매 가능. Samsung·Oppo·Realme·Xiaomi 등 안드로이드 기기 폭넓게 보유. SIM 개통, 유심칩 판매도 함께 진행하며, 한국 출시 모델의 베트남 판 비교 구매를 원하는 여행객에게 추천.",
+    "main_image": "/electronics-images/hoangha-mobile.jpg",
+    "map_url": "https://maps.app.goo.gl/F56ADtWr5SMoSq5W8",
+    "latitude": 16.06045598857811,
+    "longitude": 108.21521036441463,
+    "business_hours": {
+      "weekday": "08:00~21:00",
+      "weekend": "08:00~21:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-mobilecity",
+    "name": "모바일시티 (MobileCity)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "phone",
+    "businessOrigin": "vietnamese",
+    "address": "97 Hàm Nghi, Thạc Gián, Thanh Khê, Đà Nẵng",
+    "phone": "091 249 2222",
+    "description": "핵심 번화가 함응이(Hàm Nghi) 거리에 위치한 스마트폰 전문점. 신품·중고·리퍼폰을 합리적 가격에 판매하며 다양한 브랜드 스마트폰을 직접 체험해보고 구매 가능. SIM 개통 및 유심 판매, 스마트폰 액세서리(케이스·필름·충전기) 구비. 위치가 좋아 쇼핑 중 들러 비교하기 좋은 매장.",
+    "main_image": "/electronics-images/mobile-city.jpg",
+    "map_url": "https://maps.app.goo.gl/4TMjwqbsJnMVEusq6",
+    "latitude": 16.0637865341085,
+    "longitude": 108.21097576137669,
+    "business_hours": {
+      "weekday": "08:00~22:00",
+      "weekend": "08:00~22:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-cuong",
+    "name": "끄엉 컴퓨터 (Cường Computer)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "repair",
+    "businessOrigin": "vietnamese",
+    "address": "55/1 Ngũ Hành Sơn, Ngũ Hành Sơn, Đà Nẵng",
+    "phone": "0964 891 870",
+    "description": "오행산(Ngũ Hành Sơn) 인근에 위치한 컴퓨터·노트북 전문 수리점. MacBook, Windows 노트북, 데스크탑 PC의 하드웨어 수리·업그레이드, 바이러스 제거, SSD 교체, RAM 증설 전문. 카메라 CCTV 설치·수리도 가능. 한국인 숙소 밀집 지역과 가까워 노트북 고장 시 찾기 좋은 기술형 수리점.",
+    "main_image": "/electronics-images/cuong-computer.jpg",
+    "map_url": "https://maps.app.goo.gl/owMgBiHurs8dQTK77",
+    "latitude": 16.05233737707767,
+    "longitude": 108.23875870215566,
+    "business_hours": {
+      "weekday": "08:00~22:30",
+      "weekend": "08:00~22:30",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-techcare",
+    "name": "테크 케어 (TechCare)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "repair",
+    "businessOrigin": "vietnamese",
+    "address": "133-135 Hàm Nghi, Thạc Gián, Thanh Khê, Đà Nẵng",
+    "phone": "0236 36 3333",
+    "description": "다낭 함응이 거리 대형 스마트폰·노트북 종합 수리 센터. iPhone·Samsung 액정 교체, 배터리 교체, 침수 수리를 현장에서 즉시 처리. MacBook 전문 수리팀 별도 운영. 정품 배터리·부품 사용, 설치 및 무선 청소 무료. 수리 과정을 고객이 직접 볼 수 있는 투명한 서비스. 영업 중 수리 상태 실시간 확인 가능.",
+    "main_image": "/electronics-images/techcare.jpg",
+    "map_url": "https://maps.app.goo.gl/bE6nxkRmsitQRvvt7",
+    "latitude": 16.057883191919064,
+    "longitude": 108.23930623742655,
+    "business_hours": {
+      "weekday": "07:30~21:00",
+      "weekend": "07:30~21:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-kimanh",
+    "name": "낌안 모바일 (Kim Anh Mobile)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "repair",
+    "businessOrigin": "vietnamese",
+    "address": "95 Hàm Nghi, Thanh Khê, Đà Nẵng",
+    "phone": "0888 127 128",
+    "description": "함응이(Hàm Nghi) 거리에 위치한 스마트폰 수리·중고폰 전문점. 액정 파손 즉시 수리(화면 교체), 배터리 교체, 유리 필름 부착을 저렴하고 빠르게 처리. 중고 스마트폰 매입·판매도 운영. 수리비가 합리적이고 당일 처리가 가능해 여행 중 갑자기 스마트폰이 파손된 관광객에게 특히 유용.",
+    "main_image": "/electronics-images/kimanh-mobile.jpg",
+    "map_url": "https://maps.app.goo.gl/YyV9avQnVPirvmZGA",
+    "latitude": 16.06239560458613,
+    "longitude": 108.21096013780901,
+    "business_hours": {
+      "weekday": "07:30~21:30",
+      "weekend": "07:30~21:30",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-ankha-repair",
+    "name": "안카 모바일 수리점 (Anh Kha Mobile)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "repair",
+    "businessOrigin": "vietnamese",
+    "address": "218 Phạm Cự Lượng, An Hải, Đà Nẵng",
+    "phone": "0932 496 499",
+    "description": "화면 유리 전문 압착(ép kính) 센터. 파손된 iPhone·iPad·Android 스마트폰의 전면 유리를 기기를 분해하지 않고 전용 기계로 압착 복원하는 최신 기술 보유. 일반 액정 교체보다 저렴하고 빠름. iPhone·iPad·Apple Watch·Laptop 수리 전문. 당일 처리, 가격 투명.",
+    "main_image": "/electronics-images/ankha-mobile.jpg",
+    "map_url": "https://maps.app.goo.gl/j5Y9VGNJJHdbpkZx8",
+    "latitude": 16.05793603922353,
+    "longitude": 108.23696566931164,
+    "business_hours": {
+      "weekday": "08:00~22:00",
+      "weekend": "08:00~22:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-leminh",
+    "name": "레밍 스토어 (Leminh Store)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "repair",
+    "businessOrigin": "vietnamese",
+    "address": "107 Phạm Cự Lượng, An Hải, Đà Nẵng",
+    "phone": "0915 819 967",
+    "description": "MacBook·iMac·PC 전문 수리 및 매매 센터. MacBook 논리보드 수리, 액정 교체, SSD 업그레이드, 배터리 교체 전문. 중고 MacBook·노트북 매입·판매도 병행. 자체 AS팀이 운영되어 수리 후 일정 기간 품질 보증 제공. 한인타운 인근 팜꾸르엉 거리에 위치해 접근 편리.",
+    "main_image": "/electronics-images/leminh-store.jpg",
+    "map_url": "https://maps.app.goo.gl/3YYSUjwT6dtE2NUc6",
+    "latitude": 16.056844819444247,
+    "longitude": 108.23746208448148,
+    "business_hours": {
+      "weekday": "08:00~19:00",
+      "weekend": "08:00~19:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-sunny",
+    "name": "써니모바일 (Sunny Mobile)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "repair",
+    "businessOrigin": "vietnamese",
+    "address": "46 An Nhơn 7, An Hải, Đà Nẵng",
+    "phone": "070 3456 070",
+    "description": "한인 주거 밀집 지역 안년(An Nhơn) 거리에 위치한 스마트폰·전자기기 전문점. 스마트폰 수리, SIM 유심칩 판매, 각종 전자 액세서리 판매. Zalo로 한국어 소통 가능해 베트남어가 서툰 한국 장기 체류자들에게 인기. 간단한 전자제품 수리도 가능하며 가격이 저렴하고 친절.",
+    "main_image": "/electronics-images/sunny-mobile.jpg",
+    "map_url": "https://maps.app.goo.gl/HWFTMbe2jiJK7vMt9",
+    "latitude": 16.069298987494005,
+    "longitude": 108.23372409201343,
+    "business_hours": {
+      "weekday": "08:00~19:00",
+      "weekend": "08:00~19:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-samsung-sc",
+    "name": "삼성 서비스센터 (Samsung Service Center)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "repair",
+    "businessOrigin": "vietnamese",
+    "address": "114 Hoàng Hoa Thám, Thanh Khê, Đà Nẵng",
+    "phone": "1800 588 896",
+    "description": "삼성전자 다낭 공식 서비스센터. 삼성 스마트폰(Galaxy 시리즈)·태블릿·노트북·가전 제품의 정품 부품을 사용한 공식 AS. 워런티(보증) 수리, 액정·배터리 교체 등 공식 서비스 제공. 한국에서 구입한 삼성 기기도 수리 가능(국제보증 확인 후). 예약 또는 방문 접수 모두 가능.",
+    "main_image": "/electronics-images/samsung-service.jpg",
+    "map_url": "https://maps.app.goo.gl/zLsHvgLzpuWjMPMr8",
+    "latitude": 16.070518038025316,
+    "longitude": 108.20971914639853,
+    "business_hours": {
+      "weekday": "08:00~18:00",
+      "weekend": "08:00~18:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-ankha-apple",
+    "name": "안카 애플케어 (Anhkha Mobile)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "apple",
+    "businessOrigin": "vietnamese",
+    "address": "22 Nguyễn Văn Thoại, Ngũ Hành Sơn, Đà Nẵng",
+    "phone": "0932 496 499",
+    "description": "응우옌반토아이 거리 한인타운 인근의 애플 전문 수리점. iPhone·iPad·MacBook·Apple Watch 수리를 전문으로 하며 액정 교체·유리 압착(ép kính)·배터리 교체·침수 수리 모두 당일 처리 가능. 공인 수리점은 아니지만 실력 있는 기술진이 운영하며 가격 대비 품질이 높아 한국 교민들 사이에서도 신뢰받는 매장. 야간 11시까지 운영.",
+    "main_image": "/electronics-images/ankha-applecare.jpg",
+    "map_url": "https://maps.app.goo.gl/tDLykYYAPxpyuWTYA",
+    "latitude": 16.053991771478447,
+    "longitude": 108.23848643557861,
+    "business_hours": {
+      "weekday": "08:00~23:00",
+      "weekend": "08:00~23:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-shoptao",
+    "name": "따오케어 (Shop Táo / Táo Care)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "apple",
+    "businessOrigin": "vietnamese",
+    "address": "10 Văn Cao, Vĩnh Trung, Thanh Khê, Đà Nẵng",
+    "phone": "0236 369 9999",
+    "description": "\"사과(Táo)가게\"라는 이름처럼 애플 제품 전문 수리·판매점. iPhone·iPad·MacBook 수리 전문이며 공식 Apple 서비스 파트너(AASP) 수준의 고급 수리 기술 보유. 정품 또는 품질 인증 부품 사용, 액정 교체 후 24개월 보증. 중고 애플 기기 매입·판매, 정품 액세서리 판매도 운영. 슬로건 \"가치를 전달하고 신뢰를 다진다.\"",
+    "main_image": "/electronics-images/shop-tao.jpg",
+    "map_url": "https://maps.app.goo.gl/CrzruS94y3VT1Z9N8",
+    "latitude": 16.06636399121746,
+    "longitude": 108.21110309994596,
+    "business_hours": {
+      "weekday": "08:00~21:00",
+      "weekend": "08:00~21:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-applecenter",
+    "name": "애플센터 다낭 (Apple Center)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "apple",
+    "businessOrigin": "vietnamese",
+    "address": "213-215 Nguyễn Văn Linh, Thanh Khê, Đà Nẵng",
+    "phone": "0236 625 2222",
+    "description": "응우옌반린 거리에 위치한 대형 애플 전문 수리·매매 센터. 정품 iPhone·MacBook·iPad 판매(신품·중고·리퍼), 구형 기기 현금 매입(thu cũ đổi mới 프로그램). 액정 압착, 배터리·포트 교체, MacBook 수리를 즉시 처리. 할부 구매 지원(0% 무이자), 24개월 A/S 보증. 대형 매장으로 다양한 모델 직접 비교 가능.",
+    "main_image": "/electronics-images/apple-center.jpg",
+    "map_url": "https://maps.app.goo.gl/c1dSU7vmLVeMHkza6",
+    "latitude": 16.0617725512206,
+    "longitude": 108.21337853063432,
+    "business_hours": {
+      "weekday": "08:00~20:00",
+      "weekend": "08:00~20:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-electronics-philong",
+    "name": "피롱 전자상가 (Phi Long Technology)",
+    "categoryId": "vn-electronics",
+    "subcategoryId": "mall",
+    "businessOrigin": "vietnamese",
+    "address": "52 Nguyễn Văn Linh, Nam Dương, Hải Châu, Đà Nẵng",
+    "phone": "0236 3815 555",
+    "description": "다낭 시내 중심 응우옌반린 거리의 랜드마크 복합 테크놀로지 건물. 지상 10층 이상의 현대적 외관이 눈길을 끌며 층별로 스마트폰, 노트북, 주변기기, 부품 판매점들이 입점. 스마트폰·태블릿·컴퓨터 등 각종 전자기기를 한 건물에서 비교 구매 가능한 다낭판 전자상가. 전자기기 관련 B2B 거래 및 대량 구매도 가능. \"ONE TECH STOP\" 슬로건.",
+    "main_image": "/electronics-images/philong.jpg",
+    "map_url": "https://maps.app.goo.gl/7sK76S2LBvrrQ55Y8",
+    "latitude": 16.06088049127708,
+    "longitude": 108.21594887805419,
+    "business_hours": {
+      "weekday": "07:30~21:00",
+      "weekend": "07:30~21:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
   }
 ]

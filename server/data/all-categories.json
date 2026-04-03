@@ -1818,5 +1818,65 @@
     "sortOrder": 22,
     "isActive": true,
     "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-electronics",
+    "name": "전자제품/핸드폰",
+    "icon": "Smartphone",
+    "parentId": null,
+    "level": 1,
+    "sortOrder": 23,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-electronics-appliance",
+    "name": "가전/대형전자마트",
+    "icon": null,
+    "parentId": "vn-electronics",
+    "level": 2,
+    "sortOrder": 1,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-electronics-phone",
+    "name": "휴대폰 판매",
+    "icon": null,
+    "parentId": "vn-electronics",
+    "level": 2,
+    "sortOrder": 2,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-electronics-repair",
+    "name": "핸드폰/컴퓨터 수리",
+    "icon": null,
+    "parentId": "vn-electronics",
+    "level": 2,
+    "sortOrder": 3,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-electronics-apple",
+    "name": "애플케어/수리",
+    "icon": null,
+    "parentId": "vn-electronics",
+    "level": 2,
+    "sortOrder": 4,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-electronics-mall",
+    "name": "종합 전자상가",
+    "icon": null,
+    "parentId": "vn-electronics",
+    "level": 2,
+    "sortOrder": 5,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
   }
 ]
