@@ -1888,5 +1888,65 @@
     "sortOrder": 6,
     "isActive": true,
     "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-sports",
+    "name": "취미/스포츠",
+    "icon": "Dumbbell",
+    "parentId": null,
+    "level": 1,
+    "sortOrder": 24,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-sports-badminton",
+    "name": "배드민턴",
+    "icon": null,
+    "parentId": "vn-sports",
+    "level": 2,
+    "sortOrder": 1,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-sports-pickleball",
+    "name": "피클볼",
+    "icon": null,
+    "parentId": "vn-sports",
+    "level": 2,
+    "sortOrder": 2,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-sports-billiards",
+    "name": "당구장",
+    "icon": null,
+    "parentId": "vn-sports",
+    "level": 2,
+    "sortOrder": 3,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-sports-gym",
+    "name": "헬스클럽",
+    "icon": null,
+    "parentId": "vn-sports",
+    "level": 2,
+    "sortOrder": 4,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-sports-archery",
+    "name": "실내양궁",
+    "icon": null,
+    "parentId": "vn-sports",
+    "level": 2,
+    "sortOrder": 5,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
   }
 ]

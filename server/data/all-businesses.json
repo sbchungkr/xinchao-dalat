@@ -21964,5 +21964,385 @@
       "breakTime": ""
     },
     "isActive": true
+  },
+  {
+    "id": "vn-sports-pinpon",
+    "name": "핀퐁 스포츠 (PINPON SPORT)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "badminton",
+    "businessOrigin": "vietnamese",
+    "address": "Đường Số 6, An Hải, Sơn Trà, Đà Nẵng",
+    "phone": "0905 09 09 09",
+    "main_image": "/sports-images/pinpon-sport.jpg",
+    "map_url": "https://maps.app.goo.gl/24tizLKaDic5tvg58",
+    "latitude": 16.076959082415158,
+    "longitude": 108.23906545257292,
+    "business_hours": {
+      "weekday": "24시간",
+      "weekend": "24시간",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-aurora",
+    "name": "오로라 스포츠 (Aurora Sport)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "badminton",
+    "businessOrigin": "vietnamese",
+    "address": "Đường Số 6, An Hải, Đà Nẵng",
+    "phone": "0905 99 09 09",
+    "main_image": "/sports-images/aurora-sport.jpg",
+    "map_url": "https://maps.app.goo.gl/MxW9B9a3ZpVkP2Qq9",
+    "latitude": 16.07648469410846,
+    "longitude": 108.23818075400979,
+    "business_hours": {
+      "weekday": "05:00~23:30",
+      "weekend": "05:00~23:30",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-betaera",
+    "name": "베타에라 배드민턴 (BetaEra)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "badminton",
+    "businessOrigin": "vietnamese",
+    "address": "273-275 Nguyễn Tri Phương, Hòa Cường, Đà Nẵng",
+    "phone": "0905 88 55 66",
+    "main_image": "/sports-images/beta-era-badminton.jpg",
+    "map_url": "https://maps.app.goo.gl/TDraBctM1kzDFWMN8",
+    "latitude": 16.055078808079962,
+    "longitude": 108.21271876925762,
+    "business_hours": {
+      "weekday": "05:00~23:00",
+      "weekend": "05:00~23:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-union",
+    "name": "유니온 피클볼 (San Pickleball Union)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "pickleball",
+    "businessOrigin": "vietnamese",
+    "address": "130 Tô Hiến Thành, An Hải, Đà Nẵng",
+    "phone": "0905 55 12 34",
+    "main_image": "/sports-images/union-pickleball.jpg",
+    "map_url": "https://maps.app.goo.gl/Y6qGJu18gcQr9Z9P8",
+    "latitude": 16.062206347534975,
+    "longitude": 108.24269083063434,
+    "business_hours": {
+      "weekday": "05:00~22:00",
+      "weekend": "05:00~22:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-pikaball",
+    "name": "피카볼 피클볼 (Pikaball Pickleball)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "pickleball",
+    "businessOrigin": "vietnamese",
+    "address": "252 Võ Nguyên Giáp, An Hải, Đà Nẵng",
+    "phone": "0935 44 55 66",
+    "main_image": "/sports-images/pikaball-pickleball.jpg",
+    "map_url": "https://maps.app.goo.gl/8YusqtV2VoTCvWTq5",
+    "latitude": 16.06325923858896,
+    "longitude": 108.246012099946,
+    "business_hours": {
+      "weekday": "07:00~22:00",
+      "weekend": "07:00~22:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-picklehead",
+    "name": "피클헤드 미케 비치 (Picklehead My Khe Beach)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "pickleball",
+    "businessOrigin": "vietnamese",
+    "address": "84 Chế Lan Viên, Ngũ Hành Sơn, Đà Nẵng",
+    "phone": "0901 23 45 67",
+    "main_image": "/sports-images/picklehead-mykhe.jpg",
+    "map_url": "https://maps.app.goo.gl/QWqBP1cR53zoDBYo6",
+    "latitude": 16.041812803373798,
+    "longitude": 108.24650763763013,
+    "business_hours": {
+      "weekday": "06:30~21:30",
+      "weekend": "06:30~21:30",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-cop2",
+    "name": "꼽2 당구장 (Bida Cọp 2)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "billiards",
+    "businessOrigin": "vietnamese",
+    "address": "Mai Thúc Lân, Ngũ Hành Sơn, Đà Nẵng",
+    "phone": "0905 70 80 90",
+    "main_image": "/sports-images/cop2-billiards.jpg",
+    "map_url": "https://maps.app.goo.gl/WAUPgEtfPZWaqWuy6",
+    "latitude": 16.049273746290854,
+    "longitude": 108.24348186239028,
+    "business_hours": {
+      "weekday": "08:00~24:00",
+      "weekend": "08:00~24:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-billiards79",
+    "name": "79 당구장 (79 Billiards)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "billiards",
+    "businessOrigin": "vietnamese",
+    "address": "79 Mai Thúc Lân, Ngũ Hành Sơn, Đà Nẵng",
+    "phone": "0905 79 79 79",
+    "main_image": "/sports-images/billiards-79.jpg",
+    "map_url": "https://maps.app.goo.gl/hPQeJJqJEnx9r2cy5",
+    "latitude": 16.048305969753663,
+    "longitude": 108.24367834345452,
+    "business_hours": {
+      "weekday": "24시간",
+      "weekend": "24시간",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-billiards92",
+    "name": "92 당구장 (92 Billiards)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "billiards",
+    "businessOrigin": "vietnamese",
+    "address": "21-23 Khuê Mỹ Đông 3, Ngũ Hành Sơn, Đà Nẵng",
+    "phone": "0905 92 92 92",
+    "main_image": "/sports-images/billiards-92.jpg",
+    "map_url": "https://maps.app.goo.gl/XtB22LnAL83K93Uz6",
+    "latitude": 16.038104380735923,
+    "longitude": 108.24687907116395,
+    "business_hours": {
+      "weekday": "09:00~02:00",
+      "weekend": "09:00~02:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-galaxy",
+    "name": "갤럭시 당구 클럽 (Galaxy Entertainment Center)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "billiards",
+    "businessOrigin": "vietnamese",
+    "address": "230 Châu Thị Vĩnh Tế, Ngũ Hành Sơn, Đà Nẵng",
+    "phone": "0905 88 99 00",
+    "main_image": "/sports-images/galaxy-billiards.jpg",
+    "map_url": "https://maps.app.goo.gl/1489NPx9iHDkqdS4A",
+    "latitude": 16.04603815062023,
+    "longitude": 108.24178302698374,
+    "business_hours": {
+      "weekday": "24시간",
+      "weekend": "24시간",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-nhan",
+    "name": "년 당구장 (Nhân Bida Club)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "billiards",
+    "businessOrigin": "vietnamese",
+    "address": "350 Ngũ Hành Sơn, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng",
+    "phone": "0963 789 800",
+    "main_image": "/sports-images/nhan-billiards.jpg",
+    "map_url": "https://maps.app.goo.gl/mtWw4M6SzZ8rpVM37",
+    "latitude": 16.04157318813843,
+    "longitude": 108.24113211349186,
+    "business_hours": {
+      "weekday": "24시간",
+      "weekend": "24시간",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-tamtay",
+    "name": "탐타이 짐 (TamTayGym)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "gym",
+    "businessOrigin": "vietnamese",
+    "address": "11 An Thượng 3, Ngũ Hành Sơn, Đà Nẵng",
+    "phone": "0905 33 44 55",
+    "main_image": "/sports-images/tamtay-gym.jpg",
+    "map_url": "https://maps.app.goo.gl/zgXuqaxkoWcfUqrs6",
+    "latitude": 16.04962580848144,
+    "longitude": 108.24683922431696,
+    "business_hours": {
+      "weekday": "07:00~21:00",
+      "weekend": "08:00~17:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-blacks",
+    "name": "블랙스 짐 센터 (BLACK'S GYM CENTER)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "gym",
+    "businessOrigin": "vietnamese",
+    "address": "354-360 Đ. Trần Hưng Đạo, An Hải, Đà Nẵng",
+    "phone": "0902 44 55 66",
+    "main_image": "/sports-images/blacks-gym.jpg",
+    "map_url": "https://maps.app.goo.gl/p9FASX2mbUsfJq1W8",
+    "latitude": 16.05276055468355,
+    "longitude": 108.23274176560705,
+    "business_hours": {
+      "weekday": "05:00~20:30",
+      "weekend": "09:00~19:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-hdfitness",
+    "name": "HD 피트니스 센터 (HD Fitness Center)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "gym",
+    "businessOrigin": "vietnamese",
+    "address": "161 Ngũ Hành Sơn, Ngũ Hành Sơn, Đà Nẵng",
+    "phone": "0905 77 88 99",
+    "main_image": "/sports-images/hd-fitness.jpg",
+    "map_url": "https://maps.app.goo.gl/ZTYmFCxHo6KhWMSQ8",
+    "latitude": 16.04152176165401,
+    "longitude": 108.2420885066822,
+    "business_hours": {
+      "weekday": "05:00~20:00",
+      "weekend": "09:00~17:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-vinabeast",
+    "name": "비나비스트 루프톱 짐 (Vinabeast Rooftop Gym)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "gym",
+    "businessOrigin": "vietnamese",
+    "address": "16 Đặng Vũ Hỷ, An Hải, Đà Nẵng",
+    "phone": "0905 55 77 88",
+    "main_image": "/sports-images/vinabeast-gym.jpg",
+    "map_url": "https://maps.app.goo.gl/UtuchSHhRYXNTr556",
+    "latitude": 16.061115141261613,
+    "longitude": 108.23951743721749,
+    "business_hours": {
+      "weekday": "06:00~24:00",
+      "weekend": "06:00~24:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-alpha",
+    "name": "알파 피트니스 & 요가 (Alpha Fitness & Yoga Center)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "gym",
+    "businessOrigin": "vietnamese",
+    "address": "208 Đ. Trần Hưng Đạo, An Hải, Đà Nẵng",
+    "phone": "0905 22 33 44",
+    "main_image": "/sports-images/alpha-fitness.jpg",
+    "map_url": "https://maps.app.goo.gl/k3CF18VSm5oiMjSb8",
+    "latitude": 16.057009519405266,
+    "longitude": 108.232180274715,
+    "business_hours": {
+      "weekday": "05:00~23:00",
+      "weekend": "05:00~23:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-nolimits",
+    "name": "노리미츠 피트니스 & 요가 (No Limits Fitness & Yoga)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "gym",
+    "businessOrigin": "vietnamese",
+    "address": "233 Nguyễn Công Trứ, An Hải, Đà Nẵng",
+    "phone": "0905 66 77 88",
+    "main_image": "/sports-images/nolimits-fitness.jpg",
+    "map_url": "https://maps.app.goo.gl/vV4UntGSBT56xfnB6",
+    "latitude": 16.066088205046743,
+    "longitude": 108.24013047458563,
+    "business_hours": {
+      "weekday": "05:00~20:30",
+      "weekend": "05:00~20:30",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-cen-archery",
+    "name": "센 양궁 & 카페 (CEN Archery & Coffee)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "archery",
+    "businessOrigin": "vietnamese",
+    "address": "20 Võ Nghĩa, An Hải, Đà Nẵng",
+    "phone": "0905 11 22 33",
+    "main_image": "/sports-images/cen-archery.jpg",
+    "map_url": "https://maps.app.goo.gl/Axzf1K4XAfCB2aBbA",
+    "latitude": 16.081693020552905,
+    "longitude": 108.24443411527481,
+    "business_hours": {
+      "weekday": "06:00~22:00",
+      "weekend": "06:00~22:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "vn-sports-ace-archery",
+    "name": "에이스 양궁 (ACE Archery)",
+    "categoryId": "vn-sports",
+    "subcategoryId": "archery",
+    "businessOrigin": "vietnamese",
+    "address": "33-35 Đ. 30/4, Hải Châu, Đà Nẵng",
+    "phone": "0905 99 11 22",
+    "main_image": "/sports-images/ace-archery.jpg",
+    "map_url": "https://maps.app.goo.gl/taCDKWVenbsa5Mj59",
+    "latitude": 16.041008789845804,
+    "longitude": 108.22003066983383,
+    "business_hours": {
+      "weekday": "08:00~22:00",
+      "weekend": "08:00~22:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
   }
 ]
