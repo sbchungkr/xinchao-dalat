@@ -2048,5 +2048,35 @@
     "sortOrder": 2,
     "isActive": true,
     "businessOrigin": "korean"
+  },
+  {
+    "id": "bank",
+    "name": "은행/증권",
+    "icon": "Landmark",
+    "parentId": null,
+    "level": 1,
+    "sortOrder": 23,
+    "isActive": true,
+    "businessOrigin": "korean"
+  },
+  {
+    "id": "bank-bank",
+    "name": "은행",
+    "icon": "🏦",
+    "parentId": "bank",
+    "level": 2,
+    "sortOrder": 1,
+    "isActive": true,
+    "businessOrigin": "korean"
+  },
+  {
+    "id": "bank-securities",
+    "name": "증권",
+    "icon": "📈",
+    "parentId": "bank",
+    "level": 2,
+    "sortOrder": 2,
+    "isActive": true,
+    "businessOrigin": "korean"
   }
 ]

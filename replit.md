@@ -279,6 +279,13 @@ React Query 기반 훅으로 모든 일정표 관련 기능 제공:
 - 스마트폰에서 "홈 화면에 추가" → 네이티브 앱처럼 standalone 모드로 실행
 - **절대 수정하거나 재구현하지 말 것**
 
+## Korean bank (은행/증권) 카테고리 — sortOrder:23
+- id: `bank`, businessOrigin: `korean`, 아이콘: `Landmark`
+- 하위: `bank-bank`(은행), `bank-securities`(증권)
+- 업소: `bank-shinhan`(신한은행, 은행), `bank-woori`(우리은행, 은행), `bank-miraeasset`(미래에셋, 증권)
+- 이미지: `/bank-images/shinhan-bank.jpg`, `/bank-images/woori-bank.jpg`, `/bank-images/mirae-asset.jpg`
+- 세딩: routes.ts `korean bank seeding` 로직 추가 완료
+
 ## Korean sports (취미/스포츠) 카테고리 — sortOrder:22
 - id: `sports`, businessOrigin: `korean`, 부모: null
 - 하위: `sports-badminton`(배드민턴), `sports-surfing`(서핑샵)

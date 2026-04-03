@@ -22784,5 +22784,68 @@
       "breakTime": ""
     },
     "isActive": true
+  },
+  {
+    "id": "bank-shinhan",
+    "name": "신한은행 베트남 다낭지점 (Shinhan Bank Vietnam)",
+    "categoryId": "bank",
+    "subcategoryId": "bank",
+    "businessOrigin": "korean",
+    "description": "다낭에 위치한 한국계 신한은행 베트남 현지 법인 지점. 한국어 서비스가 가능하며 교민 및 방문객을 위한 베트남 동(VND) 계좌 개설, 국제 송금(한국 ↔ 베트남), 외화 환전, 체크카드·신용카드 발급, 기업 금융 서비스 등을 제공합니다. 한국 본점 계좌와 연동된 글로벌 뱅킹 서비스로 다낭 거주 교민과 장기 체류 여행객에게 편리한 금융 환경을 제공합니다. 영업일 기준 오전 8:30~오후 4:30 운영.",
+    "address": "1 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+    "phone": "0236 3553 355",
+    "map_url": "https://maps.app.goo.gl/Zbn9ficHRY58cDmv6",
+    "latitude": 16.06107517587715,
+    "longitude": 108.22291366664514,
+    "main_image": "/bank-images/shinhan-bank.jpg",
+    "business_hours": {
+      "weekday": "08:30 - 16:30",
+      "weekend": "휴무",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "bank-woori",
+    "name": "우리은행 베트남 다낭지점 (Woori Bank Vietnam)",
+    "categoryId": "bank",
+    "subcategoryId": "bank",
+    "businessOrigin": "korean",
+    "description": "다낭 응우옌반린 거리에 위치한 한국계 우리은행 베트남 현지 법인 지점. 한국어 상담이 가능하며 VND·USD·KRW 계좌 개설, 한국-베트남 간 국제 전신환 송금, 외화 환전, 기업 여신·무역 금융 등 다양한 금융 서비스를 제공합니다. 현지 거주 한인 교민은 물론 법인·개인 사업자를 위한 비즈니스 뱅킹도 지원합니다. 영업일 기준 오전 8:30~오후 4:30 운영.",
+    "address": "52 Nguyễn Văn Linh, Nam Dương, Hải Châu, Đà Nẵng",
+    "phone": "0236 3822 777",
+    "map_url": "https://maps.app.goo.gl/2KFEvJ9NyajAZxhJ6",
+    "latitude": 16.062682427403434,
+    "longitude": 108.21585000487919,
+    "main_image": "/bank-images/woori-bank.jpg",
+    "business_hours": {
+      "weekday": "08:30 - 16:30",
+      "weekend": "휴무",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
+  },
+  {
+    "id": "bank-miraeasset",
+    "name": "미래에셋증권 다낭 (Mirae Asset Securities Vietnam)",
+    "categoryId": "bank",
+    "subcategoryId": "securities",
+    "businessOrigin": "korean",
+    "description": "베트남 다낭 탄케 구에 위치한 미래에셋증권 베트남 다낭 지점. 한국 대형 금융그룹 미래에셋의 베트남 현지 증권 서비스 거점으로, 주식 계좌 개설 및 호치민(HOSE)·하노이(HNX) 증권거래소 베트남 주식 매매 서비스를 제공합니다. 교민 투자자를 위한 한국어 상담이 가능하며, 베트남 주식·채권 투자 컨설팅, 글로벌 자산관리(WM), 한국 본점 연계 투자 상품 안내도 받을 수 있습니다. Duc Manh 579 Corporation 빌딩 1층에 입점해 있습니다. 영업일 기준 오전 9:00~오후 4:00 운영.",
+    "address": "247 Ông Ích Khiêm, Vĩnh Trung, Thanh Khê, Đà Nẵng",
+    "phone": "0236 3699 966",
+    "map_url": "https://maps.app.goo.gl/1VDNd9g4N28BPy966",
+    "latitude": 16.066964946524408,
+    "longitude": 108.21402666217065,
+    "main_image": "/bank-images/mirae-asset.jpg",
+    "business_hours": {
+      "weekday": "09:00 - 16:00",
+      "weekend": "휴무",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
   }
 ]

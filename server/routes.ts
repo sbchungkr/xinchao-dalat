@@ -627,6 +627,54 @@ async function seedVietnameseBusinessesIfEmpty() {
         }
         console.log(`[seed] korean sports seeding done`);
       }
+
+      // Seed Korean bank businesses (categoryId: 'bank')
+      const korBankResult = await db.select({ count: sql<number>`count(*)` }).from(businessRegistrations)
+        .where(eq(businessRegistrations.categoryId, 'bank'));
+      const korBankCount = Number(korBankResult[0]?.count || 0);
+      const korBankBiz = allBiz.filter((b: any) => b.categoryId === 'bank');
+      
+      if (korBankCount < korBankBiz.length) {
+        console.log(`[seed] korean bank: DB(${korBankCount}) < JSON(${korBankBiz.length}), seeding missing...`);
+        const existingBank = await db.select({ id: businessRegistrations.id }).from(businessRegistrations)
+          .where(eq(businessRegistrations.categoryId, 'bank'));
+        const existingBankIds = new Set(existingBank.map((r: any) => r.id));
+        
+        const adminUsersBank = await db.select().from(users).where(eq(users.role, 'admin')).limit(1);
+        const seedUserIdBank = adminUsersBank[0]?.id || '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3';
+        
+        for (const biz of korBankBiz) {
+          if (existingBankIds.has(biz.id)) continue;
+          try {
+            await db.insert(businessRegistrations).values({
+              id: String(biz.id),
+              userId: seedUserIdBank,
+              name: biz.name,
+              categoryId: biz.categoryId,
+              subcategoryId: biz.subcategoryId || null,
+              description: biz.description || '',
+              businessOrigin: 'korean',
+              mainImage: biz.main_image || null,
+              galleryImages: [],
+              services: [],
+              menuItems: [],
+              menuTitle: '메뉴',
+              phone: biz.phone || null,
+              address: biz.address || null,
+              googleMapUrl: biz.map_url || null,
+              latitude: biz.latitude ? String(biz.latitude) : null,
+              longitude: biz.longitude ? String(biz.longitude) : null,
+              businessHours: biz.business_hours || null,
+              status: 'approved' as const,
+              isActive: true,
+            });
+            console.log(`[seed] Inserted korean bank: ${biz.name}`);
+          } catch (insertErr: any) {
+            console.error(`[seed] Failed to insert ${biz.name}:`, insertErr.message);
+          }
+        }
+        console.log(`[seed] korean bank seeding done`);
+      }
     }
   } catch (e) {
     console.error("[seed] Failed to seed Vietnamese businesses:", e);

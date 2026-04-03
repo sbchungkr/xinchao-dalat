@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useMemo, memo, useCallback } from "react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle, CalendarPlus, Smartphone, GraduationCap, Stethoscope, Plane, Dumbbell } from "lucide-react";
+import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle, CalendarPlus, Smartphone, GraduationCap, Stethoscope, Plane, Dumbbell, Landmark } from "lucide-react";
 import { FaMotorcycle } from "react-icons/fa";
 import { ReservationModal } from "@/components/reservation-modal";
 import { Button } from "@/components/ui/button";
@@ -1137,6 +1137,7 @@ const CATEGORY_ICONS: Record<string, any> = {
   "Stethoscope": Stethoscope,
   "Plane": Plane,
   "Dumbbell": Dumbbell,
+  "Landmark": Landmark,
 };
 
 const SAMPLE_IMAGES: Record<string, string> = {
@@ -1161,6 +1162,7 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "club": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
   "clinic": "/category-images/clinic.jpg",
   "sports": "/sports-images/danang-phansurf.jpg",
+  "bank": "/bank-images/shinhan-bank.jpg",
 };
 
 const FLAG_KOREAN = "https://flagcdn.com/w40/kr.png";
