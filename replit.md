@@ -270,13 +270,34 @@ React Query 기반 훅으로 모든 일정표 관련 기능 제공:
 - 스키마 기본값: `shared/schema.ts` → `tier: "premium"`
 - 추후 일반회원(free)으로 변경 시: `shared/schema.ts`, `server/auth.ts`, `server/routes.ts`, `server/storage.ts`에서 tier 기본값 수정 필요
 
-## PWA (Progressive Web App)
+## PWA (Progressive Web App) — ⚠️ 이미 완전 구현됨, 재구현 절대 금지
 - `client/public/manifest.json` - 앱 매니페스트 (앱 이름, 아이콘, 테마색 등)
 - `client/public/sw.js` - 서비스 워커 (오프라인 캐싱, 정적 자원 캐싱)
-- PWA 아이콘: `client/public/icon-{size}x{size}.png` (48~512px)
+- PWA 아이콘: `client/public/icon-{size}x{size}.png` (48~512px, maskable 포함)
 - apple-touch-icon: `client/public/icon-180x180.png`
 - 서비스 워커 등록: `client/src/main.tsx`
 - 스마트폰에서 "홈 화면에 추가" → 네이티브 앱처럼 standalone 모드로 실행
+- **절대 수정하거나 재구현하지 말 것**
+
+## vn-sports (취미/스포츠) 카테고리 — sortOrder:24
+현재 등록된 하위 카테고리 및 업소 현황:
+- **배드민턴(badminton)**: 3개 (PINPON SPORT, Aurora Sport, BetaEra)
+- **피클볼(pickleball)**: 3개 (Union, Pikaball, Picklehead)
+- **당구장(billiards)**: 5개
+- **헬스클럽(gym)**: 6개
+- **실내양궁(archery)**: 2개
+- **볼링장(bowling)**: 1개 (롯데마트 Speed Bowl)
+- **수영장(swimming)**: 4개 (마이안, BP, Fuji, 30/4)
+- **탁구장(tabletennis)**: 3개 (빈투언, 스티가, 프억닌)
+- **실내사격장(shooting)**: 1개 (다낭 슈팅클럽)
+- **테니스(tennis)**: 3개 (TTTC, Golden, SKY Sport)
+- **영화관(cinema)**: 4개 (CGV, 롯데시네마, 메티즈, 갤럭시)
+- **패들보드(paddleboard)**: 3개 (SUP Station, Go N Chill, SUP Đà Nẵng)
+
+## 자동 시딩 메커니즘 (server/routes.ts)
+- 서버 시작 시 `all-categories.json` → DB categories 테이블 자동 동기화 (없는 카테고리만 삽입)
+- vn-sports: DB 업소 수 < JSON 업소 수이면 누락된 업소 자동 시딩
+- 이미지 폴더: `client/public/sports-images/` (38개)
 
 ## 영업시간 로직
 - `client/src/lib/business-hours.ts` - 영업상태 판단 로직

@@ -1948,5 +1948,75 @@
     "sortOrder": 5,
     "isActive": true,
     "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-sports-bowling",
+    "name": "볼링장",
+    "icon": null,
+    "parentId": "vn-sports",
+    "level": 2,
+    "sortOrder": 6,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-sports-swimming",
+    "name": "수영장",
+    "icon": null,
+    "parentId": "vn-sports",
+    "level": 2,
+    "sortOrder": 7,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-sports-tabletennis",
+    "name": "탁구장",
+    "icon": null,
+    "parentId": "vn-sports",
+    "level": 2,
+    "sortOrder": 8,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-sports-shooting",
+    "name": "실내사격장",
+    "icon": null,
+    "parentId": "vn-sports",
+    "level": 2,
+    "sortOrder": 9,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-sports-tennis",
+    "name": "테니스",
+    "icon": null,
+    "parentId": "vn-sports",
+    "level": 2,
+    "sortOrder": 10,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-sports-cinema",
+    "name": "영화관",
+    "icon": null,
+    "parentId": "vn-sports",
+    "level": 2,
+    "sortOrder": 11,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-sports-paddleboard",
+    "name": "패들보드(SUP)",
+    "icon": null,
+    "parentId": "vn-sports",
+    "level": 2,
+    "sortOrder": 12,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
   }
 ]

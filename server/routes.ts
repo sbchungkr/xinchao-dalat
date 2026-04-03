@@ -137,6 +137,30 @@ async function seedSalesLeadsIfEmpty() {
 
 async function seedVietnameseBusinessesIfEmpty() {
   try {
+    // Seed categories from all-categories.json if missing from DB
+    const allCatsPath = path.join(process.cwd(), 'server', 'data', 'all-categories.json');
+    if (fs.existsSync(allCatsPath)) {
+      const allCats = JSON.parse(fs.readFileSync(allCatsPath, 'utf-8'));
+      for (const cat of allCats) {
+        try {
+          const existing = await db.select({ id: categories.id }).from(categories).where(eq(categories.id, cat.id)).limit(1);
+          if (existing.length === 0) {
+            await db.insert(categories).values({
+              id: cat.id,
+              name: cat.name,
+              nameKo: cat.name,
+              icon: cat.icon || null,
+              sortOrder: cat.sortOrder || 0,
+              parentId: cat.parentId || null,
+              level: cat.level || 1,
+              businessOrigin: cat.businessOrigin || 'korean',
+              isActive: cat.isActive !== false,
+            });
+          }
+        } catch (_) {}
+      }
+    }
+
     const vnMassageResult = await db.select({ count: sql<number>`count(*)` }).from(businessRegistrations)
       .where(eq(businessRegistrations.categoryId, 'vn-massage'));
     const vnCafeResult = await db.select({ count: sql<number>`count(*)` }).from(businessRegistrations)
@@ -503,6 +527,58 @@ async function seedVietnameseBusinessesIfEmpty() {
         await db.insert(businessRegistrations).values(biz);
       }
       console.log(`[seed] Inserted ${vnCafeBusinesses.length} vn-cafe businesses`);
+    }
+
+    // Seed vn-sports businesses from all-businesses.json if count is less than JSON
+    const vnSportsResult = await db.select({ count: sql<number>`count(*)` }).from(businessRegistrations)
+      .where(eq(businessRegistrations.categoryId, 'vn-sports'));
+    const vnSportsCount = Number(vnSportsResult[0]?.count || 0);
+    
+    const allBizPath = path.join(process.cwd(), 'server', 'data', 'all-businesses.json');
+    if (fs.existsSync(allBizPath)) {
+      const allBiz = JSON.parse(fs.readFileSync(allBizPath, 'utf-8'));
+      const sportsBiz = allBiz.filter((b: any) => b.categoryId === 'vn-sports');
+      
+      if (vnSportsCount < sportsBiz.length) {
+        console.log(`[seed] vn-sports: DB(${vnSportsCount}) < JSON(${sportsBiz.length}), seeding missing...`);
+        const existing = await db.select({ id: businessRegistrations.id }).from(businessRegistrations)
+          .where(eq(businessRegistrations.categoryId, 'vn-sports'));
+        const existingIds = new Set(existing.map((r: any) => r.id));
+        
+        const adminUsers = await db.select().from(users).where(eq(users.role, 'admin')).limit(1);
+        const seedUserId = adminUsers[0]?.id || '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3';
+        
+        for (const biz of sportsBiz) {
+          if (existingIds.has(biz.id)) continue;
+          try {
+            await db.insert(businessRegistrations).values({
+              id: String(biz.id),
+              userId: seedUserId,
+              name: biz.name,
+              categoryId: biz.categoryId,
+              subcategoryId: biz.subcategoryId || null,
+              description: biz.description || '',
+              businessOrigin: biz.businessOrigin || 'vietnamese',
+              mainImage: biz.imageUrl || null,
+              galleryImages: [],
+              services: [],
+              menuItems: [],
+              menuTitle: '메뉴',
+              phone: biz.phone || null,
+              address: biz.address || null,
+              googleMapUrl: biz.googleMapUrl || null,
+              latitude: biz.latitude ? String(biz.latitude) : null,
+              longitude: biz.longitude ? String(biz.longitude) : null,
+              businessHours: biz.businessHours || null,
+              status: 'approved' as const,
+              isActive: true,
+            });
+          } catch (insertErr: any) {
+            console.error(`[seed] Failed to insert ${biz.name}:`, insertErr.message);
+          }
+        }
+        console.log(`[seed] vn-sports seeding done`);
+      }
     }
   } catch (e) {
     console.error("[seed] Failed to seed Vietnamese businesses:", e);
