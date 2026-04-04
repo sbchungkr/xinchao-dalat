@@ -22847,5 +22847,26 @@
       "breakTime": ""
     },
     "isActive": true
+  },
+  {
+    "id": "imitation-hluxury",
+    "name": "H Luxury Mall",
+    "categoryId": "imitation",
+    "subcategoryId": null,
+    "businessOrigin": "korean",
+    "description": "다낭 팜반동 거리에 위치한 프리미엄 명품 스타일 편집숍. 루이비통, 구찌, 샤넬, 프라다 등 세계 유명 브랜드의 스타일을 모티프로 한 고품질 패션 아이템과 핸드백, 지갑, 악세서리를 합리적인 가격에 제공합니다. 깔끔하고 고급스러운 인테리어의 넓은 매장에서 여유롭게 쇼핑을 즐길 수 있으며, 다낭을 방문하는 한인 여행객들에게 기념품 및 선물 쇼핑 장소로 인기가 높습니다. 매일 오전 9시부터 오후 10시까지 운영하며, 현금 및 카드 결제 모두 가능합니다.",
+    "address": "126 Phạm Văn Đồng, An Hải, Đà Nẵng",
+    "phone": "",
+    "map_url": "https://maps.app.goo.gl/r7TL6kkG9tJZcTqV8",
+    "latitude": 16.070657581158745,
+    "longitude": 108.23542048315885,
+    "main_image": "/imitation-images/h-luxury-mall.jpg",
+    "business_hours": {
+      "weekday": "09:00 - 22:00",
+      "weekend": "09:00 - 22:00",
+      "holiday": "",
+      "breakTime": ""
+    },
+    "isActive": true
   }
 ]
