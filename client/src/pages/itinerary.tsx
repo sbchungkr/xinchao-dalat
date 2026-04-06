@@ -265,6 +265,15 @@ export default function ItineraryPage() {
   const { savedItems } = useSavedItems();
 
   useEffect(() => {
+    if (!fromTravelTips) return;
+    const handlePopState = () => {
+      setLocation("/travel-tips");
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [fromTravelTips]);
+
+  useEffect(() => {
     if (shouldMigrate && !hasMigrated && !isLoading) {
       const localData = getAllItineraries();
       if (localData.length > 0 && itineraries.length === 0) {

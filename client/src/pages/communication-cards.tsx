@@ -153,6 +153,15 @@ export default function CommunicationCards() {
     }
   }, [isModalOpen]);
 
+  useEffect(() => {
+    if (!fromTravelTips || isModalOpen) return;
+    const handlePopState = () => {
+      setLocation("/travel-tips");
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [fromTravelTips, isModalOpen]);
+
   const closeModal = () => {
     if (selectedCardImage) {
       window.history.back();
