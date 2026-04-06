@@ -16,6 +16,8 @@ import {
   AlertCircle,
   Languages
 } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { AdvancedTranslator } from "@/components/advanced-translator";
 import { useTheme } from "@/components/theme-provider";
 import liveTextIcon from "@assets/Live_Text_API_icon_1769726166826.webp";
 import googleLensIcon from "@assets/Google_Lens_Icon.svg_1769726175431.png";
@@ -336,6 +338,11 @@ export default function Translator() {
             </span>
           </div>
         </div>
+
+        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">한국어-베트남어 AI 번역기</h2>
+        <Card className="p-4 mb-5" data-testid="section-ai-translator">
+          <AdvancedTranslator />
+        </Card>
 
         <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">상황별 자주 쓰는 표현</h2>
         <div className="grid grid-cols-3 md:grid-cols-5 gap-2">

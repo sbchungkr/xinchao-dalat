@@ -13,13 +13,9 @@ import PremiumRequired from "./premium-required";
 import * as LucideIcons from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
-import itineraryCardThumb from "@assets/itinerary-card-compressed.jpg";
-import communicationCardThumb from "@assets/comm-card-v4.jpg";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { AdvancedTranslator } from "@/components/advanced-translator";
-import translatorCardThumb from "@assets/translator-card-compressed.jpg";
 
 const communicationCardImages: Record<string, string> = {
   "batch_전신_마사지_해주세요_1768048947512.jpg": new URL("@assets/batch_전신_마사지_해주세요_1768048947512.jpg", import.meta.url).href,
@@ -191,7 +187,6 @@ export default function Premium() {
   const [selectedCommunityTab, setSelectedCommunityTab] = useState<string>("all");
   const [expandedItinerary, setExpandedItinerary] = useState(false);
   const [expandedCommunication, setExpandedCommunication] = useState(false);
-  const [expandedTranslator, setExpandedTranslator] = useState(false);
   const [communicationFilter, setCommunicationFilter] = useState<string>("");
 
   const minSwipeDistance = 50;
@@ -350,20 +345,8 @@ export default function Premium() {
   useEffect(() => {
     const params = new URLSearchParams(searchString);
     const categoryId = params.get("category");
-    const translatorOpen = params.get("translator");
     
-    if (translatorOpen === "open") {
-      setExpandedTranslator(true);
-      setTimeout(() => {
-        const element = document.getElementById("card-advanced-translator") || document.querySelector('[data-testid="card-advanced-translator"]');
-        if (element) {
-          const headerOffset = 120;
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-          window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-        }
-      }, 100);
-    } else if (categoryId) {
+    if (categoryId) {
       setExpandedCategories([categoryId]);
       setTimeout(() => {
         const element = document.getElementById(`category-${categoryId}`);
@@ -543,150 +526,8 @@ export default function Premium() {
 
         {communitySummary && (
           <div className="mb-6 -mt-3">
-            {/* 여행 도우미 타이틀 */}
-            <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
-              <Compass className="w-5 h-5" style={{ color: primaryColor }} />
-              여행 도우미
-            </h2>
-            
-            {/* 일정표 만들기 & 소통카드 카드 */}
-            {(() => {
-              const itineraryCategory = categoriesWithData?.find(cat => cat.id === "itinerary");
-              const communicationCategory = categoriesWithData?.find(cat => cat.id === "communication-cards") as any;
-              
-              if (!itineraryCategory && !communicationCategory) return null;
-              
-              return (
-                <div className="mb-4">
-                  {/* 2열 그리드 카드 */}
-                  <div className="grid grid-cols-2 gap-3 mb-3">
-                    {/* 나만의 여행 일정표 */}
-                    {itineraryCategory && (
-                      <Link href="/itinerary">
-                        <div
-                          className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left cursor-pointer"
-                          data-testid="card-itinerary"
-                        >
-                          <div className="relative aspect-[16/8]">
-                            <img 
-                              src={itineraryCardThumb} 
-                              alt="나만의 여행 일정표" 
-                              className="w-full h-full object-cover"
-                              loading="lazy"
-                              decoding="async"
-                            />
-                            <button
-                              onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                toggleFavorite("itinerary", "나만의 여행 일정표", undefined);
-                              }}
-                              className="absolute top-1.5 right-1.5 w-6 h-6 bg-black/40 rounded-full flex items-center justify-center border-0"
-                              data-testid="button-favorite-itinerary"
-                            >
-                              <Heart 
-                                className={`w-3.5 h-3.5 ${isItemSaved("itinerary", "premium") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
-                                strokeWidth={1.5}
-                              />
-                            </button>
-                          </div>
-                          <div className="py-1.5 px-2 flex items-center gap-1.5">
-                            <Calendar className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-                            <span className="text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-1">나만의 여행 일정표</span>
-                          </div>
-                        </div>
-                      </Link>
-                    )}
-                    
-                    {/* 베트남어 소통카드 */}
-                    {communicationCategory && (
-                      <Link
-                        href="/communication-cards"
-                        className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm text-left border-0"
-                        data-testid="card-communication"
-                      >
-                        <div className="relative aspect-[16/8]">
-                          <img 
-                            src={communicationCardThumb} 
-                            alt="베트남어 소통카드" 
-                            className="w-full h-full object-cover"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                          <div
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              e.preventDefault();
-                              toggleFavorite("communication-cards", "베트남어 소통카드", undefined);
-                            }}
-                            className="absolute top-1.5 right-1.5 w-6 h-6 bg-black/40 rounded-full flex items-center justify-center border-0 cursor-pointer"
-                            data-testid="button-favorite-communication"
-                          >
-                            <Heart 
-                              className={`w-3.5 h-3.5 ${isItemSaved("communication-cards", "premium") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
-                              strokeWidth={1.5}
-                            />
-                          </div>
-                        </div>
-                        <div className="py-1.5 px-2 flex items-center gap-1.5">
-                          <MessageCircle className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-                          <span className="text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-1">베트남어 소통카드</span>
-                        </div>
-                      </Link>
-                    )}
-                  </div>
-
-                  {/* 고급 번역기 카드 (전체 너비) */}
-                  <div 
-                    className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm cursor-pointer"
-                    onClick={() => setExpandedTranslator(!expandedTranslator)}
-                    data-testid="card-advanced-translator"
-                  >
-                    <div className="relative aspect-[16/6]">
-                      <img 
-                        src={translatorCardThumb} 
-                        alt="고급 번역기" 
-                        className="w-full h-full object-cover object-center"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                      <div className="absolute bottom-2 left-3 flex items-center gap-2">
-                        <Languages className="w-5 h-5 text-white" />
-                        <span className="text-base font-bold text-white">고급 번역기</span>
-                        <Badge className="ml-1 bg-purple-500/90 text-white border-0 text-[10px] px-1.5 py-0">AI</Badge>
-                      </div>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleFavorite("advanced-translator", "고급 번역기", undefined);
-                        }}
-                        className="absolute top-1.5 right-1.5 w-6 h-6 bg-black/40 rounded-full flex items-center justify-center border-0"
-                        data-testid="button-favorite-translator"
-                      >
-                        <Heart 
-                          className={`w-3.5 h-3.5 ${isItemSaved("advanced-translator", "premium") ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`}
-                          strokeWidth={1.5}
-                        />
-                      </button>
-                      <div className="absolute bottom-2 right-3">
-                        <ChevronDown className={`w-5 h-5 text-white transition-transform ${expandedTranslator ? 'rotate-180' : ''}`} />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* 고급 번역기 확장 영역 */}
-                  {expandedTranslator && (
-                    <Card className="p-4 mt-2">
-                      <AdvancedTranslator />
-                    </Card>
-                  )}
-                </div>
-              );
-            })()}
-            
             {/* 다낭 정보광장 타이틀 */}
-            <div className="flex items-center mb-3 mt-8">
+            <div className="flex items-center mb-3 mt-2">
               <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white flex items-center gap-2">
                 <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
                 다낭 정보광장
