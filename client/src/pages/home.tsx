@@ -67,19 +67,19 @@ const dashboardCards = [
     image: currencyImage
   },
   {
-    title: "다낭 필수 관광코스",
-    subtitle: "다낭/호이안 필수 관광코스",
-    icon: MapPin,
-    href: "/spots",
-    image: landmarksImage
-  },
-  {
     title: "다낭여행 꿀팁",
     subtitle: "교통/음식/쇼핑/문화 가이드",
     icon: Lightbulb,
     href: "/travel-tips",
     image: tipsImage,
     imageHeight: "h-20"
+  },
+  {
+    title: "다낭 필수 관광코스",
+    subtitle: "다낭/호이안 필수 관광코스",
+    icon: MapPin,
+    href: "/spots",
+    image: landmarksImage
   },
   {
     title: "다낭 핫플레이스",
