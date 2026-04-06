@@ -17,7 +17,6 @@ const communityLabels: Record<string, string> = {
   travel: "여행정보",
   shopping: "쇼핑정보",
   living: "생활정보",
-  sports: "스포츠/취미",
   learning: "어학/학습",
   festival: "축제/이벤트",
   companion: "동행/모임",

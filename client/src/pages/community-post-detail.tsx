@@ -13,7 +13,7 @@ import { createPortal } from "react-dom";
 import { 
   ArrowLeft, Pin, Eye, Clock, Edit, Trash2, User,
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
-  Dumbbell, GraduationCap, PartyPopper, 
+  GraduationCap, PartyPopper, 
   UsersRound, HelpCircle,
   Reply, Send, CornerDownRight, Loader2, Shield, X
 } from "lucide-react";
@@ -24,7 +24,6 @@ const communityLabels: Record<string, string> = {
   travel: "여행정보",
   shopping: "쇼핑정보",
   living: "생활정보",
-  sports: "스포츠/취미",
   learning: "어학/학습",
   festival: "축제/이벤트",
   companion: "동행/모임",
@@ -37,7 +36,6 @@ const categoryIcons: Record<string, typeof MessageSquare> = {
   travel: Palmtree,
   shopping: ShoppingBag,
   living: Home,
-  sports: Dumbbell,
   learning: GraduationCap,
   festival: PartyPopper,
   companion: UsersRound,

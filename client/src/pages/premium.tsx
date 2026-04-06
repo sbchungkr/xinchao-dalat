@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, UsersRound, Compass, HelpCircle, LayoutGrid, RefreshCw, Copy, Plus, Pencil, Trash2, Languages } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, UsersRound, Compass, HelpCircle, LayoutGrid, RefreshCw, Copy, Plus, Pencil, Trash2, Languages } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
@@ -287,7 +287,6 @@ export default function Premium() {
     travel: "여행정보",
     shopping: "쇼핑정보",
     living: "생활정보",
-    sports: "스포츠/취미",
     learning: "어학/학습",
     festival: "축제/이벤트",
     companion: "동행/모임",
@@ -540,7 +539,6 @@ export default function Premium() {
                     travel: Palmtree,
                     shopping: ShoppingBag,
                     living: Store,
-                    sports: Dumbbell,
                     health: HeartPulse,
                     learning: GraduationCap,
                     festival: PartyPopper,
@@ -588,7 +586,6 @@ export default function Premium() {
                     travel: Palmtree,
                     shopping: ShoppingBag,
                     living: Home,
-                    sports: Dumbbell,
                     health: HeartPulse,
                     learning: GraduationCap,
                     festival: PartyPopper,

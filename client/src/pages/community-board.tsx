@@ -12,7 +12,7 @@ import { queryClient, apiRequest } from "@/lib/queryClient";
 import { 
   ArrowLeft, Pin, Eye, Clock, Search, PenSquare, 
   MessageSquare, Palmtree, ShoppingBag, Home, Store, 
-  Dumbbell, HeartPulse, GraduationCap, PartyPopper, 
+  HeartPulse, GraduationCap, PartyPopper, 
   Wallet, Scale, UsersRound, ChevronLeft, ChevronRight,
   HelpCircle, Utensils, Scissors, MapPin, Loader2, Play, ExternalLink, Shield
 } from "lucide-react";
@@ -37,7 +37,6 @@ const communityLabels: Record<string, string> = {
   travel: "여행정보",
   shopping: "쇼핑정보",
   living: "생활정보",
-  sports: "스포츠/취미",
   learning: "어학/학습",
   festival: "축제/이벤트",
   companion: "동행/모임",
@@ -50,7 +49,6 @@ const categoryIcons: Record<string, typeof MessageSquare> = {
   travel: Palmtree,
   shopping: ShoppingBag,
   living: Home,
-  sports: Dumbbell,
   learning: GraduationCap,
   festival: PartyPopper,
   companion: UsersRound,
@@ -63,7 +61,6 @@ const communityDescriptions: Record<string, string> = {
   travel: "다낭 여행 팁, 추천 코스, 숨은 명소를 공유해주세요",
   shopping: "쇼핑 정보, 할인 소식, 구매 후기를 나눠주세요",
   living: "다낭 생활에 필요한 정보를 공유해주세요",
-  sports: "스포츠, 취미 활동 정보를 공유해주세요",
   learning: "어학원, 교육, 학습 관련 정보를 공유해주세요",
   festival: "축제, 이벤트 소식을 알려주세요",
   companion: "비자런, 맛집탐방, 하이킹, 드라이브, 스포츠, 커피모임, 스터디그룹 등 동행을 구해보세요",
