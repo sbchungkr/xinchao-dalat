@@ -399,6 +399,8 @@ export default function TravelTips() {
         title="다낭여행 꿀팁"
         subtitle="다낭 여행에 유용한 정보"
         icon={Lightbulb}
+        showBack={mainCategory !== null}
+        onBack={mainCategory !== null ? () => { setMainCategory(null); setExpandedSection(null); } : undefined}
       />
 
       <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
@@ -410,7 +412,7 @@ export default function TravelTips() {
               다낭여행 도우미
             </h2>
             <div className="space-y-3 mb-4">
-              <Link href="/itinerary?from=travel-tips">
+              <Link href="/itinerary?from=travel-tips" className="block">
                 <div
                   className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-shadow"
                   data-testid="card-itinerary-shortcut"
@@ -419,12 +421,7 @@ export default function TravelTips() {
                     <img src={itineraryCardThumb} alt="나만의 여행 일정표" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end gap-3">
-                      <div
-                        className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                        style={{ backgroundColor: `${primaryColor}CC` }}
-                      >
-                        <Calendar className="w-5 h-5 text-white" />
-                      </div>
+                      <Calendar className="w-6 h-6 text-white drop-shadow flex-shrink-0" />
                       <div>
                         <h3 className="text-base font-bold text-white leading-tight">나만의 여행 일정표</h3>
                         <p className="text-xs text-white/80 mt-0.5">나만의 다낭 여행 일정을 계획하고 관리해요</p>
@@ -433,7 +430,7 @@ export default function TravelTips() {
                   </div>
                 </div>
               </Link>
-              <Link href="/communication-cards?from=travel-tips">
+              <Link href="/communication-cards?from=travel-tips" className="block">
                 <div
                   className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-shadow"
                   data-testid="card-communication-shortcut"
@@ -442,12 +439,7 @@ export default function TravelTips() {
                     <img src={communicationCardThumb} alt="베트남어 소통카드" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end gap-3">
-                      <div
-                        className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                        style={{ backgroundColor: `${primaryColor}CC` }}
-                      >
-                        <MessageCircle className="w-5 h-5 text-white" />
-                      </div>
+                      <MessageCircle className="w-6 h-6 text-white drop-shadow flex-shrink-0" />
                       <div>
                         <h3 className="text-base font-bold text-white leading-tight">베트남어 소통카드</h3>
                         <p className="text-xs text-white/80 mt-0.5">현지에서 바로 쓰는 베트남어 소통카드</p>
@@ -476,12 +468,7 @@ export default function TravelTips() {
                     <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end gap-3">
-                      <div
-                        className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                        style={{ backgroundColor: `${primaryColor}CC` }}
-                      >
-                        <IconComponent className="w-5 h-5 text-white" />
-                      </div>
+                      <IconComponent className="w-6 h-6 text-white drop-shadow flex-shrink-0" />
                       <div>
                         <h3 className="text-base font-bold text-white leading-tight">{card.label}</h3>
                         <p className="text-xs text-white/80 mt-0.5">{card.sublabel}</p>
