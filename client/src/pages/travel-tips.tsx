@@ -132,6 +132,25 @@ export default function TravelTips() {
     if (cat) setMainCategory(cat);
   }, [searchString]);
 
+  // 카테고리 선택 시 가짜 history 항목 추가 → 뒤로가기가 카테고리 목록으로 복귀
+  const selectCategory = (cat: MainCategory) => {
+    setMainCategory(cat);
+    setExpandedSection(null);
+    window.history.pushState({ travelTipsCategory: cat }, "");
+  };
+
+  // popstate 인터셉트: 뒤로가기 시 카테고리 목록으로 이동
+  useEffect(() => {
+    const handlePopState = () => {
+      if (mainCategory !== null) {
+        setMainCategory(null);
+        setExpandedSection(null);
+      }
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [mainCategory]);
+
   const toggleFavorite = (e: React.MouseEvent, sectionId: string, sectionTitle: string) => {
     e.stopPropagation();
     toggleSavedItem(sectionId, sectionTitle, "tip");
@@ -449,7 +468,7 @@ export default function TravelTips() {
                 return (
                   <button
                     key={card.id}
-                    onClick={() => { setMainCategory(card.id); setExpandedSection(null); }}
+                    onClick={() => selectCategory(card.id)}
                     className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] h-[125px] text-left w-full"
                     data-testid={`category-card-${card.id}`}
                   >
