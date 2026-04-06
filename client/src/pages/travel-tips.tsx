@@ -36,6 +36,9 @@ import etcImage from "@assets/stock_images/travel_tips_informat_ff744c17.jpg";
 import grabImage from "@assets/Grab_1768319780437.webp";
 import usimImage from "@assets/stock_images/sim_card_usim_mobile_3cdf4356.jpg";
 import immigrationImage from "@assets/stock_images/passport_boarding_pa_4dc3b1ef.jpg";
+import emergencyFirstAidImage from "@assets/stock_images/emergency_first_aid__a12259cf.jpg";
+import emergencyHospitalImage from "@assets/stock_images/emergency_hospital_a_a6880321.jpg";
+import lostPersonImage from "@assets/87396635-H-768x525_1769043510551.webp";
 
 import itineraryCardThumb from "@assets/itinerary-card-compressed.jpg";
 import communicationCardThumb from "@assets/comm-card-v4.jpg";
@@ -93,12 +96,12 @@ const usimSelectionTips = [
 ];
 
 const emergencyCards = [
-  { id: "emergency", title: "긴급 전화번호", icon: Phone, color: "#FF4444", desc: "경찰·앰뷸런스·소방 번호" },
-  { id: "lostperson", title: "아이/노인 실종", icon: AlertCircle, color: "#FF6B6B", desc: "실종 시 대처 가이드" },
-  { id: "passport", title: "여권분실", icon: Flag, color: "#5B8DEF", desc: "여권 분실 시 절차" },
-  { id: "theft", title: "물품도난", icon: Shield, color: "#9B59B6", desc: "도난 신고 및 대처" },
-  { id: "accident", title: "교통사고", icon: Car, color: "#E67E22", desc: "사고 발생 시 행동 요령" },
-  { id: "hospital", title: "병원 정보", icon: Heart, color: "#2ECC71", desc: "다낭 주요 병원 안내" },
+  { id: "emergency", title: "긴급 전화번호", icon: Phone, color: "#FF4444", image: emergencyFirstAidImage },
+  { id: "lostperson", title: "아이/노인 실종", icon: AlertCircle, color: "#FF6B6B", image: lostPersonImage },
+  { id: "passport", title: "여권분실", icon: Flag, color: "#5B8DEF", image: immigrationImage },
+  { id: "theft", title: "물품도난", icon: Shield, color: "#9B59B6", image: emergencyFirstAidImage },
+  { id: "accident", title: "교통사고", icon: Car, color: "#E67E22", image: transportImage },
+  { id: "hospital", title: "병원 정보", icon: Heart, color: "#2ECC71", image: emergencyHospitalImage },
 ];
 
 type MainCategory = "tips" | "airport" | "emergency";
@@ -108,7 +111,7 @@ export default function TravelTips() {
   const { isItemSaved, toggleItem: toggleSavedItem } = useSavedItems();
   const searchString = useSearch();
 
-  const [mainCategory, setMainCategory] = useState<MainCategory>("tips");
+  const [mainCategory, setMainCategory] = useState<MainCategory>("airport");
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
 
@@ -382,8 +385,8 @@ export default function TravelTips() {
   const currentAirportSection = airportSections.find(s => s.id === expandedSection);
 
   const TABS: { id: MainCategory; label: string }[] = [
-    { id: "tips", label: "다낭여행 팁" },
     { id: "airport", label: "공항입국 가이드" },
+    { id: "tips", label: "다낭여행 팁" },
     { id: "emergency", label: "긴급상황 발생시" },
   ];
 
@@ -396,7 +399,8 @@ export default function TravelTips() {
       />
 
       <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
-        {/* 상단 빠른 이동 카드 */}
+        {/* 다낭여행 도우미 */}
+        <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">다낭여행 도우미</h2>
         <div className="grid grid-cols-2 gap-3 mb-4">
           <Link href="/itinerary">
             <div
@@ -498,7 +502,7 @@ export default function TravelTips() {
 
         {/* 공항입국 가이드 */}
         {mainCategory === "airport" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
             {airportSections.map((section) => {
               const IconComponent = section.icon;
               return (
@@ -509,14 +513,13 @@ export default function TravelTips() {
                   style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
                   data-testid={`airport-card-${section.id}`}
                 >
-                  <div className="aspect-[21/9] relative overflow-hidden">
+                  <div className="relative aspect-[16/9]">
                     <img src={section.image} alt={section.name} className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <div className="absolute bottom-2 left-2 right-2">
-                      <h3 className="font-bold text-white text-base flex items-center gap-1.5">
-                        <IconComponent className="w-4 h-4" />
-                        {section.name}
-                      </h3>
+                  </div>
+                  <div className="px-2 py-1.5">
+                    <div className="flex items-center gap-1.5">
+                      <IconComponent className="w-3.5 h-3.5" style={{ color: primaryColor }} />
+                      <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">{section.name}</h3>
                     </div>
                   </div>
                 </div>
@@ -527,23 +530,24 @@ export default function TravelTips() {
 
         {/* 긴급상황 발생시 */}
         {mainCategory === "emergency" && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
             {emergencyCards.map((card) => {
               const IconComponent = card.icon;
               return (
                 <Link href={`/emergency?section=${card.id}`} key={card.id}>
                   <div
-                    className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                    className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer"
                     data-testid={`emergency-card-${card.id}`}
                   >
-                    <div
-                      className="w-10 h-10 rounded-full flex items-center justify-center mb-3"
-                      style={{ backgroundColor: `${card.color}20` }}
-                    >
-                      <IconComponent className="w-5 h-5" style={{ color: card.color }} />
+                    <div className="relative aspect-[16/9]">
+                      <img src={card.image} alt={card.title} className="w-full h-full object-cover" />
                     </div>
-                    <p className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">{card.title}</p>
-                    <p className="text-xs text-[#999999]">{card.desc}</p>
+                    <div className="px-2 py-1.5">
+                      <div className="flex items-center gap-1.5">
+                        <IconComponent className="w-3.5 h-3.5" style={{ color: card.color }} />
+                        <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">{card.title}</h3>
+                      </div>
+                    </div>
                   </div>
                 </Link>
               );
