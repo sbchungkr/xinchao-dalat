@@ -450,7 +450,7 @@ export default function PlaceDetailPage() {
                 <div>
                   <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                     <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                    유튜버 링크
+                    유튜버 소통채널/커뮤니티
                   </h3>
                   <div className="space-y-1">
                     {kakaoUrl && (
@@ -470,16 +470,6 @@ export default function PlaceDetailPage() {
                   <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                     <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
                     유튜버 제휴업체
-                    {isYoutuberOwner && (
-                      <button
-                        onClick={() => setShowAffiliateEdit(true)}
-                        className="ml-auto text-xs font-medium text-white px-3 py-1 rounded-full"
-                        style={{ backgroundColor: primaryColor }}
-                        data-testid="button-edit-affiliates"
-                      >
-                        + 업체 관리
-                      </button>
-                    )}
                   </h3>
                   {affiliateBusinesses.length > 0 ? (
                     <div className="space-y-2">
@@ -497,7 +487,7 @@ export default function PlaceDetailPage() {
                     </div>
                   ) : (
                     <p className="text-sm text-[#999999]">
-                      {isYoutuberOwner ? "제휴업체를 추가해 주세요" : "제휴업체 정보 준비 중"}
+                      제휴업체 정보 준비 중
                     </p>
                   )}
                 </div>

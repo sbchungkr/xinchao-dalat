@@ -784,7 +784,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
       <div className="h-full w-full overflow-y-auto">
         <div className="relative min-h-full">
           <div className="relative w-full" style={{ aspectRatio: '3 / 1.95' }}>
-            {place.category === 'youtuber' ? (
+            {place.category === 'youtuber' && !place.mainImage ? (
               <div className="w-full h-full bg-[#F5F5F5] dark:bg-[#2A2A2A] flex items-center justify-center">
                 <svg viewBox="0 0 68 48" className="w-1/3 max-w-[160px]" fill="none">
                   <rect width="68" height="48" rx="14" fill="#FF0000"/>
@@ -793,7 +793,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
               </div>
             ) : (
               <img 
-                src={place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
+                src={place.mainImage || place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
                 alt={place.name}
                 className="w-full h-full object-cover"
               />
@@ -958,7 +958,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                   <div>
                     <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                       <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                      유튜버 링크
+                      유튜버 소통채널/커뮤니티
                     </h3>
                     <div className="space-y-1">
                       {place.kakaoUrl && (
@@ -980,16 +980,6 @@ const PlaceDetailView = memo(function PlaceDetailView({
                     <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                       <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
                       유튜버 제휴업체
-                      {isYoutuberOwner && (
-                        <button
-                          onClick={() => setShowAffiliateEdit(true)}
-                          className="ml-auto text-xs font-medium text-white px-3 py-1 rounded-full"
-                          style={{ backgroundColor: primaryColor }}
-                          data-testid="button-edit-affiliates"
-                        >
-                          + 업체 관리
-                        </button>
-                      )}
                     </h3>
                     {affiliateBusinesses.length > 0 ? (
                       <div className="space-y-2">
@@ -1007,7 +997,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                       </div>
                     ) : (
                       <p className="text-sm text-[#999999]">
-                        {isYoutuberOwner ? "제휴업체를 추가해 주세요" : "제휴업체 정보 준비 중"}
+                        제휴업체 정보 준비 중
                       </p>
                     )}
                   </div>
