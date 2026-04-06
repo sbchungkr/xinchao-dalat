@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useMemo, memo, useCallback } from "react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle, CalendarPlus, Smartphone, GraduationCap, Stethoscope, Plane, Dumbbell, Landmark, Youtube, Users } from "lucide-react";
+import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle, CalendarPlus, Smartphone, GraduationCap, Stethoscope, Plane, Dumbbell, Landmark, Youtube, Users, Store } from "lucide-react";
 import { FaMotorcycle } from "react-icons/fa";
 import { ReservationModal, type AffiliateBusiness } from "@/components/reservation-modal";
 import { Button } from "@/components/ui/button";
@@ -1400,6 +1400,7 @@ const CATEGORY_ICONS: Record<string, any> = {
   "Landmark": Landmark,
   "Youtube": Youtube,
   "Users": Users,
+  "Store": Store,
 };
 
 const SAMPLE_IMAGES: Record<string, string> = {
@@ -1458,6 +1459,7 @@ const SAMPLE_IMAGES_VN: Record<string, string> = {
   "vn-clinic": "/clinic-images/vn-vinmec-hospital.jpg",
   "vn-electronics": "/electronics-images/thegioidong.jpg",
   "vn-sports": "/sports-images/aurora-sport.jpg",
+  "vn-market": "/category-images/mart.webp",
 };
 
 // 카테고리 기반 fallback 이미지 가져오기 헬퍼 함수
