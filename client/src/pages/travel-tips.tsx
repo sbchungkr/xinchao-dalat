@@ -5,7 +5,7 @@ import {
   Car, ClipboardCheck, Smartphone, Banknote, AlertTriangle,
   Wallet, Zap, FileCheck, Luggage, AlertCircle, Shield, CreditCard,
   MapPin, ShoppingBag, Info, Settings, Calendar, MessageCircle,
-  Phone, Flag, Compass
+  Phone, Flag, Compass, ArrowLeft, Plane, Map, type LucideIcon
 } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -109,12 +109,18 @@ const emergencyCards = [
 
 type MainCategory = "tips" | "airport" | "emergency";
 
+const CATEGORY_CARDS: { id: MainCategory; label: string; sublabel: string; image: string; icon: LucideIcon }[] = [
+  { id: "airport", label: "공항입국 가이드", sublabel: "입국수속·유심·환전·그랩", image: immigrationImage, icon: Plane },
+  { id: "tips", label: "다낭여행 팁", sublabel: "교통·맛집·쇼핑·날씨 등 꿀팁", image: seasonImage, icon: Map },
+  { id: "emergency", label: "긴급상황 발생시", sublabel: "긴급전화·여권분실·도난 등", image: emergencyCallImage, icon: AlertTriangle },
+];
+
 export default function TravelTips() {
   const { primaryColor } = useTheme();
   const { isItemSaved, toggleItem: toggleSavedItem } = useSavedItems();
   const searchString = useSearch();
 
-  const [mainCategory, setMainCategory] = useState<MainCategory>("airport");
+  const [mainCategory, setMainCategory] = useState<MainCategory | null>(null);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
 
@@ -387,12 +393,6 @@ export default function TravelTips() {
   const currentTipsSection = travelTipsData.sections.find(s => s.id === expandedSection);
   const currentAirportSection = airportSections.find(s => s.id === expandedSection);
 
-  const TABS: { id: MainCategory; label: string }[] = [
-    { id: "airport", label: "공항입국 가이드" },
-    { id: "tips", label: "다낭여행 팁" },
-    { id: "emergency", label: "긴급상황 발생시" },
-  ];
-
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader
@@ -446,23 +446,51 @@ export default function TravelTips() {
           </Link>
         </div>
 
-        {/* 카테고리 탭 */}
-        <div className="flex rounded-xl bg-[#EEEEEE] dark:bg-[#2A2C2E] p-1 mb-4 gap-1">
-          {TABS.map(tab => (
-            <button
-              key={tab.id}
-              onClick={() => { setMainCategory(tab.id); setExpandedSection(null); }}
-              className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-all ${
-                mainCategory === tab.id
-                  ? "bg-white dark:bg-[#3A3C3E] text-[#1A1A1A] dark:text-[#ECEDEE] shadow-sm"
-                  : "text-[#666666] dark:text-[#999999]"
-              }`}
-              data-testid={`tab-${tab.id}`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+        {/* 카테고리 선택 카드 (null 상태) */}
+        {mainCategory === null && (
+          <div className="space-y-3 mb-4">
+            {CATEGORY_CARDS.map((card) => {
+              const IconComponent = card.icon;
+              return (
+                <button
+                  key={card.id}
+                  onClick={() => { setMainCategory(card.id); setExpandedSection(null); }}
+                  className="w-full bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left"
+                  data-testid={`category-card-${card.id}`}
+                >
+                  <div className="relative aspect-[16/7]">
+                    <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end gap-3">
+                      <div
+                        className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                        style={{ backgroundColor: `${primaryColor}CC` }}
+                      >
+                        <IconComponent className="w-5 h-5 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="text-base font-bold text-white leading-tight">{card.label}</h3>
+                        <p className="text-xs text-white/80 mt-0.5">{card.sublabel}</p>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* 카테고리 선택됐을 때 뒤로가기 버튼 */}
+        {mainCategory !== null && (
+          <button
+            onClick={() => { setMainCategory(null); setExpandedSection(null); }}
+            className="flex items-center gap-1.5 mb-4 text-sm font-medium text-[#666666] dark:text-[#BBBBBB] hover:text-[#1A1A1A] dark:hover:text-[#ECEDEE] transition-colors"
+            data-testid="button-back-to-categories"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>카테고리 선택으로 돌아가기</span>
+          </button>
+        )}
 
         {/* 다낭여행 팁 */}
         {mainCategory === "tips" && (
