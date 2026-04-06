@@ -90,7 +90,7 @@ const dashboardCards = [
     image: hotplacesImage
   },
   {
-    title: "프리미엄 정보/장기거주자용 정보",
+    title: "공지/뉴스/게시판",
     subtitle: "",
     icon: Crown,
     href: "/premium",
