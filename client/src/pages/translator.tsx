@@ -1,8 +1,6 @@
 import { useState, useRef } from "react";
 import { 
   ArrowLeft, 
-  RefreshCw, 
-  XCircle, 
   Volume2,
   Loader2,
   Plane,
@@ -241,91 +239,10 @@ export default function Translator() {
           </div>
         </div>
 
-        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">텍스트 번역</h2>
-        <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-5 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex-1 text-center">
-              <span className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                {fromLang === "ko" ? "한국어" : "베트남어"}
-              </span>
-            </div>
-            <button
-              className="w-10 h-10 rounded-full flex items-center justify-center"
-              style={{ backgroundColor: `${primaryColor}15` }}
-              onClick={swapLanguages}
-              data-testid="button-swap-languages"
-            >
-              <RefreshCw className="w-5 h-5" style={{ color: primaryColor }} />
-            </button>
-            <div className="flex-1 text-center">
-              <span className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                {fromLang === "ko" ? "베트남어" : "한국어"}
-              </span>
-            </div>
-          </div>
-
-          <div className="mb-4">
-            <div className="flex justify-between items-center mb-2">
-              <span className="text-[13px] text-[#666666] dark:text-[#999999]">
-                {fromLang === "ko" ? "한국어 입력" : "베트남어 입력"}
-              </span>
-              {inputText.length > 0 && (
-                <button onClick={clearInput} className="p-1" data-testid="button-clear-input">
-                  <XCircle className="w-5 h-5 text-[#999999]" />
-                </button>
-              )}
-            </div>
-            <textarea
-              className="w-full min-h-[100px] bg-[#F8F9FA] dark:bg-[#2A2A2A] rounded-2xl p-4 text-lg text-[#1A1A1A] dark:text-[#ECEDEE] border-none resize-y font-[inherit] placeholder:text-[#999999]"
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              placeholder={fromLang === "ko" ? "안녕하세요" : "Xin chào"}
-              maxLength={500}
-              data-testid="textarea-input"
-            />
-            <div className="mt-3">
-              <button
-                className="w-full py-3 rounded-2xl"
-                style={{ backgroundColor: primaryColor }}
-                onClick={translate}
-                disabled={isTranslating}
-                data-testid="button-translate"
-              >
-                <span className="text-[15px] font-semibold text-white">
-                  {isTranslating ? "번역 중..." : "번역하기"}
-                </span>
-              </button>
-            </div>
-          </div>
-
-          <div className="h-px bg-[#E0E0E0] dark:bg-[#444444] mb-4" />
-
-          <div className="bg-[#F8F9FA] dark:bg-[#2A2A2A] rounded-2xl p-4">
-            <div className="flex justify-between items-center mb-2">
-              <span className="text-[13px] text-[#666666] dark:text-[#999999]">
-                {fromLang === "ko" ? "베트남어" : "한국어"}
-              </span>
-              {translatedText && fromLang === "ko" && (
-                <button
-                  className="w-9 h-9 rounded-full flex items-center justify-center"
-                  style={{ backgroundColor: `${primaryColor}15` }}
-                  onClick={() => speakVietnamese(translatedText)}
-                  disabled={isSpeakingResult}
-                  data-testid="button-speak-result"
-                >
-                  {isSpeakingResult ? (
-                    <Loader2 className="w-5 h-5 animate-spin" style={{ color: primaryColor }} />
-                  ) : (
-                    <Volume2 className="w-5 h-5" style={{ color: primaryColor }} />
-                  )}
-                </button>
-              )}
-            </div>
-            <div className="text-xl font-medium text-[#1A1A1A] dark:text-[#ECEDEE] min-h-[60px]" data-testid="text-translation">
-              {translatedText || "번역 결과가 여기에 표시됩니다"}
-            </div>
-          </div>
-        </div>
+        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">한국어-베트남어 AI 번역기</h2>
+        <Card className="p-4 mb-3" data-testid="section-ai-translator">
+          <AdvancedTranslator />
+        </Card>
 
         <div 
           className="flex rounded-2xl p-3 mb-5 items-start"
@@ -334,15 +251,10 @@ export default function Translator() {
           <div className="flex-1 flex flex-wrap items-start">
             <span className="text-[13px] font-bold mr-1" style={{ color: primaryColor }}>Tip!</span>
             <span className="text-[13px] leading-[18px] flex-1 text-[#1A1A1A] dark:text-[#ECEDEE]">
-              베트남어는 정확한 성조 없이 발음하면 현지인이 이해하기 어려우니, 직접 말하기보다 번역된 문장을 보여주세요.
+              베트남어는 정확한 성조 없이 발음하면 현지인이 이해하기 어려우니, 직접 말하기보다 번역된 문장을 보여주거나 AI통역음성을 들려주세요.
             </span>
           </div>
         </div>
-
-        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">한국어-베트남어 AI 번역기</h2>
-        <Card className="p-4 mb-5" data-testid="section-ai-translator">
-          <AdvancedTranslator />
-        </Card>
 
         <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">상황별 자주 쓰는 표현</h2>
         <div className="grid grid-cols-3 md:grid-cols-5 gap-2">
