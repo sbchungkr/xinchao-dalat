@@ -958,7 +958,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                   <div>
                     <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                       <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                      유튜버 소통채널/커뮤니티
+                      소통채널
                     </h3>
                     <div className="space-y-1">
                       {place.kakaoUrl && (
@@ -975,11 +975,11 @@ const PlaceDetailView = memo(function PlaceDetailView({
                     </div>
                   </div>
 
-                  {/* 유튜버 제휴업체 섹션 */}
+                  {/* 제휴업체 섹션 */}
                   <div>
                     <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                       <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                      유튜버 제휴업체
+                      제휴업체
                     </h3>
                     {affiliateBusinesses.length > 0 ? (
                       <div className="space-y-2">
