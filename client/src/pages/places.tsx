@@ -2173,19 +2173,19 @@ export default function Places() {
     }
     
     // 유튜버 카테고리는 구독자수 내림차순 정렬
+    const parseCountFromPhone = (phone: string): number => {
+      if (!phone) return 0;
+      const cleaned = phone.replace(/구독자 |회원 /g, '').replace('명', '').replace(/,/g, '').trim();
+      if (cleaned.includes('만')) return Math.round(parseFloat(cleaned.replace('만', '')) * 10000);
+      if (cleaned.includes('천')) return Math.round(parseFloat(cleaned.replace('천', '')) * 1000);
+      return parseInt(cleaned, 10) || 0;
+    };
     if (expandedCategory === 'youtuber') {
-      const parseSubscribers = (phone: string): number => {
-        if (!phone) return 0;
-        const cleaned = phone.replace('구독자 ', '').replace('명', '').replace(/,/g, '').trim();
-        if (cleaned.includes('만')) {
-          return Math.round(parseFloat(cleaned.replace('만', '')) * 10000);
-        }
-        if (cleaned.includes('천')) {
-          return Math.round(parseFloat(cleaned.replace('천', '')) * 1000);
-        }
-        return parseInt(cleaned, 10) || 0;
-      };
-      filtered = [...filtered].sort((a, b) => parseSubscribers(b.phone || '') - parseSubscribers(a.phone || ''));
+      filtered = [...filtered].sort((a, b) => parseCountFromPhone(b.phone || '') - parseCountFromPhone(a.phone || ''));
+    }
+    // 네이버카페 카테고리는 회원수 내림차순 정렬
+    if (expandedCategory === 'navercafe') {
+      filtered = [...filtered].sort((a, b) => parseCountFromPhone(b.phone || '') - parseCountFromPhone(a.phone || ''));
     }
 
     return filtered;
@@ -2706,7 +2706,13 @@ export default function Places() {
                   >
                     <div 
                       className="aspect-[16/9] relative cursor-pointer"
-                      onClick={() => setSelectedPlace(place)}
+                      onClick={() => {
+                        if (place.category === 'navercafe') {
+                          if (place.website) window.open(place.website, '_blank', 'noopener,noreferrer');
+                        } else {
+                          setSelectedPlace(place);
+                        }
+                      }}
                     >
                       {place.category === 'youtuber' && !place.mainImage ? (
                         <div className="w-full h-full bg-[#F5F5F5] dark:bg-[#2A2A2A] flex items-center justify-center">
@@ -2723,13 +2729,15 @@ export default function Places() {
                           fallbackSrc={getCategoryFallbackImage(place.category, place.businessOrigin)}
                         />
                       )}
-                      <FavoriteButton
-                        placeId={place.id}
-                        placeName={place.name}
-                        category={place.category}
-                        image={place.mainImage || place.galleryImages?.[0] || place.images?.[0]}
-                        className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full flex items-center justify-center bg-black/50"
-                      />
+                      {place.category !== 'navercafe' && (
+                        <FavoriteButton
+                          placeId={place.id}
+                          placeName={place.name}
+                          category={place.category}
+                          image={place.mainImage || place.galleryImages?.[0] || place.images?.[0]}
+                          className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full flex items-center justify-center bg-black/50"
+                        />
+                      )}
                     </div>
                     <div className="px-2 py-1.5">
                       <div className="flex items-center gap-1 min-w-0">
@@ -2740,9 +2748,15 @@ export default function Places() {
                             {place.phone.replace('구독자 ', '')}
                           </span>
                         )}
+                        {place.category === 'navercafe' && place.phone && (
+                          <span className="flex items-center gap-0.5 bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 text-[10px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 whitespace-nowrap">
+                            <Users className="w-2 h-2" />
+                            {place.phone.replace('회원 ', '')}
+                          </span>
+                        )}
                       </div>
                       <p className="text-[11px] text-[#999999] truncate">
-                        {place.category === 'youtuber' ? '다낭 유튜버' : (currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || CATEGORY_ID_KO[place.subcategory] || place.subcategory)}
+                        {place.category === 'youtuber' ? '다낭 유튜버' : place.category === 'navercafe' ? '네이버 카페' : (currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || CATEGORY_ID_KO[place.subcategory] || place.subcategory)}
                       </p>
                     </div>
                   </div>
