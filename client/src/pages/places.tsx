@@ -1423,7 +1423,7 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "clinic": "/category-images/clinic.jpg",
   "sports": "/sports-images/danang-phansurf.jpg",
   "bank": "/bank-images/shinhan-bank.jpg",
-  "youtuber": "/youtuber-images/category-thumbnail.png",
+  "youtuber": "/youtuber-images/youtube-logo.svg",
 };
 
 const FLAG_KOREAN = "https://flagcdn.com/w40/kr.png";
