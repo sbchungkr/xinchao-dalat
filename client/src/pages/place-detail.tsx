@@ -278,11 +278,10 @@ export default function PlaceDetailPage() {
       <div className="max-w-4xl mx-auto">
         <div className="relative w-full" style={{ aspectRatio: "3 / 1.95" }}>
           {isYoutuber ? (
-            <div className="w-full h-full bg-[#FF0000] flex items-center justify-center">
-              <svg viewBox="0 0 90 63" className="w-1/2 max-w-[200px]" fill="none">
-                <rect width="90" height="63" rx="14" fill="white" fillOpacity="0.15"/>
-                <path d="M88.1 9.9C87 6 84 3 80.1 1.9 73.1 0 45 0 45 0S16.9 0 9.9 1.9C6 3 3 6 1.9 9.9 0 16.9 0 31.5 0 31.5s0 14.6 1.9 21.6C3 57 6 60 9.9 61.1 16.9 63 45 63 45 63s28.1 0 35.1-1.9C84 60 87 57 88.1 53.1 90 46.1 90 31.5 90 31.5s0-14.6-1.9-21.6z" fill="white"/>
-                <path d="M36 45L59.4 31.5 36 18V45z" fill="#FF0000"/>
+            <div className="w-full h-full bg-[#F5F5F5] dark:bg-[#2A2A2A] flex items-center justify-center">
+              <svg viewBox="0 0 68 48" className="w-1/3 max-w-[160px]" fill="none">
+                <rect width="68" height="48" rx="14" fill="#FF0000"/>
+                <path d="M45 24L27 14V34L45 24Z" fill="white"/>
               </svg>
             </div>
           ) : (

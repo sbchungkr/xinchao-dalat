@@ -754,11 +754,10 @@ const PlaceDetailView = memo(function PlaceDetailView({
         <div className="relative min-h-full">
           <div className="relative w-full" style={{ aspectRatio: '3 / 1.95' }}>
             {place.category === 'youtuber' ? (
-              <div className="w-full h-full bg-[#FF0000] flex items-center justify-center">
-                <svg viewBox="0 0 90 63" className="w-1/2 max-w-[200px]" fill="none">
-                  <rect width="90" height="63" rx="14" fill="white" fillOpacity="0.15"/>
-                  <path d="M88.1 9.9C87 6 84 3 80.1 1.9 73.1 0 45 0 45 0S16.9 0 9.9 1.9C6 3 3 6 1.9 9.9 0 16.9 0 31.5 0 31.5s0 14.6 1.9 21.6C3 57 6 60 9.9 61.1 16.9 63 45 63 45 63s28.1 0 35.1-1.9C84 60 87 57 88.1 53.1 90 46.1 90 31.5 90 31.5s0-14.6-1.9-21.6z" fill="white"/>
-                  <path d="M36 45L59.4 31.5 36 18V45z" fill="#FF0000"/>
+              <div className="w-full h-full bg-[#F5F5F5] dark:bg-[#2A2A2A] flex items-center justify-center">
+                <svg viewBox="0 0 68 48" className="w-1/3 max-w-[160px]" fill="none">
+                  <rect width="68" height="48" rx="14" fill="#FF0000"/>
+                  <path d="M45 24L27 14V34L45 24Z" fill="white"/>
                 </svg>
               </div>
             ) : (
@@ -2027,6 +2026,19 @@ export default function Places() {
       });
     }
     
+    // 유튜버 카테고리는 구독자수 내림차순 정렬
+    if (expandedCategory === 'youtuber') {
+      const parseSubscribers = (phone: string): number => {
+        if (!phone) return 0;
+        const cleaned = phone.replace('구독자 ', '').replace('명', '').replace(/,/g, '');
+        if (cleaned.includes('만')) {
+          return Math.round(parseFloat(cleaned.replace('만', '')) * 10000);
+        }
+        return parseInt(cleaned, 10) || 0;
+      };
+      filtered = [...filtered].sort((a, b) => parseSubscribers(b.phone || '') - parseSubscribers(a.phone || ''));
+    }
+
     return filtered;
   };
 
@@ -2548,10 +2560,10 @@ export default function Places() {
                       onClick={() => setSelectedPlace(place)}
                     >
                       {place.category === 'youtuber' ? (
-                        <div className="w-full h-full bg-[#FF0000] flex items-center justify-center">
-                          <svg viewBox="0 0 90 63" className="w-2/3" fill="none">
-                            <path d="M88.1 9.9C87 6 84 3 80.1 1.9 73.1 0 45 0 45 0S16.9 0 9.9 1.9C6 3 3 6 1.9 9.9 0 16.9 0 31.5 0 31.5s0 14.6 1.9 21.6C3 57 6 60 9.9 61.1 16.9 63 45 63 45 63s28.1 0 35.1-1.9C84 60 87 57 88.1 53.1 90 46.1 90 31.5 90 31.5s0-14.6-1.9-21.6z" fill="white"/>
-                            <path d="M36 45L59.4 31.5 36 18V45z" fill="#FF0000"/>
+                        <div className="w-full h-full bg-[#F5F5F5] dark:bg-[#2A2A2A] flex items-center justify-center">
+                          <svg viewBox="0 0 68 48" className="w-2/5" fill="none">
+                            <rect width="68" height="48" rx="14" fill="#FF0000"/>
+                            <path d="M45 24L27 14V34L45 24Z" fill="white"/>
                           </svg>
                         </div>
                       ) : (
@@ -2563,7 +2575,7 @@ export default function Places() {
                         />
                       )}
                       {place.category === 'youtuber' && place.phone && (
-                        <div className="absolute bottom-1.5 left-1.5 flex items-center gap-1 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                        <div className="absolute bottom-1.5 right-1.5 flex items-center gap-1 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                           <Users className="w-2.5 h-2.5" />
                           {place.phone.replace('구독자 ', '')}
                         </div>
@@ -2579,7 +2591,7 @@ export default function Places() {
                     <div className="px-2 py-1.5">
                       <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{place.name}</h3>
                       <p className="text-[11px] text-[#999999] truncate">
-                        {currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || CATEGORY_ID_KO[place.subcategory] || place.subcategory}
+                        {place.category === 'youtuber' ? '유튜버' : (currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || CATEGORY_ID_KO[place.subcategory] || place.subcategory)}
                       </p>
                     </div>
                   </div>
