@@ -4,7 +4,7 @@ import { MessageCircle, X, ChevronLeft, ChevronRight, Heart } from "lucide-react
 import { useTheme } from "@/components/theme-provider";
 import { useSavedItems } from "@/hooks/use-saved-items";
 import { useToast } from "@/hooks/use-toast";
-import { useLocation } from "wouter";
+import { useLocation, useSearch } from "wouter";
 import premiumData from "@/data/premium-data.json";
 
 // 원본 이미지 (모달용)
@@ -121,6 +121,8 @@ export default function CommunicationCards() {
   const { toast } = useToast();
   const { isItemSaved, toggleItem } = useSavedItems();
   const [, setLocation] = useLocation();
+  const searchString = useSearch();
+  const fromTravelTips = new URLSearchParams(searchString).get("from") === "travel-tips";
   const primaryColor = "#5DBDBD";
   
   const [selectedFilter, setSelectedFilter] = useState<string>("");
@@ -188,7 +190,7 @@ export default function CommunicationCards() {
         subtitle="여행 중 유용한 한국어-베트남어 소통카드"
         icon={MessageCircle}
         showBack
-        onBack={() => setLocation("/premium")}
+        onBack={() => setLocation(fromTravelTips ? "/travel-tips" : "/premium")}
       />
       
       <main className="px-4 py-4 max-w-7xl mx-auto">

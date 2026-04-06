@@ -402,49 +402,63 @@ export default function TravelTips() {
       />
 
       <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
-        {/* 다낭여행 도우미 */}
-        <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-1.5">
-          <Compass className="w-5 h-5" style={{ color: primaryColor }} />
-          다낭여행 도우미
-        </h2>
-        <div className="grid grid-cols-2 gap-3 mb-4">
-          <Link href="/itinerary">
-            <div
-              className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-shadow"
-              data-testid="card-itinerary-shortcut"
-            >
-              <div className="relative aspect-[16/8]">
-                <img
-                  src={itineraryCardThumb}
-                  alt="나만의 여행 일정표"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="py-1.5 px-2 flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-                <span className="text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-1">나만의 여행 일정표</span>
-              </div>
+        {/* 다낭여행 도우미 - 카테고리 미선택 시에만 표시 */}
+        {mainCategory === null && (
+          <>
+            <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-1.5">
+              <Compass className="w-5 h-5" style={{ color: primaryColor }} />
+              다낭여행 도우미
+            </h2>
+            <div className="space-y-3 mb-4">
+              <Link href="/itinerary?from=travel-tips">
+                <div
+                  className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-shadow"
+                  data-testid="card-itinerary-shortcut"
+                >
+                  <div className="relative aspect-[16/7]">
+                    <img src={itineraryCardThumb} alt="나만의 여행 일정표" className="w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end gap-3">
+                      <div
+                        className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                        style={{ backgroundColor: `${primaryColor}CC` }}
+                      >
+                        <Calendar className="w-5 h-5 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="text-base font-bold text-white leading-tight">나만의 여행 일정표</h3>
+                        <p className="text-xs text-white/80 mt-0.5">나만의 다낭 여행 일정을 계획하고 관리해요</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+              <Link href="/communication-cards?from=travel-tips">
+                <div
+                  className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-shadow"
+                  data-testid="card-communication-shortcut"
+                >
+                  <div className="relative aspect-[16/7]">
+                    <img src={communicationCardThumb} alt="베트남어 소통카드" className="w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end gap-3">
+                      <div
+                        className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                        style={{ backgroundColor: `${primaryColor}CC` }}
+                      >
+                        <MessageCircle className="w-5 h-5 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="text-base font-bold text-white leading-tight">베트남어 소통카드</h3>
+                        <p className="text-xs text-white/80 mt-0.5">현지에서 바로 쓰는 베트남어 소통카드</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Link>
             </div>
-          </Link>
-          <Link href="/communication-cards">
-            <div
-              className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-shadow"
-              data-testid="card-communication-shortcut"
-            >
-              <div className="relative aspect-[16/8]">
-                <img
-                  src={communicationCardThumb}
-                  alt="베트남어 소통카드"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="py-1.5 px-2 flex items-center gap-1.5">
-                <MessageCircle className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-                <span className="text-sm font-medium text-[#1A1A1A] dark:text-white line-clamp-1">베트남어 소통카드</span>
-              </div>
-            </div>
-          </Link>
-        </div>
+          </>
+        )}
 
         {/* 카테고리 선택 카드 (null 상태) */}
         {mainCategory === null && (

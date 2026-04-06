@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useSearch, useLocation } from "wouter";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -220,6 +221,9 @@ export default function ItineraryPage() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
   const { user } = useAuth();
+  const searchString = useSearch();
+  const [, setLocation] = useLocation();
+  const fromTravelTips = new URLSearchParams(searchString).get("from") === "travel-tips";
   const {
     itineraries,
     isLoading,
@@ -1451,6 +1455,8 @@ export default function ItineraryPage() {
       <PageHeader 
         title="나만의 일정표"
         subtitle="여행 일정 관리"
+        showBack={fromTravelTips}
+        onBack={fromTravelTips ? () => setLocation("/travel-tips") : undefined}
       />
       
       <main className="px-4 py-4 max-w-lg lg:max-w-2xl mx-auto space-y-4">
