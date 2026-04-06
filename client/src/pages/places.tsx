@@ -71,7 +71,7 @@ const CATEGORY_ID_KO: Record<string, string> = {
   "beauty": "뷰티",
   "youtuber": "다낭 유튜버",
   "youtube": "유튜브 채널",
-  "navercafe": "다낭 네이버카페",
+  "navercafe": "네이버카페",
   "vn-massage": "마사지",
   "vn-restaurant": "식당",
   "vn-restaurant-pho": "쌀국수/면요리",

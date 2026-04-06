@@ -51,7 +51,7 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "motorbike": "바이크렌탈",
   "exchange": "환전소",
   "youtuber": "다낭 유튜버",
-  "navercafe": "다낭 네이버카페",
+  "navercafe": "네이버카페",
   "talkingbar": "토킹바",
   "karaoke": "가라오케/노래방",
   "souvenir": "기념품샵",
