@@ -396,7 +396,7 @@ export default function TravelTips() {
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader
-        title="다낭여행 꿀팁"
+        title="다낭여행 도우미"
         subtitle="다낭 여행에 유용한 정보"
         icon={Lightbulb}
         showBack={mainCategory !== null}

@@ -67,7 +67,7 @@ const dashboardCards = [
     image: currencyImage
   },
   {
-    title: "다낭여행 꿀팁",
+    title: "다낭여행 도우미",
     subtitle: "교통/음식/쇼핑/문화 가이드",
     icon: Lightbulb,
     href: "/travel-tips",
