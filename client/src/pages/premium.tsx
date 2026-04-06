@@ -428,8 +428,8 @@ export default function Premium() {
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20 protected-content">
       <PageHeader 
-        title="프리미엄 가이드"
-        subtitle="다낭 여행 상세 정보"
+        title="공지/뉴스/게시판"
+        subtitle="공관공지 · 뉴스 · 정보광장 게시판"
         icon={Crown}
       />
       <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
