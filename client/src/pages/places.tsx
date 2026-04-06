@@ -2184,9 +2184,12 @@ export default function Places() {
     if (expandedCategory === 'youtuber') {
       const parseSubscribers = (phone: string): number => {
         if (!phone) return 0;
-        const cleaned = phone.replace('구독자 ', '').replace('명', '').replace(/,/g, '');
+        const cleaned = phone.replace('구독자 ', '').replace('명', '').replace(/,/g, '').trim();
         if (cleaned.includes('만')) {
           return Math.round(parseFloat(cleaned.replace('만', '')) * 10000);
+        }
+        if (cleaned.includes('천')) {
+          return Math.round(parseFloat(cleaned.replace('천', '')) * 1000);
         }
         return parseInt(cleaned, 10) || 0;
       };
