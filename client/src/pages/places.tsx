@@ -1361,6 +1361,7 @@ interface Place {
   longitude?: number;
   userId?: string;
   affiliateBusinessIds?: string[];
+  order?: number;
   businessOrigin?: 'korean' | 'vietnamese';
   businessHours?: {
     weekday?: string;
@@ -1625,6 +1626,7 @@ export default function Places() {
           alerts: alertsArr.length > 0 ? alertsArr : undefined,
           latitude: b.latitude,
           longitude: b.longitude,
+          order: (b as any).order ?? 0,
           businessOrigin: b.businessOrigin,
           businessHours: b.businessHours ? (typeof b.businessHours === 'string' ? JSON.parse(b.businessHours) : b.businessHours) : undefined,
           distance: b.distance,
@@ -2183,9 +2185,9 @@ export default function Places() {
     if (expandedCategory === 'youtuber') {
       filtered = [...filtered].sort((a, b) => parseCountFromPhone(b.phone || '') - parseCountFromPhone(a.phone || ''));
     }
-    // 네이버카페 카테고리는 회원수 내림차순 정렬
+    // 네이버카페 카테고리는 수동 order 오름차순 정렬
     if (expandedCategory === 'navercafe') {
-      filtered = [...filtered].sort((a, b) => parseCountFromPhone(b.phone || '') - parseCountFromPhone(a.phone || ''));
+      filtered = [...filtered].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     }
 
     return filtered;
@@ -2746,12 +2748,6 @@ export default function Places() {
                           <span className="flex items-center gap-0.5 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-[10px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 whitespace-nowrap">
                             <Users className="w-2 h-2" />
                             {place.phone.replace('구독자 ', '')}
-                          </span>
-                        )}
-                        {place.category === 'navercafe' && place.phone && (
-                          <span className="flex items-center gap-0.5 bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 text-[10px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 whitespace-nowrap">
-                            <Users className="w-2 h-2" />
-                            {place.phone.replace('회원 ', '')}
                           </span>
                         )}
                       </div>

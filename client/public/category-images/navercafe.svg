@@ -1,26 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#03C75A;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#00A347;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="card1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.18" />
-      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.06" />
+      <stop offset="0%" style="stop-color:#1a2340"/>
+      <stop offset="100%" style="stop-color:#0f3460"/>
     </linearGradient>
   </defs>
   <rect width="400" height="300" fill="url(#bg)"/>
-  <circle cx="320" cy="-20" r="140" fill="white" fill-opacity="0.05"/>
-  <circle cx="60" cy="280" r="120" fill="white" fill-opacity="0.05"/>
-  <rect x="50" y="60" width="135" height="170" rx="16" fill="url(#card1)" stroke="white" stroke-opacity="0.25" stroke-width="1"/>
-  <rect x="215" y="80" width="135" height="150" rx="16" fill="url(#card1)" stroke="white" stroke-opacity="0.25" stroke-width="1"/>
-  <text x="117" y="120" font-family="Arial, sans-serif" font-size="42" font-weight="900" fill="white" text-anchor="middle">N</text>
-  <text x="117" y="148" font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="white" fill-opacity="0.85" text-anchor="middle">다낭도깨비</text>
-  <rect x="72" y="158" width="90" height="2" rx="1" fill="white" fill-opacity="0.3"/>
-  <text x="117" y="178" font-family="Arial, sans-serif" font-size="11" fill="white" fill-opacity="0.7" text-anchor="middle">카페 · 8만 회원</text>
-  <text x="283" y="138" font-family="Arial, sans-serif" font-size="42" font-weight="900" fill="white" text-anchor="middle">N</text>
-  <text x="283" y="166" font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="white" fill-opacity="0.85" text-anchor="middle">베트남보물창고</text>
-  <rect x="232" y="176" width="100" height="2" rx="1" fill="white" fill-opacity="0.3"/>
-  <text x="283" y="196" font-family="Arial, sans-serif" font-size="11" fill="white" fill-opacity="0.7" text-anchor="middle">카페 · 15만 회원</text>
-  <text x="200" y="260" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="white" fill-opacity="0.9" text-anchor="middle" letter-spacing="2">다낭 네이버카페</text>
+  <!-- subtle grid pattern -->
+  <line x1="0" y1="75" x2="400" y2="75" stroke="white" stroke-opacity="0.04" stroke-width="1"/>
+  <line x1="0" y1="150" x2="400" y2="150" stroke="white" stroke-opacity="0.04" stroke-width="1"/>
+  <line x1="0" y1="225" x2="400" y2="225" stroke="white" stroke-opacity="0.04" stroke-width="1"/>
+  <line x1="100" y1="0" x2="100" y2="300" stroke="white" stroke-opacity="0.04" stroke-width="1"/>
+  <line x1="200" y1="0" x2="200" y2="300" stroke="white" stroke-opacity="0.04" stroke-width="1"/>
+  <line x1="300" y1="0" x2="300" y2="300" stroke="white" stroke-opacity="0.04" stroke-width="1"/>
+  <!-- Naver green badge circle -->
+  <circle cx="200" cy="125" r="62" fill="#03C75A"/>
+  <!-- White N inside -->
+  <text x="200" y="152" font-family="Arial Black, Arial, sans-serif" font-size="72" font-weight="900" fill="white" text-anchor="middle">N</text>
+  <!-- Label -->
+  <rect x="132" y="200" width="136" height="36" rx="18" fill="#03C75A" fill-opacity="0.2" stroke="#03C75A" stroke-width="1.5" stroke-opacity="0.6"/>
+  <text x="200" y="223" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#03C75A" text-anchor="middle" letter-spacing="1">다낭 네이버카페</text>
+  <!-- decorative dots -->
+  <circle cx="60" cy="50" r="18" fill="#03C75A" fill-opacity="0.15"/>
+  <circle cx="340" cy="250" r="24" fill="#03C75A" fill-opacity="0.12"/>
+  <circle cx="350" cy="55" r="10" fill="white" fill-opacity="0.06"/>
 </svg>

@@ -23420,7 +23420,7 @@
     "isFeatured": false,
     "isPremium": false,
     "isPaid": false,
-    "order": 0
+    "order": 1
   },
   {
     "id": "navercafe-dananghost",
@@ -23446,7 +23446,7 @@
     "isFeatured": false,
     "isPremium": false,
     "isPaid": false,
-    "order": 0
+    "order": 2
   },
   {
     "id": "navercafe-vntreasure",
@@ -23472,7 +23472,7 @@
     "isFeatured": false,
     "isPremium": false,
     "isPaid": false,
-    "order": 0
+    "order": 3
   },
   {
     "id": "navercafe-dasanam",
@@ -23498,7 +23498,7 @@
     "isFeatured": false,
     "isPremium": false,
     "isPaid": false,
-    "order": 0
+    "order": 6
   },
   {
     "id": "navercafe-danangajit",
@@ -23524,7 +23524,7 @@
     "isFeatured": false,
     "isPremium": false,
     "isPaid": false,
-    "order": 0
+    "order": 4
   },
   {
     "id": "navercafe-vnplay",
@@ -23550,6 +23550,6 @@
     "isFeatured": false,
     "isPremium": false,
     "isPaid": false,
-    "order": 0
+    "order": 5
   }
 ]
