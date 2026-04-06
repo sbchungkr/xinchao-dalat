@@ -5440,6 +5440,60 @@ ${relationContext}
   });
 
   // ============================================
+  // Affiliate Businesses API (for YouTubers)
+  // ============================================
+
+  // Get affiliated businesses for a YouTuber
+  app.get("/api/businesses/:id/affiliates", async (req, res) => {
+    try {
+      const youtuber = await storage.getBusinessRegistration(req.params.id);
+      if (!youtuber) return res.status(404).json({ error: "Not found" });
+
+      const ids: string[] = (youtuber as any).affiliateBusinessIds || [];
+      if (ids.length === 0) return res.json([]);
+
+      const affiliates = await Promise.all(
+        ids.map((bizId: string) => storage.getBusinessRegistration(bizId))
+      );
+      res.json(affiliates.filter(Boolean).map((b: any) => ({
+        id: b.id,
+        name: b.name,
+        categoryId: b.categoryId,
+        subcategoryId: b.subcategoryId,
+        mainImage: b.mainImage,
+        description: b.description,
+        address: b.address,
+        phone: b.phone,
+        userId: b.userId,
+      })));
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch affiliates" });
+    }
+  });
+
+  // Update affiliated business IDs (owner or admin)
+  app.patch("/api/businesses/:id/affiliates", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { affiliateBusinessIds } = req.body;
+      if (!Array.isArray(affiliateBusinessIds)) {
+        return res.status(400).json({ error: "affiliateBusinessIds must be an array" });
+      }
+
+      const youtuber = await storage.getBusinessRegistration(req.params.id);
+      if (!youtuber) return res.status(404).json({ error: "Not found" });
+
+      const isOwner = youtuber.userId === req.user!.id;
+      const isAdmin = ["admin", "subadmin"].includes(req.user!.role);
+      if (!isOwner && !isAdmin) return res.status(403).json({ error: "Forbidden" });
+
+      await storage.updateBusinessRegistration(req.params.id, { affiliateBusinessIds } as any);
+      res.json({ success: true, affiliateBusinessIds });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update affiliates" });
+    }
+  });
+
+  // ============================================
   // Business Analytics Tracking API
   // ============================================
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { X, Calendar as CalendarIcon, Clock, Users, Phone, User, FileText, CalendarPlus } from "lucide-react";
+import { X, Calendar as CalendarIcon, Clock, Users, Phone, User, FileText, CalendarPlus, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,19 +13,39 @@ import { apiRequest } from "@/lib/queryClient";
 import { format } from "date-fns";
 import { ko } from "date-fns/locale";
 
+export interface AffiliateBusiness {
+  id: string;
+  name: string;
+  categoryId?: string;
+  userId?: string;
+}
+
 interface ReservationModalProps {
   isOpen: boolean;
   onClose: () => void;
   businessId: string;
   businessOwnerId: string;
   businessName: string;
+  affiliateBusinesses?: AffiliateBusiness[];
 }
 
-export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId, businessName }: ReservationModalProps) {
+export function ReservationModal({
+  isOpen,
+  onClose,
+  businessId,
+  businessOwnerId,
+  businessName,
+  affiliateBusinesses,
+}: ReservationModalProps) {
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
+  const hasAffiliates = affiliateBusinesses && affiliateBusinesses.length > 0;
+
+  const [selectedBizId, setSelectedBizId] = useState<string>(
+    hasAffiliates ? affiliateBusinesses[0].id : businessId
+  );
   const [customerName, setCustomerName] = useState(user?.displayName || "");
   const [customerPhone, setCustomerPhone] = useState("");
   const [reservationDate, setReservationDate] = useState<Date | undefined>(undefined);
@@ -34,6 +54,13 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
   const [partySize, setPartySize] = useState(2);
   const [requestNote, setRequestNote] = useState("");
   const [calendarOpen, setCalendarOpen] = useState(false);
+
+  const selectedBiz = hasAffiliates
+    ? affiliateBusinesses.find((b) => b.id === selectedBizId) || affiliateBusinesses[0]
+    : null;
+  const resolvedBusinessId = selectedBiz ? selectedBiz.id : businessId;
+  const resolvedBusinessOwnerId = selectedBiz?.userId || businessOwnerId;
+  const resolvedBusinessName = selectedBiz ? selectedBiz.name : businessName;
 
   const createReservation = useMutation({
     mutationFn: async (data: any) => {
@@ -65,6 +92,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
     setSelectedMinute("");
     setPartySize(2);
     setRequestNote("");
+    if (hasAffiliates) setSelectedBizId(affiliateBusinesses[0].id);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -92,8 +120,8 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
     const reservationTime = `${selectedHour}:${selectedMinute}`;
 
     createReservation.mutate({
-      businessId,
-      businessOwnerId,
+      businessId: resolvedBusinessId,
+      businessOwnerId: resolvedBusinessOwnerId,
       customerName,
       customerPhone,
       reservationDate: dateStr,
@@ -113,12 +141,12 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
 
   return (
     <>
-      <div 
-        className="fixed inset-0 z-[100] bg-black/50" 
+      <div
+        className="fixed inset-0 z-[100] bg-black/50"
         onClick={onClose}
         data-testid="reservation-modal-overlay"
       />
-      <div 
+      <div
         className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-[101] max-w-md mx-auto bg-background rounded-2xl shadow-xl max-h-[85vh] overflow-y-auto scrollbar-hide"
         data-testid="reservation-modal"
       >
@@ -127,7 +155,7 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
             <CalendarPlus className="w-5 h-5" />
             예약 문의
           </h2>
-          <button 
+          <button
             onClick={onClose}
             className="p-2 hover:bg-primary-foreground/20 rounded-full transition-colors"
             data-testid="button-close-reservation"
@@ -137,10 +165,38 @@ export function ReservationModal({ isOpen, onClose, businessId, businessOwnerId,
         </div>
 
         <form onSubmit={handleSubmit} className="p-4 space-y-4">
-          <div className="bg-muted/50 rounded-xl p-3 mb-4">
-            <p className="text-sm text-muted-foreground">예약 업소</p>
-            <p className="text-lg font-semibold">{businessName}</p>
-          </div>
+          {hasAffiliates ? (
+            <div className="space-y-1">
+              <label className="text-base font-medium flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-primary" />
+                예약할 제휴업체 선택
+              </label>
+              <Select value={selectedBizId} onValueChange={setSelectedBizId}>
+                <SelectTrigger className="w-full text-base" data-testid="select-affiliate-business">
+                  <SelectValue placeholder="업체 선택" />
+                </SelectTrigger>
+                <SelectContent className="z-[200] bg-white dark:bg-[#2A2C2E]">
+                  {affiliateBusinesses.map((biz) => (
+                    <SelectItem key={biz.id} value={biz.id} className="text-gray-900 dark:text-white">
+                      {biz.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          ) : (
+            <div className="bg-muted/50 rounded-xl p-3 mb-4">
+              <p className="text-sm text-muted-foreground">예약 업소</p>
+              <p className="text-lg font-semibold">{resolvedBusinessName}</p>
+            </div>
+          )}
+
+          {hasAffiliates && selectedBiz && (
+            <div className="bg-muted/50 rounded-xl p-3">
+              <p className="text-sm text-muted-foreground">선택된 업체</p>
+              <p className="text-lg font-semibold">{selectedBiz.name}</p>
+            </div>
+          )}
 
           <div className="space-y-1">
             <label className="text-base font-medium flex items-center gap-2">

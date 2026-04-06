@@ -744,6 +744,7 @@ export const businessRegistrations = pgTable("business_registrations", {
   // 연락처
   phone: text("phone"), // 전화번호 (베트남/한국)
   kakaoUrl: text("kakao_url"), // 카카오톡 오픈채팅 링크
+  affiliateBusinessIds: text("affiliate_business_ids").array(), // 유튜버 제휴업체 ID 목록
   kakaoChannelUrl: text("kakao_channel_url"), // 카카오톡 채널 링크
   kakaoGroupUrl: text("kakao_group_url"), // 카카오톡 단톡방 링크
   zaloUrl: text("zalo_url"), // Zalo 링크

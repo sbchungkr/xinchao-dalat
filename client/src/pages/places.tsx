@@ -3,8 +3,12 @@ import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle, CalendarPlus, Smartphone, GraduationCap, Stethoscope, Plane, Dumbbell, Landmark, Youtube, Users } from "lucide-react";
 import { FaMotorcycle } from "react-icons/fa";
-import { ReservationModal } from "@/components/reservation-modal";
+import { ReservationModal, type AffiliateBusiness } from "@/components/reservation-modal";
 import { Button } from "@/components/ui/button";
+import { apiRequest, queryClient as qc } from "@/lib/queryClient";
+import { useMutation } from "@tanstack/react-query";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { useSavedItems } from "@/hooks/use-saved-items";
@@ -650,6 +654,35 @@ const PlaceDetailView = memo(function PlaceDetailView({
   const businessStatus = useBusinessStatus(place.businessHours);
   const [expandedAlerts, setExpandedAlerts] = useState<string[]>([]);
   const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
+  const [showAffiliateEdit, setShowAffiliateEdit] = useState(false);
+  const [bizSearchQuery, setBizSearchQuery] = useState("");
+
+  const isAdmin = user?.role === "admin" || user?.role === "subadmin";
+  const isYoutuberOwner = place.category === "youtuber" && (user?.id === place.userId || isAdmin);
+
+  const { data: affiliateBusinesses = [], refetch: refetchAffiliates } = useQuery<AffiliateBusiness[]>({
+    queryKey: ["/api/businesses", place.id, "affiliates"],
+    queryFn: () => fetch(`/api/businesses/${place.id}/affiliates`).then(r => r.json()),
+    enabled: place.category === "youtuber",
+    staleTime: 60000,
+  });
+
+  const { data: bizSearchResults = [] } = useQuery<any[]>({
+    queryKey: ["/api/businesses", "search", bizSearchQuery],
+    queryFn: () =>
+      fetch(`/api/businesses?search=${encodeURIComponent(bizSearchQuery)}&status=approved&limit=20`).then(r => r.json()).then(d => d.businesses || []),
+    enabled: showAffiliateEdit && bizSearchQuery.length >= 1,
+    staleTime: 10000,
+  });
+
+  const updateAffiliates = useMutation({
+    mutationFn: (ids: string[]) =>
+      apiRequest("PATCH", `/api/businesses/${place.id}/affiliates`, { affiliateBusinessIds: ids }),
+    onSuccess: () => {
+      refetchAffiliates();
+      qc.invalidateQueries({ queryKey: ["/api/businesses", place.id, "affiliates"] });
+    },
+  });
 
   // Helper functions
   const currentCategoryForDetail = (categoryId: string) => {
@@ -943,6 +976,43 @@ const PlaceDetailView = memo(function PlaceDetailView({
                       )}
                     </div>
                   </div>
+
+                  {/* 유튜버 제휴업체 섹션 */}
+                  <div>
+                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                      유튜버 제휴업체
+                      {isYoutuberOwner && (
+                        <button
+                          onClick={() => setShowAffiliateEdit(true)}
+                          className="ml-auto text-xs font-medium text-white px-3 py-1 rounded-full"
+                          style={{ backgroundColor: primaryColor }}
+                          data-testid="button-edit-affiliates"
+                        >
+                          + 업체 관리
+                        </button>
+                      )}
+                    </h3>
+                    {affiliateBusinesses.length > 0 ? (
+                      <div className="space-y-2">
+                        {affiliateBusinesses.map((biz) => (
+                          <div key={biz.id} className="flex items-center gap-3 p-3 bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl border border-[#E8E8E8] dark:border-[#333333]">
+                            <div className="w-10 h-10 rounded-lg bg-[#E8E8E8] dark:bg-[#333333] flex items-center justify-center shrink-0">
+                              <Building2 className="w-5 h-5 text-[#999999]" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{biz.name}</p>
+                              <p className="text-xs text-[#999999]">{CATEGORY_ID_KO[biz.categoryId || ""] || biz.categoryId}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-[#999999]">
+                        {isYoutuberOwner ? "제휴업체를 추가해 주세요" : "제휴업체 정보 준비 중"}
+                      </p>
+                    )}
+                  </div>
                 </>
               ) : (
                 <>
@@ -1184,7 +1254,92 @@ const PlaceDetailView = memo(function PlaceDetailView({
         businessId={place.id}
         businessOwnerId={place.userId || ""}
         businessName={place.name}
+        affiliateBusinesses={place.category === "youtuber" && affiliateBusinesses.length > 0 ? affiliateBusinesses : undefined}
       />
+
+      {/* 제휴업체 관리 다이얼로그 */}
+      {showAffiliateEdit && (
+        <>
+          <div className="fixed inset-0 z-[100] bg-black/50" onClick={() => setShowAffiliateEdit(false)} />
+          <div className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-[101] max-w-md mx-auto bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-xl max-h-[80vh] overflow-y-auto scrollbar-hide">
+            <div className="sticky top-0 bg-[#1a237e] text-white p-4 flex items-center justify-between rounded-t-2xl">
+              <h2 className="text-base font-bold flex items-center gap-2">
+                <Building2 className="w-4 h-4" />
+                제휴업체 관리
+              </h2>
+              <button onClick={() => setShowAffiliateEdit(false)} className="p-1 hover:bg-white/20 rounded-full">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-4 space-y-4">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#999999]" />
+                <input
+                  type="text"
+                  value={bizSearchQuery}
+                  onChange={(e) => setBizSearchQuery(e.target.value)}
+                  placeholder="업체명으로 검색..."
+                  className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-[#E0E0E0] dark:border-[#444] bg-[#F8F9FA] dark:bg-[#1A1A1A] text-sm text-[#1A1A1A] dark:text-[#ECEDEE] outline-none"
+                />
+              </div>
+
+              {bizSearchResults.length > 0 && (
+                <div>
+                  <p className="text-xs font-semibold text-[#999999] mb-2">검색 결과</p>
+                  <div className="space-y-1.5 max-h-48 overflow-y-auto">
+                    {bizSearchResults.filter((b: any) => !affiliateBusinesses.some(a => a.id === b.id)).map((biz: any) => (
+                      <button
+                        key={biz.id}
+                        onClick={() => {
+                          const newIds = [...(place.affiliateBusinessIds || affiliateBusinesses.map(b => b.id)), biz.id];
+                          updateAffiliates.mutate(newIds);
+                          setBizSearchQuery("");
+                        }}
+                        className="w-full flex items-center gap-3 p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#1A1A1A] hover:bg-[#F0F0F0] dark:hover:bg-[#333] text-left"
+                      >
+                        <Building2 className="w-4 h-4 text-[#999999] shrink-0" />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{biz.name}</p>
+                          <p className="text-xs text-[#999999]">{CATEGORY_ID_KO[biz.categoryId] || biz.categoryId}</p>
+                        </div>
+                        <span className="text-xs text-green-600 font-semibold shrink-0">+ 추가</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <p className="text-xs font-semibold text-[#999999] mb-2">등록된 제휴업체 ({affiliateBusinesses.length})</p>
+                {affiliateBusinesses.length > 0 ? (
+                  <div className="space-y-1.5">
+                    {affiliateBusinesses.map((biz) => (
+                      <div key={biz.id} className="flex items-center gap-3 p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#1A1A1A] border border-[#E8E8E8] dark:border-[#333]">
+                        <Building2 className="w-4 h-4 text-[#999999] shrink-0" />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{biz.name}</p>
+                          <p className="text-xs text-[#999999]">{CATEGORY_ID_KO[biz.categoryId || ""] || biz.categoryId}</p>
+                        </div>
+                        <button
+                          onClick={() => {
+                            const newIds = affiliateBusinesses.filter(b => b.id !== biz.id).map(b => b.id);
+                            updateAffiliates.mutate(newIds);
+                          }}
+                          className="text-xs text-red-500 font-semibold shrink-0 hover:text-red-700 px-2"
+                        >
+                          삭제
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-[#999999] text-center py-4">등록된 제휴업체가 없습니다</p>
+                )}
+              </div>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 });
@@ -1216,6 +1371,7 @@ interface Place {
   latitude?: number;
   longitude?: number;
   userId?: string;
+  affiliateBusinessIds?: string[];
   businessOrigin?: 'korean' | 'vietnamese';
   businessHours?: {
     weekday?: string;
