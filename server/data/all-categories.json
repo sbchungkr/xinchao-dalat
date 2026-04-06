@@ -2108,5 +2108,35 @@
     "sortOrder": 2,
     "isActive": true,
     "businessOrigin": "korean"
+  },
+  {
+    "id": "vn-market",
+    "name": "시장",
+    "icon": "Store",
+    "parentId": null,
+    "level": 1,
+    "sortOrder": 25,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-market-traditional",
+    "name": "재래시장",
+    "icon": null,
+    "parentId": "vn-market",
+    "level": 2,
+    "sortOrder": 0,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-market-fish",
+    "name": "수산시장",
+    "icon": null,
+    "parentId": "vn-market",
+    "level": 2,
+    "sortOrder": 1,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
   }
 ]
