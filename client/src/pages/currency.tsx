@@ -512,21 +512,21 @@ export default function Currency() {
                   className="bg-white dark:bg-[#1A1A1A] rounded-xl pt-3 pb-3 pl-2 pr-3 shadow-sm min-h-[130px] flex flex-col justify-between"
                   data-testid={`live-rate-${rate.id}`}
                 >
-                  <div className="flex items-center gap-1 mb-2">
-                    <div 
-                      className="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0"
-                      style={{ backgroundColor: `${primaryColor}20` }}
-                    >
-                      <Store className="w-3.5 h-3.5" style={{ color: primaryColor }} />
-                    </div>
-                    <div className="flex-1 min-w-0">
+                  <div className="mb-2">
+                    <div className="flex items-start gap-1">
+                      <div 
+                        className="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5"
+                        style={{ backgroundColor: `${primaryColor}20` }}
+                      >
+                        <Store className="w-3.5 h-3.5" style={{ color: primaryColor }} />
+                      </div>
                       <div className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-pre-line leading-tight">
                         {rate.shopName}
                       </div>
-                      <div className="flex items-center gap-0.5 text-[10px] text-[#999999]">
-                        <Calendar className="w-2.5 h-2.5" />
-                        <span>{rate.lastUpdated} 기준</span>
-                      </div>
+                    </div>
+                    <div className="flex items-center gap-0.5 text-[10px] text-[#999999] mt-0.5">
+                      <Calendar className="w-2.5 h-2.5" />
+                      <span>{rate.lastUpdated} 기준</span>
                     </div>
                   </div>
                   <div className="mx-1 h-px bg-[#E0E0E0] dark:bg-[#404244] mb-2" />
