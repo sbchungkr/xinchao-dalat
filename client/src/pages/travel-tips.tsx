@@ -414,41 +414,33 @@ export default function TravelTips() {
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-2 mb-4">
               <Link href="/itinerary?from=travel-tips" className="block">
                 <div
-                  className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] flex flex-col min-h-[125px]"
+                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] h-[125px]"
                   data-testid="card-itinerary-shortcut"
                 >
-                  <div className="relative w-full h-24 overflow-hidden">
-                    <img src={itineraryCardThumb} alt="나만의 여행 일정표" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
-                    <div className="absolute top-2 left-2 right-2 flex items-center gap-1.5">
-                      <div className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 bg-white/20 backdrop-blur-sm">
-                        <Calendar className="w-4 h-4 text-white" />
-                      </div>
-                      <h3 className="text-sm font-bold text-white leading-tight line-clamp-2">나만의 여행 일정표</h3>
+                  <img src={itineraryCardThumb} alt="나만의 여행 일정표" className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-3">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
+                      <h3 className="text-sm font-bold text-white leading-tight">나만의 여행 일정표</h3>
                     </div>
-                  </div>
-                  <div className="px-3 py-1 mt-auto">
-                    <p className="text-xs text-[#1A1A1A] dark:text-[#AAAAAA] leading-tight line-clamp-1">다낭 여행 일정을 계획하고 관리해요</p>
+                    <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">다낭 여행 일정을 계획하고 관리해요</p>
                   </div>
                 </div>
               </Link>
               <Link href="/communication-cards?from=travel-tips" className="block">
                 <div
-                  className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] flex flex-col min-h-[125px]"
+                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] h-[125px]"
                   data-testid="card-communication-shortcut"
                 >
-                  <div className="relative w-full h-24 overflow-hidden">
-                    <img src={communicationCardThumb} alt="베트남어 소통카드" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
-                    <div className="absolute top-2 left-2 right-2 flex items-center gap-1.5">
-                      <div className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 bg-white/20 backdrop-blur-sm">
-                        <MessageCircle className="w-4 h-4 text-white" />
-                      </div>
-                      <h3 className="text-sm font-bold text-white leading-tight line-clamp-2">베트남어 소통카드</h3>
+                  <img src={communicationCardThumb} alt="베트남어 소통카드" className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-3">
+                    <div className="flex items-center gap-2">
+                      <MessageCircle className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
+                      <h3 className="text-sm font-bold text-white leading-tight">베트남어 소통카드</h3>
                     </div>
-                  </div>
-                  <div className="px-3 py-1 mt-auto">
-                    <p className="text-xs text-[#1A1A1A] dark:text-[#AAAAAA] leading-tight line-clamp-1">현지에서 바로 쓰는 베트남어 소통카드</p>
+                    <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">현지에서 바로 쓰는 베트남어 소통카드</p>
                   </div>
                 </div>
               </Link>
@@ -458,21 +450,17 @@ export default function TravelTips() {
                   <button
                     key={card.id}
                     onClick={() => { setMainCategory(card.id); setExpandedSection(null); }}
-                    className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] flex flex-col min-h-[125px] text-left w-full"
+                    className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] h-[125px] text-left w-full"
                     data-testid={`category-card-${card.id}`}
                   >
-                    <div className="relative w-full h-24 overflow-hidden">
-                      <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
-                      <div className="absolute top-2 left-2 right-2 flex items-center gap-1.5">
-                        <div className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 bg-white/20 backdrop-blur-sm">
-                          <IconComponent className="w-4 h-4 text-white" />
-                        </div>
-                        <h3 className="text-sm font-bold text-white leading-tight line-clamp-2">{card.label}</h3>
+                    <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-3">
+                      <div className="flex items-center gap-2">
+                        <IconComponent className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
+                        <h3 className="text-sm font-bold text-white leading-tight">{card.label}</h3>
                       </div>
-                    </div>
-                    <div className="px-3 py-1 mt-auto">
-                      <p className="text-xs text-[#1A1A1A] dark:text-[#AAAAAA] leading-tight line-clamp-1">{card.sublabel}</p>
+                      <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">{card.sublabel}</p>
                     </div>
                   </button>
                 );
