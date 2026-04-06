@@ -420,12 +420,12 @@ export default function TravelTips() {
                   <div className="relative aspect-[16/7]">
                     <img src={itineraryCardThumb} alt="나만의 여행 일정표" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end gap-3">
-                      <Calendar className="w-6 h-6 text-white drop-shadow flex-shrink-0" />
-                      <div>
+                    <div className="absolute bottom-0 left-0 right-0 p-4">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="w-6 h-6 text-white drop-shadow flex-shrink-0" />
                         <h3 className="text-base font-bold text-white leading-tight">나만의 여행 일정표</h3>
-                        <p className="text-xs text-white/80 mt-0.5">나만의 다낭 여행 일정을 계획하고 관리해요</p>
                       </div>
+                      <p className="text-xs text-white/80 mt-0.5 ml-8">나만의 다낭 여행 일정을 계획하고 관리해요</p>
                     </div>
                   </div>
                 </div>
@@ -438,12 +438,12 @@ export default function TravelTips() {
                   <div className="relative aspect-[16/7]">
                     <img src={communicationCardThumb} alt="베트남어 소통카드" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end gap-3">
-                      <MessageCircle className="w-6 h-6 text-white drop-shadow flex-shrink-0" />
-                      <div>
+                    <div className="absolute bottom-0 left-0 right-0 p-4">
+                      <div className="flex items-center gap-2">
+                        <MessageCircle className="w-6 h-6 text-white drop-shadow flex-shrink-0" />
                         <h3 className="text-base font-bold text-white leading-tight">베트남어 소통카드</h3>
-                        <p className="text-xs text-white/80 mt-0.5">현지에서 바로 쓰는 베트남어 소통카드</p>
                       </div>
+                      <p className="text-xs text-white/80 mt-0.5 ml-8">현지에서 바로 쓰는 베트남어 소통카드</p>
                     </div>
                   </div>
                 </div>
@@ -467,12 +467,12 @@ export default function TravelTips() {
                   <div className="relative aspect-[16/7]">
                     <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end gap-3">
-                      <IconComponent className="w-6 h-6 text-white drop-shadow flex-shrink-0" />
-                      <div>
+                    <div className="absolute bottom-0 left-0 right-0 p-4">
+                      <div className="flex items-center gap-2">
+                        <IconComponent className="w-6 h-6 text-white drop-shadow flex-shrink-0" />
                         <h3 className="text-base font-bold text-white leading-tight">{card.label}</h3>
-                        <p className="text-xs text-white/80 mt-0.5">{card.sublabel}</p>
                       </div>
+                      <p className="text-xs text-white/80 mt-0.5 ml-8">{card.sublabel}</p>
                     </div>
                   </div>
                 </button>
