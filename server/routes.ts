@@ -1533,13 +1533,14 @@ ${relationContext}
         return res.status(403).json({ error: "Admin access required" });
       }
 
-      const { sessions, analyticsEvents } = await import("@shared/schema");
+      const { analyticsEvents } = await import("@shared/schema");
       const range = (req.query.range as string) || "7d";
       let days = 7;
       if (range === "1d") days = 1;
       else if (range === "30d") days = 30;
       else if (range === "90d") days = 90;
 
+      // 자정(00:00) 기준으로 날짜 구분
       const now = new Date();
       const startDate = new Date(now);
       startDate.setDate(startDate.getDate() - days);
@@ -1548,25 +1549,24 @@ ${relationContext}
       const prevStartDate = new Date(startDate);
       prevStartDate.setDate(prevStartDate.getDate() - days);
 
-      const allSessions = await db.select().from(sessions);
+      // analyticsEvents를 유일한 방문자 소스로 사용 (비회원·관리자·회원 모두 포함)
       const allEvents = await db.select().from(analyticsEvents);
       const allUsers = await db.select().from(users);
-
-      const periodSessions = allSessions.filter(s => s.createdAt && new Date(s.createdAt) >= startDate);
-      const prevPeriodSessions = allSessions.filter(s => s.createdAt && new Date(s.createdAt) >= prevStartDate && new Date(s.createdAt) < startDate);
 
       const periodEvents = allEvents.filter(e => e.createdAt && new Date(e.createdAt) >= startDate);
       const prevPeriodEvents = allEvents.filter(e => e.createdAt && new Date(e.createdAt) >= prevStartDate && new Date(e.createdAt) < startDate);
 
-      const totalVisitors = periodSessions.length;
-      const uniqueUserIds = new Set(periodSessions.map(s => s.userId));
-      const uniqueVisitors = uniqueUserIds.size;
+      // page_view 이벤트의 고유 sessionId를 방문자 수로 카운트
+      const periodPageViews = periodEvents.filter(e => e.eventType === "page_view");
+      const prevPageViewEvents = prevPeriodEvents.filter(e => e.eventType === "page_view");
 
-      const pageViewEvents = periodEvents.filter(e => e.eventType === "page_view");
-      const pageViews = pageViewEvents.length || totalVisitors * 3;
+      const uniqueSids = new Set(periodPageViews.map(e => e.sessionId || e.ipAddress || "unknown"));
+      const totalVisitors = uniqueSids.size;
+      const pageViews = periodPageViews.length;
 
-      const prevVisitors = prevPeriodSessions.length;
-      const prevPageViews = prevPeriodEvents.filter(e => e.eventType === "page_view").length || prevVisitors * 3;
+      const prevUniqueSids = new Set(prevPageViewEvents.map(e => e.sessionId || e.ipAddress || "unknown"));
+      const prevVisitors = prevUniqueSids.size;
+      const prevPageViews = prevPageViewEvents.length;
 
       const calcGrowth = (curr: number, prev: number) => {
         if (prev === 0) return curr > 0 ? 100 : 0;
@@ -1576,32 +1576,40 @@ ${relationContext}
       const visitorGrowth = calcGrowth(totalVisitors, prevVisitors);
       const pageViewGrowth = calcGrowth(pageViews, prevPageViews);
 
+      // 신규·재방문 구분 (회원 기준)
       const newUserIds = new Set(allUsers.filter(u => u.createdAt && new Date(u.createdAt) >= startDate).map(u => u.id));
       const newUsers = newUserIds.size;
+      const uniqueUserIds = new Set(periodPageViews.filter(e => e.userId).map(e => e.userId!));
       const returningUsers = [...uniqueUserIds].filter(uid => !newUserIds.has(uid)).length;
 
-      const avgSessionMs = periodSessions.length > 0
-        ? periodSessions.reduce((sum, s) => {
-            const created = new Date(s.createdAt || 0).getTime();
-            const lastActive = new Date(s.lastActiveAt || s.createdAt || 0).getTime();
-            return sum + Math.max(lastActive - created, 0);
-          }, 0) / periodSessions.length
-        : 0;
+      // 세션당 페이지뷰로 바운스율 계산
+      const sidPageCount: Record<string, number> = {};
+      for (const e of periodPageViews) {
+        const sid = e.sessionId || e.ipAddress || "unknown";
+        sidPageCount[sid] = (sidPageCount[sid] || 0) + 1;
+      }
+      const singlePageCount = Object.values(sidPageCount).filter(c => c <= 1).length;
+      const bounceRate = totalVisitors > 0 ? Math.round((singlePageCount / totalVisitors) * 1000) / 10 : 0;
+
+      // 평균 세션 시간: 동일 sessionId의 첫·마지막 이벤트 시간 차이
+      let totalSessionMs = 0;
+      let sessionCount = 0;
+      for (const [, count] of Object.entries(sidPageCount)) {
+        if (count >= 2) {
+          const sidEvents = periodPageViews.filter(e => (e.sessionId || e.ipAddress || "unknown") === Object.keys(sidPageCount).find(k => sidPageCount[k] === count));
+          if (sidEvents.length >= 2) {
+            const times = sidEvents.map(e => new Date(e.createdAt!).getTime()).sort((a, b) => a - b);
+            totalSessionMs += times[times.length - 1] - times[0];
+            sessionCount++;
+          }
+        }
+      }
+      const avgSessionMs = sessionCount > 0 ? totalSessionMs / sessionCount : 0;
       const avgMins = Math.floor(avgSessionMs / 60000);
       const avgSecs = Math.floor((avgSessionMs % 60000) / 1000);
       const avgSessionDuration = `${avgMins}분 ${avgSecs}초`;
 
-      const singlePageUsers = new Set<string>();
-      const multiPageUsers = new Set<string>();
-      for (const s of periodSessions) {
-        const userEvents = periodEvents.filter(e => e.sessionId === s.id || e.userId === s.userId);
-        if (userEvents.length <= 1) singlePageUsers.add(s.userId);
-        else multiPageUsers.add(s.userId);
-      }
-      const bounceRate = uniqueVisitors > 0
-        ? Math.round(([...singlePageUsers].filter(u => !multiPageUsers.has(u)).length / uniqueVisitors) * 1000) / 10
-        : 0;
-
+      // 일별 트래픽 (자정 00:00 기준 하루 단위)
       const trafficData: Array<{ date: string; visitors: number; pageViews: number }> = [];
       for (let i = days - 1; i >= 0; i--) {
         const date = new Date(now);
@@ -1610,46 +1618,47 @@ ${relationContext}
         const nextDate = new Date(date);
         nextDate.setDate(nextDate.getDate() + 1);
 
-        const dayVisitors = allSessions.filter(s => {
-          if (!s.createdAt) return false;
-          const c = new Date(s.createdAt);
-          return c >= date && c < nextDate;
-        }).length;
-
-        const dayPageViews = allEvents.filter(e => {
-          if (!e.createdAt) return false;
+        const dayEvents = allEvents.filter(e => {
+          if (!e.createdAt || e.eventType !== "page_view") return false;
           const c = new Date(e.createdAt);
-          return c >= date && c < nextDate && e.eventType === "page_view";
-        }).length;
+          return c >= date && c < nextDate;
+        });
+        const dayVisitors = new Set(dayEvents.map(e => e.sessionId || e.ipAddress || "unknown")).size;
+        const dayPageViews = dayEvents.length;
 
         trafficData.push({
           date: `${date.getMonth() + 1}/${date.getDate()}`,
           visitors: dayVisitors,
-          pageViews: dayPageViews || dayVisitors * 3
+          pageViews: dayPageViews,
         });
       }
 
+      // 인기 페이지
       const pageCountMap: Record<string, number> = {};
-      for (const e of periodEvents) {
-        if (e.eventType === "page_view" && e.metadata) {
+      for (const e of periodPageViews) {
+        if (e.metadata) {
           const meta = typeof e.metadata === "string" ? JSON.parse(e.metadata) : e.metadata;
-          const page = (meta as any)?.page || (meta as any)?.path || (meta as any)?.url || "기타";
+          const page = (meta as any)?.path || (meta as any)?.page || (meta as any)?.url || "기타";
           pageCountMap[page] = (pageCountMap[page] || 0) + 1;
         }
       }
       const pageNameMap: Record<string, string> = {
         "/": "홈페이지",
         "/places": "다낭핫플레이스",
-        "/premium": "프리미엄 가이드",
-        "/communication": "의사소통 카드",
+        "/premium": "공지/뉴스/게시판",
+        "/travel-tips": "다낭여행 도우미",
+        "/communication-cards": "베트남어 소통카드",
         "/community": "커뮤니티",
         "/itinerary": "일정 플래너",
-        "/exchange": "환율 정보",
+        "/currency": "환율 정보",
         "/checklist": "체크리스트",
         "/settings": "설정",
         "/login": "로그인",
+        "/spots": "관광코스",
+        "/airport": "공항입국가이드",
+        "/emergency": "긴급상황",
       };
-      const totalPageHits = Object.values(pageCountMap).reduce((s, v) => s + v, 0) || 1;
+      const totalPageHits = Math.max(Object.values(pageCountMap).reduce((s, v) => s + v, 0), 1);
       const popularPages = Object.entries(pageCountMap)
         .sort((a, b) => b[1] - a[1])
         .slice(0, 8)
@@ -1659,19 +1668,25 @@ ${relationContext}
           percentage: Math.round((views / totalPageHits) * 1000) / 10,
         }));
 
+      // 시간대별 방문자 (analyticsEvents 기준)
       const hourlyData: Array<{ hour: string; visitors: number }> = [];
       for (let h = 0; h < 24; h += 2) {
-        const count = periodSessions.filter(s => {
-          if (!s.createdAt) return false;
-          const hour = new Date(s.createdAt).getHours();
-          return hour >= h && hour < h + 2;
-        }).length;
+        const count = new Set(
+          periodPageViews
+            .filter(e => {
+              if (!e.createdAt) return false;
+              const hour = new Date(e.createdAt).getHours();
+              return hour >= h && hour < h + 2;
+            })
+            .map(e => e.sessionId || e.ipAddress || "unknown")
+        ).size;
         hourlyData.push({ hour: String(h).padStart(2, "0"), visitors: count });
       }
 
+      // 디바이스 분류 (analyticsEvents userAgent 기준)
       const deviceMap: Record<string, number> = { "모바일": 0, "데스크톱": 0, "태블릿": 0 };
-      for (const s of periodSessions) {
-        const ua = (s.userAgent || "").toLowerCase();
+      for (const e of periodPageViews) {
+        const ua = (e.userAgent || "").toLowerCase();
         if (/ipad|tablet|tab/i.test(ua)) deviceMap["태블릿"]++;
         else if (/mobile|android|iphone/i.test(ua)) deviceMap["모바일"]++;
         else deviceMap["데스크톱"]++;
@@ -1683,9 +1698,10 @@ ${relationContext}
         { name: "태블릿", value: Math.round((deviceMap["태블릿"] / totalDevices) * 100), color: "#5A8CB0" },
       ];
 
+      // 국가별 분류 (analyticsEvents country 기준)
       const countryCountMap: Record<string, number> = {};
-      for (const s of periodSessions) {
-        const country = s.country || "Unknown";
+      for (const e of periodPageViews) {
+        const country = e.country || "Unknown";
         const mapped = country === "KR" ? "한국" : country === "VN" ? "베트남" : country === "JP" ? "일본" : country === "US" ? "미국" : country === "Unknown" ? "기타" : country;
         countryCountMap[mapped] = (countryCountMap[mapped] || 0) + 1;
       }
@@ -1699,6 +1715,7 @@ ${relationContext}
           percentage: Math.round((visitors / totalCountry) * 1000) / 10,
         }));
 
+      const uniqueVisitors = totalVisitors;
       const userTypeData = [
         { name: "신규 사용자", value: newUsers, color: "#1E3A5F" },
         { name: "재방문 사용자", value: returningUsers, color: "#3B6D8F" },
