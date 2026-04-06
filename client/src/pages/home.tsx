@@ -91,11 +91,9 @@ const dashboardCards = [
   },
   {
     title: "공지/뉴스/게시판",
-    subtitle: "",
+    subtitle: "공관공지/뉴스/정보광장게시판",
     icon: Crown,
     href: "/premium",
-    badge: "프리미엄 서비스",
-    badgeVariant: "premium" as const,
     image: premiumImage
   },
   {
