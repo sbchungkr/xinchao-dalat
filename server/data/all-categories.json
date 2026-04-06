@@ -30,6 +30,16 @@
     "businessOrigin": "korean"
   },
   {
+    "id": "barbershop-hair-salon",
+    "name": "한국식 미용실",
+    "icon": null,
+    "parentId": "barbershop",
+    "level": 2,
+    "sortOrder": 1,
+    "isActive": true,
+    "businessOrigin": "korean"
+  },
+  {
     "id": "korean-all",
     "name": "전체",
     "icon": null,

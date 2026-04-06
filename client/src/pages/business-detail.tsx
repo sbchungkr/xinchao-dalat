@@ -99,6 +99,7 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "bar-korean-pocha": "한국식포차",
   "bar-rooftop": "루프탑바",
   "barbershop-korean": "한국식 이발관",
+  "barbershop-hair-salon": "한국식 미용실",
   "barbershop-local": "로컬 이발관",
   "cafe-bakery": "베이커리 카페",
   "cafe-bingsu": "빙수카페",
