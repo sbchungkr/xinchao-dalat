@@ -23551,5 +23551,32 @@
     "isPremium": false,
     "isPaid": false,
     "order": 5
+  },
+  {
+    "id": "youtuber-dncolorgirls",
+    "userId": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
+    "name": "다낭 컬러걸스",
+    "categoryId": "youtuber",
+    "subcategoryId": "youtube",
+    "description": "다낭의 맛집, 카페, 뷰티, 라이프스타일을 소개하는 채널. 다낭의 감성 넘치는 스팟과 쇼핑 정보를 여성 감각으로 생생하게 담아냅니다.",
+    "phone": null,
+    "website": "https://www.youtube.com/@dncolorgirls",
+    "mainImage": "/youtuber-images/dncolorgirls.jpg",
+    "galleryImages": [],
+    "services": [
+      "맛집 탐방",
+      "카페",
+      "뷰티",
+      "라이프스타일"
+    ],
+    "menuTitle": null,
+    "menuItems": [],
+    "businessOrigin": "korean",
+    "status": "approved",
+    "isActive": true,
+    "isFeatured": false,
+    "isPremium": false,
+    "isPaid": false,
+    "order": 0
   }
 ]
