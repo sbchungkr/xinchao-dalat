@@ -1,5 +1,15 @@
 [
   {
+    "id": "youtuber",
+    "name": "다낭주재 유튜버",
+    "icon": "Youtube",
+    "parentId": null,
+    "level": 1,
+    "sortOrder": 99,
+    "isActive": true,
+    "businessOrigin": "korean"
+  },
+  {
     "id": "barbershop-korean",
     "name": "한국식 이발관",
     "icon": null,

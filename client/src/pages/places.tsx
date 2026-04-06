@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useMemo, memo, useCallback } from "react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle, CalendarPlus, Smartphone, GraduationCap, Stethoscope, Plane, Dumbbell, Landmark } from "lucide-react";
+import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle, CalendarPlus, Smartphone, GraduationCap, Stethoscope, Plane, Dumbbell, Landmark, Youtube, Users } from "lucide-react";
 import { FaMotorcycle } from "react-icons/fa";
 import { ReservationModal } from "@/components/reservation-modal";
 import { Button } from "@/components/ui/button";
@@ -67,6 +67,8 @@ const CATEGORY_ID_KO: Record<string, string> = {
   "laundry": "세탁",
   "travel": "여행사",
   "beauty": "뷰티",
+  "youtuber": "유튜버",
+  "youtube": "유튜브 채널",
   "vn-massage": "마사지",
   "vn-restaurant": "식당",
   "vn-restaurant-pho": "쌀국수/면요리",
@@ -788,7 +790,15 @@ const PlaceDetailView = memo(function PlaceDetailView({
           <div className="relative -mt-6 mx-3 bg-white dark:bg-[#2A2C2E] rounded-3xl shadow-2xl pb-6 z-10">
             <div className="p-5 space-y-5">
               <div>
-                <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{place.name}</h2>
+                <div className="flex items-start justify-between gap-2">
+                  <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{place.name}</h2>
+                  {place.category === 'youtuber' && place.phone && (
+                    <div className="flex items-center gap-1 bg-[#FF0000] text-white text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0">
+                      <Youtube className="w-3 h-3" />
+                      {place.phone.replace('구독자 ', '')}
+                    </div>
+                  )}
+                </div>
                 <p className="text-xs text-[#999999] dark:text-[#888888] mt-0.5">{subcategoryName}</p>
                 <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-3 leading-relaxed">{place.description}</p>
               </div>
@@ -884,100 +894,150 @@ const PlaceDetailView = memo(function PlaceDetailView({
                 </div>
               )}
 
-              <div>
-                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                  <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                  서비스
-                </h3>
-                {place.services && place.services.length > 0 ? (
-                  <div className="flex flex-wrap gap-2">
-                    {place.services.map((service, idx) => (
-                      <span 
-                        key={idx}
-                        className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E0E0E0] dark:border-[#444444] text-[#666666] dark:text-[#BBBBBB] bg-[#F8F9FA] dark:bg-[#333333]"
-                      >
-                        {service}
-                      </span>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-sm text-[#999999]">서비스 정보 없음</p>
-                )}
-              </div>
-              
-              <div>
-                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                  <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                  {place.menuTitle || "메뉴 가격표"}
-                </h3>
-                {place.menu && place.menu.length > 0 ? (
-                  <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl overflow-hidden">
-                    {place.menu.map((item, idx) => (
-                      <div 
-                        key={idx} 
-                        className={`flex justify-between items-center px-4 py-3 ${idx !== place.menu!.length - 1 ? 'border-b border-[#E8E8E8] dark:border-[#333333]' : ''}`}
-                      >
-                        <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
-                        <span className="text-sm font-medium" style={{ color: primaryColor }}>{item.price}</span>
+              {place.category === 'youtuber' ? (
+                <>
+                  {place.services && place.services.length > 0 && (
+                    <div>
+                      <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                        <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                        제휴업체
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        {place.services.map((service, idx) => (
+                          <span
+                            key={idx}
+                            className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E0E0E0] dark:border-[#444444] text-[#666666] dark:text-[#BBBBBB] bg-[#F8F9FA] dark:bg-[#333333]"
+                          >
+                            {service}
+                          </span>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-sm text-[#999999]">메뉴 정보 없음</p>
-                )}
-              </div>
-              
-              <div>
-                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                  <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                  위치 및 연락처
-                </h3>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-3 py-2">
-                    <MapPin className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
-                    <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">{place.address || "주소 정보 없음"}</span>
-                  </div>
-                  
-                  <div className="flex items-center gap-3 py-2">
-                    <Clock className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
-                    <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
-                      {place.hours ||
-                        (place.businessHours?.weekday
-                          ? (place.businessHours.weekday.trim().startsWith('매일') ? '' : '평일: ') + place.businessHours.weekday
-                          : "영업시간 정보 없음")}
-                    </span>
-                  </div>
-                  
-                  {place.phone && (
-                    <div className="flex items-center gap-3 py-2">
-                      <Phone className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
-                      <a href={`tel:${place.phone}`} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.phone}</a>
                     </div>
                   )}
-                  
-                  {place.website && (
-                    <div className="flex items-center gap-3 py-2">
-                      {place.website.includes('youtube.com') || place.website.includes('youtu.be') ? (
-                        <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                      ) : (
-                        <Globe className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+
+                  <div>
+                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                      링크
+                    </h3>
+                    <div className="space-y-1">
+                      {place.website && (
+                        <div className="flex items-center gap-3 py-2">
+                          <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                          <a href={place.website} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }} data-testid="link-youtube">
+                            유튜브 채널 구독하기
+                          </a>
+                        </div>
                       )}
-                      <a 
-                        href={place.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm underline"
-                        style={{ color: primaryColor }}
-                        data-testid="link-website"
-                      >
-                        {place.website.includes('youtube.com') || place.website.includes('youtu.be')
-                          ? '유튜브 채널 바로가기'
-                          : place.website}
-                      </a>
+                      {place.kakaoUrl && (
+                        <div className="flex items-center gap-3 py-2">
+                          <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                          <a href={place.kakaoUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }} data-testid="link-kakao-group">
+                            카카오톡 단톡방
+                          </a>
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-              </div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div>
+                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                      서비스
+                    </h3>
+                    {place.services && place.services.length > 0 ? (
+                      <div className="flex flex-wrap gap-2">
+                        {place.services.map((service, idx) => (
+                          <span 
+                            key={idx}
+                            className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E0E0E0] dark:border-[#444444] text-[#666666] dark:text-[#BBBBBB] bg-[#F8F9FA] dark:bg-[#333333]"
+                          >
+                            {service}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-[#999999]">서비스 정보 없음</p>
+                    )}
+                  </div>
+                  
+                  <div>
+                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                      {place.menuTitle || "메뉴 가격표"}
+                    </h3>
+                    {place.menu && place.menu.length > 0 ? (
+                      <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl overflow-hidden">
+                        {place.menu.map((item, idx) => (
+                          <div 
+                            key={idx} 
+                            className={`flex justify-between items-center px-4 py-3 ${idx !== place.menu!.length - 1 ? 'border-b border-[#E8E8E8] dark:border-[#333333]' : ''}`}
+                          >
+                            <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
+                            <span className="text-sm font-medium" style={{ color: primaryColor }}>{item.price}</span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-[#999999]">메뉴 정보 없음</p>
+                    )}
+                  </div>
+                  
+                  <div>
+                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                      위치 및 연락처
+                    </h3>
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-3 py-2">
+                        <MapPin className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                        <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">{place.address || "주소 정보 없음"}</span>
+                      </div>
+                      
+                      <div className="flex items-center gap-3 py-2">
+                        <Clock className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                        <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
+                          {place.hours ||
+                            (place.businessHours?.weekday
+                              ? (place.businessHours.weekday.trim().startsWith('매일') ? '' : '평일: ') + place.businessHours.weekday
+                              : "영업시간 정보 없음")}
+                        </span>
+                      </div>
+                      
+                      {place.phone && (
+                        <div className="flex items-center gap-3 py-2">
+                          <Phone className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                          <a href={`tel:${place.phone}`} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{place.phone}</a>
+                        </div>
+                      )}
+                      
+                      {place.website && (
+                        <div className="flex items-center gap-3 py-2">
+                          {place.website.includes('youtube.com') || place.website.includes('youtu.be') ? (
+                            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                          ) : (
+                            <Globe className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                          )}
+                          <a 
+                            href={place.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm underline"
+                            style={{ color: primaryColor }}
+                            data-testid="link-website"
+                          >
+                            {place.website.includes('youtube.com') || place.website.includes('youtu.be')
+                              ? '유튜브 채널 바로가기'
+                              : place.website}
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </>
+              )}
               
               <div className="mt-4 pt-4 border-t border-[#E8E8E8] dark:border-[#333] flex gap-2">
                 {(place.category === "restaurant" || place.category === "vn-restaurant") ? (
@@ -1138,6 +1198,8 @@ const CATEGORY_ICONS: Record<string, any> = {
   "Plane": Plane,
   "Dumbbell": Dumbbell,
   "Landmark": Landmark,
+  "Youtube": Youtube,
+  "Users": Users,
 };
 
 const SAMPLE_IMAGES: Record<string, string> = {
@@ -1163,6 +1225,7 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "clinic": "/category-images/clinic.jpg",
   "sports": "/sports-images/danang-phansurf.jpg",
   "bank": "/bank-images/shinhan-bank.jpg",
+  "youtuber": "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=400&h=300&fit=crop",
 };
 
 const FLAG_KOREAN = "https://flagcdn.com/w40/kr.png";
@@ -2435,6 +2498,12 @@ export default function Places() {
                         className="w-full h-full object-cover"
                         fallbackSrc={getCategoryFallbackImage(place.category, place.businessOrigin)}
                       />
+                      {place.category === 'youtuber' && place.phone && (
+                        <div className="absolute bottom-1.5 left-1.5 flex items-center gap-1 bg-[#FF0000] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                          <Youtube className="w-2.5 h-2.5" />
+                          {place.phone.replace('구독자 ', '')}
+                        </div>
+                      )}
                       <FavoriteButton
                         placeId={place.id}
                         placeName={place.name}
