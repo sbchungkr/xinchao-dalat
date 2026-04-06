@@ -290,7 +290,7 @@ export default function Premium() {
     learning: "어학/학습",
     festival: "축제/이벤트",
     companion: "동행/모임",
-    fleamarket: "다낭 당근마트",
+    fleamarket: "당근마트",
     qna: "묻고답하기",
   };
 
