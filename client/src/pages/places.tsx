@@ -753,11 +753,21 @@ const PlaceDetailView = memo(function PlaceDetailView({
       <div className="h-full w-full overflow-y-auto">
         <div className="relative min-h-full">
           <div className="relative w-full" style={{ aspectRatio: '3 / 1.95' }}>
-            <img 
-              src={place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
-              alt={place.name}
-              className="w-full h-full object-cover"
-            />
+            {place.category === 'youtuber' ? (
+              <div className="w-full h-full bg-[#FF0000] flex items-center justify-center">
+                <svg viewBox="0 0 90 63" className="w-1/2 max-w-[200px]" fill="none">
+                  <rect width="90" height="63" rx="14" fill="white" fillOpacity="0.15"/>
+                  <path d="M88.1 9.9C87 6 84 3 80.1 1.9 73.1 0 45 0 45 0S16.9 0 9.9 1.9C6 3 3 6 1.9 9.9 0 16.9 0 31.5 0 31.5s0 14.6 1.9 21.6C3 57 6 60 9.9 61.1 16.9 63 45 63 45 63s28.1 0 35.1-1.9C84 60 87 57 88.1 53.1 90 46.1 90 31.5 90 31.5s0-14.6-1.9-21.6z" fill="white"/>
+                  <path d="M36 45L59.4 31.5 36 18V45z" fill="#FF0000"/>
+                </svg>
+              </div>
+            ) : (
+              <img 
+                src={place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
+                alt={place.name}
+                className="w-full h-full object-cover"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
             
             {businessStatus.status !== 'open' && (
@@ -900,7 +910,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                     <div>
                       <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                         <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                        제휴업체
+                        유튜브 주제
                       </h3>
                       <div className="flex flex-wrap gap-2">
                         {place.services.map((service, idx) => (
@@ -918,24 +928,19 @@ const PlaceDetailView = memo(function PlaceDetailView({
                   <div>
                     <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                       <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                      링크
+                      유튜버 링크
                     </h3>
                     <div className="space-y-1">
-                      {place.website && (
-                        <div className="flex items-center gap-3 py-2">
-                          <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                          <a href={place.website} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }} data-testid="link-youtube">
-                            유튜브 채널 구독하기
-                          </a>
-                        </div>
-                      )}
                       {place.kakaoUrl && (
                         <div className="flex items-center gap-3 py-2">
                           <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
                           <a href={place.kakaoUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }} data-testid="link-kakao-group">
-                            카카오톡 단톡방
+                            카카오톡 오픈채팅
                           </a>
                         </div>
+                      )}
+                      {!place.kakaoUrl && (
+                        <p className="text-sm text-[#999999]">링크 정보 준비 중</p>
                       )}
                     </div>
                   </div>
@@ -1040,81 +1045,131 @@ const PlaceDetailView = memo(function PlaceDetailView({
               )}
               
               <div className="mt-4 pt-4 border-t border-[#E8E8E8] dark:border-[#333] flex gap-2">
-                {(place.category === "restaurant" || place.category === "vn-restaurant") ? (
-                  <button
-                    onClick={() => {
-                      if (place.deliverykUrl) {
-                        window.open(place.deliverykUrl, "_blank", "noopener,noreferrer");
-                      }
-                    }}
-                    className={`flex-1 py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2 text-white ${place.deliverykUrl ? '' : 'opacity-50 cursor-not-allowed'}`}
-                    style={{ backgroundColor: "#1a237e" }}
-                    disabled={!place.deliverykUrl}
-                    data-testid="button-deliveryk"
-                  >
-                    <FaMotorcycle size={16} color="white" />
-                    <span className="text-white">배달K</span>
-                  </button>
+                {place.category === 'youtuber' ? (
+                  <>
+                    <a
+                      href={place.website || '#'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`flex-1 py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2 no-underline text-white ${!place.website ? 'opacity-50 pointer-events-none' : ''}`}
+                      style={{ backgroundColor: '#FF0000' }}
+                      data-testid="button-youtube-channel"
+                      onClick={() => trackPlaceInteraction("youtube_click")}
+                    >
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                      유튜브 채널
+                    </a>
+                    <button
+                      onClick={() => {
+                        if (!user) {
+                          toast({
+                            title: "로그인 필요",
+                            description: "예약을 하시려면 먼저 로그인해 주세요.",
+                            variant: "destructive",
+                          });
+                          return;
+                        }
+                        trackPlaceInteraction("reservation_click");
+                        setIsReservationModalOpen(true);
+                      }}
+                      className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 text-white"
+                      style={{ backgroundColor: "#1a237e" }}
+                      data-testid="button-affiliate-reservation"
+                    >
+                      <CalendarPlus className="w-4 h-4" />
+                      제휴업체 예약
+                    </button>
+                    <a
+                      href={place.kakaoUrl || '#'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 no-underline ${place.kakaoUrl ? '' : 'opacity-50 pointer-events-none'}`}
+                      style={{ backgroundColor: '#FEE500', color: '#3A1D1D' }}
+                      data-testid="button-kakao-openchat"
+                      onClick={() => place.kakaoUrl && trackPlaceInteraction("kakao_click")}
+                    >
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z"/></svg>
+                      오픈채팅
+                    </a>
+                  </>
                 ) : (
-                  <button
-                    onClick={() => {
-                      if (!user) {
-                        toast({
-                          title: "로그인 필요",
-                          description: "예약을 하시려면 먼저 로그인해 주세요.",
-                          variant: "destructive",
-                        });
-                        return;
-                      }
-                      trackPlaceInteraction("reservation_click");
-                      setIsReservationModalOpen(true);
-                    }}
-                    className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 text-white"
-                    style={{ backgroundColor: "#1a237e" }}
-                    data-testid="button-reservation"
-                  >
-                    <CalendarPlus className="w-4 h-4" />
-                    예약문의
-                  </button>
+                  <>
+                    {(place.category === "restaurant" || place.category === "vn-restaurant") ? (
+                      <button
+                        onClick={() => {
+                          if (place.deliverykUrl) {
+                            window.open(place.deliverykUrl, "_blank", "noopener,noreferrer");
+                          }
+                        }}
+                        className={`flex-1 py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2 text-white ${place.deliverykUrl ? '' : 'opacity-50 cursor-not-allowed'}`}
+                        style={{ backgroundColor: "#1a237e" }}
+                        disabled={!place.deliverykUrl}
+                        data-testid="button-deliveryk"
+                      >
+                        <FaMotorcycle size={16} color="white" />
+                        <span className="text-white">배달K</span>
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => {
+                          if (!user) {
+                            toast({
+                              title: "로그인 필요",
+                              description: "예약을 하시려면 먼저 로그인해 주세요.",
+                              variant: "destructive",
+                            });
+                            return;
+                          }
+                          trackPlaceInteraction("reservation_click");
+                          setIsReservationModalOpen(true);
+                        }}
+                        className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 text-white"
+                        style={{ backgroundColor: "#1a237e" }}
+                        data-testid="button-reservation"
+                      >
+                        <CalendarPlus className="w-4 h-4" />
+                        예약문의
+                      </button>
+                    )}
+                    {(!place.mapUrl && place.kakaoUrl) ? (
+                      <a
+                        href={place.kakaoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 no-underline"
+                        style={{ backgroundColor: '#FEE500', color: '#3A1D1D' }}
+                        data-testid="button-kakao-open"
+                        onClick={() => trackPlaceInteraction("kakao_click")}
+                      >
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z"/></svg>
+                        카카오톡 문의
+                      </a>
+                    ) : (
+                      <button
+                        onClick={place.mapUrl ? () => openGoogleMaps(place.mapUrl) : undefined}
+                        className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
+                          place.mapUrl ? 'bg-[#60AFFF] text-white' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] cursor-not-allowed'
+                        }`}
+                        disabled={!place.mapUrl}
+                        data-testid="button-detail-map"
+                      >
+                        <MapPin className="w-4 h-4" />
+                        위치보기
+                      </button>
+                    )}
+                    <button
+                      onClick={(place.latitude && place.longitude) || place.address ? openGrabApp : undefined}
+                      className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
+                        (place.latitude && place.longitude) || place.address ? 'bg-[#00B14F] text-white' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] cursor-not-allowed'
+                      }`}
+                      disabled={!((place.latitude && place.longitude) || place.address)}
+                      data-testid="button-grab"
+                    >
+                      <Car className="w-4 h-4" />
+                      Grab
+                    </button>
+                  </>
                 )}
-                {(!place.mapUrl && place.kakaoUrl) ? (
-                  <a
-                    href={place.kakaoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 no-underline"
-                    style={{ backgroundColor: '#FEE500', color: '#3A1D1D' }}
-                    data-testid="button-kakao-open"
-                    onClick={() => trackPlaceInteraction("kakao_click")}
-                  >
-                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z"/></svg>
-                    카카오톡 문의
-                  </a>
-                ) : (
-                  <button
-                    onClick={place.mapUrl ? () => openGoogleMaps(place.mapUrl) : undefined}
-                    className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
-                      place.mapUrl ? 'bg-[#60AFFF] text-white' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] cursor-not-allowed'
-                    }`}
-                    disabled={!place.mapUrl}
-                    data-testid="button-detail-map"
-                  >
-                    <MapPin className="w-4 h-4" />
-                    위치보기
-                  </button>
-                )}
-                
-                <button
-                  onClick={(place.latitude && place.longitude) || place.address ? openGrabApp : undefined}
-                  className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
-                    (place.latitude && place.longitude) || place.address ? 'bg-[#00B14F] text-white' : 'bg-[#E5E5E5] dark:bg-[#333] text-[#999999] cursor-not-allowed'
-                  }`}
-                  disabled={!((place.latitude && place.longitude) || place.address)}
-                  data-testid="button-grab"
-                >
-                  <Car className="w-4 h-4" />
-                  Grab
-                </button>
               </div>
               
             </div>
@@ -2492,15 +2547,24 @@ export default function Places() {
                       className="aspect-[16/9] relative cursor-pointer"
                       onClick={() => setSelectedPlace(place)}
                     >
-                      <OptimizedImage 
-                        src={place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
-                        alt={place.name}
-                        className="w-full h-full object-cover"
-                        fallbackSrc={getCategoryFallbackImage(place.category, place.businessOrigin)}
-                      />
+                      {place.category === 'youtuber' ? (
+                        <div className="w-full h-full bg-[#FF0000] flex items-center justify-center">
+                          <svg viewBox="0 0 90 63" className="w-2/3" fill="none">
+                            <path d="M88.1 9.9C87 6 84 3 80.1 1.9 73.1 0 45 0 45 0S16.9 0 9.9 1.9C6 3 3 6 1.9 9.9 0 16.9 0 31.5 0 31.5s0 14.6 1.9 21.6C3 57 6 60 9.9 61.1 16.9 63 45 63 45 63s28.1 0 35.1-1.9C84 60 87 57 88.1 53.1 90 46.1 90 31.5 90 31.5s0-14.6-1.9-21.6z" fill="white"/>
+                            <path d="M36 45L59.4 31.5 36 18V45z" fill="#FF0000"/>
+                          </svg>
+                        </div>
+                      ) : (
+                        <OptimizedImage 
+                          src={place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
+                          alt={place.name}
+                          className="w-full h-full object-cover"
+                          fallbackSrc={getCategoryFallbackImage(place.category, place.businessOrigin)}
+                        />
+                      )}
                       {place.category === 'youtuber' && place.phone && (
-                        <div className="absolute bottom-1.5 left-1.5 flex items-center gap-1 bg-[#FF0000] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                          <Youtube className="w-2.5 h-2.5" />
+                        <div className="absolute bottom-1.5 left-1.5 flex items-center gap-1 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                          <Users className="w-2.5 h-2.5" />
                           {place.phone.replace('구독자 ', '')}
                         </div>
                       )}

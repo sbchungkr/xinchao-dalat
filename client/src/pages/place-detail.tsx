@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useParams, useLocation } from "wouter";
-import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, Car, ChevronDown, ChevronUp, CalendarPlus, Tag, Gift, Bell } from "lucide-react";
+import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, Car, ChevronDown, ChevronUp, CalendarPlus, Tag, Gift, Bell, Users } from "lucide-react";
 import { FaMotorcycle } from "react-icons/fa";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
@@ -243,6 +243,7 @@ export default function PlaceDetailPage() {
   const goBack = () => setLocation(fromParam === "currency" ? "/currency" : "/places");
 
   const isRestaurant = apiBusiness?.categoryId === "restaurant" || apiBusiness?.categoryId === "vn-restaurant";
+  const isYoutuber = apiBusiness?.categoryId === "youtuber";
   const deliverykUrl = apiBusiness?.deliverykUrl;
   const mapUrl = apiBusiness?.mapUrl;
   const kakaoUrl = apiBusiness?.kakaoUrl;
@@ -276,12 +277,22 @@ export default function PlaceDetailPage() {
     <div className="min-h-screen bg-[#E8E8E8] dark:bg-[#1A1A1A]">
       <div className="max-w-4xl mx-auto">
         <div className="relative w-full" style={{ aspectRatio: "3 / 1.95" }}>
-          <img
-            src={heroImage}
-            alt={apiBusiness.name}
-            className="w-full h-full object-cover"
-            onError={(e) => { (e.target as HTMLImageElement).src = ""; }}
-          />
+          {isYoutuber ? (
+            <div className="w-full h-full bg-[#FF0000] flex items-center justify-center">
+              <svg viewBox="0 0 90 63" className="w-1/2 max-w-[200px]" fill="none">
+                <rect width="90" height="63" rx="14" fill="white" fillOpacity="0.15"/>
+                <path d="M88.1 9.9C87 6 84 3 80.1 1.9 73.1 0 45 0 45 0S16.9 0 9.9 1.9C6 3 3 6 1.9 9.9 0 16.9 0 31.5 0 31.5s0 14.6 1.9 21.6C3 57 6 60 9.9 61.1 16.9 63 45 63 45 63s28.1 0 35.1-1.9C84 60 87 57 88.1 53.1 90 46.1 90 31.5 90 31.5s0-14.6-1.9-21.6z" fill="white"/>
+                <path d="M36 45L59.4 31.5 36 18V45z" fill="#FF0000"/>
+              </svg>
+            </div>
+          ) : (
+            <img
+              src={heroImage}
+              alt={apiBusiness.name}
+              className="w-full h-full object-cover"
+              onError={(e) => { (e.target as HTMLImageElement).src = ""; }}
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
 
           {businessStatus.status !== "open" && (
@@ -315,7 +326,15 @@ export default function PlaceDetailPage() {
         <div className="relative -mt-6 mx-3 bg-white dark:bg-[#2A2C2E] rounded-3xl shadow-2xl pb-6 z-10">
           <div className="p-5 space-y-5">
             <div>
-              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{apiBusiness.name}</h2>
+              <div className="flex items-start justify-between gap-2">
+                <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{apiBusiness.name}</h2>
+                {isYoutuber && apiBusiness.phone && (
+                  <div className="flex items-center gap-1 bg-black/70 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0">
+                    <Users className="w-3 h-3" />
+                    {apiBusiness.phone.replace('구독자 ', '')}
+                  </div>
+                )}
+              </div>
               <p className="text-xs text-[#999999] dark:text-[#888888] mt-0.5">{subcategoryName}</p>
               <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-3 leading-relaxed">{apiBusiness.description}</p>
             </div>
@@ -371,120 +390,193 @@ export default function PlaceDetailPage() {
               </div>
             )}
 
-            <div>
-              <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                서비스
-              </h3>
-              {services.length > 0 ? (
-                <div className="flex flex-wrap gap-2">
-                  {services.map((service, idx) => (
-                    <span key={idx} className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E0E0E0] dark:border-[#444444] text-[#666666] dark:text-[#BBBBBB] bg-[#F8F9FA] dark:bg-[#333333]">
-                      {service}
-                    </span>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-sm text-[#999999]">서비스 정보 없음</p>
-              )}
-            </div>
-
-            <div>
-              <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                {apiBusiness.menuTitle || "메뉴 가격표"}
-              </h3>
-              {menuItems.length > 0 ? (
-                <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl overflow-hidden">
-                  {menuItems.map((item, idx) => (
-                    <div key={idx} className={`flex justify-between items-center px-4 py-3 ${idx !== menuItems.length - 1 ? "border-b border-[#E8E8E8] dark:border-[#333333]" : ""}`}>
-                      <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
-                      <span className="text-sm font-medium" style={{ color: primaryColor }}>{item.price}</span>
+            {isYoutuber ? (
+              <>
+                {services.length > 0 && (
+                  <div>
+                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                      유튜브 주제
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {services.map((service, idx) => (
+                        <span key={idx} className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E0E0E0] dark:border-[#444444] text-[#666666] dark:text-[#BBBBBB] bg-[#F8F9FA] dark:bg-[#333333]">
+                          {service}
+                        </span>
+                      ))}
                     </div>
-                  ))}
+                  </div>
+                )}
+                <div>
+                  <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                    <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                    유튜버 링크
+                  </h3>
+                  <div className="space-y-1">
+                    {kakaoUrl && (
+                      <div className="flex items-center gap-3 py-2">
+                        <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                        <a href={kakaoUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
+                          카카오톡 오픈채팅
+                        </a>
+                      </div>
+                    )}
+                    {!kakaoUrl && <p className="text-sm text-[#999999]">링크 정보 준비 중</p>}
+                  </div>
                 </div>
-              ) : (
-                <p className="text-sm text-[#999999]">메뉴 정보 없음</p>
-              )}
-            </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                    <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                    서비스
+                  </h3>
+                  {services.length > 0 ? (
+                    <div className="flex flex-wrap gap-2">
+                      {services.map((service, idx) => (
+                        <span key={idx} className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E0E0E0] dark:border-[#444444] text-[#666666] dark:text-[#BBBBBB] bg-[#F8F9FA] dark:bg-[#333333]">
+                          {service}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-sm text-[#999999]">서비스 정보 없음</p>
+                  )}
+                </div>
 
-            <div>
-              <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                위치 및 연락처
-              </h3>
-              <div className="space-y-1">
-                {apiBusiness.address && (
-                  <div className="flex items-center gap-3 py-2">
-                    <MapPin className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
-                    <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">{apiBusiness.address}</span>
+                <div>
+                  <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                    <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                    {apiBusiness.menuTitle || "메뉴 가격표"}
+                  </h3>
+                  {menuItems.length > 0 ? (
+                    <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl overflow-hidden">
+                      {menuItems.map((item, idx) => (
+                        <div key={idx} className={`flex justify-between items-center px-4 py-3 ${idx !== menuItems.length - 1 ? "border-b border-[#E8E8E8] dark:border-[#333333]" : ""}`}>
+                          <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
+                          <span className="text-sm font-medium" style={{ color: primaryColor }}>{item.price}</span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-sm text-[#999999]">메뉴 정보 없음</p>
+                  )}
+                </div>
+
+                <div>
+                  <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                    <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                    위치 및 연락처
+                  </h3>
+                  <div className="space-y-1">
+                    {apiBusiness.address && (
+                      <div className="flex items-center gap-3 py-2">
+                        <MapPin className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                        <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">{apiBusiness.address}</span>
+                      </div>
+                    )}
+                    {hoursStr && (
+                      <div className="flex items-center gap-3 py-2">
+                        <Clock className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                        <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{hoursStr}</span>
+                      </div>
+                    )}
+                    {apiBusiness.phone && (
+                      <div className="flex items-center gap-3 py-2">
+                        <Phone className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                        <a href={`tel:${apiBusiness.phone}`} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{apiBusiness.phone}</a>
+                      </div>
+                    )}
+                    {apiBusiness.website && (
+                      <div className="flex items-center gap-3 py-2">
+                        <Globe className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                        <a href={apiBusiness.website} target="_blank" rel="noopener noreferrer" className="text-sm underline" style={{ color: primaryColor }}>
+                          {apiBusiness.website}
+                        </a>
+                      </div>
+                    )}
+                    {kakaoChannelUrl && (
+                      <div className="flex items-center gap-3 py-2">
+                        <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                        <a href={kakaoChannelUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
+                          카카오톡 채널
+                        </a>
+                      </div>
+                    )}
+                    {kakaoGroupUrl && (
+                      <div className="flex items-center gap-3 py-2">
+                        <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                        <a href={kakaoGroupUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
+                          카카오톡 단톡방
+                        </a>
+                      </div>
+                    )}
+                    {zaloUrl && (
+                      <div className="flex items-center gap-3 py-2">
+                        <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#0068FF"/><text x="4" y="17" fontSize="10" fill="white" fontWeight="bold">Zalo</text></svg>
+                        <a href={zaloUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
+                          Zalo
+                        </a>
+                      </div>
+                    )}
+                    {naverCafeUrl && (
+                      <div className="flex items-center gap-3 py-2">
+                        <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#03C75A"/><text x="4" y="17" fontSize="9" fill="white" fontWeight="bold">N</text></svg>
+                        <a href={naverCafeUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
+                          네이버 카페
+                        </a>
+                      </div>
+                    )}
+                    {youtubeUrl && (
+                      <div className="flex items-center gap-3 py-2">
+                        <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+                        <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
+                          유튜브 채널
+                        </a>
+                      </div>
+                    )}
                   </div>
-                )}
-                {hoursStr && (
-                  <div className="flex items-center gap-3 py-2">
-                    <Clock className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
-                    <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{hoursStr}</span>
-                  </div>
-                )}
-                {apiBusiness.phone && (
-                  <div className="flex items-center gap-3 py-2">
-                    <Phone className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
-                    <a href={`tel:${apiBusiness.phone}`} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{apiBusiness.phone}</a>
-                  </div>
-                )}
-                {apiBusiness.website && (
-                  <div className="flex items-center gap-3 py-2">
-                    <Globe className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
-                    <a href={apiBusiness.website} target="_blank" rel="noopener noreferrer" className="text-sm underline" style={{ color: primaryColor }}>
-                      {apiBusiness.website}
-                    </a>
-                  </div>
-                )}
-                {kakaoChannelUrl && (
-                  <div className="flex items-center gap-3 py-2">
-                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
-                    <a href={kakaoChannelUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
-                      카카오톡 채널
-                    </a>
-                  </div>
-                )}
-                {kakaoGroupUrl && (
-                  <div className="flex items-center gap-3 py-2">
-                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
-                    <a href={kakaoGroupUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
-                      카카오톡 단톡방
-                    </a>
-                  </div>
-                )}
-                {zaloUrl && (
-                  <div className="flex items-center gap-3 py-2">
-                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#0068FF"/><text x="4" y="17" fontSize="10" fill="white" fontWeight="bold">Zalo</text></svg>
-                    <a href={zaloUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
-                      Zalo
-                    </a>
-                  </div>
-                )}
-                {naverCafeUrl && (
-                  <div className="flex items-center gap-3 py-2">
-                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#03C75A"/><text x="4" y="17" fontSize="9" fill="white" fontWeight="bold">N</text></svg>
-                    <a href={naverCafeUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
-                      네이버 카페
-                    </a>
-                  </div>
-                )}
-                {youtubeUrl && (
-                  <div className="flex items-center gap-3 py-2">
-                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
-                    <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: primaryColor }}>
-                      유튜브 채널
-                    </a>
-                  </div>
-                )}
-              </div>
-            </div>
+                </div>
+              </>
+            )}
 
             <div className="pt-4 border-t border-[#E8E8E8] dark:border-[#333] flex gap-2">
-              {isRestaurant ? (
+              {isYoutuber ? (
+                <>
+                  <a
+                    href={apiBusiness.website || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`flex-1 py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2 no-underline text-white ${!apiBusiness.website ? 'opacity-50 pointer-events-none' : ''}`}
+                    style={{ backgroundColor: '#FF0000' }}
+                    data-testid="button-youtube-channel"
+                    onClick={() => trackInteraction("youtube_click")}
+                  >
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    유튜브 채널
+                  </a>
+                  <button
+                    className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 text-white"
+                    style={{ backgroundColor: "#1a237e" }}
+                    data-testid="button-affiliate-reservation"
+                  >
+                    <CalendarPlus className="w-4 h-4" />
+                    제휴업체 예약
+                  </button>
+                  <a
+                    href={kakaoUrl || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 no-underline ${kakaoUrl ? '' : 'opacity-50 pointer-events-none'}`}
+                    style={{ backgroundColor: '#FEE500', color: '#3A1D1D' }}
+                    data-testid="button-kakao-openchat"
+                  >
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z"/></svg>
+                    오픈채팅
+                  </a>
+                </>
+              ) : isRestaurant ? (
                 <button
                   onClick={() => { if (deliverykUrl) window.open(deliverykUrl, "_blank", "noopener,noreferrer"); }}
                   className={`flex-1 py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2 text-white ${deliverykUrl ? "" : "opacity-50 cursor-not-allowed"}`}
@@ -522,31 +614,34 @@ export default function PlaceDetailPage() {
                 )
               )}
 
-              <button
-                onClick={mapUrl ? openGoogleMaps : undefined}
-                className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
-                  mapUrl
-                    ? "bg-[#60AFFF] text-white"
-                    : "bg-[#E5E5E5] dark:bg-[#333] text-[#999999] border-transparent cursor-not-allowed"
-                }`}
-                disabled={!mapUrl}
-                data-testid="button-detail-map"
-              >
-                <MapPin className="w-4 h-4" />
-                위치보기
-              </button>
-
-              <button
-                onClick={hasGrab ? openGrabApp : undefined}
-                className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
-                  hasGrab ? "bg-[#00B14F] text-white" : "bg-[#E5E5E5] dark:bg-[#333] text-[#999999] cursor-not-allowed"
-                }`}
-                disabled={!hasGrab}
-                data-testid="button-grab"
-              >
-                <Car className="w-4 h-4" />
-                Grab
-              </button>
+              {!isYoutuber && (
+                <>
+                  <button
+                    onClick={mapUrl ? openGoogleMaps : undefined}
+                    className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
+                      mapUrl
+                        ? "bg-[#60AFFF] text-white"
+                        : "bg-[#E5E5E5] dark:bg-[#333] text-[#999999] border-transparent cursor-not-allowed"
+                    }`}
+                    disabled={!mapUrl}
+                    data-testid="button-detail-map"
+                  >
+                    <MapPin className="w-4 h-4" />
+                    위치보기
+                  </button>
+                  <button
+                    onClick={hasGrab ? openGrabApp : undefined}
+                    className={`flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 ${
+                      hasGrab ? "bg-[#00B14F] text-white" : "bg-[#E5E5E5] dark:bg-[#333] text-[#999999] cursor-not-allowed"
+                    }`}
+                    disabled={!hasGrab}
+                    data-testid="button-grab"
+                  >
+                    <Car className="w-4 h-4" />
+                    Grab
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>
