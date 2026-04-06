@@ -11,10 +11,11 @@ import { useTheme } from "@/components/theme-provider";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { 
   ArrowLeft, Pin, Eye, Clock, Search, PenSquare, 
-  MessageSquare, Palmtree, ShoppingBag, Home, Store, 
+  MessageSquare, ShoppingBag, Home, Store, 
   HeartPulse, GraduationCap, PartyPopper, 
-  Wallet, Scale, UsersRound, ChevronLeft, ChevronRight,
-  HelpCircle, Utensils, Scissors, MapPin, Loader2, Play, ExternalLink, Shield
+  Wallet, Scale, UsersRound, Users2, ChevronLeft, ChevronRight,
+  HelpCircle, Utensils, Scissors, MapPin, Loader2, Play, ExternalLink, Shield,
+  Plane, Carrot
 } from "lucide-react";
 import naverCafeIcon from "@assets/image_1767018577026.png";
 import kakaoTalkIcon from "@assets/image_1767018483597.png";
@@ -46,13 +47,13 @@ const communityLabels: Record<string, string> = {
 
 const categoryIcons: Record<string, typeof MessageSquare> = {
   free: MessageSquare,
-  travel: Palmtree,
+  travel: Plane,
   shopping: ShoppingBag,
   living: Home,
   learning: GraduationCap,
   festival: PartyPopper,
-  companion: UsersRound,
-  fleamarket: ShoppingBag,
+  companion: Users2,
+  fleamarket: Carrot,
   qna: HelpCircle,
 };
 

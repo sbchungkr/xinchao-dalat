@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, UsersRound, Compass, HelpCircle, LayoutGrid, RefreshCw, Copy, Plus, Pencil, Trash2, Languages } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Store, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, UsersRound, Users2, Compass, HelpCircle, LayoutGrid, RefreshCw, Copy, Plus, Pencil, Trash2, Languages, Plane, Carrot } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
@@ -536,7 +536,7 @@ export default function Premium() {
                   const categoryIcons: Record<string, typeof MessageSquare> = {
                     all: LayoutGrid,
                     free: MessageSquare,
-                    travel: Palmtree,
+                    travel: Plane,
                     shopping: ShoppingBag,
                     living: Store,
                     health: HeartPulse,
@@ -544,6 +544,8 @@ export default function Premium() {
                     festival: PartyPopper,
                     finance: Wallet,
                     legal: Scale,
+                    companion: Users2,
+                    fleamarket: Carrot,
                     qna: HelpCircle,
                   };
                   const Icon = categoryIcons[category.id] || MessageSquare;
@@ -583,7 +585,7 @@ export default function Premium() {
                   const icons: Record<string, typeof MessageSquare> = {
                     all: LayoutGrid,
                     free: MessageSquare,
-                    travel: Palmtree,
+                    travel: Plane,
                     shopping: ShoppingBag,
                     living: Home,
                     health: HeartPulse,
@@ -591,6 +593,8 @@ export default function Premium() {
                     festival: PartyPopper,
                     finance: Wallet,
                     legal: Scale,
+                    companion: Users2,
+                    fleamarket: Carrot,
                     qna: HelpCircle,
                   };
                   return icons[cat] || MessageSquare;

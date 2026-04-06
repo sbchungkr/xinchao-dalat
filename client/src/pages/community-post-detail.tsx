@@ -12,10 +12,11 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { 
   ArrowLeft, Pin, Eye, Clock, Edit, Trash2, User,
-  MessageSquare, Palmtree, ShoppingBag, Home, Store, 
+  MessageSquare, ShoppingBag, Home, Store, 
   GraduationCap, PartyPopper, 
-  UsersRound, HelpCircle,
-  Reply, Send, CornerDownRight, Loader2, Shield, X
+  UsersRound, Users2, HelpCircle,
+  Reply, Send, CornerDownRight, Loader2, Shield, X,
+  Plane, Carrot
 } from "lucide-react";
 import { GoogleMapLinkCard, extractGoogleMapUrls } from "@/components/google-map-link-card";
 
@@ -33,13 +34,13 @@ const communityLabels: Record<string, string> = {
 
 const categoryIcons: Record<string, typeof MessageSquare> = {
   free: MessageSquare,
-  travel: Palmtree,
+  travel: Plane,
   shopping: ShoppingBag,
   living: Home,
   learning: GraduationCap,
   festival: PartyPopper,
-  companion: UsersRound,
-  fleamarket: ShoppingBag,
+  companion: Users2,
+  fleamarket: Carrot,
   qna: HelpCircle,
 };
 
