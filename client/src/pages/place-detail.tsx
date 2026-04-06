@@ -50,6 +50,16 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "entertainment": "엔터테인먼트",
   "motorbike": "바이크렌탈",
   "exchange": "환전소",
+  "youtuber": "다낭 유튜버",
+  "talkingbar": "토킹바",
+  "karaoke": "가라오케/노래방",
+  "souvenir": "기념품샵",
+  "clinic": "약국/의원",
+  "sports": "취미/스포츠",
+  "bank": "은행/증권",
+  "bar": "주점/포차",
+  "rentcar": "렌트카",
+  "imitation": "명품스타일샵",
 };
 
 const SUBCATEGORY_ID_KO: Record<string, string> = {

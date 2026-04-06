@@ -69,7 +69,7 @@ const CATEGORY_ID_KO: Record<string, string> = {
   "laundry": "세탁",
   "travel": "여행사",
   "beauty": "뷰티",
-  "youtuber": "유튜버",
+  "youtuber": "다낭 유튜버",
   "youtube": "유튜브 채널",
   "vn-massage": "마사지",
   "vn-restaurant": "식당",
@@ -2745,7 +2745,7 @@ export default function Places() {
                     <div className="px-2 py-1.5">
                       <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{place.name}</h3>
                       <p className="text-[11px] text-[#999999] truncate">
-                        {place.category === 'youtuber' ? '유튜버' : (currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || CATEGORY_ID_KO[place.subcategory] || place.subcategory)}
+                        {place.category === 'youtuber' ? '다낭 유튜버' : (currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || CATEGORY_ID_KO[place.subcategory] || place.subcategory)}
                       </p>
                     </div>
                   </div>
