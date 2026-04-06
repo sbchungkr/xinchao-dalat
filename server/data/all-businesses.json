@@ -23317,5 +23317,83 @@
     "isPremium": false,
     "isPaid": false,
     "order": 0
+  },
+  {
+    "id": "youtuber-haneul",
+    "userId": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
+    "name": "하늘이네",
+    "categoryId": "youtuber",
+    "subcategoryId": "youtube",
+    "description": "다낭에 거주하는 한국인 하늘이 운영하는 채널. 다낭 현지 생활과 여행 정보를 담은 브이로그 콘텐츠를 제공합니다.",
+    "phone": "구독자 611명",
+    "website": "https://www.youtube.com/@Haneul-97",
+    "mainImage": "/youtuber-images/haneul.jpg",
+    "galleryImages": [],
+    "services": [
+      "다낭 생활",
+      "현지 브이로그",
+      "여행 정보"
+    ],
+    "menuTitle": null,
+    "menuItems": [],
+    "businessOrigin": "korean",
+    "status": "approved",
+    "isActive": true,
+    "isFeatured": false,
+    "isPremium": false,
+    "isPaid": false,
+    "order": 0
+  },
+  {
+    "id": "youtuber-babantv",
+    "userId": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
+    "name": "바반TV",
+    "categoryId": "youtuber",
+    "subcategoryId": "youtube",
+    "description": "베트남 다낭의 다양한 현지 문화와 생활 정보를 재미있게 전달하는 유튜브 채널. 바반(바이바이 반짝)이라는 콘셉트로 한국인 시청자들이 쉽게 즐길 수 있는 콘텐츠를 제작합니다.",
+    "phone": "구독자 985명",
+    "website": "https://www.youtube.com/@babanTV2",
+    "mainImage": "/youtuber-images/babantv.jpg",
+    "galleryImages": [],
+    "services": [
+      "베트남 현지문화",
+      "다낭 생활",
+      "한국어 콘텐츠"
+    ],
+    "menuTitle": null,
+    "menuItems": [],
+    "businessOrigin": "korean",
+    "status": "approved",
+    "isActive": true,
+    "isFeatured": false,
+    "isPremium": false,
+    "isPaid": false,
+    "order": 0
+  },
+  {
+    "id": "youtuber-danangcouple",
+    "userId": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
+    "name": "다낭커플",
+    "categoryId": "youtuber",
+    "subcategoryId": "youtube",
+    "description": "다낭에서 생활하는 한국인 커플의 일상과 여행 브이로그 채널. 다낭의 명소, 맛집, 현지 생활을 커플의 시각으로 생생하게 담아냅니다.",
+    "phone": "구독자 985명",
+    "website": "https://www.youtube.com/@Danangcouple",
+    "mainImage": "/youtuber-images/danangcouple.jpg",
+    "galleryImages": [],
+    "services": [
+      "커플 브이로그",
+      "다낭 명소",
+      "맛집 탐방"
+    ],
+    "menuTitle": null,
+    "menuItems": [],
+    "businessOrigin": "korean",
+    "status": "approved",
+    "isActive": true,
+    "isFeatured": false,
+    "isPremium": false,
+    "isPaid": false,
+    "order": 0
   }
 ]

@@ -2728,12 +2728,6 @@ export default function Places() {
                           fallbackSrc={getCategoryFallbackImage(place.category, place.businessOrigin)}
                         />
                       )}
-                      {place.category === 'youtuber' && place.phone && (
-                        <div className="absolute bottom-1.5 right-1.5 flex items-center gap-1 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                          <Users className="w-2.5 h-2.5" />
-                          {place.phone.replace('구독자 ', '')}
-                        </div>
-                      )}
                       <FavoriteButton
                         placeId={place.id}
                         placeName={place.name}
@@ -2743,7 +2737,15 @@ export default function Places() {
                       />
                     </div>
                     <div className="px-2 py-1.5">
-                      <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{place.name}</h3>
+                      <div className="flex items-center gap-1 min-w-0">
+                        <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate flex-1">{place.name}</h3>
+                        {place.category === 'youtuber' && place.phone && (
+                          <span className="flex items-center gap-0.5 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-[10px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 whitespace-nowrap">
+                            <Users className="w-2 h-2" />
+                            {place.phone.replace('구독자 ', '')}
+                          </span>
+                        )}
+                      </div>
                       <p className="text-[11px] text-[#999999] truncate">
                         {place.category === 'youtuber' ? '다낭 유튜버' : (currentCategory.subcategories.find(s => s.id === place.subcategory)?.name || CATEGORY_ID_KO[place.subcategory] || place.subcategory)}
                       </p>
