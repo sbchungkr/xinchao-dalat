@@ -4,12 +4,10 @@ import {
   Cloud, 
   CreditCard, 
   Smartphone, 
-  Plane, 
   MapPin, 
   Building2,
   Lightbulb,
   Crown,
-  AlertTriangle,
   Briefcase,
   Menu,
   Search,
@@ -31,12 +29,10 @@ import mangoLogo from "@/assets/mango-logo.png";
 import checklistImage from "@assets/thumbnails/thumb_01_1768683552434_thumb.webp";
 import weatherImage from "@assets/thumbnails/다운로드_1768686176845_thumb.webp";
 import currencyImage from "@assets/thumbnails/Vietnamese-Currency-1_1768687843245_thumb.webp";
-import airportImage from "@assets/thumbnails/airport_terminal_arr_0b7ece18_thumb.webp";
 import landmarksImage from "@assets/thumbnails/b4a12d1d608341cf8f3cfca61fd751a4_1768683413920_thumb.webp";
 import tipsImage from "@assets/thumbnails/travel_planning_map__f5f388b7_thumb.webp";
 import hotplacesImage from "@/assets/images/danang-hotplace.jpg";
 import premiumImage from "@assets/thumbnails/premium_1768685864477_thumb.webp";
-import emergencyImage from "@assets/thumbnails/image_1768686255091_thumb.webp";
 import businessImage from "@assets/thumbnails/image_1768686537346_thumb.webp";
 
 const slogans = [
@@ -71,13 +67,6 @@ const dashboardCards = [
     image: currencyImage
   },
   {
-    title: "다낭공항 입국가이드",
-    subtitle: "공항입국 /시내이동 가이드",
-    icon: Plane,
-    href: "/airport",
-    image: airportImage
-  },
-  {
     title: "다낭 필수 관광코스",
     subtitle: "다낭/호이안 필수 관광코스",
     icon: MapPin,
@@ -108,14 +97,6 @@ const dashboardCards = [
     badge: "프리미엄 서비스",
     badgeVariant: "premium" as const,
     image: premiumImage
-  },
-  {
-    title: "긴급상황 발생시",
-    subtitle: "영사관/공안/병원",
-    icon: AlertTriangle,
-    href: "/emergency",
-    isEmergency: true,
-    image: emergencyImage
   },
   {
     title: "비즈니스 문의/제안/제보/긴급공지요청",
