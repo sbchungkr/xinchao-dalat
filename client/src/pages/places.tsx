@@ -1433,7 +1433,7 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "clinic": "/category-images/clinic.jpg",
   "sports": "/sports-images/danang-phansurf.jpg",
   "bank": "/bank-images/shinhan-bank.jpg",
-  "youtuber": "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=400&h=300&fit=crop",
+  "youtuber": "/youtuber-images/category-thumbnail.png",
 };
 
 const FLAG_KOREAN = "https://flagcdn.com/w40/kr.png";
@@ -2713,7 +2713,7 @@ export default function Places() {
                       className="aspect-[16/9] relative cursor-pointer"
                       onClick={() => setSelectedPlace(place)}
                     >
-                      {place.category === 'youtuber' ? (
+                      {place.category === 'youtuber' && !place.mainImage ? (
                         <div className="w-full h-full bg-[#F5F5F5] dark:bg-[#2A2A2A] flex items-center justify-center">
                           <svg viewBox="0 0 68 48" className="w-2/5" fill="none">
                             <rect width="68" height="48" rx="14" fill="#FF0000"/>
@@ -2722,7 +2722,7 @@ export default function Places() {
                         </div>
                       ) : (
                         <OptimizedImage 
-                          src={place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
+                          src={place.mainImage || place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
                           alt={place.name}
                           className="w-full h-full object-cover"
                           fallbackSrc={getCategoryFallbackImage(place.category, place.businessOrigin)}
