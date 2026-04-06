@@ -107,11 +107,11 @@ const emergencyCards = [
   { id: "hospital", title: "한국어 통역 병원", icon: Heart, color: "#27AE60", image: hospitalEmergencyImage },
 ];
 
-type MainCategory = "tips" | "airport" | "emergency";
+type MainCategory = "tips" | "airport" | "emergency" | null;
 
 const CATEGORY_CARDS: { id: MainCategory; label: string; sublabel: string; image: string; icon: LucideIcon }[] = [
   { id: "airport", label: "공항입국 가이드", sublabel: "입국수속·유심·환전·그랩", image: immigrationImage, icon: Plane },
-  { id: "tips", label: "다낭여행 팁", sublabel: "교통·맛집·쇼핑·날씨 등 꿀팁", image: seasonImage, icon: Map },
+  { id: "tips", label: "다낭여행 팁", sublabel: "교통·맛집·쇼핑·날씨 등 꿀팁", image: transportImage, icon: Map },
   { id: "emergency", label: "긴급상황 발생시", sublabel: "긴급전화·여권분실·도난 등", image: emergencyCallImage, icon: AlertTriangle },
 ];
 
@@ -120,7 +120,7 @@ export default function TravelTips() {
   const { isItemSaved, toggleItem: toggleSavedItem } = useSavedItems();
   const searchString = useSearch();
 
-  const [mainCategory, setMainCategory] = useState<MainCategory | null>(null);
+  const [mainCategory, setMainCategory] = useState<MainCategory>(null);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
 
@@ -488,7 +488,7 @@ export default function TravelTips() {
             data-testid="button-back-to-categories"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>카테고리 선택으로 돌아가기</span>
+            <span>{CATEGORY_CARDS.find(c => c.id === mainCategory)?.label ?? "카테고리"} 선택으로 돌아가기</span>
           </button>
         )}
 
