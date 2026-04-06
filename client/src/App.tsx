@@ -19,6 +19,26 @@ function ScrollToTop() {
   return null;
 }
 
+function PageTracker() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    let sid = localStorage.getItem('_xsid');
+    if (!sid) {
+      sid = crypto.randomUUID();
+      localStorage.setItem('_xsid', sid);
+    }
+    fetch('/api/analytics/pageview', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ path: location, sid }),
+    }).catch(() => {});
+  }, [location]);
+
+  return null;
+}
+
 function PageLoader() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#F8F9FA] dark:bg-[#1A1A1A]">
@@ -245,6 +265,7 @@ function AppContent() {
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A]">
       <ScrollToTop />
+      <PageTracker />
       <Routes />
       {!isAdminPage && <BottomTabNav />}
       <PasswordChangeChecker />

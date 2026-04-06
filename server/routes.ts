@@ -1824,6 +1824,32 @@ ${relationContext}
 
   // ============ ANALYTICS ROUTES ============
 
+  // Track page view (no auth required — works for all visitors including guests and admins)
+  app.post("/api/analytics/pageview", async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { path, sid } = req.body;
+      const forwarded = req.headers["x-forwarded-for"];
+      const ip = (typeof forwarded === "string" ? forwarded.split(",")[0].trim() : req.ip) || req.socket.remoteAddress || "";
+      const country = await getCountryFromIp(ip);
+      const userId = req.user?.id || null;
+
+      await storage.createAnalyticsEvent({
+        eventType: "page_view",
+        userId,
+        sessionId: sid || null,
+        placeId: null,
+        metadata: { path: path || "/" },
+        ipAddress: ip,
+        country,
+        userAgent: req.headers["user-agent"] || null,
+      });
+
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to track page view" });
+    }
+  });
+
   // Track event
   app.post("/api/analytics/event", async (req: AuthenticatedRequest, res: Response) => {
     try {
