@@ -498,7 +498,6 @@ export default function TravelTips() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
             {travelTipsData.sections.map((section) => {
               const Icon = getIcon(section.icon);
-              const isFavorite = isItemSaved(section.id, "tip");
               const sectionImage = SECTION_IMAGES[section.id] || etcImage;
 
               return (
@@ -511,17 +510,6 @@ export default function TravelTips() {
                 >
                   <div className="relative aspect-[16/9]">
                     <img src={sectionImage} alt={section.title} className="w-full h-full object-cover" />
-                    <button
-                      onClick={(e) => toggleFavorite(e, section.id, section.title)}
-                      className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/50 flex items-center justify-center"
-                      data-testid={`button-favorite-${section.id}`}
-                    >
-                      <Heart
-                        className="w-4 h-4"
-                        fill={isFavorite ? "#FF6B6B" : "none"}
-                        stroke={isFavorite ? "#FF6B6B" : "white"}
-                      />
-                    </button>
                   </div>
                   <div className="px-2 py-1.5">
                     <div className="flex items-center gap-1.5">
