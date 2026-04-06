@@ -626,7 +626,7 @@ export default function PlaceDetailPage() {
               </>
             )}
 
-            <div className="pt-4 border-t border-[#E8E8E8] dark:border-[#333] flex gap-2">
+            <div className="pt-4 border-t border-[#E8E8E8] dark:border-[#333] flex gap-1">
               {isNavercafe ? (
                 <a
                   href={apiBusiness.website || '#'}
@@ -647,32 +647,32 @@ export default function PlaceDetailPage() {
                     href={apiBusiness.website || '#'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex-1 py-3 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 no-underline text-white whitespace-nowrap ${!apiBusiness.website ? 'opacity-50 pointer-events-none' : ''}`}
+                    className={`flex-1 py-2.5 px-1 rounded-2xl text-xs font-bold flex items-center justify-center gap-1 no-underline text-white whitespace-nowrap min-w-0 ${!apiBusiness.website ? 'opacity-50 pointer-events-none' : ''}`}
                     style={{ backgroundColor: '#FF0000' }}
                     data-testid="button-youtube-channel"
                     onClick={() => trackInteraction("youtube_click")}
                   >
-                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                     유튜브 채널
                   </a>
                   <button
-                    className="flex-1 py-3 rounded-2xl text-sm font-medium flex items-center justify-center gap-1.5 text-white whitespace-nowrap"
+                    className="flex-1 py-2.5 px-1 rounded-2xl text-xs font-medium flex items-center justify-center gap-1 text-white whitespace-nowrap min-w-0"
                     style={{ backgroundColor: "#1a237e" }}
                     data-testid="button-affiliate-reservation"
                     onClick={() => setIsReservationModalOpen(true)}
                   >
-                    <CalendarPlus className="w-4 h-4 shrink-0" />
+                    <CalendarPlus className="w-3.5 h-3.5 shrink-0" />
                     제휴업체 예약
                   </button>
                   <a
                     href={kakaoUrl || '#'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex-1 py-3 rounded-2xl text-sm font-medium flex items-center justify-center gap-1.5 no-underline whitespace-nowrap ${kakaoUrl ? '' : 'opacity-50 pointer-events-none'}`}
+                    className={`flex-1 py-2.5 px-1 rounded-2xl text-xs font-medium flex items-center justify-center gap-1 no-underline whitespace-nowrap min-w-0 ${kakaoUrl ? '' : 'opacity-50 pointer-events-none'}`}
                     style={{ backgroundColor: '#FEE500', color: '#3A1D1D' }}
                     data-testid="button-kakao-openchat"
                   >
-                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z"/></svg>
+                    <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z"/></svg>
                     오픈채팅
                   </a>
                 </>
