@@ -681,6 +681,90 @@ async function seedVietnameseBusinessesIfEmpty() {
   }
 }
 
+// 한국식 미용실 위치/GPS/영업시간 마이그레이션 (프로덕션 DB 누락 데이터 보완)
+async function migrateHairSalonData() {
+  try {
+    // latitude가 null인 미용실만 업데이트 (이미 데이터 있으면 건너뜀)
+    const hairSalonUpdates = [
+      {
+        name: '마샬 헤어',
+        mapUrl: 'https://maps.app.goo.gl/QARhxa4J3kS2JSwL6',
+        address: '3 Phan Bôi, An Hải, Đà Nẵng 550000 베트남',
+        latitude: 16.068898366648057,
+        longitude: 108.23515383840387,
+        businessHours: { weekday: '월~토 오전 10:00~오후 8:00', holiday: '매주 일요일 휴무' },
+      },
+      {
+        name: '몽키헤어',
+        mapUrl: 'https://maps.app.goo.gl/J7U19qX8UhzQZKRB6',
+        address: '32 D. Đình Nghệ, An Hải, Đà Nẵng 550000 베트남',
+        latitude: 16.06899479705714,
+        longitude: 108.23889286664522,
+        businessHours: { weekday: '화~일 오전 10:00~오후 8:00', holiday: '매주 월요일 휴무' },
+      },
+      {
+        name: '살롱진',
+        mapUrl: 'https://maps.app.goo.gl/bEVDWzgmeG5hCi7v8',
+        address: '65 Tạ Mỹ Duật, An Hải, Đà Nẵng 550000 베트남',
+        latitude: 16.069534747371097,
+        longitude: 108.23558967115721,
+        businessHours: { weekday: '월~토 오전 10:30~오후 7:00', holiday: '일요일 휴무' },
+      },
+      {
+        name: '살롱 디',
+        mapUrl: 'https://maps.app.goo.gl/qJoHqJLiXVxBpn2w9',
+        address: '187 Chính Hữu, An Hải, Đà Nẵng 550000 베트남',
+        latitude: 16.067912888573705,
+        longitude: 108.24010528013717,
+        businessHours: { weekday: '금~수 오전 10:00~오후 7:30', holiday: '매주 목요일 휴무' },
+      },
+      {
+        name: '리즈헤어',
+        mapUrl: 'https://maps.app.goo.gl/JstwzjENb2AAwR1r5',
+        address: '148 D. Đình Nghệ, An Hải, Đà Nẵng 50409 베트남',
+        latitude: 16.070001186298988,
+        longitude: 108.23573956664531,
+        businessHours: { weekday: '매일 오전 10:00~오후 7:00' },
+      },
+      {
+        name: '봉헤어',
+        mapUrl: 'https://maps.app.goo.gl/SmP4jieAZAVmfyYz6',
+        address: 'Trần Quang Diệu, An Hải, Đà Nẵng 550000 베트남',
+        latitude: 16.054822723618862,
+        longitude: 108.23309372431702,
+        businessHours: { weekday: '월~토 오전 9:00~오후 8:00', holiday: '매주 일요일 휴무' },
+      },
+    ];
+
+    for (const biz of hairSalonUpdates) {
+      // latitude가 null인 경우에만 업데이트 (이미 정확한 데이터가 있으면 건너뜀)
+      const existing = await db.select({ id: businessRegistrations.id, latitude: businessRegistrations.latitude })
+        .from(businessRegistrations)
+        .where(and(
+          eq(businessRegistrations.name, biz.name),
+          eq(businessRegistrations.categoryId, 'barbershop')
+        ))
+        .limit(1);
+
+      if (existing.length > 0 && existing[0].latitude === null) {
+        await db.update(businessRegistrations)
+          .set({
+            mapUrl: biz.mapUrl,
+            address: biz.address,
+            latitude: biz.latitude,
+            longitude: biz.longitude,
+            businessHours: biz.businessHours as any,
+            updatedAt: new Date(),
+          })
+          .where(eq(businessRegistrations.id, existing[0].id));
+        console.log(`[migrate] 미용실 데이터 업데이트: ${biz.name}`);
+      }
+    }
+  } catch (e) {
+    console.error("[migrate] 미용실 마이그레이션 실패:", e);
+  }
+}
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -692,6 +776,7 @@ export async function registerRoutes(
 
   await seedSalesLeadsIfEmpty();
   await seedVietnameseBusinessesIfEmpty();
+  await migrateHairSalonData();
   
   // Register object storage routes for file uploads
   registerObjectStorageRoutes(app);
