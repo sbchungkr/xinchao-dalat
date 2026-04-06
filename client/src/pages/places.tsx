@@ -7,8 +7,6 @@ import { ReservationModal, type AffiliateBusiness } from "@/components/reservati
 import { Button } from "@/components/ui/button";
 import { apiRequest, queryClient as qc } from "@/lib/queryClient";
 import { useMutation } from "@tanstack/react-query";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { useSavedItems } from "@/hooks/use-saved-items";
@@ -670,7 +668,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
   const { data: bizSearchResults = [] } = useQuery<any[]>({
     queryKey: ["/api/businesses", "search", bizSearchQuery],
     queryFn: () =>
-      fetch(`/api/businesses?search=${encodeURIComponent(bizSearchQuery)}&status=approved&limit=20`).then(r => r.json()).then(d => d.businesses || []),
+      fetch(`/api/businesses/search?freeTextSearch=${encodeURIComponent(bizSearchQuery)}`).then(r => r.json()).then(d => d.businesses || d || []),
     enabled: showAffiliateEdit && bizSearchQuery.length >= 1,
     staleTime: 10000,
   });
