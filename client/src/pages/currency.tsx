@@ -299,7 +299,7 @@ export default function Currency() {
         >
           <div className="flex justify-between items-center mb-3">
             <div style={{ width: 32 }} />
-            <span className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] text-center flex-1">실시간 환율</span>
+            <span className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] text-center flex-1">실시간 기준환율</span>
             <button
               className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
               style={{ backgroundColor: `${primaryColor}20` }}
@@ -496,7 +496,7 @@ export default function Currency() {
         <div className="mb-5">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
             <Store className="w-5 h-5" style={{ color: primaryColor }} />
-            실시간 환전시세
+            실시간 환전소 시세
           </h2>
           {ratesLoading ? (
             <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
