@@ -5,7 +5,7 @@ import {
   Car, ClipboardCheck, Smartphone, Banknote, AlertTriangle,
   Wallet, Zap, FileCheck, Luggage, AlertCircle, Shield, CreditCard,
   MapPin, ShoppingBag, Info, Settings, Calendar, MessageCircle,
-  Phone, Flag
+  Phone, Flag, Compass
 } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -36,9 +36,12 @@ import etcImage from "@assets/stock_images/travel_tips_informat_ff744c17.jpg";
 import grabImage from "@assets/Grab_1768319780437.webp";
 import usimImage from "@assets/stock_images/sim_card_usim_mobile_3cdf4356.jpg";
 import immigrationImage from "@assets/stock_images/passport_boarding_pa_4dc3b1ef.jpg";
-import emergencyFirstAidImage from "@assets/stock_images/emergency_first_aid__a12259cf.jpg";
-import emergencyHospitalImage from "@assets/stock_images/emergency_hospital_a_a6880321.jpg";
+import emergencyCallImage from "@assets/911_1769089240835.jpg";
 import lostPersonImage from "@assets/87396635-H-768x525_1769043510551.webp";
+import passportEmergencyImage from "@assets/download_1769045484245.jpg";
+import theftImage from "@assets/generated_images/theft_prevention_image.png";
+import accidentEmergencyImage from "@assets/generated_images/ambulance_with_red_cross.png";
+import hospitalEmergencyImage from "@assets/generated_images/hospital_with_green_sign.png";
 
 import itineraryCardThumb from "@assets/itinerary-card-compressed.jpg";
 import communicationCardThumb from "@assets/comm-card-v4.jpg";
@@ -96,12 +99,12 @@ const usimSelectionTips = [
 ];
 
 const emergencyCards = [
-  { id: "emergency", title: "긴급 전화번호", icon: Phone, color: "#FF4444", image: emergencyFirstAidImage },
+  { id: "emergency", title: "긴급 전화번호", icon: Phone, color: "#FF4444", image: emergencyCallImage },
   { id: "lostperson", title: "아이/노인 실종", icon: AlertCircle, color: "#FF6B6B", image: lostPersonImage },
-  { id: "passport", title: "여권분실", icon: Flag, color: "#5B8DEF", image: immigrationImage },
-  { id: "theft", title: "물품도난", icon: Shield, color: "#9B59B6", image: emergencyFirstAidImage },
-  { id: "accident", title: "교통사고", icon: Car, color: "#E67E22", image: transportImage },
-  { id: "hospital", title: "병원 정보", icon: Heart, color: "#2ECC71", image: emergencyHospitalImage },
+  { id: "passport", title: "여권분실", icon: Flag, color: "#5B8DEF", image: passportEmergencyImage },
+  { id: "theft", title: "물품도난", icon: Shield, color: "#9B59B6", image: theftImage },
+  { id: "accident", title: "사고/응급 상황", icon: Car, color: "#E74C3C", image: accidentEmergencyImage },
+  { id: "hospital", title: "한국어 통역 병원", icon: Heart, color: "#27AE60", image: hospitalEmergencyImage },
 ];
 
 type MainCategory = "tips" | "airport" | "emergency";
@@ -400,7 +403,10 @@ export default function TravelTips() {
 
       <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
         {/* 다낭여행 도우미 */}
-        <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">다낭여행 도우미</h2>
+        <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-1.5">
+          <Compass className="w-5 h-5" style={{ color: primaryColor }} />
+          다낭여행 도우미
+        </h2>
         <div className="grid grid-cols-2 gap-3 mb-4">
           <Link href="/itinerary">
             <div
@@ -534,7 +540,7 @@ export default function TravelTips() {
             {emergencyCards.map((card) => {
               const IconComponent = card.icon;
               return (
-                <Link href={`/emergency?section=${card.id}`} key={card.id}>
+                <Link href={`/emergency?section=${card.id}&from=travel-tips`} key={card.id}>
                   <div
                     className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer"
                     data-testid={`emergency-card-${card.id}`}

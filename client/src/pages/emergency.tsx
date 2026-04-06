@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
 import { useSavedItems } from "@/hooks/use-saved-items";
-import { useSearch } from "wouter";
+import { useSearch, useLocation } from "wouter";
 import {
   EMERGENCY_NUMBERS,
   HOSPITALS,
@@ -107,7 +107,9 @@ export default function Emergency() {
   const { primaryColor } = useTheme();
   const { user } = useAuth();
   const searchString = useSearch();
+  const [, setLocation] = useLocation();
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
+  const [fromTravelTips, setFromTravelTips] = useState(false);
   const { isItemSaved, toggleItem } = useSavedItems();
 
   useEffect(() => {
@@ -115,6 +117,9 @@ export default function Emergency() {
     const sectionId = params.get("section");
     if (sectionId) {
       setExpandedSection(sectionId);
+    }
+    if (params.get("from") === "travel-tips") {
+      setFromTravelTips(true);
     }
   }, [searchString]);
 
@@ -724,6 +729,8 @@ export default function Emergency() {
         title="긴급상황 발생시"
         subtitle="긴급 연락처 및 대처 방법"
         icon={AlertTriangle}
+        showBack={!fromTravelTips}
+        onBack={fromTravelTips ? () => setLocation("/travel-tips?category=emergency") : undefined}
       />
 
       <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
