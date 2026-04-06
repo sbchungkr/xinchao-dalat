@@ -318,7 +318,7 @@ export default function PlaceDetailPage() {
     <div className="min-h-screen bg-[#E8E8E8] dark:bg-[#1A1A1A]">
       <div className="max-w-4xl mx-auto">
         <div className="relative w-full" style={{ aspectRatio: "3 / 1.95" }}>
-          {isYoutuber ? (
+          {isYoutuber && !apiBusiness?.mainImage ? (
             <div className="w-full h-full bg-[#F5F5F5] dark:bg-[#2A2A2A] flex items-center justify-center">
               <svg viewBox="0 0 68 48" className="w-1/3 max-w-[160px]" fill="none">
                 <rect width="68" height="48" rx="14" fill="#FF0000"/>
