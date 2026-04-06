@@ -89,7 +89,7 @@ interface BusinessDetailEditorProps {
 const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "massage": "마사지",
   "restaurant": "식당",
-  "barbershop": "이발관",
+  "barbershop": "이발관/미용실",
   "cafe": "카페",
   "sauna": "사우나",
   "mart": "마트",

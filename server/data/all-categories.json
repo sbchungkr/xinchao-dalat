@@ -651,7 +651,7 @@
   },
   {
     "id": "barbershop",
-    "name": "이발관",
+    "name": "이발관/미용실",
     "icon": null,
     "parentId": null,
     "level": 1,

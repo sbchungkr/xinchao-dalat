@@ -48,7 +48,7 @@ const userLocationIcon = new L.Icon({
 const CATEGORY_ID_KO: Record<string, string> = {
   "massage": "마사지",
   "restaurant": "식당",
-  "barbershop": "이발관",
+  "barbershop": "이발관/미용실",
   "cafe": "카페",
   "sauna": "사우나",
   "mart": "마트",

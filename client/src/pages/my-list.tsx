@@ -133,7 +133,7 @@ const CUSTOM_CATEGORIES = [
 const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "massage": "마사지",
   "restaurant": "식당",
-  "barbershop": "이발관",
+  "barbershop": "이발관/미용실",
   "cafe": "카페",
   "sauna": "사우나",
   "mart": "마트",
@@ -1394,7 +1394,7 @@ export default function MyList() {
                   const IconComponent = config.icon;
                   
                   const isRestaurantType = categoryType === 'restaurant' || categoryType === 'place';
-                  const subCategoryOrder = ['호텔', '카페', '쇼핑', '식당', '마사지', '약국', '바이크렌탈', '클럽', '주점', '마트', '이발관', '부동산', '골프', '엔터테인먼트', '사우나'];
+                  const subCategoryOrder = ['호텔', '카페', '쇼핑', '식당', '마사지', '약국', '바이크렌탈', '클럽', '주점', '마트', '이발관/미용실', '부동산', '골프', '엔터테인먼트', '사우나'];
                   
                   const groupedBySubCategory = isRestaurantType 
                     ? items.reduce((acc, item) => {
@@ -1786,7 +1786,7 @@ export default function MyList() {
                               "클럽": Music,
                               "주점": Beer,
                               "마트": ShoppingCart,
-                              "이발관": Scissors,
+                              "이발관/미용실": Scissors,
                               "부동산": HomeIcon,
                               "골프": Dumbbell,
                               "엔터테인먼트": Music,

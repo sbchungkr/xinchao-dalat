@@ -60,7 +60,7 @@ export default function CommunityWrite() {
     { id: "restaurant", name: "맛집" },
     { id: "cafe", name: "카페" },
     { id: "massage", name: "마사지샵" },
-    { id: "barbershop", name: "이발관" },
+    { id: "barbershop", name: "이발관/미용실" },
   ];
   
   // Fleamarket type labels
