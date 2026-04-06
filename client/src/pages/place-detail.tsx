@@ -51,6 +51,7 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "motorbike": "바이크렌탈",
   "exchange": "환전소",
   "youtuber": "다낭 유튜버",
+  "navercafe": "다낭 네이버카페",
   "talkingbar": "토킹바",
   "karaoke": "가라오케/노래방",
   "souvenir": "기념품샵",
@@ -258,6 +259,7 @@ export default function PlaceDetailPage() {
 
   const isRestaurant = apiBusiness?.categoryId === "restaurant" || apiBusiness?.categoryId === "vn-restaurant";
   const isYoutuber = apiBusiness?.categoryId === "youtuber";
+  const isNavercafe = apiBusiness?.categoryId === "navercafe";
   const isAdmin = user?.role === "admin" || user?.role === "subadmin";
   const isYoutuberOwner = isYoutuber && (user?.id === apiBusiness?.userId || isAdmin);
 
@@ -426,6 +428,22 @@ export default function PlaceDetailPage() {
                       </div>
                     );
                   })}
+                </div>
+              </div>
+            )}
+
+            {isNavercafe && services.length > 0 && (
+              <div>
+                <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                  <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                  카페 정보
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {services.map((service, idx) => (
+                    <span key={idx} className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E0E0E0] dark:border-[#444444] text-[#666666] dark:text-[#BBBBBB] bg-[#F8F9FA] dark:bg-[#333333]">
+                      {service}
+                    </span>
+                  ))}
                 </div>
               </div>
             )}
@@ -609,7 +627,21 @@ export default function PlaceDetailPage() {
             )}
 
             <div className="pt-4 border-t border-[#E8E8E8] dark:border-[#333] flex gap-2">
-              {isYoutuber ? (
+              {isNavercafe ? (
+                <a
+                  href={apiBusiness.website || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`flex-1 py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2 no-underline text-white ${!apiBusiness.website ? 'opacity-50 pointer-events-none' : ''}`}
+                  style={{ backgroundColor: '#03C75A' }}
+                  data-testid="button-navercafe-visit"
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="white">
+                    <path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/>
+                  </svg>
+                  카페 방문하기
+                </a>
+              ) : isYoutuber ? (
                 <>
                   <a
                     href={apiBusiness.website || '#'}
@@ -682,7 +714,7 @@ export default function PlaceDetailPage() {
                 )
               )}
 
-              {!isYoutuber && (
+              {!isYoutuber && !isNavercafe && (
                 <>
                   <button
                     onClick={mapUrl ? openGoogleMaps : undefined}

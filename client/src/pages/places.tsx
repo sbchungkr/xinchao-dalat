@@ -71,6 +71,7 @@ const CATEGORY_ID_KO: Record<string, string> = {
   "beauty": "뷰티",
   "youtuber": "다낭 유튜버",
   "youtube": "유튜브 채널",
+  "navercafe": "다낭 네이버카페",
   "vn-massage": "마사지",
   "vn-restaurant": "식당",
   "vn-restaurant-pho": "쌀국수/면요리",
@@ -1424,6 +1425,7 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "sports": "/sports-images/danang-phansurf.jpg",
   "bank": "/bank-images/shinhan-bank.jpg",
   "youtuber": "/youtuber-images/youtube-logo.svg",
+  "navercafe": "/category-images/navercafe.svg",
 };
 
 const FLAG_KOREAN = "https://flagcdn.com/w40/kr.png";
