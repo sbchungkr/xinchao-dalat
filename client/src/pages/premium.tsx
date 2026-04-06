@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, Building, UsersRound, Wine, Compass, HelpCircle, LayoutGrid, RefreshCw, Copy, Plus, Pencil, Trash2, Languages } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Palmtree, Store, Dumbbell, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, UsersRound, Compass, HelpCircle, LayoutGrid, RefreshCw, Copy, Plus, Pencil, Trash2, Languages } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
@@ -289,9 +289,7 @@ export default function Premium() {
     living: "생활정보",
     sports: "스포츠/취미",
     learning: "어학/학습",
-    realestate: "부동산",
     festival: "축제/이벤트",
-    nightlife: "유흥정보",
     companion: "동행/모임",
     fleamarket: "다낭 당근마트",
     qna: "묻고답하기",
@@ -542,16 +540,12 @@ export default function Premium() {
                     travel: Palmtree,
                     shopping: ShoppingBag,
                     living: Store,
-                    recommend: Heart,
                     sports: Dumbbell,
                     health: HeartPulse,
                     learning: GraduationCap,
                     festival: PartyPopper,
                     finance: Wallet,
                     legal: Scale,
-                    realestate: Building,
-                    community: UsersRound,
-                    nightlife: Wine,
                     qna: HelpCircle,
                   };
                   const Icon = categoryIcons[category.id] || MessageSquare;
@@ -594,16 +588,12 @@ export default function Premium() {
                     travel: Palmtree,
                     shopping: ShoppingBag,
                     living: Home,
-                    recommend: Store,
                     sports: Dumbbell,
                     health: HeartPulse,
                     learning: GraduationCap,
                     festival: PartyPopper,
                     finance: Wallet,
                     legal: Scale,
-                    realestate: Building,
-                    community: UsersRound,
-                    nightlife: Wine,
                     qna: HelpCircle,
                   };
                   return icons[cat] || MessageSquare;

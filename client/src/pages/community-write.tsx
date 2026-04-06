@@ -20,8 +20,6 @@ const communityLabels: Record<string, string> = {
   sports: "스포츠/취미",
   learning: "어학/학습",
   festival: "축제/이벤트",
-  realestate: "부동산",
-  nightlife: "유흥정보",
   companion: "동행/모임",
   fleamarket: "다낭 당근마트",
   qna: "묻고답하기",
