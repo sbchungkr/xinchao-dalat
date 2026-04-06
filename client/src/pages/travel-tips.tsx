@@ -411,74 +411,68 @@ export default function TravelTips() {
               <Compass className="w-5 h-5" style={{ color: primaryColor }} />
               다낭여행 도우미
             </h2>
-            <div className="space-y-3 mb-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-2.5 mb-4">
               <Link href="/itinerary?from=travel-tips" className="block">
                 <div
-                  className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-shadow"
+                  className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-shadow h-full"
                   data-testid="card-itinerary-shortcut"
                 >
-                  <div className="relative aspect-[16/7]">
+                  <div className="relative aspect-[4/3]">
                     <img src={itineraryCardThumb} alt="나만의 여행 일정표" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-4">
-                      <div className="flex items-center gap-2">
-                        <Calendar className="w-6 h-6 text-white drop-shadow flex-shrink-0" />
-                        <h3 className="text-base font-bold text-white leading-tight">나만의 여행 일정표</h3>
+                    <div className="absolute bottom-0 left-0 right-0 p-2">
+                      <div className="flex items-center gap-1.5">
+                        <Calendar className="w-4 h-4 text-white drop-shadow flex-shrink-0" />
+                        <h3 className="text-xs font-bold text-white leading-tight">나만의 여행 일정표</h3>
                       </div>
-                      <p className="text-xs text-white/80 mt-0.5 ml-8">나만의 다낭 여행 일정을 계획하고 관리해요</p>
+                      <p className="text-[10px] text-white/80 mt-0.5 ml-[22px] leading-tight hidden sm:block">다낭 여행 일정을 계획하고 관리해요</p>
                     </div>
                   </div>
                 </div>
               </Link>
               <Link href="/communication-cards?from=travel-tips" className="block">
                 <div
-                  className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-shadow"
+                  className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-shadow h-full"
                   data-testid="card-communication-shortcut"
                 >
-                  <div className="relative aspect-[16/7]">
+                  <div className="relative aspect-[4/3]">
                     <img src={communicationCardThumb} alt="베트남어 소통카드" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-4">
-                      <div className="flex items-center gap-2">
-                        <MessageCircle className="w-6 h-6 text-white drop-shadow flex-shrink-0" />
-                        <h3 className="text-base font-bold text-white leading-tight">베트남어 소통카드</h3>
+                    <div className="absolute bottom-0 left-0 right-0 p-2">
+                      <div className="flex items-center gap-1.5">
+                        <MessageCircle className="w-4 h-4 text-white drop-shadow flex-shrink-0" />
+                        <h3 className="text-xs font-bold text-white leading-tight">베트남어 소통카드</h3>
                       </div>
-                      <p className="text-xs text-white/80 mt-0.5 ml-8">현지에서 바로 쓰는 베트남어 소통카드</p>
+                      <p className="text-[10px] text-white/80 mt-0.5 ml-[22px] leading-tight hidden sm:block">현지에서 바로 쓰는 소통카드</p>
                     </div>
                   </div>
                 </div>
               </Link>
+              {CATEGORY_CARDS.map((card) => {
+                const IconComponent = card.icon;
+                return (
+                  <button
+                    key={card.id}
+                    onClick={() => { setMainCategory(card.id); setExpandedSection(null); }}
+                    className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left"
+                    data-testid={`category-card-${card.id}`}
+                  >
+                    <div className="relative aspect-[4/3]">
+                      <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                      <div className="absolute bottom-0 left-0 right-0 p-2">
+                        <div className="flex items-center gap-1.5">
+                          <IconComponent className="w-4 h-4 text-white drop-shadow flex-shrink-0" />
+                          <h3 className="text-xs font-bold text-white leading-tight">{card.label}</h3>
+                        </div>
+                        <p className="text-[10px] text-white/80 mt-0.5 ml-[22px] leading-tight hidden sm:block">{card.sublabel}</p>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </>
-        )}
-
-        {/* 카테고리 선택 카드 (null 상태) */}
-        {mainCategory === null && (
-          <div className="space-y-3 mb-4">
-            {CATEGORY_CARDS.map((card) => {
-              const IconComponent = card.icon;
-              return (
-                <button
-                  key={card.id}
-                  onClick={() => { setMainCategory(card.id); setExpandedSection(null); }}
-                  className="w-full bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left"
-                  data-testid={`category-card-${card.id}`}
-                >
-                  <div className="relative aspect-[16/7]">
-                    <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-4">
-                      <div className="flex items-center gap-2">
-                        <IconComponent className="w-6 h-6 text-white drop-shadow flex-shrink-0" />
-                        <h3 className="text-base font-bold text-white leading-tight">{card.label}</h3>
-                      </div>
-                      <p className="text-xs text-white/80 mt-0.5 ml-8">{card.sublabel}</p>
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
         )}
 
         {/* 카테고리 선택됐을 때 뒤로가기 버튼 */}
