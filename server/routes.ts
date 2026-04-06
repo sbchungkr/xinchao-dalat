@@ -1560,12 +1560,11 @@ ${relationContext}
       const periodPageViews = periodEvents.filter(e => e.eventType === "page_view");
       const prevPageViewEvents = prevPeriodEvents.filter(e => e.eventType === "page_view");
 
-      const uniqueSids = new Set(periodPageViews.map(e => e.sessionId || e.ipAddress || "unknown"));
-      const totalVisitors = uniqueSids.size;
+      // 같은 사람이 하루에 여러 번 방문하면 모두 카운트 (page_view 이벤트 총 횟수)
+      const totalVisitors = periodPageViews.length;
       const pageViews = periodPageViews.length;
 
-      const prevUniqueSids = new Set(prevPageViewEvents.map(e => e.sessionId || e.ipAddress || "unknown"));
-      const prevVisitors = prevUniqueSids.size;
+      const prevVisitors = prevPageViewEvents.length;
       const prevPageViews = prevPageViewEvents.length;
 
       const calcGrowth = (curr: number, prev: number) => {
@@ -1623,7 +1622,7 @@ ${relationContext}
           const c = new Date(e.createdAt);
           return c >= date && c < nextDate;
         });
-        const dayVisitors = new Set(dayEvents.map(e => e.sessionId || e.ipAddress || "unknown")).size;
+        const dayVisitors = dayEvents.length;
         const dayPageViews = dayEvents.length;
 
         trafficData.push({
@@ -1671,15 +1670,11 @@ ${relationContext}
       // 시간대별 방문자 (analyticsEvents 기준)
       const hourlyData: Array<{ hour: string; visitors: number }> = [];
       for (let h = 0; h < 24; h += 2) {
-        const count = new Set(
-          periodPageViews
-            .filter(e => {
-              if (!e.createdAt) return false;
-              const hour = new Date(e.createdAt).getHours();
-              return hour >= h && hour < h + 2;
-            })
-            .map(e => e.sessionId || e.ipAddress || "unknown")
-        ).size;
+        const count = periodPageViews.filter(e => {
+          if (!e.createdAt) return false;
+          const hour = new Date(e.createdAt).getHours();
+          return hour >= h && hour < h + 2;
+        }).length;
         hourlyData.push({ hour: String(h).padStart(2, "0"), visitors: count });
       }
 
