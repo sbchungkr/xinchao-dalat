@@ -209,7 +209,7 @@ export default function Translator() {
       />
 
       <main className="p-4 max-w-lg lg:max-w-4xl mx-auto">
-        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
+        <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
           <Camera className="w-6 h-6" style={{ color: primaryColor }} />
           이미지 번역
         </h2>
@@ -256,7 +256,7 @@ export default function Translator() {
           </div>
         </div>
 
-        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
+        <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
           <BrainCircuit className="w-6 h-6" style={{ color: primaryColor }} />
           한국어-베트남어 AI 번역기
         </h2>
@@ -276,7 +276,7 @@ export default function Translator() {
           </div>
         </div>
 
-        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
+        <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
           <MessageSquare className="w-6 h-6" style={{ color: primaryColor }} />
           상황별 자주 쓰는 표현
         </h2>
