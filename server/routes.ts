@@ -5358,6 +5358,57 @@ ${relationContext}
         });
       }
       
+      // Helper: parse Korean AM/PM or 24h time string → { openMinutes, closeMinutes } | null
+      const parseHoursStr = (hoursStr: string): { openMin: number; closeMin: number } | null => {
+        // Format 1: 24h "HH:MM-HH:MM" or "HH:MM~HH:MM"
+        const m24 = hoursStr.match(/(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})/);
+        if (m24) {
+          return {
+            openMin: parseInt(m24[1], 10) * 60 + parseInt(m24[2], 10),
+            closeMin: parseInt(m24[3], 10) * 60 + parseInt(m24[4], 10),
+          };
+        }
+        // Format 2: Korean AM/PM "PM H:MM~AM H:MM" or "오전 H:MM ~ 오후 H:MM"
+        const mAmPm = hoursStr.match(/(AM|PM|오전|오후)\s*(\d{1,2}):(\d{2})\s*[-~]\s*(AM|PM|오전|오후)\s*(\d{1,2}):(\d{2})/i);
+        if (mAmPm) {
+          const toH = (p: string, h: number) => {
+            const isPm = p.toUpperCase() === 'PM' || p === '오후';
+            const isAm = p.toUpperCase() === 'AM' || p === '오전';
+            if (isPm && h !== 12) return h + 12;
+            if (isAm && h === 12) return 0;
+            return h;
+          };
+          return {
+            openMin: toH(mAmPm[1], parseInt(mAmPm[2], 10)) * 60 + parseInt(mAmPm[3], 10),
+            closeMin: toH(mAmPm[4], parseInt(mAmPm[5], 10)) * 60 + parseInt(mAmPm[6], 10),
+          };
+        }
+        return null;
+      };
+
+      // Helper: get first opening hour (minutes) from hours string (any format)
+      const parseOpenMin = (hoursStr: string): number | null => {
+        const parsed = parseHoursStr(hoursStr);
+        if (parsed) return parsed.openMin;
+        // Single time (no range)
+        const mAmPm = hoursStr.match(/(AM|PM|오전|오후)\s*(\d{1,2}):(\d{2})/i);
+        if (mAmPm) {
+          const h = parseInt(mAmPm[2], 10);
+          const isPm = mAmPm[1].toUpperCase() === 'PM' || mAmPm[1] === '오후';
+          const isAm = mAmPm[1].toUpperCase() === 'AM' || mAmPm[1] === '오전';
+          const h24 = isPm && h !== 12 ? h + 12 : isAm && h === 12 ? 0 : h;
+          return h24 * 60 + parseInt(mAmPm[3], 10);
+        }
+        const m = hoursStr.match(/(\d{1,2}):(\d{2})/);
+        if (m) return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+        return null;
+      };
+
+      // Helper: check if string indicates 24h operation
+      const is24h = (s: string) =>
+        s.includes('24시간') || s.includes('00:00-24:00') || s.includes('00:00~24:00') ||
+        s.includes('24H') || s.includes('24h');
+
       // Filter by business hours
       if (open24 === 'true' || openAt || closeAt || openNow === 'true' || breakfastAvailable === 'true') {
         filtered = filtered.filter(b => {
@@ -5370,152 +5421,72 @@ ${relationContext}
           if (open24 === 'true') {
             const weekday = hours.weekday || '';
             const weekend = hours.weekend || '';
-            const is24 = weekday.includes('24시간') || weekend.includes('24시간') ||
-              weekday.includes('00:00-24:00') || weekday.includes('00:00~24:00');
-            if (!is24) return false;
+            if (!is24h(weekday) && !is24h(weekend)) return false;
           }
           
           // Breakfast available check - 24시간 영업 or opens between 05:00~09:00
           if (breakfastAvailable === 'true') {
-            const weekday = hours.weekday || '';
-            const weekend = hours.weekend || '';
-            const hoursStr = weekday || weekend;
-            
-            // Check for 24-hour operation first
-            const is24 = hoursStr.includes('24시간') || 
-              hoursStr.includes('00:00-24:00') || hoursStr.includes('00:00~24:00');
-            if (is24) return true;
-            
-            // Parse opening time from business hours
-            const timeMatch = hoursStr.match(/(\d{1,2}):(\d{2})/);
-            if (!timeMatch) return false;
-            
-            const openHour = parseInt(timeMatch[1], 10);
-            const openMinutes = openHour * 60 + parseInt(timeMatch[2], 10);
-            
-            // Breakfast available: opens between 05:00 (300min) and 09:00 (540min)
-            const minTime = 5 * 60;  // 05:00
-            const maxTime = 9 * 60;  // 09:00
-            
-            if (openMinutes < minTime || openMinutes > maxTime) return false;
+            const hoursStr = hours.weekday || hours.weekend || '';
+            if (is24h(hoursStr)) return true;
+            const openMinutes = parseOpenMin(hoursStr);
+            if (openMinutes === null) return false;
+            if (openMinutes < 5 * 60 || openMinutes > 9 * 60) return false;
           }
           
           // Opening time check - find businesses open at or before the specified time
-          // "6시에 문여는" = businesses that are open by 6AM (opens at 6AM or earlier, including 24hr)
           if (openAt) {
             const [targetHourStr, targetMinStr] = (openAt as string).split(':');
             const targetMinutes = parseInt(targetHourStr, 10) * 60 + parseInt(targetMinStr || '0', 10);
-            
-            const weekday = hours.weekday || '';
-            const weekend = hours.weekend || '';
-            const hoursStr = weekday || weekend;
-            
-            // Check for 24-hour operation first - these always match
-            const is24 = hoursStr.includes('24시간') || 
-              hoursStr.includes('00:00-24:00') || hoursStr.includes('00:00~24:00');
-            if (is24) return true; // 24-hour businesses are always available
-            
-            // Parse opening time from business hours (e.g., "10:00-21:00" or "06:30~21:00")
-            const timeMatch = hoursStr.match(/(\d{1,2}):(\d{2})/);
-            if (!timeMatch) return false; // No opening time found, exclude
-            
-            const openMinutes = parseInt(timeMatch[1], 10) * 60 + parseInt(timeMatch[2], 10);
-            
-            // Business must open at or before the target time
-            // e.g., if user searches for 6시, businesses opening at 05:00, 05:30, 06:00 are included
-            // but businesses opening at 07:00, 10:00, 11:00 are excluded
+            const hoursStr = hours.weekday || hours.weekend || '';
+            if (is24h(hoursStr)) return true;
+            const openMinutes = parseOpenMin(hoursStr);
+            if (openMinutes === null) return false;
             if (openMinutes > targetMinutes) return false;
           }
           
           // Closing time check - find businesses open until at least the specified time
-          // "새벽 2시까지" = businesses that stay open until 2AM or later (overnight businesses)
           if (closeAt) {
             const [targetHourStr, targetMinStr] = (closeAt as string).split(':');
             const targetHour = parseInt(targetHourStr, 10);
             const targetMinutes = targetHour * 60 + parseInt(targetMinStr || '0', 10);
-            
-            const weekday = hours.weekday || '';
-            const weekend = hours.weekend || '';
-            const hoursStr = weekday || weekend;
-            
-            // Check for 24-hour operation first - these always match
-            const is24 = hoursStr.includes('24시간') || 
-              hoursStr.includes('00:00-24:00') || hoursStr.includes('00:00~24:00');
-            if (is24) return true;
-            
-            // Parse business hours (e.g., "18:00-02:00" or "10:00~21:00")
-            const timeMatch = hoursStr.match(/(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})/);
-            if (!timeMatch) return false;
-            
-            const openHour = parseInt(timeMatch[1], 10);
-            const closeHour = parseInt(timeMatch[3], 10);
-            const closeMinutesVal = closeHour * 60 + parseInt(timeMatch[4], 10);
-            
-            // If target is early morning (0-6), we're looking for overnight businesses
+            const hoursStr = hours.weekday || hours.weekend || '';
+            if (is24h(hoursStr)) return true;
+            const parsed = parseHoursStr(hoursStr);
+            if (!parsed) return false;
+            const { openMin, closeMin } = parsed;
+            // Early morning target (0-6): looking for overnight businesses
             if (targetHour < 7) {
-              // Overnight business: closes after midnight (closeHour < openHour)
-              // e.g., 18:00-02:00 means closeHour=2, openHour=18
-              if (closeHour < openHour) {
-                // This is an overnight business, check if it closes at or after target time
-                if (closeMinutesVal >= targetMinutes) return true;
-              }
-              // Also include 24-hour or businesses that close very late
+              // Overnight: closeMin < openMin (e.g. open 17:00, close 03:00 → 180 < 1020)
+              if (closeMin < openMin && closeMin >= targetMinutes) return true;
               return false;
             } else {
-              // Normal hours: business must close at or after target time
-              if (closeMinutesVal >= targetMinutes) return true;
-              return false;
+              return closeMin >= targetMinutes;
             }
           }
           
           // Open now check
           if (openNow === 'true') {
-            // Check emergency closure first
             if (hours.emergencyClosure) return false;
-            
-            // Check weekday/weekend hours
             const dayOfWeek = new Date().getDay();
             const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
             const hoursStr = isWeekend ? (hours.weekend || hours.weekday || '') : (hours.weekday || '');
-            
-            // Check for 24-hour operation first - these are always open
-            const is24 = hoursStr.includes('24시간') || 
-              hoursStr.includes('00:00-24:00') || hoursStr.includes('00:00~24:00');
-            if (is24) return true; // 24-hour businesses are always available
-            
-            // Get current Vietnam time
+            if (is24h(hoursStr)) return true;
             const now = new Date();
             const vnTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
-            const currentHour = vnTime.getHours();
-            const currentMinutes = vnTime.getMinutes();
-            const currentTotalMinutes = currentHour * 60 + currentMinutes;
-            
-            const timeMatch = hoursStr.match(/(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})/);
-            if (timeMatch) {
-              const openMinutes = parseInt(timeMatch[1], 10) * 60 + parseInt(timeMatch[2], 10);
-              const closeMinutes = parseInt(timeMatch[3], 10) * 60 + parseInt(timeMatch[4], 10);
-              
-              // Handle overnight hours (e.g., 18:00-02:00)
-              if (closeMinutes <= openMinutes) {
-                // Overnight: open from openMinutes until midnight, OR from midnight until closeMinutes
-                if (currentTotalMinutes < openMinutes && currentTotalMinutes >= closeMinutes) return false;
-              } else {
-                // Normal hours: must be within open-close range
-                if (currentTotalMinutes < openMinutes || currentTotalMinutes >= closeMinutes) return false;
-              }
-              
-              // Check break time
-              if (hours.breakTime) {
-                const breakMatch = hours.breakTime.match(/(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})/);
-                if (breakMatch) {
-                  const breakStart = parseInt(breakMatch[1], 10) * 60 + parseInt(breakMatch[2], 10);
-                  const breakEnd = parseInt(breakMatch[3], 10) * 60 + parseInt(breakMatch[4], 10);
-                  if (currentTotalMinutes >= breakStart && currentTotalMinutes < breakEnd) return false;
-                }
-              }
+            const currentTotalMinutes = vnTime.getHours() * 60 + vnTime.getMinutes();
+            const parsed = parseHoursStr(hoursStr);
+            if (!parsed) return false;
+            const { openMin, closeMin } = parsed;
+            // Overnight hours (e.g., open 17:00 close 03:00 → closeMin < openMin)
+            if (closeMin <= openMin) {
+              if (currentTotalMinutes < openMin && currentTotalMinutes >= closeMin) return false;
             } else {
-              // No valid hours found - exclude
-              return false;
+              if (currentTotalMinutes < openMin || currentTotalMinutes >= closeMin) return false;
+            }
+            // Check break time
+            if (hours.breakTime) {
+              const bp = parseHoursStr(hours.breakTime);
+              if (bp && currentTotalMinutes >= bp.openMin && currentTotalMinutes < bp.closeMin) return false;
             }
           }
           
