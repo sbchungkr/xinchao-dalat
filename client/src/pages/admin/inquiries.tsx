@@ -364,7 +364,7 @@ export default function AdminInquiries() {
                   <div key={key} className="flex items-center gap-1.5">
                     <Icon className="w-3.5 h-3.5 flex-shrink-0" style={{ color: info.color }} />
                     <span className="text-xs text-[#64748B] whitespace-nowrap">{info.label}</span>
-                    <span className="text-sm font-bold text-[#0F172A] dark:text-white">{count}</span>
+                    <span className="text-sm font-bold text-[#0F172A] dark:text-white ml-auto">{count}</span>
                   </div>
                 );
               })}
