@@ -209,10 +209,11 @@ export default function Translator() {
       />
 
       <main className="p-4 max-w-lg lg:max-w-4xl mx-auto">
-        <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
+        <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1 flex items-center gap-2">
           <Camera className="w-6 h-6" style={{ color: primaryColor }} />
           이미지 번역
         </h2>
+        <p className="text-xs text-[#999999] mb-2 pl-1">카메라를 실행하여 간판이나 메뉴판을 번역해 보세요</p>
         <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 mb-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
           <div className="flex justify-between gap-2">
             <button
