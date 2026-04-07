@@ -5310,51 +5310,53 @@ ${relationContext}
         });
       }
       
-      // Free text search - search in business name, menu names, and service tags
+      // Free text search - search across name, description, address, services, menu items
       if (freeTextSearch) {
         const searchTerm = (freeTextSearch as string).toLowerCase();
-        // Split search term into individual words for flexible matching
-        const searchWords = searchTerm.split(/\s+/).filter(w => w.length >= 2);
-        
+        const rawWords = searchTerm.split(/\s+/).filter((w: string) => w.length >= 2);
+
+        // Korean location keyword → Vietnamese address aliases
+        const LOCATION_ALIASES: Record<string, string[]> = {
+          '안트엉': ['an thượng', 'an thuong'],
+          '안하이': ['an hải', 'an hai'],
+          '선짜': ['sơn trà', 'son tra'],
+          '하이쩌우': ['hải châu', 'hai chau'],
+          '미케': ['mỹ khê', 'my khe', 'mỹ an', 'my an'],
+          '응우하인선': ['ngũ hành sơn', 'ngu hanh son'],
+          '박미안': ['bắc mỹ an', 'bac my an'],
+          '박미푸': ['bắc mỹ phú', 'bac my phu'],
+        };
+
         filtered = filtered.filter(b => {
-          // Search in business name
-          if (b.name?.toLowerCase().includes(searchTerm)) return true;
-          // Also check if any search word matches business name
-          if (searchWords.some(word => b.name?.toLowerCase().includes(word))) return true;
-          
-          // Search in menu items
-          if (b.menuItems) {
-            const menus = typeof b.menuItems === 'string' ? JSON.parse(b.menuItems) : b.menuItems;
-            if (Array.isArray(menus)) {
-              const found = menus.some((menu: any) => 
-                menu.name?.toLowerCase().includes(searchTerm) ||
-                searchWords.some(word => menu.name?.toLowerCase().includes(word))
-              );
-              if (found) return true;
-            }
+          // Build a single combined searchable text (name + description + address + services + menus)
+          const services = (() => { try { return typeof b.services === 'string' ? JSON.parse(b.services) : (b.services || []); } catch { return []; } })();
+          const menuItems = (() => { try { return typeof b.menuItems === 'string' ? JSON.parse(b.menuItems) : (b.menuItems || []); } catch { return []; } })();
+          const combinedText = [
+            b.name || '',
+            b.description || '',
+            b.address || '',
+            ...(Array.isArray(services) ? services : []),
+            ...(Array.isArray(menuItems) ? menuItems.map((m: any) => m.name || '') : []),
+          ].join(' ').toLowerCase();
+
+          // Expand each word with location aliases
+          const expandedWords = rawWords.map((word: string) => {
+            const aliases = LOCATION_ALIASES[word] || [];
+            return [word, ...aliases];
+          });
+
+          // Full phrase match in combined text
+          if (combinedText.includes(searchTerm)) return true;
+
+          // Multi-word: ALL words must match (AND logic) — prevents unrelated results
+          if (rawWords.length > 1) {
+            return expandedWords.every((variants: string[]) =>
+              variants.some((v: string) => combinedText.includes(v))
+            );
           }
-          
-          // Search in services/tags - check both directions for flexible matching
-          if (b.services) {
-            const services = typeof b.services === 'string' ? JSON.parse(b.services) : b.services;
-            if (Array.isArray(services)) {
-              const found = services.some((service: string) => {
-                const serviceLower = service.toLowerCase();
-                // Check if service contains search term, or search term contains service
-                // Also check individual search words
-                return serviceLower.includes(searchTerm) || 
-                       searchTerm.includes(serviceLower) ||
-                       searchWords.some(word => serviceLower.includes(word) || word.includes(serviceLower));
-              });
-              if (found) return true;
-            }
-          }
-          
-          // Search in description
-          if (b.description?.toLowerCase().includes(searchTerm)) return true;
-          if (searchWords.some(word => b.description?.toLowerCase().includes(word))) return true;
-          
-          return false;
+
+          // Single word: any variant must match
+          return expandedWords[0].some((v: string) => combinedText.includes(v));
         });
       }
       
