@@ -5887,68 +5887,6 @@
         "updatedAt": "2026-03-25T11:29:24.211Z"
     },
     {
-        "id": "vn-kim-gia-exchange",
-        "userId": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-        "name": "Kim Gia 환전소",
-        "categoryId": "vn-exchange",
-        "subcategoryId": null,
-        "description": "다낭 한시장(Chợ Hàn) 바로 인근에 위치한 다낭 최고 인기 환전소 중 하나. 김지아(Kim Gia) 환전소는 오랫동안 한국인 여행객들 사이에서 입소문이 난 곳으로, 다낭 내 최상위권 환율을 제공합니다. 특히 한국 계좌이체를 통한 환전 서비스가 가능하여 현금 없이 다낭에 도착한 여행객도 편리하게 이용할 수 있는 것이 가장 큰 장점입니다. 한시장 쇼핑 동선에서 자연스럽게 방문할 수 있으며, 한국어 소통이 가능하여 환율 문의와 거래가 편리합니다.",
-        "businessOrigin": "vietnamese",
-        "mainImage": "/objects/uploads/7b68629d-7cd1-4669-9f70-ddf22c22b5a0",
-        "galleryImages": [],
-        "services": [
-            "달러환전",
-            "원화환전",
-            "계좌이체환전",
-            "한국어 가능"
-        ],
-        "menuTitle": "환전 시세",
-        "menuItems": [
-            {
-                "name": "100달러",
-                "price": "2,650,000"
-            },
-            {
-                "name": "5만원",
-                "price": "910,000"
-            },
-            {
-                "name": "계좌이체",
-                "price": "175"
-            }
-        ],
-        "phone": "+84-123-456-789",
-        "kakaoUrl": "https://pf.kakao.com/kimgia",
-        "kakaoChannelUrl": null,
-        "kakaoGroupUrl": null,
-        "zaloUrl": null,
-        "naverCafeUrl": null,
-        "youtubeUrl": null,
-        "website": null,
-        "deliverykUrl": null,
-        "address": "한시장 인근, 다낭",
-        "mapUrl": "https://maps.app.goo.gl/fn9eZJBNLokd6i1T7",
-        "gpsLocation": null,
-        "latitude": 16.0678,
-        "longitude": 108.2123,
-        "businessHours": {
-            "holiday": "",
-            "weekday": "08:00 - 18:00",
-            "weekend": "08:00 - 17:00",
-            "breakTime": ""
-        },
-        "alerts": [],
-        "status": "approved",
-        "isActive": true,
-        "isFeatured": false,
-        "isPremium": false,
-        "isPaid": false,
-        "order": 1,
-        "viewCount": 6,
-        "createdAt": "2026-01-15T14:57:22.790Z",
-        "updatedAt": "2026-03-25T11:29:24.553Z"
-    },
-    {
         "id": "vn-ms-1774343896725-6",
         "userId": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
         "name": "수지네일 (Suzy Nails)",
@@ -6125,67 +6063,6 @@
         "viewCount": 0,
         "createdAt": "2026-03-28T15:40:12.877Z",
         "updatedAt": "2026-03-28T15:40:12.877Z"
-    },
-    {
-        "id": "vn-kim-yen-exchange",
-        "userId": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
-        "name": "Kim Yen 환전소",
-        "categoryId": "vn-exchange",
-        "subcategoryId": null,
-        "description": "다낭 한시장(Chợ Hàn) 인근에 위치한 다낭 대표 환전소. 김옌(Kim Yen) 환전소는 다낭 현지에서 가장 좋은 환율을 제공하는 곳 중 하나로 한국인 여행객들에게 꾸준히 사랑받는 곳입니다. 호텔이나 공항 환전 대비 유리한 환율로 환전할 수 있으며, 빠르고 친절한 서비스가 강점입니다. 한시장 쇼핑 전후로 방문하기 편리한 위치에 자리하고 있으며, 소액부터 대액까지 환전이 가능합니다.",
-        "businessOrigin": "vietnamese",
-        "mainImage": "/objects/uploads/72ec76a7-ab58-41c2-bf32-422689fa3495",
-        "galleryImages": [],
-        "services": [
-            "달러환전",
-            "원화환전",
-            "한국어 가능"
-        ],
-        "menuTitle": "환전 시세",
-        "menuItems": [
-            {
-                "name": "100달러",
-                "price": "2,640,000"
-            },
-            {
-                "name": "5만원",
-                "price": "905,000"
-            },
-            {
-                "name": "계좌이체",
-                "price": "17"
-            }
-        ],
-        "phone": "+84-234-567-890",
-        "kakaoUrl": "https://pf.kakao.com/kimyen",
-        "kakaoChannelUrl": null,
-        "kakaoGroupUrl": null,
-        "zaloUrl": null,
-        "naverCafeUrl": null,
-        "youtubeUrl": null,
-        "website": null,
-        "deliverykUrl": null,
-        "address": "한시장 인근, 다낭",
-        "mapUrl": "https://maps.app.goo.gl/85hNfVRUSK49ZqVT6",
-        "gpsLocation": null,
-        "latitude": 16.0682,
-        "longitude": 108.2127,
-        "businessHours": {
-            "holiday": "",
-            "weekday": "08:00 - 18:00",
-            "weekend": "08:00 - 17:00",
-            "breakTime": ""
-        },
-        "alerts": [],
-        "status": "approved",
-        "isActive": true,
-        "isFeatured": false,
-        "isPremium": false,
-        "isPaid": false,
-        "order": 2,
-        "viewCount": 3,
-        "createdAt": "2026-01-15T14:57:22.790Z",
-        "updatedAt": "2026-03-25T11:29:24.556Z"
     },
     {
         "id": "kim-yen-exchange",
