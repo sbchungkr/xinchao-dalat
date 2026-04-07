@@ -12,7 +12,9 @@ import {
   Car,
   Camera,
   AlertCircle,
-  Languages
+  Languages,
+  BrainCircuit,
+  MessageSquare
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { AdvancedTranslator } from "@/components/advanced-translator";
@@ -105,11 +107,23 @@ export default function Translator() {
   };
   
   const handleAppleLiveText = () => {
-    if (os === 'ios') {
-      window.open('https://support.apple.com/ko-kr/HT212630', '_blank', 'noopener,noreferrer');
-    } else {
-      alert('Apple 라이브 텍스트는 iPhone 전용 기능입니다.\n대신 구글 렌즈를 사용해 주세요.');
+    if (os === 'android') {
+      openAppOrStore('googleLens');
+      return;
     }
+    if (os === 'ios') {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.setAttribute('capture', 'environment');
+      document.body.appendChild(input);
+      input.click();
+      setTimeout(() => {
+        if (document.body.contains(input)) document.body.removeChild(input);
+      }, 2000);
+      return;
+    }
+    window.open('https://support.apple.com/ko-kr/HT212630', '_blank', 'noopener,noreferrer');
   };
 
   if (selectedCategory) {
@@ -195,7 +209,10 @@ export default function Translator() {
       />
 
       <main className="p-4 max-w-lg lg:max-w-4xl mx-auto">
-        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">이미지 번역</h2>
+        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
+          <Camera className="w-6 h-6" style={{ color: primaryColor }} />
+          이미지 번역
+        </h2>
         <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 mb-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
           <div className="flex justify-between gap-2">
             <button
@@ -239,7 +256,10 @@ export default function Translator() {
           </div>
         </div>
 
-        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">한국어-베트남어 AI 번역기</h2>
+        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
+          <BrainCircuit className="w-6 h-6" style={{ color: primaryColor }} />
+          한국어-베트남어 AI 번역기
+        </h2>
         <Card className="p-4 mb-3" data-testid="section-ai-translator">
           <AdvancedTranslator />
         </Card>
@@ -256,7 +276,10 @@ export default function Translator() {
           </div>
         </div>
 
-        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">상황별 자주 쓰는 표현</h2>
+        <h2 className="text-[22px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2">
+          <MessageSquare className="w-6 h-6" style={{ color: primaryColor }} />
+          상황별 자주 쓰는 표현
+        </h2>
         <div className="grid grid-cols-3 md:grid-cols-5 gap-2">
           {CATEGORIES.map((cat) => {
             const IconComponent = categoryIcons[cat.icon] || AlertCircle;

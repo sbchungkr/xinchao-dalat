@@ -12,7 +12,7 @@ interface AppConfig {
 export const APP_CONFIGS: Record<string, AppConfig> = {
   googleLens: {
     name: 'Google Lens',
-    iosScheme: 'googleapp://',
+    iosScheme: 'googlelens://',
     androidScheme: 'intent://lens#Intent;package=com.google.ar.lens;scheme=google;end',
     iosStoreUrl: 'https://apps.apple.com/app/google/id284815942',
     androidStoreUrl: 'https://play.google.com/store/apps/details?id=com.google.ar.lens',
@@ -20,8 +20,8 @@ export const APP_CONFIGS: Record<string, AppConfig> = {
   },
   papago: {
     name: 'Papago',
-    iosScheme: 'papago://',
-    androidScheme: 'intent://papago#Intent;package=com.naver.labs.translator;scheme=papago;end',
+    iosScheme: 'papago://image-translate',
+    androidScheme: 'intent://image-translate#Intent;package=com.naver.labs.translator;scheme=papago;end',
     iosStoreUrl: 'https://apps.apple.com/app/naver-papago-ai-translator/id1147874819',
     androidStoreUrl: 'https://play.google.com/store/apps/details?id=com.naver.labs.translator',
     webFallback: 'https://papago.naver.com'
