@@ -632,7 +632,7 @@ export default function PlaceDetailPage() {
                   href={apiBusiness.website || '#'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex-1 py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 no-underline text-white ${!apiBusiness.website ? 'opacity-50 pointer-events-none' : ''}`}
+                  className={`flex-1 py-3.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 no-underline text-white ${!apiBusiness.website ? 'opacity-50 pointer-events-none' : ''}`}
                   style={{ backgroundColor: '#03C75A' }}
                   data-testid="button-navercafe-visit"
                 >
@@ -647,7 +647,7 @@ export default function PlaceDetailPage() {
                     href={apiBusiness.website || '#'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex-1 py-3 rounded-xl flex flex-col items-center justify-center gap-1 no-underline text-white min-w-0 ${!apiBusiness.website ? 'opacity-50 pointer-events-none' : ''}`}
+                    className={`flex-1 py-3 rounded-2xl flex flex-col items-center justify-center gap-1 no-underline text-white min-w-0 ${!apiBusiness.website ? 'opacity-50 pointer-events-none' : ''}`}
                     style={{ backgroundColor: '#FF0000' }}
                     data-testid="button-youtube-channel"
                     onClick={() => trackInteraction("youtube_click")}
@@ -656,7 +656,7 @@ export default function PlaceDetailPage() {
                     <span className="text-[11px] font-bold whitespace-nowrap">유튜브 채널</span>
                   </a>
                   <button
-                    className="flex-1 py-3 rounded-xl flex flex-col items-center justify-center gap-0 text-white min-w-0"
+                    className="flex-1 py-3 rounded-2xl flex flex-col items-center justify-center gap-0 text-white min-w-0"
                     style={{ backgroundColor: "#1a237e" }}
                     data-testid="button-affiliate-reservation"
                     onClick={() => setIsReservationModalOpen(true)}
@@ -668,7 +668,7 @@ export default function PlaceDetailPage() {
                     href={kakaoUrl || '#'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex-1 py-3 rounded-xl flex flex-col items-center justify-center gap-1 no-underline min-w-0 ${kakaoUrl ? '' : 'opacity-50 pointer-events-none'}`}
+                    className={`flex-1 py-3 rounded-2xl flex flex-col items-center justify-center gap-1 no-underline min-w-0 ${kakaoUrl ? '' : 'opacity-50 pointer-events-none'}`}
                     style={{ backgroundColor: '#FEE500', color: '#3A1D1D' }}
                     data-testid="button-kakao-openchat"
                   >
@@ -679,7 +679,7 @@ export default function PlaceDetailPage() {
               ) : isRestaurant ? (
                 <button
                   onClick={() => { if (deliverykUrl) window.open(deliverykUrl, "_blank", "noopener,noreferrer"); }}
-                  className={`flex-1 py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 text-white ${deliverykUrl ? "" : "opacity-50 cursor-not-allowed"}`}
+                  className={`flex-1 py-3.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 text-white ${deliverykUrl ? "" : "opacity-50 cursor-not-allowed"}`}
                   style={{ backgroundColor: "#1a237e" }}
                   disabled={!deliverykUrl}
                   data-testid="button-deliveryk"
@@ -693,7 +693,7 @@ export default function PlaceDetailPage() {
                     href={kakaoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-3.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 no-underline"
+                    className="flex-1 py-3.5 rounded-2xl text-sm font-semibold flex items-center justify-center gap-2 no-underline"
                     style={{ backgroundColor: "#FEE500", color: "#3A1D1D" }}
                     onClick={() => trackInteraction("kakao_click")}
                     data-testid="button-kakao"
@@ -703,7 +703,7 @@ export default function PlaceDetailPage() {
                   </a>
                 ) : (
                   <button
-                    className="flex-1 py-3.5 rounded-xl text-sm font-medium flex items-center justify-center gap-2 text-white opacity-50 cursor-not-allowed"
+                    className="flex-1 py-3.5 rounded-2xl text-sm font-medium flex items-center justify-center gap-2 text-white opacity-50 cursor-not-allowed"
                     style={{ backgroundColor: "#1a237e" }}
                     disabled
                     data-testid="button-reservation"
@@ -718,7 +718,7 @@ export default function PlaceDetailPage() {
                 <>
                   <button
                     onClick={mapUrl ? openGoogleMaps : undefined}
-                    className={`flex-1 py-3.5 rounded-xl text-sm font-medium flex items-center justify-center gap-2 ${
+                    className={`flex-1 py-3.5 rounded-2xl text-sm font-medium flex items-center justify-center gap-2 ${
                       mapUrl
                         ? "bg-[#60AFFF] text-white"
                         : "bg-[#E5E5E5] dark:bg-[#333] text-[#999999] border-transparent cursor-not-allowed"
@@ -731,7 +731,7 @@ export default function PlaceDetailPage() {
                   </button>
                   <button
                     onClick={hasGrab ? openGrabApp : undefined}
-                    className={`flex-1 py-3.5 rounded-xl text-sm font-medium flex items-center justify-center gap-2 ${
+                    className={`flex-1 py-3.5 rounded-2xl text-sm font-medium flex items-center justify-center gap-2 ${
                       hasGrab ? "bg-[#00B14F] text-white" : "bg-[#E5E5E5] dark:bg-[#333] text-[#999999] cursor-not-allowed"
                     }`}
                     disabled={!hasGrab}
