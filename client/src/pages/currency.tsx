@@ -156,7 +156,8 @@ export default function Currency() {
     if (liveRates.length > 0 && Object.keys(editingRates).length === 0) {
       const initialRates: Record<string, { usdToVnd: string; krwToVnd: string; transferRate: string }> = {};
       liveRates.forEach(rate => {
-        initialRates[rate.id] = { usdToVnd: rate.usdToVnd, krwToVnd: rate.krwToVnd, transferRate: (rate as any).transferRate || "" };
+        const raw = ((rate as any).transferRate || "").replace(/원화\s*[\*×]\s*/g, "").trim();
+        initialRates[rate.id] = { usdToVnd: rate.usdToVnd, krwToVnd: rate.krwToVnd, transferRate: raw };
       });
       setEditingRates(initialRates);
     }
@@ -541,8 +542,8 @@ export default function Currency() {
                     </div>
                     {(rate as any).transferRate && (
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">계좌이체</span>
-                        <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= {(rate as any).transferRate} 동</span>
+                        <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">계좌이체 환전</span>
+                        <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= 원화 × {(rate as any).transferRate.replace(/원화\s*[\*×]\s*/g, "").trim()} 동</span>
                       </div>
                     )}
                   </div>
@@ -1038,16 +1039,24 @@ export default function Currency() {
                         </div>
                         <div>
                           <label className="text-xs text-[#666666] dark:text-[#BBBBBB]">계좌이체 환전시 (동)</label>
-                          <Input
-                            value={editingRates[rate.id]?.transferRate || ""}
-                            onChange={(e) => setEditingRates(prev => ({
-                              ...prev,
-                              [rate.id]: { ...prev[rate.id], transferRate: e.target.value }
-                            }))}
-                            placeholder="예: 원화 * 17.2"
-                            className="bg-white dark:bg-[#2A2C2E] mt-1"
-                            data-testid={`input-transfer-${rate.id}`}
-                          />
+                          <div className="flex items-center mt-1 rounded-lg overflow-hidden border border-[#E0E0E0] dark:border-[#404244]">
+                            <span className="bg-[#F0F0F0] dark:bg-[#3A3C3E] px-3 py-2 text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap border-r border-[#E0E0E0] dark:border-[#404244] select-none">원화 ×</span>
+                            <input
+                              type="text"
+                              inputMode="decimal"
+                              value={editingRates[rate.id]?.transferRate || ""}
+                              onChange={(e) => {
+                                const val = e.target.value.replace(/[^0-9.]/g, "");
+                                setEditingRates(prev => ({
+                                  ...prev,
+                                  [rate.id]: { ...prev[rate.id], transferRate: val }
+                                }));
+                              }}
+                              placeholder="17.2"
+                              className="flex-1 px-3 py-2 text-sm bg-white dark:bg-[#2A2C2E] text-[#1A1A1A] dark:text-[#ECEDEE] outline-none"
+                              data-testid={`input-transfer-${rate.id}`}
+                            />
+                          </div>
                         </div>
                         <Button
                           onClick={() => handleSaveRate(rate.id)}
