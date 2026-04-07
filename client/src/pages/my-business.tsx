@@ -131,6 +131,7 @@ interface BusinessFormData {
     emergencyClosure: string;
   };
   alerts: Alert[];
+  affiliateBusinesses: string[];
 }
 
 const initialFormData: BusinessFormData = {
@@ -164,6 +165,7 @@ const initialFormData: BusinessFormData = {
     emergencyClosure: "",
   },
   alerts: [],
+  affiliateBusinesses: [],
 };
 
 export default function MyBusiness() {
@@ -284,6 +286,7 @@ export default function MyBusiness() {
         ...a,
         type: a.type as Alert["type"],
       })),
+      affiliateBusinesses: (business as any).affiliateBusinesses || [],
     });
     setIsDialogOpen(true);
   };

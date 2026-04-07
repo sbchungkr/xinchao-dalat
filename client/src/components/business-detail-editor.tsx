@@ -67,6 +67,7 @@ interface BusinessFormData {
     emergencyClosure: string;
   };
   alerts: Alert[];
+  affiliateBusinesses?: string[];
 }
 
 interface Category {
@@ -236,6 +237,7 @@ export function BusinessDetailEditor({
     ? propCategories.filter(cat => cat.businessOrigin === formData.businessOrigin)
     : (placesData?.categories || []);
   
+  const isYoutuber = formData.categoryId === "youtuber";
   const [editingSection, setEditingSection] = useState<string | null>(null);
   const [newService, setNewService] = useState("");
   const [isUploadingMain, setIsUploadingMain] = useState(false);
@@ -644,24 +646,26 @@ export function BusinessDetailEditor({
             )}
           </div>
 
-          {/* Gallery Images Section */}
-          <div className="mb-5">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">갤러리</h2>
+          {/* Gallery Images Section - not shown for youtubers */}
+          {!isYoutuber && (
+            <div className="mb-5">
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">갤러리</h2>
+              </div>
+              <GalleryGrid 
+                galleryImages={formData.galleryImages}
+                onRemove={removeGalleryImage}
+                onAdd={() => galleryImageInputRef.current?.click()}
+                isUploadingGallery={isUploadingGallery}
+              />
+              <p className="text-xs text-[#999] dark:text-[#777] text-right">갤러리 이미지는 최대 8장까지 가능</p>
             </div>
-            <GalleryGrid 
-              galleryImages={formData.galleryImages}
-              onRemove={removeGalleryImage}
-              onAdd={() => galleryImageInputRef.current?.click()}
-              isUploadingGallery={isUploadingGallery}
-            />
-            <p className="text-xs text-[#999] dark:text-[#777] text-right">갤러리 이미지는 최대 8장까지 가능</p>
-          </div>
+          )}
 
           {/* Alerts Section */}
           <div className="mb-5">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">업소알림</h2>
+              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{isYoutuber ? "알림" : "업소알림"}</h2>
               <SectionEditButton section="alerts" />
             </div>
             
@@ -762,26 +766,28 @@ export function BusinessDetailEditor({
               <div className="flex items-start gap-3">
                 <Bell className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
                 <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
-                  쿠폰, 할인, 이벤트 등 알림을 추가하세요
+                  {isYoutuber ? "공지를 추가하세요" : "쿠폰, 할인, 이벤트 등 알림을 추가하세요"}
                 </span>
               </div>
             )}
             
             {editingSection === "alerts" && (
               <div className="flex gap-2 mt-3">
-                <Select value={newAlertType} onValueChange={(v) => setNewAlertType(v as Alert["type"])}>
-                  <SelectTrigger className="w-28">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="notice" data-testid="option-alert-notice">공지</SelectItem>
-                    <SelectItem value="event" data-testid="option-alert-event">이벤트</SelectItem>
-                    <SelectItem value="discount" data-testid="option-alert-discount">할인</SelectItem>
-                    <SelectItem value="coupon" data-testid="option-alert-coupon">쿠폰</SelectItem>
-                  </SelectContent>
-                </Select>
-                <Button onClick={addAlert} variant="outline" className="flex-1" data-testid="button-add-alert">
-                  <Plus className="w-4 h-4 mr-1" /> 알림 추가
+                {!isYoutuber && (
+                  <Select value={newAlertType} onValueChange={(v) => setNewAlertType(v as Alert["type"])}>
+                    <SelectTrigger className="w-28">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="notice" data-testid="option-alert-notice">공지</SelectItem>
+                      <SelectItem value="event" data-testid="option-alert-event">이벤트</SelectItem>
+                      <SelectItem value="discount" data-testid="option-alert-discount">할인</SelectItem>
+                      <SelectItem value="coupon" data-testid="option-alert-coupon">쿠폰</SelectItem>
+                    </SelectContent>
+                  </Select>
+                )}
+                <Button onClick={() => { if (isYoutuber) { const id = Date.now().toString(); setFormData({ ...formData, alerts: [...formData.alerts, { id, type: "notice", title: "", isActive: true }] }); } else addAlert(); }} variant="outline" className="flex-1" data-testid="button-add-alert">
+                  <Plus className="w-4 h-4 mr-1" /> {isYoutuber ? "공지 추가" : "알림 추가"}
                 </Button>
               </div>
             )}
@@ -844,8 +850,8 @@ export function BusinessDetailEditor({
             )}
           </div>
 
-          {/* Menu/Price Section (not shown for exchange) */}
-          {formData.categoryId !== "exchange" && (
+          {/* Menu/Price Section (not shown for exchange or youtuber) */}
+          {formData.categoryId !== "exchange" && !isYoutuber && (
             <div className="mb-5">
               <div className="flex items-center justify-between mb-3">
                 {editingSection === "menu" ? (
@@ -929,259 +935,256 @@ export function BusinessDetailEditor({
           {/* Contact Info Section */}
           <div className="mb-5">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">연락처/위치</h2>
+              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{isYoutuber ? "소통채널" : "연락처/위치"}</h2>
               <SectionEditButton section="contact" />
             </div>
             
-            {editingSection === "contact" ? (
-              <div className="space-y-3">
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">주소</Label>
-                  <Input
-                    value={formData.address}
-                    onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                    placeholder="업소 주소"
-                    className="mt-1"
-                    data-testid="input-address"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">전화번호</Label>
-                  <Input
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="전화번호"
-                    className="mt-1"
-                    data-testid="input-phone"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">카카오톡 오픈채팅 URL</Label>
-                  <Input
-                    value={formData.kakaoUrl}
-                    onChange={(e) => setFormData({ ...formData, kakaoUrl: e.target.value })}
-                    placeholder="https://open.kakao.com/..."
-                    className="mt-1"
-                    data-testid="input-kakao-url"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">카카오톡 채널 URL</Label>
-                  <Input
-                    value={formData.kakaoChannelUrl}
-                    onChange={(e) => setFormData({ ...formData, kakaoChannelUrl: e.target.value })}
-                    placeholder="https://pf.kakao.com/..."
-                    className="mt-1"
-                    data-testid="input-kakao-channel-url"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">카카오톡 예약방 URL</Label>
-                  <Input
-                    value={formData.kakaoGroupUrl}
-                    onChange={(e) => setFormData({ ...formData, kakaoGroupUrl: e.target.value })}
-                    placeholder="https://open.kakao.com/... (예약방)"
-                    className="mt-1"
-                    data-testid="input-kakao-group-url"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">Zalo URL</Label>
-                  <Input
-                    value={formData.zaloUrl}
-                    onChange={(e) => setFormData({ ...formData, zaloUrl: e.target.value })}
-                    placeholder="https://zalo.me/..."
-                    className="mt-1"
-                    data-testid="input-zalo-url"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">네이버 카페 URL</Label>
-                  <Input
-                    value={formData.naverCafeUrl}
-                    onChange={(e) => setFormData({ ...formData, naverCafeUrl: e.target.value })}
-                    placeholder="https://cafe.naver.com/..."
-                    className="mt-1"
-                    data-testid="input-naver-cafe-url"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">유튜브 채널 URL</Label>
-                  <Input
-                    value={formData.youtubeUrl}
-                    onChange={(e) => setFormData({ ...formData, youtubeUrl: e.target.value })}
-                    placeholder="https://youtube.com/@..."
-                    className="mt-1"
-                    data-testid="input-youtube-url"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">웹사이트</Label>
-                  <Input
-                    value={formData.website}
-                    onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                    placeholder="https://..."
-                    className="mt-1"
-                    data-testid="input-website"
-                  />
-                </div>
-                {(formData.categoryId === "restaurant" || formData.categoryId === "vn-restaurant") && (
+            {isYoutuber ? (
+              editingSection === "contact" ? (
+                <div className="space-y-3">
                   <div>
-                    <Label className="text-xs text-[#666] dark:text-[#BBB]">배달K URL</Label>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">카카오톡 오픈채팅 URL</Label>
+                    <Input value={formData.kakaoUrl} onChange={(e) => setFormData({ ...formData, kakaoUrl: e.target.value })} placeholder="https://open.kakao.com/..." className="mt-1" data-testid="input-kakao-url" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">카카오톡 채널 URL</Label>
+                    <Input value={formData.kakaoChannelUrl} onChange={(e) => setFormData({ ...formData, kakaoChannelUrl: e.target.value })} placeholder="https://pf.kakao.com/..." className="mt-1" data-testid="input-kakao-channel-url" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">카카오톡 예약방 URL</Label>
+                    <Input value={formData.kakaoGroupUrl} onChange={(e) => setFormData({ ...formData, kakaoGroupUrl: e.target.value })} placeholder="https://open.kakao.com/... (예약방)" className="mt-1" data-testid="input-kakao-group-url" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">네이버 카페 URL</Label>
+                    <Input value={formData.naverCafeUrl} onChange={(e) => setFormData({ ...formData, naverCafeUrl: e.target.value })} placeholder="https://cafe.naver.com/..." className="mt-1" data-testid="input-naver-cafe-url" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">유튜브 채널 URL</Label>
+                    <Input value={formData.youtubeUrl} onChange={(e) => setFormData({ ...formData, youtubeUrl: e.target.value })} placeholder="https://youtube.com/@..." className="mt-1" data-testid="input-youtube-url" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">웹사이트</Label>
+                    <Input value={formData.website} onChange={(e) => setFormData({ ...formData, website: e.target.value })} placeholder="https://..." className="mt-1" data-testid="input-website" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">긴급공지</Label>
                     <Input
-                      value={formData.deliverykUrl}
-                      onChange={(e) => setFormData({ ...formData, deliverykUrl: e.target.value })}
-                      placeholder="https://www.deliveryk.com/shops/..."
+                      value={formData.businessHours.emergencyClosure || ""}
+                      onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, emergencyClosure: e.target.value } })}
+                      placeholder="예: 개인사정으로 13:00~16:00까지 자리비웁니다"
                       className="mt-1"
-                      data-testid="input-deliveryk-url"
+                      data-testid="input-hours-emergency"
                     />
                   </div>
-                )}
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">구글맵 URL</Label>
-                  <Input
-                    value={formData.mapUrl}
-                    onChange={(e) => setFormData({ ...formData, mapUrl: e.target.value })}
-                    placeholder="https://maps.google.com/..."
-                    className="mt-1"
-                    data-testid="input-map-url"
-                  />
                 </div>
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">GPS 위치</Label>
-                  <Input
-                    value={formData.gpsLocation || ""}
-                    onChange={(e) => setFormData({ ...formData, gpsLocation: e.target.value })}
-                    placeholder="예: 16.054415, 108.202241"
-                    className="mt-1"
-                    data-testid="input-gps-location"
-                  />
-                  <p className="text-xs text-[#999] dark:text-[#777] mt-1">구글맵에서 업소위치 길게 클릭하고 상단검색창에 나오는 숫자 복사</p>
+              ) : (
+                <div className="flex flex-col gap-2">
+                  {!formData.kakaoUrl && !formData.youtubeUrl && !formData.website && !formData.naverCafeUrl && !formData.businessHours.emergencyClosure ? (
+                    <div className="flex items-start gap-3">
+                      <MessageCircle className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                      <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">소통채널을 입력하세요</span>
+                    </div>
+                  ) : (
+                    <>
+                      {formData.kakaoUrl && <div className="flex items-start gap-3"><MessageCircle className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} /><span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] truncate">{formData.kakaoUrl}</span></div>}
+                      {formData.youtubeUrl && <div className="flex items-start gap-3"><Globe className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} /><span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] truncate">{formData.youtubeUrl}</span></div>}
+                      {formData.website && <div className="flex items-start gap-3"><Globe className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} /><span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] truncate">{formData.website}</span></div>}
+                      {formData.naverCafeUrl && <div className="flex items-start gap-3"><Globe className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} /><span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] truncate">{formData.naverCafeUrl}</span></div>}
+                      {formData.businessHours.emergencyClosure && <div className="flex items-start gap-3"><span className="text-red-500 font-bold text-xs shrink-0 mt-0.5">긴급</span><span className="flex-1 text-sm text-red-500 leading-5">{formData.businessHours.emergencyClosure}</span></div>}
+                    </>
+                  )}
                 </div>
-              </div>
+              )
             ) : (
-              <div className="flex flex-col gap-3">
-                {!formData.address && !formData.phone && !formData.mapUrl && !formData.gpsLocation && (
-                  <div className="flex items-start gap-3">
-                    <MapPin className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-                    <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
-                      주소와 연락처, 위치를 입력하세요
-                    </span>
+              editingSection === "contact" ? (
+                <div className="space-y-3">
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">주소</Label>
+                    <Input value={formData.address} onChange={(e) => setFormData({ ...formData, address: e.target.value })} placeholder="업소 주소" className="mt-1" data-testid="input-address" />
                   </div>
-                )}
-                {(formData.address || formData.phone || formData.mapUrl || formData.gpsLocation) && (
-                  <>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">전화번호</Label>
+                    <Input value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="전화번호" className="mt-1" data-testid="input-phone" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">카카오톡 오픈채팅 URL</Label>
+                    <Input value={formData.kakaoUrl} onChange={(e) => setFormData({ ...formData, kakaoUrl: e.target.value })} placeholder="https://open.kakao.com/..." className="mt-1" data-testid="input-kakao-url" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">카카오톡 채널 URL</Label>
+                    <Input value={formData.kakaoChannelUrl} onChange={(e) => setFormData({ ...formData, kakaoChannelUrl: e.target.value })} placeholder="https://pf.kakao.com/..." className="mt-1" data-testid="input-kakao-channel-url" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">카카오톡 예약방 URL</Label>
+                    <Input value={formData.kakaoGroupUrl} onChange={(e) => setFormData({ ...formData, kakaoGroupUrl: e.target.value })} placeholder="https://open.kakao.com/... (예약방)" className="mt-1" data-testid="input-kakao-group-url" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">Zalo URL</Label>
+                    <Input value={formData.zaloUrl} onChange={(e) => setFormData({ ...formData, zaloUrl: e.target.value })} placeholder="https://zalo.me/..." className="mt-1" data-testid="input-zalo-url" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">네이버 카페 URL</Label>
+                    <Input value={formData.naverCafeUrl} onChange={(e) => setFormData({ ...formData, naverCafeUrl: e.target.value })} placeholder="https://cafe.naver.com/..." className="mt-1" data-testid="input-naver-cafe-url" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">유튜브 채널 URL</Label>
+                    <Input value={formData.youtubeUrl} onChange={(e) => setFormData({ ...formData, youtubeUrl: e.target.value })} placeholder="https://youtube.com/@..." className="mt-1" data-testid="input-youtube-url" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">웹사이트</Label>
+                    <Input value={formData.website} onChange={(e) => setFormData({ ...formData, website: e.target.value })} placeholder="https://..." className="mt-1" data-testid="input-website" />
+                  </div>
+                  {(formData.categoryId === "restaurant" || formData.categoryId === "vn-restaurant") && (
+                    <div>
+                      <Label className="text-xs text-[#666] dark:text-[#BBB]">배달K URL</Label>
+                      <Input value={formData.deliverykUrl} onChange={(e) => setFormData({ ...formData, deliverykUrl: e.target.value })} placeholder="https://www.deliveryk.com/shops/..." className="mt-1" data-testid="input-deliveryk-url" />
+                    </div>
+                  )}
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">구글맵 URL</Label>
+                    <Input value={formData.mapUrl} onChange={(e) => setFormData({ ...formData, mapUrl: e.target.value })} placeholder="https://maps.google.com/..." className="mt-1" data-testid="input-map-url" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">GPS 위치</Label>
+                    <Input value={formData.gpsLocation || ""} onChange={(e) => setFormData({ ...formData, gpsLocation: e.target.value })} placeholder="예: 16.054415, 108.202241" className="mt-1" data-testid="input-gps-location" />
+                    <p className="text-xs text-[#999] dark:text-[#777] mt-1">구글맵에서 업소위치 길게 클릭하고 상단검색창에 나오는 숫자 복사</p>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-3">
+                  {!formData.address && !formData.phone && !formData.mapUrl && !formData.gpsLocation && (
                     <div className="flex items-start gap-3">
                       <MapPin className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-                      <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
-                        {formData.address || "주소를 입력하세요"}
-                      </span>
+                      <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">주소와 연락처, 위치를 입력하세요</span>
                     </div>
-                    <div className="flex items-start gap-3">
-                      <Phone className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-                      <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
-                        {formData.phone || "전화번호를 입력하세요"}
-                      </span>
-                    </div>
-                    {formData.kakaoUrl && (
+                  )}
+                  {(formData.address || formData.phone || formData.mapUrl || formData.gpsLocation) && (
+                    <>
                       <div className="flex items-start gap-3">
-                        <MessageCircle className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-                        <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5 truncate">
-                          {formData.kakaoUrl}
-                        </span>
+                        <MapPin className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                        <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">{formData.address || "주소를 입력하세요"}</span>
                       </div>
-                    )}
-                    {formData.website && (
                       <div className="flex items-start gap-3">
-                        <Globe className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-                        <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5 truncate">
-                          {formData.website}
-                        </span>
+                        <Phone className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                        <span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">{formData.phone || "전화번호를 입력하세요"}</span>
                       </div>
-                    )}
-                  </>
-                )}
-              </div>
+                      {formData.kakaoUrl && <div className="flex items-start gap-3"><MessageCircle className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} /><span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5 truncate">{formData.kakaoUrl}</span></div>}
+                      {formData.website && <div className="flex items-start gap-3"><Globe className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} /><span className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5 truncate">{formData.website}</span></div>}
+                    </>
+                  )}
+                </div>
+              )
             )}
           </div>
 
-          {/* Business Hours Section */}
+          {/* Business Hours / Affiliate Section */}
           <div className="mb-5">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">영업시간/긴급공지</h2>
+              <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{isYoutuber ? "제휴업체" : "영업시간/긴급공지"}</h2>
               <SectionEditButton section="hours" />
             </div>
-            
-            {editingSection === "hours" ? (
-              <div className="space-y-3">
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">평일</Label>
-                  <Input
-                    value={formData.businessHours.weekday}
-                    onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, weekday: e.target.value } })}
-                    placeholder="예: 09:00 - 22:00"
-                    className="mt-1"
-                    data-testid="input-hours-weekday"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">주말</Label>
-                  <Input
-                    value={formData.businessHours.weekend}
-                    onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, weekend: e.target.value } })}
-                    placeholder="예: 토: 10:00-20:00, 일: 13:00-20:00"
-                    className="mt-1"
-                    data-testid="input-hours-weekend"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">브레이크타임</Label>
-                  <Input
-                    value={formData.businessHours.breakTime}
-                    onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, breakTime: e.target.value } })}
-                    placeholder="예: 14:00 - 15:00"
-                    className="mt-1"
-                    data-testid="input-hours-break"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">휴무일</Label>
-                  <Input
-                    value={formData.businessHours.holiday}
-                    onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, holiday: e.target.value } })}
-                    placeholder="예: 매월 첫째, 셋째 일요일, 1/1~1/3 휴무"
-                    className="mt-1"
-                    data-testid="input-hours-holiday"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs text-[#666] dark:text-[#BBB]">긴급공지</Label>
-                  <Input
-                    value={formData.businessHours.emergencyClosure || ""}
-                    onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, emergencyClosure: e.target.value } })}
-                    placeholder="예: 개인사정으로 13:00~16:00까지 자리비웁니다. 죄송합니다"
-                    className="mt-1"
-                    data-testid="input-hours-emergency"
-                  />
-                </div>
-              </div>
-            ) : (
-              <div className="flex items-start gap-3">
-                <Clock className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-                <div className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
-                  {formData.businessHours.weekday || formData.businessHours.weekend ? (
-                    <>
-                      {formData.businessHours.weekday && <div>평일: {formData.businessHours.weekday}</div>}
-                      {formData.businessHours.weekend && <div>주말: {formData.businessHours.weekend}</div>}
-                      {formData.businessHours.breakTime && <div>브레이크: {formData.businessHours.breakTime}</div>}
-                      {formData.businessHours.holiday && <div>휴무: {formData.businessHours.holiday}</div>}
-                      {formData.businessHours.emergencyClosure && <div className="text-red-500">긴급공지: {formData.businessHours.emergencyClosure}</div>}
-                    </>
-                  ) : (
-                    "영업시간을 입력하세요"
+
+            {isYoutuber ? (
+              editingSection === "hours" ? (
+                <div className="space-y-2">
+                  {(formData.affiliateBusinesses || []).map((biz, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <Input
+                        value={biz}
+                        onChange={(e) => {
+                          const newList = [...(formData.affiliateBusinesses || [])];
+                          newList[idx] = e.target.value;
+                          setFormData({ ...formData, affiliateBusinesses: newList });
+                        }}
+                        placeholder="제휴업체명"
+                        className="flex-1"
+                        data-testid={`input-affiliate-${idx}`}
+                      />
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => {
+                          const newList = (formData.affiliateBusinesses || []).filter((_, i) => i !== idx);
+                          setFormData({ ...formData, affiliateBusinesses: newList });
+                        }}
+                        className="text-red-500 shrink-0"
+                        data-testid={`button-remove-affiliate-${idx}`}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  ))}
+                  {(formData.affiliateBusinesses || []).length < 20 && (
+                    <Button
+                      onClick={() => setFormData({ ...formData, affiliateBusinesses: [...(formData.affiliateBusinesses || []), ""] })}
+                      variant="outline"
+                      size="sm"
+                      className="w-full mt-1"
+                      data-testid="button-add-affiliate"
+                    >
+                      <Plus className="w-4 h-4 mr-1" /> 제휴업체 추가 ({(formData.affiliateBusinesses || []).length}/20)
+                    </Button>
                   )}
                 </div>
-              </div>
+              ) : (
+                <div className="flex flex-col gap-1.5">
+                  {(formData.affiliateBusinesses || []).filter(Boolean).length > 0 ? (
+                    (formData.affiliateBusinesses || []).filter(Boolean).map((biz, idx) => (
+                      <div key={idx} className="flex items-center gap-2">
+                        <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: primaryColor }} />
+                        <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">{biz}</span>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="flex items-start gap-3">
+                      <Clock className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                      <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">제휴업체를 추가하세요 (최대 20개)</span>
+                    </div>
+                  )}
+                </div>
+              )
+            ) : (
+              editingSection === "hours" ? (
+                <div className="space-y-3">
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">평일</Label>
+                    <Input value={formData.businessHours.weekday} onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, weekday: e.target.value } })} placeholder="예: 09:00 - 22:00" className="mt-1" data-testid="input-hours-weekday" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">주말</Label>
+                    <Input value={formData.businessHours.weekend} onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, weekend: e.target.value } })} placeholder="예: 토: 10:00-20:00, 일: 13:00-20:00" className="mt-1" data-testid="input-hours-weekend" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">브레이크타임</Label>
+                    <Input value={formData.businessHours.breakTime} onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, breakTime: e.target.value } })} placeholder="예: 14:00 - 15:00" className="mt-1" data-testid="input-hours-break" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">휴무일</Label>
+                    <Input value={formData.businessHours.holiday} onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, holiday: e.target.value } })} placeholder="예: 매월 첫째, 셋째 일요일, 1/1~1/3 휴무" className="mt-1" data-testid="input-hours-holiday" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">긴급공지</Label>
+                    <Input value={formData.businessHours.emergencyClosure || ""} onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, emergencyClosure: e.target.value } })} placeholder="예: 개인사정으로 13:00~16:00까지 자리비웁니다. 죄송합니다" className="mt-1" data-testid="input-hours-emergency" />
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-start gap-3">
+                  <Clock className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                  <div className="flex-1 text-sm text-[#666666] dark:text-[#BBBBBB] leading-5">
+                    {formData.businessHours.weekday || formData.businessHours.weekend ? (
+                      <>
+                        {formData.businessHours.weekday && <div>평일: {formData.businessHours.weekday}</div>}
+                        {formData.businessHours.weekend && <div>주말: {formData.businessHours.weekend}</div>}
+                        {formData.businessHours.breakTime && <div>브레이크: {formData.businessHours.breakTime}</div>}
+                        {formData.businessHours.holiday && <div>휴무: {formData.businessHours.holiday}</div>}
+                        {formData.businessHours.emergencyClosure && <div className="text-red-500">긴급공지: {formData.businessHours.emergencyClosure}</div>}
+                      </>
+                    ) : (
+                      "영업시간을 입력하세요"
+                    )}
+                  </div>
+                </div>
+              )
             )}
           </div>
 

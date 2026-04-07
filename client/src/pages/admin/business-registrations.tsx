@@ -131,6 +131,7 @@ interface BusinessFormData {
     emergencyClosure: string;
   };
   alerts: any[];
+  affiliateBusinesses: string[];
 }
 
 const initialFormData: BusinessFormData = {
@@ -158,6 +159,7 @@ const initialFormData: BusinessFormData = {
   mapUrl: "",
   businessHours: { weekday: "", weekend: "", breakTime: "", holiday: "", emergencyClosure: "" },
   alerts: [],
+  affiliateBusinesses: [],
 };
 
 interface PartnerBoardPost {
@@ -348,6 +350,7 @@ export default function BusinessRegistrations() {
         emergencyClosure: (business.businessHours as any)?.emergencyClosure || ""
       },
       alerts: business.alerts || [],
+      affiliateBusinesses: (business as any).affiliateBusinesses || [],
     });
     setEditMode(true);
   };
