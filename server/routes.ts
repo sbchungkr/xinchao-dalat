@@ -5432,6 +5432,7 @@ ${relationContext}
           
           // 24-hour check
           if (open24 === 'true') {
+            if (hours.hide24h === true) return false; // 관리자가 24h 검색에서 숨김 처리한 업소
             const weekday = hours.weekday || '';
             const weekend = hours.weekend || '';
             if (!is24h(weekday) && !is24h(weekend)) return false;
