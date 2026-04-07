@@ -483,10 +483,10 @@ body.payment-modal-open {
     transform: none !important;
   }
 
-  /* Target SDK overlay/backdrop */
-  body > div[style*="position: fixed"],
-  body > div[style*="z-index: 9"],
-  body > div[style*="z-index: 10"] {
+  /* Target SDK overlay/backdrop — Radix UI 포털(data-radix-popper-content-wrapper) 제외 */
+  body > div[style*="position: fixed"]:not([data-radix-popper-content-wrapper]),
+  body > div[style*="z-index: 9"]:not([data-radix-popper-content-wrapper]),
+  body > div[style*="z-index: 10"]:not([data-radix-popper-content-wrapper]) {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
