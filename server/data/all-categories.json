@@ -2138,5 +2138,35 @@
     "sortOrder": 1,
     "isActive": true,
     "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-market-night",
+    "name": "야시장",
+    "icon": null,
+    "parentId": "vn-market",
+    "level": 2,
+    "sortOrder": 2,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-market-wholesale",
+    "name": "도매시장",
+    "icon": null,
+    "parentId": "vn-market",
+    "level": 2,
+    "sortOrder": 3,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
+    "id": "vn-market-used",
+    "name": "중고물품",
+    "icon": null,
+    "parentId": "vn-market",
+    "level": 2,
+    "sortOrder": 4,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
   }
 ]
