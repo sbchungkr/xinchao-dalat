@@ -5328,35 +5328,43 @@ ${relationContext}
         };
 
         filtered = filtered.filter(b => {
-          // Build a single combined searchable text (name + description + address + services + menus)
           const services = (() => { try { return typeof b.services === 'string' ? JSON.parse(b.services) : (b.services || []); } catch { return []; } })();
           const menuItems = (() => { try { return typeof b.menuItems === 'string' ? JSON.parse(b.menuItems) : (b.menuItems || []); } catch { return []; } })();
-          const combinedText = [
+
+          // PRIMARY text: business identity (name + services + menu names)
+          // Used for cuisine/food-type keywords so that restaurants that only mention
+          // a dish in their description aren't incorrectly classified as that type.
+          const primaryText = [
             b.name || '',
-            b.description || '',
-            b.address || '',
             ...(Array.isArray(services) ? services : []),
             ...(Array.isArray(menuItems) ? menuItems.map((m: any) => m.name || '') : []),
           ].join(' ').toLowerCase();
 
-          // Expand each word with location aliases
+          // FULL text: primaryText + description + address
+          // Used for location keywords which legitimately appear in descriptions/addresses.
+          const fullText = [primaryText, b.description || '', b.address || ''].join(' ').toLowerCase();
+
+          const locationWordSet = new Set(Object.keys(LOCATION_ALIASES));
+
+          // Expand each word: location words search in fullText, others in primaryText
           const expandedWords = rawWords.map((word: string) => {
             const aliases = LOCATION_ALIASES[word] || [];
-            return [word, ...aliases];
+            const isLocation = locationWordSet.has(word);
+            return { variants: [word, ...aliases], searchText: isLocation ? fullText : primaryText };
           });
 
-          // Full phrase match in combined text
-          if (combinedText.includes(searchTerm)) return true;
+          // Full phrase match in full text (fallback for exact phrases)
+          if (fullText.includes(searchTerm)) return true;
 
-          // Multi-word: ALL words must match (AND logic) — prevents unrelated results
+          // Multi-word: ALL words must match (AND logic) in their respective text scope
           if (rawWords.length > 1) {
-            return expandedWords.every((variants: string[]) =>
-              variants.some((v: string) => combinedText.includes(v))
+            return expandedWords.every(({ variants, searchText }) =>
+              variants.some((v: string) => searchText.includes(v))
             );
           }
 
-          // Single word: any variant must match
-          return expandedWords[0].some((v: string) => combinedText.includes(v));
+          // Single word: check in full text (more lenient for single-word searches)
+          return expandedWords[0].variants.some((v: string) => fullText.includes(v));
         });
       }
       
