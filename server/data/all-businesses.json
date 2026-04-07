@@ -23397,6 +23397,32 @@
     "order": 0
   },
   {
+    "id": "youtuber-danangjeong",
+    "userId": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
+    "name": "다낭 정",
+    "categoryId": "youtuber",
+    "subcategoryId": "youtube",
+    "description": "다낭에서의 자유롭고 즐거운 일상을 담은 라이프스타일 유튜브 채널. \"노는 게 제일 좋아\"라는 슬로건 아래, 다낭 현지 맛집·카페·로컬 명소 탐방과 일상 브이로그를 꾸준히 업로드합니다. 다낭의 숨겨진 로컬 맛집과 카페를 발굴해 소개하며, 한국인 여행자와 다낭 거주자 모두에게 유익한 생생한 현지 생활 정보를 제공합니다. 2019년부터 다낭에 거주하며 직접 경험한 솔직한 후기를 바탕으로 한 신뢰도 높은 콘텐츠가 특징입니다.",
+    "phone": "구독자 1.36천명",
+    "website": "https://www.youtube.com/@danangliving19",
+    "businessOrigin": "korean",
+    "mainImage": "/youtuber-images/danangjeong.jpg",
+    "galleryImages": [],
+    "services": [
+      "다낭 일상 브이로그",
+      "맛집·카페 탐방",
+      "로컬 놀거리 정보"
+    ],
+    "menuTitle": null,
+    "menuItems": [],
+    "status": "approved",
+    "isActive": true,
+    "isFeatured": false,
+    "isPremium": false,
+    "isPaid": false,
+    "order": 0
+  },
+  {
     "id": "navercafe-danangdokkaebi",
     "userId": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
     "name": "다낭도깨비",
