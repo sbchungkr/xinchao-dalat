@@ -171,14 +171,14 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
 
   return (
     <div className="space-y-4" data-testid="advanced-translator">
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-3 gap-2">
         <div className="space-y-2">
-          <Label className="flex items-center gap-2 text-sm font-medium">
-            <User className="w-4 h-4" />
+          <Label className="flex items-center gap-1 text-xs font-medium">
+            <User className="w-3 h-3" />
             내 성별
           </Label>
           <Select value={myGender} onValueChange={setMyGender}>
-            <SelectTrigger data-testid="select-my-gender" className="border-0 bg-muted/50">
+            <SelectTrigger data-testid="select-my-gender" className="border-0 bg-muted/50 text-xs h-9 px-2">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -189,12 +189,12 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
         </div>
 
         <div className="space-y-2">
-          <Label className="flex items-center gap-2 text-sm font-medium">
-            <User className="w-4 h-4" />
+          <Label className="flex items-center gap-1 text-xs font-medium">
+            <User className="w-3 h-3" />
             상대방 성별
           </Label>
           <Select value={targetGender} onValueChange={setTargetGender}>
-            <SelectTrigger data-testid="select-target-gender" className="border-0 bg-muted/50">
+            <SelectTrigger data-testid="select-target-gender" className="border-0 bg-muted/50 text-xs h-9 px-2">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -203,25 +203,25 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
             </SelectContent>
           </Select>
         </div>
-      </div>
 
-      <div className="space-y-2">
-        <Label className="flex items-center gap-2 text-sm font-medium">
-          <Users className="w-4 h-4" />
-          관계
-        </Label>
-        <Select value={targetRelation} onValueChange={setTargetRelation}>
-          <SelectTrigger data-testid="select-target-relation" className="border-0 bg-muted/50">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {relationOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <div className="space-y-2">
+          <Label className="flex items-center gap-1 text-xs font-medium">
+            <Users className="w-3 h-3" />
+            관계
+          </Label>
+          <Select value={targetRelation} onValueChange={setTargetRelation}>
+            <SelectTrigger data-testid="select-target-relation" className="border-0 bg-muted/50 text-xs h-9 px-2">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {relationOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       <div className="space-y-2">
