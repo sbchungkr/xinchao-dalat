@@ -5327,6 +5327,27 @@ ${relationContext}
           '박미푸': ['bắc mỹ phú', 'bac my phu'],
         };
 
+        // Cuisine/food-type keyword aliases — searched in fullText (description included)
+        // because restaurant type descriptions appear in the description, not just the name.
+        const CUISINE_ALIASES: Record<string, string[]> = {
+          '중국집': ['중화요리', '중화', '중식'],
+          '중식당': ['중화요리', '중화', '중식'],
+          '짬뽕집': ['짬뽕'],
+          '짜장면집': ['짜장면', '자장면'],
+          '일식집': ['일본', '일식', '스시', '초밥', '사시미'],
+          '이자카야': ['이자카야', '일본식'],
+          '라멘집': ['라멘'],
+          '쌀국수집': ['쌀국수', '포', 'phở'],
+          '베트남집': ['베트남', 'vietnamese'],
+          '한식집': ['한식', '한국', '국밥', '찌개'],
+          '분식집': ['분식', '떡볶이', '순대'],
+          '치킨집': ['치킨', '닭'],
+          '피자집': ['피자'],
+          '버거집': ['버거', '햄버거'],
+          '스테이크집': ['스테이크', '고기', '안심', '등심'],
+          '삼겹살집': ['삼겹살', '구이'],
+        };
+
         filtered = filtered.filter(b => {
           const services = (() => { try { return typeof b.services === 'string' ? JSON.parse(b.services) : (b.services || []); } catch { return []; } })();
           const menuItems = (() => { try { return typeof b.menuItems === 'string' ? JSON.parse(b.menuItems) : (b.menuItems || []); } catch { return []; } })();
@@ -5345,12 +5366,18 @@ ${relationContext}
           const fullText = [primaryText, b.description || '', b.address || ''].join(' ').toLowerCase();
 
           const locationWordSet = new Set(Object.keys(LOCATION_ALIASES));
+          const cuisineWordSet = new Set(Object.keys(CUISINE_ALIASES));
 
-          // Expand each word: location words search in fullText, others in primaryText
+          // Expand each word with location or cuisine aliases, determine search scope:
+          // - Location words (안트엉 etc.) → fullText (address, description)
+          // - Cuisine-type aliases (중국집 etc.) → fullText (description has restaurant type)
+          // - Other words (해산물 etc.) → primaryText only (name/services, avoids false matches)
           const expandedWords = rawWords.map((word: string) => {
-            const aliases = LOCATION_ALIASES[word] || [];
-            const isLocation = locationWordSet.has(word);
-            return { variants: [word, ...aliases], searchText: isLocation ? fullText : primaryText };
+            const locationAliases = LOCATION_ALIASES[word] || [];
+            const cuisineAliases = CUISINE_ALIASES[word] || [];
+            const allAliases = [...locationAliases, ...cuisineAliases];
+            const useFullText = locationWordSet.has(word) || cuisineWordSet.has(word);
+            return { variants: [word, ...allAliases], searchText: useFullText ? fullText : primaryText };
           });
 
           // Full phrase match in full text (fallback for exact phrases)
