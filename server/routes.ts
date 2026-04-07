@@ -5327,8 +5327,8 @@ ${relationContext}
           '박미푸': ['bắc mỹ phú', 'bac my phu'],
         };
 
-        // Cuisine/food-type keyword aliases — searched in fullText (description included)
-        // because restaurant type descriptions appear in the description, not just the name.
+        // Cuisine-type aliases → searched in fullText (description included)
+        // Use for restaurant TYPE descriptions that appear in description text, not name.
         const CUISINE_ALIASES: Record<string, string[]> = {
           '중국집': ['중화요리', '중화', '중식'],
           '중식당': ['중화요리', '중화', '중식'],
@@ -5339,13 +5339,21 @@ ${relationContext}
           '라멘집': ['라멘'],
           '쌀국수집': ['쌀국수', '포', 'phở'],
           '베트남집': ['베트남', 'vietnamese'],
-          '한식집': ['한식', '한국', '국밥', '찌개'],
+          '한식집': ['한식', '국밥', '찌개'],
           '분식집': ['분식', '떡볶이', '순대'],
           '치킨집': ['치킨', '닭'],
           '피자집': ['피자'],
           '버거집': ['버거', '햄버거'],
-          '스테이크집': ['스테이크', '고기', '안심', '등심'],
-          '삼겹살집': ['삼겹살', '구이'],
+          '스테이크집': ['스테이크', '안심', '등심'],
+          '고깃집': ['고기구이', '숯불구이', '숯불 구이', '직화구이', '직화 구이', '한국 bbq', 'korean bbq', 'bbq 레스토랑', '삼겹살 전문', '고기 전문', '구이 전문', '갈비 전문'],
+        };
+
+        // Name-identity aliases → searched in primaryText (name + services + menus ONLY)
+        // Use when the search term should match in the business name specifically.
+        const NAME_ALIASES: Record<string, string[]> = {
+          '삼겹살집': ['삼겹살'],
+          '갈비집': ['갈비'],
+          '막창집': ['막창', '곱창'],
         };
 
         filtered = filtered.filter(b => {
@@ -5367,15 +5375,18 @@ ${relationContext}
 
           const locationWordSet = new Set(Object.keys(LOCATION_ALIASES));
           const cuisineWordSet = new Set(Object.keys(CUISINE_ALIASES));
+          const nameWordSet = new Set(Object.keys(NAME_ALIASES));
 
-          // Expand each word with location or cuisine aliases, determine search scope:
-          // - Location words (안트엉 etc.) → fullText (address, description)
-          // - Cuisine-type aliases (중국집 etc.) → fullText (description has restaurant type)
-          // - Other words (해산물 etc.) → primaryText only (name/services, avoids false matches)
+          // Expand each word with aliases, determine search scope:
+          // - Location words (안트엉 etc.)        → fullText (address, description)
+          // - Cuisine-type aliases (중국집 etc.)   → fullText (restaurant type in description)
+          // - Name-identity aliases (고깃집 etc.)  → primaryText (name/services only)
+          // - Other free words (해산물 etc.)        → primaryText (avoids false menu-mention matches)
           const expandedWords = rawWords.map((word: string) => {
             const locationAliases = LOCATION_ALIASES[word] || [];
             const cuisineAliases = CUISINE_ALIASES[word] || [];
-            const allAliases = [...locationAliases, ...cuisineAliases];
+            const nameAliases = NAME_ALIASES[word] || [];
+            const allAliases = [...locationAliases, ...cuisineAliases, ...nameAliases];
             const useFullText = locationWordSet.has(word) || cuisineWordSet.has(word);
             return { variants: [word, ...allAliases], searchText: useFullText ? fullText : primaryText };
           });
