@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
 import { NotificationInbox } from "@/components/notification-inbox";
+import { AdminInquiryAlert } from "@/components/admin-inquiry-alert";
 import mangoLogo from "@/assets/mango-logo.png";
 
 const rotatingTitles = [
@@ -317,6 +318,7 @@ export function Header() {
           </div>
         </div>
       </div>
+      <AdminInquiryAlert />
     </>
   );
 }

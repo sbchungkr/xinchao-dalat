@@ -2524,26 +2524,32 @@ ${relationContext}
         contactPhone: contactPhone || null,
       });
 
-      if (category === "emergency_notice") {
-        try {
-          const adminUsers = await db.select({ id: users.id }).from(users)
-            .where(or(eq(users.role, "admin"), eq(users.role, "subadmin")));
-          if (adminUsers.length > 0) {
-            const contentPreview = content.replace(/\[첨부사진\][\s\S]*/g, "").trim().substring(0, 80);
-            await db.insert(notifications).values(
-              adminUsers.map(admin => ({
-                userId: admin.id,
-                type: "emergency_notice",
-                title: `🚨 긴급공지 요청 접수 - ${title}`,
-                message: contentPreview || title,
-                relatedId: inquiry.id,
-                relatedType: "emergency_inquiry",
-              }))
-            );
-          }
-        } catch (notifError) {
-          console.error("Failed to send emergency notice notifications:", notifError);
+      // Send admin notifications for all inquiry types
+      try {
+        const adminUsers = await db.select({ id: users.id }).from(users)
+          .where(or(eq(users.role, "admin"), eq(users.role, "subadmin")));
+        if (adminUsers.length > 0) {
+          const contentPreview = content.replace(/\[첨부사진\][\s\S]*/g, "").trim().substring(0, 100);
+          const categoryMeta: Record<string, { emoji: string; label: string; type: string }> = {
+            business:         { emoji: "📋", label: "비즈니스 문의", type: "business_inquiry" },
+            suggestion:       { emoji: "💡", label: "제안",          type: "suggestion" },
+            report:           { emoji: "📣", label: "제보",          type: "report" },
+            emergency_notice: { emoji: "🚨", label: "긴급공지 요청", type: "emergency_notice" },
+          };
+          const meta = categoryMeta[category] || { emoji: "📬", label: "문의", type: "inquiry" };
+          await db.insert(notifications).values(
+            adminUsers.map(admin => ({
+              userId: admin.id,
+              type: meta.type,
+              title: `${meta.emoji} ${meta.label} 접수 — ${title}`,
+              message: contentPreview || title,
+              relatedId: inquiry.id,
+              relatedType: "inquiry",
+            }))
+          );
         }
+      } catch (notifError) {
+        console.error("Failed to send inquiry notifications:", notifError);
       }
 
       res.status(201).json(inquiry);
