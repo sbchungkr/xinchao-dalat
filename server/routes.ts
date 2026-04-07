@@ -8356,10 +8356,10 @@ ${relationContext}
 
         const categoryLabels: Record<string, string> = {
           "free": "자유게시판", "travel": "여행정보", "shopping": "쇼핑정보",
-          "living": "생활정보", "recommend": "추천업소", "sports": "스포츠/취미",
-          "learning": "학습", "festival": "축제/이벤트", "realestate": "부동산",
-          "community": "커뮤니티", "nightlife": "유흥정보", "companion": "동행/모임",
-          "fleamarket": "다낭 당근마트", "qna": "묻고답하기"
+          "living": "생활정보", "learning": "어학/학습", "festival": "축제/이벤트",
+          "companion": "동행/모임", "fleamarket": "당근마트", "qna": "묻고답하기",
+          "recommend": "추천업소", "sports": "스포츠/취미",
+          "community": "커뮤니티", "nightlife": "유흥정보", "realestate": "부동산"
         };
 
         posts.forEach((p) => {

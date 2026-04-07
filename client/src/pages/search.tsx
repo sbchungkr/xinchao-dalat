@@ -312,9 +312,9 @@ export default function Search() {
       case "place":
         return "핫플레이스";
       case "tip":
-        return "여행팁";
+        return "여행도우미";
       case "premium":
-        return "프리미엄";
+        return "공지/뉴스/게시판";
       case "currency":
         return "환전";
       case "airport":
@@ -372,7 +372,7 @@ export default function Search() {
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader 
         title="검색"
-        subtitle="관광지, 맛집, 여행팁, 프리미엄 정보 검색"
+        subtitle="관광지, 맛집, 여행정보 검색"
         icon={SearchIcon}
       />
 
@@ -381,7 +381,7 @@ export default function Search() {
           <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999999]" />
           <Input
             type="text"
-            placeholder="관광지, 맛집, 여행팁 검색..."
+            placeholder="관광지, 맛집, 여행정보 검색..."
             value={query}
             onChange={(e) => updateQuery(e.target.value)}
             className="pl-10 pr-10 h-11 bg-[#F8F9FA] dark:bg-[#1A1A1A] border-[#E0E0E0] dark:border-[#404244] rounded-xl"
@@ -443,15 +443,15 @@ export default function Search() {
               <Link href="/travel-tips">
                 <div className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
                   <Lightbulb className="w-6 h-6 mb-2" style={{ color: "#F59E0B" }} />
-                  <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">여행팁</p>
+                  <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">여행도우미</p>
                   <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">유용한 정보</p>
                 </div>
               </Link>
               <Link href="/premium">
                 <div className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
-                  <Crown className="w-6 h-6 mb-2" style={{ color: "#8B5CF6" }} />
-                  <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">프리미엄</p>
-                  <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">상세 가이드</p>
+                  <Bell className="w-6 h-6 mb-2" style={{ color: "#6366F1" }} />
+                  <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">공지/뉴스/게시판</p>
+                  <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">공지·뉴스·정보게시판</p>
                 </div>
               </Link>
             </div>
