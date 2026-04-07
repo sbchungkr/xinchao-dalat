@@ -6453,6 +6453,33 @@ ${relationContext}
     }
   });
 
+  // Delete single notification (own only)
+  app.delete("/api/notifications/all", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) return res.status(401).json({ error: "Authentication required" });
+      await db.delete(notifications).where(eq(notifications.userId, user.id));
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete all notifications:", error);
+      res.status(500).json({ error: "Failed to delete notifications" });
+    }
+  });
+
+  app.delete("/api/notifications/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) return res.status(401).json({ error: "Authentication required" });
+      await db.delete(notifications).where(
+        and(eq(notifications.id, req.params.id), eq(notifications.userId, user.id))
+      );
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete notification:", error);
+      res.status(500).json({ error: "Failed to delete notification" });
+    }
+  });
+
   // ==================== News Articles API ====================
   
   // Get latest news articles (public) - auto-refresh if data is stale (>30 min)
@@ -9195,6 +9222,19 @@ ${relationContext}
     refreshYoutuberSubscribers();
     setInterval(() => refreshYoutuberSubscribers(), 7 * 24 * 60 * 60 * 1000);
   }, 10 * 60 * 1000);
+
+  // Auto-delete notifications older than 30 days (runs daily at startup + every 24h)
+  async function purgeOldNotifications() {
+    try {
+      const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+      const result = await db.delete(notifications).where(lte(notifications.createdAt, thirtyDaysAgo));
+      console.log(`[Notifications] Purged notifications older than 30 days`);
+    } catch (e) {
+      console.error('[Notifications] Purge error:', e);
+    }
+  }
+  purgeOldNotifications();
+  setInterval(() => purgeOldNotifications(), 24 * 60 * 60 * 1000);
 
   return httpServer;
 }
