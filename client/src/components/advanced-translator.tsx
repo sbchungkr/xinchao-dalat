@@ -171,7 +171,7 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
 
   return (
     <div className="space-y-4" data-testid="advanced-translator">
-      <div className="grid gap-2" style={{ gridTemplateColumns: '75px 75px 1fr' }}>
+      <div className="grid gap-2" style={{ gridTemplateColumns: '80px 80px 1fr' }}>
         <div className="space-y-2">
           <Label className="flex items-center gap-1 text-xs font-medium">
             <User className="w-3 h-3" />
