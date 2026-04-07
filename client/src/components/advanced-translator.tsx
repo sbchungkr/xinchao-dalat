@@ -205,7 +205,7 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
         </div>
 
         <div className="space-y-2">
-          <Label className="flex items-center gap-1 text-xs font-medium">
+          <Label className="flex items-center gap-1 text-xs font-medium pl-2">
             <Users className="w-3 h-3" />
             관계
           </Label>
