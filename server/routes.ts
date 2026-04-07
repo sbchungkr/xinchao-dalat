@@ -5360,28 +5360,41 @@ ${relationContext}
       
       // Helper: parse Korean AM/PM or 24h time string → { openMinutes, closeMinutes } | null
       const parseHoursStr = (hoursStr: string): { openMin: number; closeMin: number } | null => {
-        // Format 1: 24h "HH:MM-HH:MM" or "HH:MM~HH:MM"
-        const m24 = hoursStr.match(/(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})/);
-        if (m24) {
+        const toH = (p: string, h: number) => {
+          const isPm = p.toUpperCase() === 'PM' || p === '오후';
+          const isAm = p.toUpperCase() === 'AM' || p === '오전';
+          if (isPm && h !== 12) return h + 12;
+          if (isAm && h === 12) return 0;
+          return h;
+        };
+        // Format A: Both sides have AM/PM — "AM H:MM~PM H:MM" or "PM H:MM~AM H:MM"
+        // Must be checked BEFORE raw-digit format to prevent AM/PM being ignored
+        const mBoth = hoursStr.match(/(AM|PM|오전|오후)\s*(\d{1,2}):(\d{2})\s*[-~]\s*(AM|PM|오전|오후)\s*(\d{1,2}):(\d{2})/i);
+        if (mBoth) {
           return {
-            openMin: parseInt(m24[1], 10) * 60 + parseInt(m24[2], 10),
-            closeMin: parseInt(m24[3], 10) * 60 + parseInt(m24[4], 10),
+            openMin: toH(mBoth[1], parseInt(mBoth[2], 10)) * 60 + parseInt(mBoth[3], 10),
+            closeMin: toH(mBoth[4], parseInt(mBoth[5], 10)) * 60 + parseInt(mBoth[6], 10),
           };
         }
-        // Format 2: Korean AM/PM "PM H:MM~AM H:MM" or "오전 H:MM ~ 오후 H:MM"
-        const mAmPm = hoursStr.match(/(AM|PM|오전|오후)\s*(\d{1,2}):(\d{2})\s*[-~]\s*(AM|PM|오전|오후)\s*(\d{1,2}):(\d{2})/i);
-        if (mAmPm) {
-          const toH = (p: string, h: number) => {
-            const isPm = p.toUpperCase() === 'PM' || p === '오후';
-            const isAm = p.toUpperCase() === 'AM' || p === '오전';
-            if (isPm && h !== 12) return h + 12;
-            if (isAm && h === 12) return 0;
-            return h;
-          };
-          return {
-            openMin: toH(mAmPm[1], parseInt(mAmPm[2], 10)) * 60 + parseInt(mAmPm[3], 10),
-            closeMin: toH(mAmPm[4], parseInt(mAmPm[5], 10)) * 60 + parseInt(mAmPm[6], 10),
-          };
+        // Format B: Only open side has AM/PM — "PM H:MM~H:MM" (close time has no marker)
+        // e.g. "PM 4:00~11:00" → open=16:00, close=23:00 (raw close digit treated as-is unless < open)
+        const mOpenOnly = hoursStr.match(/(AM|PM|오전|오후)\s*(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})/i);
+        if (mOpenOnly) {
+          const openH = toH(mOpenOnly[1], parseInt(mOpenOnly[2], 10));
+          const openMin = openH * 60 + parseInt(mOpenOnly[3], 10);
+          const rawCloseH = parseInt(mOpenOnly[4], 10);
+          const rawCloseMin = rawCloseH * 60 + parseInt(mOpenOnly[5], 10);
+          return { openMin, closeMin: rawCloseMin };
+        }
+        // Format C: Pure 24h digits only — "HH:MM-HH:MM" (no AM/PM anywhere in string)
+        if (!/AM|PM|오전|오후/i.test(hoursStr)) {
+          const m24 = hoursStr.match(/(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})/);
+          if (m24) {
+            return {
+              openMin: parseInt(m24[1], 10) * 60 + parseInt(m24[2], 10),
+              closeMin: parseInt(m24[3], 10) * 60 + parseInt(m24[4], 10),
+            };
+          }
         }
         return null;
       };
