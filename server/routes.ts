@@ -4478,9 +4478,9 @@ ${relationContext}
         return res.status(400).json({ error: "업소 이름과 카테고리는 필수입니다" });
       }
 
-      // Validate description length (200자)
-      if (description && description.length > 200) {
-        return res.status(400).json({ error: "업소 설명은 200자를 초과할 수 없습니다" });
+      // Validate description length (500자)
+      if (description && description.length > 500) {
+        return res.status(400).json({ error: "업소 설명은 500자를 초과할 수 없습니다" });
       }
 
       // Validate services (최대 8개, 각 10자)
@@ -4560,9 +4560,9 @@ ${relationContext}
         businessHours, alerts
       } = req.body;
 
-      // Validate description length
-      if (description && description.length > 200) {
-        return res.status(400).json({ error: "업소 설명은 200자를 초과할 수 없습니다" });
+      // Validate description length (500자)
+      if (description && description.length > 500) {
+        return res.status(400).json({ error: "업소 설명은 500자를 초과할 수 없습니다" });
       }
 
       // Validate services

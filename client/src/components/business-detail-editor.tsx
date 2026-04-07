@@ -631,13 +631,13 @@ export function BusinessDetailEditor({
               <div>
                 <Textarea
                   value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value.slice(0, 200) })}
+                  onChange={(e) => setFormData({ ...formData, description: e.target.value.slice(0, 500) })}
                   placeholder="업소를 소개해주세요"
-                  rows={5}
+                  rows={6}
                   className="w-full resize-none"
                   data-testid="input-description"
                 />
-                <p className="text-xs text-[#999] mt-1 text-right">{formData.description.length}/200자</p>
+                <p className="text-xs text-[#999] mt-1 text-right">{formData.description.length}/500자</p>
               </div>
             ) : (
               <p className="text-[15px] text-[#666666] dark:text-[#BBBBBB] leading-[22px] whitespace-pre-line">

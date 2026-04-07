@@ -402,7 +402,7 @@ export default function PlaceDetailPage() {
                 )}
               </div>
               <p className="text-xs text-[#999999] dark:text-[#888888] mt-0.5">{subcategoryName}</p>
-              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-3 leading-relaxed">{apiBusiness.description}</p>
+              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-3 leading-relaxed whitespace-pre-line">{apiBusiness.description}</p>
             </div>
 
             {activeAlerts.length > 0 && (
