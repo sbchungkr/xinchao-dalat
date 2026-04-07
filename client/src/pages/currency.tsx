@@ -33,8 +33,8 @@ interface ExchangeHistoryData {
 
 // Mapping from static location IDs to database business IDs
 const EXCHANGE_BUSINESS_IDS: Record<string, string> = {
-  "1": "kim-gia-exchange",
-  "2": "kim-yen-exchange",
+  "1": "vn-kim-gia-exchange",
+  "2": "vn-kim-yen-exchange",
   "4": "kim-my-kim-exchange",
 };
 
@@ -73,9 +73,9 @@ export default function Currency() {
 
   // Fetch exchange businesses from DB so admin updates are reflected on cards
   const { data: exchangeBusinessesData } = useQuery<{ businesses: any[] }>({
-    queryKey: ["/api/businesses", "exchange"],
+    queryKey: ["/api/businesses", "vn-exchange"],
     queryFn: async () => {
-      const res = await fetch("/api/businesses?categoryId=exchange");
+      const res = await fetch("/api/businesses?categoryId=vn-exchange");
       if (!res.ok) return { businesses: [] };
       return res.json();
     },
