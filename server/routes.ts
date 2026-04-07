@@ -9184,10 +9184,10 @@ ${relationContext}
     }
   });
 
-  // Schedule daily YouTuber subscriber refresh (runs every 24h, with initial 10min delay on startup)
+  // Schedule weekly YouTuber subscriber refresh (runs every 7 days, with initial 10min delay on startup)
   setTimeout(() => {
     refreshYoutuberSubscribers();
-    setInterval(() => refreshYoutuberSubscribers(), 24 * 60 * 60 * 1000);
+    setInterval(() => refreshYoutuberSubscribers(), 7 * 24 * 60 * 60 * 1000);
   }, 10 * 60 * 1000);
 
   return httpServer;
