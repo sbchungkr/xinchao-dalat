@@ -808,7 +808,7 @@ export async function registerRoutes(
   // Context-aware Vietnamese translation API
   app.post("/api/translate-context", async (req: Request, res: Response) => {
     try {
-      const { text, myGender, targetRelation } = req.body;
+      const { text, myGender, targetGender, targetRelation } = req.body;
       
       if (!text || typeof text !== "string") {
         return res.status(400).json({ error: "Text is required" });
@@ -818,15 +818,18 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Text too long (max 500 characters)" });
       }
       
-      const genderContext = myGender === "male" 
-        ? "화자는 남성입니다. 자신을 가리킬 때 적절한 인칭을 사용하세요."
-        : "화자는 여성입니다. 자신을 가리킬 때 적절한 인칭을 사용하세요.";
-      
+      const mySelf = myGender === "male" ? "anh" : "chị";
+      const genderContext = myGender === "male"
+        ? "화자는 남성입니다. 자신을 가리킬 때 'anh'를 사용하세요."
+        : "화자는 여성입니다. 자신을 가리킬 때 'chị'를 사용하세요.";
+
+      const targetPronoun = targetGender === "male" ? "anh" : "chị";
+
       const relationContextMap: Record<string, string> = {
-        elder: "상대방은 연장자입니다. 존경을 표하는 말투를 사용하세요. 자신은 'em', 상대방은 'anh' (남성) 또는 'chị' (여성)로 호칭하고, 문장 끝에 'ạ'를 붙여 공손함을 표현하세요.",
-        friend: "상대방은 동급/친구입니다. 편하고 친근한 말투를 사용하세요. 자신은 'tôi' 또는 'mình', 상대방은 'bạn'으로 호칭하세요.",
-        younger: "상대방은 연하입니다. 친근하고 부드러운 말투를 사용하세요. 자신은 'anh' (남성) 또는 'chị' (여성), 상대방은 'em'으로 호칭하세요.",
-        formal: "공식적인 상황입니다. 격식 있고 정중한 말투를 사용하세요. 자신은 'tôi', 상대방은 'quý khách' 또는 'quý vị'로 호칭하고, 높임말을 사용하세요."
+        elder: `상대방은 ${targetGender === "male" ? "남성" : "여성"} 연장자입니다. 존경을 표하는 말투를 사용하세요. 자신은 'em', 상대방은 '${targetPronoun}'으로 호칭하고, 문장 끝에 'ạ'를 붙여 공손함을 표현하세요.`,
+        friend: `상대방은 동급/친구입니다. 편하고 친근한 말투를 사용하세요. 자신은 'tôi' 또는 'mình', 상대방은 'bạn'으로 호칭하세요.`,
+        younger: `상대방은 ${targetGender === "male" ? "남성" : "여성"} 연하입니다. 친근하고 부드러운 말투를 사용하세요. 자신은 '${mySelf}', 상대방은 'em'으로 호칭하세요.`,
+        formal: `공식적인 상황입니다. 격식 있고 정중한 말투를 사용하세요. 자신은 'tôi', 상대방은 'quý khách' 또는 'quý vị'로 호칭하고, 높임말을 사용하세요.`
       };
       
       const relationContext = relationContextMap[targetRelation] || relationContextMap.friend;

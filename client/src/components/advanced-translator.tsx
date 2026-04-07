@@ -24,6 +24,9 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
   const [myGender, setMyGender] = useState<string>(() => {
     return localStorage.getItem("translator-my-gender") || "male";
   });
+  const [targetGender, setTargetGender] = useState<string>(() => {
+    return localStorage.getItem("translator-target-gender") || "male";
+  });
   const [targetRelation, setTargetRelation] = useState<string>(() => {
     return localStorage.getItem("translator-target-relation") || "friend";
   });
@@ -36,6 +39,10 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
   useEffect(() => {
     localStorage.setItem("translator-my-gender", myGender);
   }, [myGender]);
+
+  useEffect(() => {
+    localStorage.setItem("translator-target-gender", targetGender);
+  }, [targetGender]);
 
   useEffect(() => {
     localStorage.setItem("translator-target-relation", targetRelation);
@@ -73,6 +80,7 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
         body: JSON.stringify({
           text: inputText,
           myGender,
+          targetGender,
           targetRelation,
         }),
       });
@@ -182,22 +190,38 @@ export function AdvancedTranslator({ onClose }: AdvancedTranslatorProps) {
 
         <div className="space-y-2">
           <Label className="flex items-center gap-2 text-sm font-medium">
-            <Users className="w-4 h-4" />
-            상대방
+            <User className="w-4 h-4" />
+            상대방 성별
           </Label>
-          <Select value={targetRelation} onValueChange={setTargetRelation}>
-            <SelectTrigger data-testid="select-target-relation" className="border-0 bg-muted/50">
+          <Select value={targetGender} onValueChange={setTargetGender}>
+            <SelectTrigger data-testid="select-target-gender" className="border-0 bg-muted/50">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {relationOptions.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
+              <SelectItem value="male">남자</SelectItem>
+              <SelectItem value="female">여자</SelectItem>
             </SelectContent>
           </Select>
         </div>
+      </div>
+
+      <div className="space-y-2">
+        <Label className="flex items-center gap-2 text-sm font-medium">
+          <Users className="w-4 h-4" />
+          관계
+        </Label>
+        <Select value={targetRelation} onValueChange={setTargetRelation}>
+          <SelectTrigger data-testid="select-target-relation" className="border-0 bg-muted/50">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {relationOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="space-y-2">
