@@ -9170,6 +9170,26 @@ ${relationContext}
     }
   });
 
+  // Admin: manual trigger for YouTuber subscriber count refresh
+  app.post("/api/admin/refresh-youtuber-subscribers", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || req.user.role !== "admin") {
+        return res.status(403).json({ error: "관리자 권한이 필요합니다." });
+      }
+      const updated = await refreshYoutuberSubscribers();
+      res.json({ success: true, updated });
+    } catch (error) {
+      console.error("Manual subscriber refresh error:", error);
+      res.status(500).json({ error: "구독자 수 갱신에 실패했습니다." });
+    }
+  });
+
+  // Schedule daily YouTuber subscriber refresh (runs every 24h, with initial 10min delay on startup)
+  setTimeout(() => {
+    refreshYoutuberSubscribers();
+    setInterval(() => refreshYoutuberSubscribers(), 24 * 60 * 60 * 1000);
+  }, 10 * 60 * 1000);
+
   return httpServer;
 }
 
