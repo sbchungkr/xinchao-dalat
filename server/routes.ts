@@ -5269,11 +5269,13 @@ ${relationContext}
       }
       
       // Filter by categories
+      // businessCat.includes(cat): "restaurant-bbq" matches "restaurant" search (subcategory included)
+      // NOT cat.includes(businessCat): prevents "restaurant-bbq" search from matching "restaurant" businesses
       if (categories) {
         const catList = (categories as string).split(',');
         filtered = filtered.filter(b => {
           const businessCat = b.categoryId?.replace('vn-', '') || '';
-          return catList.some(cat => businessCat.includes(cat) || cat.includes(businessCat));
+          return catList.some(cat => businessCat === cat || businessCat.startsWith(cat + '-') || businessCat === cat.replace('vn-', ''));
         });
       }
       
@@ -5345,7 +5347,6 @@ ${relationContext}
           '피자집': ['피자'],
           '버거집': ['버거', '햄버거'],
           '스테이크집': ['스테이크', '안심', '등심'],
-          '고깃집': ['고기구이', '숯불구이', '숯불 구이', '직화구이', '직화 구이', '한국 bbq', 'korean bbq', 'bbq 레스토랑', '삼겹살 전문', '고기 전문', '구이 전문', '갈비 전문'],
         };
 
         // Name-identity aliases → searched in primaryText (name + services + menus ONLY)
