@@ -656,13 +656,13 @@ export default function PlaceDetailPage() {
                     <span className="text-[11px] font-bold whitespace-nowrap">유튜브 채널</span>
                   </a>
                   <button
-                    className="flex-1 py-3 rounded-2xl flex flex-col items-center justify-center gap-1 text-white min-w-0"
+                    className="flex-1 py-3 rounded-2xl flex flex-col items-center justify-center gap-0 text-white min-w-0"
                     style={{ backgroundColor: "#1a237e" }}
                     data-testid="button-affiliate-reservation"
                     onClick={() => setIsReservationModalOpen(true)}
                   >
                     <CalendarPlus className="w-5 h-5 shrink-0" />
-                    <span className="text-[11px] font-medium whitespace-nowrap">제휴업체 예약</span>
+                    <span className="text-[11px] font-medium whitespace-nowrap tracking-tighter">제휴업체예약</span>
                   </button>
                   <a
                     href={kakaoUrl || '#'}

@@ -1130,12 +1130,12 @@ const PlaceDetailView = memo(function PlaceDetailView({
                         trackPlaceInteraction("reservation_click");
                         setIsReservationModalOpen(true);
                       }}
-                      className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 text-white"
+                      className="flex-1 py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-1 text-white"
                       style={{ backgroundColor: "#1a237e" }}
                       data-testid="button-affiliate-reservation"
                     >
                       <CalendarPlus className="w-4 h-4" />
-                      제휴업체 예약
+                      <span className="tracking-tighter">제휴업체예약</span>
                     </button>
                     <a
                       href={place.kakaoUrl || '#'}
