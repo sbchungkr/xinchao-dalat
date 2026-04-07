@@ -5424,13 +5424,13 @@ ${relationContext}
             if (!is24h(weekday) && !is24h(weekend)) return false;
           }
           
-          // Breakfast available check - 24시간 영업 or opens between 05:00~09:00
+          // Breakfast available check - 24시간 영업 or opens before 08:00
           if (breakfastAvailable === 'true') {
             const hoursStr = hours.weekday || hours.weekend || '';
             if (is24h(hoursStr)) return true;
             const openMinutes = parseOpenMin(hoursStr);
             if (openMinutes === null) return false;
-            if (openMinutes < 5 * 60 || openMinutes > 9 * 60) return false;
+            if (openMinutes >= 8 * 60) return false; // must open before 08:00
           }
           
           // Opening time check - find businesses open at or before the specified time
