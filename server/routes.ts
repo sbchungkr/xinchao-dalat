@@ -2180,39 +2180,74 @@ ${relationContext}
       
       switch (range) {
         case "day":
-          startDate.setDate(endDate.getDate() - 7); // Last 7 days for daily view
+          startDate.setDate(endDate.getDate() - 7);
           break;
         case "week":
-          startDate.setDate(endDate.getDate() - 30); // Last 30 days for weekly view
+          startDate.setDate(endDate.getDate() - 30);
           break;
         case "month":
-          startDate.setMonth(endDate.getMonth() - 6); // Last 6 months for monthly view
+          startDate.setMonth(endDate.getMonth() - 6);
           break;
         default:
           startDate.setDate(endDate.getDate() - 30);
       }
 
       const formatDate = (d: Date) => d.toISOString().split('T')[0];
+      const todayStr = formatDate(endDate);
       
-      // Fetch from Frankfurter API (free, no API key required)
-      const apiUrl = `https://api.frankfurter.app/${formatDate(startDate)}..${formatDate(endDate)}?from=USD&to=KRW`;
+      // Fetch from Frankfurter API (ECB-based, may lag on EU holidays)
+      const apiUrl = `https://api.frankfurter.app/${formatDate(startDate)}..${todayStr}?from=USD&to=KRW`;
       
       const response = await fetch(apiUrl);
       if (!response.ok) {
-        throw new Error("Failed to fetch exchange rates");
+        throw new Error("Failed to fetch exchange rates from Frankfurter");
       }
       
       const data = await response.json();
       
-      // Transform data for chart
-      const chartData = Object.entries(data.rates).map(([date, rates]: [string, any]) => ({
-        date,
-        rate: rates.KRW,
-        displayDate: new Date(date).toLocaleDateString('ko-KR', { 
-          month: 'short', 
-          day: 'numeric' 
-        })
-      }));
+      // Build rate map from Frankfurter data
+      const rateMap: Record<string, number> = {};
+      for (const [date, rates] of Object.entries(data.rates) as [string, any][]) {
+        rateMap[date] = rates.KRW;
+      }
+
+      // Find the latest date Frankfurter returned
+      const frankfurterDates = Object.keys(rateMap).sort();
+      const latestFrankfurterDate = frankfurterDates[frankfurterDates.length - 1] || formatDate(startDate);
+
+      // Supplement missing recent dates using fawazahmed0 API
+      // (handles EU/ECB holidays like Easter where Frankfurter has no data)
+      const gapStart = new Date(latestFrankfurterDate);
+      gapStart.setDate(gapStart.getDate() + 1);
+      const gapEnd = new Date(endDate);
+      
+      const supplementTasks: Promise<void>[] = [];
+      const cursor = new Date(gapStart);
+      while (cursor <= gapEnd) {
+        const dateStr = formatDate(cursor);
+        supplementTasks.push(
+          fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${dateStr}/v1/currencies/usd.min.json`)
+            .then(r => r.ok ? r.json() : null)
+            .then(d => {
+              if (d?.usd?.krw) rateMap[dateStr] = Math.round(d.usd.krw * 100) / 100;
+            })
+            .catch(() => {}) // silently skip if date unavailable
+        );
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      await Promise.all(supplementTasks);
+
+      // Build sorted chart data
+      const chartData = Object.entries(rateMap)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([date, rate]) => ({
+          date,
+          rate,
+          displayDate: new Date(date + 'T12:00:00Z').toLocaleDateString('ko-KR', { 
+            month: 'short', 
+            day: 'numeric' 
+          })
+        }));
 
       // Cache the result
       exchangeHistoryCache = {
