@@ -1459,7 +1459,7 @@ const SAMPLE_IMAGES_VN: Record<string, string> = {
   "vn-clinic": "/clinic-images/vn-vinmec-hospital.jpg",
   "vn-electronics": "/electronics-images/thegioidong.jpg",
   "vn-sports": "/sports-images/aurora-sport.jpg",
-  "vn-market": "/category-images/mart.webp",
+  "vn-market": "/시장_1775538879931.jpg",
 };
 
 // 카테고리 기반 fallback 이미지 가져오기 헬퍼 함수
