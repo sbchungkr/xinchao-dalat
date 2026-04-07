@@ -349,27 +349,25 @@ export default function AdminInquiries() {
           </div>
           
           <div className="bg-white dark:bg-[#1E293B] rounded-xl p-5 shadow-sm border border-[#E2E8F0] dark:border-[#334155]">
-            <div className="flex items-start gap-3">
+            <div className="flex items-center gap-3 mb-3">
               <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center flex-shrink-0">
                 <LayoutGrid className="w-6 h-6 text-purple-500" strokeWidth={2.5} />
               </div>
-              <div className="flex-1">
-                <p className="text-sm text-[#64748B] mb-2">카테고리별 문의</p>
-                <div className="grid grid-cols-1 gap-1.5">
-                  {Object.entries(CATEGORY_INFO).map(([key, info]) => {
-                    const Icon = info.icon;
-                    const count = inquiries.filter(i => i.category === key).length;
-                    if (count === 0) return null;
-                    return (
-                      <div key={key} className="flex items-center gap-1.5">
-                        <Icon className="w-3.5 h-3.5 flex-shrink-0" style={{ color: info.color }} />
-                        <span className="text-xs text-[#64748B]">{info.label}</span>
-                        <span className="text-sm font-bold text-[#0F172A] dark:text-white">{count}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+              <p className="text-sm text-[#64748B]">카테고리별 문의</p>
+            </div>
+            <div className="grid grid-cols-1 gap-1.5">
+              {Object.entries(CATEGORY_INFO).map(([key, info]) => {
+                const Icon = info.icon;
+                const count = inquiries.filter(i => i.category === key).length;
+                if (count === 0) return null;
+                return (
+                  <div key={key} className="flex items-center gap-1.5">
+                    <Icon className="w-3.5 h-3.5 flex-shrink-0" style={{ color: info.color }} />
+                    <span className="text-xs text-[#64748B] whitespace-nowrap">{info.label}</span>
+                    <span className="text-sm font-bold text-[#0F172A] dark:text-white">{count}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
           
