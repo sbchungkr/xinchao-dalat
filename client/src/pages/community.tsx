@@ -18,7 +18,7 @@ export default function Community() {
     { name: "다낭맨", subscribers: "4.12만명", desc: "한베커플 가족 에피소드, 베리굿샵 운영", url: "https://www.youtube.com/@danangman1341" },
     { name: "브이몽TV", subscribers: "4만명", desc: "현지정보, 브이몽 기념품샵 운영", url: "https://www.youtube.com/@vmongtv" },
     { name: "베트남 돌총각", subscribers: "2.63만명", desc: "현지정보, 동마켓 운영", url: "https://www.youtube.com/@dolchonggak-vn" },
-    { name: "서도리", subscribers: "1.36만명", desc: "현지정보, 로컬맛집 먹방", url: "https://www.youtube.com/@seo.do_ri" },
+    { name: "서도리", subscribers: "2.06만명", desc: "현지정보, 로컬맛집 먹방", url: "https://www.youtube.com/@seo.do_ri" },
     { name: "다낭스타", subscribers: "8.48천명", desc: "한베커플 현지정보, 여행정보, 로컬맛집", url: "https://www.youtube.com/@danangstar" },
     { name: "다낭이지", subscribers: "8.45천명", desc: "현지정보, 로컬맛집, 마사지, 카페 정보", url: "https://www.youtube.com/@danangeasy" },
     { name: "다낭조타낭", subscribers: "8.1천명", desc: "현지정보, 다낭 생활 정보", url: "https://www.youtube.com/@%EB%8B%A4%EB%82%AD%EC%A1%B0%ED%83%80%EB%82%AD" },
