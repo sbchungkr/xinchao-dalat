@@ -23,7 +23,8 @@ export default function Community() {
     { name: "다낭이지", subscribers: "8.45천명", desc: "현지정보, 로컬맛집, 마사지, 카페 정보", url: "https://www.youtube.com/@danangeasy" },
     { name: "다낭조타낭", subscribers: "8.1천명", desc: "현지정보, 다낭 생활 정보", url: "https://www.youtube.com/@%EB%8B%A4%EB%82%AD%EC%A1%B0%ED%83%80%EB%82%AD" },
     { name: "망고크루", subscribers: "7.25천명", desc: "생활정보, 쇼핑정보", url: "https://www.youtube.com/@%EB%A7%9D%EA%B3%A0%ED%81%AC%EB%A3%A8_MangoCrew" },
-    { name: "다낭왕 레오", subscribers: "2.71천명", desc: "식당정보 중심", url: "https://www.youtube.com/@danangkingleo" }
+    { name: "다낭왕 레오", subscribers: "2.71천명", desc: "식당정보 중심", url: "https://www.youtube.com/@danangkingleo" },
+    { name: "다낭 정", subscribers: "1.36천명", desc: "다낭 일상 브이로그, 맛집·카페·놀거리 탐방, 로컬 생활정보", url: "https://www.youtube.com/@danangliving19" }
   ];
 
   const communities = [
