@@ -955,7 +955,7 @@ export function BusinessDetailEditor({
                     <Input value={formData.kakaoGroupUrl} onChange={(e) => setFormData({ ...formData, kakaoGroupUrl: e.target.value })} placeholder="https://open.kakao.com/... (예약방)" className="mt-1" data-testid="input-kakao-group-url" />
                   </div>
                   <div>
-                    <Label className="text-xs text-[#666] dark:text-[#BBB]">네이버 카페 URL</Label>
+                    <Label className="text-xs text-[#666] dark:text-[#BBB]">네이버 카페, 블로그 URL</Label>
                     <Input value={formData.naverCafeUrl} onChange={(e) => setFormData({ ...formData, naverCafeUrl: e.target.value })} placeholder="https://cafe.naver.com/..." className="mt-1" data-testid="input-naver-cafe-url" />
                   </div>
                   <div>
@@ -964,14 +964,14 @@ export function BusinessDetailEditor({
                   </div>
                   <div>
                     <Label className="text-xs text-[#666] dark:text-[#BBB]">웹사이트</Label>
-                    <Input value={formData.website} onChange={(e) => setFormData({ ...formData, website: e.target.value })} placeholder="https://..." className="mt-1" data-testid="input-website" />
+                    <Input value={formData.website} onChange={(e) => setFormData({ ...formData, website: e.target.value })} placeholder="https://xinchao.co.kr" className="mt-1" data-testid="input-website" />
                   </div>
                   <div>
                     <Label className="text-xs text-[#666] dark:text-[#BBB]">긴급공지</Label>
                     <Input
                       value={formData.businessHours.emergencyClosure || ""}
                       onChange={(e) => setFormData({ ...formData, businessHours: { ...formData.businessHours, emergencyClosure: e.target.value } })}
-                      placeholder="예: 개인사정으로 13:00~16:00까지 자리비웁니다"
+                      placeholder="예: 7월 3일 ~ 7월 10일까지 휴가입니다."
                       className="mt-1"
                       data-testid="input-hours-emergency"
                     />
