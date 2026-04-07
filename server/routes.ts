@@ -35,6 +35,61 @@ import { adPurchases, payments, businessEntryPlans, adPricePlans, pendingOrders,
 let exchangeHistoryCache: { data: any; timestamp: number; range: string } | null = null;
 const CACHE_DURATION = 15 * 60 * 1000; // 15 minutes
 
+// Parse subscriber count string to number for sorting
+// e.g. "구독자 2.06만명" → 20600, "구독자 1.36천명" → 1360, "구독자 985명" → 985
+function parseSubscriberCount(phone: string | null): number {
+  if (!phone) return 0;
+  const match = phone.match(/구독자\s*([\d.]+)(만|천)?명/);
+  if (!match) return 0;
+  const num = parseFloat(match[1]);
+  const unit = match[2];
+  if (unit === '만') return Math.round(num * 10000);
+  if (unit === '천') return Math.round(num * 1000);
+  return Math.round(num);
+}
+
+// Fetch subscriber counts from YouTube for all youtubers and update DB
+async function refreshYoutuberSubscribers() {
+  try {
+    const youtubers = await db
+      .select({ id: businessRegistrations.id, website: businessRegistrations.website, name: businessRegistrations.name })
+      .from(businessRegistrations)
+      .where(and(eq(businessRegistrations.categoryId, 'youtuber'), eq(businessRegistrations.isActive, true)));
+
+    let updated = 0;
+    for (const yt of youtubers) {
+      if (!yt.website) continue;
+      try {
+        const url = `${yt.website}/about`;
+        const res = await fetch(url, {
+          headers: {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+            'Accept-Language': 'ko-KR,ko;q=0.9',
+          },
+          signal: AbortSignal.timeout(12000),
+        });
+        if (!res.ok) continue;
+        const html = await res.text();
+        const match = html.match(/"subscriberCountText":"([^"]+)"/);
+        if (match) {
+          await db.update(businessRegistrations)
+            .set({ phone: match[1], updatedAt: new Date() })
+            .where(eq(businessRegistrations.id, yt.id));
+          updated++;
+        }
+        await new Promise(r => setTimeout(r, 800)); // Rate limit delay
+      } catch {
+        // Skip individual failures silently
+      }
+    }
+    console.log(`[YouTuber] Subscriber refresh complete: ${updated}/${youtubers.length} updated`);
+    return updated;
+  } catch (e) {
+    console.error('[YouTuber] Subscriber refresh error:', e);
+    return 0;
+  }
+}
+
 // Simple country detection (placeholder - can be enhanced with IP geolocation service)
 async function getCountryFromIp(ip: string): Promise<string> {
   return "unknown";
@@ -5076,6 +5131,10 @@ ${relationContext}
       
       // If database has businesses, return them
       if (result.businesses && result.businesses.length > 0) {
+        // Sort youtubers by subscriber count (descending)
+        if (categoryId === 'youtuber') {
+          result.businesses.sort((a, b) => parseSubscriberCount(b.phone) - parseSubscriberCount(a.phone));
+        }
         res.json(result);
         return;
       }
