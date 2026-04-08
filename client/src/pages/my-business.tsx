@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { 
   Plus, Edit2, Trash2, Eye, Clock, CheckCircle, XCircle, 
-  Store, AlertCircle, BarChart3
+  Store, AlertCircle, BarChart3, Copy, ExternalLink, QrCode, Download
 } from "lucide-react";
 import { Link } from "wouter";
 import { Card } from "@/components/ui/card";
@@ -12,11 +12,10 @@ import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
 } from "@/components/ui/dialog";
+import { QRCodeSVG, QRCodeCanvas } from "qrcode.react";
 import { PageHeader } from "@/components/page-header";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -181,6 +180,24 @@ export default function MyBusiness() {
   const [formData, setFormData] = useState<BusinessFormData>(initialFormData);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<BusinessRegistration | null>(null);
+  const [qrTarget, setQrTarget] = useState<{ id: string; name: string } | null>(null);
+
+  const getBusinessUrl = (id: string) =>
+    `${window.location.origin}/places/business-${id}`;
+
+  const copyUrl = (id: string) => {
+    navigator.clipboard.writeText(getBusinessUrl(id));
+    toast({ title: "URL이 복사되었습니다", duration: 2000 });
+  };
+
+  const downloadQR = () => {
+    const canvas = document.getElementById("qr-download-canvas") as HTMLCanvasElement;
+    if (!canvas || !qrTarget) return;
+    const link = document.createElement("a");
+    link.download = `${qrTarget.name}-QR.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
 
   const { data: businesses, isLoading } = useQuery<BusinessRegistration[]>({
     queryKey: ["/api/my-businesses"],
@@ -431,6 +448,33 @@ export default function MyBusiness() {
                   </div>
                   
                 </div>
+                {/* URL 섹션 */}
+                {business.status === "approved" ? (
+                  <div className="mt-3 pt-3 border-t border-[#E2E8F0] dark:border-[#334155]">
+                    <p className="text-xs text-[#94A3B8] mb-1.5">업소 직접 URL</p>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-xs text-[#64748B] truncate flex-1 bg-[#F1F5F9] dark:bg-[#0F172A] px-2 py-1 rounded">
+                        {getBusinessUrl(business.id)}
+                      </span>
+                      <Button size="sm" variant="ghost" className="h-7 w-7 p-0 border-0 shrink-0" onClick={() => copyUrl(business.id)} title="URL 복사" data-testid={`button-copy-url-${business.id}`}>
+                        <Copy className="w-3.5 h-3.5" />
+                      </Button>
+                      <a href={getBusinessUrl(business.id)} target="_blank" rel="noopener noreferrer">
+                        <Button size="sm" variant="ghost" className="h-7 w-7 p-0 border-0 shrink-0" title="새 탭에서 열기" data-testid={`button-open-url-${business.id}`}>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </Button>
+                      </a>
+                      <Button size="sm" variant="ghost" className="h-7 w-7 p-0 border-0 shrink-0" onClick={() => setQrTarget({ id: business.id, name: business.name })} title="QR코드 보기" data-testid={`button-qr-${business.id}`}>
+                        <QrCode className="w-3.5 h-3.5" />
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="mt-3 pt-3 border-t border-[#E2E8F0] dark:border-[#334155]">
+                    <p className="text-xs text-[#94A3B8]">승인 후 업소 URL이 활성화됩니다</p>
+                  </div>
+                )}
+
                 <div className="flex items-center justify-end gap-2 mt-3">
                   {business.status === "approved" && (
                     <Link href={`/my-business/${business.id}/dashboard`}>
@@ -517,6 +561,60 @@ export default function MyBusiness() {
               </Button>
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* QR 코드 모달 */}
+      <Dialog open={!!qrTarget} onOpenChange={(open) => !open && setQrTarget(null)}>
+        <DialogContent className="p-0 overflow-hidden rounded-2xl max-w-[90%] sm:max-w-sm">
+          <DialogHeader className="px-5 pt-5 pb-0">
+            <DialogTitle className="flex items-center gap-2 text-base">
+              <QrCode className="w-4 h-4" />
+              QR 코드
+            </DialogTitle>
+          </DialogHeader>
+          {qrTarget && (
+            <div className="flex flex-col items-center gap-4 px-5 pb-5 pt-4">
+              <p className="text-sm font-semibold text-[#0F172A] dark:text-white text-center">{qrTarget.name}</p>
+              <div className="p-3 bg-white rounded-xl border border-[#E2E8F0]">
+                <QRCodeSVG
+                  value={getBusinessUrl(qrTarget.id)}
+                  size={220}
+                  level="M"
+                  includeMargin={false}
+                />
+              </div>
+              <p className="text-xs text-[#64748B] text-center break-all px-2">{getBusinessUrl(qrTarget.id)}</p>
+              <div className="hidden">
+                <QRCodeCanvas
+                  id="qr-download-canvas"
+                  value={getBusinessUrl(qrTarget.id)}
+                  size={512}
+                  level="M"
+                  includeMargin={true}
+                />
+              </div>
+              <div className="flex gap-2 w-full">
+                <Button
+                  variant="outline"
+                  className="flex-1 border-0 bg-[#F1F5F9] dark:bg-[#1E293B] gap-1.5"
+                  onClick={() => copyUrl(qrTarget.id)}
+                  data-testid="button-modal-copy-url"
+                >
+                  <Copy className="w-4 h-4" />
+                  URL 복사
+                </Button>
+                <Button
+                  className="flex-1 bg-[#1E3A5F] hover:bg-[#2C4A6E] text-white border-0 gap-1.5"
+                  onClick={downloadQR}
+                  data-testid="button-download-qr"
+                >
+                  <Download className="w-4 h-4" />
+                  이미지 저장
+                </Button>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>

@@ -4,8 +4,9 @@ import {
   Store, Search, ArrowUpDown, Plus, Pencil, CheckCircle, XCircle, Clock, AlertCircle,
   Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart,
   Building, Hotel, Flag, Gift, Car, Briefcase, Coins, Trash2, LayoutGrid, Eye,
-  UserRound, Link2, UserCheck, Loader2
+  UserRound, Link2, UserCheck, Loader2, Copy, ExternalLink, QrCode, Download
 } from "lucide-react";
+import { QRCodeSVG, QRCodeCanvas } from "qrcode.react";
 import { useTheme } from "@/components/theme-provider";
 import AdminLayout from "./admin-layout";
 
@@ -240,6 +241,25 @@ export default function BusinessApprovals() {
   const [foundOwnerUser, setFoundOwnerUser] = useState<{ id: string; email: string; displayName: string; role: string } | null>(null);
   const [ownerSearchError, setOwnerSearchError] = useState("");
   const [isSearchingOwner, setIsSearchingOwner] = useState(false);
+
+  // QR 코드 모달
+  const [qrTarget, setQrTarget] = useState<{ id: string; name: string } | null>(null);
+
+  const getBusinessUrl = (id: string) => `${window.location.origin}/places/business-${id}`;
+
+  const copyUrl = (id: string) => {
+    navigator.clipboard.writeText(getBusinessUrl(id));
+    toast({ title: "URL이 복사되었습니다", duration: 2000 });
+  };
+
+  const downloadQR = () => {
+    const canvas = document.getElementById("admin-qr-download-canvas") as HTMLCanvasElement;
+    if (!canvas || !qrTarget) return;
+    const link = document.createElement("a");
+    link.download = `${qrTarget.name}-QR.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
 
   // Fetch all businesses from database only
   const { data, isLoading, refetch } = useQuery<{ registrations: BusinessRegistration[]; total: number }>({
@@ -739,6 +759,36 @@ export default function BusinessApprovals() {
               className={`scale-75 ${business.isActive ? "data-[state=checked]:bg-green-500" : "data-[state=unchecked]:bg-red-500"}`}
               data-testid={`switch-active-${business.id}`}
             />
+          </div>
+
+          {/* URL 행 */}
+          <div className="flex items-center gap-1 mt-1.5 pt-1.5 border-t border-[#E2E8F0] dark:border-[#334155]">
+            <span className="text-[10px] text-[#94A3B8] truncate flex-1">/places/business-{business.id}</span>
+            <button
+              className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
+              onClick={() => copyUrl(business.id)}
+              title="URL 복사"
+              data-testid={`button-copy-url-${business.id}`}
+            >
+              <Copy className="w-3 h-3" />
+            </button>
+            <a href={getBusinessUrl(business.id)} target="_blank" rel="noopener noreferrer">
+              <button
+                className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
+                title="새 탭에서 열기"
+                data-testid={`button-open-url-${business.id}`}
+              >
+                <ExternalLink className="w-3 h-3" />
+              </button>
+            </a>
+            <button
+              className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
+              onClick={() => setQrTarget({ id: business.id, name: business.name })}
+              title="QR코드"
+              data-testid={`button-qr-${business.id}`}
+            >
+              <QrCode className="w-3 h-3" />
+            </button>
           </div>
         </div>
       </Card>
@@ -1375,6 +1425,60 @@ export default function BusinessApprovals() {
               )}
             </Button>
           </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* QR 코드 모달 */}
+      <Dialog open={!!qrTarget} onOpenChange={(open) => !open && setQrTarget(null)}>
+        <DialogContent className="p-0 overflow-hidden rounded-2xl max-w-[90%] sm:max-w-sm">
+          <DialogHeader className="px-5 pt-5 pb-0">
+            <DialogTitle className="flex items-center gap-2 text-base">
+              <QrCode className="w-4 h-4" />
+              QR 코드
+            </DialogTitle>
+          </DialogHeader>
+          {qrTarget && (
+            <div className="flex flex-col items-center gap-4 px-5 pb-5 pt-4">
+              <p className="text-sm font-semibold text-[#0F172A] dark:text-white text-center">{qrTarget.name}</p>
+              <div className="p-3 bg-white rounded-xl border border-[#E2E8F0]">
+                <QRCodeSVG
+                  value={getBusinessUrl(qrTarget.id)}
+                  size={220}
+                  level="M"
+                  includeMargin={false}
+                />
+              </div>
+              <p className="text-xs text-[#64748B] text-center break-all px-2">{getBusinessUrl(qrTarget.id)}</p>
+              <div className="hidden">
+                <QRCodeCanvas
+                  id="admin-qr-download-canvas"
+                  value={getBusinessUrl(qrTarget.id)}
+                  size={512}
+                  level="M"
+                  includeMargin={true}
+                />
+              </div>
+              <div className="flex gap-2 w-full">
+                <Button
+                  variant="outline"
+                  className="flex-1 border-0 bg-[#F1F5F9] dark:bg-[#1E293B] gap-1.5"
+                  onClick={() => copyUrl(qrTarget.id)}
+                  data-testid="button-admin-modal-copy-url"
+                >
+                  <Copy className="w-4 h-4" />
+                  URL 복사
+                </Button>
+                <Button
+                  className="flex-1 bg-[#1E3A5F] hover:bg-[#2C4A6E] text-white border-0 gap-1.5"
+                  onClick={downloadQR}
+                  data-testid="button-admin-download-qr"
+                >
+                  <Download className="w-4 h-4" />
+                  이미지 저장
+                </Button>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </AdminLayout>
