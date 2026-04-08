@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
   Store, Search, ArrowUpDown, Plus, Pencil, CheckCircle, XCircle, Clock, AlertCircle,
@@ -236,6 +236,28 @@ export default function BusinessApprovals() {
 
   const [gridPage, setGridPage] = useState(1);
 
+  // 브라우저 뒤로가기 → 에디터 닫기 (업소관리 화면으로 복귀)
+  const editorHistoryPushed = useRef(false);
+  useEffect(() => {
+    if (editMode && !editorHistoryPushed.current) {
+      window.history.pushState(null, '');
+      editorHistoryPushed.current = true;
+    }
+  }, [editMode]);
+  useEffect(() => {
+    const onPopState = () => {
+      if (editorHistoryPushed.current) {
+        editorHistoryPushed.current = false;
+        setEditMode(false);
+        setEditingBusiness(null);
+        setIsCreatingNew(false);
+        setFormData(initialFormData);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
   // 소유자 연결 다이얼로그 state
   const [assignOwnerOpen, setAssignOwnerOpen] = useState(false);
   const [assigningBusiness, setAssigningBusiness] = useState<BusinessRegistration | null>(null);
@@ -391,6 +413,10 @@ export default function BusinessApprovals() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
       toast({ title: "수정 완료", description: "업소 정보가 수정되었습니다.", duration: 3000 });
+      if (editorHistoryPushed.current) {
+        editorHistoryPushed.current = false;
+        window.history.back();
+      }
       setEditMode(false);
       setEditingBusiness(null);
     },
@@ -406,6 +432,10 @@ export default function BusinessApprovals() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
       toast({ title: "등록 완료", description: "새 업소가 등록되었습니다.", duration: 3000 });
+      if (editorHistoryPushed.current) {
+        editorHistoryPushed.current = false;
+        window.history.back();
+      }
       setEditMode(false);
       setIsCreatingNew(false);
       setFormData(initialFormData);
@@ -567,6 +597,10 @@ export default function BusinessApprovals() {
   };
 
   const handleEditorCancel = () => {
+    if (editorHistoryPushed.current) {
+      editorHistoryPushed.current = false;
+      window.history.back();
+    }
     setEditMode(false);
     setEditingBusiness(null);
     setIsCreatingNew(false);
