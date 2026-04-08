@@ -38,11 +38,9 @@ import type { BusinessInquiry } from "@shared/schema";
 import LoginRequired from "./login-required";
 
 const BUSINESS_TITLE_OPTIONS = [
-  { value: "업체등록 신청", label: "업체등록 신청" },
+  { value: "입점문의", label: "입점문의" },
   { value: "광고문의", label: "광고문의" },
-  { value: "제휴문의", label: "제휴문의" },
-  { value: "기타문의", label: "기타문의" },
-  { value: "샵 관리 프로그램(앱) 제작문의", label: "샵 관리 프로그램(앱) 제작문의" },
+  { value: "협업제안", label: "협업제안" },
 ];
 
 const EMERGENCY_NOTICE_TITLE_OPTIONS = [
@@ -52,7 +50,7 @@ const EMERGENCY_NOTICE_TITLE_OPTIONS = [
 
 
 const INQUIRY_CATEGORIES = [
-  { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "입점문의, 광고, 협업, 샵관리 프로그램제작문의" },
+  { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "입점문의, 광고문의, 협업제안" },
   { id: "suggestion", title: "제안", icon: Lightbulb, description: "서비스 개선 아이디어 및 제안" },
   { id: "report", title: "제보", icon: AlertCircle, description: "정보 오류 신고 및 새로운 정보 제보" },
   { id: "emergency_notice", title: "긴급공지 요청", icon: AlertCircle, description: "아이/노인 실종, 여권분실 등 긴급 전체공지 요청" },
