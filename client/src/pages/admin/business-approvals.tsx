@@ -763,7 +763,7 @@ export default function BusinessApprovals() {
 
           {/* URL 행 */}
           <div className="flex items-center gap-1 mt-1.5 pt-1.5 border-t border-[#E2E8F0] dark:border-[#334155]">
-            <span className="text-[10px] text-[#94A3B8] truncate flex-1">/places/business-{business.id}</span>
+            <span className="text-[10px] text-[#94A3B8] truncate flex-1">{getBusinessUrl(business.id)}</span>
             <button
               className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
               onClick={() => copyUrl(business.id)}
@@ -1443,7 +1443,7 @@ export default function BusinessApprovals() {
               <div className="p-3 bg-white rounded-xl border border-[#E2E8F0]">
                 <QRCodeSVG
                   value={getBusinessUrl(qrTarget.id)}
-                  size={220}
+                  size={256}
                   level="M"
                   includeMargin={false}
                 />

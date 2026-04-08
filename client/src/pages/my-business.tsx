@@ -579,7 +579,7 @@ export default function MyBusiness() {
               <div className="p-3 bg-white rounded-xl border border-[#E2E8F0]">
                 <QRCodeSVG
                   value={getBusinessUrl(qrTarget.id)}
-                  size={220}
+                  size={256}
                   level="M"
                   includeMargin={false}
                 />
