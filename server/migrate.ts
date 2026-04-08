@@ -226,7 +226,7 @@ async function migratePrimeExchangeBusiness(pool: pg.Pool) {
         is_featured, "order", business_origin, gps_location, is_premium, is_paid,
         view_count, created_at, updated_at
       ) VALUES (
-        'kim-my-kim-exchange',
+        'vn-prime-exchange',
         'b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac',
         'Prime 환전소(안트엉)',
         'exchange',

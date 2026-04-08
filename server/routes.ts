@@ -757,13 +757,28 @@ async function cleanupOldTimestampSeedIds() {
     if (rows.length > 0) {
       console.log(`[migrate] 구버전 timestamp seed ID ${rows.length}개 삭제:`, rows.map((r: any) => r.id));
     }
-    // 2. 중복 환전소 구버전 ID 삭제 (메인화면 미연결 레코드)
+    // 2. 중복/구버전 환전소 ID 정리 (메인화면 미연결 또는 ID 변경된 레코드)
+    // 2a. kim-my-kim-exchange → vn-prime-exchange 이름 변경 (프로덕션 대응)
+    const existingPrime = await db.select({ id: businessRegistrations.id })
+      .from(businessRegistrations).where(eq(businessRegistrations.id, 'vn-prime-exchange')).limit(1);
+    if (existingPrime.length === 0) {
+      const oldPrime = await db.select().from(businessRegistrations)
+        .where(eq(businessRegistrations.id, 'kim-my-kim-exchange')).limit(1);
+      if (oldPrime.length > 0) {
+        const rec = oldPrime[0];
+        await db.insert(businessRegistrations).values({
+          ...rec, id: 'vn-prime-exchange', bizNumber: null, updatedAt: new Date(),
+        }).onConflictDoNothing();
+        console.log('[migrate] kim-my-kim-exchange → vn-prime-exchange 이름 변경 완료');
+      }
+    }
+    // 2b. 구버전 환전소 ID 삭제
     const deletedExchange = await db.execute(
-      sqlDrizzle`DELETE FROM business_registrations WHERE id IN ('kim-gia-exchange', 'kim-yen-exchange') RETURNING id, name`
+      sqlDrizzle`DELETE FROM business_registrations WHERE id IN ('kim-gia-exchange', 'kim-yen-exchange', 'kim-my-kim-exchange') RETURNING id, name`
     );
     const exchangeRows = (deletedExchange as any).rows ?? [];
     if (exchangeRows.length > 0) {
-      console.log(`[migrate] 중복 환전소 ${exchangeRows.length}개 삭제:`, exchangeRows.map((r: any) => `${r.id}(${r.name})`));
+      console.log(`[migrate] 구버전 환전소 ${exchangeRows.length}개 삭제:`, exchangeRows.map((r: any) => `${r.id}(${r.name})`));
     }
   } catch (e) {
     console.error('[migrate] 구버전 ID 정리 실패:', e);

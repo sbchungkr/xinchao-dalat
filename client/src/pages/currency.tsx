@@ -35,7 +35,7 @@ interface ExchangeHistoryData {
 const EXCHANGE_BUSINESS_IDS: Record<string, string> = {
   "1": "vn-kim-gia-exchange",
   "2": "vn-kim-yen-exchange",
-  "4": "kim-my-kim-exchange",
+  "4": "vn-prime-exchange",
 };
 
 // Shop-specific passwords
