@@ -542,8 +542,8 @@ export default function Currency() {
                     </div>
                     {(rate as any).transferRate && (
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">계좌이체 환전</span>
-                        <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= 원화 × {(rate as any).transferRate.replace(/원화\s*[\*×]\s*/g, "").trim()} 동</span>
+                        <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">계좌이체</span>
+                        <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{"= 원화 × "}{(rate as any).transferRate.replace(/원화\s*[\*×]\s*/g, "").replace(/\s*동\s*$/, "").trim()}{" 동"}</span>
                       </div>
                     )}
                   </div>
