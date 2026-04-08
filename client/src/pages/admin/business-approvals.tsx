@@ -234,6 +234,8 @@ export default function BusinessApprovals() {
   const [newSubcategoryId, setNewSubcategoryId] = useState("");
   const [newSubcategoryName, setNewSubcategoryName] = useState("");
 
+  const [gridPage, setGridPage] = useState(1);
+
   // 소유자 연결 다이얼로그 state
   const [assignOwnerOpen, setAssignOwnerOpen] = useState(false);
   const [assigningBusiness, setAssigningBusiness] = useState<BusinessRegistration | null>(null);
@@ -262,8 +264,10 @@ export default function BusinessApprovals() {
   };
 
   // Fetch all businesses from database only
-  const { data, isLoading, refetch } = useQuery<{ registrations: BusinessRegistration[]; total: number }>({
+  const { data, isLoading, isError, refetch } = useQuery<{ registrations: BusinessRegistration[]; total: number }>({
     queryKey: ["/api/admin/business-registrations"],
+    staleTime: 0,
+    retry: 1,
   });
 
 
@@ -805,7 +809,7 @@ export default function BusinessApprovals() {
       <Button
         size="sm"
         variant="ghost"
-        onClick={() => setSelectedCategory(null)}
+        onClick={() => { setSelectedCategory(null); setGridPage(1); }}
         className="h-6 text-xs border-0 px-1.5"
         style={{ 
           backgroundColor: selectedCategory === null ? "#1E3A5F" : "transparent",
@@ -823,7 +827,7 @@ export default function BusinessApprovals() {
             key={cat.id}
             size="sm"
             variant="ghost"
-            onClick={() => setSelectedCategory(cat.id)}
+            onClick={() => { setSelectedCategory(cat.id); setGridPage(1); }}
             className="h-6 text-xs px-1.5 border-0 whitespace-nowrap"
             style={{ 
               backgroundColor: selectedCategory === cat.id ? "#1E3A5F" : "transparent",
@@ -842,8 +846,12 @@ export default function BusinessApprovals() {
 
 
   // Business Grid
-  const BusinessGrid = ({ businesses }: { businesses: BusinessRegistration[] }) => {
+  const ITEMS_PER_PAGE = 30;
+
+  const BusinessGrid = ({ businesses, page, onPageChange }: { businesses: BusinessRegistration[]; page: number; onPageChange: (p: number) => void }) => {
     const filtered = filterBusinesses(businesses);
+    const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
+    const paged = filtered.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
     
     if (filtered.length === 0) {
       return (
@@ -855,10 +863,35 @@ export default function BusinessApprovals() {
     }
     
     return (
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        {filtered.map(business => (
-          <BusinessCard key={business.id} business={business} />
-        ))}
+      <div className="space-y-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          {paged.map(business => (
+            <BusinessCard key={business.id} business={business} />
+          ))}
+        </div>
+        {totalPages > 1 && (
+          <div className="flex items-center justify-center gap-2 py-2">
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={page <= 1}
+              onClick={() => onPageChange(page - 1)}
+              className="h-7 px-3 text-xs"
+            >
+              이전
+            </Button>
+            <span className="text-xs text-[#64748B]">{page} / {totalPages} 페이지 (총 {filtered.length}개)</span>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={page >= totalPages}
+              onClick={() => onPageChange(page + 1)}
+              className="h-7 px-3 text-xs"
+            >
+              다음
+            </Button>
+          </div>
+        )}
       </div>
     );
   };
@@ -872,7 +905,7 @@ export default function BusinessApprovals() {
         {/* Origin tabs with flags */}
         <div className="flex bg-[#E8E8E8] dark:bg-[#1E293B] rounded-xl p-1">
           <button
-            onClick={() => setBusinessOriginFilter("korean")}
+            onClick={() => { setBusinessOriginFilter("korean"); setGridPage(1); }}
             className="flex-1 py-2.5 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
             style={{ 
               backgroundColor: businessOriginFilter === "korean" ? "#1E3A5F" : "transparent",
@@ -884,7 +917,7 @@ export default function BusinessApprovals() {
             한인업소
           </button>
           <button
-            onClick={() => setBusinessOriginFilter("vietnamese")}
+            onClick={() => { setBusinessOriginFilter("vietnamese"); setGridPage(1); }}
             className="flex-1 py-2.5 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
             style={{ 
               backgroundColor: businessOriginFilter === "vietnamese" ? "#1E3A5F" : "transparent",
@@ -902,7 +935,7 @@ export default function BusinessApprovals() {
           <Button
             size="sm"
             variant="ghost"
-            onClick={() => setBusinessTab("all")}
+            onClick={() => { setBusinessTab("all"); setGridPage(1); }}
             className="h-6 text-xs border-0 px-2"
             style={{ 
               backgroundColor: businessTab === "all" ? "#1E3A5F" : "transparent",
@@ -915,7 +948,7 @@ export default function BusinessApprovals() {
           <Button
             size="sm"
             variant="ghost"
-            onClick={() => setBusinessTab("featured")}
+            onClick={() => { setBusinessTab("featured"); setGridPage(1); }}
             className="h-6 text-xs border-0 px-2"
             style={{ 
               backgroundColor: businessTab === "featured" ? "#1E3A5F" : "transparent",
@@ -928,7 +961,7 @@ export default function BusinessApprovals() {
           <Button
             size="sm"
             variant="ghost"
-            onClick={() => setBusinessTab("premium")}
+            onClick={() => { setBusinessTab("premium"); setGridPage(1); }}
             className="h-6 text-xs border-0 px-2"
             style={{ 
               backgroundColor: businessTab === "premium" ? "#1E3A5F" : "transparent",
@@ -941,7 +974,7 @@ export default function BusinessApprovals() {
           <Button
             size="sm"
             variant="ghost"
-            onClick={() => setBusinessTab("free")}
+            onClick={() => { setBusinessTab("free"); setGridPage(1); }}
             className="h-6 text-xs border-0 px-2"
             style={{ 
               backgroundColor: businessTab === "free" ? "#1E3A5F" : "transparent",
@@ -954,7 +987,7 @@ export default function BusinessApprovals() {
           <Button
             size="sm"
             variant="ghost"
-            onClick={() => setBusinessTab("paid")}
+            onClick={() => { setBusinessTab("paid"); setGridPage(1); }}
             className="h-6 text-xs border-0 px-2"
             style={{ 
               backgroundColor: businessTab === "paid" ? "#1E3A5F" : "transparent",
@@ -1001,12 +1034,12 @@ export default function BusinessApprovals() {
                 <Input
                   placeholder="업소 이름 검색..."
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => { setSearchQuery(e.target.value); setGridPage(1); }}
                   className="pl-10"
                   data-testid="input-search"
                 />
               </div>
-              <Select value={sortBy} onValueChange={setSortBy}>
+              <Select value={sortBy} onValueChange={(v) => { setSortBy(v); setGridPage(1); }}>
                 <SelectTrigger className="w-28 shrink-0" data-testid="select-sort">
                   <ArrowUpDown className="w-4 h-4 mr-1" />
                   <SelectValue placeholder="정렬" />
@@ -1022,20 +1055,30 @@ export default function BusinessApprovals() {
                 
             {isLoading ? (
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                {[1, 2, 3, 4, 5, 6].map(i => (
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(i => (
                   <Card key={i} className="aspect-[4/3] animate-pulse bg-gray-200 dark:bg-gray-700" />
                 ))}
               </div>
+            ) : isError ? (
+              <Card className="p-8 text-center bg-white dark:bg-[#1E293B]">
+                <AlertCircle className="w-12 h-12 mx-auto mb-4 text-red-500" />
+                <p className="text-[#64748B] mb-3">업소 데이터를 불러오지 못했습니다.</p>
+                <Button size="sm" onClick={() => refetch()} className="text-xs">다시 시도</Button>
+              </Card>
             ) : (
-              <BusinessGrid businesses={
-                businessTab === "all" ? approvedBusinesses :
-                businessTab === "featured" ? featuredBusinesses :
-                businessTab === "premium" ? premiumBusinesses :
-                businessTab === "free" ? freeBusinesses :
-                businessTab === "paid" ? paidBusinesses :
-                businessTab === "exchange" ? exchangeBusinesses :
-                approvedBusinesses
-              } />
+              <BusinessGrid
+                businesses={
+                  businessTab === "all" ? approvedBusinesses :
+                  businessTab === "featured" ? featuredBusinesses :
+                  businessTab === "premium" ? premiumBusinesses :
+                  businessTab === "free" ? freeBusinesses :
+                  businessTab === "paid" ? paidBusinesses :
+                  businessTab === "exchange" ? exchangeBusinesses :
+                  approvedBusinesses
+                }
+                page={gridPage}
+                onPageChange={setGridPage}
+              />
             )}
         </div>
       </div>
