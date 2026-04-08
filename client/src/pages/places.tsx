@@ -367,6 +367,7 @@ function SearchModal({
           alerts: alertsArr.length > 0 ? alertsArr : undefined,
           latitude: b.latitude,
           longitude: b.longitude,
+          shortId: (b as any).shortId ?? undefined,
           businessOrigin: b.businessOrigin,
           businessHours: b.businessHours ? (typeof b.businessHours === 'string' ? JSON.parse(b.businessHours) : b.businessHours) : undefined,
         };
@@ -1353,6 +1354,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
 
 interface Place {
   id: string;
+  shortId?: number; // 숫자 단축 ID (한국: 1001~, 베트남: 2001~)
   name: string;
   category: string;
   subcategory: string;
@@ -1646,6 +1648,7 @@ export default function Places() {
           alerts: alertsArr.length > 0 ? alertsArr : undefined,
           latitude: b.latitude,
           longitude: b.longitude,
+          shortId: (b as any).shortId ?? undefined,
           order: (b as any).order ?? 0,
           businessOrigin: b.businessOrigin,
           businessHours: b.businessHours ? (typeof b.businessHours === 'string' ? JSON.parse(b.businessHours) : b.businessHours) : undefined,
@@ -1911,6 +1914,7 @@ export default function Places() {
       
       return {
         id: b.id,
+        shortId: b.shortId ?? undefined,
         name: b.name || "",
         category: categoryId,
         subcategory: b.subcategoryId || "",
@@ -1934,6 +1938,7 @@ export default function Places() {
         latitude: b.latitude || undefined,
         longitude: b.longitude || undefined,
         userId: b.userId || undefined,
+        businessOrigin: b.businessOrigin,
         businessHours: b.businessHours ? (typeof b.businessHours === "string" ? JSON.parse(b.businessHours) : b.businessHours) : undefined,
       };
     });
@@ -2084,15 +2089,20 @@ export default function Places() {
     fetchAndSetBusiness(targetId);
   }, [initialUrlPlaceId]);
 
-  // Handle browser back button for place detail view
+  // Handle browser back button + URL sync for place detail view
   useEffect(() => {
     if (selectedPlace) {
+      const shortId = selectedPlace.shortId;
+      const urlPath = shortId ? `/places/${shortId}` : undefined;
       window.history.pushState({ 
         placeDetailOpen: true, 
         placeId: selectedPlace.id,
         fromMyList: cameFromMyList,
         fromSearchModal: cameFromSearchModal
-      }, '');
+      }, '', urlPath);
+    } else if (window.location.pathname !== '/places') {
+      // selectedPlace가 null로 바뀌면 /places로 URL 복구
+      window.history.replaceState({}, '', '/places');
     }
   }, [selectedPlace?.id]);
 

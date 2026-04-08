@@ -733,6 +733,21 @@ export class DatabaseStorage implements IStorage {
     return registration;
   }
 
+  async getBusinessByShortId(shortId: number): Promise<BusinessRegistration | undefined> {
+    const [registration] = await db.select().from(businessRegistrations)
+      .where(eq(businessRegistrations.shortId, shortId));
+    return registration;
+  }
+
+  // short_id 자동 부여 (한국: 1001~, 베트남: 2001~, 기타: 3001~)
+  private async assignShortId(businessOrigin: string): Promise<number> {
+    const prefix = businessOrigin === 'korean' ? 1000 : businessOrigin === 'vietnamese' ? 2000 : 3000;
+    const maxRow = await db.select({ maxId: sql<number>`COALESCE(MAX(short_id), ${prefix})` })
+      .from(businessRegistrations)
+      .where(sql`short_id >= ${prefix} AND short_id < ${prefix + 1000}`);
+    return (maxRow[0]?.maxId ?? prefix) + 1;
+  }
+
   async getBusinessRegistrationsByUserId(userId: string): Promise<BusinessRegistration[]> {
     return await db.select().from(businessRegistrations)
       .where(eq(businessRegistrations.userId, userId))
@@ -787,7 +802,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createBusinessRegistration(data: InsertBusinessRegistration): Promise<BusinessRegistration> {
-    const [created] = await db.insert(businessRegistrations).values(data).returning();
+    // short_id 없으면 자동 부여
+    const shortId = (data as any).shortId ?? await this.assignShortId(data.businessOrigin || 'vietnamese');
+    const [created] = await db.insert(businessRegistrations).values({ ...data, shortId } as any).returning();
     return created;
   }
 
@@ -807,12 +824,16 @@ export class DatabaseStorage implements IStorage {
       throw new Error(`Cannot approve: current status is '${existing.status}', only 'pending' can be approved`);
     }
     
+    // short_id 없으면 자동 부여
+    const shortId = existing.shortId ?? await this.assignShortId(existing.businessOrigin || 'vietnamese');
+    
     const [updated] = await db.update(businessRegistrations)
       .set({ 
         status: "approved", 
         approvedAt: new Date(), 
         approvedBy: adminId,
-        updatedAt: new Date() 
+        updatedAt: new Date(),
+        shortId,
       })
       .where(eq(businessRegistrations.id, id))
       .returning();

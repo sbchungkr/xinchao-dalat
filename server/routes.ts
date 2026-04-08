@@ -780,6 +780,33 @@ async function cleanupOldTimestampSeedIds() {
     if (exchangeRows.length > 0) {
       console.log(`[migrate] 구버전 환전소 ${exchangeRows.length}개 삭제:`, exchangeRows.map((r: any) => `${r.id}(${r.name})`));
     }
+    
+    // 3. short_id 일괄 부여 (프로덕션 DB에 short_id 컬럼이 없거나 NULL인 경우 대응)
+    try {
+      // 컬럼 없으면 추가
+      await db.execute(sqlDrizzle`ALTER TABLE business_registrations ADD COLUMN IF NOT EXISTS short_id INTEGER UNIQUE`);
+      // 한국 업소 1001~
+      await db.execute(sqlDrizzle`
+        UPDATE business_registrations br SET short_id = t.new_id
+        FROM (SELECT id, 1000 + ROW_NUMBER() OVER (ORDER BY created_at ASC, id ASC) AS new_id
+              FROM business_registrations WHERE business_origin = 'korean' AND short_id IS NULL) t
+        WHERE br.id = t.id`);
+      // 베트남 업소 2001~
+      await db.execute(sqlDrizzle`
+        UPDATE business_registrations br SET short_id = t.new_id
+        FROM (SELECT id, 2000 + ROW_NUMBER() OVER (ORDER BY created_at ASC, id ASC) AS new_id
+              FROM business_registrations WHERE business_origin = 'vietnamese' AND short_id IS NULL) t
+        WHERE br.id = t.id`);
+      // 기타 3001~
+      await db.execute(sqlDrizzle`
+        UPDATE business_registrations br SET short_id = t.new_id
+        FROM (SELECT id, 3000 + ROW_NUMBER() OVER (ORDER BY created_at ASC, id ASC) AS new_id
+              FROM business_registrations WHERE business_origin NOT IN ('korean', 'vietnamese') AND short_id IS NULL) t
+        WHERE br.id = t.id`);
+      console.log('[migrate] short_id 자동 부여 완료');
+    } catch (shortIdErr) {
+      console.warn('[migrate] short_id 부여 중 일부 오류 (이미 존재할 수 있음):', shortIdErr);
+    }
   } catch (e) {
     console.error('[migrate] 구버전 ID 정리 실패:', e);
   }
@@ -5732,6 +5759,23 @@ ${relationContext}
   });
 
   // Get single approved business (public)
+  // short_id로 업소 조회 (must be before /api/businesses/:id)
+  app.get("/api/businesses/short/:shortId", async (req, res) => {
+    try {
+      const shortId = parseInt(req.params.shortId, 10);
+      if (isNaN(shortId)) return res.status(400).json({ error: "Invalid short ID" });
+      const registration = await storage.getBusinessByShortId(shortId);
+      if (!registration || registration.status !== "approved" || !registration.isActive) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      await storage.incrementBusinessViewCount(registration.id);
+      res.json(registration);
+    } catch (error) {
+      console.error("Failed to fetch business by shortId:", error);
+      res.status(500).json({ error: "Failed to fetch business" });
+    }
+  });
+
   app.get("/api/businesses/:id", async (req, res) => {
     try {
       const registration = await storage.getBusinessRegistration(req.params.id);

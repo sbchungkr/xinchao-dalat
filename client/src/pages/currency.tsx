@@ -102,6 +102,7 @@ export default function Currency() {
         address: db.address || loc.address,
         mapUrl: db.mapUrl || loc.mapUrl,
         image: db.mainImage || loc.image,
+        shortId: db.shortId ?? null,
       };
     });
   }, [exchangeBusinessMap]);
@@ -707,7 +708,9 @@ export default function Currency() {
                   className="bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all hover:scale-[0.98] hover:opacity-90"
                   onClick={() => {
                     if (hasBusinessPage) {
-                      navigate(`/places/business-${EXCHANGE_BUSINESS_IDS[location.id]}?from=currency`);
+                      const bizId = EXCHANGE_BUSINESS_IDS[location.id];
+                      const shortId = (location as any).shortId;
+                      navigate(shortId ? `/places/${shortId}?from=currency` : `/places/business-${bizId}?from=currency`);
                     } else {
                       openMap(location.mapUrl);
                     }

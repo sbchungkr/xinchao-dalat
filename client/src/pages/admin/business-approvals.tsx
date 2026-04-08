@@ -267,12 +267,13 @@ export default function BusinessApprovals() {
   const [isSearchingOwner, setIsSearchingOwner] = useState(false);
 
   // QR 코드 모달
-  const [qrTarget, setQrTarget] = useState<{ id: string; name: string } | null>(null);
+  const [qrTarget, setQrTarget] = useState<{ id: string; name: string; shortId?: number } | null>(null);
 
-  const getBusinessUrl = (id: string) => `${window.location.origin}/places/business-${id}`;
+  const getBusinessUrl = (id: string, shortId?: number) =>
+    shortId ? `${window.location.origin}/places/${shortId}` : `${window.location.origin}/places/business-${id}`;
 
-  const copyUrl = (id: string) => {
-    navigator.clipboard.writeText(getBusinessUrl(id));
+  const copyUrl = (id: string, shortId?: number) => {
+    navigator.clipboard.writeText(getBusinessUrl(id, shortId));
     toast({ title: "URL이 복사되었습니다", duration: 2000 });
   };
 
@@ -765,16 +766,16 @@ export default function BusinessApprovals() {
 
           {/* URL 행 - 업소이름 바로 아래 */}
           <div className="flex items-center gap-1 mt-0.5">
-            <span className="text-[10px] text-[#94A3B8] truncate flex-1">{getBusinessUrl(business.id)}</span>
+            <span className="text-[10px] text-[#94A3B8] truncate flex-1">{getBusinessUrl(business.id, (business as any).shortId)}</span>
             <button
               className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
-              onClick={() => copyUrl(business.id)}
+              onClick={() => copyUrl(business.id, (business as any).shortId)}
               title="URL 복사"
               data-testid={`button-copy-url-${business.id}`}
             >
               <Copy className="w-3 h-3" />
             </button>
-            <a href={getBusinessUrl(business.id)} target="_blank" rel="noopener noreferrer">
+            <a href={getBusinessUrl(business.id, (business as any).shortId)} target="_blank" rel="noopener noreferrer">
               <button
                 className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
                 title="새 탭에서 열기"
@@ -785,7 +786,7 @@ export default function BusinessApprovals() {
             </a>
             <button
               className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
-              onClick={() => setQrTarget({ id: business.id, name: business.name })}
+              onClick={() => setQrTarget({ id: business.id, name: business.name, shortId: (business as any).shortId })}
               title="QR코드"
               data-testid={`button-qr-${business.id}`}
             >
@@ -1402,6 +1403,7 @@ export default function BusinessApprovals() {
             isSaving={createBusinessMutation.isPending || updateBusinessMutation.isPending}
             categories={categories}
             businessId={!isCreatingNew && editingBusiness ? editingBusiness.id : undefined}
+            businessShortId={!isCreatingNew && editingBusiness ? (editingBusiness as any).shortId : undefined}
           />
         </div>
       )}
@@ -1521,17 +1523,17 @@ export default function BusinessApprovals() {
               <p className="text-sm font-semibold text-[#0F172A] dark:text-white text-center">{qrTarget.name}</p>
               <div className="p-3 bg-white rounded-xl border border-[#E2E8F0]">
                 <QRCodeSVG
-                  value={getBusinessUrl(qrTarget.id)}
+                  value={getBusinessUrl(qrTarget.id, qrTarget.shortId)}
                   size={256}
                   level="M"
                   includeMargin={false}
                 />
               </div>
-              <p className="text-xs text-[#64748B] text-center break-all px-2">{getBusinessUrl(qrTarget.id)}</p>
+              <p className="text-xs text-[#64748B] text-center break-all px-2">{getBusinessUrl(qrTarget.id, qrTarget.shortId)}</p>
               <div className="hidden">
                 <QRCodeCanvas
                   id="admin-qr-download-canvas"
-                  value={getBusinessUrl(qrTarget.id)}
+                  value={getBusinessUrl(qrTarget.id, qrTarget.shortId)}
                   size={512}
                   level="M"
                   includeMargin={true}
@@ -1541,7 +1543,7 @@ export default function BusinessApprovals() {
                 <Button
                   variant="outline"
                   className="flex-1 border-0 bg-[#F1F5F9] dark:bg-[#1E293B] gap-1.5"
-                  onClick={() => copyUrl(qrTarget.id)}
+                  onClick={() => copyUrl(qrTarget.id, qrTarget.shortId)}
                   data-testid="button-admin-modal-copy-url"
                 >
                   <Copy className="w-4 h-4" />

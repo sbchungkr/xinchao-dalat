@@ -180,13 +180,13 @@ export default function MyBusiness() {
   const [formData, setFormData] = useState<BusinessFormData>(initialFormData);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<BusinessRegistration | null>(null);
-  const [qrTarget, setQrTarget] = useState<{ id: string; name: string } | null>(null);
+  const [qrTarget, setQrTarget] = useState<{ id: string; name: string; shortId?: number } | null>(null);
 
-  const getBusinessUrl = (id: string) =>
-    `${window.location.origin}/places/business-${id}`;
+  const getBusinessUrl = (id: string, shortId?: number) =>
+    shortId ? `${window.location.origin}/places/${shortId}` : `${window.location.origin}/places/business-${id}`;
 
-  const copyUrl = (id: string) => {
-    navigator.clipboard.writeText(getBusinessUrl(id));
+  const copyUrl = (id: string, shortId?: number) => {
+    navigator.clipboard.writeText(getBusinessUrl(id, shortId));
     toast({ title: "URL이 복사되었습니다", duration: 2000 });
   };
 
@@ -359,6 +359,8 @@ export default function MyBusiness() {
         onCancel={resetForm}
         isEditing={isEditing}
         isSaving={createMutation.isPending || updateMutation.isPending}
+        businessId={isEditing && editingId ? editingId : undefined}
+        businessShortId={isEditing && editingId ? (businesses?.find(b => b.id === editingId) as any)?.shortId : undefined}
       />
     );
   }
@@ -436,17 +438,17 @@ export default function MyBusiness() {
                     {business.status === "approved" ? (
                       <div className="flex items-center gap-1 mb-1">
                         <span className="text-xs text-[#94A3B8] truncate flex-1 bg-[#F1F5F9] dark:bg-[#0F172A] px-1.5 py-0.5 rounded">
-                          {getBusinessUrl(business.id)}
+                          {getBusinessUrl(business.id, (business as any).shortId)}
                         </span>
-                        <Button size="sm" variant="ghost" className="h-6 w-6 p-0 border-0 shrink-0" onClick={() => copyUrl(business.id)} title="URL 복사" data-testid={`button-copy-url-${business.id}`}>
+                        <Button size="sm" variant="ghost" className="h-6 w-6 p-0 border-0 shrink-0" onClick={() => copyUrl(business.id, (business as any).shortId)} title="URL 복사" data-testid={`button-copy-url-${business.id}`}>
                           <Copy className="w-3 h-3" />
                         </Button>
-                        <a href={getBusinessUrl(business.id)} target="_blank" rel="noopener noreferrer">
+                        <a href={getBusinessUrl(business.id, (business as any).shortId)} target="_blank" rel="noopener noreferrer">
                           <Button size="sm" variant="ghost" className="h-6 w-6 p-0 border-0 shrink-0" title="새 탭에서 열기" data-testid={`button-open-url-${business.id}`}>
                             <ExternalLink className="w-3 h-3" />
                           </Button>
                         </a>
-                        <Button size="sm" variant="ghost" className="h-6 w-6 p-0 border-0 shrink-0" onClick={() => setQrTarget({ id: business.id, name: business.name })} title="QR코드 보기" data-testid={`button-qr-${business.id}`}>
+                        <Button size="sm" variant="ghost" className="h-6 w-6 p-0 border-0 shrink-0" onClick={() => setQrTarget({ id: business.id, name: business.name, shortId: (business as any).shortId })} title="QR코드 보기" data-testid={`button-qr-${business.id}`}>
                           <QrCode className="w-3 h-3" />
                         </Button>
                       </div>
@@ -573,17 +575,17 @@ export default function MyBusiness() {
               <p className="text-sm font-semibold text-[#0F172A] dark:text-white text-center">{qrTarget.name}</p>
               <div className="p-3 bg-white rounded-xl border border-[#E2E8F0]">
                 <QRCodeSVG
-                  value={getBusinessUrl(qrTarget.id)}
+                  value={getBusinessUrl(qrTarget.id, qrTarget.shortId)}
                   size={256}
                   level="M"
                   includeMargin={false}
                 />
               </div>
-              <p className="text-xs text-[#64748B] text-center break-all px-2">{getBusinessUrl(qrTarget.id)}</p>
+              <p className="text-xs text-[#64748B] text-center break-all px-2">{getBusinessUrl(qrTarget.id, qrTarget.shortId)}</p>
               <div className="hidden">
                 <QRCodeCanvas
                   id="qr-download-canvas"
-                  value={getBusinessUrl(qrTarget.id)}
+                  value={getBusinessUrl(qrTarget.id, qrTarget.shortId)}
                   size={512}
                   level="M"
                   includeMargin={true}
@@ -593,7 +595,7 @@ export default function MyBusiness() {
                 <Button
                   variant="outline"
                   className="flex-1 border-0 bg-[#F1F5F9] dark:bg-[#1E293B] gap-1.5"
-                  onClick={() => copyUrl(qrTarget.id)}
+                  onClick={() => copyUrl(qrTarget.id, qrTarget.shortId)}
                   data-testid="button-modal-copy-url"
                 >
                   <Copy className="w-4 h-4" />

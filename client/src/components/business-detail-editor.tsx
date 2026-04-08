@@ -87,6 +87,7 @@ interface BusinessDetailEditorProps {
   isSaving: boolean;
   categories?: Category[];
   businessId?: string;
+  businessShortId?: number; // 숫자 단축 ID
 }
 
 const CATEGORY_TRANSLATIONS: Record<string, string> = {
@@ -229,7 +230,8 @@ export function BusinessDetailEditor({
   isEditing: isEditMode,
   isSaving,
   categories: propCategories,
-  businessId
+  businessId,
+  businessShortId
 }: BusinessDetailEditorProps) {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
@@ -548,12 +550,13 @@ export function BusinessDetailEditor({
               <p className="text-[10px] font-semibold text-[#64748B] dark:text-[#94A3B8] mb-1.5 uppercase tracking-wide">업소 URL</p>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-[#0F172A] dark:text-white truncate flex-1 font-mono">
-                  {`${window.location.origin}/places/business-${businessId}`}
+                  {businessShortId ? `${window.location.origin}/places/${businessShortId}` : `${window.location.origin}/places/business-${businessId}`}
                 </span>
                 <button
                   className="shrink-0 p-1 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
                   onClick={() => {
-                    navigator.clipboard.writeText(`${window.location.origin}/places/business-${businessId}`);
+                    const url = businessShortId ? `${window.location.origin}/places/${businessShortId}` : `${window.location.origin}/places/business-${businessId}`;
+                    navigator.clipboard.writeText(url);
                     toast({ title: "URL이 복사되었습니다", duration: 2000 });
                   }}
                   title="URL 복사"
@@ -561,7 +564,7 @@ export function BusinessDetailEditor({
                 >
                   <Copy className="w-3.5 h-3.5" />
                 </button>
-                <a href={`${window.location.origin}/places/business-${businessId}`} target="_blank" rel="noopener noreferrer">
+                <a href={businessShortId ? `${window.location.origin}/places/${businessShortId}` : `${window.location.origin}/places/business-${businessId}`} target="_blank" rel="noopener noreferrer">
                   <button
                     className="shrink-0 p-1 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
                     title="새 탭에서 열기"

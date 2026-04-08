@@ -119,6 +119,7 @@ export interface IStorage {
   // Business Registration methods
   getBusinessRegistrations(options: { status?: string; categoryId?: string; page?: number; limit?: number }): Promise<{ registrations: BusinessRegistration[]; total: number }>;
   getBusinessRegistration(id: string): Promise<BusinessRegistration | undefined>;
+  getBusinessByShortId(shortId: number): Promise<BusinessRegistration | undefined>;
   getBusinessRegistrationsByUserId(userId: string): Promise<BusinessRegistration[]>;
   getApprovedBusinesses(options: { categoryId?: string; subcategoryId?: string; isFeatured?: boolean; page?: number; limit?: number }): Promise<{ businesses: BusinessRegistration[]; total: number }>;
   createBusinessRegistration(data: InsertBusinessRegistration): Promise<BusinessRegistration>;

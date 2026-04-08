@@ -133,20 +133,35 @@ export default function PlaceDetailPage() {
   const [showAffiliateEdit, setShowAffiliateEdit] = useState(false);
   const [bizSearchQuery, setBizSearchQuery] = useState("");
 
-  const businessId = id?.startsWith("business-") ? id.replace("business-", "") : null;
-  const isApiBusiness = !!businessId;
+  // URL 형식 판별: 숫자 shortId(1234) 또는 business-{stringId} 또는 기타
+  const isNumericShortId = /^\d+$/.test(id || '');
+  const businessId = isNumericShortId ? null : (id?.startsWith("business-") ? id.replace("business-", "") : id ?? null);
+  const isApiBusiness = !!businessId || isNumericShortId;
 
-  const { data: apiBusiness, isLoading: isApiLoading } = useQuery<any>({
-    queryKey: ["/api/businesses", businessId],
-    enabled: isApiBusiness,
+  // 숫자 shortId로 조회
+  const { data: shortIdBusiness, isLoading: isShortIdLoading } = useQuery<any>({
+    queryKey: ["/api/businesses/short", id],
+    queryFn: () => fetch(`/api/businesses/short/${id}`).then(r => r.ok ? r.json() : Promise.reject(r)),
+    enabled: isNumericShortId,
   });
+
+  // 문자열 id로 조회 (기존 방식)
+  const { data: stringIdBusiness, isLoading: isStringIdLoading } = useQuery<any>({
+    queryKey: ["/api/businesses", businessId],
+    enabled: !isNumericShortId && !!businessId,
+  });
+
+  const apiBusiness = isNumericShortId ? shortIdBusiness : stringIdBusiness;
+  const isApiLoading = isNumericShortId ? isShortIdLoading : isStringIdLoading;
 
   const businessHours = apiBusiness?.businessHours
     ? (typeof apiBusiness.businessHours === "string" ? JSON.parse(apiBusiness.businessHours) : apiBusiness.businessHours)
     : undefined;
   const businessStatus = useBusinessStatus(businessHours);
 
-  const isFavorite = id ? isItemSaved(id, "place") : false;
+  // shortId URL인 경우 실제 업소 id로 즐겨찾기 확인
+  const actualBusinessId = isNumericShortId ? (apiBusiness?.id ?? id) : (businessId ?? id);
+  const isFavorite = actualBusinessId ? isItemSaved(actualBusinessId, "place") : false;
 
   const heroImage = apiBusiness?.mainImage
     || (id ? PLACE_IMAGES_BY_ID[id] : undefined)
@@ -199,21 +214,22 @@ export default function PlaceDetailPage() {
   })();
 
   const trackInteraction = async (eventType: string) => {
-    if (!businessId) return;
-    try { await apiRequest("POST", `/api/businesses/${businessId}/track`, { eventType }); } catch {}
+    const trackId = actualBusinessId;
+    if (!trackId) return;
+    try { await apiRequest("POST", `/api/businesses/${trackId}/track`, { eventType }); } catch {}
   };
 
   const hasTrackedView = useRef(false);
   useEffect(() => {
-    if (businessId && !hasTrackedView.current) {
+    if (actualBusinessId && !hasTrackedView.current) {
       hasTrackedView.current = true;
       trackInteraction("detail_view");
     }
-  }, [businessId]);
+  }, [actualBusinessId]);
 
   const toggleFavorite = () => {
-    if (!id || !apiBusiness) return;
-    savedToggleItem(id, apiBusiness.name, "place", {
+    if (!actualBusinessId || !apiBusiness) return;
+    savedToggleItem(actualBusinessId, apiBusiness.name, "place", {
       category: apiBusiness.categoryId,
       image: heroImage,
       address: apiBusiness.address,
@@ -287,10 +303,13 @@ export default function PlaceDetailPage() {
   const isAdmin = user?.role === "admin" || user?.role === "subadmin";
   const isYoutuberOwner = isYoutuber && (user?.id === apiBusiness?.userId || isAdmin);
 
+  // 실제 업소 string ID (shortId URL인 경우 apiBusiness.id 사용)
+  const resolvedBizId = apiBusiness?.id ?? (isNumericShortId ? null : businessId);
+
   const { data: affiliateBusinesses = [], refetch: refetchAffiliates } = useQuery<AffiliateBusiness[]>({
-    queryKey: ["/api/businesses", businessId, "affiliates"],
-    queryFn: () => fetch(`/api/businesses/${businessId}/affiliates`).then(r => r.json()),
-    enabled: !!businessId && isYoutuber,
+    queryKey: ["/api/businesses", resolvedBizId, "affiliates"],
+    queryFn: () => fetch(`/api/businesses/${resolvedBizId}/affiliates`).then(r => r.json()),
+    enabled: !!resolvedBizId && isYoutuber,
     staleTime: 60000,
   });
 
@@ -304,10 +323,10 @@ export default function PlaceDetailPage() {
 
   const updateAffiliates = useMutation({
     mutationFn: (ids: string[]) =>
-      apiRequest("PATCH", `/api/businesses/${businessId}/affiliates`, { affiliateBusinessIds: ids }),
+      apiRequest("PATCH", `/api/businesses/${resolvedBizId}/affiliates`, { affiliateBusinessIds: ids }),
     onSuccess: () => {
       refetchAffiliates();
-      qc.invalidateQueries({ queryKey: ["/api/businesses", businessId, "affiliates"] });
+      qc.invalidateQueries({ queryKey: ["/api/businesses", resolvedBizId, "affiliates"] });
     },
   });
 
