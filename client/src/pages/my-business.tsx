@@ -428,10 +428,31 @@ export default function MyBusiness() {
                   )}
                   
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
+                    <div className="flex items-center gap-2 mb-0.5">
                       <h3 className="font-semibold text-[#0F172A] dark:text-white truncate">{business.name}</h3>
                       {getStatusBadge(business.status)}
                     </div>
+                    {/* URL 섹션 - 업소이름 바로 아래 */}
+                    {business.status === "approved" ? (
+                      <div className="flex items-center gap-1 mb-1">
+                        <span className="text-xs text-[#94A3B8] truncate flex-1 bg-[#F1F5F9] dark:bg-[#0F172A] px-1.5 py-0.5 rounded">
+                          {getBusinessUrl(business.id)}
+                        </span>
+                        <Button size="sm" variant="ghost" className="h-6 w-6 p-0 border-0 shrink-0" onClick={() => copyUrl(business.id)} title="URL 복사" data-testid={`button-copy-url-${business.id}`}>
+                          <Copy className="w-3 h-3" />
+                        </Button>
+                        <a href={getBusinessUrl(business.id)} target="_blank" rel="noopener noreferrer">
+                          <Button size="sm" variant="ghost" className="h-6 w-6 p-0 border-0 shrink-0" title="새 탭에서 열기" data-testid={`button-open-url-${business.id}`}>
+                            <ExternalLink className="w-3 h-3" />
+                          </Button>
+                        </a>
+                        <Button size="sm" variant="ghost" className="h-6 w-6 p-0 border-0 shrink-0" onClick={() => setQrTarget({ id: business.id, name: business.name })} title="QR코드 보기" data-testid={`button-qr-${business.id}`}>
+                          <QrCode className="w-3 h-3" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <p className="text-xs text-[#94A3B8] mb-1">승인 후 업소 URL이 활성화됩니다</p>
+                    )}
                     <p className="text-sm text-[#64748B] mb-1">{getCategoryName(business.categoryId)}</p>
                     {business.description && (
                       <p className="text-sm text-[#64748B] line-clamp-2">{business.description}</p>
@@ -448,32 +469,6 @@ export default function MyBusiness() {
                   </div>
                   
                 </div>
-                {/* URL 섹션 */}
-                {business.status === "approved" ? (
-                  <div className="mt-3 pt-3 border-t border-[#E2E8F0] dark:border-[#334155]">
-                    <p className="text-xs text-[#94A3B8] mb-1.5">업소 직접 URL</p>
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-xs text-[#64748B] truncate flex-1 bg-[#F1F5F9] dark:bg-[#0F172A] px-2 py-1 rounded">
-                        {getBusinessUrl(business.id)}
-                      </span>
-                      <Button size="sm" variant="ghost" className="h-7 w-7 p-0 border-0 shrink-0" onClick={() => copyUrl(business.id)} title="URL 복사" data-testid={`button-copy-url-${business.id}`}>
-                        <Copy className="w-3.5 h-3.5" />
-                      </Button>
-                      <a href={getBusinessUrl(business.id)} target="_blank" rel="noopener noreferrer">
-                        <Button size="sm" variant="ghost" className="h-7 w-7 p-0 border-0 shrink-0" title="새 탭에서 열기" data-testid={`button-open-url-${business.id}`}>
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </Button>
-                      </a>
-                      <Button size="sm" variant="ghost" className="h-7 w-7 p-0 border-0 shrink-0" onClick={() => setQrTarget({ id: business.id, name: business.name })} title="QR코드 보기" data-testid={`button-qr-${business.id}`}>
-                        <QrCode className="w-3.5 h-3.5" />
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="mt-3 pt-3 border-t border-[#E2E8F0] dark:border-[#334155]">
-                    <p className="text-xs text-[#94A3B8]">승인 후 업소 URL이 활성화됩니다</p>
-                  </div>
-                )}
 
                 <div className="flex items-center justify-end gap-2 mt-3">
                   {business.status === "approved" && (

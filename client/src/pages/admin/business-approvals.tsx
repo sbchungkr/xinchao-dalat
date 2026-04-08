@@ -728,6 +728,37 @@ export default function BusinessApprovals() {
               </Button>
             </div>
           </div>
+
+          {/* URL 행 - 업소이름 바로 아래 */}
+          <div className="flex items-center gap-1 mt-0.5">
+            <span className="text-[10px] text-[#94A3B8] truncate flex-1">{getBusinessUrl(business.id)}</span>
+            <button
+              className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
+              onClick={() => copyUrl(business.id)}
+              title="URL 복사"
+              data-testid={`button-copy-url-${business.id}`}
+            >
+              <Copy className="w-3 h-3" />
+            </button>
+            <a href={getBusinessUrl(business.id)} target="_blank" rel="noopener noreferrer">
+              <button
+                className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
+                title="새 탭에서 열기"
+                data-testid={`button-open-url-${business.id}`}
+              >
+                <ExternalLink className="w-3 h-3" />
+              </button>
+            </a>
+            <button
+              className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
+              onClick={() => setQrTarget({ id: business.id, name: business.name })}
+              title="QR코드"
+              data-testid={`button-qr-${business.id}`}
+            >
+              <QrCode className="w-3 h-3" />
+            </button>
+          </div>
+
           <div className="flex items-center gap-1 -mt-0.5">
             <p className="text-xs text-[#64748B] truncate flex-1">{getCategoryName(business.categoryId)}</p>
             <Badge variant="secondary" className="h-4 px-1 text-[10px] shrink-0 flex items-center gap-0.5">
@@ -735,7 +766,7 @@ export default function BusinessApprovals() {
               {business.viewCount || 0}
             </Badge>
           </div>
-          
+
           <div className="flex items-center gap-1.5 mt-0.5">
             <Button
               size="sm"
@@ -763,36 +794,6 @@ export default function BusinessApprovals() {
               className={`scale-75 ${business.isActive ? "data-[state=checked]:bg-green-500" : "data-[state=unchecked]:bg-red-500"}`}
               data-testid={`switch-active-${business.id}`}
             />
-          </div>
-
-          {/* URL 행 */}
-          <div className="flex items-center gap-1 mt-1.5 pt-1.5 border-t border-[#E2E8F0] dark:border-[#334155]">
-            <span className="text-[10px] text-[#94A3B8] truncate flex-1">{getBusinessUrl(business.id)}</span>
-            <button
-              className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
-              onClick={() => copyUrl(business.id)}
-              title="URL 복사"
-              data-testid={`button-copy-url-${business.id}`}
-            >
-              <Copy className="w-3 h-3" />
-            </button>
-            <a href={getBusinessUrl(business.id)} target="_blank" rel="noopener noreferrer">
-              <button
-                className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
-                title="새 탭에서 열기"
-                data-testid={`button-open-url-${business.id}`}
-              >
-                <ExternalLink className="w-3 h-3" />
-              </button>
-            </a>
-            <button
-              className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
-              onClick={() => setQrTarget({ id: business.id, name: business.name })}
-              title="QR코드"
-              data-testid={`button-qr-${business.id}`}
-            >
-              <QrCode className="w-3 h-3" />
-            </button>
           </div>
         </div>
       </Card>
