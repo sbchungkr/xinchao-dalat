@@ -2,7 +2,8 @@ import { useState, useRef } from "react";
 import { 
   Pencil, X, Plus, Check, MapPin, Clock, Phone, Globe, 
   MessageCircle, Upload, Loader2, Trash2, Image as ImageIcon,
-  ChevronDown, ChevronUp, Gift, Tag, Bell, Camera, UtensilsCrossed, Tags, List
+  ChevronDown, ChevronUp, Gift, Tag, Bell, Camera, UtensilsCrossed, Tags, List,
+  Copy, ExternalLink
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -85,6 +86,7 @@ interface BusinessDetailEditorProps {
   isEditing: boolean;
   isSaving: boolean;
   categories?: Category[];
+  businessId?: string;
 }
 
 const CATEGORY_TRANSLATIONS: Record<string, string> = {
@@ -226,7 +228,8 @@ export function BusinessDetailEditor({
   onCancel,
   isEditing: isEditMode,
   isSaving,
-  categories: propCategories
+  categories: propCategories,
+  businessId
 }: BusinessDetailEditorProps) {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
@@ -539,8 +542,40 @@ export function BusinessDetailEditor({
             </Button>
           </div>
           
+          {/* URL 섹션 — 기존 업소 편집 시만 표시 */}
+          {isEditMode && businessId && (
+            <div className="mb-4 mt-12 p-3 bg-[#F8FAFC] dark:bg-[#1E293B] rounded-xl border border-[#E2E8F0] dark:border-[#334155]">
+              <p className="text-[10px] font-semibold text-[#64748B] dark:text-[#94A3B8] mb-1.5 uppercase tracking-wide">업소 URL</p>
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-[#0F172A] dark:text-white truncate flex-1 font-mono">
+                  {`${window.location.origin}/places/business-${businessId}`}
+                </span>
+                <button
+                  className="shrink-0 p-1 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
+                  onClick={() => {
+                    navigator.clipboard.writeText(`${window.location.origin}/places/business-${businessId}`);
+                    toast({ title: "URL이 복사되었습니다", duration: 2000 });
+                  }}
+                  title="URL 복사"
+                  data-testid="button-editor-copy-url"
+                >
+                  <Copy className="w-3.5 h-3.5" />
+                </button>
+                <a href={`${window.location.origin}/places/business-${businessId}`} target="_blank" rel="noopener noreferrer">
+                  <button
+                    className="shrink-0 p-1 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
+                    title="새 탭에서 열기"
+                    data-testid="button-editor-open-url"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </button>
+                </a>
+              </div>
+            </div>
+          )}
+
           {/* Basic Info Section */}
-          <div className="mb-5" style={{ marginTop: '50px' }}>
+          <div className="mb-5" style={{ marginTop: isEditMode && businessId ? '0' : '50px' }}>
             <div className="flex items-start justify-between gap-2">
               <div className="flex-1">
                 {editingSection === "basic" ? (

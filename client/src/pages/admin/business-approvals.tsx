@@ -1323,6 +1323,7 @@ export default function BusinessApprovals() {
             isEditing={!isCreatingNew}
             isSaving={createBusinessMutation.isPending || updateBusinessMutation.isPending}
             categories={categories}
+            businessId={!isCreatingNew && editingBusiness ? editingBusiness.id : undefined}
           />
         </div>
       )}
