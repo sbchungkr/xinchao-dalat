@@ -216,22 +216,29 @@ async function seedVietnameseBusinessesIfEmpty() {
       }
     }
 
-    const vnMassageResult = await db.select({ count: sql<number>`count(*)` }).from(businessRegistrations)
+    // vn-massage: ID 기반 체크로 중복/원복 방지
+    const existingMassageRows = await db.select({ id: businessRegistrations.id }).from(businessRegistrations)
       .where(eq(businessRegistrations.categoryId, 'vn-massage'));
-    const vnCafeResult = await db.select({ count: sql<number>`count(*)` }).from(businessRegistrations)
+    const existingMassageIds = new Set(existingMassageRows.map((r: any) => r.id));
+
+    // vn-cafe: ID 기반 체크
+    const existingCafeRows = await db.select({ id: businessRegistrations.id }).from(businessRegistrations)
       .where(eq(businessRegistrations.categoryId, 'vn-cafe'));
+    const existingCafeIds = new Set(existingCafeRows.map((r: any) => r.id));
     
-    const vnMassageCount = Number(vnMassageResult[0]?.count || 0);
-    const vnCafeCount = Number(vnCafeResult[0]?.count || 0);
-    
-    if (vnMassageCount === 0) {
-      console.log("[seed] vn-massage businesses are empty, seeding...");
+    const vnMassageSeedIds = ['vn-ms-001','vn-ms-002','vn-ms-003','vn-ms-004','vn-ms-005','vn-ms-006'];
+    const vnCafeSeedIds    = ['vn-cf-001','vn-cf-002','vn-cf-003','vn-cf-004','vn-cf-005','vn-cf-006','vn-cf-007'];
+    const vnMassageMissing = vnMassageSeedIds.some(id => !existingMassageIds.has(id));
+    const vnCafeMissing    = vnCafeSeedIds.some(id => !existingCafeIds.has(id));
+
+    if (vnMassageMissing) {
+      console.log("[seed] vn-massage missing entries detected, seeding...");
       const adminUsers = await db.select().from(users).where(eq(users.role, 'admin')).limit(1);
       const adminId = adminUsers[0]?.id || 'system';
       
       const vnMassageBusinesses = [
         {
-          id: `vn-ms-${Date.now()}-1`,
+          id: `vn-ms-001`,
           userId: adminId,
           name: "하이랜드 스파 & 마사지",
           categoryId: "vn-massage",
@@ -257,7 +264,7 @@ async function seedVietnameseBusinessesIfEmpty() {
           longitude: 108.2450,
         },
         {
-          id: `vn-ms-${Date.now()}-2`,
+          id: `vn-ms-002`,
           userId: adminId,
           name: "미케비치 풋 마사지",
           categoryId: "vn-massage",
@@ -282,7 +289,7 @@ async function seedVietnameseBusinessesIfEmpty() {
           longitude: 108.2480,
         },
         {
-          id: `vn-ms-${Date.now()}-3`,
+          id: `vn-ms-003`,
           userId: adminId,
           name: "로즈 네일 & 스파",
           categoryId: "vn-massage",
@@ -308,7 +315,7 @@ async function seedVietnameseBusinessesIfEmpty() {
           longitude: 108.2230,
         },
         {
-          id: `vn-ms-${Date.now()}-4`,
+          id: `vn-ms-004`,
           userId: adminId,
           name: "오션 스파 마사지",
           categoryId: "vn-massage",
@@ -333,7 +340,7 @@ async function seedVietnameseBusinessesIfEmpty() {
           longitude: 108.2470,
         },
         {
-          id: `vn-ms-${Date.now()}-5`,
+          id: `vn-ms-005`,
           userId: adminId,
           name: "다낭 페이스 스킨케어",
           categoryId: "vn-massage",
@@ -358,7 +365,7 @@ async function seedVietnameseBusinessesIfEmpty() {
           longitude: 108.2240,
         },
         {
-          id: `vn-ms-${Date.now()}-6`,
+          id: `vn-ms-006`,
           userId: adminId,
           name: "맨즈 바버 & 스파",
           categoryId: "vn-massage",
@@ -385,19 +392,20 @@ async function seedVietnameseBusinessesIfEmpty() {
       ];
       
       for (const biz of vnMassageBusinesses) {
-        await db.insert(businessRegistrations).values(biz);
+        if (existingMassageIds.has(biz.id)) continue;
+        await db.insert(businessRegistrations).values(biz).onConflictDoNothing();
       }
-      console.log(`[seed] Inserted ${vnMassageBusinesses.length} vn-massage businesses`);
+      console.log(`[seed] vn-massage seeding done`);
     }
     
-    if (vnCafeCount === 0) {
-      console.log("[seed] vn-cafe businesses are empty, seeding...");
+    if (vnCafeMissing) {
+      console.log("[seed] vn-cafe missing entries detected, seeding...");
       const adminUsers = await db.select().from(users).where(eq(users.role, 'admin')).limit(1);
       const adminId = adminUsers[0]?.id || 'system';
       
       const vnCafeBusinesses = [
         {
-          id: `vn-cf-${Date.now()}-1`,
+          id: `vn-cf-001`,
           userId: adminId,
           name: "콩 카페 다낭",
           categoryId: "vn-cafe",
@@ -423,7 +431,7 @@ async function seedVietnameseBusinessesIfEmpty() {
           longitude: 108.2240,
         },
         {
-          id: `vn-cf-${Date.now()}-2`,
+          id: `vn-cf-002`,
           userId: adminId,
           name: "하이랜드 커피",
           categoryId: "vn-cafe",
@@ -449,7 +457,7 @@ async function seedVietnameseBusinessesIfEmpty() {
           longitude: 108.2310,
         },
         {
-          id: `vn-cf-${Date.now()}-3`,
+          id: `vn-cf-003`,
           userId: adminId,
           name: "더 에스프레소 스테이션",
           categoryId: "vn-cafe",
@@ -474,7 +482,7 @@ async function seedVietnameseBusinessesIfEmpty() {
           longitude: 108.2250,
         },
         {
-          id: `vn-cf-${Date.now()}-4`,
+          id: `vn-cf-004`,
           userId: adminId,
           name: "반미 & 디저트 카페",
           categoryId: "vn-cafe",
@@ -500,7 +508,7 @@ async function seedVietnameseBusinessesIfEmpty() {
           longitude: 108.2460,
         },
         {
-          id: `vn-cf-${Date.now()}-5`,
+          id: `vn-cf-005`,
           userId: adminId,
           name: "팜가든 브런치 카페",
           categoryId: "vn-cafe",
@@ -525,7 +533,7 @@ async function seedVietnameseBusinessesIfEmpty() {
           longitude: 108.2500,
         },
         {
-          id: `vn-cf-${Date.now()}-6`,
+          id: `vn-cf-006`,
           userId: adminId,
           name: "트로피컬 후르츠",
           categoryId: "vn-cafe",
@@ -551,7 +559,7 @@ async function seedVietnameseBusinessesIfEmpty() {
           longitude: 108.2240,
         },
         {
-          id: `vn-cf-${Date.now()}-7`,
+          id: `vn-cf-007`,
           userId: adminId,
           name: "선셋 베이커리",
           categoryId: "vn-cafe",
@@ -579,9 +587,10 @@ async function seedVietnameseBusinessesIfEmpty() {
       ];
       
       for (const biz of vnCafeBusinesses) {
-        await db.insert(businessRegistrations).values(biz);
+        if (existingCafeIds.has(biz.id)) continue;
+        await db.insert(businessRegistrations).values(biz).onConflictDoNothing();
       }
-      console.log(`[seed] Inserted ${vnCafeBusinesses.length} vn-cafe businesses`);
+      console.log(`[seed] vn-cafe seeding done`);
     }
 
     // Seed vn-sports businesses from all-businesses.json if count is less than JSON
@@ -627,7 +636,7 @@ async function seedVietnameseBusinessesIfEmpty() {
               businessHours: biz.business_hours || biz.businessHours || null,
               status: 'approved' as const,
               isActive: true,
-            });
+            }).onConflictDoNothing();
           } catch (insertErr: any) {
             console.error(`[seed] Failed to insert ${biz.name}:`, insertErr.message);
           }
@@ -674,7 +683,7 @@ async function seedVietnameseBusinessesIfEmpty() {
               businessHours: biz.business_hours || null,
               status: 'approved' as const,
               isActive: true,
-            });
+            }).onConflictDoNothing();
             console.log(`[seed] Inserted korean sports: ${biz.name}`);
           } catch (insertErr: any) {
             console.error(`[seed] Failed to insert ${biz.name}:`, insertErr.message);
@@ -722,7 +731,7 @@ async function seedVietnameseBusinessesIfEmpty() {
               businessHours: biz.business_hours || null,
               status: 'approved' as const,
               isActive: true,
-            });
+            }).onConflictDoNothing();
             console.log(`[seed] Inserted korean bank: ${biz.name}`);
           } catch (insertErr: any) {
             console.error(`[seed] Failed to insert ${biz.name}:`, insertErr.message);
@@ -733,6 +742,22 @@ async function seedVietnameseBusinessesIfEmpty() {
     }
   } catch (e) {
     console.error("[seed] Failed to seed Vietnamese businesses:", e);
+  }
+}
+
+// 구버전 Date.now() 기반 시드 ID 정리 (프로덕션 원복 방지)
+async function cleanupOldTimestampSeedIds() {
+  try {
+    const { sql: sqlDrizzle } = await import('drizzle-orm');
+    const deleted = await db.execute(
+      sqlDrizzle`DELETE FROM business_registrations WHERE id ~ '^vn-ms-[0-9]{10,}-[0-9]+$' OR id ~ '^vn-cf-[0-9]{10,}-[0-9]+$' RETURNING id`
+    );
+    const rows = (deleted as any).rows ?? [];
+    if (rows.length > 0) {
+      console.log(`[migrate] 구버전 timestamp seed ID ${rows.length}개 삭제:`, rows.map((r: any) => r.id));
+    }
+  } catch (e) {
+    console.error('[migrate] timestamp seed ID 정리 실패:', e);
   }
 }
 
@@ -831,6 +856,7 @@ export async function registerRoutes(
 
   await seedSalesLeadsIfEmpty();
   await seedVietnameseBusinessesIfEmpty();
+  await cleanupOldTimestampSeedIds();
   await migrateHairSalonData();
   
   // Register object storage routes for file uploads
