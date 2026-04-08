@@ -745,10 +745,11 @@ async function seedVietnameseBusinessesIfEmpty() {
   }
 }
 
-// 구버전 Date.now() 기반 시드 ID 정리 (프로덕션 원복 방지)
+// 구버전 Date.now() 기반 시드 ID 정리 + 중복 환전소 정리 (프로덕션 원복 방지)
 async function cleanupOldTimestampSeedIds() {
   try {
     const { sql: sqlDrizzle } = await import('drizzle-orm');
+    // 1. vn-ms-*, vn-cf-* timestamp 기반 구버전 시드 ID 삭제
     const deleted = await db.execute(
       sqlDrizzle`DELETE FROM business_registrations WHERE id ~ '^vn-ms-[0-9]{10,}-[0-9]+$' OR id ~ '^vn-cf-[0-9]{10,}-[0-9]+$' RETURNING id`
     );
@@ -756,8 +757,16 @@ async function cleanupOldTimestampSeedIds() {
     if (rows.length > 0) {
       console.log(`[migrate] 구버전 timestamp seed ID ${rows.length}개 삭제:`, rows.map((r: any) => r.id));
     }
+    // 2. 중복 환전소 구버전 ID 삭제 (메인화면 미연결 레코드)
+    const deletedExchange = await db.execute(
+      sqlDrizzle`DELETE FROM business_registrations WHERE id IN ('kim-gia-exchange', 'kim-yen-exchange') RETURNING id, name`
+    );
+    const exchangeRows = (deletedExchange as any).rows ?? [];
+    if (exchangeRows.length > 0) {
+      console.log(`[migrate] 중복 환전소 ${exchangeRows.length}개 삭제:`, exchangeRows.map((r: any) => `${r.id}(${r.name})`));
+    }
   } catch (e) {
-    console.error('[migrate] timestamp seed ID 정리 실패:', e);
+    console.error('[migrate] 구버전 ID 정리 실패:', e);
   }
 }
 
