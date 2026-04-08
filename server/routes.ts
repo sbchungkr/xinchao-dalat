@@ -3738,14 +3738,15 @@ ${relationContext}
     try {
       const { id } = req.params;
       
-      // Check if category has children
-      const children = await db.select().from(categories).where(eq(categories.parentId, id));
-      if (children.length > 0) {
+      // Check if category has ACTIVE children only (inactive children are already soft-deleted)
+      const activeChildren = await db.select({ id: categories.id }).from(categories)
+        .where(and(eq(categories.parentId, id), eq(categories.isActive, true)));
+      if (activeChildren.length > 0) {
         return res.status(400).json({ error: "Cannot delete category with subcategories. Delete subcategories first." });
       }
       
       // Check if any businesses are using this category
-      const linkedBusinesses = await db.select().from(businessRegistrations).where(
+      const linkedBusinesses = await db.select({ id: businessRegistrations.id }).from(businessRegistrations).where(
         or(
           eq(businessRegistrations.categoryId, id),
           eq(businessRegistrations.subcategoryId, id)
@@ -3757,9 +3758,14 @@ ${relationContext}
         });
       }
       
-      const [deleted] = await db.delete(categories).where(eq(categories.id, id)).returning();
+      // Soft delete: set isActive = false instead of actually deleting
+      // This prevents the seed/migration from re-creating the category on next deployment
+      const [updated] = await db.update(categories)
+        .set({ isActive: false })
+        .where(eq(categories.id, id))
+        .returning();
       
-      if (!deleted) {
+      if (!updated) {
         return res.status(404).json({ error: "Category not found" });
       }
       

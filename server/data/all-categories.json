@@ -356,7 +356,7 @@
     "parentId": "bar",
     "level": 1,
     "sortOrder": 1,
-    "isActive": true,
+    "isActive": false,
     "businessOrigin": "korean"
   },
   {
@@ -646,7 +646,7 @@
     "parentId": "bar",
     "level": 1,
     "sortOrder": 2,
-    "isActive": true,
+    "isActive": false,
     "businessOrigin": "korean"
   },
   {
@@ -1706,7 +1706,7 @@
     "parentId": null,
     "level": 1,
     "sortOrder": 14,
-    "isActive": true,
+    "isActive": false,
     "businessOrigin": "korean"
   },
   {

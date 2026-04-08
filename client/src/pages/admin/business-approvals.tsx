@@ -4,7 +4,7 @@ import {
   Store, Search, ArrowUpDown, Plus, Pencil, CheckCircle, XCircle, Clock, AlertCircle,
   Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart,
   Building, Hotel, Flag, Gift, Car, Briefcase, Coins, Trash2, LayoutGrid, Eye,
-  UserRound, Link2, UserCheck, Loader2, Copy, ExternalLink, QrCode, Download
+  UserRound, Link2, UserCheck, Loader2, Copy, ExternalLink, QrCode, Download, RotateCcw
 } from "lucide-react";
 import { QRCodeSVG, QRCodeCanvas } from "qrcode.react";
 import { useTheme } from "@/components/theme-provider";
@@ -310,14 +310,14 @@ export default function BusinessApprovals() {
   const categories = useMemo(() => {
     const data = allCategoriesData?.categories || [];
     return data
-      .filter(cat => cat.level === 1)
+      .filter(cat => cat.level === 1 && cat.isActive !== false)
       .map(cat => ({
         id: cat.id,
         name: cat.name,
         icon: cat.icon || "Store",
         businessOrigin: cat.businessOrigin,
         subcategories: data
-          .filter(sub => sub.level === 2 && sub.parentId === cat.id)
+          .filter(sub => sub.level === 2 && sub.parentId === cat.id && sub.isActive !== false)
           .map(sub => ({ id: sub.id, name: sub.name }))
       }));
   }, [allCategoriesData]);
@@ -360,10 +360,24 @@ export default function BusinessApprovals() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/categories"] });
       queryClient.invalidateQueries({ queryKey: ["/api/categories"] });
-      toast({ title: "카테고리 삭제 완료", duration: 2000 });
+      toast({ title: "카테고리 비활성화 완료", duration: 2000 });
     },
     onError: (error: Error) => {
       toast({ title: "카테고리 삭제 실패", description: error.message, variant: "destructive" });
+    },
+  });
+
+  const restoreCategoryMutation = useMutation({
+    mutationFn: async (id: string) => {
+      return apiRequest("PATCH", `/api/admin/categories/${id}`, { isActive: true });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/categories"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/categories"] });
+      toast({ title: "카테고리 복구 완료", duration: 2000 });
+    },
+    onError: (error: Error) => {
+      toast({ title: "카테고리 복구 실패", description: error.message, variant: "destructive" });
     },
   });
 
@@ -1204,9 +1218,9 @@ export default function BusinessApprovals() {
           <div className="space-y-2 mt-4">
             <h3 className="font-semibold">카테고리 목록</h3>
             {categoriesData?.categories?.filter(c => c.level === 1).map((parentCat) => (
-              <div key={parentCat.id} className="border rounded-lg overflow-hidden">
+              <div key={parentCat.id} className={`border rounded-lg overflow-hidden ${!parentCat.isActive ? 'opacity-40 border-dashed' : ''}`}>
                 {/* Level 1 Category */}
-                <div className="flex items-center gap-2 p-2 bg-gray-100 dark:bg-gray-700">
+                <div className={`flex items-center gap-2 p-2 ${parentCat.isActive ? 'bg-gray-100 dark:bg-gray-700' : 'bg-red-50 dark:bg-red-950'}`}>
                   {editingCategory?.id === parentCat.id ? (
                     <>
                       <Input
@@ -1235,41 +1249,56 @@ export default function BusinessApprovals() {
                   ) : (
                     <>
                       <span className="text-xs text-gray-500 w-28 truncate">{parentCat.id}</span>
-                      <span className="flex-1 font-semibold">{parentCat.name}</span>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => {
-                          setAddingSubcategoryTo(parentCat.id);
-                          setNewSubcategoryId("");
-                          setNewSubcategoryName("");
-                        }}
-                        title="서브카테고리 추가"
-                        data-testid={`button-add-subcategory-${parentCat.id}`}
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => setEditingCategory({ id: parentCat.id, name: parentCat.name })}
-                        data-testid={`button-edit-category-${parentCat.id}`}
-                      >
-                        <Pencil className="w-3.5 h-3.5" />
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        className="text-red-500 hover:text-red-700"
-                        onClick={() => {
-                          if (confirm(`"${parentCat.name}" 카테고리를 삭제하시겠습니까?`)) {
-                            deleteCategoryMutation.mutate(parentCat.id);
-                          }
-                        }}
-                        data-testid={`button-delete-category-${parentCat.id}`}
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </Button>
+                      <span className={`flex-1 font-semibold ${!parentCat.isActive ? 'line-through text-gray-400' : ''}`}>{parentCat.name}</span>
+                      {!parentCat.isActive ? (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="text-blue-500 hover:text-blue-700"
+                          onClick={() => restoreCategoryMutation.mutate(parentCat.id)}
+                          title="카테고리 복구"
+                          data-testid={`button-restore-category-${parentCat.id}`}
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" />
+                        </Button>
+                      ) : (
+                        <>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => {
+                              setAddingSubcategoryTo(parentCat.id);
+                              setNewSubcategoryId("");
+                              setNewSubcategoryName("");
+                            }}
+                            title="서브카테고리 추가"
+                            data-testid={`button-add-subcategory-${parentCat.id}`}
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => setEditingCategory({ id: parentCat.id, name: parentCat.name })}
+                            data-testid={`button-edit-category-${parentCat.id}`}
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="text-red-500 hover:text-red-700"
+                            onClick={() => {
+                              if (confirm(`"${parentCat.name}" 카테고리를 비활성화하시겠습니까?\n(배포 후에도 복구되지 않습니다)`)) {
+                                deleteCategoryMutation.mutate(parentCat.id);
+                              }
+                            }}
+                            data-testid={`button-delete-category-${parentCat.id}`}
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </Button>
+                        </>
+                      )}
                     </>
                   )}
                 </div>
@@ -1324,7 +1353,7 @@ export default function BusinessApprovals() {
                 )}
                 {/* Level 2 Subcategories */}
                 {categoriesData?.categories?.filter(c => c.level === 2 && c.parentId === parentCat.id).map((subCat) => (
-                  <div key={subCat.id} className="flex items-center gap-2 p-2 pl-6 border-t bg-white dark:bg-gray-800">
+                  <div key={subCat.id} className={`flex items-center gap-2 p-2 pl-6 border-t ${subCat.isActive ? 'bg-white dark:bg-gray-800' : 'bg-red-50 dark:bg-red-950 opacity-40'}`}>
                     {editingCategory?.id === subCat.id ? (
                       <>
                         <Input
@@ -1353,28 +1382,43 @@ export default function BusinessApprovals() {
                     ) : (
                       <>
                         <span className="text-xs text-gray-400 w-28 truncate">{subCat.id}</span>
-                        <span className="flex-1 text-gray-700 dark:text-gray-300">{subCat.name}</span>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => setEditingCategory({ id: subCat.id, name: subCat.name })}
-                          data-testid={`button-edit-category-${subCat.id}`}
-                        >
-                          <Pencil className="w-3.5 h-3.5" />
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          className="text-red-500 hover:text-red-700"
-                          onClick={() => {
-                            if (confirm(`"${subCat.name}" 카테고리를 삭제하시겠습니까?`)) {
-                              deleteCategoryMutation.mutate(subCat.id);
-                            }
-                          }}
-                          data-testid={`button-delete-category-${subCat.id}`}
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </Button>
+                        <span className={`flex-1 text-gray-700 dark:text-gray-300 ${!subCat.isActive ? 'line-through text-gray-400' : ''}`}>{subCat.name}</span>
+                        {!subCat.isActive ? (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="text-blue-500 hover:text-blue-700"
+                            onClick={() => restoreCategoryMutation.mutate(subCat.id)}
+                            title="카테고리 복구"
+                            data-testid={`button-restore-category-${subCat.id}`}
+                          >
+                            <RotateCcw className="w-3.5 h-3.5" />
+                          </Button>
+                        ) : (
+                          <>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => setEditingCategory({ id: subCat.id, name: subCat.name })}
+                              data-testid={`button-edit-category-${subCat.id}`}
+                            >
+                              <Pencil className="w-3.5 h-3.5" />
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="text-red-500 hover:text-red-700"
+                              onClick={() => {
+                                if (confirm(`"${subCat.name}" 카테고리를 비활성화하시겠습니까?\n(배포 후에도 복구되지 않습니다)`)) {
+                                  deleteCategoryMutation.mutate(subCat.id);
+                                }
+                              }}
+                              data-testid={`button-delete-category-${subCat.id}`}
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </Button>
+                          </>
+                        )}
                       </>
                     )}
                   </div>
