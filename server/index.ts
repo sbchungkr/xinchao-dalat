@@ -1,4 +1,5 @@
 import express, { type Request, Response, NextFunction } from "express";
+import compression from "compression";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
@@ -8,6 +9,7 @@ import { startScheduler } from "./scheduler";
 
 const app = express();
 app.set("trust proxy", true);
+app.use(compression());
 const httpServer = createServer(app);
 
 declare module "http" {

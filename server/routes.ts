@@ -28,6 +28,8 @@ import multer from "multer";
 import sharp from "sharp";
 import { textToSpeech, openai } from "./replit_integrations/audio/client";
 import { ObjectStorageService, objectStorageClient } from "./replit_integrations/object_storage/objectStorage";
+import { apiCache, CACHE_TTL } from "./api-cache";
+import { bufferAnalyticsEvent } from "./analytics-buffer";
 import { confirmPayment, getClientKey, generateOrderId, isTestMode, TossPaymentStatus } from "./toss-payments";
 import { adPurchases, payments, businessEntryPlans, adPricePlans, pendingOrders, type InsertPayment, type InsertAdPurchase, type InsertPendingOrder } from "@shared/schema";
 
@@ -2059,24 +2061,42 @@ ${relationContext}
   // Track page view (no auth required — works for all visitors including guests and admins)
   app.post("/api/analytics/pageview", async (req: AuthenticatedRequest, res: Response) => {
     try {
-      const { path, sid } = req.body;
+      const { path: reqPath, sid } = req.body;
       const forwarded = req.headers["x-forwarded-for"];
       const ip = (typeof forwarded === "string" ? forwarded.split(",")[0].trim() : req.ip) || req.socket.remoteAddress || "";
-      const country = await getCountryFromIp(ip);
       const userId = req.user?.id || null;
+      const userAgent = req.headers["user-agent"] || null;
+      const now = new Date();
 
-      await storage.createAnalyticsEvent({
-        eventType: "page_view",
-        userId,
-        sessionId: sid || null,
-        placeId: null,
-        metadata: { path: path || "/" },
-        ipAddress: ip,
-        country,
-        userAgent: req.headers["user-agent"] || null,
-      });
-
+      // 즉시 응답 후 비동기로 처리 (응답 지연 제거)
       res.json({ success: true });
+
+      // 국가 조회 + 버퍼 적재 (응답 대기 없이 백그라운드 처리)
+      getCountryFromIp(ip).then((country) => {
+        bufferAnalyticsEvent({
+          eventType: "page_view",
+          userId,
+          sessionId: sid || null,
+          placeId: null,
+          metadata: { path: reqPath || "/" },
+          ipAddress: ip,
+          country,
+          userAgent,
+          createdAt: now,
+        });
+      }).catch(() => {
+        bufferAnalyticsEvent({
+          eventType: "page_view",
+          userId,
+          sessionId: sid || null,
+          placeId: null,
+          metadata: { path: reqPath || "/" },
+          ipAddress: ip,
+          country: null,
+          userAgent,
+          createdAt: now,
+        });
+      });
     } catch (error) {
       res.status(500).json({ error: "Failed to track page view" });
     }
@@ -3726,6 +3746,7 @@ ${relationContext}
         .where(eq(categories.id, id))
         .returning();
       
+      apiCache.invalidate('categories:');
       res.json({ success: true, category: updated });
     } catch (error) {
       console.error("Failed to update category:", error);
@@ -3769,6 +3790,7 @@ ${relationContext}
         return res.status(404).json({ error: "Category not found" });
       }
       
+      apiCache.invalidate('categories:');
       res.json({ success: true });
     } catch (error) {
       console.error("Failed to delete category:", error);
@@ -4616,6 +4638,7 @@ ${relationContext}
         order: 0,
       });
 
+      apiCache.invalidate('businesses:');
       res.status(201).json(registration);
     } catch (error) {
       console.error("Failed to create business registration:", error);
@@ -4705,6 +4728,7 @@ ${relationContext}
       if (alerts !== undefined && isSet(alerts)) updateData.alerts = alerts;
 
       const updated = await storage.updateBusinessRegistration(req.params.id, updateData);
+      apiCache.invalidate('businesses:');
       res.json(updated);
     } catch (error) {
       console.error("Failed to update business:", error);
@@ -4788,6 +4812,7 @@ ${relationContext}
         }
       }
       
+      apiCache.invalidate('businesses:');
       res.json({ success: true, registration });
     } catch (error: any) {
       console.error("Failed to approve business:", error);
@@ -4811,6 +4836,7 @@ ${relationContext}
       if (!registration) {
         return res.status(404).json({ error: "Business not found" });
       }
+      apiCache.invalidate('businesses:');
       res.json({ success: true, registration });
     } catch (error: any) {
       console.error("Failed to reject business:", error);
@@ -4829,6 +4855,7 @@ ${relationContext}
       if (!updated) {
         return res.status(404).json({ error: "Business not found" });
       }
+      apiCache.invalidate('businesses:');
       res.json({ success: true, registration: updated });
     } catch (error) {
       console.error("Failed to toggle featured:", error);
@@ -4844,6 +4871,7 @@ ${relationContext}
       if (!updated) {
         return res.status(404).json({ error: "Business not found" });
       }
+      apiCache.invalidate('businesses:');
       res.json({ success: true, registration: updated });
     } catch (error) {
       console.error("Failed to update order:", error);
@@ -4859,6 +4887,7 @@ ${relationContext}
       if (!updated) {
         return res.status(404).json({ error: "Business not found" });
       }
+      apiCache.invalidate('businesses:');
       res.json({ success: true, registration: updated });
     } catch (error) {
       console.error("Failed to toggle active status:", error);
@@ -4891,6 +4920,7 @@ ${relationContext}
         approvedBy: adminId,
       });
       
+      apiCache.invalidate('businesses:');
       res.json({ success: true, registration });
     } catch (error) {
       console.error("Failed to create business:", error);
@@ -4943,6 +4973,7 @@ ${relationContext}
       if (!updated) {
         return res.status(404).json({ error: "Business not found" });
       }
+      apiCache.invalidate('businesses:');
       res.json({ success: true, registration: updated });
     } catch (error) {
       console.error("Failed to update business:", error);
@@ -5139,6 +5170,13 @@ ${relationContext}
     try {
       const origin = (req.query.origin as string) || "korean";
       
+      const cacheKey = `categories:${origin}`;
+      const cached = apiCache.get<any>(cacheKey);
+      if (cached) {
+        res.json(cached);
+        return;
+      }
+      
       // Filter by businessOrigin, exclude exchange category and inactive
       const allCategories = await db.select().from(categories)
         .where(and(
@@ -5170,11 +5208,13 @@ ${relationContext}
         }
       }
       
-      res.json({
+      const result = {
         categories: rootCategories,
         flat: allCategories,
         total: allCategories.length,
-      });
+      };
+      apiCache.set(cacheKey, result, CACHE_TTL.CATEGORIES);
+      res.json(result);
     } catch (error) {
       console.error("Failed to fetch categories:", error);
       res.status(500).json({ error: "Failed to fetch categories" });
@@ -5208,6 +5248,14 @@ ${relationContext}
   app.get("/api/businesses", async (req, res) => {
     try {
       const { categoryId, subcategoryId, featured, origin, page, limit, skipCount } = req.query;
+      
+      const cacheKey = `businesses:${categoryId||''}:${subcategoryId||''}:${featured||''}:${origin||''}:${page||1}:${limit||500}:${skipCount||''}`;
+      const cached = apiCache.get<any>(cacheKey);
+      if (cached) {
+        res.json(cached);
+        return;
+      }
+      
       const result = await storage.getApprovedBusinesses({
         categoryId: categoryId as string,
         subcategoryId: subcategoryId as string,
@@ -5224,6 +5272,7 @@ ${relationContext}
         if (categoryId === 'youtuber') {
           result.businesses.sort((a, b) => parseSubscriberCount(b.phone) - parseSubscriberCount(a.phone));
         }
+        apiCache.set(cacheKey, result, CACHE_TTL.BUSINESSES);
         res.json(result);
         return;
       }

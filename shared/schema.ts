@@ -794,6 +794,10 @@ export const businessRegistrations = pgTable("business_registrations", {
   createdAtIdx: index("business_registrations_created_at_idx").on(table.createdAt),
   statusCategoryIdx: index("business_registrations_status_category_idx").on(table.status, table.categoryId),
   statusOriginIdx: index("business_registrations_status_origin_idx").on(table.status, table.businessOrigin),
+  statusActiveIdx: index("business_registrations_status_active_idx").on(table.status, table.isActive),
+  statusActiveCategoryIdx: index("business_registrations_status_active_category_idx").on(table.status, table.isActive, table.categoryId),
+  statusActiveOriginIdx: index("business_registrations_status_active_origin_idx").on(table.status, table.isActive, table.businessOrigin),
+  statusActiveOrderIdx: index("business_registrations_status_active_order_idx").on(table.status, table.isActive, table.order),
 }));
 
 export const insertBusinessRegistrationSchema = createInsertSchema(businessRegistrations).omit({
