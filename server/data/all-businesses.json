@@ -14880,14 +14880,15 @@
         "name": "Prime 환전소(안트엉)",
         "categoryId": "vn-exchange",
         "subcategoryId": null,
-        "description": "다낭 안트엉 한인 관광 거리 레로(Lê Lợi) 거리에 위치한 한인 밀집 지역 대표 환전소. 프라임 환전소(Prime Exchange)는 환전 외에도 오토바이 렌탈·비자런 서비스까지 한 곳에서 해결할 수 있어 안트엉 지역에서 가장 편리한 종합 서비스 환전소로 꼽힙니다. 환율은 한시장과 거의 동일하거나 때로는 더 유리한 경우도 있으며, 안트엉 숙소에 묵는 여행객은 한시장까지 이동하지 않고도 좋은 환율로 환전할 수 있어 시간과 교통비를 절약할 수 있습니다.",
+        "description": "다낭 안트엉 외국인 거리 레러이(Lê Lợi)에 위치한 외국인 밀집 지역 대표 환전소. \n프라임 환전소(Prime Exchange)는 환전 외에도 오토바이 렌탈·비자런 서비스까지 한 곳에서 해결할 수 있어 안트엉 지역에서 가장 편리한 종합 서비스 환전소로 꼽힙니다. \n환율은 한시장과 거의 동일하거나 때로는 더 유리한 경우도 있으며, 안트엉 숙소에 묵는 여행객은 한시장까지 이동하지 않고도 좋은 환율로 환전할 수 있어 시간과 교통비를 절약할 수 있습니다.",
         "businessOrigin": "vietnamese",
         "mainImage": "/currency-images/prime-exchange.jpg",
         "galleryImages": [],
         "services": [
             "환전",
             "오토바이렌탈",
-            "비자런서비스"
+            "비자런서비스",
+            "계좌이체 환전"
         ],
         "menuTitle": null,
         "menuItems": [],
@@ -14900,16 +14901,17 @@
         "youtubeUrl": null,
         "website": null,
         "deliverykUrl": null,
-        "address": "28 Le Lo, Ngũ Hanh Son, Da Nang",
+        "address": "26 Le Lo, Ngũ Hanh Son, Da Nang",
         "mapUrl": "https://maps.app.goo.gl/BBcrXQ2LeGiot42m9",
         "gpsLocation": "16.053248264526324, 108.24497335765989",
-        "latitude": 16.053247,
-        "longitude": 108.24497,
+        "latitude": 16.053091,
+        "longitude": 108.24479,
         "businessHours": {
             "holiday": "",
             "weekday": "매일 08:00 ~ 19:00",
-            "weekend": "매일 08:00 ~ 19:00",
-            "breakTime": ""
+            "weekend": "",
+            "breakTime": "",
+            "emergencyClosure": ""
         },
         "alerts": [],
         "status": "approved",
@@ -24462,5 +24464,108 @@
         "viewCount": 0,
         "createdAt": "2026-04-07T04:27:10.355Z",
         "updatedAt": "2026-04-07T04:27:10.355Z"
+    },
+    {
+        "id": "vn-kim-gia-exchange",
+        "userId": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
+        "name": "Kim Gia 환전소",
+        "categoryId": "vn-exchange",
+        "subcategoryId": null,
+        "businessOrigin": "vietnamese",
+        "description": "다낭 한시장(Chợ Hàn) 바로 인근에 위치한 다낭 최고 인기 환전소 중 하나. 김지아(Kim Gia) 환전소는 오랫동안 한국인 여행객들 사이에서 입소문이 난 곳으로, 다낭 내 최상위권 환율을 제공합니다. 특히 한국 계좌이체를 통한 환전 서비스가 가능하여 현금 없이 다낭에 도착한 여행객도 편리하게 이용할 수 있는 것이 가장 큰 장점입니다. 한시장 쇼핑 동선에서 자연스럽게 방문할 수 있으며, 한국어 소통이 가능하여 환율 문의와 거래가 편리합니다.",
+        "mainImage": "/objects/uploads/7b68629d-7cd1-4669-9f70-ddf22c22b5a0",
+        "galleryImages": [],
+        "services": [
+            "달러환전",
+            "원화환전",
+            "계좌이체환전",
+            "한국어 가능"
+        ],
+        "phone": "+84-123-456-789",
+        "kakaoUrl": "https://pf.kakao.com/kimgia",
+        "website": null,
+        "address": "한시장 인근, 다낭",
+        "mapUrl": "https://maps.app.goo.gl/fn9eZJBNLokd6i1T7",
+        "latitude": 16.0678,
+        "longitude": 108.2123,
+        "businessHours": {
+            "holiday": "",
+            "weekday": "08:00 - 18:00",
+            "weekend": "08:00 - 17:00",
+            "breakTime": ""
+        },
+        "menuTitle": "환전 시세",
+        "menuItems": [
+            {
+                "name": "100달러",
+                "price": "2,650,000"
+            },
+            {
+                "name": "5만원",
+                "price": "910,000"
+            },
+            {
+                "name": "계좌이체",
+                "price": "175"
+            }
+        ],
+        "alerts": [],
+        "status": "approved",
+        "isActive": true,
+        "isFeatured": false,
+        "order": 1,
+        "isPremium": false,
+        "isPaid": false
+    },
+    {
+        "id": "vn-kim-yen-exchange",
+        "userId": "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac",
+        "name": "Kim Yen 환전소",
+        "categoryId": "vn-exchange",
+        "subcategoryId": null,
+        "businessOrigin": "vietnamese",
+        "description": "다낭 한시장(Chợ Hàn) 인근에 위치한 다낭 대표 환전소. \n김옌(Kim Yen) 환전소는 다낭 현지에서 가장 좋은 환율을 제공하는 곳 중 하나로 한국인 여행객들에게 꾸준히 사랑받는 환전소 입니다. \n호텔이나 은행, 공항 환전 대비 유리한 환율로 환전할 수 있으며, 빠르고 친절한 서비스가 강점입니다. \n한시장 쇼핑 전후로 방문하기 편리한 위치에 자리하고 있으며, 소액부터 큰 금액까지 환전이 가능합니다.",
+        "mainImage": "/objects/uploads/72ec76a7-ab58-41c2-bf32-422689fa3495",
+        "galleryImages": [],
+        "services": [
+            "달러환전",
+            "원화환전"
+        ],
+        "phone": "+84-234-567-890",
+        "kakaoUrl": "https://pf.kakao.com/kimyen",
+        "website": null,
+        "address": "한시장 인근, 다낭",
+        "mapUrl": "https://maps.app.goo.gl/85hNfVRUSK49ZqVT6",
+        "latitude": 16.067942,
+        "longitude": 108.224785,
+        "businessHours": {
+            "holiday": "",
+            "weekday": "08:00 - 18:00",
+            "weekend": "08:00 - 17:00",
+            "breakTime": "",
+            "emergencyClosure": ""
+        },
+        "menuTitle": "환전 시세",
+        "menuItems": [
+            {
+                "name": "100달러",
+                "price": "2,640,000"
+            },
+            {
+                "name": "5만원",
+                "price": "905,000"
+            },
+            {
+                "name": "계좌이체",
+                "price": "17"
+            }
+        ],
+        "alerts": [],
+        "status": "approved",
+        "isActive": true,
+        "isFeatured": false,
+        "order": 2,
+        "isPremium": false,
+        "isPaid": false
     }
 ]
