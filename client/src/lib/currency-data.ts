@@ -75,7 +75,7 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
   {
     id: "5",
     name: "Yes 환전소(미케비치)",
-    description: "미케비치 인근 무엉탄 호텔 뒤쪽에 위치한 Yes 환전소입니다. 한국인 사장님이 운영하는 정식 등록 환전 업소로, 2025년 초 오픈하였습니다. 대부분의 환전소가 오전~오후 일찍 문을 닫는 것과 달리 매일 밤 10시까지 운영하여 급한 환전이 필요할 때 유용합니다. 전자 계수기를 구비하고 있어 투명하고 신뢰할 수 있는 환전 서비스를 제공합니다. 연중무휴 운영.",
+    description: "미케비치 인근 무엉탄 호텔 뒤쪽에 위치한 Yes 환전소입니다. 한국인 사장님이 운영하는 정식 등록 환전 업소로, 2026년 초 오픈하였습니다. 매일 밤 10시까지 운영하여 급한 환전이 필요할 때 유용합니다. 전자 계수기를 구비하고 있어 투명하고 신뢰할 수 있는 환전 서비스를 제공합니다. 연중무휴 운영.",
     address: "2 Phan Tôn, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
     image: "/currency-images/yes-exchange.jpg",
     mapUrl: "https://maps.app.goo.gl/vLsn9S2LhdDRCUsz5",
