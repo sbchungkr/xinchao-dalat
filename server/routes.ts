@@ -523,31 +523,28 @@ async function migrateHairSalonData() {
 }
 
 async function seedKostarClinicIfMissing() {
+  type BizInsert = typeof businessRegistrations.$inferInsert;
+  const row: BizInsert = {
+    id: 'kor-clinic-kostar',
+    name: '코스타 (Ko-Star)',
+    description: '코스타(Ko-Star)는 다낭 응우하인선(Ngũ Hành Sơn) 지구에 위치한 한인 운영 프리미엄 피부클리닉입니다. 한국식 피부 관리 노하우와 최신 레이저·미용 의료 장비를 결합하여, 다낭에서 한국 수준의 피부 시술을 경험할 수 있습니다. 한국어 상담이 가능하며 편안한 환경에서 시술을 받을 수 있어 여행 중 방문은 물론 장기 거주 한인들에게도 신뢰받는 클리닉입니다. 레이저 토닝, 피부 미백, 색소·잡티 제거, 리프팅, 탄력 케어, 여드름·트러블 치료, 제모 등 다양한 피부 시술을 제공합니다. 밝고 모던한 인테리어로 쾌적한 진료 환경을 갖추고 있습니다.',
+    categoryId: 'clinic',
+    subcategoryId: 'clinic',
+    businessOrigin: 'korean',
+    status: 'approved',
+    isActive: true,
+    shortId: 1241,
+    address: 'Đỗ Bá/03 Lã Xuân Oai, Ngã Tư Ngũ Hành Sơn, Đà Nẵng 550000 베트남',
+    latitude: 16.05185506645189,
+    longitude: 108.24740040304133,
+    mapUrl: 'https://maps.app.goo.gl/rYZXfNXbgdYXsUjP9',
+    businessHours: { weekday: '월~토 오전 8:30~오후 6:00', holiday: '일요일 휴무' },
+    mainImage: '/images/kostar.jpg',
+    userId: '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3',
+  };
   try {
-    const existing = await db.select({ id: businessRegistrations.id })
-      .from(businessRegistrations)
-      .where(eq(businessRegistrations.id, 'kor-clinic-kostar'))
-      .limit(1);
-    if (existing.length > 0) return;
-    await db.insert(businessRegistrations).values({
-      id: 'kor-clinic-kostar',
-      name: '코스타 (Ko-Star)',
-      description: '코스타(Ko-Star)는 다낭 응우하인선(Ngũ Hành Sơn) 지구에 위치한 한인 운영 프리미엄 피부클리닉입니다. 한국식 피부 관리 노하우와 최신 레이저·미용 의료 장비를 결합하여, 다낭에서 한국 수준의 피부 시술을 경험할 수 있습니다. 한국어 상담이 가능하며 편안한 환경에서 시술을 받을 수 있어 여행 중 방문은 물론 장기 거주 한인들에게도 신뢰받는 클리닉입니다. 레이저 토닝, 피부 미백, 색소·잡티 제거, 리프팅, 탄력 케어, 여드름·트러블 치료, 제모 등 다양한 피부 시술을 제공합니다. 밝고 모던한 인테리어로 쾌적한 진료 환경을 갖추고 있습니다.',
-      categoryId: 'clinic',
-      subcategoryId: 'clinic',
-      businessOrigin: 'korean',
-      status: 'approved',
-      isActive: true,
-      shortId: 1241,
-      address: 'Đỗ Bá/03 Lã Xuân Oai, Ngã Tư Ngũ Hành Sơn, Đà Nẵng 550000 베트남',
-      latitude: 16.05185506645189,
-      longitude: 108.24740040304133,
-      mapUrl: 'https://maps.app.goo.gl/rYZXfNXbgdYXsUjP9',
-      businessHours: { weekday: '월~토 오전 8:30~오후 6:00', holiday: '일요일 휴무' } as any,
-      mainImage: '/images/kostar.jpg',
-      userId: '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3',
-    } as any);
-    console.log('[seed] 코스타(Ko-Star) 피부클리닉 등록 완료');
+    await db.insert(businessRegistrations).values(row).onConflictDoNothing();
+    console.log('[seed] 코스타(Ko-Star) 피부클리닉 등록 완료 (또는 이미 존재)');
   } catch (e) {
     console.error('[seed] 코스타 등록 실패:', e);
   }
