@@ -36,6 +36,7 @@ const EXCHANGE_BUSINESS_IDS: Record<string, string> = {
   "1": "vn-kim-gia-exchange",
   "2": "vn-kim-yen-exchange",
   "4": "vn-prime-exchange",
+  "5": "vn-yes-exchange",
 };
 
 // Shop-specific passwords

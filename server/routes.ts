@@ -531,6 +531,35 @@ async function migrateHairSalonData() {
   }
 }
 
+async function seedYesExchangeIfMissing() {
+  type BizInsert = typeof businessRegistrations.$inferInsert;
+  const row: BizInsert = {
+    id: 'vn-yes-exchange',
+    name: 'Yes 환전소',
+    description: '미케비치 인근 무엉탄 호텔 뒤쪽에 위치한 Yes 환전소입니다. 한국인 사장님이 운영하는 정식 등록 환전 업소로, 2025년 초 오픈하였습니다. 대부분의 환전소가 오전~오후 일찍 문을 닫는 것과 달리 매일 오전 8시부터 밤 10시까지 늦은 시간까지 운영하여 급한 환전이 필요할 때 매우 유용합니다. 정식 환전 등록 업소이며 전자 계수기를 구비하고 있어 투명하고 신뢰할 수 있는 환전 서비스를 제공합니다. 한국어 소통 가능하며 연중무휴로 운영됩니다.',
+    categoryId: 'vn-exchange',
+    subcategoryId: null,
+    businessOrigin: 'vietnamese',
+    status: 'approved',
+    isActive: true,
+    shortId: 2299,
+    address: '2 Phan Tôn, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng 550000 베트남',
+    latitude: 16.053170596383236,
+    longitude: 108.24715855801341,
+    mapUrl: 'https://maps.app.goo.gl/vLsn9S2LhdDRCUsz5',
+    businessHours: { weekday: '매일 08:00 ~ 22:00', holiday: '연중무휴' } as any,
+    mainImage: '/currency-images/yes-exchange.jpg',
+    userId: '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3',
+  };
+  try {
+    await db.insert(businessRegistrations).values(row).onConflictDoNothing();
+    apiCache.invalidate('businesses:');
+    console.log('[seed] Yes 환전소 등록 완료 (또는 이미 존재)');
+  } catch (e) {
+    console.error('[seed] Yes 환전소 등록 실패:', e);
+  }
+}
+
 async function seedKostarClinicIfMissing() {
   type BizInsert = typeof businessRegistrations.$inferInsert;
   const row: BizInsert = {
@@ -574,6 +603,7 @@ export async function registerRoutes(
   await cleanupOldTimestampSeedIds();
   await migrateHairSalonData();
   await seedKostarClinicIfMissing();
+  await seedYesExchangeIfMissing();
   
   // Register object storage routes for file uploads
   registerObjectStorageRoutes(app);
