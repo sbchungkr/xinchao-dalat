@@ -3,8 +3,9 @@ import {
   Pencil, X, Plus, Check, MapPin, Clock, Phone, Globe, 
   MessageCircle, Upload, Loader2, Trash2, Image as ImageIcon,
   ChevronDown, ChevronUp, Gift, Tag, Bell, Camera, UtensilsCrossed, Tags, List,
-  Copy, ExternalLink
+  Copy, ExternalLink, QrCode
 } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -250,6 +251,7 @@ export function BusinessDetailEditor({
   const [newAlertType, setNewAlertType] = useState<Alert["type"]>("notice");
   const [expandedAlerts, setExpandedAlerts] = useState<Set<string>>(new Set());
   const [showCancelConfirm, setShowCancelConfirm] = useState(false);
+  const [showQR, setShowQR] = useState(false);
   
   const mainImageInputRef = useRef<HTMLInputElement>(null);
   const galleryImageInputRef = useRef<HTMLInputElement>(null);
@@ -544,41 +546,8 @@ export function BusinessDetailEditor({
             </Button>
           </div>
           
-          {/* URL 섹션 — 기존 업소 편집 시만 표시 */}
-          {isEditMode && businessId && (
-            <div className="mb-4 mt-12 p-3 bg-[#F8FAFC] dark:bg-[#1E293B] rounded-xl border border-[#E2E8F0] dark:border-[#334155]">
-              <p className="text-[10px] font-semibold text-[#64748B] dark:text-[#94A3B8] mb-1.5 uppercase tracking-wide">업소 URL</p>
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-[#0F172A] dark:text-white truncate flex-1 font-mono">
-                  {businessShortId ? `${window.location.origin}/places/${businessShortId}` : `${window.location.origin}/places/business-${businessId}`}
-                </span>
-                <button
-                  className="shrink-0 p-1 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
-                  onClick={() => {
-                    const url = businessShortId ? `${window.location.origin}/places/${businessShortId}` : `${window.location.origin}/places/business-${businessId}`;
-                    navigator.clipboard.writeText(url);
-                    toast({ title: "URL이 복사되었습니다", duration: 2000 });
-                  }}
-                  title="URL 복사"
-                  data-testid="button-editor-copy-url"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                </button>
-                <a href={businessShortId ? `${window.location.origin}/places/${businessShortId}` : `${window.location.origin}/places/business-${businessId}`} target="_blank" rel="noopener noreferrer">
-                  <button
-                    className="shrink-0 p-1 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
-                    title="새 탭에서 열기"
-                    data-testid="button-editor-open-url"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </button>
-                </a>
-              </div>
-            </div>
-          )}
-
           {/* Basic Info Section */}
-          <div className="mb-5" style={{ marginTop: isEditMode && businessId ? '0' : '50px' }}>
+          <div className="mb-5" style={{ marginTop: '50px' }}>
             <div className="flex items-start justify-between gap-2">
               <div className="flex-1">
                 {editingSection === "basic" ? (
@@ -658,6 +627,61 @@ export function BusinessDetailEditor({
               <SectionEditButton section="basic" />
             </div>
           </div>
+
+          {/* URL 섹션 — 기존 업소 편집 시만 표시, 업소이름 아래 */}
+          {isEditMode && businessId && (
+            <div className="mb-5 p-3 bg-[#F8FAFC] dark:bg-[#1E293B] rounded-xl border border-[#E2E8F0] dark:border-[#334155]">
+              <p className="text-[10px] font-semibold text-[#64748B] dark:text-[#94A3B8] mb-1.5 uppercase tracking-wide">업소 URL</p>
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-[#0F172A] dark:text-white truncate flex-1 font-mono">
+                  {businessShortId ? `${window.location.origin}/places/${businessShortId}` : `${window.location.origin}/places/business-${businessId}`}
+                </span>
+                <button
+                  className="shrink-0 p-1 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
+                  onClick={() => {
+                    const url = businessShortId ? `${window.location.origin}/places/${businessShortId}` : `${window.location.origin}/places/business-${businessId}`;
+                    navigator.clipboard.writeText(url);
+                    toast({ title: "URL이 복사되었습니다", duration: 2000 });
+                  }}
+                  title="URL 복사"
+                  data-testid="button-editor-copy-url"
+                >
+                  <Copy className="w-3.5 h-3.5" />
+                </button>
+                <a href={businessShortId ? `${window.location.origin}/places/${businessShortId}` : `${window.location.origin}/places/business-${businessId}`} target="_blank" rel="noopener noreferrer">
+                  <button
+                    className="shrink-0 p-1 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
+                    title="새 탭에서 열기"
+                    data-testid="button-editor-open-url"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </button>
+                </a>
+                <button
+                  className="shrink-0 p-1 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
+                  onClick={() => setShowQR(!showQR)}
+                  title="QR코드"
+                  data-testid="button-editor-qr"
+                >
+                  <QrCode className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              {showQR && (
+                <div className="mt-3 flex flex-col items-center gap-2">
+                  <QRCodeSVG
+                    value={businessShortId ? `${window.location.origin}/places/${businessShortId}` : `${window.location.origin}/places/business-${businessId}`}
+                    size={120}
+                    bgColor="#ffffff"
+                    fgColor="#000000"
+                    level="M"
+                  />
+                  <p className="text-[10px] text-[#64748B] text-center break-all">
+                    {businessShortId ? `${window.location.origin}/places/${businessShortId}` : `${window.location.origin}/places/business-${businessId}`}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Description Section */}
           <div className="mb-5">

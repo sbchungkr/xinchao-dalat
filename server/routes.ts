@@ -383,6 +383,15 @@ async function cleanupOldTimestampSeedIds() {
     if (rows.length > 0) {
       console.log(`[migrate] 구버전 timestamp seed ID ${rows.length}개 삭제:`, rows.map((r: any) => r.id));
     }
+    // 1b. 샘플 카페 vn-cf-001~007 삭제 (프로덕션 DB 잔존 데이터 제거)
+    const deletedSampleCafes = await db.execute(
+      sqlDrizzle`DELETE FROM business_registrations WHERE id IN ('vn-cf-001','vn-cf-002','vn-cf-003','vn-cf-004','vn-cf-005','vn-cf-006','vn-cf-007') RETURNING id, name`
+    );
+    const sampleCafeRows = (deletedSampleCafes as any).rows ?? [];
+    if (sampleCafeRows.length > 0) {
+      console.log(`[migrate] 샘플 카페 ${sampleCafeRows.length}개 삭제:`, sampleCafeRows.map((r: any) => `${r.id}(${r.name})`));
+      apiCache.invalidate('businesses:');
+    }
     // 2. 중복/구버전 환전소 ID 정리 (메인화면 미연결 또는 ID 변경된 레코드)
     // 2a. kim-my-kim-exchange → vn-prime-exchange 이름 변경 (프로덕션 대응)
     const existingPrime = await db.select({ id: businessRegistrations.id })

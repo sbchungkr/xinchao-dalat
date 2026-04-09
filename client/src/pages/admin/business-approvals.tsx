@@ -778,37 +778,7 @@ export default function BusinessApprovals() {
             </div>
           </div>
 
-          {/* URL 행 - 업소이름 바로 아래 */}
           <div className="flex items-center gap-1 mt-0.5">
-            <span className="text-[10px] text-[#94A3B8] truncate flex-1">{getBusinessUrl(business.id, (business as any).shortId)}</span>
-            <button
-              className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
-              onClick={() => copyUrl(business.id, (business as any).shortId)}
-              title="URL 복사"
-              data-testid={`button-copy-url-${business.id}`}
-            >
-              <Copy className="w-3 h-3" />
-            </button>
-            <a href={getBusinessUrl(business.id, (business as any).shortId)} target="_blank" rel="noopener noreferrer">
-              <button
-                className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
-                title="새 탭에서 열기"
-                data-testid={`button-open-url-${business.id}`}
-              >
-                <ExternalLink className="w-3 h-3" />
-              </button>
-            </a>
-            <button
-              className="p-0.5 text-[#94A3B8] hover:text-[#1E3A5F] dark:hover:text-blue-400 transition-colors"
-              onClick={() => setQrTarget({ id: business.id, name: business.name, shortId: (business as any).shortId })}
-              title="QR코드"
-              data-testid={`button-qr-${business.id}`}
-            >
-              <QrCode className="w-3 h-3" />
-            </button>
-          </div>
-
-          <div className="flex items-center gap-1 -mt-0.5">
             <p className="text-xs text-[#64748B] truncate flex-1">{getCategoryName(business.categoryId)}</p>
             <Badge variant="secondary" className="h-4 px-1 text-[10px] shrink-0 flex items-center gap-0.5">
               <Eye className="w-2.5 h-2.5" />
@@ -955,7 +925,7 @@ export default function BusinessApprovals() {
         {/* Origin tabs with flags */}
         <div className="flex bg-[#E8E8E8] dark:bg-[#1E293B] rounded-xl p-1">
           <button
-            onClick={() => { setBusinessOriginFilter("korean"); setGridPage(1); }}
+            onClick={() => { setBusinessOriginFilter("korean"); setSelectedCategory(null); setGridPage(1); }}
             className="flex-1 py-2.5 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
             style={{ 
               backgroundColor: businessOriginFilter === "korean" ? "#1E3A5F" : "transparent",
@@ -967,7 +937,7 @@ export default function BusinessApprovals() {
             한인업소
           </button>
           <button
-            onClick={() => { setBusinessOriginFilter("vietnamese"); setGridPage(1); }}
+            onClick={() => { setBusinessOriginFilter("vietnamese"); setSelectedCategory(null); setGridPage(1); }}
             className="flex-1 py-2.5 px-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
             style={{ 
               backgroundColor: businessOriginFilter === "vietnamese" ? "#1E3A5F" : "transparent",
