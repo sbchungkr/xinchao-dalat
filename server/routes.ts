@@ -544,6 +544,7 @@ async function seedKostarClinicIfMissing() {
   };
   try {
     await db.insert(businessRegistrations).values(row).onConflictDoNothing();
+    apiCache.invalidate('businesses:');
     console.log('[seed] 코스타(Ko-Star) 피부클리닉 등록 완료 (또는 이미 존재)');
   } catch (e) {
     console.error('[seed] 코스타 등록 실패:', e);
