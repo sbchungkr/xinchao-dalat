@@ -230,8 +230,9 @@ async function seedVietnameseBusinessesIfEmpty() {
     
     const vnMassageSeedIds = ['vn-ms-001','vn-ms-002','vn-ms-003','vn-ms-004','vn-ms-005','vn-ms-006'];
     const vnCafeSeedIds    = ['vn-cf-001','vn-cf-002','vn-cf-003','vn-cf-004','vn-cf-005','vn-cf-006','vn-cf-007'];
-    const vnMassageMissing = vnMassageSeedIds.some(id => !existingMassageIds.has(id));
-    const vnCafeMissing    = vnCafeSeedIds.some(id => !existingCafeIds.has(id));
+    // count=0일 때만 초기 시드 (삭제된 업소 재삽입 방지)
+    const vnMassageMissing = existingMassageIds.size === 0;
+    const vnCafeMissing    = existingCafeIds.size === 0;
 
     if (vnMassageMissing) {
       console.log("[seed] vn-massage missing entries detected, seeding...");
@@ -605,8 +606,8 @@ async function seedVietnameseBusinessesIfEmpty() {
       const allBiz = JSON.parse(fs.readFileSync(allBizPath, 'utf-8'));
       const sportsBiz = allBiz.filter((b: any) => b.categoryId === 'vn-sports');
       
-      if (vnSportsCount < sportsBiz.length) {
-        console.log(`[seed] vn-sports: DB(${vnSportsCount}) < JSON(${sportsBiz.length}), seeding missing...`);
+      if (vnSportsCount === 0) {
+        console.log(`[seed] vn-sports: empty, seeding initial data...`);
         const existing = await db.select({ id: businessRegistrations.id }).from(businessRegistrations)
           .where(eq(businessRegistrations.categoryId, 'vn-sports'));
         const existingIds = new Set(existing.map((r: any) => r.id));
@@ -652,8 +653,8 @@ async function seedVietnameseBusinessesIfEmpty() {
       const korSportsCount = Number(korSportsResult[0]?.count || 0);
       const korSportsBiz = allBiz.filter((b: any) => b.categoryId === 'sports');
       
-      if (korSportsCount < korSportsBiz.length) {
-        console.log(`[seed] korean sports: DB(${korSportsCount}) < JSON(${korSportsBiz.length}), seeding missing...`);
+      if (korSportsCount === 0) {
+        console.log(`[seed] korean sports: empty, seeding initial data...`);
         const existingKor = await db.select({ id: businessRegistrations.id }).from(businessRegistrations)
           .where(eq(businessRegistrations.categoryId, 'sports'));
         const existingKorIds = new Set(existingKor.map((r: any) => r.id));
@@ -700,8 +701,8 @@ async function seedVietnameseBusinessesIfEmpty() {
       const korBankCount = Number(korBankResult[0]?.count || 0);
       const korBankBiz = allBiz.filter((b: any) => b.categoryId === 'bank');
       
-      if (korBankCount < korBankBiz.length) {
-        console.log(`[seed] korean bank: DB(${korBankCount}) < JSON(${korBankBiz.length}), seeding missing...`);
+      if (korBankCount === 0) {
+        console.log(`[seed] korean bank: empty, seeding initial data...`);
         const existingBank = await db.select({ id: businessRegistrations.id }).from(businessRegistrations)
           .where(eq(businessRegistrations.categoryId, 'bank'));
         const existingBankIds = new Set(existingBank.map((r: any) => r.id));
