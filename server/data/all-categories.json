@@ -510,6 +510,16 @@
     "businessOrigin": "vietnamese"
   },
   {
+    "id": "vn-cafe-cake",
+    "name": "케이크샵",
+    "icon": "🎂",
+    "parentId": "vn-cafe",
+    "level": 2,
+    "sortOrder": 21,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
     "id": "vn-clinic-hospital",
     "name": "종합병원",
     "icon": null,
