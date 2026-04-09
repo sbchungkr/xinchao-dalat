@@ -690,6 +690,16 @@
     "businessOrigin": "korean"
   },
   {
+    "id": "clinic-skin",
+    "name": "클리닉",
+    "icon": "Sparkles",
+    "parentId": "clinic",
+    "level": 2,
+    "sortOrder": 3,
+    "isActive": true,
+    "businessOrigin": "korean"
+  },
+  {
     "id": "exchange-dragon-bridge",
     "name": "용다리 인근",
     "icon": null,
@@ -1831,7 +1841,7 @@
   },
   {
     "id": "clinic",
-    "name": "약국/의원",
+    "name": "병의원/약국",
     "icon": "Stethoscope",
     "parentId": null,
     "level": 1,
