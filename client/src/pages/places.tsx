@@ -1494,19 +1494,34 @@ function getCategoryFallbackImage(categoryId: string, businessOrigin?: string): 
   return SAMPLE_IMAGES[categoryId] || SAMPLE_IMAGES["massage"];
 }
 
+// sessionStorage에서 업소 탐색 상태 읽기
+const readPlacesNavState = () => {
+  try {
+    const saved = sessionStorage.getItem('places_nav_state');
+    return saved ? JSON.parse(saved) : null;
+  } catch { return null; }
+};
+
 export default function Places() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
   const { user } = useAuth();
-  const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
-  const [selectedSubcategory, setSelectedSubcategory] = useState<string>("전체");
+  // 마운트 시 sessionStorage에서 이전 카테고리 상태 복원 (뒤로가기 지원)
+  const [expandedCategory, setExpandedCategory] = useState<string | null>(
+    () => readPlacesNavState()?.expandedCategory || null
+  );
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>(
+    () => readPlacesNavState()?.selectedSubcategory || "전체"
+  );
   const [selectedSubSubcategory, setSelectedSubSubcategory] = useState<string>("전체");
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const [lightboxImages, setLightboxImages] = useState<string[]>([]);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [businessOriginTab, setBusinessOriginTab] = useState<"korean" | "vietnamese">("korean");
+  const [businessOriginTab, setBusinessOriginTab] = useState<"korean" | "vietnamese">(
+    () => readPlacesNavState()?.businessOriginTab || "korean"
+  );
   
   // Nearby places state
   const [nearbyMode, setNearbyMode] = useState(false);
@@ -1531,23 +1546,14 @@ export default function Places() {
   const [cameFromMyList] = useState(urlFromParam === 'my-list');
   const [, setLocation] = useLocation();
 
-  // 업소 상세에서 뒤로가기 시 카테고리 상태 복원
+  // 카테고리 상태 변경 시마다 sessionStorage에 저장 (뒤로가기 복원용)
   useEffect(() => {
-    const shouldRestore = sessionStorage.getItem('places_restore_flag');
-    if (shouldRestore) {
-      sessionStorage.removeItem('places_restore_flag');
-      try {
-        const saved = sessionStorage.getItem('places_category_state');
-        if (saved) {
-          const state = JSON.parse(saved);
-          if (state.expandedCategory) setExpandedCategory(state.expandedCategory);
-          if (state.businessOriginTab) setBusinessOriginTab(state.businessOriginTab);
-          if (state.selectedSubcategory) setSelectedSubcategory(state.selectedSubcategory);
-          sessionStorage.removeItem('places_category_state');
-        }
-      } catch {}
-    }
-  }, []);
+    sessionStorage.setItem('places_nav_state', JSON.stringify({
+      expandedCategory,
+      businessOriginTab,
+      selectedSubcategory,
+    }));
+  }, [expandedCategory, businessOriginTab, selectedSubcategory]);
 
   // Set loading state when URL changes to a place ID
   useEffect(() => {
@@ -2113,12 +2119,6 @@ export default function Places() {
     if (selectedPlace) {
       const shortId = selectedPlace.shortId;
       const urlPath = shortId ? `/places/${shortId}` : undefined;
-      // 업소 상세가 열릴 때 카테고리 상태를 sessionStorage에 저장 (뒤로가기 복원용)
-      sessionStorage.setItem('places_category_state', JSON.stringify({
-        expandedCategory,
-        businessOriginTab,
-        selectedSubcategory,
-      }));
       window.history.pushState({ 
         placeDetailOpen: true, 
         placeId: selectedPlace.id,

@@ -295,25 +295,7 @@ export default function PlaceDetailPage() {
   };
 
   const fromParam = new URLSearchParams(window.location.search).get("from");
-  const goBack = () => {
-    if (fromParam === "currency") {
-      setLocation("/currency");
-    } else {
-      // 뒤로가기 시 Places 카테고리 상태 복원 신호 설정
-      sessionStorage.setItem('places_restore_flag', '1');
-      setLocation("/places");
-    }
-  };
-
-  // 브라우저 뒤로가기 제스처 처리 (popstate)
-  useEffect(() => {
-    const handlePopState = () => {
-      // PlaceDetail에서 브라우저 뒤로가기 시 Places가 카테고리 상태를 복원하도록 신호
-      sessionStorage.setItem('places_restore_flag', '1');
-    };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  const goBack = () => setLocation(fromParam === "currency" ? "/currency" : "/places");
 
   const isRestaurant = apiBusiness?.categoryId === "restaurant" || apiBusiness?.categoryId === "vn-restaurant";
   const isYoutuber = apiBusiness?.categoryId === "youtuber";
