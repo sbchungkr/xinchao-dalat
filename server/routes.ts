@@ -589,6 +589,92 @@ async function seedKostarClinicIfMissing() {
   }
 }
 
+async function seedVnShoesBusinesses() {
+  type BizInsert = typeof businessRegistrations.$inferInsert;
+  const adminId = '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3';
+  const businesses: BizInsert[] = [
+    {
+      id: 'vn-imitation-tabalo',
+      name: '따발로 (TABALO)',
+      description: '다낭 응우옌타이혹 거리에 위치한 이미테이션 전문 아웃도어·스포츠 용품점. 다낭 시내에 총 3개 지점이 있으며, 나이키·아디다스·노스페이스 등 유명 브랜드 스타일의 아웃도어 의류·신발·가방 등을 시장보다 한 단계 높은 품질의 이미테이션 상품으로 판매합니다. 오픈 마켓의 물건보다 마감 처리와 소재가 더 깔끔하여 선물용으로도 인기입니다. 한시장과 가까운 Nguyễn Thái Học 거리 지점이 가장 접근성이 좋습니다.',
+      categoryId: 'vn-imitation',
+      subcategoryId: 'outdoor',
+      businessOrigin: 'vietnamese',
+      status: 'approved',
+      isActive: true,
+      shortId: 2300,
+      address: '44 Nguyễn Thái Học, Hải Châu, Đà Nẵng',
+      latitude: 16.069604229431658,
+      longitude: 108.22329216931156,
+      mapUrl: 'https://maps.app.goo.gl/JpKQT5s2dTBcVNmt6',
+      businessHours: { weekday: '매일 AM 8:00~PM 9:30', holiday: '', breakTime: '' } as any,
+      userId: adminId,
+    },
+    {
+      id: 'vn-imitation-eric',
+      name: '에릭슈즈 (Eric Shoes)',
+      description: '다낭 응우옌타이혹 거리에 위치한 이미테이션 스포츠 신발 전문점. 나이키·아디다스·뉴발란스·호카 등 유명 스포츠 브랜드 스타일의 이미테이션 운동화와 스포츠 용품을 판매합니다. 다낭 시내 여러 곳에 지점을 운영하고 있어 접근이 편리하며, 다양한 사이즈와 컬러를 보유하고 있어 원하는 제품을 찾기 쉽습니다. 선물용으로도 인기가 높은 매장입니다.',
+      categoryId: 'vn-imitation',
+      subcategoryId: 'shoes',
+      businessOrigin: 'vietnamese',
+      status: 'approved',
+      isActive: true,
+      shortId: 2301,
+      address: '69 Nguyễn Thái Học, Hải Châu, Đà Nẵng',
+      latitude: 16.06985106013382,
+      longitude: 108.22263033860983,
+      mapUrl: 'https://maps.app.goo.gl/31LYnQEhs8s2mqip9',
+      businessHours: { weekday: '매일 AM 8:00~PM 10:00', holiday: '', breakTime: '' } as any,
+      userId: adminId,
+    },
+    {
+      id: 'vn-imitation-hype',
+      name: '하이프 스니커즈 (Hype Sneakers)',
+      description: '다낭 쯔엉누브엉 거리 379번지에 위치한 스니커즈·액세서리 전문 매장. 나이키·아디다스·조던 등 인기 스니커즈 브랜드 스타일의 운동화와 패션 액세서리를 판매하는 하입(Hype) 컬처 감성의 스니커즈 숍입니다. 세련된 블랙 인테리어로 꾸며진 넓은 매장에 다양한 신발 컬렉션을 갖추고 있으며, 스니커즈 컬렉터들 사이에서도 알려진 쇼핑 명소입니다. 전화: 0777.590108.',
+      categoryId: 'vn-imitation',
+      subcategoryId: 'shoes',
+      businessOrigin: 'vietnamese',
+      status: 'approved',
+      isActive: true,
+      shortId: 2302,
+      address: '379 Trưng Nữ Vương, Hải Châu 2, Hải Châu, Đà Nẵng',
+      latitude: 16.050738082493016,
+      longitude: 108.21558711534416,
+      mapUrl: 'https://maps.app.goo.gl/ShqUeynKav1DMgrb9',
+      businessHours: { weekday: '매일 AM 8:00~PM 10:00', holiday: '', breakTime: '' } as any,
+      mainImage: '/images/hype-sneakers.jpg',
+      phone: '0777590108',
+      userId: adminId,
+    },
+    {
+      id: 'vn-imitation-dinas',
+      name: '디나스 크록스 (Dinas Shoes)',
+      description: '다낭 박당 강변도로에 위치한 크록스 전문 매장. 한시장의 크록스보다 가격은 조금 높은 편이지만, 귀여운 디자인과 좋은 퀄리티로 현지인과 여행객 모두에게 인기 있는 크록스 쇼핑 명소입니다. 클래식 크록스부터 슬라이드형, 다양한 컬러의 지비츠(장식 액세서리)까지 폭넓은 크록스 관련 제품을 구매할 수 있습니다. 박당 강변도로 인근에 위치해 한강 용다리 산책 동선에서 들르기 편리합니다.',
+      categoryId: 'vn-imitation',
+      subcategoryId: 'crocs',
+      businessOrigin: 'vietnamese',
+      status: 'approved',
+      isActive: true,
+      shortId: 2303,
+      address: '216 Bạch Đằng, Phước Ninh, Hải Châu, Đà Nẵng',
+      latitude: 16.067011421881972,
+      longitude: 108.22406525635871,
+      mapUrl: 'https://maps.app.goo.gl/qqrWxC1pjqP99haY6',
+      businessHours: { weekday: '매일 AM 8:00~PM 10:00', holiday: '', breakTime: '' } as any,
+      userId: adminId,
+    },
+  ];
+  for (const row of businesses) {
+    try {
+      await db.insert(businessRegistrations).values(row).onConflictDoNothing();
+    } catch (e: any) {
+      console.error(`[seed] ${row.name} 등록 실패:`, e.message);
+    }
+  }
+  apiCache.invalidate('businesses:');
+  console.log('[seed] 크록스/신발 업소 4곳 등록 완료 (또는 이미 존재)');
+}
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -604,6 +690,7 @@ export async function registerRoutes(
   await migrateHairSalonData();
   await seedKostarClinicIfMissing();
   await seedYesExchangeIfMissing();
+  await seedVnShoesBusinesses();
   
   // Register object storage routes for file uploads
   registerObjectStorageRoutes(app);
