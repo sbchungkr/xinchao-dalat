@@ -242,40 +242,48 @@ export class DatabaseStorage implements IStorage {
     revenueGrowth: number;
   }> {
     const allUsers = await db.select().from(users);
-    const allSessions = await db.select().from(sessions);
     const allPayments = await db.select().from(payments);
-    
+    const allEvents = await db.select().from(analyticsEvents);
+
     const totalUsers = allUsers.length;
     const premiumUsers = allUsers.filter(u => u.tier === "premium").length;
-    
+
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    const todayVisitors = allSessions.filter(s => s.createdAt && new Date(s.createdAt) >= today).length;
-    
+
+    // 오늘 방문자: analytics_events의 고유 session_id 수 (비회원·회원·관리자 모두 포함)
+    const pageViewEvents = allEvents.filter(e => e.eventType === "page_view");
+    const todayPageViews = pageViewEvents.filter(e => e.createdAt && new Date(e.createdAt) >= today);
+    const todayVisitorSet = new Set(todayPageViews.map(e => e.sessionId || e.ipAddress || "unknown"));
+    const todayVisitors = todayVisitorSet.size;
+
     const totalRevenue = allPayments
       .filter(p => p.status === "paid" || p.status === "completed")
       .reduce((sum, p) => sum + (p.amount || 0), 0);
-    
+
     const lastWeek = new Date(today);
     lastWeek.setDate(lastWeek.getDate() - 7);
     const twoWeeksAgo = new Date(today);
     twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 14);
-    
+
     const thisWeekUsers = allUsers.filter(u => u.createdAt && new Date(u.createdAt) >= lastWeek).length;
     const lastWeekUsers = allUsers.filter(u => u.createdAt && new Date(u.createdAt) >= twoWeeksAgo && new Date(u.createdAt) < lastWeek).length;
     const userGrowth = lastWeekUsers > 0 ? Math.round(((thisWeekUsers - lastWeekUsers) / lastWeekUsers) * 100 * 10) / 10 : (thisWeekUsers > 0 ? 100 : 0);
-    
-    const thisWeekSessions = allSessions.filter(s => s.createdAt && new Date(s.createdAt) >= lastWeek).length;
-    const lastWeekSessions = allSessions.filter(s => s.createdAt && new Date(s.createdAt) >= twoWeeksAgo && new Date(s.createdAt) < lastWeek).length;
-    const visitorGrowth = lastWeekSessions > 0 ? Math.round(((thisWeekSessions - lastWeekSessions) / lastWeekSessions) * 100 * 10) / 10 : (thisWeekSessions > 0 ? 100 : 0);
-    
+
+    // 방문자 증감: 이번 주 vs 지난 주 고유 session_id 수
+    const thisWeekViews = pageViewEvents.filter(e => e.createdAt && new Date(e.createdAt) >= lastWeek);
+    const lastWeekViews = pageViewEvents.filter(e => e.createdAt && new Date(e.createdAt) >= twoWeeksAgo && new Date(e.createdAt) < lastWeek);
+    const thisWeekVisitors = new Set(thisWeekViews.map(e => e.sessionId || e.ipAddress || "unknown")).size;
+    const lastWeekVisitors = new Set(lastWeekViews.map(e => e.sessionId || e.ipAddress || "unknown")).size;
+    const visitorGrowth = lastWeekVisitors > 0 ? Math.round(((thisWeekVisitors - lastWeekVisitors) / lastWeekVisitors) * 100 * 10) / 10 : (thisWeekVisitors > 0 ? 100 : 0);
+
     const thisWeekPremium = allUsers.filter(u => u.tier === "premium" && u.updatedAt && new Date(u.updatedAt) >= lastWeek).length;
     const premiumGrowth = premiumUsers > 0 ? Math.round((thisWeekPremium / premiumUsers) * 100 * 10) / 10 : 0;
-    
+
     const thisWeekRevenue = allPayments.filter(p => (p.status === "paid" || p.status === "completed") && p.createdAt && new Date(p.createdAt) >= lastWeek).reduce((sum, p) => sum + (p.amount || 0), 0);
     const lastWeekRevenue = allPayments.filter(p => (p.status === "paid" || p.status === "completed") && p.createdAt && new Date(p.createdAt) >= twoWeeksAgo && new Date(p.createdAt) < lastWeek).reduce((sum, p) => sum + (p.amount || 0), 0);
     const revenueGrowth = lastWeekRevenue > 0 ? Math.round(((thisWeekRevenue - lastWeekRevenue) / lastWeekRevenue) * 100 * 10) / 10 : (thisWeekRevenue > 0 ? 100 : 0);
-    
+
     return {
       totalUsers,
       todayVisitors,
@@ -289,96 +297,103 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getTrafficTrends(days: number): Promise<Array<{ date: string; visitors: number; pageViews: number }>> {
-    const allSessions = await db.select().from(sessions);
+    // analytics_events에서 직접 조회 — 비회원/관리자 포함 모든 방문자 반영
     const allEvents = await db.select().from(analyticsEvents);
+    const pageViewEvents = allEvents.filter(e => e.eventType === "page_view");
     const result: Array<{ date: string; visitors: number; pageViews: number }> = [];
-    
+
     for (let i = days - 1; i >= 0; i--) {
       const date = new Date();
       date.setDate(date.getDate() - i);
       date.setHours(0, 0, 0, 0);
       const nextDate = new Date(date);
       nextDate.setDate(nextDate.getDate() + 1);
-      
-      const visitors = allSessions.filter(s => {
-        if (!s.createdAt) return false;
-        const created = new Date(s.createdAt);
-        return created >= date && created < nextDate;
-      }).length;
-      
-      const pageViews = allEvents.filter(e => {
+
+      const dayEvents = pageViewEvents.filter(e => {
         if (!e.createdAt) return false;
         const created = new Date(e.createdAt);
-        return created >= date && created < nextDate && e.eventType === "page_view";
-      }).length;
-      
+        return created >= date && created < nextDate;
+      });
+
+      // 고유 session_id를 방문자 수로 계산 (같은 사람이 여러 페이지를 봐도 1명)
+      const visitorSet = new Set(dayEvents.map(e => e.sessionId || e.ipAddress || "unknown"));
+      const visitors = visitorSet.size;
+      const pageViews = dayEvents.length;
+
       result.push({
         date: `${date.getMonth() + 1}/${date.getDate()}`,
         visitors,
-        pageViews: pageViews || visitors * 3
+        pageViews,
       });
     }
-    
+
     return result;
   }
 
   async getWeeklyVisitors(): Promise<Array<{ day: string; visitors: number }>> {
-    const allSessions = await db.select().from(sessions);
+    const allEvents = await db.select().from(analyticsEvents);
+    const pageViewEvents = allEvents.filter(e => e.eventType === "page_view");
     const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const result: Array<{ day: string; visitors: number }> = [];
-    
+
     for (let i = 6; i >= 0; i--) {
       const date = new Date();
       date.setDate(date.getDate() - i);
       date.setHours(0, 0, 0, 0);
       const nextDate = new Date(date);
       nextDate.setDate(nextDate.getDate() + 1);
-      
-      const visitors = allSessions.filter(s => {
-        if (!s.createdAt) return false;
-        const created = new Date(s.createdAt);
+
+      const dayEvents = pageViewEvents.filter(e => {
+        if (!e.createdAt) return false;
+        const created = new Date(e.createdAt);
         return created >= date && created < nextDate;
-      }).length;
-      
+      });
+
+      const visitorSet = new Set(dayEvents.map(e => e.sessionId || e.ipAddress || "unknown"));
       result.push({
         day: dayNames[date.getDay()],
-        visitors
+        visitors: visitorSet.size,
       });
     }
-    
+
     return result;
   }
 
   async getCountryDistribution(): Promise<Array<{ country: string; count: number; color: string }>> {
-    const allSessions = await db.select().from(sessions);
-    const countryMap: Record<string, number> = {};
-    
-    for (const session of allSessions) {
-      const country = session.country || "Unknown";
-      countryMap[country] = (countryMap[country] || 0) + 1;
+    // analytics_events에서 국가별 고유 방문자 수 집계
+    const allEvents = await db.select().from(analyticsEvents);
+    const pageViewEvents = allEvents.filter(e => e.eventType === "page_view");
+    const countryMap: Record<string, Set<string>> = {};
+
+    for (const e of pageViewEvents) {
+      const country = e.country || "Unknown";
+      if (!countryMap[country]) countryMap[country] = new Set();
+      countryMap[country].add(e.sessionId || e.ipAddress || "unknown");
     }
-    
+
     const colors: Record<string, string> = {
       "Korea": "#3B82F6",
-      "KR": "#3B82F6", 
+      "KR": "#3B82F6",
       "Vietnam": "#10B981",
       "VN": "#10B981",
+      "LOCAL": "#6366F1",
+      "US": "#F59E0B",
       "Unknown": "#94A3B8"
     };
-    
+
     const result = Object.entries(countryMap)
-      .map(([country, countVal]) => ({
-        country: country === "KR" ? "Korea" : country === "VN" ? "Vietnam" : country === "Unknown" ? "Unknown" : country,
-        count: countVal,
+      .map(([country, visitorSet]) => ({
+        country: country === "KR" ? "Korea" : country === "VN" ? "Vietnam" : country,
+        count: visitorSet.size,
         color: colors[country] || "#F59E0B"
       }))
       .sort((a, b) => b.count - a.count)
       .slice(0, 5);
-    
+
     if (result.length === 0) {
       return [{ country: "No Data", count: 0, color: "#94A3B8" }];
     }
-    
+
     return result;
   }
 
