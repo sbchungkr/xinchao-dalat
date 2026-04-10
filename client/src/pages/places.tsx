@@ -1530,7 +1530,25 @@ export default function Places() {
   const [initialUrlPlaceId] = useState(urlPlaceId);
   const [cameFromMyList] = useState(urlFromParam === 'my-list');
   const [, setLocation] = useLocation();
-  
+
+  // 업소 상세에서 뒤로가기 시 카테고리 상태 복원
+  useEffect(() => {
+    const shouldRestore = sessionStorage.getItem('places_restore_flag');
+    if (shouldRestore) {
+      sessionStorage.removeItem('places_restore_flag');
+      try {
+        const saved = sessionStorage.getItem('places_category_state');
+        if (saved) {
+          const state = JSON.parse(saved);
+          if (state.expandedCategory) setExpandedCategory(state.expandedCategory);
+          if (state.businessOriginTab) setBusinessOriginTab(state.businessOriginTab);
+          if (state.selectedSubcategory) setSelectedSubcategory(state.selectedSubcategory);
+          sessionStorage.removeItem('places_category_state');
+        }
+      } catch {}
+    }
+  }, []);
+
   // Set loading state when URL changes to a place ID
   useEffect(() => {
     if (urlPlaceId && !selectedPlace) {
@@ -2095,6 +2113,12 @@ export default function Places() {
     if (selectedPlace) {
       const shortId = selectedPlace.shortId;
       const urlPath = shortId ? `/places/${shortId}` : undefined;
+      // 업소 상세가 열릴 때 카테고리 상태를 sessionStorage에 저장 (뒤로가기 복원용)
+      sessionStorage.setItem('places_category_state', JSON.stringify({
+        expandedCategory,
+        businessOriginTab,
+        selectedSubcategory,
+      }));
       window.history.pushState({ 
         placeDetailOpen: true, 
         placeId: selectedPlace.id,
