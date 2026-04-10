@@ -12,8 +12,12 @@ import {
   Menu,
   Search,
   Settings,
-  Bell
+  Bell,
+  QrCode,
+  X
 } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -122,6 +126,7 @@ export default function Home() {
   const [titleIndex, setTitleIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
   const [isSlideMenuOpen, setIsSlideMenuOpen] = useState(false);
+  const [showQRModal, setShowQRModal] = useState(false);
 
   const { data: notifications = [] } = useQuery<Notification[]>({
     queryKey: ["/api/notifications"],
@@ -191,6 +196,15 @@ export default function Home() {
           </p>
         </div>
         <div className="flex items-center gap-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-10 w-10 text-white hover:bg-white/20 rounded-full"
+            data-testid="button-qrcode"
+            onClick={() => setShowQRModal(true)}
+          >
+            <QrCode className="!w-5 !h-5" strokeWidth={2} />
+          </Button>
           {user && (
             <Link href="/notifications">
               <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20 rounded-full relative" data-testid="button-notifications">
@@ -231,6 +245,49 @@ export default function Home() {
       </main>
       
       <AnnouncementPopup />
+
+      {/* QR Code Modal */}
+      <Dialog open={showQRModal} onOpenChange={setShowQRModal}>
+        <DialogContent className="max-w-xs w-full p-0 overflow-hidden rounded-2xl border-0 shadow-2xl" data-testid="modal-qrcode">
+          <div className="flex flex-col items-center" style={{ backgroundColor: primaryColor }}>
+            <div className="w-full flex justify-end px-4 pt-4">
+              <button
+                onClick={() => setShowQRModal(false)}
+                className="text-white/80 hover:text-white transition-colors"
+                data-testid="button-close-qr"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex flex-col items-center px-8 pb-4 -mt-1">
+              <img src={mangoLogo} alt="씬짜오 다낭" className="w-10 h-10 rounded-full mb-2 shadow" />
+              <h2 className="text-white font-bold text-lg leading-tight">씬짜오 다낭</h2>
+              <p className="text-white/80 text-xs mb-5">xinchao.co.kr</p>
+              <div className="bg-white rounded-xl p-4 shadow-lg">
+                <QRCodeSVG
+                  value="https://xinchao.co.kr"
+                  size={200}
+                  bgColor="#ffffff"
+                  fgColor="#1A1A1A"
+                  level="M"
+                  imageSettings={{
+                    src: mangoLogo,
+                    x: undefined,
+                    y: undefined,
+                    height: 36,
+                    width: 36,
+                    opacity: 1,
+                    excavate: true,
+                  }}
+                />
+              </div>
+              <p className="text-white/70 text-xs text-center mt-4 mb-2">
+                QR코드를 스캔하면<br />씬짜오 다낭 앱으로 이동합니다
+              </p>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
