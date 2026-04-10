@@ -255,7 +255,6 @@ async function migratePrimeExchangeBusiness(pool: pg.Pool) {
       )
       ON CONFLICT (id) DO UPDATE SET
         name = EXCLUDED.name,
-        description = EXCLUDED.description,
         main_image = EXCLUDED.main_image,
         services = EXCLUDED.services,
         phone = EXCLUDED.phone,
@@ -264,8 +263,6 @@ async function migratePrimeExchangeBusiness(pool: pg.Pool) {
         latitude = EXCLUDED.latitude,
         longitude = EXCLUDED.longitude,
         business_hours = EXCLUDED.business_hours,
-        status = EXCLUDED.status,
-        is_active = EXCLUDED.is_active,
         updated_at = NOW()
     `);
     console.log("Prime 환전소 business upserted successfully");
@@ -418,15 +415,12 @@ async function migrateVnRestaurantData(pool: pg.Pool) {
           name = EXCLUDED.name,
           subcategory_id = EXCLUDED.subcategory_id,
           main_image = EXCLUDED.main_image,
-          description = EXCLUDED.description,
           address = EXCLUDED.address,
           map_url = EXCLUDED.map_url,
           gps_location = EXCLUDED.gps_location,
           latitude = EXCLUDED.latitude,
           longitude = EXCLUDED.longitude,
           business_hours = EXCLUDED.business_hours,
-          status = EXCLUDED.status,
-          is_active = EXCLUDED.is_active,
           updated_at = NOW()`,
         [b.id, b.name, b.sub, b.desc, b.img, b.addr, b.map, b.gps, b.lat, b.lng, hours]
       );
@@ -508,15 +502,12 @@ async function migrateVnCafeData(pool: pg.Pool) {
           name = EXCLUDED.name,
           subcategory_id = EXCLUDED.subcategory_id,
           main_image = EXCLUDED.main_image,
-          description = EXCLUDED.description,
           address = EXCLUDED.address,
           map_url = EXCLUDED.map_url,
           gps_location = EXCLUDED.gps_location,
           latitude = EXCLUDED.latitude,
           longitude = EXCLUDED.longitude,
           business_hours = EXCLUDED.business_hours,
-          status = EXCLUDED.status,
-          is_active = EXCLUDED.is_active,
           updated_at = NOW()`,
         [b.id, b.name, b.sub, b.desc, b.img, b.addr, b.map, b.gps, b.lat, b.lng, hours]
       );
@@ -571,15 +562,12 @@ async function migrateVnHotelData(pool: pg.Pool) {
           name = EXCLUDED.name,
           subcategory_id = EXCLUDED.subcategory_id,
           main_image = EXCLUDED.main_image,
-          description = EXCLUDED.description,
           address = EXCLUDED.address,
           map_url = EXCLUDED.map_url,
           gps_location = EXCLUDED.gps_location,
           latitude = EXCLUDED.latitude,
           longitude = EXCLUDED.longitude,
           business_hours = EXCLUDED.business_hours,
-          status = EXCLUDED.status,
-          is_active = EXCLUDED.is_active,
           updated_at = NOW()`,
         [b.id, b.name, b.sub, b.desc, b.img, b.addr, b.map, b.gps, b.lat, b.lng, hours]
       );
@@ -713,7 +701,6 @@ async function migrateVnOtherBusinesses(pool: pg.Pool) {
           name = EXCLUDED.name,
           category_id = EXCLUDED.category_id,
           subcategory_id = EXCLUDED.subcategory_id,
-          description = EXCLUDED.description,
           main_image = EXCLUDED.main_image,
           gallery_images = EXCLUDED.gallery_images,
           services = EXCLUDED.services,
@@ -734,8 +721,6 @@ async function migrateVnOtherBusinesses(pool: pg.Pool) {
           gps_location = EXCLUDED.gps_location,
           is_premium = EXCLUDED.is_premium,
           is_paid = EXCLUDED.is_paid,
-          status = 'approved',
-          is_active = true,
           updated_at = NOW()`,
         [
           b.id,
@@ -891,7 +876,6 @@ async function migrateAllBusinesses(pool: pg.Pool) {
           name            = EXCLUDED.name,
           category_id     = EXCLUDED.category_id,
           subcategory_id  = EXCLUDED.subcategory_id,
-          description     = EXCLUDED.description,
           main_image      = CASE WHEN EXCLUDED.main_image IS NOT NULL THEN EXCLUDED.main_image ELSE business_registrations.main_image END,
           gallery_images  = CASE WHEN array_length(EXCLUDED.gallery_images, 1) > 0 THEN EXCLUDED.gallery_images ELSE business_registrations.gallery_images END,
           services        = EXCLUDED.services,
@@ -912,8 +896,6 @@ async function migrateAllBusinesses(pool: pg.Pool) {
           gps_location    = EXCLUDED.gps_location,
           is_premium      = EXCLUDED.is_premium,
           is_paid         = EXCLUDED.is_paid,
-          status          = EXCLUDED.status,
-          is_active       = EXCLUDED.is_active,
           updated_at      = NOW()`,
         [
           b.id,

@@ -44,7 +44,7 @@
   --color-background-tertiary: #E6E6E6;
   
   /* ===== Typography ===== */
-  --font-family-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-family-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
   --font-size-h1: 32px;
   --font-size-h2: 28px;
   --font-size-h3: 24px;
