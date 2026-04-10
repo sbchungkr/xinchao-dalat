@@ -365,27 +365,40 @@ export class DatabaseStorage implements IStorage {
     const pageViewEvents = allEvents.filter(e => e.eventType === "page_view");
     const countryMap: Record<string, Set<string>> = {};
 
-    for (const e of pageViewEvents) {
-      const country = e.country || "Unknown";
-      if (!countryMap[country]) countryMap[country] = new Set();
-      countryMap[country].add(e.sessionId || e.ipAddress || "unknown");
-    }
-
-    const colors: Record<string, string> = {
-      "Korea": "#3B82F6",
-      "KR": "#3B82F6",
-      "Vietnam": "#10B981",
-      "VN": "#10B981",
-      "LOCAL": "#6366F1",
-      "US": "#F59E0B",
-      "Unknown": "#94A3B8"
+    const normalize = (raw: string | null | undefined): string => {
+      if (!raw || raw.toLowerCase() === "unknown") return "기타";
+      if (raw === "KR") return "한국";
+      if (raw === "VN") return "베트남";
+      if (raw === "JP") return "일본";
+      if (raw === "US") return "미국";
+      if (raw === "CN") return "중국";
+      if (raw === "TH") return "태국";
+      if (raw === "LOCAL") return "로컬";
+      return raw;
     };
+
+    const colorMap: Record<string, string> = {
+      "한국": "#3B82F6",
+      "베트남": "#10B981",
+      "일본": "#F97316",
+      "미국": "#F59E0B",
+      "중국": "#EF4444",
+      "태국": "#A855F7",
+      "로컬": "#6366F1",
+      "기타": "#94A3B8",
+    };
+
+    for (const e of pageViewEvents) {
+      const label = normalize(e.country);
+      if (!countryMap[label]) countryMap[label] = new Set();
+      countryMap[label].add(e.sessionId || e.ipAddress || "unknown");
+    }
 
     const result = Object.entries(countryMap)
       .map(([country, visitorSet]) => ({
-        country: country === "KR" ? "Korea" : country === "VN" ? "Vietnam" : country,
+        country,
         count: visitorSet.size,
-        color: colors[country] || "#F59E0B"
+        color: colorMap[country] || "#F59E0B",
       }))
       .sort((a, b) => b.count - a.count)
       .slice(0, 5);

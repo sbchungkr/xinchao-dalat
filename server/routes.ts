@@ -1,5 +1,6 @@
 import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
+import geoipLib from "geoip-lite";
 import { storage } from "./storage";
 import { db } from "./db";
 import * as fs from "fs";
@@ -92,9 +93,15 @@ async function refreshYoutuberSubscribers() {
   }
 }
 
-// Simple country detection (placeholder - can be enhanced with IP geolocation service)
-async function getCountryFromIp(ip: string): Promise<string> {
-  return "unknown";
+function getCountryFromIp(ip: string): string {
+  if (!ip || ip === "127.0.0.1" || ip === "::1" || ip.startsWith("192.168.") || ip.startsWith("10.") || ip.startsWith("172.")) {
+    return "LOCAL";
+  }
+  try {
+    const geo = geoipLib.lookup(ip);
+    if (geo?.country) return geo.country;
+  } catch (_) {}
+  return "Unknown";
 }
 
 // Extract coordinates from Google Maps URL (short or full URL)
@@ -1663,7 +1670,9 @@ ${relationContext}
           const c = new Date(e.createdAt);
           return c >= date && c < nextDate;
         });
-        const dayVisitors = dayEvents.length;
+        // 방문자: 고유 session_id 수 (동일인이 여러 페이지 봐도 1명)
+        const dayVisitorSet = new Set(dayEvents.map(e => e.sessionId || e.ipAddress || "unknown"));
+        const dayVisitors = dayVisitorSet.size;
         const dayPageViews = dayEvents.length;
 
         trafficData.push({
@@ -1737,8 +1746,16 @@ ${relationContext}
       // 국가별 분류 (analyticsEvents country 기준)
       const countryCountMap: Record<string, number> = {};
       for (const e of periodPageViews) {
-        const country = e.country || "Unknown";
-        const mapped = country === "KR" ? "한국" : country === "VN" ? "베트남" : country === "JP" ? "일본" : country === "US" ? "미국" : country === "Unknown" ? "기타" : country;
+        const raw = e.country || "Unknown";
+        const mapped =
+          raw === "KR" ? "한국" :
+          raw === "VN" ? "베트남" :
+          raw === "JP" ? "일본" :
+          raw === "US" ? "미국" :
+          raw === "CN" ? "중국" :
+          raw === "TH" ? "태국" :
+          raw === "LOCAL" ? "로컬" :
+          (raw.toLowerCase() === "unknown") ? "기타" : raw;
         countryCountMap[mapped] = (countryCountMap[mapped] || 0) + 1;
       }
       const totalCountry = Math.max(Object.values(countryCountMap).reduce((s, v) => s + v, 0), 1);
@@ -1890,31 +1907,18 @@ ${relationContext}
       // 즉시 응답 후 비동기로 처리 (응답 지연 제거)
       res.json({ success: true });
 
-      // 국가 조회 + 버퍼 적재 (응답 대기 없이 백그라운드 처리)
-      getCountryFromIp(ip).then((country) => {
-        bufferAnalyticsEvent({
-          eventType: "page_view",
-          userId,
-          sessionId: sid || null,
-          placeId: null,
-          metadata: { path: reqPath || "/" },
-          ipAddress: ip,
-          country,
-          userAgent,
-          createdAt: now,
-        });
-      }).catch(() => {
-        bufferAnalyticsEvent({
-          eventType: "page_view",
-          userId,
-          sessionId: sid || null,
-          placeId: null,
-          metadata: { path: reqPath || "/" },
-          ipAddress: ip,
-          country: null,
-          userAgent,
-          createdAt: now,
-        });
+      // 국가 조회 (동기) + 버퍼 적재
+      const country = getCountryFromIp(ip);
+      bufferAnalyticsEvent({
+        eventType: "page_view",
+        userId,
+        sessionId: sid || null,
+        placeId: null,
+        metadata: { path: reqPath || "/" },
+        ipAddress: ip,
+        country,
+        userAgent,
+        createdAt: now,
       });
     } catch (error) {
       res.status(500).json({ error: "Failed to track page view" });
@@ -1932,7 +1936,7 @@ ${relationContext}
 
       const forwarded = req.headers["x-forwarded-for"];
       const ip = (typeof forwarded === "string" ? forwarded.split(",")[0].trim() : req.ip) || req.socket.remoteAddress || "";
-      const country = await getCountryFromIp(ip);
+      const country = getCountryFromIp(ip);
       const userId = req.user?.id || null;
 
       await storage.createAnalyticsEvent({
@@ -1975,7 +1979,7 @@ ${relationContext}
 
       const fwd = req.headers["x-forwarded-for"];
       const ip = (typeof fwd === "string" ? fwd.split(",")[0].trim() : req.ip) || req.socket.remoteAddress || "";
-      const country = await getCountryFromIp(ip);
+      const country = getCountryFromIp(ip);
       
       await storage.createAnalyticsEvent({
         eventType: "coupon_use",
@@ -9190,6 +9194,34 @@ ${relationContext}
     refreshYoutuberSubscribers();
     setInterval(() => refreshYoutuberSubscribers(), 7 * 24 * 60 * 60 * 1000);
   }, 10 * 60 * 1000);
+
+  // 기존 analytics_events의 unknown 국가 데이터 geoip로 일회성 업데이트
+  (async () => {
+    try {
+      if (!geoipLib) return;
+      // unknown(대소문자 무관)인 레코드에서 고유 IP만 추출
+      const rows = await db.execute(sql`
+        SELECT DISTINCT ip_address FROM analytics_events
+        WHERE lower(country) = 'unknown' AND ip_address IS NOT NULL AND ip_address != ''
+      `);
+      const ips: string[] = (rows.rows as any[]).map((r: any) => r.ip_address);
+      let updated = 0;
+      for (const ip of ips) {
+        const country = getCountryFromIp(ip);
+        if (country && country !== "Unknown") {
+          await db.execute(sql`
+            UPDATE analytics_events SET country = ${country}
+            WHERE ip_address = ${ip} AND lower(country) = 'unknown'
+          `);
+          updated++;
+        }
+      }
+      if (updated > 0) console.log(`[analytics] 기존 unknown 국가 ${updated}개 IP 업데이트 완료`);
+      else console.log(`[analytics] unknown 국가 업데이트 없음 (이미 처리됐거나 해당 없음)`);
+    } catch (e: any) {
+      console.warn("[analytics] 국가 업데이트 실패:", e.message);
+    }
+  })();
 
   // Auto-delete notifications older than 30 days (runs daily at startup + every 24h)
   async function purgeOldNotifications() {
