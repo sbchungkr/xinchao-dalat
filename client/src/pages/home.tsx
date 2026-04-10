@@ -248,7 +248,7 @@ export default function Home() {
 
       {/* QR Code Modal */}
       <Dialog open={showQRModal} onOpenChange={setShowQRModal}>
-        <DialogContent className="max-w-xs w-full p-0 overflow-hidden rounded-2xl border-0 shadow-2xl" data-testid="modal-qrcode">
+        <DialogContent className="max-w-xs w-full p-0 overflow-hidden rounded-2xl border-0 shadow-2xl [&>button]:hidden" data-testid="modal-qrcode">
           <div className="flex flex-col items-center" style={{ backgroundColor: primaryColor }}>
             <div className="w-full flex justify-end px-4 pt-4">
               <button
