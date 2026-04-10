@@ -12,6 +12,7 @@ import travelTipsData from "@/data/travel-tips.json";
 import premiumData from "@/data/premium-data.json";
 import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
 import { AIRPORT_SECTIONS } from "@/lib/airport-data";
+import { convertKakaoEmoticons } from "@/lib/kakao-emoticons";
 
 interface SearchResult {
   id: string;
@@ -494,7 +495,7 @@ export default function Search() {
                     {result.name}
                   </h3>
                   <p className="text-xs text-[#666666] dark:text-[#BBBBBB] line-clamp-2">
-                    {result.description}
+                    {convertKakaoEmoticons(result.description)}
                   </p>
                   <span 
                     className="inline-block text-xs px-2 py-0.5 rounded-full text-white mt-1"

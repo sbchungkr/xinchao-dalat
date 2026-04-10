@@ -22,6 +22,7 @@ import { useToast } from "@/hooks/use-toast";
 import { BusinessDetailEditor } from "@/components/business-detail-editor";
 import { clearBusinessHoursCache } from "@/lib/business-hours";
 import { usePlacesData } from "@/hooks/use-places-data";
+import { convertKakaoEmoticons } from "@/lib/kakao-emoticons";
 
 // 썸네일 URL 생성 헬퍼 함수
 function getThumbnailUrl(imageUrl: string | undefined): string {
@@ -457,7 +458,7 @@ export default function MyBusiness() {
                     )}
                     <p className="text-sm text-[#64748B] mb-1">{getCategoryName(business.categoryId)}</p>
                     {business.description && (
-                      <p className="text-sm text-[#64748B] line-clamp-2">{business.description}</p>
+                      <p className="text-sm text-[#64748B] line-clamp-2">{convertKakaoEmoticons(business.description)}</p>
                     )}
                     {business.status === "rejected" && business.rejectionReason && (
                       <p className="text-sm text-red-500 mt-2">거절 사유: {business.rejectionReason}</p>

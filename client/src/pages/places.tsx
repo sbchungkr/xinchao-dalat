@@ -15,6 +15,7 @@ import { getBusinessStatus } from "@/lib/business-hours";
 import { parseSearchQuery, EXAMPLE_QUERIES, type ParsedSearchQuery } from "@/lib/search-parser";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { convertKakaoEmoticons } from "@/lib/kakao-emoticons";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 
@@ -488,7 +489,7 @@ function SearchModal({
                       {place.name}
                     </h3>
                     <p className="text-sm text-gray-500 dark:text-gray-400 truncate">
-                      {place.address || place.description}
+                      {place.address || convertKakaoEmoticons(place.description)}
                     </p>
                     {place.businessHours?.weekday && (
                       <p className="text-xs text-gray-400 dark:text-gray-500 mt-1 flex items-center gap-1">

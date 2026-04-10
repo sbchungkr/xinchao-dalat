@@ -13,6 +13,7 @@ import { ReservationModal, type AffiliateBusiness } from "@/components/reservati
 import { useBusinessStatus } from "@/hooks/use-business-status";
 import mikazukiImage from "@assets/미카즈키온천_1766918427816.jpg";
 import hotSpringParkImage from "@assets/핫스프링파크_1766918431636.jpg";
+import { convertKakaoEmoticons } from "@/lib/kakao-emoticons";
 
 interface MenuItem {
   name: string;
@@ -39,7 +40,6 @@ const PLACE_IMAGES_BY_ID: Record<string, string> = {
 const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "massage": "마사지",
   "restaurant": "식당",
-  "vn-restaurant": "식당",
   "barbershop": "이발관/미용실",
   "cafe": "카페",
   "sauna": "사우나",
@@ -421,7 +421,7 @@ export default function PlaceDetailPage() {
                 )}
               </div>
               <p className="text-xs text-[#999999] dark:text-[#888888] mt-0.5">{subcategoryName}</p>
-              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-3 leading-relaxed whitespace-pre-line">{apiBusiness.description}</p>
+              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-3 leading-relaxed whitespace-pre-line">{convertKakaoEmoticons(apiBusiness.description)}</p>
             </div>
 
             {activeAlerts.length > 0 && (
