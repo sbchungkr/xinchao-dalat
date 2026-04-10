@@ -663,6 +663,26 @@ async function seedVnShoesBusinesses() {
       businessHours: { weekday: '매일 AM 8:00~PM 10:00', holiday: '', breakTime: '' } as any,
       userId: adminId,
     },
+    // vn-souvenir 카테고리 (크록스/신발 섹션)에 하이프 스니커즈 추가
+    {
+      id: 'vn-shoes-hype',
+      name: '하이프 스니커즈 (Hype Sneakers)',
+      description: '다낭 쯔엉누브엉 거리 379번지에 위치한 스니커즈·액세서리 전문 매장. 나이키·아디다스·조던 등 인기 스니커즈 브랜드 스타일의 운동화와 패션 액세서리를 판매하는 하입(Hype) 컬처 감성의 스니커즈 숍입니다. 세련된 블랙 인테리어로 꾸며진 넓은 매장에 다양한 신발 컬렉션을 갖추고 있으며, 스니커즈 컬렉터들 사이에서도 알려진 쇼핑 명소입니다. 전화: 0777.590108.',
+      categoryId: 'vn-souvenir',
+      subcategoryId: 'shoes',
+      businessOrigin: 'vietnamese',
+      status: 'approved',
+      isActive: true,
+      shortId: 2304,
+      address: '379 Trưng Nữ Vương, Hải Châu 2, Hải Châu, Đà Nẵng',
+      latitude: 16.050738082493016,
+      longitude: 108.21558711534416,
+      mapUrl: 'https://maps.app.goo.gl/ShqUeynKav1DMgrb9',
+      businessHours: { weekday: '매일 AM 8:00~PM 10:00', holiday: '', breakTime: '' } as any,
+      mainImage: '/shoes-images/hype-sneakers.jpg',
+      phone: '0777590108',
+      userId: adminId,
+    },
   ];
   for (const row of businesses) {
     try {
@@ -671,8 +691,27 @@ async function seedVnShoesBusinesses() {
       console.error(`[seed] ${row.name} 등록 실패:`, e.message);
     }
   }
+
+  // vn-shoes-* 업소들의 잘못된 mapUrl 수정 (onConflictDoNothing으로는 기존 데이터 수정 불가)
+  const mapUrlFixes = [
+    { id: 'vn-shoes-eric', mapUrl: 'https://maps.app.goo.gl/31LYnQEhs8s2mqip9', phone: '0777590108' },
+    { id: 'vn-shoes-tabalo', mapUrl: 'https://maps.app.goo.gl/JpKQT5s2dTBcVNmt6' },
+    { id: 'vn-shoes-dinas', mapUrl: 'https://maps.app.goo.gl/qqrWxC1pjqP99haY6' },
+  ];
+  for (const fix of mapUrlFixes) {
+    try {
+      const updateData: any = { mapUrl: fix.mapUrl };
+      if (fix.phone) updateData.phone = fix.phone;
+      await db.update(businessRegistrations)
+        .set(updateData)
+        .where(eq(businessRegistrations.id, fix.id));
+    } catch (e: any) {
+      console.error(`[seed] ${fix.id} mapUrl 수정 실패:`, e.message);
+    }
+  }
+
   apiCache.invalidate('businesses:');
-  console.log('[seed] 크록스/신발 업소 4곳 등록 완료 (또는 이미 존재)');
+  console.log('[seed] 크록스/신발 업소 등록 및 mapUrl 수정 완료');
 }
 
 export async function registerRoutes(
