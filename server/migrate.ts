@@ -932,12 +932,25 @@ async function migrateAllBusinesses(pool: pg.Pool) {
     }
     console.log(`Full business sync completed: ${upserted} businesses upserted`);
 
-    // ── Cleanup: 스냅샷에 없는 시더/관리자 업소를 프로덕션에서도 삭제 ──
-    // all-businesses.json 이 개발DB 의 최종 권한(source of truth) 이므로,
-    // 스냅샷에 존재하지 않는 시더/관리자 업소는 배포 시 자동 제거한다.
-    // SEEDER_IDS: migration/seed 데이터로 등록된 업소의 user_id 목록
+    // ── Cleanup 1: 타임스탬프 기반 구 샘플 업소 완전 제거 ──
+    // vn-ms-1774343896725-* 패턴은 스크립트로 생성된 임시 테스트 데이터
+    // 구 JSON 스냅샷에 포함되어 배포 시마다 프로덕션에 부활하던 문제 해결
+    const stalePatternDeleted = await pool.query(
+      `DELETE FROM business_registrations
+       WHERE id ~ '^vn-ms-[0-9]{13}-'
+       RETURNING id, name`
+    );
+    if (stalePatternDeleted.rowCount && stalePatternDeleted.rowCount > 0) {
+      console.log(
+        `Cleanup: removed ${stalePatternDeleted.rowCount} stale timestamp-ID sample businesses:`,
+        stalePatternDeleted.rows.map((r: any) => r.name).join(", ")
+      );
+    }
+
+    // ── Cleanup 2: 스냅샷에 없는 순수 시더 계정 업소만 삭제 ──
+    // 메인 어드민(8e38bea9-54f7...)은 SEEDER_IDS에서 제외:
+    // 관리자가 프로덕션에서 직접 추가한 업소가 스냅샷에 없어도 삭제되지 않도록 보호
     const SEEDER_IDS = [
-      "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3", // 메인 어드민
       "b1eb1ff2-dc8f-44f0-a11f-59dcf54fd0ac", // 시더 계정
       "3e07f9d1-5d31-462f-8555-36a50d22fb78", // 구 어드민 계정
     ];
