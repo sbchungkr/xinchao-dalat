@@ -253,16 +253,16 @@ export default function Home() {
             <div className="w-full flex justify-end px-4 pt-4">
               <button
                 onClick={() => setShowQRModal(false)}
-                className="text-white/80 hover:text-white transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded-full bg-white/25 hover:bg-white/40 transition-colors"
                 data-testid="button-close-qr"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4 text-white" />
               </button>
             </div>
             <div className="flex flex-col items-center px-8 pb-4 -mt-1">
               <img src={mangoLogo} alt="씬짜오 다낭" className="w-10 h-10 rounded-full mb-2 shadow" />
-              <h2 className="text-white font-bold text-lg leading-tight">씬짜오 다낭</h2>
-              <p className="text-white/80 text-xs mb-5">xinchao.co.kr</p>
+              <h2 className="text-white font-bold text-xl leading-tight">씬짜오 다낭</h2>
+              <p className="text-white/80 text-sm mb-5">xinchao.co.kr</p>
               <div className="bg-white rounded-xl p-4 shadow-lg">
                 <QRCodeSVG
                   value="https://xinchao.co.kr"
