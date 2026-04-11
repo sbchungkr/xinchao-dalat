@@ -159,17 +159,20 @@ export default function Home() {
       <SlideMenu isOpen={isSlideMenuOpen} onClose={() => setIsSlideMenuOpen(false)} />
 
       {/* Header with hamburger menu and search */}
-      <header className="px-4 py-2 flex items-center justify-between border-b border-[#E0E0E0] dark:border-[#404244]" style={{ backgroundColor: primaryColor }}>
+      <header className="relative py-2 flex items-center border-b border-[#E0E0E0] dark:border-[#404244]" style={{ backgroundColor: primaryColor }}>
+        {/* 햄버거 — 좌측 여백 최소화 */}
         <Button 
           variant="ghost" 
           size="icon" 
-          className="h-10 w-10 text-white hover:bg-white/20 rounded-full" 
+          className="flex-none h-10 w-10 ml-1 text-white hover:bg-white/20 rounded-full" 
           data-testid="button-menu"
           onClick={() => setIsSlideMenuOpen(true)}
         >
           <Menu className="!w-5 !h-5" strokeWidth={3} />
         </Button>
-        <div className="text-center flex flex-col items-center">
+
+        {/* 타이틀 — 절대 위치로 진정한 가운데 정렬 */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
           <div 
             className="flex items-center gap-1.5 transition-opacity duration-700 ease-in-out"
             style={{ opacity: isVisible ? 1 : 0 }}
@@ -181,7 +184,6 @@ export default function Home() {
             >
               {rotatingTitles[titleIndex].main}
             </h1>
-            <div className="w-6 h-6 sm:w-7 sm:h-7" />
           </div>
           <p 
             className="italic transition-opacity duration-700 ease-in-out"
@@ -195,11 +197,16 @@ export default function Home() {
             {slogans[sloganIndex]}
           </p>
         </div>
-        <div className="flex items-center gap-1">
+
+        {/* 스페이서 */}
+        <div className="flex-1" />
+
+        {/* QR + Bell — 우측 여백 최소화, 아이콘 간격 축소 */}
+        <div className="flex-none flex items-center gap-0 mr-1">
           <Button
             variant="ghost"
             size="icon"
-            className="h-10 w-10 text-white hover:bg-white/20 rounded-full"
+            className="h-10 w-9 text-white hover:bg-white/20 rounded-full"
             data-testid="button-qrcode"
             onClick={() => setShowQRModal(true)}
           >
@@ -207,7 +214,7 @@ export default function Home() {
           </Button>
           {user && (
             <Link href="/notifications">
-              <Button variant="ghost" size="icon" className="h-10 w-10 text-white hover:bg-white/20 rounded-full relative" data-testid="button-notifications">
+              <Button variant="ghost" size="icon" className="h-10 w-9 text-white hover:bg-white/20 rounded-full relative" data-testid="button-notifications">
                 <Bell className="!w-5 !h-5" strokeWidth={2.5} />
                 {unreadCount > 0 && (
                   <span className="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-[10px] rounded-full min-w-[18px] h-[18px] flex items-center justify-center font-bold px-1">
