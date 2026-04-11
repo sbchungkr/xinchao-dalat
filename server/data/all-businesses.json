@@ -26545,7 +26545,7 @@
     "name": "응옥린 스파 (Ngọc Linh Spa)",
     "categoryId": "vn-massage",
     "subcategoryId": "vn-massage-local",
-    "description": "안트엉(Mỹ Khê) 해변 인근에 위치한 인기 로컬 스파입니다. 마사지 전 다과 제공, 마사지 후 주스 서비스로 한국인 여행자들 사이에서 입소문이 난 곳으로 고급스럽지 않지만 서비스가 알차고 가성비가 뛰어납니다. 발마사지·전신마사지·샴푸 서비스를 제공하며, 카카오톡 예약도 가능합니다(NGOCLINHSPA04). 전화: 0935 148 690",
+    "description": "안트엉(Mỹ Khê) 해변 인근에 위치한 인기 로컬 스파입니다. 마사지 전 다과 제공, 마사지 후 주스 서비스로 한국인 여행자들 사이에서 입소문이 난 곳으로 고급스럽지 않지만 서비스가 알차고 가성비가 뛰어납니다. 발마사지·전신마사지·샴푸 서비스를 제공하며, 카카오톡으로 사전 예약이 가능합니다.",
     "address": "04 Phan Tôn, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
     "latitude": 16.053098,
     "longitude": 108.246323,
@@ -26563,7 +26563,9 @@
     "businessHours": {
       "text": "매일 08:30 ~ 24:00"
     },
-    "mainImage": "/massage-images/ngoc-linh-spa.jpg"
+    "mainImage": "/massage-images/ngoc-linh-spa.jpg",
+    "phone": "0935 148 690",
+    "kakaoUrl": "NGOCLINHSPA04"
   },
   {
     "id": "vn-ms-local-kop",
@@ -26597,7 +26599,7 @@
     "name": "코이 스파 (Koi Spa & Coffee)",
     "categoryId": "vn-massage",
     "subcategoryId": "vn-massage-local",
-    "description": "콥 스파와 함께 안트엉 지역 대표 24시간 로컬 스파입니다. 이름처럼 커피도 함께 즐길 수 있는 분위기 있는 공간으로, 야간 마사지를 원하는 한국인 관광객에게 인기가 높습니다. 전신마사지·발마사지·스톤마사지 등 다양한 코스를 가성비 좋게 제공합니다. 주소: 139 Lê Quang Đạo, 전화: 0981 094 409",
+    "description": "콥 스파와 함께 안트엉 지역 대표 24시간 로컬 스파입니다. 이름처럼 커피도 함께 즐길 수 있는 분위기 있는 공간으로, 야간 마사지를 원하는 한국인 관광객에게 인기가 높습니다. 전신마사지·발마사지·스톤마사지 등 다양한 코스를 가성비 좋게 제공합니다.",
     "address": "139 Lê Quang Đạo, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
     "latitude": 16.052286,
     "longitude": 108.245155,
@@ -26615,7 +26617,8 @@
     "businessHours": {
       "text": "24시간 영업"
     },
-    "mainImage": "/massage-images/koi-spa.jpg"
+    "mainImage": "/massage-images/koi-spa.jpg",
+    "phone": "0981 094 409"
   },
   {
     "id": "vn-ms-local-heart",
@@ -26623,7 +26626,7 @@
     "name": "하트 스파 (Heart Spa)",
     "categoryId": "vn-massage",
     "subcategoryId": "vn-massage-local",
-    "description": "쏜짜(Sơn Trà) 지역에 위치한 가성비 뛰어난 로컬 마사지샵입니다. 스톤마사지를 특히 추천하며, 발마사지·전신마사지·샴푸(고이 더우 즈엉 신) 서비스를 제공합니다. 공항 픽업 서비스(무료)도 운영하며, 첫 방문 고객 20% 할인 혜택이 있습니다. 베트남어·한국어·영어 메뉴판을 갖추고 있어 주문이 편리합니다. 전화: 0934541058 / 0934441752",
+    "description": "쏜짜(Sơn Trà) 지역에 위치한 가성비 뛰어난 로컬 마사지샵입니다. 스톤마사지를 특히 추천하며, 발마사지·전신마사지·샴푸(고이 더우 즈엉 신) 서비스를 제공합니다. 공항 픽업 서비스(무료)도 운영하며, 첫 방문 고객 20% 할인 혜택이 있습니다. 베트남어·한국어·영어 메뉴판을 갖추고 있어 주문이 편리합니다.",
     "address": "44c Lâm Hoành, An Hải, Sơn Trà, Đà Nẵng",
     "latitude": 16.062282,
     "longitude": 108.245224,
@@ -26641,7 +26644,8 @@
     "businessHours": {
       "text": "매일 08:00 ~ 익일 02:00"
     },
-    "mainImage": "/massage-images/heart-spa.jpg"
+    "mainImage": "/massage-images/heart-spa.jpg",
+    "phone": "0934541058 / 0934441752"
   },
   {
     "id": "vn-ms-local-cong",

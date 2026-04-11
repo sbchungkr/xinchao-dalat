@@ -515,7 +515,7 @@ export default function PlaceDetailPage() {
                     소통채널
                   </h3>
                   <div className="space-y-1">
-                    {kakaoUrl && (
+                    {kakaoUrl && kakaoUrl.startsWith('http') && (
                       <div className="flex items-center gap-3 py-2">
                         <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
                         <a href={kakaoUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
@@ -523,7 +523,7 @@ export default function PlaceDetailPage() {
                         </a>
                       </div>
                     )}
-                    {!kakaoUrl && <p className="text-sm text-[#999999]">링크 정보 준비 중</p>}
+                    {(!kakaoUrl || !kakaoUrl.startsWith('http')) && <p className="text-sm text-[#999999]">링크 정보 준비 중</p>}
                   </div>
                 </div>
 
@@ -615,6 +615,12 @@ export default function PlaceDetailPage() {
                       <div className="flex items-center gap-3 py-2">
                         <Phone className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                         <a href={`tel:${apiBusiness.phone}`} className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{apiBusiness.phone}</a>
+                      </div>
+                    )}
+                    {kakaoUrl && !kakaoUrl.startsWith('http') && (
+                      <div className="flex items-center gap-3 py-2">
+                        <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" style={{ color: primaryColor }}><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                        <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">카카오톡 ID: {kakaoUrl}</span>
                       </div>
                     )}
                     {apiBusiness.website && (
@@ -709,10 +715,10 @@ export default function PlaceDetailPage() {
                     <span className="text-[11px] font-medium whitespace-nowrap tracking-tighter">제휴업체예약</span>
                   </button>
                   <a
-                    href={kakaoUrl || '#'}
+                    href={(kakaoUrl && kakaoUrl.startsWith('http')) ? kakaoUrl : '#'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex-1 py-3 rounded-2xl flex flex-col items-center justify-center gap-1 no-underline min-w-0 ${kakaoUrl ? '' : 'opacity-50 pointer-events-none'}`}
+                    className={`flex-1 py-3 rounded-2xl flex flex-col items-center justify-center gap-1 no-underline min-w-0 ${(kakaoUrl && kakaoUrl.startsWith('http')) ? '' : 'opacity-50 pointer-events-none'}`}
                     style={{ backgroundColor: '#FEE500', color: '#3A1D1D' }}
                     data-testid="button-kakao-openchat"
                   >
@@ -732,7 +738,7 @@ export default function PlaceDetailPage() {
                   <span className="text-white">배달K</span>
                 </button>
               ) : (
-                kakaoUrl ? (
+                (kakaoUrl && kakaoUrl.startsWith('http')) ? (
                   <a
                     href={kakaoUrl}
                     target="_blank"
