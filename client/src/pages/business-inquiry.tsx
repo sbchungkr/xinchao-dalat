@@ -364,7 +364,7 @@ export default function BusinessInquiryPage() {
                 {selectedCategory === "business" ? (
                   <Select
                     value={formData.title}
-                    onValueChange={(value) => setFormData({ ...formData, title: value })}
+                    onValueChange={(value) => setFormData({ ...formData, title: value, content: "" })}
                   >
                     <SelectTrigger 
                       className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
@@ -417,9 +417,21 @@ export default function BusinessInquiryPage() {
                 <Textarea
                   value={formData.content}
                   onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                  placeholder={selectedCategory === "emergency_notice" 
-                    ? "실종/분실 상황을 자세히 작성해주세요\n(인상착의, 장소, 시간, 연락처 등)" 
-                    : "문의 내용을 자세히 입력해주세요"}
+                  onFocus={() => {
+                    if (formData.title === "입점문의" && !formData.content) {
+                      setFormData(prev => ({
+                        ...prev,
+                        content: "1. 회원아이디: \n2. 입점요망 카테고리(예: 마사지, 식당, 카페 등등): "
+                      }));
+                    }
+                  }}
+                  placeholder={
+                    formData.title === "입점문의"
+                      ? "입점문의의 경우 먼저 회원가입 후에 회원아이디를 기입한 다음 입점문의를 진행해 주세요."
+                      : selectedCategory === "emergency_notice"
+                        ? "실종/분실 상황을 자세히 작성해주세요\n(인상착의, 장소, 시간, 연락처 등)"
+                        : "문의 내용을 자세히 입력해주세요"
+                  }
                   className="bg-[#F8F9FA] dark:bg-[#353739] border-none min-h-[150px]"
                   data-testid="input-content"
                 />
