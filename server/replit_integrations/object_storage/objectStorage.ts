@@ -1,5 +1,5 @@
 import { Storage, File } from "@google-cloud/storage";
-import { Response } from "express";
+import { Request, Response } from "express";
 import { randomUUID } from "crypto";
 import {
   ObjectAclPolicy,
@@ -8,6 +8,18 @@ import {
   getObjectAclPolicy,
   setObjectAclPolicy,
 } from "./objectAcl";
+
+// ── 서버 인메모리 메타데이터 캐시 ──────────────────────────────────────
+// 이미지 요청마다 getMetadata() + getObjectAclPolicy() 2회 GCS 호출 제거
+interface CachedMeta {
+  contentType: string;
+  size: string;
+  etag: string;
+  isPublic: boolean;
+  cachedAt: number;
+}
+const fileMetadataCache = new Map<string, CachedMeta>();
+const META_CACHE_TTL_MS = 60 * 60 * 1000; // 1시간
 
 const REPLIT_SIDECAR_ENDPOINT = "http://127.0.0.1:1106";
 
@@ -95,32 +107,58 @@ export class ObjectStorageService {
   }
 
   // Downloads an object to the response.
-  async downloadObject(file: File, res: Response, cacheTtlSec: number = 3600) {
+  // cacheTtlSec: 브라우저 캐시 TTL (기본 1년, UUID 기반 불변 파일이므로 immutable 적용)
+  async downloadObject(file: File, res: Response, cacheTtlSec: number = 31536000, req?: Request) {
     try {
-      // Get file metadata
-      const [metadata] = await file.getMetadata();
-      // Get the ACL policy for the object.
-      const aclPolicy = await getObjectAclPolicy(file);
-      const isPublic = aclPolicy?.visibility === "public";
-      // Set appropriate headers
+      const cacheKey = file.name;
+      const now = Date.now();
+      let meta = fileMetadataCache.get(cacheKey);
+
+      if (!meta || now - meta.cachedAt > META_CACHE_TTL_MS) {
+        // getMetadata() 한 번으로 contentType·size·ACL 모두 추출 (기존 2회 호출 → 1회)
+        const [rawMeta] = await file.getMetadata();
+        const aclPolicyStr = rawMeta?.metadata?.["custom:aclPolicy"];
+        const aclPolicy: ObjectAclPolicy | null = aclPolicyStr
+          ? JSON.parse(aclPolicyStr as string)
+          : null;
+        meta = {
+          contentType: (rawMeta.contentType as string) || "application/octet-stream",
+          size: String(rawMeta.size ?? ""),
+          etag: String(rawMeta.etag || rawMeta.generation || ""),
+          isPublic: aclPolicy?.visibility === "public",
+          cachedAt: now,
+        };
+        fileMetadataCache.set(cacheKey, meta);
+      }
+
+      // ETag 기반 304 응답 (이미 캐시된 브라우저는 본문 없이 즉시 응답)
+      const etag = `"${meta.etag}"`;
+      if (req) {
+        const ifNoneMatch = req.headers["if-none-match"];
+        if (ifNoneMatch && ifNoneMatch === etag) {
+          res.status(304).end();
+          return;
+        }
+      }
+
+      const cacheDirective = meta.isPublic
+        ? `public, max-age=${cacheTtlSec}, immutable`
+        : `private, max-age=${cacheTtlSec}`;
+
       res.set({
-        "Content-Type": metadata.contentType || "application/octet-stream",
-        "Content-Length": metadata.size,
-        "Cache-Control": `${
-          isPublic ? "public" : "private"
-        }, max-age=${cacheTtlSec}`,
+        "Content-Type": meta.contentType,
+        "Content-Length": meta.size,
+        "Cache-Control": cacheDirective,
+        "ETag": etag,
       });
 
-      // Stream the file to the response
       const stream = file.createReadStream();
-
       stream.on("error", (err) => {
         console.error("Stream error:", err);
         if (!res.headersSent) {
           res.status(500).json({ error: "Error streaming file" });
         }
       });
-
       stream.pipe(res);
     } catch (error) {
       console.error("Error downloading file:", error);
@@ -155,6 +193,7 @@ export class ObjectStorageService {
   }
 
   // Gets the object entity file from the object path.
+  // exists() 체크를 제거해 GCS API 왕복 1회 절감 (스트리밍 시 404는 자동 처리)
   async getObjectEntityFile(objectPath: string): Promise<File> {
     if (!objectPath.startsWith("/objects/")) {
       throw new ObjectNotFoundError();
@@ -173,12 +212,7 @@ export class ObjectStorageService {
     const objectEntityPath = `${entityDir}${entityId}`;
     const { bucketName, objectName } = parseObjectPath(objectEntityPath);
     const bucket = objectStorageClient.bucket(bucketName);
-    const objectFile = bucket.file(objectName);
-    const [exists] = await objectFile.exists();
-    if (!exists) {
-      throw new ObjectNotFoundError();
-    }
-    return objectFile;
+    return bucket.file(objectName);
   }
 
   normalizeObjectEntityPath(
