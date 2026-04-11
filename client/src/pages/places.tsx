@@ -1697,8 +1697,14 @@ export default function Places() {
     let filtered = nearbyData.businesses;
     
     // Filter by current subcategory if selected
+    // Support both short IDs (Korean: 'bakery') and full IDs (Vietnamese: 'vn-cafe-bakery')
     if (selectedSubcategory !== "전체") {
-      filtered = filtered.filter((business: any) => business.subcategory === selectedSubcategory);
+      const cat = categories.find(c => c.id === expandedCategory);
+      const selectedFull = cat?.subcategories?.find((s: any) => s.id === selectedSubcategory)?.fullId;
+      filtered = filtered.filter((business: any) =>
+        business.subcategory === selectedSubcategory ||
+        (selectedFull && business.subcategory === selectedFull)
+      );
     }
     
     // Filter by current category if in a category view
@@ -2215,9 +2221,11 @@ export default function Places() {
     if (selectedSubcategory === "전체") {
       filtered = places.filter(p => p.category === expandedCategory);
     } else {
-      filtered = places.filter(p => 
-        p.category === expandedCategory && 
-        p.subcategory === selectedSubcategory
+      // Support both short IDs (Korean: 'bakery') and full IDs (Vietnamese: 'vn-cafe-bakery')
+      const selectedFull = category.subcategories.find((s: any) => s.id === selectedSubcategory)?.fullId;
+      filtered = places.filter(p =>
+        p.category === expandedCategory &&
+        (p.subcategory === selectedSubcategory || (selectedFull && p.subcategory === selectedFull))
       );
     }
     
