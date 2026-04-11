@@ -932,12 +932,13 @@ async function migrateAllBusinesses(pool: pg.Pool) {
     }
     console.log(`Full business sync completed: ${upserted} businesses upserted`);
 
-    // ── Cleanup 1: 타임스탬프 기반 구 샘플 업소 완전 제거 ──
-    // vn-ms-1774343896725-* 패턴은 스크립트로 생성된 임시 테스트 데이터
-    // 구 JSON 스냅샷에 포함되어 배포 시마다 프로덕션에 부활하던 문제 해결
+    // ── Cleanup 1: 구 샘플 업소 완전 제거 ──
+    // 패턴 1: vn-ms-1774343896725-* — 타임스탬프 기반 임시 테스트 데이터
+    // 패턴 2: vn-ms-001~006 — 초기 샘플 업소 (JSON에서 제거됐어도 혹시 남아있을 경우 보호)
     const stalePatternDeleted = await pool.query(
       `DELETE FROM business_registrations
        WHERE id ~ '^vn-ms-[0-9]{13}-'
+          OR id ~ '^vn-ms-00[0-9]+$'
        RETURNING id, name`
     );
     if (stalePatternDeleted.rowCount && stalePatternDeleted.rowCount > 0) {
