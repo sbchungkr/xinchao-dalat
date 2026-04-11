@@ -73,7 +73,7 @@ export default function Currency() {
   });
 
   // Fetch exchange businesses from DB so admin updates are reflected on cards
-  const { data: exchangeBusinessesData } = useQuery<{ businesses: any[] }>({
+  const { data: exchangeBusinessesData, isFetched: exchangeFetched } = useQuery<{ businesses: any[] }>({
     queryKey: ["/api/businesses", "vn-exchange"],
     queryFn: async () => {
       const res = await fetch("/api/businesses?categoryId=vn-exchange");
@@ -82,31 +82,41 @@ export default function Currency() {
     },
   });
 
-  // Build map: DB business ID → business data
+  // Build map: DB business ID → business data (only active/approved businesses are in this list)
   const exchangeBusinessMap = useMemo(() => {
     const map: Record<string, any> = {};
     (exchangeBusinessesData?.businesses || []).forEach((b: any) => { map[b.id] = b; });
     return map;
   }, [exchangeBusinessesData]);
 
-  // Merge static EXCHANGE_LOCATIONS with live DB data (DB takes priority)
+  // Merge static EXCHANGE_LOCATIONS with live DB data
+  // - DB가 로딩 완료된 후, DB에 연결된 업소가 응답에 없으면(비활성화/삭제) 반드시 숨김
+  // - DB 연결 없는 정적 항목만 항상 표시
   const mergedLocations = useMemo(() => {
-    return EXCHANGE_LOCATIONS.map(loc => {
-      const bizId = EXCHANGE_BUSINESS_IDS[loc.id];
-      if (!bizId) return loc;
-      const db = exchangeBusinessMap[bizId];
-      if (!db) return loc;
-      return {
-        ...loc,
-        name: db.name || loc.name,
-        description: db.description || loc.description,
-        address: db.address || loc.address,
-        mapUrl: db.mapUrl || loc.mapUrl,
-        image: db.mainImage || loc.image,
-        shortId: db.shortId ?? null,
-      };
-    });
-  }, [exchangeBusinessMap]);
+    return EXCHANGE_LOCATIONS
+      .filter(loc => {
+        const bizId = EXCHANGE_BUSINESS_IDS[loc.id];
+        if (!bizId) return true; // DB 연결 없는 정적 항목은 항상 표시
+        // DB 데이터 로딩 완료 후: 해당 업소가 응답에 없으면 비활성화된 것 → 숨김
+        if (exchangeFetched) return !!exchangeBusinessMap[bizId];
+        return true; // 로딩 중에는 일단 표시
+      })
+      .map(loc => {
+        const bizId = EXCHANGE_BUSINESS_IDS[loc.id];
+        if (!bizId) return loc;
+        const db = exchangeBusinessMap[bizId];
+        if (!db) return loc;
+        return {
+          ...loc,
+          name: db.name || loc.name,
+          description: db.description || loc.description,
+          address: db.address || loc.address,
+          mapUrl: db.mapUrl || loc.mapUrl,
+          image: db.mainImage || loc.image,
+          shortId: db.shortId ?? null,
+        };
+      });
+  }, [exchangeBusinessMap, exchangeFetched]);
 
   // Chart state
   const [chartRange, setChartRange] = useState<"day" | "week" | "month">("week");
