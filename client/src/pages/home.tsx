@@ -159,7 +159,7 @@ export default function Home() {
       <SlideMenu isOpen={isSlideMenuOpen} onClose={() => setIsSlideMenuOpen(false)} />
 
       {/* Header with hamburger menu and search */}
-      <header className="relative py-2 flex items-center border-b border-[#E0E0E0] dark:border-[#404244]" style={{ backgroundColor: primaryColor }}>
+      <header className="relative py-3 flex items-center border-b border-[#E0E0E0] dark:border-[#404244]" style={{ backgroundColor: primaryColor }}>
         {/* 햄버거 — 좌측 여백 최소화 */}
         <Button 
           variant="ghost" 
