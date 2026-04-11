@@ -69,6 +69,7 @@ const CATEGORY_ID_KO: Record<string, string> = {
   "tailor": "맞춤옷",
   "laundry": "세탁",
   "travel": "여행사",
+  "tour-agency": "투어여행사",
   "beauty": "뷰티",
   "youtuber": "다낭 유튜버",
   "youtube": "유튜브 채널",
@@ -1450,6 +1451,7 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "bank": "/bank-images/shinhan-bank.jpg",
   "youtuber": "/youtuber-images/youtube-logo.svg",
   "navercafe": "/category-images/navercafe.svg",
+  "tour-agency": "/tour-images/klook.png",
 };
 
 const FLAG_KOREAN = "https://flagcdn.com/w40/kr.png";

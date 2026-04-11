@@ -212,8 +212,17 @@ export default function BusinessDetail() {
   const { isItemSaved, toggleItem } = useSavedItems();
   const { user } = useAuth();
 
+  // 숫자 shortId인지 판별 (예: /places/1234)
+  const isShortId = !!id && /^\d+$/.test(id);
+  const apiUrl = isShortId ? `/api/businesses/short/${id}` : `/api/businesses/${id}`;
+
   const { data: business, isLoading, error } = useQuery<BusinessData>({
     queryKey: ['/api/businesses', id],
+    queryFn: async () => {
+      const res = await fetch(apiUrl, { credentials: 'include' });
+      if (!res.ok) throw new Error('Not found');
+      return res.json();
+    },
     enabled: !!id,
   });
 
@@ -223,11 +232,14 @@ export default function BusinessDetail() {
   
   const businessStatus = useBusinessStatus(business?.businessHours || EMPTY_BUSINESS_HOURS);
 
-  const isFavorite = id ? isItemSaved(id, "business") : false;
+  // 실제 UUID (tracking/저장에 사용) — shortId URL일 때 business.id로 대체
+  const businessId = business?.id ?? id;
+
+  const isFavorite = businessId ? isItemSaved(businessId, "business") : false;
 
   const toggleFavorite = () => {
-    if (!business || !id) return;
-    toggleItem(id, business.name, "business", {
+    if (!business || !businessId) return;
+    toggleItem(businessId, business.name, "business", {
       category: business.categoryId,
       image: business.mainImage || undefined,
       mapUrl: business.mapUrl || undefined,
@@ -235,20 +247,20 @@ export default function BusinessDetail() {
   };
 
   const trackInteraction = async (eventType: string) => {
-    if (!id) return;
+    if (!businessId) return;
     try {
-      await apiRequest("POST", `/api/businesses/${id}/track`, { eventType });
+      await apiRequest("POST", `/api/businesses/${businessId}/track`, { eventType });
     } catch {
     }
   };
 
   const hasTrackedView = useRef(false);
   useEffect(() => {
-    if (id && business && !hasTrackedView.current) {
+    if (businessId && business && !hasTrackedView.current) {
       hasTrackedView.current = true;
       trackInteraction("detail_view");
     }
-  }, [id, business]);
+  }, [businessId, business]);
 
   const openMap = () => {
     if (business?.mapUrl) {
@@ -405,75 +417,102 @@ export default function BusinessDetail() {
           <h1 className="text-2xl font-bold text-[#1A1A1A] dark:text-white mb-2">{business.name}</h1>
           <p className="text-[#666666] dark:text-[#AAAAAA] mb-4 whitespace-pre-wrap">{business.description}</p>
 
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
-            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
-              <MapPin className="w-5 h-5" style={{ color: primaryColor }} />
-              위치 및 연락처
-            </h2>
-            <div className="space-y-3">
+          {business.categoryId === 'tour-agency' ? (
+            /* 투어여행사: 홈페이지 섹션 */
+            <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
+                <Globe className="w-5 h-5" style={{ color: primaryColor }} />
+                홈페이지
+              </h2>
               <div className="flex items-center gap-3">
-                <MapPin className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
-                <span className="text-[#1A1A1A] dark:text-white">{business.address || "주소 정보 없음"}</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <Phone className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
-                {business.phone ? (
-                  <button
-                    onClick={callPhone}
-                    className="text-[#1A1A1A] dark:text-white underline"
-                    data-testid="button-call"
+                <Globe className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
+                {business.website ? (
+                  <a
+                    href={business.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-500 underline break-all"
+                    data-testid="link-website"
                   >
-                    {business.phone}
-                  </button>
+                    {business.website}
+                  </a>
                 ) : (
-                  <span className="text-[#999999]">전화번호 정보 없음</span>
-                )}
-              </div>
-              <div className="flex items-center gap-3">
-                <Clock className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
-                {business.businessHours?.weekday ? (
-                  <div>
-                    <p className="text-[#1A1A1A] dark:text-white">평일: {business.businessHours.weekday}</p>
-                    {business.businessHours.weekend && (
-                      <p className="text-[#1A1A1A] dark:text-white">주말: {business.businessHours.weekend}</p>
-                    )}
-                    {business.businessHours.holiday && (
-                      <p className="text-[#1A1A1A] dark:text-white">휴일: {business.businessHours.holiday}</p>
-                    )}
-                  </div>
-                ) : (
-                  <span className="text-[#999999]">영업시간 정보 없음</span>
+                  <span className="text-[#999999]">홈페이지 정보 없음</span>
                 )}
               </div>
             </div>
-            
-            <div className="flex gap-2 mt-4 pt-4 border-t border-[#E0E0E0] dark:border-[#333]">
-              <button
-                onClick={business.mapUrl ? openMap : undefined}
-                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-semibold ${
-                  business.mapUrl ? 'text-white' : 'text-[#999999] bg-[#E5E5E5] dark:bg-[#333] cursor-not-allowed'
-                }`}
-                style={business.mapUrl ? { backgroundColor: primaryColor } : undefined}
-                disabled={!business.mapUrl}
-                data-testid="button-map"
-              >
-                <MapPin className="w-5 h-5" />
-                지도 보기
-              </button>
-              <button
-                onClick={business.kakaoUrl ? openKakao : undefined}
-                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-semibold ${
-                  business.kakaoUrl ? '' : 'text-[#999999] bg-[#E5E5E5] dark:bg-[#333] cursor-not-allowed'
-                }`}
-                style={business.kakaoUrl ? { backgroundColor: "#FEE500", color: "#1A1A1A" } : undefined}
-                disabled={!business.kakaoUrl}
-                data-testid="button-kakao"
-              >
-                <MessageSquare className="w-5 h-5" />
-                카카오톡
-              </button>
+          ) : (
+            /* 일반 업소: 위치 및 연락처 섹션 */
+            <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
+                <MapPin className="w-5 h-5" style={{ color: primaryColor }} />
+                위치 및 연락처
+              </h2>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <MapPin className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
+                  <span className="text-[#1A1A1A] dark:text-white">{business.address || "주소 정보 없음"}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Phone className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
+                  {business.phone ? (
+                    <button
+                      onClick={callPhone}
+                      className="text-[#1A1A1A] dark:text-white underline"
+                      data-testid="button-call"
+                    >
+                      {business.phone}
+                    </button>
+                  ) : (
+                    <span className="text-[#999999]">전화번호 정보 없음</span>
+                  )}
+                </div>
+                <div className="flex items-center gap-3">
+                  <Clock className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
+                  {business.businessHours?.weekday ? (
+                    <div>
+                      <p className="text-[#1A1A1A] dark:text-white">평일: {business.businessHours.weekday}</p>
+                      {business.businessHours.weekend && (
+                        <p className="text-[#1A1A1A] dark:text-white">주말: {business.businessHours.weekend}</p>
+                      )}
+                      {business.businessHours.holiday && (
+                        <p className="text-[#1A1A1A] dark:text-white">휴일: {business.businessHours.holiday}</p>
+                      )}
+                    </div>
+                  ) : (
+                    <span className="text-[#999999]">영업시간 정보 없음</span>
+                  )}
+                </div>
+              </div>
+              
+              <div className="flex gap-2 mt-4 pt-4 border-t border-[#E0E0E0] dark:border-[#333]">
+                <button
+                  onClick={business.mapUrl ? openMap : undefined}
+                  className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-semibold ${
+                    business.mapUrl ? 'text-white' : 'text-[#999999] bg-[#E5E5E5] dark:bg-[#333] cursor-not-allowed'
+                  }`}
+                  style={business.mapUrl ? { backgroundColor: primaryColor } : undefined}
+                  disabled={!business.mapUrl}
+                  data-testid="button-map"
+                >
+                  <MapPin className="w-5 h-5" />
+                  지도 보기
+                </button>
+                <button
+                  onClick={business.kakaoUrl ? openKakao : undefined}
+                  className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-semibold ${
+                    business.kakaoUrl ? '' : 'text-[#999999] bg-[#E5E5E5] dark:bg-[#333] cursor-not-allowed'
+                  }`}
+                  style={business.kakaoUrl ? { backgroundColor: "#FEE500", color: "#1A1A1A" } : undefined}
+                  disabled={!business.kakaoUrl}
+                  data-testid="button-kakao"
+                >
+                  <MessageSquare className="w-5 h-5" />
+                  카카오톡
+                </button>
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
             <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
@@ -498,28 +537,30 @@ export default function BusinessDetail() {
             )}
           </div>
 
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
-            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
-              <DollarSign className="w-5 h-5" style={{ color: primaryColor }} />
-              {business.menuTitle || "메뉴"}
-            </h2>
-            {business.menuItems && business.menuItems.length > 0 ? (
-              <div className="space-y-0">
-                {business.menuItems.map((item, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center justify-between py-1.5 border-b border-[#E0E0E0] dark:border-[#333] last:border-b-0"
-                    data-testid={`menu-item-${index}`}
-                  >
-                    <span className="text-[#1A1A1A] dark:text-white">{item.name}</span>
-                    <span className="font-semibold" style={{ color: primaryColor }}>{item.price}</span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-[#999999] text-sm">메뉴 정보 없음</p>
-            )}
-          </div>
+          {business.categoryId !== 'tour-agency' && (
+            <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white mb-3 flex items-center gap-2">
+                <DollarSign className="w-5 h-5" style={{ color: primaryColor }} />
+                {business.menuTitle || "메뉴"}
+              </h2>
+              {business.menuItems && business.menuItems.length > 0 ? (
+                <div className="space-y-0">
+                  {business.menuItems.map((item, index) => (
+                    <div
+                      key={index}
+                      className="flex items-center justify-between py-1.5 border-b border-[#E0E0E0] dark:border-[#333] last:border-b-0"
+                      data-testid={`menu-item-${index}`}
+                    >
+                      <span className="text-[#1A1A1A] dark:text-white">{item.name}</span>
+                      <span className="font-semibold" style={{ color: primaryColor }}>{item.price}</span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-[#999999] text-sm">메뉴 정보 없음</p>
+              )}
+            </div>
+          )}
 
           {business.galleryImages && business.galleryImages.length > 0 && (
             <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-4 shadow-sm">
@@ -558,65 +599,85 @@ export default function BusinessDetail() {
       </div>
 
       <div className="flex gap-3 mx-4 mt-4 pb-5">
-        {(business.categoryId === "restaurant" || business.categoryId === "vn-restaurant") ? (
+        {business.categoryId === 'tour-agency' ? (
+          /* 투어여행사: 홈페이지 방문 버튼만 표시 */
           <button
             onClick={() => {
-              if (business.deliverykUrl) {
-                window.open(business.deliverykUrl, "_blank", "noopener,noreferrer");
+              if (business.website) {
+                window.open(business.website, "_blank", "noopener,noreferrer");
               }
             }}
-            className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity ${business.deliverykUrl ? 'hover:opacity-80' : 'opacity-50 cursor-not-allowed'}`}
-            style={{ backgroundColor: "#1a237e" }}
-            disabled={!business.deliverykUrl}
-            data-testid="button-deliveryk-bottom"
+            className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity ${business.website ? 'hover:opacity-80' : 'opacity-50 cursor-not-allowed'}`}
+            style={{ backgroundColor: primaryColor }}
+            disabled={!business.website}
+            data-testid="button-website-bottom"
           >
-            <FaMotorcycle size={18} color="white" />
-            <span className="text-sm font-bold text-white">배달K</span>
+            <Globe className="w-5 h-5 text-white" />
+            <span className="text-sm font-semibold text-white">홈페이지 방문</span>
           </button>
         ) : (
-          <button 
-            onClick={() => {
-              trackInteraction("reservation_click");
-              if (!user) {
-                toast({
-                  title: "로그인 필요",
-                  description: "예약을 하시려면 먼저 로그인해 주세요.",
-                  variant: "destructive",
-                });
-                return;
-              }
-              setIsReservationModalOpen(true);
-            }}
-            className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity hover:opacity-80"
-            style={{ backgroundColor: "#1a237e" }}
-            data-testid="button-reservation-bottom"
-          >
-            <CalendarPlus className="w-5 h-5 text-white" />
-            <span className="text-sm font-semibold text-white">예약문의</span>
-          </button>
+          <>
+            {(business.categoryId === "restaurant" || business.categoryId === "vn-restaurant") ? (
+              <button
+                onClick={() => {
+                  if (business.deliverykUrl) {
+                    window.open(business.deliverykUrl, "_blank", "noopener,noreferrer");
+                  }
+                }}
+                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity ${business.deliverykUrl ? 'hover:opacity-80' : 'opacity-50 cursor-not-allowed'}`}
+                style={{ backgroundColor: "#1a237e" }}
+                disabled={!business.deliverykUrl}
+                data-testid="button-deliveryk-bottom"
+              >
+                <FaMotorcycle size={18} color="white" />
+                <span className="text-sm font-bold text-white">배달K</span>
+              </button>
+            ) : (
+              <button 
+                onClick={() => {
+                  trackInteraction("reservation_click");
+                  if (!user) {
+                    toast({
+                      title: "로그인 필요",
+                      description: "예약을 하시려면 먼저 로그인해 주세요.",
+                      variant: "destructive",
+                    });
+                    return;
+                  }
+                  setIsReservationModalOpen(true);
+                }}
+                className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity hover:opacity-80"
+                style={{ backgroundColor: "#1a237e" }}
+                data-testid="button-reservation-bottom"
+              >
+                <CalendarPlus className="w-5 h-5 text-white" />
+                <span className="text-sm font-semibold text-white">예약문의</span>
+              </button>
+            )}
+
+            <button 
+              onClick={business.kakaoUrl ? openKakao : undefined}
+              className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity ${business.kakaoUrl ? 'hover:opacity-80' : 'opacity-50 cursor-not-allowed'}`}
+              style={{ backgroundColor: "#FEE500" }}
+              disabled={!business.kakaoUrl}
+              data-testid="button-kakao-bottom"
+            >
+              <MessageSquare className="w-5 h-5 text-[#3C1E1E] fill-[#3C1E1E]" />
+              <span className="text-sm font-semibold text-[#3C1E1E]">카톡문의</span>
+            </button>
+
+            <button
+              onClick={business.mapUrl ? openMap : undefined}
+              className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity ${business.mapUrl ? 'hover:opacity-80' : 'opacity-50 cursor-not-allowed'}`}
+              style={{ backgroundColor: primaryColor }}
+              disabled={!business.mapUrl}
+              data-testid="button-map-bottom"
+            >
+              <MapPin className="w-5 h-5 text-white" />
+              <span className="text-sm font-semibold text-white">위치보기</span>
+            </button>
+          </>
         )}
-
-        <button 
-          onClick={business.kakaoUrl ? openKakao : undefined}
-          className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity ${business.kakaoUrl ? 'hover:opacity-80' : 'opacity-50 cursor-not-allowed'}`}
-          style={{ backgroundColor: "#FEE500" }}
-          disabled={!business.kakaoUrl}
-          data-testid="button-kakao-bottom"
-        >
-          <MessageSquare className="w-5 h-5 text-[#3C1E1E] fill-[#3C1E1E]" />
-          <span className="text-sm font-semibold text-[#3C1E1E]">카톡문의</span>
-        </button>
-
-        <button
-          onClick={business.mapUrl ? openMap : undefined}
-          className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl transition-opacity ${business.mapUrl ? 'hover:opacity-80' : 'opacity-50 cursor-not-allowed'}`}
-          style={{ backgroundColor: primaryColor }}
-          disabled={!business.mapUrl}
-          data-testid="button-map-bottom"
-        >
-          <MapPin className="w-5 h-5 text-white" />
-          <span className="text-sm font-semibold text-white">위치보기</span>
-        </button>
       </div>
 
       <ReservationModal

@@ -1,5 +1,15 @@
 [
   {
+    "id": "tour-agency",
+    "name": "투어여행사",
+    "icon": "Plane",
+    "parentId": null,
+    "level": 1,
+    "sortOrder": 95,
+    "isActive": true,
+    "businessOrigin": "korean"
+  },
+  {
     "id": "navercafe",
     "name": "네이버카페",
     "icon": "Globe",
