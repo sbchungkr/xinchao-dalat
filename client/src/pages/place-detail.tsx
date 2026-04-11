@@ -682,10 +682,10 @@ export default function PlaceDetailPage() {
             <div className="pt-4 border-t border-[#E8E8E8] dark:border-[#333] flex gap-1">
               {isTourAgency ? (
                 <button
-                  onClick={() => { if (apiBusiness.website) window.open(apiBusiness.website, "_blank", "noopener,noreferrer"); }}
-                  className={`flex-1 py-3.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 text-white ${apiBusiness.website ? '' : 'opacity-50 cursor-not-allowed'}`}
+                  onClick={() => { const dest = mapUrl || apiBusiness.website; if (dest) window.open(dest, "_blank", "noopener,noreferrer"); }}
+                  className={`flex-1 py-3.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 text-white ${(mapUrl || apiBusiness.website) ? '' : 'opacity-50 cursor-not-allowed'}`}
                   style={{ backgroundColor: primaryColor }}
-                  disabled={!apiBusiness.website}
+                  disabled={!(mapUrl || apiBusiness.website)}
                   data-testid="button-tour-website"
                 >
                   <Globe className="w-4 h-4 text-white" />
