@@ -2186,6 +2186,7 @@ export default function Places() {
     } else {
       setExpandedCategory(categoryId);
       setSelectedSubcategory("전체");
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
   };
 
