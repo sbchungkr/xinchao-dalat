@@ -1048,6 +1048,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                     )}
                   </div>
                   
+                  {place.category !== 'tour-agency' && (
                   <div>
                     <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                       <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
@@ -1069,7 +1070,34 @@ const PlaceDetailView = memo(function PlaceDetailView({
                       <p className="text-sm text-[#999999]">메뉴 정보 없음</p>
                     )}
                   </div>
+                  )}
                   
+                  {place.category === 'tour-agency' ? (
+                    /* 투어여행사: 홈페이지 섹션만 표시 */
+                    <div>
+                      <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                        <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                        홈페이지
+                      </h3>
+                      <div className="flex items-center gap-3 py-2">
+                        <Globe className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                        {place.website ? (
+                          <a
+                            href={place.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm underline break-all"
+                            style={{ color: primaryColor }}
+                            data-testid="link-website-tour"
+                          >
+                            {place.website}
+                          </a>
+                        ) : (
+                          <span className="text-sm text-[#999999]">홈페이지 정보 없음</span>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
                   <div>
                     <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                       <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
@@ -1121,6 +1149,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                       )}
                     </div>
                   </div>
+                  )}
                 </>
               )}
               
@@ -1172,6 +1201,20 @@ const PlaceDetailView = memo(function PlaceDetailView({
                       오픈채팅
                     </a>
                   </>
+                ) : place.category === 'tour-agency' ? (
+                  /* 투어여행사: 여행사로 이동 버튼만 표시 */
+                  <button
+                    onClick={() => {
+                      if (place.website) window.open(place.website, "_blank", "noopener,noreferrer");
+                    }}
+                    className={`flex-1 py-3.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 text-white ${place.website ? '' : 'opacity-50 cursor-not-allowed'}`}
+                    style={{ backgroundColor: primaryColor }}
+                    disabled={!place.website}
+                    data-testid="button-tour-website"
+                  >
+                    <Globe className="w-4 h-4 text-white" />
+                    여행사로 이동
+                  </button>
                 ) : (
                   <>
                     {(place.category === "restaurant" || place.category === "vn-restaurant") ? (
