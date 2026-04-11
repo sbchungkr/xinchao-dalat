@@ -521,7 +521,7 @@ export default function TravelTips() {
                   <div className="px-2 py-1.5">
                     <div className="flex items-center gap-1.5">
                       <Icon className="w-3.5 h-3.5" style={{ color: primaryColor }} />
-                      <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">{section.title}</h3>
+                      <h3 className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">{section.title}</h3>
                     </div>
                   </div>
                 </div>
@@ -549,7 +549,7 @@ export default function TravelTips() {
                   <div className="px-2 py-1.5">
                     <div className="flex items-center gap-1.5">
                       <IconComponent className="w-3.5 h-3.5" style={{ color: primaryColor }} />
-                      <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">{section.name}</h3>
+                      <h3 className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">{section.name}</h3>
                     </div>
                   </div>
                 </div>
@@ -575,7 +575,7 @@ export default function TravelTips() {
                     <div className="px-2 py-1.5">
                       <div className="flex items-center gap-1.5">
                         <IconComponent className="w-3.5 h-3.5" style={{ color: card.color }} />
-                        <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">{card.title}</h3>
+                        <h3 className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">{card.title}</h3>
                       </div>
                     </div>
                   </div>
