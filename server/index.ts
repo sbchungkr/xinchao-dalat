@@ -2,6 +2,7 @@ import express, { type Request, Response, NextFunction } from "express";
 import compression from "compression";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
+import { setupSeoMiddleware } from "./seo-middleware";
 import { createServer } from "http";
 import { runMigrations } from "./migrate";
 import { startReservationScheduler } from "./reservation-scheduler";
@@ -85,6 +86,10 @@ app.use((req, res, next) => {
     res.status(status).json({ message });
     throw err;
   });
+
+  // SEO 미들웨어: 업소/가이드 페이지 동적 메타태그 주입
+  // API 라우트 이후, 정적 파일 서빙 이전에 등록해야 함
+  setupSeoMiddleware(app);
 
   // importantly only setup vite in development and after
   // setting up all the other routes so the catch-all route
