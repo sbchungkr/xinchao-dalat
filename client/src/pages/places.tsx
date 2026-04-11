@@ -337,6 +337,7 @@ function SearchModal({
             if (bh.weekend) parts.push(`주말: ${bh.weekend}`);
             if (bh.breakTime) parts.push(`브레이크: ${bh.breakTime}`);
             if (bh.holiday) parts.push(`휴무: ${bh.holiday}`);
+            if (parts.length === 0 && bh.text) parts.push(bh.text);
             hoursStr = parts.join(' | ');
           }
         }
@@ -491,10 +492,10 @@ function SearchModal({
                     <p className="text-sm text-gray-500 dark:text-gray-400 truncate">
                       {place.address || convertKakaoEmoticons(place.description)}
                     </p>
-                    {place.businessHours?.weekday && (
+                    {(place.businessHours?.weekday || place.businessHours?.text) && (
                       <p className="text-xs text-gray-400 dark:text-gray-500 mt-1 flex items-center gap-1">
                         <Clock className="w-3 h-3" />
-                        {place.businessHours.weekday}
+                        {place.businessHours.weekday || place.businessHours.text}
                       </p>
                     )}
                   </div>
@@ -1085,7 +1086,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                           {place.hours ||
                             (place.businessHours?.weekday
                               ? (place.businessHours.weekday.trim().startsWith('매일') ? '' : '평일: ') + place.businessHours.weekday
-                              : "영업시간 정보 없음")}
+                              : place.businessHours?.text || "영업시간 정보 없음")}
                         </span>
                       </div>
                       

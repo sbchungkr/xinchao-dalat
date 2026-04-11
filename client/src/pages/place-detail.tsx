@@ -210,6 +210,7 @@ export default function PlaceDetailPage() {
     if (businessHours.weekend) parts.push(`주말: ${businessHours.weekend}`);
     if (businessHours.breakTime) parts.push(`브레이크: ${businessHours.breakTime}`);
     if (businessHours.holiday) parts.push(`휴무: ${businessHours.holiday}`);
+    if (parts.length === 0 && businessHours.text) parts.push(businessHours.text);
     return parts.join(" | ");
   })();
 
