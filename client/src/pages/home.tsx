@@ -65,14 +65,14 @@ const dashboardCards = [
   },
   {
     title: "환율/환전/ATM",
-    subtitle: "실시간 환율/환전소",
+    subtitle: "실시간환율/환전소/ATM",
     icon: CreditCard,
     href: "/currency",
     image: currencyImage
   },
   {
     title: "다낭여행 도우미",
-    subtitle: "교통/음식/쇼핑/문화 가이드",
+    subtitle: "일정표/소통카드/공항입국팁/긴급상황",
     icon: Lightbulb,
     href: "/travel-tips",
     image: tipsImage,
@@ -95,14 +95,14 @@ const dashboardCards = [
   },
   {
     title: "공지/뉴스/게시판",
-    subtitle: "공관공지/뉴스/정보광장게시판",
+    subtitle: "공관공지/뉴스/게시판",
     icon: Crown,
     href: "/premium",
     image: premiumImage
   },
   {
     title: "비즈니스 문의/제안/제보/긴급공지요청",
-    subtitle: "입점문의, 광고, 협업, 샵관리 프로그램제작문의",
+    subtitle: "입점문의/광고/협업/제안",
     icon: Briefcase,
     href: "/business-inquiry",
     image: businessImage
