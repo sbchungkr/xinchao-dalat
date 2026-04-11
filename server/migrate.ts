@@ -932,6 +932,22 @@ async function migrateAllBusinesses(pool: pg.Pool) {
     }
     console.log(`Full business sync completed: ${upserted} businesses upserted`);
 
+    // ── Cleanup 0: 구 단축 subcategory_id 정규화 ──
+    // vn-* 카테고리에 속한 업소 중 subcategory_id가 vn- 접두어 없는 단축 ID인 경우
+    // {category_id}-{subcategory_id} 형식으로 일괄 변환
+    // JSON 스냅샷과 무관하게 DB가 항상 올바른 상태를 유지하도록 보장
+    const subcatNormResult = await pool.query(`
+      UPDATE business_registrations
+      SET subcategory_id = category_id || '-' || subcategory_id
+      WHERE category_id LIKE 'vn-%'
+        AND subcategory_id IS NOT NULL
+        AND subcategory_id != ''
+        AND subcategory_id NOT LIKE 'vn-%'
+    `);
+    if (subcatNormResult.rowCount && subcatNormResult.rowCount > 0) {
+      console.log(`Cleanup: normalized ${subcatNormResult.rowCount} legacy subcategory IDs to vn-{cat}-{sub} format`);
+    }
+
     // ── Cleanup 1: 구 샘플 업소 완전 제거 ──
     // 패턴 1: vn-ms-1774343896725-* — 타임스탬프 기반 임시 테스트 데이터
     // 패턴 2: vn-ms-001~006 — 초기 샘플 업소 (JSON에서 제거됐어도 혹시 남아있을 경우 보호)
