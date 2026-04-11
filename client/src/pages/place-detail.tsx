@@ -301,6 +301,7 @@ export default function PlaceDetailPage() {
   const isRestaurant = apiBusiness?.categoryId === "restaurant" || apiBusiness?.categoryId === "vn-restaurant";
   const isYoutuber = apiBusiness?.categoryId === "youtuber";
   const isNavercafe = apiBusiness?.categoryId === "navercafe";
+  const isTourAgency = apiBusiness?.categoryId === "tour-agency";
   const isAdmin = user?.role === "admin" || user?.role === "subadmin";
   const isYoutuberOwner = isYoutuber && (user?.id === apiBusiness?.userId || isAdmin);
 
@@ -574,6 +575,7 @@ export default function PlaceDetailPage() {
                   )}
                 </div>
 
+                {!isTourAgency && (
                 <div>
                   <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                     <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
@@ -592,14 +594,15 @@ export default function PlaceDetailPage() {
                     <p className="text-sm text-[#999999]">메뉴 정보 없음</p>
                   )}
                 </div>
+                )}
 
                 <div>
                   <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                     <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                    위치 및 연락처
+                    {isTourAgency ? "홈페이지" : "위치 및 연락처"}
                   </h3>
                   <div className="space-y-1">
-                    {apiBusiness.address && (
+                    {!isTourAgency && apiBusiness.address && (
                       <div className="flex items-center gap-3 py-2">
                         <MapPin className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                         <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">{apiBusiness.address}</span>
@@ -677,7 +680,18 @@ export default function PlaceDetailPage() {
             )}
 
             <div className="pt-4 border-t border-[#E8E8E8] dark:border-[#333] flex gap-1">
-              {isNavercafe ? (
+              {isTourAgency ? (
+                <button
+                  onClick={() => { if (apiBusiness.website) window.open(apiBusiness.website, "_blank", "noopener,noreferrer"); }}
+                  className={`flex-1 py-3.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 text-white ${apiBusiness.website ? '' : 'opacity-50 cursor-not-allowed'}`}
+                  style={{ backgroundColor: primaryColor }}
+                  disabled={!apiBusiness.website}
+                  data-testid="button-tour-website"
+                >
+                  <Globe className="w-4 h-4 text-white" />
+                  여행사로 이동
+                </button>
+              ) : isNavercafe ? (
                 <a
                   href={apiBusiness.website || '#'}
                   target="_blank"
@@ -764,7 +778,7 @@ export default function PlaceDetailPage() {
                 )
               )}
 
-              {!isYoutuber && !isNavercafe && (
+              {!isYoutuber && !isNavercafe && !isTourAgency && (
                 <>
                   <button
                     onClick={mapUrl ? openGoogleMaps : undefined}
