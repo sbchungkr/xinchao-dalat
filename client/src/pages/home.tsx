@@ -171,13 +171,13 @@ export default function Home() {
           <Menu className="!w-5 !h-5" strokeWidth={3} />
         </Button>
 
-        {/* 타이틀 — 절대 위치로 진정한 가운데 정렬 */}
+        {/* 타이틀 — 절대 위치로 진정한 가운데 정렬 (텍스트만 정중앙) */}
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
           <div 
-            className="flex items-center gap-1.5 transition-opacity duration-700 ease-in-out"
+            className="relative flex items-center justify-center transition-opacity duration-700 ease-in-out"
             style={{ opacity: isVisible ? 1 : 0 }}
           >
-            <img src={mangoLogo} alt="XinChao DaNang" className="w-6 h-6 sm:w-7 sm:h-7 object-contain rounded-full" />
+            <img src={mangoLogo} alt="XinChao DaNang" className="absolute -left-8 w-6 h-6 sm:w-7 sm:h-7 object-contain rounded-full" />
             <h1 
               className="text-xl sm:text-2xl font-bold text-white tracking-tight" 
               data-testid="text-app-title"
