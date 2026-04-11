@@ -449,6 +449,13 @@ async function cleanupOldTimestampSeedIds() {
     } catch (shortIdErr) {
       console.warn('[migrate] short_id 부여 중 일부 오류 (이미 존재할 수 있음):', shortIdErr);
     }
+
+    // 4. tour-agency 카테고리 sortOrder 24로 업데이트 (은행/증권 다음)
+    try {
+      await db.update(categories)
+        .set({ sortOrder: 24 })
+        .where(and(eq(categories.id, 'tour-agency'), sql`sort_order != 24`));
+    } catch (_) {}
   } catch (e) {
     console.error('[migrate] 구버전 ID 정리 실패:', e);
   }

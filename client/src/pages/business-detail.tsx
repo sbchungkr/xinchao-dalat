@@ -613,7 +613,7 @@ export default function BusinessDetail() {
             data-testid="button-website-bottom"
           >
             <Globe className="w-5 h-5 text-white" />
-            <span className="text-sm font-semibold text-white">홈페이지 방문</span>
+            <span className="text-sm font-semibold text-white">여행사로 이동</span>
           </button>
         ) : (
           <>

@@ -1451,7 +1451,7 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "bank": "/bank-images/shinhan-bank.jpg",
   "youtuber": "/youtuber-images/youtube-logo.svg",
   "navercafe": "/category-images/navercafe.svg",
-  "tour-agency": "/tour-images/klook.png",
+  "tour-agency": "/tour-images/tour-agency.jpg",
 };
 
 const FLAG_KOREAN = "https://flagcdn.com/w40/kr.png";
