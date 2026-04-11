@@ -26545,18 +26545,25 @@
     "name": "응옥린 스파 (Ngọc Linh Spa)",
     "categoryId": "vn-massage",
     "subcategoryId": "vn-massage-local",
-    "description": "안트엉 지역에서 유명한 로컬스파, 사전 다과·마사지 후 주스 서비스로 많은 한국인이 방문하는 곳",
+    "description": "안트엉(Mỹ Khê) 해변 인근에 위치한 인기 로컬 스파입니다. 마사지 전 다과 제공, 마사지 후 주스 서비스로 한국인 여행자들 사이에서 입소문이 난 곳으로 고급스럽지 않지만 서비스가 알차고 가성비가 뛰어납니다. 발마사지·전신마사지·샴푸 서비스를 제공하며, 카카오톡 예약도 가능합니다(NGOCLINHSPA04). 전화: 0935 148 690",
     "address": "04 Phan Tôn, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
-    "latitude": 16.053099,
-    "longitude": 108.24632,
+    "latitude": 16.053098,
+    "longitude": 108.246323,
     "status": "approved",
     "isActive": true,
     "businessOrigin": "vietnamese",
     "shortId": 2305,
-    "galleryImages": [],
+    "galleryImages": [
+      "/massage-images/ngoc-linh-spa.jpg"
+    ],
     "services": null,
     "menuItems": [],
-    "alerts": []
+    "alerts": [],
+    "mapUrl": "https://maps.app.goo.gl/3oNUDA8XQ4QQbSEP6",
+    "businessHours": {
+      "text": "매일 08:30 ~ 24:00"
+    },
+    "mainImage": "/massage-images/ngoc-linh-spa.jpg"
   },
   {
     "id": "vn-ms-local-kop",
@@ -26564,26 +26571,33 @@
     "name": "콥 스파 (Kop Spa)",
     "categoryId": "vn-massage",
     "subcategoryId": "vn-massage-local",
-    "description": "24시간 영업하는 로컬스파로 밤 늦은 시간에 한국인들이 많이 찾는 로컬 스파",
+    "description": "24시간 영업하는 안트엉 지역 대표 로컬 스파입니다. 전신마사지, 발마사지, 샴푸(고이 더우 즈엉 신), 귀 청소, 페이셜 등 다양한 서비스를 제공합니다. 밤늦은 시간에도 운영하여 저녁 식사나 음주 후 마사지를 원하는 한국인들이 즐겨 찾습니다. 베트남어 간판과 한글 서비스 메뉴가 함께 표기되어 있어 주문이 편리합니다.",
     "address": "77 Đỗ Bí, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
     "latitude": 16.053411,
-    "longitude": 108.24612,
+    "longitude": 108.246113,
     "status": "approved",
     "isActive": true,
     "businessOrigin": "vietnamese",
     "shortId": 2306,
-    "galleryImages": [],
+    "galleryImages": [
+      "/massage-images/kop-spa.jpg"
+    ],
     "services": null,
     "menuItems": [],
-    "alerts": []
+    "alerts": [],
+    "mapUrl": "https://maps.app.goo.gl/JJLeVaaftgqJSmKDA",
+    "businessHours": {
+      "text": "24시간 영업"
+    },
+    "mainImage": "/massage-images/kop-spa.jpg"
   },
   {
     "id": "vn-ms-local-koi",
     "userId": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
-    "name": "코이스파 (Koi Spa)",
+    "name": "코이 스파 (Koi Spa & Coffee)",
     "categoryId": "vn-massage",
     "subcategoryId": "vn-massage-local",
-    "description": "콥스파와 더불어 안트엉지역에서 24시간 영업하는 로컬스파",
+    "description": "콥 스파와 함께 안트엉 지역 대표 24시간 로컬 스파입니다. 이름처럼 커피도 함께 즐길 수 있는 분위기 있는 공간으로, 야간 마사지를 원하는 한국인 관광객에게 인기가 높습니다. 전신마사지·발마사지·스톤마사지 등 다양한 코스를 가성비 좋게 제공합니다. 주소: 139 Lê Quang Đạo, 전화: 0981 094 409",
     "address": "139 Lê Quang Đạo, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
     "latitude": 16.052286,
     "longitude": 108.245155,
@@ -26591,10 +26605,17 @@
     "isActive": true,
     "businessOrigin": "vietnamese",
     "shortId": 2307,
-    "galleryImages": [],
+    "galleryImages": [
+      "/massage-images/koi-spa.jpg"
+    ],
     "services": null,
     "menuItems": [],
-    "alerts": []
+    "alerts": [],
+    "mapUrl": "https://maps.app.goo.gl/jCWxjLChdmy1e4ms7",
+    "businessHours": {
+      "text": "24시간 영업"
+    },
+    "mainImage": "/massage-images/koi-spa.jpg"
   },
   {
     "id": "vn-ms-local-heart",
@@ -26602,74 +26623,102 @@
     "name": "하트 스파 (Heart Spa)",
     "categoryId": "vn-massage",
     "subcategoryId": "vn-massage-local",
-    "description": "가성비가 뛰어난 로컬마사지샵, 스톤마사지 추천",
+    "description": "쏜짜(Sơn Trà) 지역에 위치한 가성비 뛰어난 로컬 마사지샵입니다. 스톤마사지를 특히 추천하며, 발마사지·전신마사지·샴푸(고이 더우 즈엉 신) 서비스를 제공합니다. 공항 픽업 서비스(무료)도 운영하며, 첫 방문 고객 20% 할인 혜택이 있습니다. 베트남어·한국어·영어 메뉴판을 갖추고 있어 주문이 편리합니다. 전화: 0934541058 / 0934441752",
     "address": "44c Lâm Hoành, An Hải, Sơn Trà, Đà Nẵng",
-    "latitude": 16.062283,
+    "latitude": 16.062282,
     "longitude": 108.245224,
     "status": "approved",
     "isActive": true,
     "businessOrigin": "vietnamese",
     "shortId": 2308,
-    "galleryImages": [],
+    "galleryImages": [
+      "/massage-images/heart-spa.jpg"
+    ],
     "services": null,
     "menuItems": [],
-    "alerts": []
+    "alerts": [],
+    "mapUrl": "https://maps.app.goo.gl/Wm69SGpGCh4Z8Fgu7",
+    "businessHours": {
+      "text": "매일 08:00 ~ 익일 02:00"
+    },
+    "mainImage": "/massage-images/heart-spa.jpg"
   },
   {
     "id": "vn-ms-local-cong",
     "userId": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
-    "name": "콩 스파 (Cộng Spa)",
+    "name": "콩 스파 (Cộng Spa & Nail)",
     "categoryId": "vn-massage",
     "subcategoryId": "vn-massage-local",
-    "description": "한시장에서 가까운 로컬스파로 한시장 쇼핑 후 마사지하기 좋아요.",
+    "description": "다낭 한시장(Chợ Hàn)에서 도보 3분 거리에 위치한 로컬 스파 & 네일샵입니다. 한시장 쇼핑 후 간편하게 들르기 좋은 위치로, 전신마사지와 네일 서비스를 함께 제공합니다. 베트남 현지 감성의 아기자기한 인테리어가 특징이며, 현지 물가로 합리적인 가격에 마사지를 즐길 수 있습니다.",
     "address": "80 Trần Phú, Hải Châu, Đà Nẵng",
     "latitude": 16.06999,
-    "longitude": 108.22384,
+    "longitude": 108.223838,
     "status": "approved",
     "isActive": true,
     "businessOrigin": "vietnamese",
     "shortId": 2309,
-    "galleryImages": [],
+    "galleryImages": [
+      "/massage-images/cong-spa.jpg"
+    ],
     "services": null,
     "menuItems": [],
-    "alerts": []
+    "alerts": [],
+    "mapUrl": "https://maps.app.goo.gl/Ehd1fqPPaubSjXMQ7",
+    "businessHours": {
+      "text": "매일 10:00 ~ 22:30"
+    },
+    "mainImage": "/massage-images/cong-spa.jpg"
   },
   {
     "id": "vn-ms-foot-suzy",
     "userId": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
-    "name": "수지네일 (Suzy Nails)",
+    "name": "수지 네일 (Suzy Nails)",
     "categoryId": "vn-massage",
     "subcategoryId": "vn-massage-foot",
-    "description": "한시장 근처의 네일과 발마사지를 받을 수 있는 샵",
+    "description": "다낭 한시장(Chợ Hàn) 바로 인근에 위치한 네일 & 발마사지 전문샵입니다. 한국 스타일의 섬세한 네일아트와 발마사지를 동시에 즐길 수 있어 여성 여행자들에게 인기가 많습니다. 젤네일, 아트네일, 파라핀 등 다양한 네일 서비스를 합리적인 가격에 제공합니다. 한시장 쇼핑 전후로 방문하기 좋은 위치입니다.",
     "address": "109 Trần Phú, Hải Châu, Đà Nẵng",
     "latitude": 16.069187,
-    "longitude": 108.22405,
+    "longitude": 108.224056,
     "status": "approved",
     "isActive": true,
     "businessOrigin": "vietnamese",
     "shortId": 2310,
-    "galleryImages": [],
+    "galleryImages": [
+      "/massage-images/suzy-nails.jpg"
+    ],
     "services": null,
     "menuItems": [],
-    "alerts": []
+    "alerts": [],
+    "mapUrl": "https://maps.app.goo.gl/hsNBdzKLXbQTfcV58",
+    "businessHours": {
+      "text": "매일 09:00 ~ 21:00"
+    },
+    "mainImage": "/massage-images/suzy-nails.jpg"
   },
   {
     "id": "vn-ms-skin-dungnguyen",
     "userId": "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3",
-    "name": "융 응웬스파 (Dung Nguyen Spa)",
+    "name": "융 응웬 스파 (Dung Nguyen Spa)",
     "categoryId": "vn-massage",
     "subcategoryId": "vn-massage-skin",
-    "description": "얼굴마사지 전문샵으로 얼굴전문 마사지 외 주근깨, 점빼기도 가능",
+    "description": "얼굴 피부관리 전문 스파입니다. 페이셜 마사지를 전문으로 하며, 주근깨 제거·점 빼기 시술도 가능합니다. 황금색 인테리어의 깔끔하고 아늑한 프라이빗 룸에서 전문 테라피스트의 세심한 케어를 받을 수 있습니다. 시술 전 피부 상태를 진단하고 개인 맞춤형 케어를 제공하는 것이 특징입니다. 쏜짜(Sơn Trà) 지역에 위치.",
     "address": "66A Phạm Cự Lượng, An Hải Nam, Sơn Trà, Đà Nẵng",
-    "latitude": 16.064327,
-    "longitude": 108.23498,
+    "latitude": 16.064328,
+    "longitude": 108.234981,
     "status": "approved",
     "isActive": true,
     "businessOrigin": "vietnamese",
     "shortId": 2311,
-    "galleryImages": [],
+    "galleryImages": [
+      "/massage-images/dung-nguyen-spa.jpg"
+    ],
     "services": null,
     "menuItems": [],
-    "alerts": []
+    "alerts": [],
+    "mapUrl": "https://maps.app.goo.gl/83tTqgZgf8ZgSqPu9",
+    "businessHours": {
+      "text": "매일 08:30 ~ 20:00"
+    },
+    "mainImage": "/massage-images/dung-nguyen-spa.jpg"
   }
 ]
