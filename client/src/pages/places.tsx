@@ -673,6 +673,9 @@ const PlaceDetailView = memo(function PlaceDetailView({
   const { toast } = useToast();
   const { user } = useAuth();
   const businessStatus = useBusinessStatus(place.businessHours);
+  // place.category 또는 place.categoryId 둘 다 확인 (API 원본 객체 대응)
+  const placeCategory = place.category || (place as any).categoryId || '';
+  const isTourAgency = placeCategory === 'tour-agency';
   const [expandedAlerts, setExpandedAlerts] = useState<string[]>([]);
   const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
   const [showAffiliateEdit, setShowAffiliateEdit] = useState(false);
@@ -1048,7 +1051,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                     )}
                   </div>
                   
-                  {place.category !== 'tour-agency' && (
+                  {!isTourAgency && (
                   <div>
                     <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                       <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
@@ -1072,7 +1075,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                   </div>
                   )}
                   
-                  {place.category === 'tour-agency' ? (
+                  {isTourAgency ? (
                     /* 투어여행사: 홈페이지 섹션만 표시 */
                     <div>
                       <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
@@ -1201,7 +1204,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                       오픈채팅
                     </a>
                   </>
-                ) : place.category === 'tour-agency' ? (
+                ) : isTourAgency ? (
                   /* 투어여행사: 여행사로 이동 버튼만 표시 */
                   <button
                     onClick={() => {
