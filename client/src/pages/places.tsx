@@ -2582,7 +2582,7 @@ export default function Places() {
                     <div
                       key={business.id}
                       className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
-                      onClick={() => setSelectedPlace(business as Place)}
+                      onClick={() => setSelectedPlace({ ...business, category: business.categoryId || business.category || '' } as Place)}
                       data-testid={`nearby-business-${business.id}`}
                     >
                       <div className="flex gap-3">
@@ -2652,7 +2652,7 @@ export default function Places() {
                           <div
                             key={business.id}
                             className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
-                            onClick={() => setSelectedPlace(business as Place)}
+                            onClick={() => setSelectedPlace({ ...business, category: business.categoryId || business.category || '' } as Place)}
                             data-testid={`nearby-business-${business.id}`}
                           >
                             <div className="flex gap-3">
