@@ -2763,10 +2763,36 @@ export default function Places() {
                   </span>
                 </div>
                 <p className="text-[11px] text-[#666] dark:text-[#999] mt-0.5">{partner.discountNote} · {partner.affiliateBusinessIds.length}개 제휴업소</p>
+                {/* 파트너 URL + QR */}
+                {(() => {
+                  const partnerUrl = `${window.location.origin}/places?partner=${partner.id}`;
+                  const displayUrl = `/places?partner=${partner.id}`;
+                  return (
+                    <div className="mt-2 flex items-center gap-2">
+                      <div className="bg-white p-0.5 rounded shadow-sm flex-shrink-0">
+                        <QRCodeSVG value={partnerUrl} size={44} level="M" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-[10px] text-[#888] dark:text-[#AAA] truncate font-mono">{displayUrl}</p>
+                        <button
+                          className="mt-0.5 text-[10px] font-semibold flex items-center gap-0.5"
+                          style={{ color: partner.color }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            navigator.clipboard.writeText(partnerUrl);
+                          }}
+                        >
+                          <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                          URL 복사
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
               <button
                 onClick={() => setSelectedPartner(null)}
-                className="w-6 h-6 rounded-full flex items-center justify-center bg-black/10 dark:bg-white/10"
+                className="w-6 h-6 rounded-full flex items-center justify-center bg-black/10 dark:bg-white/10 self-start"
               >
                 <X className="w-3.5 h-3.5 text-[#666] dark:text-[#999]" />
               </button>
@@ -3050,35 +3076,6 @@ export default function Places() {
                             {CATEGORY_ID_KO[place.subcategory] || CATEGORY_ID_KO[place.category] || place.subcategory}
                           </p>
                         </div>
-                        {/* URL + QR 섹션 */}
-                        {(() => {
-                          const bizUrl = `${window.location.origin}/places/${(place as any).shortId ?? `business-${place.id}`}`;
-                          const displayUrl = `/places/${(place as any).shortId ?? `business-${place.id}`}`;
-                          return (
-                            <div
-                              className="border-t border-[#F0F0F0] dark:border-[#3A3C3E] px-2 py-2"
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              <div className="flex items-center gap-2">
-                                <div className="flex-shrink-0 bg-white p-1 rounded">
-                                  <QRCodeSVG value={bizUrl} size={56} level="M" />
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                  <p className="text-[10px] text-[#888] dark:text-[#AAA] truncate font-mono">{displayUrl}</p>
-                                  <button
-                                    className="mt-1 text-[10px] text-blue-500 hover:text-blue-600 font-semibold flex items-center gap-0.5"
-                                    onClick={() => {
-                                      navigator.clipboard.writeText(bizUrl);
-                                    }}
-                                  >
-                                    <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-                                    URL 복사
-                                  </button>
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })()}
                       </div>
                     ))}
                   </div>
