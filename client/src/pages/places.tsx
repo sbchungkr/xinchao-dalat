@@ -2563,7 +2563,7 @@ export default function Places() {
             <Button
               onClick={toggleNearbyMode}
               variant="outline"
-              className="flex-[0.7] py-1 px-1 h-auto text-xs font-semibold border-0 justify-start"
+              className="flex-[0.7] py-1 px-1 h-auto text-sm font-semibold border-0 justify-center"
               disabled={locationLoading}
               data-testid="button-nearby-mode"
             >
@@ -2583,7 +2583,7 @@ export default function Places() {
               <Button
                 onClick={() => setShowPartnerPicker(!showPartnerPicker)}
                 variant="outline"
-                className={`w-full py-1 px-1 h-auto text-[10px] font-bold border-0 justify-start whitespace-nowrap ${selectedPartner ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-blue-500 text-white hover:bg-blue-600'}`}
+                className={`w-full py-1 px-1 h-auto text-xs font-bold border-0 justify-center whitespace-nowrap ${selectedPartner ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-blue-500 text-white hover:bg-blue-600'}`}
                 data-testid="button-partner-filter"
               >
                 <span className="flex items-center gap-0.5 min-w-0">
@@ -2591,7 +2591,7 @@ export default function Places() {
                   <span className="truncate">
                     {selectedPartner
                       ? partnerAffiliatesData.partners.find(p => p.id === selectedPartner)?.name
-                      : '카페,유튜버 제휴업체'
+                      : '카페/유튜버 제휴업체'
                     }
                   </span>
                   {selectedPartner && <X className="w-3 h-3 ml-0.5 shrink-0 text-white" onClick={(e) => { e.stopPropagation(); setSelectedPartner(null); setShowPartnerPicker(false); }} />}
@@ -2601,7 +2601,7 @@ export default function Places() {
             <Button
               onClick={() => setShowSearchModal(true)}
               variant="outline"
-              className="flex-[0.7] py-1 px-1 h-auto text-xs font-semibold border-0 justify-start"
+              className="flex-[0.7] py-1 px-1 h-auto text-sm font-semibold border-0 justify-center"
               data-testid="button-search-modal"
             >
               <span className="flex items-center gap-0.5">
