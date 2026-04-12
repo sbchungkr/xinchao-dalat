@@ -1032,7 +1032,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                         {affiliateBusinesses.map((biz) => (
                           <div key={biz.id} className="flex items-center gap-3 p-3 bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl border border-[#E8E8E8] dark:border-[#333333]">
                             <div className="w-10 h-10 rounded-lg bg-[#E8E8E8] dark:bg-[#333333] flex items-center justify-center shrink-0">
-                              <Building2 className="w-5 h-5 text-[#999999]" />
+                              <Store className="w-5 h-5 text-[#999999]" />
                             </div>
                             <div className="flex-1 min-w-0">
                               <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{biz.name}</p>
@@ -1388,7 +1388,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                         }}
                         className="w-full flex items-center gap-3 p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#1A1A1A] hover:bg-[#F0F0F0] dark:hover:bg-[#333] text-left"
                       >
-                        <Building2 className="w-4 h-4 text-[#999999] shrink-0" />
+                        <Store className="w-4 h-4 text-[#999999] shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{biz.name}</p>
                           <p className="text-xs text-[#999999]">{CATEGORY_ID_KO[biz.categoryId] || biz.categoryId}</p>
@@ -1406,7 +1406,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                   <div className="space-y-1.5">
                     {affiliateBusinesses.map((biz) => (
                       <div key={biz.id} className="flex items-center gap-3 p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#1A1A1A] border border-[#E8E8E8] dark:border-[#333]">
-                        <Building2 className="w-4 h-4 text-[#999999] shrink-0" />
+                        <Store className="w-4 h-4 text-[#999999] shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{biz.name}</p>
                           <p className="text-xs text-[#999999]">{CATEGORY_ID_KO[biz.categoryId || ""] || biz.categoryId}</p>
