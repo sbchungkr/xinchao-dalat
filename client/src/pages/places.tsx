@@ -677,6 +677,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
   // place.category 또는 place.categoryId 둘 다 확인 (API 원본 객체 대응)
   const placeCategory = place.category || (place as any).categoryId || '';
   const isTourAgency = placeCategory === 'tour-agency';
+  const isTransportBooking = place.subcategory === 'vn-visarun-transport' || (place as any).subcategoryId === 'vn-visarun-transport';
   const [expandedAlerts, setExpandedAlerts] = useState<string[]>([]);
   const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
   const [showAffiliateEdit, setShowAffiliateEdit] = useState(false);
@@ -1052,7 +1053,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                     )}
                   </div>
                   
-                  {!isTourAgency && (
+                  {!isTourAgency && !isTransportBooking && (
                   <div>
                     <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                       <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
@@ -1076,8 +1077,8 @@ const PlaceDetailView = memo(function PlaceDetailView({
                   </div>
                   )}
                   
-                  {isTourAgency ? (
-                    /* 투어여행사: 홈페이지 섹션만 표시 */
+                  {(isTourAgency || isTransportBooking) ? (
+                    /* 투어여행사/교통편예약: 홈페이지 섹션만 표시 */
                     <div>
                       <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                         <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
@@ -1205,6 +1206,20 @@ const PlaceDetailView = memo(function PlaceDetailView({
                       오픈채팅
                     </a>
                   </>
+                ) : isTransportBooking ? (
+                  /* 교통편예약: 홈페이지로 이동 버튼만 표시 */
+                  <button
+                    onClick={() => {
+                      if (place.website) window.open(place.website, "_blank", "noopener,noreferrer");
+                    }}
+                    className={`flex-1 py-3.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 text-white ${place.website ? '' : 'opacity-50 cursor-not-allowed'}`}
+                    style={{ backgroundColor: primaryColor }}
+                    disabled={!place.website}
+                    data-testid="button-transport-website"
+                  >
+                    <Globe className="w-4 h-4 text-white" />
+                    홈페이지로 이동
+                  </button>
                 ) : isTourAgency ? (
                   /* 투어여행사: 여행사로 이동 버튼만 표시 */
                   <button
@@ -2834,16 +2849,16 @@ export default function Places() {
                     key={place.id}
                     className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
                     data-testid={`place-card-${place.id}`}
+                    onClick={() => {
+                      if (place.category === 'navercafe') {
+                        if (place.website) window.open(place.website, '_blank', 'noopener,noreferrer');
+                      } else {
+                        setSelectedPlace(place);
+                      }
+                    }}
                   >
                     <div 
-                      className="aspect-[16/9] relative cursor-pointer"
-                      onClick={() => {
-                        if (place.category === 'navercafe') {
-                          if (place.website) window.open(place.website, '_blank', 'noopener,noreferrer');
-                        } else {
-                          setSelectedPlace(place);
-                        }
-                      }}
+                      className="aspect-[16/9] relative"
                     >
                       {place.category === 'youtuber' && !place.mainImage ? (
                         <div className="w-full h-full bg-[#F5F5F5] dark:bg-[#2A2A2A] flex items-center justify-center">
@@ -2851,6 +2866,15 @@ export default function Places() {
                             <rect width="68" height="48" rx="14" fill="#FF0000"/>
                             <path d="M45 24L27 14V34L45 24Z" fill="white"/>
                           </svg>
+                        </div>
+                      ) : place.subcategory === 'vn-visarun-transport' ? (
+                        <div className="w-full h-full bg-white dark:bg-[#F8F9FA] flex items-center justify-center p-3">
+                          <OptimizedImage 
+                            src={place.mainImage || place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
+                            alt={place.name}
+                            className="max-w-full max-h-full object-contain"
+                            fallbackSrc={getCategoryFallbackImage(place.category, place.businessOrigin)}
+                          />
                         </div>
                       ) : (
                         <OptimizedImage 
