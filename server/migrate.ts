@@ -854,6 +854,7 @@ async function migrateAllBusinesses(pool: pg.Pool) {
         ? (typeof businessHoursRaw === "string" ? businessHoursRaw : JSON.stringify(businessHoursRaw))
         : null;
 
+      const shortId = b.shortId || b.short_id || null;
       await pool.query(
         `INSERT INTO business_registrations (
           id, user_id, name, category_id, subcategory_id, description,
@@ -862,7 +863,7 @@ async function migrateAllBusinesses(pool: pg.Pool) {
           menu_title, menu_items, alerts,
           status, is_active, is_featured, "order",
           business_origin, gps_location, is_premium, is_paid,
-          view_count, created_at, updated_at
+          short_id, view_count, created_at, updated_at
         ) VALUES (
           $1, $2, $3, $4, $5, $6,
           $7, $8::text[], $9::text[], $10, $11, $12,
@@ -870,7 +871,7 @@ async function migrateAllBusinesses(pool: pg.Pool) {
           $18, $19::jsonb, $20::jsonb,
           $21, $22, $23, $24,
           $25, $26, $27, $28,
-          0, NOW(), NOW()
+          $29, 0, NOW(), NOW()
         )
         ON CONFLICT (id) DO UPDATE SET
           name            = EXCLUDED.name,
@@ -896,6 +897,7 @@ async function migrateAllBusinesses(pool: pg.Pool) {
           gps_location    = EXCLUDED.gps_location,
           is_premium      = EXCLUDED.is_premium,
           is_paid         = EXCLUDED.is_paid,
+          short_id        = COALESCE(business_registrations.short_id, EXCLUDED.short_id),
           updated_at      = NOW()`,
         [
           b.id,
@@ -926,6 +928,7 @@ async function migrateAllBusinesses(pool: pg.Pool) {
           gpsLocation,
           isPremium || false,
           isPaid || false,
+          shortId,
         ]
       );
       upserted++;
