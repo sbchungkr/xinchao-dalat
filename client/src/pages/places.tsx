@@ -2934,7 +2934,7 @@ export default function Places() {
         {selectedPartner && !expandedCategory && !nearbyMode && (
           <div>
             {businessesLoading && (
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <div key={i} className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm">
                     <div className="aspect-[16/9] bg-[#E0E0E0] dark:bg-[#3A3C3E]" />
@@ -2946,57 +2946,78 @@ export default function Places() {
                 ))}
               </div>
             )}
-            {!businessesLoading && filteredPlaces.length > 0 && (
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
-                {filteredPlaces.map((place) => (
-                  <div
-                    key={place.id}
-                    className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
-                    data-testid={`place-card-${place.id}`}
-                    onClick={() => {
-                      const shortId = (place as any).shortId;
-                      if (shortId) setLocation(`/places/${shortId}`);
-                      else setSelectedPlace(place);
-                    }}
-                  >
-                    <div className="aspect-[16/9] relative">
-                      <OptimizedImage
-                        src={place.mainImage || place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
-                        alt={place.name}
-                        className="w-full h-full object-cover"
-                        fallbackSrc={getCategoryFallbackImage(place.category, place.businessOrigin)}
-                      />
-                      <FavoriteButton
-                        placeId={place.id}
-                        placeName={place.name}
-                        category={place.category}
-                        image={place.mainImage}
-                        className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full flex items-center justify-center bg-black/50"
-                      />
-                      {/* 제휴 할인 배지 */}
-                      {(() => {
-                        const partner = partnerAffiliatesData.partners.find(p => p.id === selectedPartner);
-                        if (!partner) return null;
-                        const discount = getAffiliateDiscount(partner, place.id);
-                        return (
-                          <div
-                            className="absolute bottom-1.5 left-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold shadow"
-                          >
-                            {discount}↓
-                          </div>
-                        );
-                      })()}
-                    </div>
-                    <div className="px-2 py-1.5">
-                      <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{place.name}</h3>
-                      <p className="text-[11px] text-[#999999] truncate">
-                        {CATEGORY_ID_KO[place.subcategory] || CATEGORY_ID_KO[place.category] || place.subcategory}
-                      </p>
-                    </div>
+            {!businessesLoading && filteredPlaces.length > 0 && (() => {
+              const PARTNER_CAT_LABELS: Record<string, string> = {
+                'massage': '💆 마사지/스파', 'barbershop': '💈 이발관/네일',
+                'sauna': '🛁 때밀이/목욕', 'restaurant': '🍽️ 식당',
+                'restaurant-bbq': '🥩 고깃집', 'imitation': '🛍️ 짝퉁샵',
+                'souvenir': '🎁 기념품샵', 'cafe': '☕ 카페',
+              };
+              const CAT_ORDER = ['massage','barbershop','sauna','restaurant','restaurant-bbq','imitation','souvenir','cafe'];
+              const grouped = filteredPlaces.reduce((acc: Record<string, typeof filteredPlaces>, p) => {
+                const cat = p.category || 'other';
+                if (!acc[cat]) acc[cat] = [];
+                acc[cat].push(p);
+                return acc;
+              }, {});
+              const sortedCats = Object.keys(grouped).sort((a, b) => {
+                const ai = CAT_ORDER.indexOf(a); const bi = CAT_ORDER.indexOf(b);
+                return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+              });
+              const activePartner = partnerAffiliatesData.partners.find(p => p.id === selectedPartner);
+              return sortedCats.map(cat => (
+                <div key={cat} className="mb-4">
+                  <h3 className="text-xs font-bold text-[#555] dark:text-[#AAA] mb-2 px-0.5">
+                    {PARTNER_CAT_LABELS[cat] || cat}
+                  </h3>
+                  <div className="grid grid-cols-2 gap-2">
+                    {grouped[cat].map((place: any) => (
+                      <div
+                        key={place.id}
+                        className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
+                        data-testid={`place-card-${place.id}`}
+                        onClick={() => {
+                          const shortId = (place as any).shortId;
+                          if (shortId) setLocation(`/places/${shortId}`);
+                          else setSelectedPlace(place);
+                        }}
+                      >
+                        <div className="aspect-[16/9] relative">
+                          <OptimizedImage
+                            src={place.mainImage || place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
+                            alt={place.name}
+                            className="w-full h-full object-cover"
+                            fallbackSrc={getCategoryFallbackImage(place.category, place.businessOrigin)}
+                          />
+                          <FavoriteButton
+                            placeId={place.id}
+                            placeName={place.name}
+                            category={place.category}
+                            image={place.mainImage}
+                            className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full flex items-center justify-center bg-black/50"
+                          />
+                          {/* 제휴 할인 배지 - 우측 하단 */}
+                          {activePartner && (() => {
+                            const discount = getAffiliateDiscount(activePartner, place.id);
+                            return (
+                              <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold shadow leading-tight">
+                                {discount}
+                              </div>
+                            );
+                          })()}
+                        </div>
+                        <div className="px-2 py-1.5">
+                          <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{place.name}</h3>
+                          <p className="text-[11px] text-[#999999] truncate">
+                            {CATEGORY_ID_KO[place.subcategory] || CATEGORY_ID_KO[place.category] || place.subcategory}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            )}
+                </div>
+              ));
+            })()}
             {!businessesLoading && filteredPlaces.length === 0 && (
               <div className="text-center py-12">
                 <Building2 className="w-12 h-12 mx-auto text-[#CCCCCC] mb-3" />
@@ -3168,10 +3189,10 @@ export default function Places() {
                         const discount = getAffiliateDiscount(activePartner, place.id);
                         return (
                           <div
-                            className="absolute bottom-1.5 left-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold shadow"
+                            className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold shadow leading-tight"
                             data-testid={`partner-badge-${place.id}`}
                           >
-                            {discount}↓
+                            {discount}
                           </div>
                         );
                       })()}

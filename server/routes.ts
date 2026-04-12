@@ -8457,7 +8457,8 @@ ${relationContext}
             name: b.name,
             description: (b.description || "").substring(0, 100),
             type: "place",
-            category: b.categoryId || ""
+            category: b.categoryId || "",
+            shortId: (b as any).shortId ?? null
           });
         });
       } catch (err) {

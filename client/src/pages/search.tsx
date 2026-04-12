@@ -244,7 +244,9 @@ export default function Search() {
     if (result.type === "spot") {
       setLocation(`/spots/${result.id}`);
     } else if (result.type === "place") {
-      if (result.id.startsWith("business-")) {
+      if ((result as any).shortId) {
+        setLocation(`/places/${(result as any).shortId}`);
+      } else if (result.id.startsWith("business-")) {
         const businessId = result.id.replace("business-", "");
         setLocation(`/places?business=${businessId}`);
       } else {

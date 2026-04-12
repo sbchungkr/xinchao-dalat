@@ -424,7 +424,7 @@ export default function CommunityBoard() {
                   {recommendBusinesses.map((business) => (
                     <Link 
                       key={business.id} 
-                      href={`/places/${business.id}`}
+                      href={`/places/${(business as any).shortId ?? `business-${business.id}`}`}
                       className="flex items-center gap-3 px-4 py-3 hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
                       data-testid={`business-card-${business.id}`}
                     >
