@@ -1622,6 +1622,7 @@ export default function Places() {
     return param && validIds.includes(param) ? param : null;
   });
   const [showPartnerPicker, setShowPartnerPicker] = useState(false);
+  const [showPartnerQr, setShowPartnerQr] = useState(false);
   const [partnerFilterActive, setPartnerFilterActive] = useState(() => {
     const param = new URLSearchParams(window.location.search).get('partner');
     const validIds = partnerAffiliatesData.partners.map((p: any) => p.id);
@@ -2763,29 +2764,27 @@ export default function Places() {
                   </span>
                 </div>
                 <p className="text-[11px] text-[#666] dark:text-[#999] mt-0.5">{partner.discountNote} · {partner.affiliateBusinessIds.length}개 제휴업소</p>
-                {/* 파트너 URL + QR */}
+                {/* 파트너 URL + 아이콘 */}
                 {(() => {
                   const partnerUrl = `${window.location.origin}/places?partner=${partner.id}`;
                   const displayUrl = `/places?partner=${partner.id}`;
                   return (
-                    <div className="mt-2 flex items-center gap-2">
-                      <div className="bg-white p-0.5 rounded shadow-sm flex-shrink-0">
-                        <QRCodeSVG value={partnerUrl} size={44} level="M" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-[10px] text-[#888] dark:text-[#AAA] truncate font-mono">{displayUrl}</p>
-                        <button
-                          className="mt-0.5 text-[10px] font-semibold flex items-center gap-0.5"
-                          style={{ color: partner.color }}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            navigator.clipboard.writeText(partnerUrl);
-                          }}
-                        >
-                          <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-                          URL 복사
-                        </button>
-                      </div>
+                    <div className="mt-1.5 flex items-center gap-1.5">
+                      <p className="text-[10px] text-[#888] dark:text-[#AAA] truncate font-mono flex-1 min-w-0">{displayUrl}</p>
+                      <button
+                        title="URL 복사"
+                        className="w-6 h-6 flex items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/10 flex-shrink-0"
+                        onClick={(e) => { e.stopPropagation(); navigator.clipboard.writeText(partnerUrl); }}
+                      >
+                        <svg className="w-3.5 h-3.5 text-[#888] dark:text-[#AAA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                      </button>
+                      <button
+                        title="QR코드 보기"
+                        className="w-6 h-6 flex items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/10 flex-shrink-0"
+                        onClick={(e) => { e.stopPropagation(); setShowPartnerQr(true); }}
+                      >
+                        <svg className="w-3.5 h-3.5 text-[#888] dark:text-[#AAA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="5" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="16" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="5" y="16" width="3" height="3" fill="currentColor" stroke="none"/><path d="M14 14h3v3h-3zM17 17h3v3h-3zM14 20h3" strokeLinecap="round"/></svg>
+                      </button>
                     </div>
                   );
                 })()}
@@ -3417,6 +3416,49 @@ export default function Places() {
           }}
         />
       )}
+
+      {/* 파트너 QR 코드 모달 */}
+      {showPartnerQr && selectedPartner && (() => {
+        const partner = partnerAffiliatesData.partners.find(p => p.id === selectedPartner);
+        if (!partner) return null;
+        const partnerUrl = `${window.location.origin}/places?partner=${partner.id}`;
+        return (
+          <div
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm"
+            onClick={() => setShowPartnerQr(false)}
+          >
+            <div
+              className="bg-white dark:bg-[#1E2022] rounded-2xl p-6 shadow-2xl flex flex-col items-center gap-4 mx-4 w-full max-w-xs"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center gap-2 w-full">
+                <img src={partner.image} alt={partner.name} className="w-8 h-8 rounded-full object-cover border-2" style={{ borderColor: partner.color }} onError={e => { (e.target as HTMLImageElement).src = '/category-images/navercafe.svg'; }} />
+                <div>
+                  <p className="font-bold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{partner.name}</p>
+                  <p className="text-[10px] text-[#999]">{partner.discountNote}</p>
+                </div>
+                <button className="ml-auto w-7 h-7 flex items-center justify-center rounded-full bg-[#F0F0F0] dark:bg-[#3A3C3E]" onClick={() => setShowPartnerQr(false)}>
+                  <X className="w-4 h-4 text-[#666]" />
+                </button>
+              </div>
+              <div className="bg-white p-3 rounded-xl shadow-inner">
+                <QRCodeSVG value={partnerUrl} size={200} level="M" />
+              </div>
+              <div className="w-full">
+                <p className="text-[11px] text-[#888] dark:text-[#AAA] text-center font-mono break-all">{partnerUrl}</p>
+                <button
+                  className="mt-2 w-full py-2 rounded-lg text-sm font-bold text-white flex items-center justify-center gap-1.5"
+                  style={{ backgroundColor: partner.color }}
+                  onClick={() => navigator.clipboard.writeText(partnerUrl)}
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  URL 복사
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
