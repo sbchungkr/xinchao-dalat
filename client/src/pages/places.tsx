@@ -2743,9 +2743,17 @@ export default function Places() {
           if (!partner) return null;
           return (
             <div
-              className="mb-3 rounded-xl p-3 flex items-center gap-3"
+              className="mb-3 rounded-xl p-3 relative"
               style={{ backgroundColor: partner.color + '15', border: `1px solid ${partner.color}40` }}
             >
+              {/* X 버튼 - 절대 위치로 우측 상단 고정 */}
+              <button
+                onClick={() => setSelectedPartner(null)}
+                className="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center bg-black/10 dark:bg-white/10"
+              >
+                <X className="w-3.5 h-3.5 text-[#666] dark:text-[#999]" />
+              </button>
+              <div className="flex items-center gap-3 pr-8">
               <img
                 src={partner.image}
                 alt={partner.name}
@@ -2772,7 +2780,7 @@ export default function Places() {
                   return (
                     <div className="mt-1.5 flex items-center gap-1">
                       <p className="text-[10px] text-[#888] dark:text-[#AAA] truncate font-mono flex-1 min-w-0">{displayUrl}</p>
-                      <div className="flex items-center gap-1 flex-shrink-0 ml-auto">
+                      <div className="flex items-center gap-1 flex-shrink-0">
                         <button
                           title="URL 복사"
                           className="w-6 h-6 flex items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/10"
@@ -2792,12 +2800,7 @@ export default function Places() {
                   );
                 })()}
               </div>
-              <button
-                onClick={() => setSelectedPartner(null)}
-                className="w-6 h-6 rounded-full flex items-center justify-center bg-black/10 dark:bg-white/10 self-start"
-              >
-                <X className="w-3.5 h-3.5 text-[#666] dark:text-[#999]" />
-              </button>
+              </div>
             </div>
           );
         })()}
