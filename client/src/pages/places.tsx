@@ -2579,7 +2579,7 @@ export default function Places() {
                 </span>
               )}
             </Button>
-            <div className="relative flex-[1.6]">
+            <div className="relative flex-[1.3]">
               <Button
                 onClick={() => setShowPartnerPicker(!showPartnerPicker)}
                 variant="outline"
