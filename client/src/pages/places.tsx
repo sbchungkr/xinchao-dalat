@@ -2766,7 +2766,8 @@ export default function Places() {
                 <p className="text-[11px] text-[#666] dark:text-[#999] mt-0.5">{partner.discountNote} · {partner.affiliateBusinessIds.length}개 제휴업소</p>
                 {/* 파트너 URL + 아이콘 */}
                 {(() => {
-                  const partnerUrl = `${window.location.origin}/places?partner=${partner.id}`;
+                  const SITE_ORIGIN = 'https://xinchao.co.kr';
+                  const partnerUrl = `${SITE_ORIGIN}/places?partner=${partner.id}`;
                   const displayUrl = `/places?partner=${partner.id}`;
                   return (
                     <div className="mt-1.5 flex items-center gap-1.5">
@@ -2982,7 +2983,7 @@ export default function Places() {
         {selectedPartner && !expandedCategory && !nearbyMode && (
           <div>
             {businessesLoading && (
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <div key={i} className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm">
                     <div className="aspect-[16/9] bg-[#E0E0E0] dark:bg-[#3A3C3E]" />
@@ -3018,7 +3019,7 @@ export default function Places() {
                   <h3 className="text-base font-bold text-[#555] dark:text-[#AAA] mb-2 px-0.5">
                     {PARTNER_CAT_LABELS[cat] || cat}
                   </h3>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
                     {grouped[cat].map((place: any) => (
                       <div
                         key={place.id}
@@ -3052,7 +3053,7 @@ export default function Places() {
                               return (
                                 <div className="absolute bottom-1.5 right-1.5 flex flex-col gap-0.5 items-end">
                                   {entry.badges.map((b: any) => (
-                                    <div key={b.label} className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[8px] font-bold shadow leading-tight whitespace-nowrap">
+                                    <div key={b.label} className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold shadow leading-tight whitespace-nowrap">
                                       {b.label} -{b.rate}↓
                                     </div>
                                   ))}
@@ -3063,7 +3064,7 @@ export default function Places() {
                             const isRaw = entry2 && typeof entry2 !== 'string' && (entry2 as any).raw;
                             const discount = getAffiliateDiscount(activePartner, place.id);
                             return (
-                              <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold shadow leading-tight">
+                              <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold shadow leading-tight">
                                 {isRaw ? discount : `-${discount}↓`}
                               </div>
                             );
@@ -3254,7 +3255,7 @@ export default function Places() {
                           return (
                             <div className="absolute bottom-1.5 right-1.5 flex flex-col gap-0.5 items-end" data-testid={`partner-badge-${place.id}`}>
                               {(entry as any).badges.map((b: any) => (
-                                <div key={b.label} className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[8px] font-bold shadow leading-tight whitespace-nowrap">
+                                <div key={b.label} className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold shadow leading-tight whitespace-nowrap">
                                   {b.label} -{b.rate}↓
                                 </div>
                               ))}
@@ -3265,7 +3266,7 @@ export default function Places() {
                         const discount = getAffiliateDiscount(activePartner, place.id);
                         return (
                           <div
-                            className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold shadow leading-tight"
+                            className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold shadow leading-tight"
                             data-testid={`partner-badge-${place.id}`}
                           >
                             {isRaw2 ? discount : `-${discount}↓`}
@@ -3421,7 +3422,7 @@ export default function Places() {
       {showPartnerQr && selectedPartner && (() => {
         const partner = partnerAffiliatesData.partners.find(p => p.id === selectedPartner);
         if (!partner) return null;
-        const partnerUrl = `${window.location.origin}/places?partner=${partner.id}`;
+        const partnerUrl = `https://xinchao.co.kr/places?partner=${partner.id}`;
         return (
           <div
             className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm"
