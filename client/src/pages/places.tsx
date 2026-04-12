@@ -1595,6 +1595,20 @@ export default function Places() {
   const [cameFromMyList] = useState(urlFromParam === 'my-list');
   const [, setLocation] = useLocation();
 
+  // 마운트/언마운트 시 URL 정리: pushState로 남은 /places/:id 항목 제거
+  useEffect(() => {
+    // 마운트 시: initialUrlPlaceId 없는데 URL이 /places/:id면 /places로 복구
+    if (!initialUrlPlaceId && window.location.pathname !== '/places') {
+      window.history.replaceState({}, '', '/places');
+    }
+    // 언마운트 시: URL이 여전히 /places/:id면 /places로 복구
+    return () => {
+      if (window.location.pathname.startsWith('/places/')) {
+        window.history.replaceState({}, '', '/places');
+      }
+    };
+  }, [initialUrlPlaceId]);
+
   // 카테고리 상태 변경 시마다 sessionStorage에 저장 (뒤로가기 복원용)
   useEffect(() => {
     sessionStorage.setItem('places_nav_state', JSON.stringify({
@@ -2172,14 +2186,14 @@ export default function Places() {
   // Handle browser back button + URL sync for place detail view
   useEffect(() => {
     if (selectedPlace) {
-      const shortId = selectedPlace.shortId;
-      const urlPath = shortId ? `/places/${shortId}` : undefined;
+      // URL은 /places로 유지 (히스토리에 /places/:id를 남기면 뒤로가기 시 PlaceDetail로 이동하는 버그 발생)
+      // pushState로 뒤로가기 이벤트 캡처용 히스토리 항목만 추가
       window.history.pushState({ 
         placeDetailOpen: true, 
         placeId: selectedPlace.id,
         fromMyList: cameFromMyList,
         fromSearchModal: cameFromSearchModal
-      }, '', urlPath);
+      }, '', '/places');
     } else if (window.location.pathname !== '/places') {
       // selectedPlace가 null로 바뀌면 /places로 URL 복구
       window.history.replaceState({}, '', '/places');
