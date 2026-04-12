@@ -650,6 +650,16 @@
     "businessOrigin": "vietnamese"
   },
   {
+    "id": "vn-visarun-transport",
+    "name": "교통편예약",
+    "icon": "Bus",
+    "parentId": "vn-visarun",
+    "level": 2,
+    "sortOrder": 0,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
     "id": "vn-visarun-service",
     "name": "비자런 서비스",
     "icon": "Plane",
@@ -1861,7 +1871,7 @@
   },
   {
     "id": "vn-visarun",
-    "name": "비자런",
+    "name": "교통/비자런",
     "icon": "Plane",
     "parentId": null,
     "level": 1,

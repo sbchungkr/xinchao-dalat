@@ -117,7 +117,8 @@ const CATEGORY_ID_KO: Record<string, string> = {
   "vn-souvenir": "기념품샵",
   "vn-sports": "스포츠/피트니스",
   "vn-talkingbar": "토킹바",
-  "vn-visarun": "비자런",
+  "vn-visarun": "교통/비자런",
+  "vn-visarun-transport": "교통편예약",
   "interpreter": "통역",
   "guide": "가이드",
   "korean": "한식",
@@ -2186,14 +2187,15 @@ export default function Places() {
   // Handle browser back button + URL sync for place detail view
   useEffect(() => {
     if (selectedPlace) {
-      // URL은 /places로 유지 (히스토리에 /places/:id를 남기면 뒤로가기 시 PlaceDetail로 이동하는 버그 발생)
-      // pushState로 뒤로가기 이벤트 캡처용 히스토리 항목만 추가
+      // 업소 shortId 기반 URL 동기화: /places/{shortId} 또는 /places/business-{id}
+      // pushState로 URL을 업데이트하되 wouter 라우터는 트리거하지 않음 (뒤로가기 시 popstate로 캐치)
+      const urlId = (selectedPlace as any).shortId ?? `business-${selectedPlace.id}`;
       window.history.pushState({ 
         placeDetailOpen: true, 
         placeId: selectedPlace.id,
         fromMyList: cameFromMyList,
         fromSearchModal: cameFromSearchModal
-      }, '', '/places');
+      }, '', `/places/${urlId}`);
     } else if (window.location.pathname !== '/places') {
       // selectedPlace가 null로 바뀌면 /places로 URL 복구
       window.history.replaceState({}, '', '/places');
