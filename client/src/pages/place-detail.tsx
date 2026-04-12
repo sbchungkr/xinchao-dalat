@@ -574,23 +574,21 @@ export default function PlaceDetailPage() {
                 {/* 제휴업체 섹션 - 파트너 URL 표시 */}
                 {(() => {
                   const partner = (partnerAffiliatesData.partners as any[]).find(p => p.name === apiBusiness?.name);
-                  const partnerUrl = partner ? `https://xinchao.co.kr/places?partner=${partner.id}` : null;
+                  const partnerPath = partner ? `/places?partner=${partner.id}` : null;
                   return (
                     <div>
                       <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                         <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
                         제휴할인 업소
                       </h3>
-                      {partnerUrl ? (
-                        <a
-                          href={partnerUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm break-all underline"
+                      {partnerPath ? (
+                        <button
+                          onClick={() => setLocation(partnerPath)}
+                          className="text-sm break-all underline text-left"
                           style={{ color: primaryColor }}
                         >
-                          {partnerUrl}
-                        </a>
+                          {"https://xinchao.co.kr" + partnerPath}
+                        </button>
                       ) : (
                         <p className="text-sm text-[#999999]">제휴업체 정보 준비 중</p>
                       )}
