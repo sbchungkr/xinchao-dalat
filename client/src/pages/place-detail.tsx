@@ -118,6 +118,7 @@ const SUBCATEGORY_ID_KO: Record<string, string> = {
   "exchange": "환전",
   "vn-visarun-transport": "교통편 예약",
   "vn-visarun-service": "비자런 서비스",
+  "vn-electronics-sim": "유심구입",
 };
 
 export default function PlaceDetailPage() {

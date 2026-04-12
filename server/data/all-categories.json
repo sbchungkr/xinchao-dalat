@@ -1960,6 +1960,16 @@
     "businessOrigin": "vietnamese"
   },
   {
+    "id": "vn-electronics-sim",
+    "name": "유심구입",
+    "icon": null,
+    "parentId": "vn-electronics",
+    "level": 2,
+    "sortOrder": 7,
+    "isActive": true,
+    "businessOrigin": "vietnamese"
+  },
+  {
     "id": "vn-sports",
     "name": "취미/스포츠",
     "icon": "Dumbbell",

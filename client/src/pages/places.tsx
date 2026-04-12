@@ -120,6 +120,7 @@ const CATEGORY_ID_KO: Record<string, string> = {
   "vn-visarun": "교통/비자런",
   "vn-visarun-transport": "교통편 예약",
   "vn-visarun-service": "비자런 서비스",
+  "vn-electronics-sim": "유심구입",
   "interpreter": "통역",
   "guide": "가이드",
   "korean": "한식",
