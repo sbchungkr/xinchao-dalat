@@ -2303,10 +2303,16 @@ export default function Places() {
     return categories.find(c => c.id === expandedCategory);
   };
 
-  // 파트너 제휴업소 ID 목록 헬퍼
+  // 파트너 제휴업소 ID 목록 헬퍼 (string | { id, discountRate } 혼합 지원)
+  const getAffiliateId = (entry: any): string => typeof entry === 'string' ? entry : entry.id;
+  const getAffiliateDiscount = (partner: any, businessId: string): string => {
+    const entry = (partner?.affiliateBusinessIds || []).find((e: any) => getAffiliateId(e) === businessId);
+    if (!entry) return partner?.discountRate || '';
+    return typeof entry === 'object' && entry.discountRate ? entry.discountRate : partner?.discountRate || '';
+  };
   const getPartnerAffiliateIds = (partnerId: string): string[] => {
     const partner = partnerAffiliatesData.partners.find(p => p.id === partnerId);
-    return partner?.affiliateBusinessIds || [];
+    return (partner?.affiliateBusinessIds || []).map((e: any) => getAffiliateId(e));
   };
 
   const getFilteredPlaces = () => {
@@ -2941,6 +2947,7 @@ export default function Places() {
                       {(() => {
                         const partner = partnerAffiliatesData.partners.find(p => p.id === selectedPartner);
                         if (!partner) return null;
+                        const discount = getAffiliateDiscount(partner, place.id);
                         return (
                           <div
                             className="absolute bottom-1.5 left-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-full text-white text-[10px] font-bold shadow"
@@ -2952,7 +2959,7 @@ export default function Places() {
                               className="w-3.5 h-3.5 rounded-full object-cover"
                               onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
                             />
-                            {partner.discountRate}↓
+                            {discount}↓
                           </div>
                         );
                       })()}
@@ -3130,11 +3137,12 @@ export default function Places() {
                       )}
                       {/* 제휴 할인 배지 */}
                       {(() => {
-                        const activePartner = partnerAffiliatesData.partners.find(p =>
-                          p.affiliateBusinessIds.includes(place.id) &&
-                          (selectedPartner === null || selectedPartner === p.id)
-                        );
+                        const activePartner = partnerAffiliatesData.partners.find(p => {
+                          const ids = (p.affiliateBusinessIds || []).map((e: any) => getAffiliateId(e));
+                          return ids.includes(place.id) && (selectedPartner === null || selectedPartner === p.id);
+                        });
                         if (!activePartner) return null;
+                        const discount = getAffiliateDiscount(activePartner, place.id);
                         return (
                           <div
                             className="absolute bottom-1.5 left-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-full text-white text-[10px] font-bold shadow"
@@ -3147,7 +3155,7 @@ export default function Places() {
                               className="w-3.5 h-3.5 rounded-full object-cover"
                               onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
                             />
-                            {activePartner.discountRate}↓
+                            {discount}↓
                           </div>
                         );
                       })()}
