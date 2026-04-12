@@ -2950,15 +2950,8 @@ export default function Places() {
                         const discount = getAffiliateDiscount(partner, place.id);
                         return (
                           <div
-                            className="absolute bottom-1.5 left-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-full text-white text-[10px] font-bold shadow"
-                            style={{ backgroundColor: partner.color }}
+                            className="absolute bottom-1.5 left-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold shadow"
                           >
-                            <img
-                              src={partner.image}
-                              alt={partner.name}
-                              className="w-3.5 h-3.5 rounded-full object-cover"
-                              onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                            />
                             {discount}↓
                           </div>
                         );
@@ -3135,26 +3128,19 @@ export default function Places() {
                           className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full flex items-center justify-center bg-black/50"
                         />
                       )}
-                      {/* 제휴 할인 배지 */}
-                      {(() => {
+                      {/* 제휴 할인 배지: 파트너 선택 시에만 표시 */}
+                      {selectedPartner && (() => {
                         const activePartner = partnerAffiliatesData.partners.find(p => {
                           const ids = (p.affiliateBusinessIds || []).map((e: any) => getAffiliateId(e));
-                          return ids.includes(place.id) && (selectedPartner === null || selectedPartner === p.id);
+                          return ids.includes(place.id) && p.id === selectedPartner;
                         });
                         if (!activePartner) return null;
                         const discount = getAffiliateDiscount(activePartner, place.id);
                         return (
                           <div
-                            className="absolute bottom-1.5 left-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-full text-white text-[10px] font-bold shadow"
-                            style={{ backgroundColor: activePartner.color }}
+                            className="absolute bottom-1.5 left-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold shadow"
                             data-testid={`partner-badge-${place.id}`}
                           >
-                            <img
-                              src={activePartner.image}
-                              alt={activePartner.name}
-                              className="w-3.5 h-3.5 rounded-full object-cover"
-                              onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                            />
                             {discount}↓
                           </div>
                         );

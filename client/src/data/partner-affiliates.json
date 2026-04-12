@@ -6,7 +6,7 @@
       "name": "다낭도깨비",
       "image": "/category-images/navercafe.svg",
       "color": "#03C75A",
-      "discountRate": "10%",
+      "discountRate": "5~10%",
       "discountNote": "카페 회원 방문할인",
       "affiliateBusinessIds": [
         "kr-001",
@@ -25,7 +25,7 @@
       "name": "다낭이쁜이",
       "image": "/youtuber-images/danang-ippeuni.jpg",
       "color": "#FF6B6B",
-      "discountRate": "10%",
+      "discountRate": "5~10%",
       "discountNote": "채널 구독자 방문할인",
       "affiliateBusinessIds": [
         "kor-massage-moringa",
@@ -43,7 +43,7 @@
       "name": "서도리",
       "image": "/youtuber-images/seodori.jpg",
       "color": "#6C63FF",
-      "discountRate": "최대30%",
+      "discountRate": "5~30%",
       "discountNote": "서도리 시청자 방문할인",
       "affiliateBusinessIds": [
         { "id": "kor-massage-spafield", "discountRate": "20%", "note": "마사지20%" },
