@@ -2768,7 +2768,7 @@ export default function Places() {
                 {(() => {
                   const SITE_ORIGIN = 'https://xinchao.co.kr';
                   const partnerUrl = `${SITE_ORIGIN}/places?partner=${partner.id}`;
-                  const displayUrl = `/places?partner=${partner.id}`;
+                  const displayUrl = `${SITE_ORIGIN}/places?partner=${partner.id}`;
                   return (
                     <div className="mt-1.5 flex items-center gap-1.5">
                       <p className="text-[10px] text-[#888] dark:text-[#AAA] truncate font-mono flex-1 min-w-0">{displayUrl}</p>
