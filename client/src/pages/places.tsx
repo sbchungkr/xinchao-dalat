@@ -1573,8 +1573,11 @@ function getCategoryFallbackImage(categoryId: string, businessOrigin?: string): 
 }
 
 // sessionStorage에서 업소 탐색 상태 읽기
+// 뒤로가기(history.state.placesNavRestore === true)인 경우에만 복원
+// 새 클릭으로 진입하면 history.state에 마킹이 없으므로 기본값 사용
 const readPlacesNavState = () => {
   try {
+    if (window.history.state?.placesNavRestore !== true) return null;
     const saved = sessionStorage.getItem('places_nav_state');
     return saved ? JSON.parse(saved) : null;
   } catch { return null; }
@@ -1630,6 +1633,17 @@ export default function Places() {
       window.history.replaceState({}, '', '/places');
     }
   }, [initialUrlPlaceId]);
+
+  // 마운트 직후 현재 /places history 엔트리에 placesNavRestore 마킹
+  // 이 마킹이 있어야 뒤로가기로 돌아왔을 때 sessionStorage 복원이 허용됨
+  // 새 클릭으로 진입할 때는 이 마킹이 없으므로 기본값이 사용됨
+  useEffect(() => {
+    window.history.replaceState(
+      { ...window.history.state, placesNavRestore: true },
+      '',
+      window.location.href
+    );
+  }, []);
 
   // 카테고리 상태 변경 시마다 sessionStorage에 저장 (뒤로가기 복원용)
   useEffect(() => {
