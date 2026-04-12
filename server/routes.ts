@@ -466,6 +466,22 @@ async function cleanupOldTimestampSeedIds() {
         .set({ sortOrder: 24 })
         .where(and(eq(categories.id, 'tour-agency'), sql`sort_order != 24`));
     } catch (_) {}
+
+    // 5. 낙원이발관 subcategory 'korean' → null (이발관 카테고리로 표시)
+    try {
+      await db.execute(sqlDrizzle`
+        UPDATE business_registrations SET subcategory_id = NULL
+        WHERE id = '13cd6397-6659-434e-967f-7dbf7014fca0' AND subcategory_id = 'korean'
+      `);
+    } catch (_) {}
+
+    // 6. 무쇠고기살롱 category 'restaurant-bbq' → 'restaurant' (식당 카테고리)
+    try {
+      await db.execute(sqlDrizzle`
+        UPDATE business_registrations SET category_id = 'restaurant'
+        WHERE id = 'kr-musoe-salon' AND category_id = 'restaurant-bbq'
+      `);
+    } catch (_) {}
   } catch (e) {
     console.error('[migrate] 구버전 ID 정리 실패:', e);
   }

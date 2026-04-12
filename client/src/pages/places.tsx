@@ -133,6 +133,9 @@ const CATEGORY_ID_KO: Record<string, string> = {
   "chicken": "치킨",
   "nightfood": "야식",
   "banchan": "반찬/김치",
+  "imitation": "명품스타일샵",
+  "souvenir": "기념품샵",
+  "shop": "기념품샵",
 };
 
 // 썸네일 URL 생성 헬퍼 함수
@@ -2948,9 +2951,9 @@ export default function Places() {
             )}
             {!businessesLoading && filteredPlaces.length > 0 && (() => {
               const PARTNER_CAT_LABELS: Record<string, string> = {
-                'massage': '💆 마사지/스파', 'barbershop': '💈 이발관/네일',
-                'sauna': '🛁 때밀이/목욕', 'restaurant': '🍽️ 식당',
-                'restaurant-bbq': '🥩 고깃집', 'imitation': '🛍️ 짝퉁샵',
+                'massage': '💆 마사지&네일', 'barbershop': '💈 이발관/미용실',
+                'sauna': '🛁 때밀이/사우나', 'restaurant': '🍽️ 식당',
+                'restaurant-bbq': '🥩 고깃집/BBQ', 'imitation': '🛍️ 명품스타일샵',
                 'souvenir': '🎁 기념품샵', 'cafe': '☕ 카페',
               };
               const CAT_ORDER = ['massage','barbershop','sauna','restaurant','restaurant-bbq','imitation','souvenir','cafe'];
@@ -2998,6 +3001,19 @@ export default function Places() {
                           />
                           {/* 제휴 할인 배지 - 우측 하단 */}
                           {activePartner && (() => {
+                            const entry = (activePartner.affiliateBusinessIds || []).find((e: any) => getAffiliateId(e) === place.id);
+                            if (!entry) return null;
+                            if (typeof entry !== 'string' && entry.badges) {
+                              return (
+                                <div className="absolute bottom-1.5 right-1.5 flex flex-col gap-0.5 items-end">
+                                  {entry.badges.map((b: any) => (
+                                    <div key={b.label} className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[8px] font-bold shadow leading-tight whitespace-nowrap">
+                                      {b.label} {b.rate}
+                                    </div>
+                                  ))}
+                                </div>
+                              );
+                            }
                             const discount = getAffiliateDiscount(activePartner, place.id);
                             return (
                               <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold shadow leading-tight">
@@ -3186,6 +3202,18 @@ export default function Places() {
                           return ids.includes(place.id) && p.id === selectedPartner;
                         });
                         if (!activePartner) return null;
+                        const entry = (activePartner.affiliateBusinessIds || []).find((e: any) => getAffiliateId(e) === place.id);
+                        if (entry && typeof entry !== 'string' && (entry as any).badges) {
+                          return (
+                            <div className="absolute bottom-1.5 right-1.5 flex flex-col gap-0.5 items-end" data-testid={`partner-badge-${place.id}`}>
+                              {(entry as any).badges.map((b: any) => (
+                                <div key={b.label} className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[8px] font-bold shadow leading-tight whitespace-nowrap">
+                                  {b.label} {b.rate}
+                                </div>
+                              ))}
+                            </div>
+                          );
+                        }
                         const discount = getAffiliateDiscount(activePartner, place.id);
                         return (
                           <div
