@@ -2583,7 +2583,7 @@ export default function Places() {
               <Button
                 onClick={() => setShowPartnerPicker(!showPartnerPicker)}
                 variant="outline"
-                className={`w-full py-1 px-1 h-auto text-xs font-bold border-0 justify-center whitespace-nowrap ${selectedPartner ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-blue-500 text-white hover:bg-blue-600'}`}
+                className={`w-full py-1 px-1 h-auto text-sm font-bold border-0 justify-center whitespace-nowrap ${selectedPartner ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-blue-500 text-white hover:bg-blue-600'}`}
                 data-testid="button-partner-filter"
               >
                 <span className="flex items-center gap-0.5 min-w-0">
