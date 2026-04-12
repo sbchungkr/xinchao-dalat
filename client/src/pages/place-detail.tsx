@@ -575,22 +575,17 @@ export default function PlaceDetailPage() {
                     <div>
                       <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                         <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                        제휴할인 페이지
+                        제휴할인업체 목록
                       </h3>
                       {partnerUrl ? (
                         <a
                           href={partnerUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-3 p-3 bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl border border-[#E8E8E8] dark:border-[#333333] hover:opacity-80 transition-opacity"
+                          className="text-sm break-all underline"
+                          style={{ color: primaryColor }}
                         >
-                          <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: primaryColor + '20' }}>
-                            <Globe className="w-5 h-5" style={{ color: primaryColor }} />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">제휴할인 업체 목록</p>
-                            <p className="text-xs text-[#999999] truncate">{partnerUrl}</p>
-                          </div>
+                          {partnerUrl}
                         </a>
                       ) : (
                         <p className="text-sm text-[#999999]">제휴업체 정보 준비 중</p>

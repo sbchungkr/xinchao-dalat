@@ -170,7 +170,11 @@ interface BusinessFormData {
   menuItems: { name: string; price: string }[];
   phone: string;
   kakaoUrl: string;
+  kakaoChannelUrl: string;
   kakaoGroupUrl: string;
+  zaloUrl: string;
+  naverCafeUrl: string;
+  youtubeUrl: string;
   website: string;
   deliverykUrl: string;
   gpsLocation: string;
@@ -201,7 +205,11 @@ const initialFormData: BusinessFormData = {
   menuItems: [{ name: "", price: "" }],
   phone: "",
   kakaoUrl: "",
+  kakaoChannelUrl: "",
   kakaoGroupUrl: "",
+  zaloUrl: "",
+  naverCafeUrl: "",
+  youtubeUrl: "",
   website: "",
   deliverykUrl: "",
   gpsLocation: "",
@@ -429,6 +437,8 @@ export default function BusinessApprovals() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/business-registrations"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/businesses"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/businesses/short"] });
       toast({ title: "수정 완료", description: "업소 정보가 수정되었습니다.", duration: 3000 });
       if (editorHistoryPushed.current) {
         editorHistoryPushed.current = false;
@@ -578,7 +588,11 @@ export default function BusinessApprovals() {
         : [{ name: "", price: "" }],
       phone: business.phone || "",
       kakaoUrl: business.kakaoUrl || "",
+      kakaoChannelUrl: (business as any).kakaoChannelUrl || "",
       kakaoGroupUrl: (business as any).kakaoGroupUrl || "",
+      zaloUrl: (business as any).zaloUrl || "",
+      naverCafeUrl: (business as any).naverCafeUrl || "",
+      youtubeUrl: (business as any).youtubeUrl || "",
       website: business.website || "",
       deliverykUrl: (business as any).deliverykUrl || "",
       gpsLocation: (business as any).gpsLocation || "",
