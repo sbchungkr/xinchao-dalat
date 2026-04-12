@@ -1,0 +1,59 @@
+{
+  "partners": [
+    {
+      "id": "navercafe-danangdokkaebi",
+      "type": "navercafe",
+      "name": "다낭도깨비",
+      "image": "/category-images/navercafe.svg",
+      "color": "#03C75A",
+      "discountRate": "10%",
+      "discountNote": "카페 회원 방문할인",
+      "affiliateBusinessIds": [
+        "kr-001",
+        "kr-013",
+        "kr-014",
+        "kor-massage-golden-lotus-han",
+        "kor-massage-dahan",
+        "kor-massage-forest",
+        "kor-massage-spa365-han",
+        "8f3f1069-92aa-455d-a880-258232a26b12"
+      ]
+    },
+    {
+      "id": "youtuber-danangcutie",
+      "type": "youtuber",
+      "name": "다낭이쁜이",
+      "image": "/youtuber-images/danang-ippeuni.jpg",
+      "color": "#FF6B6B",
+      "discountRate": "10%",
+      "discountNote": "채널 구독자 방문할인",
+      "affiliateBusinessIds": [
+        "kor-massage-moringa",
+        "kor-massage-ans",
+        "kor-massage-cham",
+        "kor-massage-nonla",
+        "c5c3b13a-3c3d-47be-959f-ed6c454c05eb",
+        "kr-001",
+        "kr-015"
+      ]
+    },
+    {
+      "id": "youtuber-seodori",
+      "type": "youtuber",
+      "name": "서도리",
+      "image": "/youtuber-images/seodori.jpg",
+      "color": "#6C63FF",
+      "discountRate": "5%",
+      "discountNote": "서도리 시청자 방문할인",
+      "affiliateBusinessIds": [
+        "kor-massage-babylon-anthong",
+        "kor-massage-royal",
+        "kor-massage-thehill",
+        "kr-015",
+        "kr-016",
+        "ba07ddeb-dee6-472d-bbde-d055be44c5e3",
+        "23942f5f-af99-4b2f-b692-f2a524366063"
+      ]
+    }
+  ]
+}

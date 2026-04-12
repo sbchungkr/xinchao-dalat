@@ -16,6 +16,7 @@ import { parseSearchQuery, EXAMPLE_QUERIES, type ParsedSearchQuery } from "@/lib
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { convertKakaoEmoticons } from "@/lib/kakao-emoticons";
+import partnerAffiliatesData from "@/data/partner-affiliates.json";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 
@@ -1611,6 +1612,8 @@ export default function Places() {
   const [locationError, setLocationError] = useState<string | null>(null);
   const [showOpenOnly, setShowOpenOnly] = useState(true);
   const [showDiscountEventOnly, setShowDiscountEventOnly] = useState(false);
+  const [selectedPartner, setSelectedPartner] = useState<string | null>(null);
+  const [showPartnerPicker, setShowPartnerPicker] = useState(false);
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<Place[]>([]);
@@ -2300,7 +2303,19 @@ export default function Places() {
     return categories.find(c => c.id === expandedCategory);
   };
 
+  // 파트너 제휴업소 ID 목록 헬퍼
+  const getPartnerAffiliateIds = (partnerId: string): string[] => {
+    const partner = partnerAffiliatesData.partners.find(p => p.id === partnerId);
+    return partner?.affiliateBusinessIds || [];
+  };
+
   const getFilteredPlaces = () => {
+    // 제휴업소 필터: 카테고리 없이도 전체 제휴업소 표시
+    if (selectedPartner && !expandedCategory) {
+      const affiliateIds = getPartnerAffiliateIds(selectedPartner);
+      return places.filter((p: Place) => affiliateIds.includes(p.id));
+    }
+
     // If discount/event filter is active but no category selected, show all places with discounts/events
     if (showDiscountEventOnly && !expandedCategory) {
       return places.filter((p: Place) => {
@@ -2326,6 +2341,12 @@ export default function Places() {
         p.category === expandedCategory &&
         (p.subcategory === selectedSubcategory || (selectedFull && p.subcategory === selectedFull))
       );
+    }
+
+    // 제휴업소 필터: 카테고리 내 제휴업소만
+    if (selectedPartner) {
+      const affiliateIds = getPartnerAffiliateIds(selectedPartner);
+      filtered = filtered.filter(p => affiliateIds.includes(p.id));
     }
     
     // Filter by discount/event
@@ -2558,17 +2579,20 @@ export default function Places() {
                 </span>
               )}
             </Button>
-            <Button
-              onClick={() => setShowDiscountEventOnly(!showDiscountEventOnly)}
-              variant="outline"
-              className={`hidden flex-1 py-1.5 px-1.5 h-auto text-sm font-semibold border-0 justify-start ${showDiscountEventOnly ? 'bg-purple-500 text-white hover:bg-purple-600' : ''}`}
-              data-testid="button-discount-event"
-            >
-              <span className="flex items-center gap-0.5">
-                <Gift className={`w-3.5 h-3.5 ${showDiscountEventOnly ? 'text-white' : 'text-purple-500'}`} />
-                <span>할인/이벤트샵</span>
-              </span>
-            </Button>
+            <div className="relative flex-1">
+              <Button
+                onClick={() => setShowPartnerPicker(!showPartnerPicker)}
+                variant="outline"
+                className={`w-full py-1.5 px-1.5 h-auto text-sm font-semibold border-0 justify-start ${selectedPartner ? 'bg-orange-500 text-white hover:bg-orange-600' : ''}`}
+                data-testid="button-partner-filter"
+              >
+                <span className="flex items-center gap-0.5">
+                  <Users className={`w-3.5 h-3.5 ${selectedPartner ? 'text-white' : 'text-orange-500'}`} />
+                  <span className="truncate">{selectedPartner ? partnerAffiliatesData.partners.find(p => p.id === selectedPartner)?.name : '제휴업소'}</span>
+                  {selectedPartner && <X className="w-3 h-3 ml-0.5 flex-shrink-0" onClick={(e) => { e.stopPropagation(); setSelectedPartner(null); setShowPartnerPicker(false); }} />}
+                </span>
+              </Button>
+            </div>
             <Button
               onClick={() => setShowSearchModal(true)}
               variant="outline"
@@ -2583,6 +2607,54 @@ export default function Places() {
           </div>
         )}
         
+        {/* 제휴업소 파트너 선택 드롭다운 */}
+        {showPartnerPicker && (
+          <div className="mt-1.5 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-lg border border-[#E5E7EB] dark:border-[#404244] p-3 z-50">
+            <p className="text-[11px] text-[#999] mb-2 font-medium">제휴 채널 선택</p>
+            <div className="flex flex-col gap-1.5">
+              {partnerAffiliatesData.partners.map(partner => (
+                <button
+                  key={partner.id}
+                  data-testid={`partner-chip-${partner.id}`}
+                  onClick={() => {
+                    setSelectedPartner(selectedPartner === partner.id ? null : partner.id);
+                    setExpandedCategory(null);
+                    setShowPartnerPicker(false);
+                  }}
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-left transition-all ${
+                    selectedPartner === partner.id
+                      ? 'text-white'
+                      : 'bg-[#F5F5F5] dark:bg-[#353739] text-[#1A1A1A] dark:text-[#ECEDEE]'
+                  }`}
+                  style={selectedPartner === partner.id ? { backgroundColor: partner.color } : {}}
+                >
+                  <img
+                    src={partner.image}
+                    alt={partner.name}
+                    className="w-8 h-8 rounded-full object-cover flex-shrink-0 border border-white/30"
+                    onError={e => { (e.target as HTMLImageElement).src = '/category-images/navercafe.svg'; }}
+                  />
+                  <div className="flex-1 min-w-0">
+                    <div className="font-semibold text-sm">{partner.name}</div>
+                    <div className={`text-[11px] ${selectedPartner === partner.id ? 'text-white/80' : 'text-[#999]'}`}>
+                      {partner.type === 'navercafe' ? '네이버카페' : '유튜버'} · 제휴할인 {partner.discountRate}
+                    </div>
+                  </div>
+                  <span
+                    className="text-[11px] font-bold px-2 py-0.5 rounded-full"
+                    style={{
+                      backgroundColor: selectedPartner === partner.id ? 'rgba(255,255,255,0.25)' : partner.color + '20',
+                      color: selectedPartner === partner.id ? 'white' : partner.color,
+                    }}
+                  >
+                    {partner.discountRate} 할인
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {locationError && (
           <div className="mt-2 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
             <p className="text-sm text-red-600 dark:text-red-400">{locationError}</p>
@@ -2600,6 +2672,43 @@ export default function Places() {
       </div>
 
       <main className="px-4 py-2 max-w-lg lg:max-w-7xl mx-auto">
+        {/* 제휴업소 파트너 배너 */}
+        {selectedPartner && (() => {
+          const partner = partnerAffiliatesData.partners.find(p => p.id === selectedPartner);
+          if (!partner) return null;
+          return (
+            <div
+              className="mb-3 rounded-xl p-3 flex items-center gap-3"
+              style={{ backgroundColor: partner.color + '15', border: `1px solid ${partner.color}40` }}
+            >
+              <img
+                src={partner.image}
+                alt={partner.name}
+                className="w-10 h-10 rounded-full object-cover flex-shrink-0 border-2"
+                style={{ borderColor: partner.color }}
+                onError={e => { (e.target as HTMLImageElement).src = '/category-images/navercafe.svg'; }}
+              />
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-bold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{partner.name}</span>
+                  <span
+                    className="text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white"
+                    style={{ backgroundColor: partner.color }}
+                  >
+                    {partner.discountRate} 할인
+                  </span>
+                </div>
+                <p className="text-[11px] text-[#666] dark:text-[#999] mt-0.5">{partner.discountNote} · {partner.affiliateBusinessIds.length}개 제휴업소</p>
+              </div>
+              <button
+                onClick={() => setSelectedPartner(null)}
+                className="w-6 h-6 rounded-full flex items-center justify-center bg-black/10 dark:bg-white/10"
+              >
+                <X className="w-3.5 h-3.5 text-[#666] dark:text-[#999]" />
+              </button>
+            </div>
+          );
+        })()}
         {nearbyMode && (
           <div className="mb-4">
             <div className="flex items-center justify-between mb-3">
@@ -2780,7 +2889,89 @@ export default function Places() {
           </div>
         )}
 
-        {!expandedCategory && !nearbyMode && (
+        {/* 제휴업소 필터 활성화 시 카테고리 없이 업소 목록 표시 */}
+        {selectedPartner && !expandedCategory && !nearbyMode && (
+          <div>
+            {businessesLoading && (
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm">
+                    <div className="aspect-[16/9] bg-[#E0E0E0] dark:bg-[#3A3C3E]" />
+                    <div className="px-2 py-1.5">
+                      <div className="h-4 bg-[#E0E0E0] dark:bg-[#3A3C3E] rounded mb-1" />
+                      <div className="h-3 bg-[#E0E0E0] dark:bg-[#3A3C3E] rounded w-2/3" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {!businessesLoading && filteredPlaces.length > 0 && (
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
+                {filteredPlaces.map((place) => (
+                  <div
+                    key={place.id}
+                    className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
+                    data-testid={`place-card-${place.id}`}
+                    onClick={() => {
+                      const shortId = (place as any).shortId;
+                      if (shortId) setLocation(`/places/${shortId}`);
+                      else setSelectedPlace(place);
+                    }}
+                  >
+                    <div className="aspect-[16/9] relative">
+                      <OptimizedImage
+                        src={place.mainImage || place.images?.[0] || getCategoryFallbackImage(place.category, place.businessOrigin)}
+                        alt={place.name}
+                        className="w-full h-full object-cover"
+                        fallbackSrc={getCategoryFallbackImage(place.category, place.businessOrigin)}
+                      />
+                      <FavoriteButton
+                        placeId={place.id}
+                        placeName={place.name}
+                        category={place.category}
+                        image={place.mainImage}
+                        className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full flex items-center justify-center bg-black/50"
+                      />
+                      {/* 제휴 할인 배지 */}
+                      {(() => {
+                        const partner = partnerAffiliatesData.partners.find(p => p.id === selectedPartner);
+                        if (!partner) return null;
+                        return (
+                          <div
+                            className="absolute bottom-1.5 left-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-full text-white text-[10px] font-bold shadow"
+                            style={{ backgroundColor: partner.color }}
+                          >
+                            <img
+                              src={partner.image}
+                              alt={partner.name}
+                              className="w-3.5 h-3.5 rounded-full object-cover"
+                              onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                            />
+                            {partner.discountRate}↓
+                          </div>
+                        );
+                      })()}
+                    </div>
+                    <div className="px-2 py-1.5">
+                      <h3 className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{place.name}</h3>
+                      <p className="text-[11px] text-[#999999] truncate">
+                        {CATEGORY_ID_KO[place.subcategory] || CATEGORY_ID_KO[place.category] || place.subcategory}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {!businessesLoading && filteredPlaces.length === 0 && (
+              <div className="text-center py-12">
+                <Building2 className="w-12 h-12 mx-auto text-[#CCCCCC] mb-3" />
+                <p className="text-[#999999]">제휴업소가 없습니다</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {!expandedCategory && !nearbyMode && !selectedPartner && (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
             {categories.map((category) => {
               const IconComponent = CATEGORY_ICONS[category.icon] || Building2;
@@ -2932,6 +3123,29 @@ export default function Places() {
                           className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full flex items-center justify-center bg-black/50"
                         />
                       )}
+                      {/* 제휴 할인 배지 */}
+                      {(() => {
+                        const activePartner = partnerAffiliatesData.partners.find(p =>
+                          p.affiliateBusinessIds.includes(place.id) &&
+                          (selectedPartner === null || selectedPartner === p.id)
+                        );
+                        if (!activePartner) return null;
+                        return (
+                          <div
+                            className="absolute bottom-1.5 left-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-full text-white text-[10px] font-bold shadow"
+                            style={{ backgroundColor: activePartner.color }}
+                            data-testid={`partner-badge-${place.id}`}
+                          >
+                            <img
+                              src={activePartner.image}
+                              alt={activePartner.name}
+                              className="w-3.5 h-3.5 rounded-full object-cover"
+                              onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                            />
+                            {activePartner.discountRate}↓
+                          </div>
+                        );
+                      })()}
                     </div>
                     <div className="px-2 py-1.5">
                       <div className="flex items-center gap-1 min-w-0">
