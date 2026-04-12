@@ -2749,7 +2749,7 @@ export default function Places() {
               <img
                 src={partner.image}
                 alt={partner.name}
-                className="w-10 h-10 rounded-full object-cover flex-shrink-0 border-2"
+                className="w-14 h-14 rounded-full object-cover flex-shrink-0 border-2"
                 style={{ borderColor: partner.color }}
                 onError={e => { (e.target as HTMLImageElement).src = '/category-images/navercafe.svg'; }}
               />
