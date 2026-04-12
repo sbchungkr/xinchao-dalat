@@ -22,6 +22,7 @@ import {
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
 import { usePlacesData } from "@/hooks/use-places-data";
+import partnerAffiliatesData from "@/data/partner-affiliates.json";
 
 interface MenuItem {
   name: string;
@@ -1147,64 +1148,34 @@ export function BusinessDetailEditor({
             </div>
 
             {isYoutuber ? (
-              editingSection === "hours" ? (
-                <div className="space-y-2">
-                  {(formData.affiliateBusinesses || []).map((biz, idx) => (
-                    <div key={idx} className="flex items-center gap-2">
-                      <Input
-                        value={biz}
-                        onChange={(e) => {
-                          const newList = [...(formData.affiliateBusinesses || [])];
-                          newList[idx] = e.target.value;
-                          setFormData({ ...formData, affiliateBusinesses: newList });
-                        }}
-                        placeholder="제휴업체명"
-                        className="flex-1"
-                        data-testid={`input-affiliate-${idx}`}
-                      />
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        onClick={() => {
-                          const newList = (formData.affiliateBusinesses || []).filter((_, i) => i !== idx);
-                          setFormData({ ...formData, affiliateBusinesses: newList });
-                        }}
-                        className="text-red-500 shrink-0"
-                        data-testid={`button-remove-affiliate-${idx}`}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  ))}
-                  {(formData.affiliateBusinesses || []).length < 20 && (
-                    <Button
-                      onClick={() => setFormData({ ...formData, affiliateBusinesses: [...(formData.affiliateBusinesses || []), ""] })}
-                      variant="outline"
-                      size="sm"
-                      className="w-full mt-1"
-                      data-testid="button-add-affiliate"
-                    >
-                      <Plus className="w-4 h-4 mr-1" /> 제휴업체 추가 ({(formData.affiliateBusinesses || []).length}/20)
-                    </Button>
-                  )}
-                </div>
-              ) : (
-                <div className="flex flex-col gap-1.5">
-                  {(formData.affiliateBusinesses || []).filter(Boolean).length > 0 ? (
-                    (formData.affiliateBusinesses || []).filter(Boolean).map((biz, idx) => (
-                      <div key={idx} className="flex items-center gap-2">
-                        <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: primaryColor }} />
-                        <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">{biz}</span>
+              (() => {
+                const partner = (partnerAffiliatesData.partners as any[]).find(p => p.name === formData.name);
+                const partnerUrl = partner ? `https://xinchao.co.kr/places?partner=${partner.id}` : null;
+                return (
+                  <div className="flex flex-col gap-2">
+                    {partnerUrl ? (
+                      <>
+                        <p className="text-xs text-[#999] dark:text-[#888]">파트너 제휴할인 페이지 URL</p>
+                        <a
+                          href={partnerUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 p-3 rounded-xl border border-[#E8E8E8] dark:border-[#333] bg-[#F8F9FA] dark:bg-[#1A1A1A] hover:opacity-80 transition-opacity"
+                          data-testid="link-partner-url"
+                        >
+                          <ExternalLink className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
+                          <span className="text-sm font-mono text-[#1A1A1A] dark:text-[#ECEDEE] break-all">{partnerUrl}</span>
+                        </a>
+                      </>
+                    ) : (
+                      <div className="flex items-center gap-2 p-3 rounded-xl border border-dashed border-[#CCC] dark:border-[#444]">
+                        <ExternalLink className="w-4 h-4 text-[#999]" />
+                        <span className="text-sm text-[#999]">파트너 미등록 (partner-affiliates.json에 이름 추가 필요)</span>
                       </div>
-                    ))
-                  ) : (
-                    <div className="flex items-start gap-3">
-                      <Clock className="w-[18px] h-[18px] flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-                      <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">제휴업체를 추가하세요 (최대 20개)</span>
-                    </div>
-                  )}
-                </div>
-              )
+                    )}
+                  </div>
+                );
+              })()
             ) : (
               editingSection === "hours" ? (
                 <div className="space-y-3">

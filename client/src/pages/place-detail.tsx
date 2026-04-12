@@ -14,6 +14,7 @@ import { useBusinessStatus } from "@/hooks/use-business-status";
 import mikazukiImage from "@assets/미카즈키온천_1766918427816.jpg";
 import hotSpringParkImage from "@assets/핫스프링파크_1766918431636.jpg";
 import { convertKakaoEmoticons } from "@/lib/kakao-emoticons";
+import partnerAffiliatesData from "@/data/partner-affiliates.json";
 
 interface MenuItem {
   name: string;
@@ -543,42 +544,60 @@ export default function PlaceDetailPage() {
                   <div className="space-y-1">
                     {kakaoUrl && kakaoUrl.startsWith('http') && (
                       <div className="flex items-center gap-3 py-2">
-                        <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                        <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#FEE500"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
                         <a href={kakaoUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
                           카카오톡 오픈채팅
                         </a>
                       </div>
                     )}
-                    {(!kakaoUrl || !kakaoUrl.startsWith('http')) && <p className="text-sm text-[#999999]">링크 정보 준비 중</p>}
+                    {kakaoGroupUrl && kakaoGroupUrl.startsWith('http') && (
+                      <div className="flex items-start gap-3 py-2">
+                        <svg className="w-5 h-5 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="#FEE500"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-xs text-[#999999] mb-0.5">제휴업소 예약문의 방</p>
+                          <a href={kakaoGroupUrl} target="_blank" rel="noopener noreferrer" className="text-sm break-all" style={{ color: primaryColor }}>
+                            {kakaoGroupUrl}
+                          </a>
+                        </div>
+                      </div>
+                    )}
+                    {(!kakaoUrl || !kakaoUrl.startsWith('http')) && (!kakaoGroupUrl || !kakaoGroupUrl.startsWith('http')) && (
+                      <p className="text-sm text-[#999999]">링크 정보 준비 중</p>
+                    )}
                   </div>
                 </div>
 
-                {/* 제휴업체 섹션 */}
-                <div>
-                  <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                    <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                    제휴업체
-                  </h3>
-                  {affiliateBusinesses.length > 0 ? (
-                    <div className="space-y-2">
-                      {affiliateBusinesses.map((biz) => (
-                        <div key={biz.id} className="flex items-center gap-3 p-3 bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl border border-[#E8E8E8] dark:border-[#333333]">
-                          <div className="w-10 h-10 rounded-lg bg-[#E8E8E8] dark:bg-[#333333] flex items-center justify-center shrink-0">
-                            <Building2 className="w-5 h-5 text-[#999999]" />
+                {/* 제휴업체 섹션 - 파트너 URL 표시 */}
+                {(() => {
+                  const partner = (partnerAffiliatesData.partners as any[]).find(p => p.name === apiBusiness?.name);
+                  const partnerUrl = partner ? `https://xinchao.co.kr/places?partner=${partner.id}` : null;
+                  return (
+                    <div>
+                      <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                        <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                        제휴할인 페이지
+                      </h3>
+                      {partnerUrl ? (
+                        <a
+                          href={partnerUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-3 p-3 bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl border border-[#E8E8E8] dark:border-[#333333] hover:opacity-80 transition-opacity"
+                        >
+                          <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: primaryColor + '20' }}>
+                            <Globe className="w-5 h-5" style={{ color: primaryColor }} />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] truncate">{biz.name}</p>
-                            <p className="text-xs text-[#999999]">{CATEGORY_TRANSLATIONS[biz.categoryId || ""] || biz.categoryId}</p>
+                            <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">제휴할인 업체 목록</p>
+                            <p className="text-xs text-[#999999] truncate">{partnerUrl}</p>
                           </div>
-                        </div>
-                      ))}
+                        </a>
+                      ) : (
+                        <p className="text-sm text-[#999999]">제휴업체 정보 준비 중</p>
+                      )}
                     </div>
-                  ) : (
-                    <p className="text-sm text-[#999999]">
-                      제휴업체 정보 준비 중
-                    </p>
-                  )}
-                </div>
+                  );
+                })()}
               </>
             ) : (
               <>

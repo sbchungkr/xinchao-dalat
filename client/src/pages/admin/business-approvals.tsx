@@ -170,6 +170,7 @@ interface BusinessFormData {
   menuItems: { name: string; price: string }[];
   phone: string;
   kakaoUrl: string;
+  kakaoGroupUrl: string;
   website: string;
   deliverykUrl: string;
   gpsLocation: string;
@@ -200,6 +201,7 @@ const initialFormData: BusinessFormData = {
   menuItems: [{ name: "", price: "" }],
   phone: "",
   kakaoUrl: "",
+  kakaoGroupUrl: "",
   website: "",
   deliverykUrl: "",
   gpsLocation: "",
@@ -576,6 +578,7 @@ export default function BusinessApprovals() {
         : [{ name: "", price: "" }],
       phone: business.phone || "",
       kakaoUrl: business.kakaoUrl || "",
+      kakaoGroupUrl: (business as any).kakaoGroupUrl || "",
       website: business.website || "",
       deliverykUrl: (business as any).deliverykUrl || "",
       gpsLocation: (business as any).gpsLocation || "",
