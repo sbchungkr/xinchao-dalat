@@ -212,7 +212,6 @@ async function seedVietnameseBusinessesIfEmpty() {
             await db.insert(categories).values({
               id: cat.id,
               name: cat.name,
-              nameKo: cat.name,
               icon: cat.icon || null,
               sortOrder: cat.sortOrder || 0,
               parentId: cat.parentId || null,
