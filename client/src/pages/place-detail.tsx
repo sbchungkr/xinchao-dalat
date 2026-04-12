@@ -116,6 +116,8 @@ const SUBCATEGORY_ID_KO: Record<string, string> = {
   "pharmacy": "약국",
   "hospital": "병원",
   "exchange": "환전",
+  "vn-visarun-transport": "교통편 예약",
+  "vn-visarun-service": "비자런 서비스",
 };
 
 export default function PlaceDetailPage() {
