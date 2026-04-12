@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useParams, useLocation } from "wouter";
-import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, Car, ChevronDown, ChevronUp, CalendarPlus, Tag, Gift, Bell, Users, Building2, X, Search } from "lucide-react";
+import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, Car, ChevronDown, ChevronUp, CalendarPlus, Tag, Gift, Bell, Users, Building2, X, Search, Coffee } from "lucide-react";
 import { FaMotorcycle } from "react-icons/fa";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
@@ -396,7 +396,18 @@ export default function PlaceDetailPage() {
           )}
           {!isTransportBooking && <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />}
 
-          {businessStatus.status !== "open" && (
+          {businessStatus.status === "break" && (
+            <div className="absolute inset-0 bg-amber-900/40 flex items-center justify-center z-[5]">
+              <div className="bg-amber-800/80 border border-amber-500/40 px-5 py-4 rounded-xl text-center max-w-[85%]">
+                <Coffee className="w-7 h-7 text-amber-300 mx-auto mb-2" />
+                <p className="text-amber-100 text-base font-medium leading-relaxed whitespace-pre-line">
+                  {businessStatus.message}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {businessStatus.status !== "open" && businessStatus.status !== "break" && (
             <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-[5]">
               <div className="bg-black/70 px-5 py-4 rounded-xl text-center max-w-[85%]">
                 <Clock className="w-7 h-7 text-white mx-auto mb-2" />

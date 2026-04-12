@@ -830,7 +830,18 @@ const PlaceDetailView = memo(function PlaceDetailView({
             )}
             <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
             
-            {businessStatus.status !== 'open' && (
+            {businessStatus.status === 'break' && (
+              <div className="absolute inset-0 bg-amber-900/40 flex items-center justify-center z-[5]" data-testid="status-overlay-break">
+                <div className="bg-amber-800/80 border border-amber-500/40 px-5 py-4 rounded-xl text-center max-w-[85%]">
+                  <Coffee className="w-7 h-7 text-amber-300 mx-auto mb-2" />
+                  <p className="text-amber-100 text-base font-medium leading-relaxed whitespace-pre-line" data-testid="status-message">
+                    {businessStatus.message}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {businessStatus.status !== 'open' && businessStatus.status !== 'break' && (
               <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-[5]" data-testid="status-overlay">
                 <div className="bg-black/70 px-5 py-4 rounded-xl text-center max-w-[85%]">
                   <Clock className="w-7 h-7 text-white mx-auto mb-2" />

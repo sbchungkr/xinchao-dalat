@@ -386,7 +386,7 @@ export function getBusinessStatus(
   // 4. Check break time
   if (parsed.breakTime && isWithinRange(currentMinutes, parsed.breakTime)) {
     result.status = 'break';
-    result.message = `브레이크타임 ${formatMinutes(parsed.breakTime.start)}-${formatMinutes(parsed.breakTime.end)}`;
+    result.message = `브레이크 타임\n(${formatMinutes(parsed.breakTime.end)} 영업 재개 예정)`;
     result.nextTransitionAt = getNextTransition(now, currentMinutes, parsed, dayOfWeek);
     return result;
   }

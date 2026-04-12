@@ -27250,7 +27250,7 @@
     "map_url": "https://maps.app.goo.gl/NA6XmnudLnED59oP8",
     "latitude": 16.067269179145516,
     "longitude": 108.24343085286291,
-    "business_hours": "{\"weekday\":\"매일 06:00~14:00, 17:00~21:00\",\"weekend\":\"\",\"breakTime\":\"\",\"holiday\":\"\"}",
+    "business_hours": "{\"weekday\":\"매일 06:00~21:00\",\"weekend\":\"\",\"breakTime\":\"14:00~17:00\",\"holiday\":\"\"}",
     "menu_title": null,
     "menu_items": [],
     "alerts": [],

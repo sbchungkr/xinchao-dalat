@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useParams, useLocation } from "wouter";
-import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign, CalendarPlus, X } from "lucide-react";
+import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, MessageSquare, Tag, Bell, DollarSign, CalendarPlus, X, Coffee } from "lucide-react";
 import { FaMotorcycle } from "react-icons/fa";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
@@ -371,7 +371,18 @@ export default function BusinessDetail() {
             </div>
           )}
           
-          {businessStatus.status !== 'open' && (
+          {businessStatus.status === 'break' && (
+            <div className="absolute inset-0 bg-amber-900/40 flex items-center justify-center" data-testid="status-overlay-break">
+              <div className="bg-amber-800/80 border border-amber-500/40 px-4 py-3 rounded-xl text-center max-w-[80%]">
+                <Coffee className="w-6 h-6 text-amber-300 mx-auto mb-2" />
+                <p className="text-amber-100 text-lg font-medium leading-relaxed whitespace-pre-line" data-testid="status-message">
+                  {businessStatus.message}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {businessStatus.status !== 'open' && businessStatus.status !== 'break' && (
             <div className="absolute inset-0 bg-black/50 flex items-center justify-center" data-testid="status-overlay">
               <div className="bg-black/70 px-4 py-3 rounded-xl text-center max-w-[80%]">
                 <Clock className="w-6 h-6 text-white mx-auto mb-2" />
