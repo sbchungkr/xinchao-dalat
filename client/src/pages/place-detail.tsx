@@ -544,15 +544,19 @@ export default function PlaceDetailPage() {
                   <div className="space-y-1">
                     {kakaoUrl && kakaoUrl.startsWith('http') && (
                       <div className="flex items-center gap-3 py-2">
-                        <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#FEE500"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                        <div className="w-5 h-5 shrink-0 rounded-full bg-[#FEE500] flex items-center justify-center">
+                          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                        </div>
                         <a href={kakaoUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
-                          카카오톡 오픈채팅
+                          카카오톡 오픈채팅방
                         </a>
                       </div>
                     )}
                     {kakaoGroupUrl && kakaoGroupUrl.startsWith('http') && (
                       <div className="flex items-start gap-3 py-2">
-                        <svg className="w-5 h-5 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="#FEE500"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                        <div className="w-5 h-5 shrink-0 mt-0.5 rounded-full bg-[#FEE500] flex items-center justify-center">
+                          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                        </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-xs text-[#999999] mb-0.5">제휴업소 예약문의 방</p>
                           <a href={kakaoGroupUrl} target="_blank" rel="noopener noreferrer" className="text-sm break-all" style={{ color: primaryColor }}>
@@ -575,7 +579,7 @@ export default function PlaceDetailPage() {
                     <div>
                       <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                         <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                        제휴할인업체 목록
+                        제휴할인 업소
                       </h3>
                       {partnerUrl ? (
                         <a
@@ -758,10 +762,10 @@ export default function PlaceDetailPage() {
               ) : isYoutuber ? (
                 <>
                   <a
-                    href={apiBusiness.website || '#'}
+                    href={(youtubeUrl || apiBusiness.website) ? (youtubeUrl || apiBusiness.website) : '#'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex-1 py-3.5 rounded-2xl flex flex-row items-center justify-center gap-1.5 no-underline text-white min-w-0 ${!apiBusiness.website ? 'opacity-50 pointer-events-none' : ''}`}
+                    className={`flex-1 py-3.5 rounded-2xl flex flex-row items-center justify-center gap-1.5 no-underline text-white min-w-0 ${!(youtubeUrl || apiBusiness.website) ? 'opacity-50 pointer-events-none' : ''}`}
                     style={{ backgroundColor: '#FF0000' }}
                     data-testid="button-youtube-channel"
                     onClick={() => trackInteraction("youtube_click")}
@@ -787,7 +791,7 @@ export default function PlaceDetailPage() {
                     data-testid="button-kakao-openchat"
                   >
                     <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z"/></svg>
-                    <span className="text-[11px] font-medium whitespace-nowrap">오픈채팅</span>
+                    <span className="text-[11px] font-medium whitespace-nowrap">오픈채팅방</span>
                   </a>
                 </>
               ) : (isRestaurant || isCafe) ? (
