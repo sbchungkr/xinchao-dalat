@@ -2970,7 +2970,7 @@ export default function Places() {
               const activePartner = partnerAffiliatesData.partners.find(p => p.id === selectedPartner);
               return sortedCats.map(cat => (
                 <div key={cat} className="mb-4">
-                  <h3 className="text-xs font-bold text-[#555] dark:text-[#AAA] mb-2 px-0.5">
+                  <h3 className="text-base font-bold text-[#555] dark:text-[#AAA] mb-2 px-0.5">
                     {PARTNER_CAT_LABELS[cat] || cat}
                   </h3>
                   <div className="grid grid-cols-2 gap-2">
@@ -3008,7 +3008,7 @@ export default function Places() {
                                 <div className="absolute bottom-1.5 right-1.5 flex flex-col gap-0.5 items-end">
                                   {entry.badges.map((b: any) => (
                                     <div key={b.label} className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[8px] font-bold shadow leading-tight whitespace-nowrap">
-                                      {b.label} {b.rate}
+                                      {b.label} -{b.rate}↓
                                     </div>
                                   ))}
                                 </div>
@@ -3017,7 +3017,7 @@ export default function Places() {
                             const discount = getAffiliateDiscount(activePartner, place.id);
                             return (
                               <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold shadow leading-tight">
-                                {discount}
+                                -{discount}↓
                               </div>
                             );
                           })()}
@@ -3208,7 +3208,7 @@ export default function Places() {
                             <div className="absolute bottom-1.5 right-1.5 flex flex-col gap-0.5 items-end" data-testid={`partner-badge-${place.id}`}>
                               {(entry as any).badges.map((b: any) => (
                                 <div key={b.label} className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[8px] font-bold shadow leading-tight whitespace-nowrap">
-                                  {b.label} {b.rate}
+                                  {b.label} -{b.rate}↓
                                 </div>
                               ))}
                             </div>
@@ -3220,7 +3220,7 @@ export default function Places() {
                             className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold shadow leading-tight"
                             data-testid={`partner-badge-${place.id}`}
                           >
-                            {discount}
+                            -{discount}↓
                           </div>
                         );
                       })()}
