@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo, memo, useCallback } from "react";
+import { QRCodeSVG } from "qrcode.react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Building2, Heart, MapPin, Sparkles, Utensils, Scissors, Coffee, Flame, ShoppingCart, Building, Hotel, Flag, Gift, ShoppingBag, Wine, MessageCircle, Mic, Waves, Bike, Phone, Globe, Clock, ChevronLeft, ChevronDown, ChevronUp, ChevronRight, Car, Eye, Music, X, LayoutGrid, Coins, Navigation, Loader2, Map, List, Search, AlertCircle, CalendarPlus, Smartphone, GraduationCap, Stethoscope, Plane, Dumbbell, Landmark, Youtube, Users, Store } from "lucide-react";
@@ -3049,6 +3050,35 @@ export default function Places() {
                             {CATEGORY_ID_KO[place.subcategory] || CATEGORY_ID_KO[place.category] || place.subcategory}
                           </p>
                         </div>
+                        {/* URL + QR 섹션 */}
+                        {(() => {
+                          const bizUrl = `${window.location.origin}/places/${(place as any).shortId ?? `business-${place.id}`}`;
+                          const displayUrl = `/places/${(place as any).shortId ?? `business-${place.id}`}`;
+                          return (
+                            <div
+                              className="border-t border-[#F0F0F0] dark:border-[#3A3C3E] px-2 py-2"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <div className="flex items-center gap-2">
+                                <div className="flex-shrink-0 bg-white p-1 rounded">
+                                  <QRCodeSVG value={bizUrl} size={56} level="M" />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <p className="text-[10px] text-[#888] dark:text-[#AAA] truncate font-mono">{displayUrl}</p>
+                                  <button
+                                    className="mt-1 text-[10px] text-blue-500 hover:text-blue-600 font-semibold flex items-center gap-0.5"
+                                    onClick={() => {
+                                      navigator.clipboard.writeText(bizUrl);
+                                    }}
+                                  >
+                                    <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                                    URL 복사
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })()}
                       </div>
                     ))}
                   </div>
