@@ -2770,9 +2770,9 @@ export default function Places() {
                   const partnerUrl = `${SITE_ORIGIN}/places?partner=${partner.id}`;
                   const displayUrl = `${SITE_ORIGIN}/places?partner=${partner.id}`;
                   return (
-                    <div className="mt-1.5">
-                      <p className="text-[10px] text-[#888] dark:text-[#AAA] truncate font-mono">{displayUrl}</p>
-                      <div className="flex items-center justify-end gap-1 mt-0.5">
+                    <div className="mt-1.5 flex items-center gap-1">
+                      <p className="text-[10px] text-[#888] dark:text-[#AAA] truncate font-mono flex-1 min-w-0">{displayUrl}</p>
+                      <div className="flex items-center gap-1 flex-shrink-0 ml-auto">
                         <button
                           title="URL 복사"
                           className="w-6 h-6 flex items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/10"
