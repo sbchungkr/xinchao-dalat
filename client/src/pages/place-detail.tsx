@@ -374,6 +374,15 @@ export default function PlaceDetailPage() {
                 <path d="M45 24L27 14V34L45 24Z" fill="white"/>
               </svg>
             </div>
+          ) : isTransportBooking ? (
+            <div className="w-full h-full bg-white flex items-center justify-center p-8">
+              <img
+                src={heroImage}
+                alt={apiBusiness.name}
+                className="max-w-full max-h-full object-contain"
+                onError={(e) => { (e.target as HTMLImageElement).src = ""; }}
+              />
+            </div>
           ) : (
             <img
               src={heroImage}
@@ -382,7 +391,7 @@ export default function PlaceDetailPage() {
               onError={(e) => { (e.target as HTMLImageElement).src = ""; }}
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
+          {!isTransportBooking && <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />}
 
           {businessStatus.status !== "open" && (
             <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-[5]">
