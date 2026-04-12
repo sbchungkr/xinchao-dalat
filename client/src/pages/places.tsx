@@ -1614,6 +1614,7 @@ export default function Places() {
   const [showDiscountEventOnly, setShowDiscountEventOnly] = useState(false);
   const [selectedPartner, setSelectedPartner] = useState<string | null>(null);
   const [showPartnerPicker, setShowPartnerPicker] = useState(false);
+  const [partnerFilterActive, setPartnerFilterActive] = useState(false); // true = 파트너 필터 모드 켜짐
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<Place[]>([]);
@@ -1927,8 +1928,15 @@ export default function Places() {
   // Fetch businesses per-category (lazy: only when a category is expanded)
   // This avoids loading all 400+ businesses upfront, loading only the selected category instead
   const { data: approvedBusinesses, isLoading: businessesLoading } = useQuery<{ businesses: any[]; total: number }>({
-    queryKey: ['/api/businesses', expandedCategory, businessOriginTab],
+    queryKey: ['/api/businesses', expandedCategory, partnerFilterActive ? 'partner' : null, businessOriginTab],
     queryFn: async () => {
+      // 파트너 필터 모드: 카테고리 없이 전체 업소 로드
+      if (partnerFilterActive && !expandedCategory) {
+        const params = new URLSearchParams({ origin: businessOriginTab, skipCount: '1' });
+        const res = await fetch(`/api/businesses?${params}`);
+        if (!res.ok) throw new Error('Failed to fetch businesses');
+        return res.json();
+      }
       if (!expandedCategory) return { businesses: [], total: 0 };
       const params = new URLSearchParams({
         categoryId: expandedCategory,
@@ -1940,7 +1948,7 @@ export default function Places() {
       return res.json();
     },
     staleTime: 1000 * 60 * 5, // 5 minutes cache per category
-    enabled: !!expandedCategory,
+    enabled: !!expandedCategory || partnerFilterActive,
   });
 
   // Lightweight query for total business count (shown in subtitle when no category expanded)
@@ -2587,7 +2595,14 @@ export default function Places() {
             </Button>
             <div className="relative flex-[1.3]">
               <Button
-                onClick={() => setShowPartnerPicker(!showPartnerPicker)}
+                onClick={() => {
+                  if (!partnerFilterActive) {
+                    setPartnerFilterActive(true);
+                    setShowPartnerPicker(true);
+                  } else {
+                    setShowPartnerPicker(!showPartnerPicker);
+                  }
+                }}
                 variant="outline"
                 className={`w-full py-1 px-1 h-auto text-sm font-bold border-0 justify-center whitespace-nowrap ${selectedPartner ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-blue-500 text-white hover:bg-blue-600'}`}
                 data-testid="button-partner-filter"
@@ -2600,7 +2615,22 @@ export default function Places() {
                       : '카페/유튜버 제휴업체'
                     }
                   </span>
-                  {selectedPartner && <X className="w-3 h-3 ml-0.5 shrink-0 text-white" onClick={(e) => { e.stopPropagation(); setSelectedPartner(null); setShowPartnerPicker(false); }} />}
+                  {/* X 버튼: 파트너 선택됨 → 해제(채널선택화면), 미선택 활성상태 → 필터 완전 종료 */}
+                  {partnerFilterActive && (
+                    <X
+                      className="w-3 h-3 ml-0.5 shrink-0 text-white"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (selectedPartner) {
+                          setSelectedPartner(null);
+                          setShowPartnerPicker(true);
+                        } else {
+                          setPartnerFilterActive(false);
+                          setShowPartnerPicker(false);
+                        }
+                      }}
+                    />
+                  )}
                 </span>
               </Button>
             </div>
