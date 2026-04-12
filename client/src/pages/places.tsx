@@ -398,7 +398,7 @@ function SearchModal({
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
               <Search className="w-5 h-5" style={{ color: primaryColor }} />
-              업소 상세검색
+              상세검색
             </h2>
             <button
               onClick={onClose}
@@ -2575,7 +2575,7 @@ export default function Places() {
               ) : (
                 <span className="flex items-center gap-0.5">
                   <Navigation className="w-3.5 h-3.5 text-blue-500" />
-                  <span>내 주변업소(300m)</span>
+                  <span>내 주변업소</span>
                 </span>
               )}
             </Button>
@@ -2583,13 +2583,18 @@ export default function Places() {
               <Button
                 onClick={() => setShowPartnerPicker(!showPartnerPicker)}
                 variant="outline"
-                className={`w-full py-1.5 px-1.5 h-auto text-sm font-semibold border-0 justify-start ${selectedPartner ? 'bg-orange-500 text-white hover:bg-orange-600' : ''}`}
+                className={`w-full py-1.5 px-1.5 h-auto text-sm font-semibold border-0 justify-start ${selectedPartner ? 'bg-orange-600 text-white hover:bg-orange-700' : 'bg-orange-500 text-white hover:bg-orange-600'}`}
                 data-testid="button-partner-filter"
               >
                 <span className="flex items-center gap-0.5">
-                  <Users className={`w-3.5 h-3.5 ${selectedPartner ? 'text-white' : 'text-orange-500'}`} />
-                  <span className="truncate">{selectedPartner ? partnerAffiliatesData.partners.find(p => p.id === selectedPartner)?.name : '제휴업소'}</span>
-                  {selectedPartner && <X className="w-3 h-3 ml-0.5 flex-shrink-0" onClick={(e) => { e.stopPropagation(); setSelectedPartner(null); setShowPartnerPicker(false); }} />}
+                  <Users className="w-3.5 h-3.5 text-white" />
+                  <span className="truncate leading-tight text-left">
+                    {selectedPartner
+                      ? partnerAffiliatesData.partners.find(p => p.id === selectedPartner)?.name
+                      : <span className="text-[11px] font-bold leading-tight">카페,유튜버<br/>제휴업체</span>
+                    }
+                  </span>
+                  {selectedPartner && <X className="w-3 h-3 ml-0.5 flex-shrink-0 text-white" onClick={(e) => { e.stopPropagation(); setSelectedPartner(null); setShowPartnerPicker(false); }} />}
                 </span>
               </Button>
             </div>
@@ -2601,7 +2606,7 @@ export default function Places() {
             >
               <span className="flex items-center gap-0.5">
                 <Search className="w-3.5 h-3.5 text-green-500" />
-                <span>업소 상세검색</span>
+                <span>상세검색</span>
               </span>
             </Button>
           </div>
@@ -2715,7 +2720,7 @@ export default function Places() {
               <div className="flex items-center gap-3">
                 <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
                   <Navigation className="w-5 h-5" style={{ color: primaryColor }} />
-                  {expandedCategory ? `${getCurrentCategory()?.name || ''} 주변업소(300m)` : '내 주변업소(300m)'} ({filteredNearbyBusinesses.length}곳)
+                  {expandedCategory ? `${getCurrentCategory()?.name || ''} 주변업소` : '내 주변업소'} ({filteredNearbyBusinesses.length}곳)
                 </h2>
                 <button
                   onClick={() => setShowOpenOnly(!showOpenOnly)}
