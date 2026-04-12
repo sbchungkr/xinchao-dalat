@@ -467,11 +467,12 @@ async function cleanupOldTimestampSeedIds() {
         .where(and(eq(categories.id, 'tour-agency'), sql`sort_order != 24`));
     } catch (_) {}
 
-    // 5. 낙원이발관 subcategory 'korean' → null (이발관 카테고리로 표시)
+    // 5. 낙원이발관/제일이발관 subcategory 'korean' → null (이발관 카테고리로 표시)
     try {
       await db.execute(sqlDrizzle`
         UPDATE business_registrations SET subcategory_id = NULL
-        WHERE id = '13cd6397-6659-434e-967f-7dbf7014fca0' AND subcategory_id = 'korean'
+        WHERE id IN ('13cd6397-6659-434e-967f-7dbf7014fca0', '0978eb8f-fc25-4125-ab3a-d9e6b5242ecc')
+        AND subcategory_id = 'korean'
       `);
     } catch (_) {}
 
