@@ -115,6 +115,9 @@ export async function runMigrations() {
     await migrateAllCategories(pool);
     await migrateAllBusinesses(pool);
 
+    // Migrate specific transport/sim businesses that require exact short_id assignment
+    await migrateTransportAndSimBusinesses(pool);
+
     // Remove categories that exist in DB but are NOT in dev snapshot (orphaned)
     await cleanupExtraCategories(pool);
     
@@ -854,7 +857,6 @@ async function migrateAllBusinesses(pool: pg.Pool) {
         ? (typeof businessHoursRaw === "string" ? businessHoursRaw : JSON.stringify(businessHoursRaw))
         : null;
 
-      const shortId = b.shortId || b.short_id || null;
       await pool.query(
         `INSERT INTO business_registrations (
           id, user_id, name, category_id, subcategory_id, description,
@@ -863,7 +865,7 @@ async function migrateAllBusinesses(pool: pg.Pool) {
           menu_title, menu_items, alerts,
           status, is_active, is_featured, "order",
           business_origin, gps_location, is_premium, is_paid,
-          short_id, view_count, created_at, updated_at
+          view_count, created_at, updated_at
         ) VALUES (
           $1, $2, $3, $4, $5, $6,
           $7, $8::text[], $9::text[], $10, $11, $12,
@@ -871,7 +873,7 @@ async function migrateAllBusinesses(pool: pg.Pool) {
           $18, $19::jsonb, $20::jsonb,
           $21, $22, $23, $24,
           $25, $26, $27, $28,
-          $29, 0, NOW(), NOW()
+          0, NOW(), NOW()
         )
         ON CONFLICT (id) DO UPDATE SET
           name            = EXCLUDED.name,
@@ -897,7 +899,6 @@ async function migrateAllBusinesses(pool: pg.Pool) {
           gps_location    = EXCLUDED.gps_location,
           is_premium      = EXCLUDED.is_premium,
           is_paid         = EXCLUDED.is_paid,
-          short_id        = COALESCE(business_registrations.short_id, EXCLUDED.short_id),
           updated_at      = NOW()`,
         [
           b.id,
@@ -928,7 +929,6 @@ async function migrateAllBusinesses(pool: pg.Pool) {
           gpsLocation,
           isPremium || false,
           isPaid || false,
-          shortId,
         ]
       );
       upserted++;
@@ -994,6 +994,171 @@ async function migrateAllBusinesses(pool: pg.Pool) {
     }
   } catch (error: any) {
     console.error("Full business sync error:", error.message);
+  }
+}
+
+// Migrate specific businesses that were added directly to dev DB (not via seed files)
+// Uses safe max+1 short_id assignment to avoid conflicts with production
+async function migrateTransportAndSimBusinesses(pool: pg.Pool) {
+  const ADMIN_USER_ID = "8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3";
+
+  const businesses = [
+    {
+      id: "8ee48f83-6d85-4923-b750-d9d8b9eeddf5",
+      name: "베쎄레(Vexere)",
+      categoryId: "vn-visarun",
+      subcategoryId: "vn-visarun-transport",
+      description: "베쎄레(Vexere)는 2013년 설립된 베트남 최대 규모의 온라인 교통편 예약 플랫폼입니다. 버스·기차·리무진·슬리핑버스 등 다양한 교통수단을 한 곳에서 검색하고 예약할 수 있으며, 베트남 전국 300개 이상의 도시와 1,500여 개 버스회사를 연결합니다. 다낭에서 호이안·호치민·하노이·냐짱 등 주요 도시 이동 시 가장 많이 활용되는 플랫폼으로, 실시간 좌석 확인과 전자티켓 발급이 가능합니다. 영어·베트남어로 서비스되며 신용카드 및 온라인 결제를 지원합니다. 취소·변경 정책이 유연하여 여행 일정이 바뀌어도 편리하게 대응할 수 있습니다.",
+      mainImage: "/images/vexere.png",
+      website: "https://vexere.com/en-US",
+      businessOrigin: "vietnamese",
+    },
+    {
+      id: "2a2b6dec-ad12-48da-8108-f8aeb8f66725",
+      name: "12고(12go.asia)",
+      categoryId: "vn-visarun",
+      subcategoryId: "vn-visarun-transport",
+      description: "12고(12go.asia)는 동남아시아 전역의 교통편을 한 번에 비교하고 예약할 수 있는 국제 멀티모달 교통 예약 플랫폼입니다. 버스·기차·페리·항공·공항셔틀·미니밴 등 다양한 이동 수단을 한 사이트에서 검색할 수 있으며, 태국·베트남·캄보디아·라오스·말레이시아·미얀마 등 동남아 주요 국가를 커버합니다. 다낭에서 호이안·후에·나트랑·달랏 등 베트남 여러 도시 간 이동뿐만 아니라, 국경을 넘는 육로 이동편 예약에도 유용합니다. 한국어를 포함한 다국어 서비스와 함께 신용카드·PayPal 등 다양한 결제 수단을 지원하며, 비자런 시 육로 국경 이동 버스 예약에도 많이 활용됩니다.",
+      mainImage: "/images/12go.png",
+      website: "https://12go.asia/ko",
+      businessOrigin: "vietnamese",
+    },
+    {
+      id: "2b330a13-48cc-4fc4-803d-43d5946349d0",
+      name: "바오러우(Baolau)",
+      categoryId: "vn-visarun",
+      subcategoryId: "vn-visarun-transport",
+      description: "바오러우(Baolau.com)는 베트남과 동남아시아 전역의 교통편을 편리하게 예약할 수 있는 멀티모달 여행 플랫폼입니다. 버스·기차·페리를 한 사이트에서 비교하고 바로 예약할 수 있어 복잡한 여행 계획을 간편하게 세울 수 있습니다. 베트남 내 주요 도시 간 이동은 물론, 캄보디아·라오스 등 인근 국가를 오가는 국제 노선도 취급합니다. 영어·중국어를 포함한 다국어를 지원하며, 신용카드와 다양한 온라인 결제 수단을 갖추고 있어 해외에서도 손쉽게 이용 가능합니다. 전자티켓으로 스마트폰만 있으면 바로 탑승할 수 있으며, 비자런 이동 수단 확보에도 많이 활용됩니다.",
+      mainImage: "/images/baolau.png",
+      website: "https://www.baolau.com/en",
+      businessOrigin: "vietnamese",
+    },
+    {
+      id: "e5e37434-71e2-4a21-ba14-5eb266d3b0b9",
+      name: "베트남철도공사(DSVN)",
+      categoryId: "vn-visarun",
+      subcategoryId: "vn-visarun-transport",
+      description: "베트남철도공사(DSVN, Đường Sắt Việt Nam)는 베트남 국영 철도를 운영하는 공식 기관으로, 공식 홈페이지에서 직접 기차 티켓을 예약할 수 있습니다. 하노이~다낭~호치민을 연결하는 통일열차(Reunification Express)를 비롯해 베트남 전국 노선의 시간표·요금·좌석 정보를 실시간으로 확인하고 예약할 수 있습니다. 공식 사이트를 통한 예약은 별도 수수료 없이 정가로 이용 가능하며, 하드시트·소프트시트·침대칸(4인실·6인실) 등 좌석 등급을 직접 선택할 수 있습니다. 특히 다낭에서 후에(Hue) 구간은 하이반 고개를 넘는 절경으로 유명하여 기차 여행 명소로 손꼽힙니다.",
+      mainImage: "/images/dsvn.png",
+      website: "https://dsvn.vn/",
+      businessOrigin: "vietnamese",
+    },
+    {
+      id: "vn-electronics-giahan",
+      name: "지아헌 (Viettel 5G Sim Gia Hân)",
+      categoryId: "vn-electronics",
+      subcategoryId: "vn-electronics-sim",
+      description: "다낭 현지 유심 구입을 원하는 여행자들에게 강력히 추천되는 Viettel 및 Vinaphone 공식 유심 전문점입니다. 4G/5G 유심을 포함한 다양한 요금제를 현장에서 즉시 개통해주며, 여행자에게 친숙한 방식으로 안내해줍니다. 단기 여행용 관광 유심부터 장기 체류자를 위한 데이터 무제한 요금제까지 폭넓은 선택지를 갖추고 있습니다. 심 번호 개통 절차가 빠르고 간편하며, 기존 유심을 교체하거나 새로 개통하는 모든 과정을 친절하게 도와줍니다. 다낭 오행산(응우하인선) 지역에 위치하여 한인타운 근처에서 쉽게 방문 가능하며, 매일 오전 7시부터 오후 9시 30분까지 운영합니다.",
+      mainImage: "/images/giahan.jpg",
+      phone: "0329 462 223",
+      address: "186/2A Đỗ Bá, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng 550000",
+      mapUrl: "https://maps.app.goo.gl/c2B5Kd3A5KvSp6Wu5",
+      latitude: 16.052255217179347,
+      longitude: 108.24014097357632,
+      businessHours: JSON.stringify({ weekday: "07:00~21:30", weekend: "07:00~21:30", breakTime: "", holiday: "" }),
+      businessOrigin: "vietnamese",
+    },
+    {
+      id: "vn-electronics-viettel-sim",
+      name: "비엣텔 심카드 (Viettel Sim Card)",
+      categoryId: "vn-electronics",
+      subcategoryId: "vn-electronics-sim",
+      description: "베트남 최대 통신사 Viettel의 공식 직영점으로, 다낭 오행산(응우하인선) 지역에 위치한 유심 구입 및 통신 서비스 전문점입니다. 여행자용 단기 데이터 유심은 물론 장기 체류자를 위한 월정액 무제한 데이터 요금제까지 다양한 상품을 취급합니다. Viettel 5G 유심을 비롯해 선불(트라트럭)·후불(트라사우) 요금제 등 목적에 맞는 최적의 유심을 직원이 직접 추천하고 즉시 개통해줍니다. 인터넷 WIFI 개통, 디지털TV 가입, 정품 스마트폰 판매, 퀵 배송 서비스 등 종합 통신 서비스도 함께 제공합니다.",
+      mainImage: "/images/viettel-simcard.jpg",
+      phone: "0986 881 188",
+      address: "85 Ngũ Hành Sơn, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng 550000",
+      mapUrl: "https://maps.app.goo.gl/KZNpjJGnKkNKmWeU6",
+      latitude: 16.047007496471053,
+      longitude: 108.23937723213082,
+      businessHours: JSON.stringify({ weekday: "07:30~21:30", weekend: "07:30~21:30", breakTime: "", holiday: "" }),
+      businessOrigin: "vietnamese",
+    },
+  ];
+
+  try {
+    let inserted = 0;
+    let updated = 0;
+
+    for (const biz of businesses) {
+      // Check if already exists
+      const existing = await pool.query(
+        `SELECT id, short_id FROM business_registrations WHERE id = $1`,
+        [biz.id]
+      );
+
+      // Get next available short_id in Vietnamese range (2001~2999)
+      const maxResult = await pool.query(
+        `SELECT COALESCE(MAX(short_id), 2000) as max_id
+         FROM business_registrations
+         WHERE short_id >= 2001 AND short_id < 3000`
+      );
+      const nextShortId = (maxResult.rows[0].max_id as number) + 1;
+
+      if (existing.rows.length > 0) {
+        const currentShortId = existing.rows[0].short_id;
+        // short_id가 없는 경우에만 부여, 나머지 필드 업데이트
+        await pool.query(
+          `UPDATE business_registrations
+           SET subcategory_id = $2,
+               name = $3,
+               main_image = COALESCE($4, main_image),
+               website = COALESCE($5, website),
+               short_id = COALESCE(short_id, $6),
+               updated_at = NOW()
+           WHERE id = $1`,
+          [biz.id, biz.subcategoryId, biz.name, (biz as any).mainImage || null, (biz as any).website || null, currentShortId ?? nextShortId]
+        );
+        if (!currentShortId) {
+          console.log(`[transport/sim] Assigned short_id ${nextShortId} to existing: ${biz.name}`);
+        }
+        updated++;
+        continue;
+      }
+
+      await pool.query(
+        `INSERT INTO business_registrations (
+          id, user_id, name, category_id, subcategory_id, description,
+          main_image, website, phone, address, map_url,
+          latitude, longitude, business_hours,
+          gallery_images, menu_items, alerts,
+          status, is_active, is_featured, "order",
+          business_origin, is_premium, is_paid,
+          short_id, view_count, created_at, updated_at
+        ) VALUES (
+          $1, $2, $3, $4, $5, $6,
+          $7, $8, $9, $10, $11,
+          $12, $13, $14::jsonb,
+          '{}'::text[], '[]'::jsonb, '[]'::jsonb,
+          'approved', true, false, 0,
+          $15, false, false,
+          $16, 0, NOW(), NOW()
+        )`,
+        [
+          biz.id,
+          ADMIN_USER_ID,
+          biz.name,
+          biz.categoryId,
+          biz.subcategoryId,
+          biz.description,
+          (biz as any).mainImage || null,
+          (biz as any).website || null,
+          (biz as any).phone || null,
+          (biz as any).address || null,
+          (biz as any).mapUrl || null,
+          (biz as any).latitude || null,
+          (biz as any).longitude || null,
+          (biz as any).businessHours || null,
+          biz.businessOrigin,
+          nextShortId,
+        ]
+      );
+      inserted++;
+      console.log(`[transport/sim] Inserted: ${biz.name} (short_id: ${nextShortId})`);
+    }
+
+    console.log(`transport/sim migration: ${inserted} inserted, ${updated} updated`);
+  } catch (error: any) {
+    console.error("transport/sim migration error:", error.message);
   }
 }
 

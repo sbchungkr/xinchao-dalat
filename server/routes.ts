@@ -422,27 +422,38 @@ async function cleanupOldTimestampSeedIds() {
       console.log(`[migrate] 구버전 환전소 ${exchangeRows.length}개 삭제:`, exchangeRows.map((r: any) => `${r.id}(${r.name})`));
     }
     
-    // 3. short_id 일괄 부여 (프로덕션 DB에 short_id 컬럼이 없거나 NULL인 경우 대응)
+    // 3. short_id 일괄 부여 — NULL인 업소에만 현재 최대값+1부터 순차 할당 (충돌 방지)
     try {
-      // 컬럼 없으면 추가
       await db.execute(sqlDrizzle`ALTER TABLE business_registrations ADD COLUMN IF NOT EXISTS short_id INTEGER UNIQUE`);
-      // 한국 업소 1001~
+      // 한국 업소: 현재 1001~1999 범위 최대값+1부터
       await db.execute(sqlDrizzle`
         UPDATE business_registrations br SET short_id = t.new_id
-        FROM (SELECT id, 1000 + ROW_NUMBER() OVER (ORDER BY created_at ASC, id ASC) AS new_id
-              FROM business_registrations WHERE business_origin = 'korean' AND short_id IS NULL) t
+        FROM (
+          SELECT id,
+            (SELECT COALESCE(MAX(short_id), 1000) FROM business_registrations WHERE short_id >= 1001 AND short_id < 2000)
+            + ROW_NUMBER() OVER (ORDER BY created_at ASC, id ASC) AS new_id
+          FROM business_registrations WHERE business_origin = 'korean' AND short_id IS NULL
+        ) t
         WHERE br.id = t.id`);
-      // 베트남 업소 2001~
+      // 베트남 업소: 현재 2001~2999 범위 최대값+1부터
       await db.execute(sqlDrizzle`
         UPDATE business_registrations br SET short_id = t.new_id
-        FROM (SELECT id, 2000 + ROW_NUMBER() OVER (ORDER BY created_at ASC, id ASC) AS new_id
-              FROM business_registrations WHERE business_origin = 'vietnamese' AND short_id IS NULL) t
+        FROM (
+          SELECT id,
+            (SELECT COALESCE(MAX(short_id), 2000) FROM business_registrations WHERE short_id >= 2001 AND short_id < 3000)
+            + ROW_NUMBER() OVER (ORDER BY created_at ASC, id ASC) AS new_id
+          FROM business_registrations WHERE business_origin = 'vietnamese' AND short_id IS NULL
+        ) t
         WHERE br.id = t.id`);
-      // 기타 3001~
+      // 기타 업소: 현재 3001~3999 범위 최대값+1부터
       await db.execute(sqlDrizzle`
         UPDATE business_registrations br SET short_id = t.new_id
-        FROM (SELECT id, 3000 + ROW_NUMBER() OVER (ORDER BY created_at ASC, id ASC) AS new_id
-              FROM business_registrations WHERE business_origin NOT IN ('korean', 'vietnamese') AND short_id IS NULL) t
+        FROM (
+          SELECT id,
+            (SELECT COALESCE(MAX(short_id), 3000) FROM business_registrations WHERE short_id >= 3001 AND short_id < 4000)
+            + ROW_NUMBER() OVER (ORDER BY created_at ASC, id ASC) AS new_id
+          FROM business_registrations WHERE business_origin NOT IN ('korean', 'vietnamese') AND short_id IS NULL
+        ) t
         WHERE br.id = t.id`);
       console.log('[migrate] short_id 자동 부여 완료');
     } catch (shortIdErr) {
