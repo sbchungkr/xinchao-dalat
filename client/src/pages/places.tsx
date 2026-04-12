@@ -2632,7 +2632,7 @@ export default function Places() {
                 data-testid="button-partner-filter"
               >
                 <span className="flex items-center gap-0.5 min-w-0">
-                  <Users className="w-3 h-3 text-white shrink-0" />
+                  <Store className="w-3 h-3 text-white shrink-0" />
                   <span className="truncate">
                     {selectedPartner
                       ? partnerAffiliatesData.partners.find(p => p.id === selectedPartner)?.name
