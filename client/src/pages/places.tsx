@@ -1615,9 +1615,17 @@ export default function Places() {
   const [locationError, setLocationError] = useState<string | null>(null);
   const [showOpenOnly, setShowOpenOnly] = useState(true);
   const [showDiscountEventOnly, setShowDiscountEventOnly] = useState(false);
-  const [selectedPartner, setSelectedPartner] = useState<string | null>(null);
+  const [selectedPartner, setSelectedPartner] = useState<string | null>(() => {
+    const param = new URLSearchParams(window.location.search).get('partner');
+    const validIds = partnerAffiliatesData.partners.map((p: any) => p.id);
+    return param && validIds.includes(param) ? param : null;
+  });
   const [showPartnerPicker, setShowPartnerPicker] = useState(false);
-  const [partnerFilterActive, setPartnerFilterActive] = useState(false); // true = 파트너 필터 모드 켜짐
+  const [partnerFilterActive, setPartnerFilterActive] = useState(() => {
+    const param = new URLSearchParams(window.location.search).get('partner');
+    const validIds = partnerAffiliatesData.partners.map((p: any) => p.id);
+    return !!(param && validIds.includes(param));
+  });
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<Place[]>([]);
@@ -1660,6 +1668,17 @@ export default function Places() {
       selectedSubcategory,
     }));
   }, [expandedCategory, businessOriginTab, selectedSubcategory]);
+
+  // 파트너 선택 시 URL 파라미터 동기화 (?partner=youtuber-seodori)
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (selectedPartner && partnerFilterActive) {
+      url.searchParams.set('partner', selectedPartner);
+    } else {
+      url.searchParams.delete('partner');
+    }
+    window.history.replaceState(window.history.state, '', url.toString());
+  }, [selectedPartner, partnerFilterActive]);
 
   // Set loading state when URL changes to a place ID
   useEffect(() => {
@@ -3014,10 +3033,12 @@ export default function Places() {
                                 </div>
                               );
                             }
+                            const entry2 = (activePartner.affiliateBusinessIds || []).find((e: any) => getAffiliateId(e) === place.id);
+                            const isRaw = entry2 && typeof entry2 !== 'string' && (entry2 as any).raw;
                             const discount = getAffiliateDiscount(activePartner, place.id);
                             return (
                               <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold shadow leading-tight">
-                                -{discount}↓
+                                {isRaw ? discount : `-${discount}↓`}
                               </div>
                             );
                           })()}
@@ -3214,13 +3235,14 @@ export default function Places() {
                             </div>
                           );
                         }
+                        const isRaw2 = entry && typeof entry !== 'string' && (entry as any).raw;
                         const discount = getAffiliateDiscount(activePartner, place.id);
                         return (
                           <div
                             className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold shadow leading-tight"
                             data-testid={`partner-badge-${place.id}`}
                           >
-                            -{discount}↓
+                            {isRaw2 ? discount : `-${discount}↓`}
                           </div>
                         );
                       })()}
