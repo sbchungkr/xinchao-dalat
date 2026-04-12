@@ -2559,22 +2559,22 @@ export default function Places() {
         )}
         
         {!nearbyMode && (
-          <div className="flex gap-1 mt-3">
+          <div className="flex gap-0.5 mt-3">
             <Button
               onClick={toggleNearbyMode}
               variant="outline"
-              className="flex-1 py-1.5 px-1.5 h-auto text-sm font-semibold border-0 justify-start"
+              className="flex-1 py-1 px-1 h-auto text-xs font-semibold border-0 justify-start"
               disabled={locationLoading}
               data-testid="button-nearby-mode"
             >
               {locationLoading ? (
                 <span className="flex items-center gap-0.5">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-500" />
+                  <Loader2 className="w-3 h-3 animate-spin text-blue-500 shrink-0" />
                   <span>확인중...</span>
                 </span>
               ) : (
                 <span className="flex items-center gap-0.5">
-                  <Navigation className="w-3.5 h-3.5 text-blue-500" />
+                  <Navigation className="w-3 h-3 text-blue-500 shrink-0" />
                   <span>내 주변업소</span>
                 </span>
               )}
@@ -2583,29 +2583,29 @@ export default function Places() {
               <Button
                 onClick={() => setShowPartnerPicker(!showPartnerPicker)}
                 variant="outline"
-                className={`w-full py-1.5 px-1.5 h-auto text-sm font-semibold border-0 justify-start ${selectedPartner ? 'bg-orange-600 text-white hover:bg-orange-700' : 'bg-orange-500 text-white hover:bg-orange-600'}`}
+                className={`w-full py-1 px-1 h-auto text-[10px] font-bold border-0 justify-start whitespace-nowrap ${selectedPartner ? 'bg-orange-600 text-white hover:bg-orange-700' : 'bg-orange-500 text-white hover:bg-orange-600'}`}
                 data-testid="button-partner-filter"
               >
-                <span className="flex items-center gap-0.5">
-                  <Users className="w-3.5 h-3.5 text-white" />
-                  <span className="truncate leading-tight text-left">
+                <span className="flex items-center gap-0.5 min-w-0">
+                  <Users className="w-3 h-3 text-white shrink-0" />
+                  <span className="truncate">
                     {selectedPartner
                       ? partnerAffiliatesData.partners.find(p => p.id === selectedPartner)?.name
-                      : <span className="text-[11px] font-bold leading-tight">카페,유튜버<br/>제휴업체</span>
+                      : '카페,유튜버 제휴업체'
                     }
                   </span>
-                  {selectedPartner && <X className="w-3 h-3 ml-0.5 flex-shrink-0 text-white" onClick={(e) => { e.stopPropagation(); setSelectedPartner(null); setShowPartnerPicker(false); }} />}
+                  {selectedPartner && <X className="w-3 h-3 ml-0.5 shrink-0 text-white" onClick={(e) => { e.stopPropagation(); setSelectedPartner(null); setShowPartnerPicker(false); }} />}
                 </span>
               </Button>
             </div>
             <Button
               onClick={() => setShowSearchModal(true)}
               variant="outline"
-              className="flex-1 py-1.5 px-1.5 h-auto text-sm font-semibold border-0 justify-start"
+              className="flex-1 py-1 px-1 h-auto text-xs font-semibold border-0 justify-start"
               data-testid="button-search-modal"
             >
               <span className="flex items-center gap-0.5">
-                <Search className="w-3.5 h-3.5 text-green-500" />
+                <Search className="w-3 h-3 text-green-500 shrink-0" />
                 <span>상세검색</span>
               </span>
             </Button>
