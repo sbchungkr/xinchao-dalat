@@ -1611,18 +1611,11 @@ export default function Places() {
   const [cameFromMyList] = useState(urlFromParam === 'my-list');
   const [, setLocation] = useLocation();
 
-  // 마운트/언마운트 시 URL 정리: pushState로 남은 /places/:id 항목 제거
+  // 마운트 시 URL 정리: 직접 URL 접근이 아닌데 /places/:id이면 /places로 복구
   useEffect(() => {
-    // 마운트 시: initialUrlPlaceId 없는데 URL이 /places/:id면 /places로 복구
     if (!initialUrlPlaceId && window.location.pathname !== '/places') {
       window.history.replaceState({}, '', '/places');
     }
-    // 언마운트 시: URL이 여전히 /places/:id면 /places로 복구
-    return () => {
-      if (window.location.pathname.startsWith('/places/')) {
-        window.history.replaceState({}, '', '/places');
-      }
-    };
   }, [initialUrlPlaceId]);
 
   // 카테고리 상태 변경 시마다 sessionStorage에 저장 (뒤로가기 복원용)
@@ -2616,7 +2609,14 @@ export default function Places() {
                     <div
                       key={business.id}
                       className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
-                      onClick={() => setSelectedPlace({ ...business, category: business.categoryId || business.category || '' } as Place)}
+                      onClick={() => {
+                        const shortId = business.shortId;
+                        if (shortId) {
+                          setLocation(`/places/${shortId}`);
+                        } else {
+                          setSelectedPlace({ ...business, category: business.categoryId || business.category || '' } as Place);
+                        }
+                      }}
                       data-testid={`nearby-business-${business.id}`}
                     >
                       <div className="flex gap-3">
@@ -2686,7 +2686,14 @@ export default function Places() {
                           <div
                             key={business.id}
                             className="bg-white dark:bg-[#2A2C2E] rounded-xl p-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
-                            onClick={() => setSelectedPlace({ ...business, category: business.categoryId || business.category || '' } as Place)}
+                            onClick={() => {
+                              const shortId = business.shortId;
+                              if (shortId) {
+                                setLocation(`/places/${shortId}`);
+                              } else {
+                                setSelectedPlace({ ...business, category: business.categoryId || business.category || '' } as Place);
+                              }
+                            }}
                             data-testid={`nearby-business-${business.id}`}
                           >
                             <div className="flex gap-3">
@@ -2853,7 +2860,12 @@ export default function Places() {
                       if (place.category === 'navercafe') {
                         if (place.website) window.open(place.website, '_blank', 'noopener,noreferrer');
                       } else {
-                        setSelectedPlace(place);
+                        const shortId = (place as any).shortId;
+                        if (shortId) {
+                          setLocation(`/places/${shortId}`);
+                        } else {
+                          setSelectedPlace(place);
+                        }
                       }
                     }}
                   >
