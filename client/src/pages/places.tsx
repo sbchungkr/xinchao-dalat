@@ -2275,14 +2275,14 @@ export default function Places() {
   // Handle browser back button for nearby mode
   useEffect(() => {
     if (nearbyMode) {
-      window.history.pushState({ nearbyModeOpen: true }, '');
+      window.history.pushState({ nearbyModeOpen: true, placesNavRestore: true }, '');
     }
   }, [nearbyMode]);
 
   // Handle browser back button for expanded category
   useEffect(() => {
     if (expandedCategory) {
-      window.history.pushState({ categoryOpen: true, categoryId: expandedCategory }, '');
+      window.history.pushState({ categoryOpen: true, categoryId: expandedCategory, placesNavRestore: true }, '');
     }
   }, [expandedCategory]);
 

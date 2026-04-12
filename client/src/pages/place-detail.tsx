@@ -300,7 +300,15 @@ export default function PlaceDetailPage() {
   };
 
   const fromParam = new URLSearchParams(window.location.search).get("from");
-  const goBack = () => setLocation(fromParam === "currency" ? "/currency" : "/places");
+  const goBack = () => {
+    if (fromParam === "currency") {
+      setLocation("/currency");
+    } else if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      setLocation("/places");
+    }
+  };
 
   const isRestaurant = apiBusiness?.categoryId === "restaurant" || apiBusiness?.categoryId === "vn-restaurant";
   const isCafe = ["cafe", "cafe-bakery", "cafe-dessert", "cafe-bingsu", "cafe-fruit", "vn-cafe", "vn-cafe-bakery", "vn-cafe-cake", "vn-cafe-local"].includes(apiBusiness?.categoryId || "");
