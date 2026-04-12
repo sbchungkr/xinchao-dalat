@@ -56,7 +56,10 @@
         { "id": "kr-tom82", "discountRate": "10%", "note": "해산물10%" },
         { "id": "kr-musoe-salon", "discountRate": "10%", "note": "고기10%" },
         { "id": "kr-015", "discountRate": "10%", "note": "국밥10%" },
-        { "id": "13dbd5ac-3d17-409e-8708-eebd96c90857", "discountRate": "10%", "note": "쇼핑10%" }
+        { "id": "13dbd5ac-3d17-409e-8708-eebd96c90857", "discountRate": "10%", "note": "쇼핑10%" },
+        { "id": "3993c56d-ea2e-4653-9d30-edfe07629b33", "discountRate": "균일가", "note": "90분 80만동" },
+        { "id": "ccb51a7c-1625-47d6-bb37-efc5dede051f", "discountRate": "5%", "note": "기념품5%" },
+        { "id": "imitation-hluxury", "discountRate": "10%", "note": "쇼핑10%" }
       ]
     }
   ]
