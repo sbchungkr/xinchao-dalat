@@ -55,12 +55,23 @@ function getCategoryLabel(categoryId: string): string {
 
 function getHtmlTemplate(): string | null {
   const candidates = [
+    // 프로덕션 빌드 출력 (vite.config.ts → dist/public)
+    path.resolve(process.cwd(), "dist", "public", "index.html"),
+    // 번들된 서버 기준 상대 경로 (dist/index.cjs → dist/public)
+    path.resolve(__dirname, "public", "index.html"),
+    // 레거시 경로
     path.resolve(process.cwd(), "server", "public", "index.html"),
+    // 개발 폴백 (사용 시 JS 로드 실패 가능)
     path.resolve(process.cwd(), "client", "index.html"),
   ];
   for (const p of candidates) {
     if (fs.existsSync(p)) {
-      return fs.readFileSync(p, "utf-8");
+      const content = fs.readFileSync(p, "utf-8");
+      // 개발 전용 src 참조가 있는 파일은 건너뜀 (프로덕션에서 JS 로드 실패)
+      if (content.includes('src="/src/main.tsx"') || content.includes("src='/src/main.tsx'")) {
+        continue;
+      }
+      return content;
     }
   }
   return null;
