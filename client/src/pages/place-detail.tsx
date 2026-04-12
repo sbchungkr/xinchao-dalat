@@ -299,6 +299,7 @@ export default function PlaceDetailPage() {
   const goBack = () => setLocation(fromParam === "currency" ? "/currency" : "/places");
 
   const isRestaurant = apiBusiness?.categoryId === "restaurant" || apiBusiness?.categoryId === "vn-restaurant";
+  const isCafe = ["cafe", "cafe-bakery", "cafe-dessert", "cafe-bingsu", "cafe-fruit", "vn-cafe", "vn-cafe-bakery", "vn-cafe-cake", "vn-cafe-local"].includes(apiBusiness?.categoryId || "");
   const isYoutuber = apiBusiness?.categoryId === "youtuber";
   const isNavercafe = apiBusiness?.categoryId === "navercafe";
   const isTourAgency = apiBusiness?.categoryId === "tour-agency";
@@ -740,7 +741,7 @@ export default function PlaceDetailPage() {
                     <span className="text-[11px] font-medium whitespace-nowrap">오픈채팅</span>
                   </a>
                 </>
-              ) : isRestaurant ? (
+              ) : (isRestaurant || isCafe) ? (
                 <button
                   onClick={() => { if (deliverykUrl) window.open(deliverykUrl, "_blank", "noopener,noreferrer"); }}
                   className={`flex-1 py-3.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 text-white ${deliverykUrl ? "" : "opacity-50 cursor-not-allowed"}`}

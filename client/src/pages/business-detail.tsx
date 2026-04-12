@@ -617,7 +617,7 @@ export default function BusinessDetail() {
           </button>
         ) : (
           <>
-            {(business.categoryId === "restaurant" || business.categoryId === "vn-restaurant") ? (
+            {(["restaurant", "vn-restaurant", "cafe", "cafe-bakery", "cafe-dessert", "cafe-bingsu", "cafe-fruit", "vn-cafe", "vn-cafe-bakery", "vn-cafe-cake", "vn-cafe-local"].includes(business.categoryId)) ? (
               <button
                 onClick={() => {
                   if (business.deliverykUrl) {

@@ -1096,7 +1096,7 @@ export function BusinessDetailEditor({
                     <Label className="text-xs text-[#666] dark:text-[#BBB]">웹사이트</Label>
                     <Input value={formData.website} onChange={(e) => setFormData({ ...formData, website: e.target.value })} placeholder="https://..." className="mt-1" data-testid="input-website" />
                   </div>
-                  {(formData.categoryId === "restaurant" || formData.categoryId === "vn-restaurant") && (
+                  {(["restaurant", "vn-restaurant", "cafe", "cafe-bakery", "cafe-dessert", "cafe-bingsu", "cafe-fruit", "vn-cafe", "vn-cafe-bakery", "vn-cafe-cake", "vn-cafe-local"].includes(formData.categoryId)) && (
                     <div>
                       <Label className="text-xs text-[#666] dark:text-[#BBB]">배달K URL</Label>
                       <Input value={formData.deliverykUrl} onChange={(e) => setFormData({ ...formData, deliverykUrl: e.target.value })} placeholder="https://www.deliveryk.com/shops/..." className="mt-1" data-testid="input-deliveryk-url" />
