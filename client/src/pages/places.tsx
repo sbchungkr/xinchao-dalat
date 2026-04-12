@@ -2770,22 +2770,24 @@ export default function Places() {
                   const partnerUrl = `${SITE_ORIGIN}/places?partner=${partner.id}`;
                   const displayUrl = `${SITE_ORIGIN}/places?partner=${partner.id}`;
                   return (
-                    <div className="mt-1.5 flex items-center gap-1.5">
-                      <p className="text-[10px] text-[#888] dark:text-[#AAA] truncate font-mono flex-1 min-w-0">{displayUrl}</p>
-                      <button
-                        title="URL 복사"
-                        className="w-6 h-6 flex items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/10 flex-shrink-0"
-                        onClick={(e) => { e.stopPropagation(); navigator.clipboard.writeText(partnerUrl); }}
-                      >
-                        <svg className="w-3.5 h-3.5 text-[#888] dark:text-[#AAA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-                      </button>
-                      <button
-                        title="QR코드 보기"
-                        className="w-6 h-6 flex items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/10 flex-shrink-0"
-                        onClick={(e) => { e.stopPropagation(); setShowPartnerQr(true); }}
-                      >
-                        <svg className="w-3.5 h-3.5 text-[#888] dark:text-[#AAA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="5" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="16" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="5" y="16" width="3" height="3" fill="currentColor" stroke="none"/><path d="M14 14h3v3h-3zM17 17h3v3h-3zM14 20h3" strokeLinecap="round"/></svg>
-                      </button>
+                    <div className="mt-1.5">
+                      <p className="text-[10px] text-[#888] dark:text-[#AAA] truncate font-mono">{displayUrl}</p>
+                      <div className="flex items-center justify-end gap-1 mt-0.5">
+                        <button
+                          title="URL 복사"
+                          className="w-6 h-6 flex items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/10"
+                          onClick={(e) => { e.stopPropagation(); navigator.clipboard.writeText(partnerUrl); }}
+                        >
+                          <svg className="w-3.5 h-3.5 text-[#888] dark:text-[#AAA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                        </button>
+                        <button
+                          title="QR코드 보기"
+                          className="w-6 h-6 flex items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/10"
+                          onClick={(e) => { e.stopPropagation(); setShowPartnerQr(true); }}
+                        >
+                          <svg className="w-3.5 h-3.5 text-[#888] dark:text-[#AAA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="5" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="16" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="5" y="16" width="3" height="3" fill="currentColor" stroke="none"/><path d="M14 14h3v3h-3zM17 17h3v3h-3zM14 20h3" strokeLinecap="round"/></svg>
+                        </button>
+                      </div>
                     </div>
                   );
                 })()}
