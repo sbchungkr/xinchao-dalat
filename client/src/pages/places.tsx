@@ -2781,7 +2781,7 @@ export default function Places() {
                 const partnerUrl = `${SITE_ORIGIN}/places?partner=${partner.id}`;
                 const displayUrl = `${SITE_ORIGIN}/places?partner=${partner.id}`;
                 return (
-                  <div className="mt-1 flex items-center gap-1 pl-[68px]">
+                  <div className="mt-1 flex items-center gap-1">
                     <p className="text-[10px] text-[#888] dark:text-[#AAA] truncate font-mono flex-1 min-w-0">{displayUrl}</p>
                     <div className="flex items-center gap-1 flex-shrink-0">
                       <button
