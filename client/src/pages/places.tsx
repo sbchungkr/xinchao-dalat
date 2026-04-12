@@ -2753,54 +2753,55 @@ export default function Places() {
               >
                 <X className="w-3.5 h-3.5 text-[#666] dark:text-[#999]" />
               </button>
+              {/* 이름+배지+자막 행: pr-8로 우측 X버튼과 겹침 방지 */}
               <div className="flex items-center gap-3 pr-8">
-              <img
-                src={partner.image}
-                alt={partner.name}
-                className="w-14 h-14 rounded-full object-cover flex-shrink-0 border-2"
-                style={{ borderColor: partner.color }}
-                onError={e => { (e.target as HTMLImageElement).src = '/category-images/navercafe.svg'; }}
-              />
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{partner.name}</span>
-                  <span
-                    className="text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white"
-                    style={{ backgroundColor: partner.color }}
-                  >
-                    {partner.discountRate} 할인
-                  </span>
+                <img
+                  src={partner.image}
+                  alt={partner.name}
+                  className="w-14 h-14 rounded-full object-cover flex-shrink-0 border-2"
+                  style={{ borderColor: partner.color }}
+                  onError={e => { (e.target as HTMLImageElement).src = '/category-images/navercafe.svg'; }}
+                />
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-bold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{partner.name}</span>
+                    <span
+                      className="text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white"
+                      style={{ backgroundColor: partner.color }}
+                    >
+                      {partner.discountRate} 할인
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[#666] dark:text-[#999] mt-0.5">{partner.discountNote} · {partner.affiliateBusinessIds.length}개 제휴업소</p>
                 </div>
-                <p className="text-[11px] text-[#666] dark:text-[#999] mt-0.5">{partner.discountNote} · {partner.affiliateBusinessIds.length}개 제휴업소</p>
-                {/* 파트너 URL + 아이콘 */}
-                {(() => {
-                  const SITE_ORIGIN = 'https://xinchao.co.kr';
-                  const partnerUrl = `${SITE_ORIGIN}/places?partner=${partner.id}`;
-                  const displayUrl = `${SITE_ORIGIN}/places?partner=${partner.id}`;
-                  return (
-                    <div className="mt-1.5 flex items-center gap-1">
-                      <p className="text-[10px] text-[#888] dark:text-[#AAA] truncate font-mono flex-1 min-w-0">{displayUrl}</p>
-                      <div className="flex items-center gap-1 flex-shrink-0">
-                        <button
-                          title="URL 복사"
-                          className="w-6 h-6 flex items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/10"
-                          onClick={(e) => { e.stopPropagation(); navigator.clipboard.writeText(partnerUrl); }}
-                        >
-                          <svg className="w-3.5 h-3.5 text-[#888] dark:text-[#AAA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-                        </button>
-                        <button
-                          title="QR코드 보기"
-                          className="w-6 h-6 flex items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/10"
-                          onClick={(e) => { e.stopPropagation(); setShowPartnerQr(true); }}
-                        >
-                          <svg className="w-3.5 h-3.5 text-[#888] dark:text-[#AAA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="5" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="16" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="5" y="16" width="3" height="3" fill="currentColor" stroke="none"/><path d="M14 14h3v3h-3zM17 17h3v3h-3zM14 20h3" strokeLinecap="round"/></svg>
-                        </button>
-                      </div>
+              </div>
+              {/* URL 행: pr-8 밖 → X버튼 위치(상단)와 겹치지 않아 전체 너비 사용 가능 */}
+              {(() => {
+                const SITE_ORIGIN = 'https://xinchao.co.kr';
+                const partnerUrl = `${SITE_ORIGIN}/places?partner=${partner.id}`;
+                const displayUrl = `${SITE_ORIGIN}/places?partner=${partner.id}`;
+                return (
+                  <div className="mt-1 flex items-center gap-1 pl-[68px]">
+                    <p className="text-[10px] text-[#888] dark:text-[#AAA] truncate font-mono flex-1 min-w-0">{displayUrl}</p>
+                    <div className="flex items-center gap-1 flex-shrink-0">
+                      <button
+                        title="URL 복사"
+                        className="w-6 h-6 flex items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/10"
+                        onClick={(e) => { e.stopPropagation(); navigator.clipboard.writeText(partnerUrl); }}
+                      >
+                        <svg className="w-3.5 h-3.5 text-[#888] dark:text-[#AAA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                      </button>
+                      <button
+                        title="QR코드 보기"
+                        className="w-6 h-6 flex items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/10"
+                        onClick={(e) => { e.stopPropagation(); setShowPartnerQr(true); }}
+                      >
+                        <svg className="w-3.5 h-3.5 text-[#888] dark:text-[#AAA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="5" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="16" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="5" y="16" width="3" height="3" fill="currentColor" stroke="none"/><path d="M14 14h3v3h-3zM17 17h3v3h-3zM14 20h3" strokeLinecap="round"/></svg>
+                      </button>
                     </div>
-                  );
-                })()}
-              </div>
-              </div>
+                  </div>
+                );
+              })()}
             </div>
           );
         })()}
