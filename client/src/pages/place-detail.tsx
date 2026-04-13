@@ -823,7 +823,7 @@ export default function PlaceDetailPage() {
                     data-testid="button-kakao"
                   >
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
-                    카카오톡 문의
+                    카카오톡
                   </a>
                 ) : (
                   <button
