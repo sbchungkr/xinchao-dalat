@@ -2639,19 +2639,15 @@ export default function Places() {
                       : '카페/유튜버 제휴업체'
                     }
                   </span>
-                  {/* X 버튼: 파트너 선택됨 → 해제(채널선택화면), 미선택 활성상태 → 필터 완전 종료 */}
-                  {partnerFilterActive && (
+                  {/* X 버튼: 항상 필터 완전 종료 */}
+                  {(partnerFilterActive || selectedPartner) && (
                     <X
                       className="w-3 h-3 ml-0.5 shrink-0 text-white"
                       onClick={(e) => {
                         e.stopPropagation();
-                        if (selectedPartner) {
-                          setSelectedPartner(null);
-                          setShowPartnerPicker(true);
-                        } else {
-                          setPartnerFilterActive(false);
-                          setShowPartnerPicker(false);
-                        }
+                        setSelectedPartner(null);
+                        setPartnerFilterActive(false);
+                        setShowPartnerPicker(false);
                       }}
                     />
                   )}
