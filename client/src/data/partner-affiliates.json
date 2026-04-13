@@ -46,6 +46,7 @@
       "discountRate": "5~30%",
       "discountNote": "서도리 시청자 방문할인",
       "affiliateBusinessIds": [
+        { "id": "kor-massage-heaven", "discountRate": "30%", "note": "마사지30%" },
         { "id": "kor-massage-spafield", "badges": [{"label": "마사지", "rate": "20%"}, {"label": "이발관", "rate": "10%"}, {"label": "네일", "rate": "15%"}], "note": "마사지20%·이발관10%·네일15%" },
         { "id": "kor-massage-cung", "discountRate": "20%", "note": "마사지20%+차비지원" },
         { "id": "13cd6397-6659-434e-967f-7dbf7014fca0", "discountRate": "10%", "note": "이발관10%" },
