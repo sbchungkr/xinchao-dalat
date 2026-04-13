@@ -2281,6 +2281,16 @@ ${relationContext}
       const shopPasswords: Record<string, string> = {
         "kim-gia": "1111",
         "kim-yen": "2222",
+        "prime": "4444",
+        "yes": "3333",
+      };
+
+      // Shop display names for new entries
+      const shopNames: Record<string, string> = {
+        "kim-gia": "KimGia 환전소(한시장)",
+        "kim-yen": "Kim Yen 환전소(한시장)",
+        "prime": "Prime 환전소(안트엉)",
+        "yes": "Yes 환전소(미케비치)",
       };
       
       // Validate password matches the shop
@@ -2290,11 +2300,7 @@ ${relationContext}
       }
       
       const rates = await storage.getExchangeRates();
-      const existingRate = rates.find(r => r.id === shopId);
-      
-      if (!existingRate) {
-        return res.status(404).json({ error: "Shop not found" });
-      }
+      const existingRate = rates.find(r => r.id === shopId || r.shopName === shopNames[shopId]);
       
       const now = new Date();
       // UTC+7 (Vietnam/ICT) 기준 날짜+시간
@@ -2308,10 +2314,10 @@ ${relationContext}
       const dateStr = `${y}.${m}.${d} ${hh}:${mm}`;
       
       const updatedRate = await storage.upsertExchangeRate({
-        shopName: existingRate.shopName,
-        usdAmount: existingRate.usdAmount,
+        shopName: existingRate?.shopName ?? shopNames[shopId] ?? shopId,
+        usdAmount: existingRate?.usdAmount ?? 100,
         usdToVnd,
-        krwAmount: existingRate.krwAmount,
+        krwAmount: existingRate?.krwAmount ?? 50000,
         krwToVnd,
         transferRate: transferRate || null,
         lastUpdated: dateStr,

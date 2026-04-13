@@ -43,6 +43,16 @@ const EXCHANGE_BUSINESS_IDS: Record<string, string> = {
 const SHOP_PASSWORDS: Record<string, string> = {
   "kim-gia": "1111",
   "kim-yen": "2222",
+  "prime": "4444",
+  "yes": "3333",
+};
+
+// Shop display names
+const SHOP_NAMES: Record<string, string> = {
+  "kim-gia": "KimGia 환전소(한시장)",
+  "kim-yen": "Kim Yen 환전소(한시장)",
+  "prime": "Prime 환전소(안트엉)",
+  "yes": "Yes 환전소(미케비치)",
 };
 
 // 숫자 입력 시 1000단위 쉼표 자동 삽입
@@ -1012,78 +1022,78 @@ export default function Currency() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {liveRates.filter(r => {
-                    if (authenticatedShopId === "kim-gia") return r.id === "kim-gia";
-                    if (authenticatedShopId === "kim-yen") return r.id === "kim-yen";
-                    return false;
-                  }).map((rate) => (
-                    <div key={rate.id} className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-                      <div className="flex items-center gap-2 mb-3">
-                        <Store className="w-4 h-4" style={{ color: primaryColor }} />
-                        <span className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{rate.shopName}</span>
-                      </div>
-                      <div className="space-y-2">
-                        <div>
-                          <label className="text-xs text-[#666666] dark:text-[#BBBBBB]">100달러 환전시 (동)</label>
-                          <Input
-                            value={editingRates[rate.id]?.usdToVnd || ""}
-                            onChange={(e) => setEditingRates(prev => ({
-                              ...prev,
-                              [rate.id]: { ...prev[rate.id], usdToVnd: formatNumberInput(e.target.value) }
-                            }))}
-                            placeholder="예: 2,520,000"
-                            className="bg-white dark:bg-[#2A2C2E] mt-1"
-                            inputMode="numeric"
-                            data-testid={`input-usd-${rate.id}`}
-                          />
+                  {authenticatedShopId && (() => {
+                    const sid = authenticatedShopId;
+                    const shopDisplayName = SHOP_NAMES[sid] || sid;
+                    return (
+                      <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+                        <div className="flex items-center gap-2 mb-3">
+                          <Store className="w-4 h-4" style={{ color: primaryColor }} />
+                          <span className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{shopDisplayName}</span>
                         </div>
-                        <div>
-                          <label className="text-xs text-[#666666] dark:text-[#BBBBBB]">5만원 환전시 (동)</label>
-                          <Input
-                            value={editingRates[rate.id]?.krwToVnd || ""}
-                            onChange={(e) => setEditingRates(prev => ({
-                              ...prev,
-                              [rate.id]: { ...prev[rate.id], krwToVnd: formatNumberInput(e.target.value) }
-                            }))}
-                            placeholder="예: 920,000"
-                            className="bg-white dark:bg-[#2A2C2E] mt-1"
-                            inputMode="numeric"
-                            data-testid={`input-krw-${rate.id}`}
-                          />
-                        </div>
-                        <div>
-                          <label className="text-xs text-[#666666] dark:text-[#BBBBBB]">계좌이체 환전시 (동)</label>
-                          <div className="flex items-center mt-1 rounded-lg overflow-hidden border border-[#E0E0E0] dark:border-[#404244]">
-                            <span className="bg-[#F0F0F0] dark:bg-[#3A3C3E] px-3 py-2 text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap border-r border-[#E0E0E0] dark:border-[#404244] select-none">원화 ×</span>
-                            <input
-                              type="text"
-                              inputMode="decimal"
-                              value={editingRates[rate.id]?.transferRate || ""}
-                              onChange={(e) => {
-                                const val = e.target.value.replace(/[^0-9.]/g, "");
-                                setEditingRates(prev => ({
-                                  ...prev,
-                                  [rate.id]: { ...prev[rate.id], transferRate: val }
-                                }));
-                              }}
-                              placeholder="17.2"
-                              className="flex-1 px-3 py-2 text-sm bg-white dark:bg-[#2A2C2E] text-[#1A1A1A] dark:text-[#ECEDEE] outline-none"
-                              data-testid={`input-transfer-${rate.id}`}
+                        <div className="space-y-2">
+                          <div>
+                            <label className="text-xs text-[#666666] dark:text-[#BBBBBB]">100달러 환전시 (동)</label>
+                            <Input
+                              value={editingRates[sid]?.usdToVnd || ""}
+                              onChange={(e) => setEditingRates(prev => ({
+                                ...prev,
+                                [sid]: { ...prev[sid], usdToVnd: formatNumberInput(e.target.value) }
+                              }))}
+                              placeholder="예: 2,520,000"
+                              className="bg-white dark:bg-[#2A2C2E] mt-1"
+                              inputMode="numeric"
+                              data-testid={`input-usd-${sid}`}
                             />
                           </div>
+                          <div>
+                            <label className="text-xs text-[#666666] dark:text-[#BBBBBB]">5만원 환전시 (동)</label>
+                            <Input
+                              value={editingRates[sid]?.krwToVnd || ""}
+                              onChange={(e) => setEditingRates(prev => ({
+                                ...prev,
+                                [sid]: { ...prev[sid], krwToVnd: formatNumberInput(e.target.value) }
+                              }))}
+                              placeholder="예: 920,000"
+                              className="bg-white dark:bg-[#2A2C2E] mt-1"
+                              inputMode="numeric"
+                              data-testid={`input-krw-${sid}`}
+                            />
+                          </div>
+                          <div>
+                            <label className="text-xs text-[#666666] dark:text-[#BBBBBB]">계좌이체 환전시 (동)</label>
+                            <div className="flex items-center mt-1 rounded-lg overflow-hidden border border-[#E0E0E0] dark:border-[#404244]">
+                              <span className="bg-[#F0F0F0] dark:bg-[#3A3C3E] px-3 py-2 text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap border-r border-[#E0E0E0] dark:border-[#404244] select-none">원화 ×</span>
+                              <input
+                                type="text"
+                                inputMode="decimal"
+                                value={editingRates[sid]?.transferRate || ""}
+                                onChange={(e) => {
+                                  const val = e.target.value.replace(/[^0-9.]/g, "");
+                                  setEditingRates(prev => ({
+                                    ...prev,
+                                    [sid]: { ...prev[sid], transferRate: val }
+                                  }));
+                                }}
+                                placeholder="17.2"
+                                className="flex-1 px-3 py-2 text-sm bg-white dark:bg-[#2A2C2E] text-[#1A1A1A] dark:text-[#ECEDEE] outline-none"
+                                data-testid={`input-transfer-${sid}`}
+                              />
+                            </div>
+                          </div>
+                          <Button
+                            onClick={() => handleSaveRate(sid)}
+                            disabled={updateRateMutation.isPending}
+                            className="w-full text-white mt-2"
+                            style={{ backgroundColor: primaryColor }}
+                            data-testid={`button-save-${sid}`}
+                          >
+                            {updateRateMutation.isPending ? "저장 중..." : "저장"}
+                          </Button>
                         </div>
-                        <Button
-                          onClick={() => handleSaveRate(rate.id)}
-                          disabled={updateRateMutation.isPending}
-                          className="w-full text-white mt-2"
-                          style={{ backgroundColor: primaryColor }}
-                          data-testid={`button-save-${rate.id}`}
-                        >
-                          {updateRateMutation.isPending ? "저장 중..." : "저장"}
-                        </Button>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })()}
                 </div>
               )}
             </div>
