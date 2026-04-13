@@ -2617,7 +2617,7 @@ export default function Places() {
                 </span>
               )}
             </Button>
-            <div className="relative flex-[1.3]">
+            <div className="relative flex-[1.3] flex">
               <Button
                 onClick={() => {
                   if (!partnerFilterActive) {
@@ -2628,7 +2628,7 @@ export default function Places() {
                   }
                 }}
                 variant="outline"
-                className={`w-full py-1 px-1 h-auto text-sm font-bold border-0 justify-center whitespace-nowrap ${selectedPartner ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-blue-500 text-white hover:bg-blue-600'}`}
+                className={`flex-1 min-w-0 py-1 px-1 h-auto text-sm font-bold border-0 justify-center whitespace-nowrap ${selectedPartner ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-blue-500 text-white hover:bg-blue-600'} ${(partnerFilterActive || selectedPartner) ? 'rounded-r-none' : ''}`}
                 data-testid="button-partner-filter"
               >
                 <span className="flex items-center gap-0.5 min-w-0">
@@ -2639,20 +2639,22 @@ export default function Places() {
                       : '카페/유튜버 제휴업체'
                     }
                   </span>
-                  {/* X 버튼: 항상 필터 완전 종료 */}
-                  {(partnerFilterActive || selectedPartner) && (
-                    <X
-                      className="w-3 h-3 ml-0.5 shrink-0 text-white"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedPartner(null);
-                        setPartnerFilterActive(false);
-                        setShowPartnerPicker(false);
-                      }}
-                    />
-                  )}
                 </span>
               </Button>
+              {/* X 버튼: Button 외부에 분리 → 클릭 이벤트 간섭 없음 */}
+              {(partnerFilterActive || selectedPartner) && (
+                <button
+                  className={`py-1 px-1.5 h-auto text-white flex items-center rounded-r-md ${selectedPartner ? 'bg-blue-600 hover:bg-blue-700' : 'bg-blue-500 hover:bg-blue-600'}`}
+                  onClick={() => {
+                    setSelectedPartner(null);
+                    setPartnerFilterActive(false);
+                    setShowPartnerPicker(false);
+                  }}
+                  data-testid="button-close-partner-filter"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              )}
             </div>
             <Button
               onClick={() => setShowSearchModal(true)}
