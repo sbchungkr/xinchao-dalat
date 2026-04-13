@@ -6,7 +6,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, businessInquiries, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo, userChecklist, type InsertUserChecklist, updateUserChecklistSchema, userItineraries, type InsertUserItinerary, salesLeads, type InsertSalesLead } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, businessInquiries, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo, userChecklist, type InsertUserChecklist, updateUserChecklistSchema, userItineraries, type InsertUserItinerary, salesLeads, type InsertSalesLead, exchangeRates } from "@shared/schema";
 import { eq, asc, desc, ne, and, or, isNull, sql, like, ilike, inArray, gte, lte } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -601,6 +601,26 @@ async function seedYesExchangeIfMissing() {
   }
 }
 
+async function seedYesExchangeRateIfMissing() {
+  try {
+    const existing = await db.select().from(exchangeRates).where(eq(exchangeRates.shopName, 'Yes 환전소(미케비치)'));
+    if (existing.length === 0) {
+      await db.insert(exchangeRates).values({
+        shopName: 'Yes 환전소(미케비치)',
+        usdAmount: 100,
+        usdToVnd: '미입력',
+        krwAmount: 50000,
+        krwToVnd: '미입력',
+        transferRate: null,
+        lastUpdated: '미입력',
+      });
+      console.log('[seed] Yes 환전소 환율 초기 데이터 등록 완료');
+    }
+  } catch (e) {
+    console.error('[seed] Yes 환전소 환율 초기 데이터 등록 실패:', e);
+  }
+}
+
 async function seedKostarClinicIfMissing() {
   type BizInsert = typeof businessRegistrations.$inferInsert;
   const row: BizInsert = {
@@ -770,6 +790,7 @@ export async function registerRoutes(
   await migrateHairSalonData();
   await seedKostarClinicIfMissing();
   await seedYesExchangeIfMissing();
+  await seedYesExchangeRateIfMissing();
   await seedVnShoesBusinesses();
   
   // Register object storage routes for file uploads

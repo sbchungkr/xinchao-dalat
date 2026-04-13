@@ -549,11 +549,15 @@ export default function Currency() {
                     </div>
                     <div className="flex items-center gap-0.5 text-[10px] text-[#999999] mt-0.5">
                       <Calendar className="w-2.5 h-2.5" />
-                      <span>{rate.lastUpdated} 기준</span>
+                      <span>{rate.lastUpdated === '미입력' ? '환율 미입력' : `${rate.lastUpdated} 기준`}</span>
                     </div>
                   </div>
                   <div className="mx-1 h-px bg-[#E0E0E0] dark:bg-[#404244] mb-2" />
                   <div className="space-y-1 pl-0">
+                    {rate.usdToVnd === '미입력' ? (
+                      <p className="text-xs text-[#999999] text-center py-2">환율 입력 대기 중입니다</p>
+                    ) : (
+                      <>
                     <div className="flex items-center justify-between gap-1">
                       <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.usdAmount || 100}달러</span>
                       <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= {rate.usdToVnd}동</span>
@@ -562,6 +566,8 @@ export default function Currency() {
                       <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{(rate.krwAmount || 50000).toLocaleString()}원</span>
                       <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">= {rate.krwToVnd}동</span>
                     </div>
+                      </>
+                    )}
                     {(rate as any).transferRate && (
                       <div className="flex items-center justify-between gap-1">
                         <span className="text-sm text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">계좌이체</span>
