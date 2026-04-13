@@ -431,6 +431,7 @@ export default function TravelTips() {
               다낭여행 도우미
             </h2>
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-2 mb-4">
+              {/* 1. 나만의 여행 일정표 */}
               <Link href="/itinerary?from=travel-tips" className="block">
                 <div
                   className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] h-[125px]"
@@ -441,12 +442,31 @@ export default function TravelTips() {
                   <div className="absolute bottom-0 left-0 right-0 p-3">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
-                      <h3 className="text-lg font-bold text-white leading-tight">나만의 여행 일정표</h3>
+                      <h3 className="text-base font-bold text-white leading-tight">나만의 여행 일정표</h3>
                     </div>
                     <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">다낭 여행 일정을 계획하고 관리해요</p>
                   </div>
                 </div>
               </Link>
+              {/* 2. 공항입국 가이드 */}
+              {(() => { const card = CATEGORY_CARDS.find(c => c.id === "airport")!; const IconComponent = card.icon; return (
+                <button
+                  onClick={() => selectCategory(card.id)}
+                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] h-[125px] text-left w-full"
+                  data-testid={`category-card-${card.id}`}
+                >
+                  <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-3">
+                    <div className="flex items-center gap-2">
+                      <IconComponent className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
+                      <h3 className="text-base font-bold text-white leading-tight">{card.label}</h3>
+                    </div>
+                    <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">{card.sublabel}</p>
+                  </div>
+                </button>
+              ); })()}
+              {/* 3. 베트남어 소통카드 */}
               <Link href="/communication-cards?from=travel-tips" className="block">
                 <div
                   className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] h-[125px]"
@@ -457,33 +477,48 @@ export default function TravelTips() {
                   <div className="absolute bottom-0 left-0 right-0 p-3">
                     <div className="flex items-center gap-2">
                       <MessageCircle className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
-                      <h3 className="text-lg font-bold text-white leading-tight">베트남어 소통카드</h3>
+                      <h3 className="text-base font-bold text-white leading-tight">베트남어 소통카드</h3>
                     </div>
                     <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">현지에서 바로 쓰는 베트남어 소통카드</p>
                   </div>
                 </div>
               </Link>
-              {CATEGORY_CARDS.map((card) => {
-                const IconComponent = card.icon;
-                return (
-                  <button
-                    key={card.id}
-                    onClick={() => selectCategory(card.id)}
-                    className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] h-[125px] text-left w-full"
-                    data-testid={`category-card-${card.id}`}
-                  >
-                    <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-3">
-                      <div className="flex items-center gap-2">
-                        <IconComponent className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
-                        <h3 className="text-lg font-bold text-white leading-tight">{card.label}</h3>
-                      </div>
-                      <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">{card.sublabel}</p>
+              {/* 4. 다낭여행 팁 */}
+              {(() => { const card = CATEGORY_CARDS.find(c => c.id === "tips")!; const IconComponent = card.icon; return (
+                <button
+                  onClick={() => selectCategory(card.id)}
+                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] h-[125px] text-left w-full"
+                  data-testid={`category-card-${card.id}`}
+                >
+                  <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-3">
+                    <div className="flex items-center gap-2">
+                      <IconComponent className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
+                      <h3 className="text-base font-bold text-white leading-tight">{card.label}</h3>
                     </div>
-                  </button>
-                );
-              })}
+                    <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">{card.sublabel}</p>
+                  </div>
+                </button>
+              ); })()}
+              {/* 5. 긴급상황 발생시 */}
+              {(() => { const card = CATEGORY_CARDS.find(c => c.id === "emergency")!; const IconComponent = card.icon; return (
+                <button
+                  onClick={() => selectCategory(card.id)}
+                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] h-[125px] text-left w-full"
+                  data-testid={`category-card-${card.id}`}
+                >
+                  <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-3">
+                    <div className="flex items-center gap-2">
+                      <IconComponent className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
+                      <h3 className="text-base font-bold text-white leading-tight">{card.label}</h3>
+                    </div>
+                    <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">{card.sublabel}</p>
+                  </div>
+                </button>
+              ); })()}
             </div>
           </>
         )}
