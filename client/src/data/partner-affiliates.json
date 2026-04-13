@@ -1,6 +1,26 @@
 {
   "partners": [
     {
+      "id": "navercafe-danangdokkaebi",
+      "type": "navercafe",
+      "name": "다낭도깨비",
+      "image": "/category-images/navercafe.svg",
+      "color": "#03C75A",
+      "discountRate": "5~10%",
+      "discountNote": "카페 회원 방문할인",
+      "affiliateBusinessIds": []
+    },
+    {
+      "id": "youtuber-danangcutie",
+      "type": "youtuber",
+      "name": "다낭이쁜이",
+      "image": "/youtuber-images/danang-ippeuni.jpg",
+      "color": "#FF6B6B",
+      "discountRate": "5~10%",
+      "discountNote": "채널 구독자 방문할인",
+      "affiliateBusinessIds": []
+    },
+    {
       "id": "youtuber-seodori",
       "type": "youtuber",
       "name": "서도리",
