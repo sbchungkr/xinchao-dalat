@@ -1,43 +1,6 @@
 {
   "partners": [
     {
-      "id": "navercafe-danangdokkaebi",
-      "type": "navercafe",
-      "name": "다낭도깨비",
-      "image": "/category-images/navercafe.svg",
-      "color": "#03C75A",
-      "discountRate": "5~10%",
-      "discountNote": "카페 회원 방문할인",
-      "affiliateBusinessIds": [
-        "kr-001",
-        "kr-013",
-        "kr-014",
-        "kor-massage-golden-lotus-han",
-        "kor-massage-dahan",
-        "kor-massage-forest",
-        "kor-massage-spa365-han",
-        "8f3f1069-92aa-455d-a880-258232a26b12"
-      ]
-    },
-    {
-      "id": "youtuber-danangcutie",
-      "type": "youtuber",
-      "name": "다낭이쁜이",
-      "image": "/youtuber-images/danang-ippeuni.jpg",
-      "color": "#FF6B6B",
-      "discountRate": "5~10%",
-      "discountNote": "채널 구독자 방문할인",
-      "affiliateBusinessIds": [
-        "kor-massage-moringa",
-        "kor-massage-ans",
-        "kor-massage-cham",
-        "kor-massage-nonla",
-        "c5c3b13a-3c3d-47be-959f-ed6c454c05eb",
-        "kr-001",
-        "kr-015"
-      ]
-    },
-    {
       "id": "youtuber-seodori",
       "type": "youtuber",
       "name": "서도리",
