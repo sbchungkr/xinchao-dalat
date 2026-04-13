@@ -177,9 +177,16 @@ export default function Currency() {
   useEffect(() => {
     if (liveRates.length > 0 && Object.keys(editingRates).length === 0) {
       const initialRates: Record<string, { usdToVnd: string; krwToVnd: string; transferRate: string }> = {};
+      // Reverse map: shopName → shopKey (e.g., "Yes 환전소(미케비치)" → "yes")
+      const shopNameToKey: Record<string, string> = {};
+      Object.entries(SHOP_NAMES).forEach(([key, name]) => { shopNameToKey[name] = key; });
       liveRates.forEach(rate => {
         const raw = ((rate as any).transferRate || "").replace(/원화\s*[\*×]\s*/g, "").trim();
-        initialRates[rate.id] = { usdToVnd: rate.usdToVnd, krwToVnd: rate.krwToVnd, transferRate: raw };
+        const rateData = { usdToVnd: rate.usdToVnd, krwToVnd: rate.krwToVnd, transferRate: raw };
+        initialRates[rate.id] = rateData;
+        // Also key by SHOP_NAMES key so UUID-id shops still match authenticated shop key
+        const shopKey = shopNameToKey[rate.shopName];
+        if (shopKey) initialRates[shopKey] = rateData;
       });
       setEditingRates(initialRates);
     }
