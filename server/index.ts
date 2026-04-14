@@ -8,6 +8,7 @@ import { runMigrations } from "./migrate";
 import { startReservationScheduler } from "./reservation-scheduler";
 import { startScheduler } from "./scheduler";
 import { seedPartnerManagers } from "./seed-partner-managers";
+import { seedPartnerProfiles } from "./seed-partner-profiles";
 
 const app = express();
 app.set("trust proxy", true);
@@ -82,6 +83,12 @@ app.use((req, res, next) => {
     await seedPartnerManagers();
   } catch (error) {
     console.error("Partner manager seeding failed, continuing:", error);
+  }
+
+  try {
+    await seedPartnerProfiles();
+  } catch (error) {
+    console.error("Partner profile seeding failed, continuing:", error);
   }
 
   await registerRoutes(httpServer, app);
