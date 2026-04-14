@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { 
   Plus, Edit2, Trash2, Eye, Clock, CheckCircle, XCircle, 
-  Store, AlertCircle, BarChart3, Copy, ExternalLink, QrCode, Download, Users
+  Store, AlertCircle, BarChart3, Copy, ExternalLink, QrCode, Download
 } from "lucide-react";
 import { Link } from "wouter";
 import { Card } from "@/components/ui/card";
@@ -23,7 +23,6 @@ import { BusinessDetailEditor } from "@/components/business-detail-editor";
 import { clearBusinessHoursCache } from "@/lib/business-hours";
 import { usePlacesData } from "@/hooks/use-places-data";
 import { convertKakaoEmoticons } from "@/lib/kakao-emoticons";
-import partnerAffiliatesData from "@/data/partner-affiliates.json";
 
 // 썸네일 URL 생성 헬퍼 함수
 function getThumbnailUrl(imageUrl: string | undefined): string {
@@ -207,11 +206,6 @@ export default function MyBusiness() {
 
   const { data: user, isLoading: isUserLoading } = useQuery<{ id: string; role: string }>({
     queryKey: ["/api/auth/me"],
-  });
-
-  const { data: partnerManagerEntries = [] } = useQuery<{ id: string; userId: string; partnerId: string }[]>({
-    queryKey: ["/api/partner-managers/me"],
-    enabled: !!user,
   });
 
   const createMutation = useMutation({
@@ -403,33 +397,6 @@ export default function MyBusiness() {
           <h1 className="text-xl font-bold text-[#0F172A] dark:text-white">내 업소</h1>
           <p className="text-sm text-[#64748B]">업소 정보를 등록하고 관리하세요</p>
         </div>
-
-        {partnerManagerEntries.length > 0 && (
-          <div className="mb-6">
-            <h2 className="text-base font-semibold text-[#0F172A] dark:text-white mb-2 flex items-center gap-2">
-              <Users className="w-4 h-4" />
-              파트너 예약 관리
-            </h2>
-            <div className="space-y-2">
-              {partnerManagerEntries.map((entry) => {
-                const partner = partnerAffiliatesData.partners.find((p: any) => p.id === entry.partnerId);
-                if (!partner) return null;
-                return (
-                  <Link key={entry.id} href={`/partner-reservations/${entry.partnerId}`}>
-                    <Card className="p-3 flex items-center gap-3 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155] hover:shadow-md transition-shadow cursor-pointer" data-testid={`card-partner-${entry.partnerId}`}>
-                      <img src={(partner as any).image} alt={(partner as any).name} className="w-10 h-10 rounded-full object-cover" />
-                      <div className="flex-1">
-                        <div className="font-semibold text-[#0F172A] dark:text-white">{(partner as any).name}</div>
-                        <div className="text-xs text-[#64748B]">파트너 예약 관리</div>
-                      </div>
-                      <ExternalLink className="w-4 h-4 text-[#64748B]" />
-                    </Card>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
 
         {isLoading ? (
           <div className="space-y-4">
