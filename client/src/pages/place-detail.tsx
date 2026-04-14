@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useParams, useLocation } from "wouter";
-import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, Car, ChevronDown, ChevronUp, CalendarPlus, Tag, Gift, Bell, Users, Building2, X, Search, Coffee } from "lucide-react";
+import { ArrowLeft, Heart, MapPin, Clock, Phone, Globe, Car, ChevronDown, ChevronUp, CalendarPlus, Tag, Gift, Bell, Users, Building2, X, Search, Coffee, Share2, Copy } from "lucide-react";
 import { FaMotorcycle } from "react-icons/fa";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/hooks/use-toast";
@@ -260,6 +260,33 @@ export default function PlaceDetailPage() {
     }
   };
 
+  const shareBusinessPage = () => {
+    const shortId = apiBusiness?.shortId;
+    const shareUrl = shortId
+      ? `https://xinchao.co.kr/places/${shortId}`
+      : `https://xinchao.co.kr/places/${id}`;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(shareUrl).catch(() => {});
+    }
+    toast({
+      title: "🔗 링크가 복사되었습니다",
+      description: "카카오톡, 블로그 등에 붙여넣기 하세요",
+      duration: 3000,
+    });
+  };
+
+  const copyAddress = () => {
+    const addr = apiBusiness?.address;
+    if (!addr) return;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(addr).catch(() => {});
+    }
+    toast({
+      title: "📋 주소가 복사되었습니다",
+      duration: 2000,
+    });
+  };
+
   const openGrabApp = () => {
     const addressToCopy = apiBusiness?.address || apiBusiness?.name || "";
     trackInteraction("grab_click");
@@ -435,13 +462,22 @@ export default function PlaceDetailPage() {
             <ArrowLeft className="w-6 h-6 text-white" />
           </button>
 
-          <button
-            onClick={toggleFavorite}
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center z-10"
-            data-testid="button-favorite"
-          >
-            <Heart className={`w-6 h-6 ${isFavorite ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`} />
-          </button>
+          <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
+            <button
+              onClick={shareBusinessPage}
+              className="w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center"
+              data-testid="button-share"
+            >
+              <Share2 className="w-5 h-5 text-white" />
+            </button>
+            <button
+              onClick={toggleFavorite}
+              className="w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center"
+              data-testid="button-favorite"
+            >
+              <Heart className={`w-6 h-6 ${isFavorite ? "fill-[#FF6B6B] text-[#FF6B6B]" : "text-white"}`} />
+            </button>
+          </div>
         </div>
 
         <div className="relative -mt-6 mx-3 bg-white dark:bg-[#2A2C2E] rounded-3xl shadow-2xl pb-6 z-10">
@@ -652,10 +688,16 @@ export default function PlaceDetailPage() {
                   </h3>
                   <div className="space-y-1">
                     {!isTourAgency && !isTransportBooking && apiBusiness.address && (
-                      <div className="flex items-center gap-3 py-2">
+                      <button
+                        onClick={copyAddress}
+                        className="flex items-center gap-3 py-2 w-full text-left group"
+                        data-testid="button-copy-address"
+                        title="클릭하면 주소가 복사됩니다"
+                      >
                         <MapPin className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
-                        <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">{apiBusiness.address}</span>
-                      </div>
+                        <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed flex-1">{apiBusiness.address}</span>
+                        <Copy className="w-3.5 h-3.5 shrink-0 text-[#BBBBBB] opacity-0 group-hover:opacity-100 transition-opacity" />
+                      </button>
                     )}
                     {hoursStr && (
                       <div className="flex items-center gap-3 py-2">

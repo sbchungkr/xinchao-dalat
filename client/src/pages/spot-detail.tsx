@@ -85,9 +85,13 @@ export default function SpotDetail() {
         description: "Grab 앱에서 목적지에 붙여넣기 하세요",
       });
       
-      // Open Grab app after short delay
+      // Open Grab app after short delay — lat/lng 포함 딥링크로 목적지 자동 설정
       setTimeout(() => {
-        window.location.href = "grab://open";
+        if (spot.latitude && spot.longitude) {
+          window.location.href = `grab://open?screenType=BOOKING&dropoffLatLng=${spot.latitude},${spot.longitude}&dropoffAddress=${encodeURIComponent(locationText)}`;
+        } else {
+          window.location.href = `grab://open?screenType=BOOKING&dropoffAddress=${encodeURIComponent(locationText)}`;
+        }
       }, 500);
     } catch (err) {
       // Clipboard failed - show location in toast for manual copying, don't open Grab
