@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { ArrowLeft, Calendar, Clock, Users, Phone, User, CheckCircle, XCircle, Clock3, MessageSquare, UserCog, Store } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Phone, User, CheckCircle, XCircle, Clock3, MessageSquare, Store } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
@@ -49,7 +49,6 @@ export default function BusinessReservations() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const [viewMode, setViewMode] = useState<"business" | "partner">("business");
   const [selectedPartnerIdx, setSelectedPartnerIdx] = useState(0);
   const [bizTab, setBizTab] = useState<"pending" | "confirmed" | "all">("pending");
   const [ptTab, setPtTab] = useState<"pending" | "confirmed" | "all">("pending");
@@ -65,11 +64,6 @@ export default function BusinessReservations() {
     queryKey: ["/api/reservations/business"],
   });
 
-  /* ── 내 업소 목록 (파트너 전용 여부 판단) ── */
-  const { data: myBusinesses = [], isLoading: bizListLoading } = useQuery<any[]>({
-    queryKey: ["/api/my-businesses"],
-  });
-
   /* ── 파트너 관리 목록 ── */
   const { data: partnerManagerEntries = [] } = useQuery<PartnerManagerEntry[]>({
     queryKey: ["/api/partner-managers/me"],
@@ -83,8 +77,7 @@ export default function BusinessReservations() {
     enabled: !!activePartnerId,
   });
 
-  /* ── 파트너 전용 여부 ── */
-  const isPartnerOnly = !bizListLoading && myBusinesses.length === 0 && partnerManagerEntries.length > 0;
+  /* ── 파트너 관리 여부 ── */
   const hasPartner = partnerManagerEntries.length > 0;
 
   /* ── 상태 변경 ── */
@@ -292,38 +285,8 @@ export default function BusinessReservations() {
       </div>
 
       <div className="p-4">
-        {/* 파트너 전용 계정: 모드 토글 없이 바로 파트너 예약 표시 */}
-        {isPartnerOnly && renderPartnerContent()}
-
-        {/* 업소도 있고 파트너도 있는 계정: 모드 토글 표시 */}
-        {!isPartnerOnly && hasPartner && (
-          <>
-            <div className="flex gap-2 mb-4">
-              <Button
-                variant={viewMode === "business" ? "default" : "outline"}
-                className="flex-1"
-                onClick={() => setViewMode("business")}
-                style={viewMode === "business" ? { backgroundColor: primaryColor } : {}}
-                data-testid="tab-view-business"
-              >
-                <Users className="w-4 h-4 mr-1.5" />내 업소 예약
-              </Button>
-              <Button
-                variant={viewMode === "partner" ? "default" : "outline"}
-                className="flex-1"
-                onClick={() => setViewMode("partner")}
-                style={viewMode === "partner" ? { backgroundColor: primaryColor } : {}}
-                data-testid="tab-view-partner"
-              >
-                <UserCog className="w-4 h-4 mr-1.5" />파트너업체 예약
-              </Button>
-            </div>
-            {viewMode === "partner" ? renderPartnerContent() : renderBizContent()}
-          </>
-        )}
-
-        {/* 일반 업소 오너 (파트너 아님): 기존 UI */}
-        {!isPartnerOnly && !hasPartner && renderBizContent()}
+        {/* 파트너 관리자: 파트너 예약 바로 표시 / 일반 업소 오너: 업소 예약 표시 */}
+        {hasPartner ? renderPartnerContent() : renderBizContent()}
       </div>
 
       {/* 액션 다이얼로그 */}
