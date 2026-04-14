@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { ArrowLeft, Crown, Loader2, Mail, Lock, Eye, EyeOff, User, CheckCircle2, XCircle } from "lucide-react";
+import { ArrowLeft, Crown, Loader2, Mail, Lock, Eye, EyeOff, User, CheckCircle2, XCircle, Check } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { RiKakaoTalkFill } from "react-icons/ri";
 import { useAuth } from "@/hooks/use-auth";
@@ -559,15 +559,22 @@ export default function Login() {
                       <Crown className="w-5 h-5" style={{ color: primaryColor }} />
                     </div>
                     <h4 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">
-                      회원 혜택
+                      씬짜오다낭 회원 혜택
                     </h4>
                   </div>
-                  <div className="text-sm text-[#666666] dark:text-[#BBBBBB] space-y-1 pl-0">
-                    <p>나만의 여행 리스트 저장</p>
-                    <p>프리미엄 정보 제공</p>
-                    <p>일정표 및 각종 소통카드 제공</p>
-                    <p>로컬사람들만 아는 시크릿 명소정보 제공</p>
-                    <p>커뮤니티 참여</p>
+                  <div className="text-sm text-[#666666] dark:text-[#BBBBBB] space-y-1.5 pl-0">
+                    {[
+                      "나만의 여행 리스트 저장",
+                      "프리미엄 정보 제공",
+                      "일정표 및 각종 소통카드 제공",
+                      "로컬사람들만 아는 시크릿 명소정보 제공",
+                      "커뮤니티 참여",
+                    ].map((text) => (
+                      <div key={text} className="flex items-center gap-2">
+                        <Check className="w-3.5 h-3.5 text-green-500 shrink-0" />
+                        <span>{text}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
