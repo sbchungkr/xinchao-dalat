@@ -2364,12 +2364,13 @@ export default function Places() {
       // 업소 shortId 기반 URL 동기화: /places/{shortId} 또는 /places/business-{id}
       // pushState로 URL을 업데이트하되 wouter 라우터는 트리거하지 않음 (뒤로가기 시 popstate로 캐치)
       const urlId = (selectedPlace as any).shortId ?? `business-${selectedPlace.id}`;
+      const partnerQuery = (partnerFilterActive && selectedPartner) ? `?partner=${selectedPartner}` : '';
       window.history.pushState({ 
         placeDetailOpen: true, 
         placeId: selectedPlace.id,
         fromMyList: cameFromMyList,
         fromSearchModal: cameFromSearchModal
-      }, '', `/places/${urlId}`);
+      }, '', `/places/${urlId}${partnerQuery}`);
     } else if (window.location.pathname !== '/places') {
       // selectedPlace가 null로 바뀌면 /places로 URL 복구
       window.history.replaceState({}, '', '/places');
@@ -2947,7 +2948,8 @@ export default function Places() {
                       onClick={() => {
                         const shortId = business.shortId;
                         if (shortId) {
-                          setLocation(`/places/${shortId}`);
+                          const pSuffix = (partnerFilterActive && selectedPartner) ? `?partner=${selectedPartner}` : '';
+                          setLocation(`/places/${shortId}${pSuffix}`);
                         } else {
                           setSelectedPlace({ ...business, category: business.categoryId || business.category || '' } as Place);
                         }
@@ -3024,7 +3026,8 @@ export default function Places() {
                             onClick={() => {
                               const shortId = business.shortId;
                               if (shortId) {
-                                setLocation(`/places/${shortId}`);
+                                const pSuffix = (partnerFilterActive && selectedPartner) ? `?partner=${selectedPartner}` : '';
+                                setLocation(`/places/${shortId}${pSuffix}`);
                               } else {
                                 setSelectedPlace({ ...business, category: business.categoryId || business.category || '' } as Place);
                               }
@@ -3136,8 +3139,10 @@ export default function Places() {
                         data-testid={`place-card-${place.id}`}
                         onClick={() => {
                           const shortId = (place as any).shortId;
-                          if (shortId) setLocation(`/places/${shortId}`);
-                          else setSelectedPlace(place);
+                          if (shortId) {
+                            const pSuffix = (partnerFilterActive && selectedPartner) ? `?partner=${selectedPartner}` : '';
+                            setLocation(`/places/${shortId}${pSuffix}`);
+                          } else setSelectedPlace(place);
                         }}
                       >
                         <div className="aspect-[16/9] relative">
@@ -3309,7 +3314,8 @@ export default function Places() {
                       } else {
                         const shortId = (place as any).shortId;
                         if (shortId) {
-                          setLocation(`/places/${shortId}`);
+                          const pSuffix = (partnerFilterActive && selectedPartner) ? `?partner=${selectedPartner}` : '';
+                          setLocation(`/places/${shortId}${pSuffix}`);
                         } else {
                           setSelectedPlace(place);
                         }
