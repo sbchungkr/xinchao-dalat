@@ -41,12 +41,12 @@ export default function PremiumRequired() {
         </div>
 
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 mb-6 shadow-sm">
-          <h3 className="font-bold text-base text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+          <h3 className="font-bold text-base text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center justify-center gap-2">
             <Crown className="w-4 h-4" style={{ color: primaryColor }} />
             씬짜오 다낭 회원 혜택
           </h3>
           
-          <div className="space-y-1.5 flex flex-col items-center">
+          <div className="flex flex-col items-start gap-1.5 w-fit mx-auto">
             {premiumBenefits.map((benefit, index) => (
               <div key={index} className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-green-500 shrink-0" />
