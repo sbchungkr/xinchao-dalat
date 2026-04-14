@@ -128,6 +128,7 @@ const CATEGORY_ID_KO: Record<string, string> = {
   "vn-massage-local": "로컬스파",
   "vn-massage-men": "남성전문 마사지샵",
   "vn-massage-skin": "피부마사지",
+  "vn-massage-waxing": "왁싱/제모",
   "vn-bar-beach": "비치바",
   "vn-bar-jujum": "주점",
   "vn-bar-live": "Live Music Bar",
