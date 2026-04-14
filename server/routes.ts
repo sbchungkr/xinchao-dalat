@@ -5928,15 +5928,46 @@ ${relationContext}
         status: "pending",
       }).returning();
 
-      // Create notification for business owner
-      await db.insert(notifications).values({
-        userId: businessOwnerId,
-        type: "reservation_new",
-        title: "새 예약 요청",
-        message: `${customerName}님이 ${reservationDate} ${reservationTime}에 ${partySize || 1}명 예약을 요청했습니다.`,
-        relatedId: reservation.id,
-        relatedType: "reservation",
-      });
+      // 알림 수신자 결정: 파트너 예약인 경우 파트너 관리자에게, 그렇지 않으면 업소 사업자에게
+      const notifMessage = `${customerName}님이 ${reservationDate} ${reservationTime}에 ${partySize || 1}명 예약을 요청했습니다.`;
+      if (partnerId) {
+        // 파트너 관리자들에게 알림 전송
+        const managers = await db.select()
+          .from(partnerManagers)
+          .where(eq(partnerManagers.partnerId, partnerId));
+        if (managers.length > 0) {
+          for (const manager of managers) {
+            await db.insert(notifications).values({
+              userId: manager.userId,
+              type: "reservation_new",
+              title: "새 파트너 예약 요청",
+              message: notifMessage,
+              relatedId: reservation.id,
+              relatedType: "reservation",
+            });
+          }
+        } else {
+          // 파트너 관리자가 없으면 업소 사업자에게 fallback
+          await db.insert(notifications).values({
+            userId: businessOwnerId,
+            type: "reservation_new",
+            title: "새 예약 요청",
+            message: notifMessage,
+            relatedId: reservation.id,
+            relatedType: "reservation",
+          });
+        }
+      } else {
+        // 일반 예약: 업소 사업자에게 알림
+        await db.insert(notifications).values({
+          userId: businessOwnerId,
+          type: "reservation_new",
+          title: "새 예약 요청",
+          message: notifMessage,
+          relatedId: reservation.id,
+          relatedType: "reservation",
+        });
+      }
 
       res.status(201).json(reservation);
     } catch (error) {
@@ -6022,8 +6053,23 @@ ${relationContext}
         return res.status(404).json({ error: "Reservation not found" });
       }
 
-      // Check if user is business owner or the customer
-      if (existingReservation.businessOwnerId !== user.id && existingReservation.userId !== user.id) {
+      const isAdmin = user.role === "admin" || user.role === "subadmin";
+      const isBusinessOwner = existingReservation.businessOwnerId === user.id;
+      const isCustomer = existingReservation.userId === user.id;
+
+      // 파트너 관리자 여부 확인 (파트너 예약인 경우)
+      let isPartnerManager = false;
+      if (!isBusinessOwner && !isCustomer && !isAdmin && existingReservation.partnerId) {
+        const [pmEntry] = await db.select()
+          .from(partnerManagers)
+          .where(and(
+            eq(partnerManagers.userId, user.id),
+            eq(partnerManagers.partnerId, existingReservation.partnerId)
+          ));
+        isPartnerManager = !!pmEntry;
+      }
+
+      if (!isBusinessOwner && !isCustomer && !isAdmin && !isPartnerManager) {
         return res.status(403).json({ error: "Not authorized" });
       }
 
@@ -6032,8 +6078,8 @@ ${relationContext}
         .where(eq(reservations.id, id))
         .returning();
 
-      // Create notification for customer (if business owner changed status)
-      if (existingReservation.businessOwnerId === user.id) {
+      // 고객에게 알림: 업소 사업자, 파트너 관리자, 어드민이 상태 변경한 경우
+      if (isBusinessOwner || isPartnerManager || isAdmin) {
         let message = "";
         let title = "";
         if (status === "confirmed") {
@@ -6059,16 +6105,35 @@ ${relationContext}
         }
       }
 
-      // Create notification for business owner (if customer changed status)
-      if (existingReservation.userId === user.id && status === "cancelled") {
-        await db.insert(notifications).values({
-          userId: existingReservation.businessOwnerId,
-          type: "reservation_customer_action",
-          title: "고객 예약 취소",
-          message: `${existingReservation.customerName}님이 ${existingReservation.reservationDate} ${existingReservation.reservationTime} 예약을 취소했습니다.`,
-          relatedId: id,
-          relatedType: "reservation",
-        });
+      // 고객이 취소한 경우: 업소 사업자 또는 파트너 관리자에게 알림
+      if (isCustomer && status === "cancelled") {
+        const cancelMsg = `${existingReservation.customerName}님이 ${existingReservation.reservationDate} ${existingReservation.reservationTime} 예약을 취소했습니다.`;
+        if (existingReservation.partnerId) {
+          // 파트너 예약이면 파트너 관리자에게
+          const pManagers = await db.select()
+            .from(partnerManagers)
+            .where(eq(partnerManagers.partnerId, existingReservation.partnerId));
+          for (const pm of pManagers) {
+            await db.insert(notifications).values({
+              userId: pm.userId,
+              type: "reservation_customer_action",
+              title: "고객 예약 취소",
+              message: cancelMsg,
+              relatedId: id,
+              relatedType: "reservation",
+            });
+          }
+        } else {
+          // 일반 예약이면 업소 사업자에게
+          await db.insert(notifications).values({
+            userId: existingReservation.businessOwnerId,
+            type: "reservation_customer_action",
+            title: "고객 예약 취소",
+            message: cancelMsg,
+            relatedId: id,
+            relatedType: "reservation",
+          });
+        }
       }
 
       res.json(updatedReservation);
@@ -6325,6 +6390,51 @@ ${relationContext}
     } catch (error) {
       console.error("Failed to get partner reservations:", error);
       res.status(500).json({ error: "Failed to get partner reservations" });
+    }
+  });
+
+  // Partner manager sends memo/note to customer for a specific reservation
+  app.post("/api/reservations/:id/partner-memo", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) return res.status(401).json({ error: "Authentication required" });
+
+      const { id } = req.params;
+      const { message } = req.body;
+      if (!message || !message.trim()) {
+        return res.status(400).json({ error: "Message is required" });
+      }
+
+      const [existingReservation] = await db.select().from(reservations).where(eq(reservations.id, id));
+      if (!existingReservation) return res.status(404).json({ error: "Reservation not found" });
+
+      const isAdmin = user.role === "admin" || user.role === "subadmin";
+      const isBusinessOwner = existingReservation.businessOwnerId === user.id;
+      let isPartnerManager = false;
+      if (!isAdmin && !isBusinessOwner && existingReservation.partnerId) {
+        const [pmEntry] = await db.select()
+          .from(partnerManagers)
+          .where(and(eq(partnerManagers.userId, user.id), eq(partnerManagers.partnerId, existingReservation.partnerId)));
+        isPartnerManager = !!pmEntry;
+      }
+
+      if (!isAdmin && !isBusinessOwner && !isPartnerManager) {
+        return res.status(403).json({ error: "Not authorized" });
+      }
+
+      await db.insert(notifications).values({
+        userId: existingReservation.userId,
+        type: "system",
+        title: `${existingReservation.businessName || "업소"} 예약 안내`,
+        message: message.trim(),
+        relatedId: id,
+        relatedType: "reservation",
+      });
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to send partner memo:", error);
+      res.status(500).json({ error: "Failed to send memo" });
     }
   });
 

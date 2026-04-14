@@ -326,7 +326,9 @@ export default function PlaceDetailPage() {
     }
   };
 
-  const fromParam = new URLSearchParams(window.location.search).get("from");
+  const searchParams = new URLSearchParams(window.location.search);
+  const fromParam = searchParams.get("from");
+  const partnerParam = searchParams.get("partner") || undefined;
   const goBack = () => {
     if (fromParam === "currency") {
       setLocation("/currency");
@@ -937,6 +939,7 @@ export default function PlaceDetailPage() {
           businessOwnerId={apiBusiness.userId || ""}
           businessName={apiBusiness.name}
           affiliateBusinesses={affiliateBusinesses.length > 0 ? affiliateBusinesses : undefined}
+          partnerId={partnerParam}
         />
       )}
 

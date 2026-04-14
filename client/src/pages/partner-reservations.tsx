@@ -1,9 +1,10 @@
-import { useState } from "react";
-import { ArrowLeft, Calendar, Clock, Users, Phone, User, CheckCircle, XCircle, Clock3, MessageSquare, Store, Package } from "lucide-react";
+import { useState, useMemo } from "react";
+import { ArrowLeft, Calendar, Clock, Users, Phone, User, CheckCircle, XCircle, Clock3, MessageSquare, Store, Send } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
 import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -21,7 +22,7 @@ interface Reservation {
   userId: string;
   businessId: string;
   businessOwnerId: string;
-  businessName?: string;
+  businessName: string;
   customerName: string;
   customerPhone: string;
   reservationDate: string;
@@ -57,11 +58,18 @@ export default function PartnerReservations() {
   const partnerId = params?.partnerId;
 
   const [selectedTab, setSelectedTab] = useState<"pending" | "confirmed" | "all">("pending");
+  const [selectedBusiness, setSelectedBusiness] = useState<string>("all");
   const [actionDialog, setActionDialog] = useState<{
     isOpen: boolean;
     reservation: Reservation | null;
     action: "confirm" | "cancel" | "complete" | null;
   }>({ isOpen: false, reservation: null, action: null });
+
+  const [memoDialog, setMemoDialog] = useState<{
+    isOpen: boolean;
+    reservation: Reservation | null;
+  }>({ isOpen: false, reservation: null });
+  const [memoText, setMemoText] = useState("");
 
   const partner = partnerAffiliatesData.partners.find((p: any) => p.id === partnerId);
 
@@ -94,6 +102,20 @@ export default function PartnerReservations() {
     },
   });
 
+  const sendMemo = useMutation({
+    mutationFn: async ({ reservationId, message }: { reservationId: string; message: string }) => {
+      return apiRequest("POST", `/api/reservations/${reservationId}/partner-memo`, { message });
+    },
+    onSuccess: () => {
+      toast({ title: "메모 전송 완료", description: "고객에게 알림이 발송되었습니다." });
+      setMemoDialog({ isOpen: false, reservation: null });
+      setMemoText("");
+    },
+    onError: () => {
+      toast({ title: "전송 실패", description: "메모 전송 중 오류가 발생했습니다.", variant: "destructive" });
+    },
+  });
+
   const handleAction = (reservation: Reservation, action: "confirm" | "cancel" | "complete") => {
     setActionDialog({ isOpen: true, reservation, action });
   };
@@ -104,16 +126,32 @@ export default function PartnerReservations() {
     updateReservationStatus.mutate({ reservationId: actionDialog.reservation.id, status: statusMap[actionDialog.action] });
   };
 
+  const handleSendMemo = () => {
+    if (!memoDialog.reservation || !memoText.trim()) return;
+    sendMemo.mutate({ reservationId: memoDialog.reservation.id, message: memoText.trim() });
+  };
+
   const today = new Date().toISOString().split("T")[0];
 
+  // 업소 목록 추출 (중복 제거)
+  const businessList = useMemo(() => {
+    const names = new Map<string, string>(); // businessId → businessName
+    reservations.forEach((r) => {
+      if (r.businessId && r.businessName) names.set(r.businessId, r.businessName);
+    });
+    return Array.from(names.entries());
+  }, [reservations]);
+
   const filteredReservations = reservations.filter((r) => {
+    const matchBiz = selectedBusiness === "all" || r.businessId === selectedBusiness;
+    if (!matchBiz) return false;
     if (selectedTab === "pending") return r.status === "pending";
     if (selectedTab === "confirmed") return r.status === "confirmed" && r.reservationDate >= today;
     return true;
   });
 
-  const pendingCount = reservations.filter((r) => r.status === "pending").length;
-  const confirmedCount = reservations.filter((r) => r.status === "confirmed" && r.reservationDate >= today).length;
+  const pendingCount = reservations.filter((r) => r.status === "pending" && (selectedBusiness === "all" || r.businessId === selectedBusiness)).length;
+  const confirmedCount = reservations.filter((r) => r.status === "confirmed" && r.reservationDate >= today && (selectedBusiness === "all" || r.businessId === selectedBusiness)).length;
 
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr);
@@ -170,6 +208,44 @@ export default function PartnerReservations() {
           </div>
         )}
 
+        {/* 업소 필터 */}
+        {businessList.length > 1 && (
+          <div className="mb-4">
+            <p className="text-xs font-medium text-muted-foreground mb-2">업소 선택</p>
+            <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+              <button
+                onClick={() => setSelectedBusiness("all")}
+                className={`flex-shrink-0 px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
+                  selectedBusiness === "all"
+                    ? "text-white border-transparent"
+                    : "bg-white dark:bg-[#1A1A1A] border-[#E2E8F0] dark:border-[#334155] text-[#1E293B] dark:text-[#CBD5E1]"
+                }`}
+                style={selectedBusiness === "all" ? { backgroundColor: primaryColor } : {}}
+                data-testid="filter-all-businesses"
+              >
+                전체
+              </button>
+              {businessList.map(([bizId, bizName]) => (
+                <button
+                  key={bizId}
+                  onClick={() => setSelectedBusiness(bizId)}
+                  className={`flex-shrink-0 px-3 py-1.5 rounded-full text-sm font-medium border transition-colors whitespace-nowrap ${
+                    selectedBusiness === bizId
+                      ? "text-white border-transparent"
+                      : "bg-white dark:bg-[#1A1A1A] border-[#E2E8F0] dark:border-[#334155] text-[#1E293B] dark:text-[#CBD5E1]"
+                  }`}
+                  style={selectedBusiness === bizId ? { backgroundColor: primaryColor } : {}}
+                  data-testid={`filter-business-${bizId}`}
+                >
+                  <Store className="w-3 h-3 inline mr-1" />
+                  {bizName}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* 상태 탭 */}
         <div className="flex gap-2 mb-4">
           <Button
             variant={selectedTab === "pending" ? "default" : "outline"}
@@ -286,6 +362,15 @@ export default function PartnerReservations() {
                         거절
                       </Button>
                       <Button
+                        variant="outline"
+                        size="sm"
+                        className="px-3 border-0 bg-gray-100 dark:bg-gray-800"
+                        onClick={() => { setMemoDialog({ isOpen: true, reservation }); setMemoText(""); }}
+                        data-testid={`button-memo-${reservation.id}`}
+                      >
+                        <Send className="w-4 h-4" />
+                      </Button>
+                      <Button
                         className="flex-1 border-0"
                         style={{ backgroundColor: primaryColor }}
                         onClick={() => handleAction(reservation, "confirm")}
@@ -308,6 +393,15 @@ export default function PartnerReservations() {
                         취소
                       </Button>
                       <Button
+                        variant="outline"
+                        size="sm"
+                        className="px-3 border-0 bg-gray-100 dark:bg-gray-800"
+                        onClick={() => { setMemoDialog({ isOpen: true, reservation }); setMemoText(""); }}
+                        data-testid={`button-memo-confirmed-${reservation.id}`}
+                      >
+                        <Send className="w-4 h-4" />
+                      </Button>
+                      <Button
                         className="flex-1 border-0"
                         style={{ backgroundColor: primaryColor }}
                         onClick={() => handleAction(reservation, "complete")}
@@ -318,9 +412,24 @@ export default function PartnerReservations() {
                     </div>
                   )}
 
+                  {reservation.status === "cancelled" || reservation.status === "completed" ? (
+                    <div className="flex gap-2 mt-4 pt-4 border-t border-border">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="w-full border-0 bg-gray-100 dark:bg-gray-800 text-sm"
+                        onClick={() => { setMemoDialog({ isOpen: true, reservation }); setMemoText(""); }}
+                        data-testid={`button-memo-done-${reservation.id}`}
+                      >
+                        <Send className="w-4 h-4 mr-1" />
+                        고객에게 메모 전송
+                      </Button>
+                    </div>
+                  ) : null}
+
                   {reservation.customerAction && (
-                    <div className="mt-4 pt-4 border-t border-border">
-                      <p className="text-sm text-muted-foreground">
+                    <div className="mt-3 pt-3 border-t border-border">
+                      <p className="text-xs text-muted-foreground">
                         고객 액션: {reservation.customerAction === "confirm" ? "예약 실행 확인됨" : "고객이 취소함"}
                       </p>
                     </div>
@@ -332,6 +441,7 @@ export default function PartnerReservations() {
         )}
       </div>
 
+      {/* 상태 변경 다이얼로그 */}
       <Dialog
         open={actionDialog.isOpen}
         onOpenChange={(open) => !open && setActionDialog({ isOpen: false, reservation: null, action: null })}
@@ -380,6 +490,58 @@ export default function PartnerReservations() {
                 disabled={updateReservationStatus.isPending}
               >
                 {updateReservationStatus.isPending ? "처리중..." : "확인"}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* 메모 전송 다이얼로그 */}
+      <Dialog
+        open={memoDialog.isOpen}
+        onOpenChange={(open) => !open && setMemoDialog({ isOpen: false, reservation: null })}
+      >
+        <DialogContent className="p-0 overflow-hidden rounded-2xl max-w-[90%] sm:max-w-md">
+          <DialogHeader className="p-4 pb-2">
+            <DialogTitle className="flex items-center gap-2">
+              <Send className="w-5 h-5" style={{ color: primaryColor }} />
+              고객에게 메모 전송
+            </DialogTitle>
+          </DialogHeader>
+          <div className="px-4 pb-4">
+            {memoDialog.reservation && (
+              <div className="mb-3 p-2 bg-muted/50 rounded-lg text-sm">
+                <strong>{memoDialog.reservation.customerName}</strong>님 ({memoDialog.reservation.businessName})
+              </div>
+            )}
+            <Textarea
+              value={memoText}
+              onChange={(e) => setMemoText(e.target.value)}
+              placeholder="고객에게 전달할 내용을 입력하세요&#10;(예: 방문 전 연락 부탁드립니다, 주차 안내 등)"
+              className="min-h-[100px] mb-3"
+              data-testid="input-memo"
+            />
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                className="flex-1 border-0 bg-gray-100 dark:bg-gray-800"
+                onClick={() => setMemoDialog({ isOpen: false, reservation: null })}
+              >
+                취소
+              </Button>
+              <Button
+                className="flex-1 border-0"
+                style={{ backgroundColor: primaryColor }}
+                onClick={handleSendMemo}
+                disabled={!memoText.trim() || sendMemo.isPending}
+                data-testid="button-send-memo"
+              >
+                {sendMemo.isPending ? "전송중..." : (
+                  <>
+                    <Send className="w-4 h-4 mr-1" />
+                    전송
+                  </>
+                )}
               </Button>
             </div>
           </div>
