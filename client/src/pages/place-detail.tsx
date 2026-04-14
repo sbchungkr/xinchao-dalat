@@ -827,7 +827,7 @@ export default function PlaceDetailPage() {
                     className="flex-1 py-3.5 rounded-2xl flex flex-row items-center justify-center gap-1.5 text-white min-w-0"
                     style={{ backgroundColor: "#1a237e" }}
                     data-testid="button-affiliate-reservation"
-                    onClick={() => setIsReservationModalOpen(true)}
+                    onClick={() => { if (!user) { setLocation("/login"); return; } setIsReservationModalOpen(true); }}
                   >
                     <CalendarPlus className="w-4 h-4 shrink-0" />
                     <span className="text-[11px] font-medium whitespace-nowrap">제휴업체예약</span>
@@ -849,7 +849,7 @@ export default function PlaceDetailPage() {
                   className="flex-1 py-3.5 rounded-2xl flex flex-row items-center justify-center gap-1.5 text-white min-w-0"
                   style={{ backgroundColor: "#1a237e" }}
                   data-testid="button-partner-reservation"
-                  onClick={() => setIsReservationModalOpen(true)}
+                  onClick={() => { if (!user) { setLocation("/login"); return; } setIsReservationModalOpen(true); }}
                 >
                   <CalendarPlus className="w-4 h-4 shrink-0" />
                   <span className="text-[11px] font-medium whitespace-nowrap">예약문의</span>

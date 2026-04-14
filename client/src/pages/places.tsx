@@ -1296,11 +1296,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                     <button
                       onClick={() => {
                         if (!user) {
-                          toast({
-                            title: "로그인 필요",
-                            description: "예약을 하시려면 먼저 로그인해 주세요.",
-                            variant: "destructive",
-                          });
+                          setLocation("/login");
                           return;
                         }
                         trackPlaceInteraction("reservation_click");
@@ -1375,11 +1371,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
                       <button
                         onClick={() => {
                           if (!user) {
-                            toast({
-                              title: "로그인 필요",
-                              description: "예약을 하시려면 먼저 로그인해 주세요.",
-                              variant: "destructive",
-                            });
+                            setLocation("/login");
                             return;
                           }
                           trackPlaceInteraction("reservation_click");
