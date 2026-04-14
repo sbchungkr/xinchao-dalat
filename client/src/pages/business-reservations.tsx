@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { ArrowLeft, Calendar, Clock, Phone, User, CheckCircle, XCircle, Clock3, MessageSquare, Store } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Phone, User, CheckCircle, XCircle, Clock3, MessageSquare, Store, Send } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
@@ -51,7 +51,7 @@ export default function BusinessReservations() {
 
   const [selectedPartnerIdx, setSelectedPartnerIdx] = useState(0);
   const [bizTab, setBizTab] = useState<"pending" | "confirmed" | "all">("pending");
-  const [ptTab, setPtTab] = useState<"pending" | "confirmed" | "all">("pending");
+  const [ptTab, setPtTab] = useState<"pending" | "confirmed" | "all">("all");
   const [actionDialog, setActionDialog] = useState<{
     isOpen: boolean;
     reservation: Reservation | null;
@@ -183,18 +183,38 @@ export default function BusinessReservations() {
 
         {reservation.status === "pending" && (
           <div className="flex gap-2 mt-4 pt-4 border-t border-border">
-            <Button variant="outline" className="flex-1 border-0 bg-gray-100 dark:bg-gray-800" onClick={() => handleAction(reservation, "cancel", source)} data-testid={`button-cancel-${reservation.id}`}>
-              <XCircle className="w-4 h-4 mr-1" />거절
+            <Button variant="outline" className="flex-1 border-0 bg-gray-100 dark:bg-gray-800 text-xs" onClick={() => handleAction(reservation, "cancel", source)} data-testid={`button-cancel-${reservation.id}`}>
+              <XCircle className="w-3.5 h-3.5 mr-1" />취소
             </Button>
-            <Button className="flex-1 border-0" style={{ backgroundColor: primaryColor }} onClick={() => handleAction(reservation, "confirm", source)} data-testid={`button-confirm-${reservation.id}`}>
-              <CheckCircle className="w-4 h-4 mr-1" />확정
+            <Button
+              variant="outline"
+              className="flex-1 border-0 bg-gray-100 dark:bg-gray-800 text-xs"
+              onClick={() => window.open(`sms:${reservation.customerPhone}`, "_self")}
+              data-testid={`button-message-${reservation.id}`}
+            >
+              <Send className="w-3.5 h-3.5 mr-1" />메시지
+            </Button>
+            <Button className="flex-1 border-0 text-xs" style={{ backgroundColor: primaryColor }} onClick={() => handleAction(reservation, "confirm", source)} data-testid={`button-confirm-${reservation.id}`}>
+              <CheckCircle className="w-3.5 h-3.5 mr-1" />확정
             </Button>
           </div>
         )}
         {reservation.status === "confirmed" && (
           <div className="flex gap-2 mt-4 pt-4 border-t border-border">
-            <Button variant="outline" className="flex-1 border-0 bg-gray-100 dark:bg-gray-800" onClick={() => handleAction(reservation, "cancel", source)} data-testid={`button-cancel-${reservation.id}`}>취소</Button>
-            <Button className="flex-1 border-0" style={{ backgroundColor: primaryColor }} onClick={() => handleAction(reservation, "complete", source)} data-testid={`button-complete-${reservation.id}`}>완료 처리</Button>
+            <Button variant="outline" className="flex-1 border-0 bg-gray-100 dark:bg-gray-800 text-xs" onClick={() => handleAction(reservation, "cancel", source)} data-testid={`button-cancel-${reservation.id}`}>
+              <XCircle className="w-3.5 h-3.5 mr-1" />취소
+            </Button>
+            <Button
+              variant="outline"
+              className="flex-1 border-0 bg-gray-100 dark:bg-gray-800 text-xs"
+              onClick={() => window.open(`sms:${reservation.customerPhone}`, "_self")}
+              data-testid={`button-message-confirmed-${reservation.id}`}
+            >
+              <Send className="w-3.5 h-3.5 mr-1" />메시지
+            </Button>
+            <Button className="flex-1 border-0 text-xs" style={{ backgroundColor: primaryColor }} onClick={() => handleAction(reservation, "complete", source)} data-testid={`button-complete-${reservation.id}`}>
+              <CheckCircle className="w-3.5 h-3.5 mr-1" />완료
+            </Button>
           </div>
         )}
         {reservation.customerAction && (
@@ -233,15 +253,15 @@ export default function BusinessReservations() {
 
       {/* 파트너 헤더 */}
       {activePartner && (
-        <div className="flex items-center gap-2 mb-3 px-1">
-          <img src={(activePartner as any).image} alt={(activePartner as any).name} className="w-7 h-7 rounded-full object-cover" />
-          <span className="font-semibold text-sm text-[#0F172A] dark:text-white">{(activePartner as any).name} 파트너 예약</span>
+        <div className="flex items-center gap-3 mb-4 px-1">
+          <img src={(activePartner as any).image} alt={(activePartner as any).name} className="w-10 h-10 rounded-full object-cover" />
+          <span className="font-bold text-xl text-[#0F172A] dark:text-white">{(activePartner as any).name} 파트너 예약</span>
         </div>
       )}
 
       {/* 상태 탭 */}
       <div className="flex gap-2 mb-4">
-        {(["pending", "confirmed", "all"] as const).map(tab => (
+        {(["all", "pending", "confirmed"] as const).map(tab => (
           <Button
             key={tab}
             variant={ptTab === tab ? "default" : "outline"}
