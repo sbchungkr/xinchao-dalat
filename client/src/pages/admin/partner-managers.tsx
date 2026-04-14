@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { Trash2, Plus, Users, Shield } from "lucide-react";
+import { Trash2, Plus, Users, Shield, Search, CheckCircle } from "lucide-react";
 import partnerAffiliatesData from "@/data/partner-affiliates.json";
 
 interface PartnerManagerEntry {
@@ -26,14 +26,45 @@ interface PartnerManagerEntry {
   email?: string;
 }
 
+interface FoundUser {
+  id: string;
+  email: string;
+  displayName?: string;
+  role: string;
+  tier: string;
+}
+
 export default function AdminPartnerManagers() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [newUserId, setNewUserId] = useState("");
+  const [emailSearch, setEmailSearch] = useState("");
+  const [foundUser, setFoundUser] = useState<FoundUser | null>(null);
+  const [searchError, setSearchError] = useState("");
   const [newPartnerId, setNewPartnerId] = useState("");
 
   const { data: managers = [], isLoading } = useQuery<PartnerManagerEntry[]>({
     queryKey: ["/api/partner-managers"],
+  });
+
+  const searchMutation = useMutation({
+    mutationFn: async (email: string) => {
+      const res = await fetch(`/api/admin/users/by-email?email=${encodeURIComponent(email)}`, {
+        credentials: "include",
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || "조회 실패");
+      }
+      return res.json();
+    },
+    onSuccess: (data) => {
+      setFoundUser(data.user);
+      setSearchError("");
+    },
+    onError: (err: any) => {
+      setFoundUser(null);
+      setSearchError(err.message || "해당 이메일의 유저를 찾을 수 없습니다");
+    },
   });
 
   const addMutation = useMutation({
@@ -43,7 +74,8 @@ export default function AdminPartnerManagers() {
     onSuccess: () => {
       toast({ title: "파트너 관리자 추가됨", duration: 2000 });
       queryClient.invalidateQueries({ queryKey: ["/api/partner-managers"] });
-      setNewUserId("");
+      setFoundUser(null);
+      setEmailSearch("");
       setNewPartnerId("");
     },
     onError: (err: any) => {
@@ -64,17 +96,28 @@ export default function AdminPartnerManagers() {
     },
   });
 
-  const handleAdd = () => {
-    if (!newUserId.trim() || !newPartnerId) {
-      toast({ title: "User ID와 파트너를 모두 입력해주세요.", variant: "destructive" });
+  const handleSearch = () => {
+    if (!emailSearch.trim()) {
+      toast({ title: "이메일을 입력해주세요.", variant: "destructive" });
       return;
     }
-    addMutation.mutate({ userId: newUserId.trim(), partnerId: newPartnerId });
+    searchMutation.mutate(emailSearch.trim());
+  };
+
+  const handleAdd = () => {
+    if (!foundUser || !newPartnerId) {
+      toast({ title: "유저 검색 후 파트너를 선택해주세요.", variant: "destructive" });
+      return;
+    }
+    addMutation.mutate({ userId: foundUser.id, partnerId: newPartnerId });
   };
 
   const getPartnerInfo = (partnerId: string) => {
     return partnerAffiliatesData.partners.find((p: any) => p.id === partnerId);
   };
+
+  const alreadyRegistered = (userId: string, partnerId: string) =>
+    managers.some((m) => m.userId === userId && m.partnerId === partnerId);
 
   return (
     <AdminLayout>
@@ -89,48 +132,80 @@ export default function AdminPartnerManagers() {
           </p>
         </div>
 
-        {/* 추가 폼 */}
         <Card className="p-4 mb-6">
           <h2 className="text-base font-semibold mb-3 flex items-center gap-2">
             <Plus className="w-4 h-4" />
             파트너 관리자 추가
           </h2>
-          <div className="flex gap-2 flex-col sm:flex-row">
+
+          <div className="flex gap-2 mb-3">
             <Input
-              placeholder="사용자 ID (user_id)"
-              value={newUserId}
-              onChange={(e) => setNewUserId(e.target.value)}
+              placeholder="이메일로 유저 검색 (예: orasis@naver.com)"
+              value={emailSearch}
+              onChange={(e) => { setEmailSearch(e.target.value); setFoundUser(null); setSearchError(""); }}
+              onKeyDown={(e) => e.key === "Enter" && handleSearch()}
               className="flex-1"
-              data-testid="input-new-manager-user-id"
+              data-testid="input-email-search"
             />
-            <Select value={newPartnerId} onValueChange={setNewPartnerId}>
-              <SelectTrigger className="w-full sm:w-52" data-testid="select-new-manager-partner">
-                <SelectValue placeholder="파트너 선택" />
-              </SelectTrigger>
-              <SelectContent>
-                {partnerAffiliatesData.partners.map((p: any) => (
-                  <SelectItem key={p.id} value={p.id}>
-                    {p.name} ({p.type})
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
             <Button
-              onClick={handleAdd}
-              disabled={addMutation.isPending}
-              className="shrink-0"
-              data-testid="button-add-manager"
+              onClick={handleSearch}
+              disabled={searchMutation.isPending}
+              variant="outline"
+              data-testid="button-search-user"
             >
-              <Plus className="w-4 h-4 mr-1" />
-              {addMutation.isPending ? "추가 중..." : "추가"}
+              <Search className="w-4 h-4 mr-1" />
+              {searchMutation.isPending ? "검색 중..." : "검색"}
             </Button>
           </div>
-          <p className="text-xs text-muted-foreground mt-2">
-            * 사용자 ID는 어드민 &gt; 사용자 관리에서 확인할 수 있습니다.
-          </p>
+
+          {searchError && (
+            <p className="text-sm text-red-500 mb-3">{searchError}</p>
+          )}
+
+          {foundUser && (
+            <div className="mb-3 p-3 bg-green-50 dark:bg-green-900/20 rounded-xl border border-green-200 dark:border-green-800">
+              <div className="flex items-center gap-2 mb-2">
+                <CheckCircle className="w-4 h-4 text-green-600" />
+                <span className="text-sm font-semibold text-green-700 dark:text-green-400">유저 확인됨</span>
+              </div>
+              <div className="text-sm text-[#1A1A1A] dark:text-white font-medium">
+                {foundUser.displayName || "(이름 없음)"}
+              </div>
+              <div className="text-xs text-muted-foreground">{foundUser.email}</div>
+              <div className="text-xs text-muted-foreground mt-0.5">
+                ID: {foundUser.id} &nbsp;|&nbsp; 역할: {foundUser.role} &nbsp;|&nbsp; 등급: {foundUser.tier}
+              </div>
+
+              <div className="flex gap-2 mt-3">
+                <Select value={newPartnerId} onValueChange={setNewPartnerId}>
+                  <SelectTrigger className="flex-1" data-testid="select-new-manager-partner">
+                    <SelectValue placeholder="파트너 선택" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {partnerAffiliatesData.partners.map((p: any) => (
+                      <SelectItem key={p.id} value={p.id}>
+                        {p.name} ({p.type})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Button
+                  onClick={handleAdd}
+                  disabled={addMutation.isPending || !newPartnerId || alreadyRegistered(foundUser.id, newPartnerId)}
+                  data-testid="button-add-manager"
+                >
+                  <Plus className="w-4 h-4 mr-1" />
+                  {alreadyRegistered(foundUser.id, newPartnerId)
+                    ? "이미 등록됨"
+                    : addMutation.isPending
+                    ? "추가 중..."
+                    : "등록"}
+                </Button>
+              </div>
+            </div>
+          )}
         </Card>
 
-        {/* 관리자 목록 */}
         <Card className="p-4">
           <h2 className="text-base font-semibold mb-3 flex items-center gap-2">
             <Users className="w-4 h-4" />
@@ -162,7 +237,7 @@ export default function AdminPartnerManagers() {
                     )}
                     <div className="flex-1 min-w-0">
                       <div className="font-medium truncate">
-                        {manager.displayName || manager.userId}
+                        {manager.displayName || "(이름 없음)"}
                       </div>
                       {manager.email && (
                         <div className="text-xs text-muted-foreground truncate">{manager.email}</div>
