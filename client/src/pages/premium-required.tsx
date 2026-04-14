@@ -46,7 +46,7 @@ export default function PremiumRequired() {
             씬짜오 다낭 회원 혜택
           </h3>
           
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 flex flex-col items-center">
             {premiumBenefits.map((benefit, index) => (
               <div key={index} className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-green-500 shrink-0" />
