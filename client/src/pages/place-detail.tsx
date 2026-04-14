@@ -844,6 +844,16 @@ export default function PlaceDetailPage() {
                     <span className="text-[11px] font-medium whitespace-nowrap">오픈채팅방</span>
                   </a>
                 </>
+              ) : partnerParam ? (
+                <button
+                  className="flex-1 py-3.5 rounded-2xl flex flex-row items-center justify-center gap-1.5 text-white min-w-0"
+                  style={{ backgroundColor: "#1a237e" }}
+                  data-testid="button-partner-reservation"
+                  onClick={() => setIsReservationModalOpen(true)}
+                >
+                  <CalendarPlus className="w-4 h-4 shrink-0" />
+                  <span className="text-[11px] font-medium whitespace-nowrap">예약문의</span>
+                </button>
               ) : (isRestaurant || isCafe) ? (
                 <button
                   onClick={() => { if (deliverykUrl) window.open(deliverykUrl, "_blank", "noopener,noreferrer"); }}
@@ -931,7 +941,7 @@ export default function PlaceDetailPage() {
         </div>
       )}
 
-      {isYoutuber && apiBusiness && (
+      {(isYoutuber || partnerParam) && apiBusiness && (
         <ReservationModal
           isOpen={isReservationModalOpen}
           onClose={() => setIsReservationModalOpen(false)}
