@@ -522,6 +522,7 @@ export default function Login() {
                       Google로 로그인
                     </a>
 
+                    {/* 카카오 로그인 — 기능 활성화 시 아래 주석 해제
                     <a
                       href="/api/auth/kakao"
                       className={`w-full flex items-center justify-center gap-3 py-3 rounded-xl font-medium transition-all ${
@@ -540,6 +541,7 @@ export default function Login() {
                       <RiKakaoTalkFill className="w-5 h-5" />
                       카카오로 로그인
                     </a>
+                    */}
                   </div>
                 </>
               )}
