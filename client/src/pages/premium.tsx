@@ -617,7 +617,7 @@ export default function Premium() {
                             <div className="flex items-center justify-between mb-2">
                               <div className="flex items-center gap-2">
                                 <span className="text-base leading-none">{catEmoji}</span>
-                                <h3 className="font-semibold text-[#1A1A1A] dark:text-white">
+                                <h3 className="font-semibold text-lg text-[#1A1A1A] dark:text-white">
                                   {communityLabels[catId]}
                                 </h3>
                                 <span className="text-xs text-muted-foreground">({catData.total})</span>

@@ -114,8 +114,16 @@ export async function getLatestNews() {
       .select()
       .from(newsArticles)
       .orderBy(newsArticles.rank);
-    
-    return articles;
+
+    // Deduplicate by rank — keep only the first occurrence of each rank
+    const seen = new Set<number>();
+    const deduped = articles.filter((a) => {
+      if (seen.has(a.rank)) return false;
+      seen.add(a.rank);
+      return true;
+    });
+
+    return deduped;
   } catch (error) {
     console.error("Error fetching news:", error);
     return [];
