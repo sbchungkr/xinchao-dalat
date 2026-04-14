@@ -531,7 +531,7 @@ export default function Premium() {
             
             {/* 커뮤니티 게시판 카테고리 탭 - 색상 구분 스타일 */}
             <div className="mb-1">
-              <div className="flex flex-wrap gap-x-0 gap-y-1.5">
+              <div className="flex flex-wrap gap-x-0 gap-y-1">
                 {[{ id: "all", name: "전체" }, ...Object.entries(communityLabels).map(([id, name]) => ({ id, name }))].map((category) => {
                   const categoryEmojis: Record<string, string> = {
                     all: "📋",
