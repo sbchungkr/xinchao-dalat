@@ -767,6 +767,7 @@ interface PlaceDetailViewProps {
   setLightboxImages: (images: string[]) => void;
   setLightboxIndex: (index: number) => void;
   setLightboxImage: (image: string | null) => void;
+  partnerId?: string | null;
 }
 
 // PlaceDetailView를 Places 외부에 정의하여 불필요한 리마운트 방지
@@ -776,7 +777,8 @@ const PlaceDetailView = memo(function PlaceDetailView({
   categories,
   setLightboxImages,
   setLightboxIndex,
-  setLightboxImage
+  setLightboxImage,
+  partnerId,
 }: PlaceDetailViewProps) {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
@@ -1447,6 +1449,7 @@ const PlaceDetailView = memo(function PlaceDetailView({
         businessOwnerId={place.userId || ""}
         businessName={place.name}
         affiliateBusinesses={place.category === "youtuber" && affiliateBusinesses.length > 0 ? affiliateBusinesses : undefined}
+        partnerId={partnerId || undefined}
       />
 
       {/* 제휴업체 관리 다이얼로그 */}
@@ -3425,6 +3428,7 @@ export default function Places() {
           setLightboxImages={setLightboxImages}
           setLightboxIndex={setLightboxIndex}
           setLightboxImage={setLightboxImage}
+          partnerId={partnerFilterActive ? selectedPartner : null}
         />
       )}
 

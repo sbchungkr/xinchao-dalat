@@ -874,6 +874,9 @@ export const reservations = pgTable("reservations", {
   partySize: integer("party_size").notNull().default(1), // 인원수
   requestNote: text("request_note"), // 요청사항
   
+  // 파트너 대리예약
+  partnerId: varchar("partner_id"), // youtuber-seodori 등 파트너 ID
+  
   // 상태
   status: text("status").notNull().default("pending"), // pending, confirmed, completed, cancelled
   
@@ -1330,6 +1333,24 @@ export const insertSalesLeadSchema = createInsertSchema(salesLeads).omit({
 
 export type InsertSalesLead = z.infer<typeof insertSalesLeadSchema>;
 export type SalesLead = typeof salesLeads.$inferSelect;
+
+// Partner Managers Table - 파트너 관리자 (예: 서도리 채널 담당자)
+export const partnerManagers = pgTable("partner_managers", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(), // 관리자 user ID
+  partnerId: varchar("partner_id").notNull(), // youtuber-seodori 등 파트너 ID
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => ({
+  userPartnerIdx: index("partner_managers_user_partner_idx").on(table.userId, table.partnerId),
+}));
+
+export const insertPartnerManagerSchema = createInsertSchema(partnerManagers).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertPartnerManager = z.infer<typeof insertPartnerManagerSchema>;
+export type PartnerManager = typeof partnerManagers.$inferSelect;
 
 // Re-export chat models for OpenAI integration
 export * from "./models/chat";

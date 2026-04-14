@@ -58,7 +58,7 @@ function getHtmlTemplate(): string | null {
     // 프로덕션 빌드 출력 (vite.config.ts → dist/public)
     path.resolve(process.cwd(), "dist", "public", "index.html"),
     // 번들된 서버 기준 상대 경로 (dist/index.cjs → dist/public)
-    path.resolve(__dirname, "public", "index.html"),
+    ...(typeof __dirname !== "undefined" ? [path.resolve(__dirname, "public", "index.html")] : []),
     // 레거시 경로
     path.resolve(process.cwd(), "server", "public", "index.html"),
     // 개발 폴백 (사용 시 JS 로드 실패 가능)

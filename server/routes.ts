@@ -6,7 +6,7 @@ import { db } from "./db";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, businessInquiries, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo, userChecklist, type InsertUserChecklist, updateUserChecklistSchema, userItineraries, type InsertUserItinerary, salesLeads, type InsertSalesLead, exchangeRates } from "@shared/schema";
+import { premiumSections, premiumSectionFilters, premiumCategories, premiumItems, premiumBarbershops, premiumKoreanRestaurants, communicationCards, exchangeRateHistory, shopExchangeRateHistory, premiumGuides, type InsertPremiumGuide, categories, type Category, type InsertCategory, reservations, notifications, type InsertReservation, type InsertNotification, businessRegistrations, businessInquiries, announcements, type InsertAnnouncement, users, embassyNotices, type InsertEmbassyNotice, communityPosts, type InsertCommunityPost, communityCategories, communityComments, type InsertCommunityComment, partnerBoardPosts, type InsertPartnerBoardPost, userSavedItems, type InsertUserSavedItem, userCategoryMemos, type InsertUserCategoryMemo, userChecklist, type InsertUserChecklist, updateUserChecklistSchema, userItineraries, type InsertUserItinerary, salesLeads, type InsertSalesLead, exchangeRates, partnerManagers } from "@shared/schema";
 import { eq, asc, desc, ne, and, or, isNull, sql, like, ilike, inArray, gte, lte } from "drizzle-orm";
 import { 
   authMiddleware, 
@@ -5908,7 +5908,7 @@ ${relationContext}
         return res.status(401).json({ error: "Authentication required" });
       }
 
-      const { businessId, businessOwnerId, customerName, customerPhone, reservationDate, reservationTime, partySize, requestNote } = req.body;
+      const { businessId, businessOwnerId, customerName, customerPhone, reservationDate, reservationTime, partySize, requestNote, partnerId } = req.body;
 
       if (!businessId || !businessOwnerId || !customerName || !reservationDate || !reservationTime) {
         return res.status(400).json({ error: "Missing required fields" });
@@ -5924,6 +5924,7 @@ ${relationContext}
         reservationTime,
         partySize: partySize || 1,
         requestNote,
+        partnerId: partnerId || null,
         status: "pending",
       }).returning();
 
@@ -6189,6 +6190,141 @@ ${relationContext}
     } catch (error) {
       console.error("Failed to update reservation:", error);
       res.status(500).json({ error: "Failed to update reservation" });
+    }
+  });
+
+  // ==================== PARTNER MANAGER API ====================
+
+  // Check if current user is a partner manager (and which partner)
+  app.get("/api/partner-managers/me", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) return res.status(401).json({ error: "Authentication required" });
+
+      const myManagement = await db.select()
+        .from(partnerManagers)
+        .where(eq(partnerManagers.userId, user.id));
+
+      res.json(myManagement);
+    } catch (error) {
+      console.error("Failed to get partner manager info:", error);
+      res.status(500).json({ error: "Failed to get partner manager info" });
+    }
+  });
+
+  // Get all partner managers (admin only)
+  app.get("/api/partner-managers", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user || (user.role !== "admin" && user.role !== "subadmin")) {
+        return res.status(403).json({ error: "Admin only" });
+      }
+
+      const managers = await db.select({
+        id: partnerManagers.id,
+        userId: partnerManagers.userId,
+        partnerId: partnerManagers.partnerId,
+        createdAt: partnerManagers.createdAt,
+        displayName: users.displayName,
+        email: users.email,
+      })
+        .from(partnerManagers)
+        .leftJoin(users, eq(partnerManagers.userId, users.id))
+        .orderBy(desc(partnerManagers.createdAt));
+
+      res.json(managers);
+    } catch (error) {
+      console.error("Failed to get partner managers:", error);
+      res.status(500).json({ error: "Failed to get partner managers" });
+    }
+  });
+
+  // Add partner manager (admin only)
+  app.post("/api/partner-managers", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user || (user.role !== "admin" && user.role !== "subadmin")) {
+        return res.status(403).json({ error: "Admin only" });
+      }
+
+      const { userId, partnerId } = req.body;
+      if (!userId || !partnerId) {
+        return res.status(400).json({ error: "userId and partnerId are required" });
+      }
+
+      // Check duplicate
+      const [existing] = await db.select()
+        .from(partnerManagers)
+        .where(and(eq(partnerManagers.userId, userId), eq(partnerManagers.partnerId, partnerId)));
+
+      if (existing) {
+        return res.status(409).json({ error: "Already a partner manager" });
+      }
+
+      const [manager] = await db.insert(partnerManagers).values({ userId, partnerId }).returning();
+      res.status(201).json(manager);
+    } catch (error) {
+      console.error("Failed to add partner manager:", error);
+      res.status(500).json({ error: "Failed to add partner manager" });
+    }
+  });
+
+  // Remove partner manager (admin only)
+  app.delete("/api/partner-managers/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user || (user.role !== "admin" && user.role !== "subadmin")) {
+        return res.status(403).json({ error: "Admin only" });
+      }
+
+      const { id } = req.params;
+      await db.delete(partnerManagers).where(eq(partnerManagers.id, id));
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete partner manager:", error);
+      res.status(500).json({ error: "Failed to delete partner manager" });
+    }
+  });
+
+  // Get reservations for a specific partner (partner manager or admin)
+  app.get("/api/reservations/partner/:partnerId", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) return res.status(401).json({ error: "Authentication required" });
+
+      const { partnerId } = req.params;
+      const isAdmin = user.role === "admin" || user.role === "subadmin";
+
+      if (!isAdmin) {
+        // Check if user is a manager for this partner
+        const [managerEntry] = await db.select()
+          .from(partnerManagers)
+          .where(and(eq(partnerManagers.userId, user.id), eq(partnerManagers.partnerId, partnerId)));
+
+        if (!managerEntry) {
+          return res.status(403).json({ error: "Not authorized for this partner" });
+        }
+      }
+
+      const partnerReservations = await db.select()
+        .from(reservations)
+        .where(eq(reservations.partnerId, partnerId))
+        .orderBy(desc(reservations.createdAt));
+
+      // Attach business names
+      const withNames = await Promise.all(
+        partnerReservations.map(async (r) => {
+          const [biz] = await db.select({ name: businessRegistrations.name })
+            .from(businessRegistrations)
+            .where(eq(businessRegistrations.id, r.businessId));
+          return { ...r, businessName: biz?.name || "알 수 없는 업소" };
+        })
+      );
+
+      res.json(withNames);
+    } catch (error) {
+      console.error("Failed to get partner reservations:", error);
+      res.status(500).json({ error: "Failed to get partner reservations" });
     }
   });
 

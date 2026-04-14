@@ -27,6 +27,7 @@ interface ReservationModalProps {
   businessOwnerId: string;
   businessName: string;
   affiliateBusinesses?: AffiliateBusiness[];
+  partnerId?: string;
 }
 
 export function ReservationModal({
@@ -36,6 +37,7 @@ export function ReservationModal({
   businessOwnerId,
   businessName,
   affiliateBusinesses,
+  partnerId,
 }: ReservationModalProps) {
   const { user } = useAuth();
   const { toast } = useToast();
@@ -128,6 +130,7 @@ export function ReservationModal({
       reservationTime,
       partySize,
       requestNote,
+      partnerId: partnerId || undefined,
     });
   };
 

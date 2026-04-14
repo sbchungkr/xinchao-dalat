@@ -84,6 +84,7 @@ const BusinessDashboard = lazy(() => import("@/pages/business-dashboard"));
 const BusinessDetail = lazy(() => import("@/pages/business-detail"));
 const MyReservations = lazy(() => import("@/pages/my-reservations"));
 const BusinessReservations = lazy(() => import("@/pages/business-reservations"));
+const PartnerReservations = lazy(() => import("@/pages/partner-reservations"));
 const Notifications = lazy(() => import("@/pages/notifications"));
 const PartnerBoard = lazy(() => import("@/pages/partner-board"));
 const PartnerBoardDetail = lazy(() => import("@/pages/partner-board-detail"));
@@ -104,6 +105,7 @@ const AdminInquiries = lazy(() => import("@/pages/admin/inquiries"));
 const AdminAnnouncements = lazy(() => import("@/pages/admin/announcements"));
 const AdminPartnerBoardWrite = lazy(() => import("@/pages/admin/partner-board-write"));
 const AdminSalesLeads = lazy(() => import("@/pages/admin/sales-leads"));
+const AdminPartnerManagers = lazy(() => import("@/pages/admin/partner-managers"));
 
 function Routes() {
   return (
@@ -113,6 +115,7 @@ function Routes() {
         <Route path="/my-list" component={MyList} />
         <Route path="/my-reservations" component={MyReservations} />
         <Route path="/business-reservations" component={BusinessReservations} />
+        <Route path="/partner-reservations/:partnerId" component={PartnerReservations} />
         <Route path="/notifications" component={Notifications} />
         <Route path="/search" component={Search} />
         <Route path="/translator" component={Translator} />
@@ -224,6 +227,13 @@ function Routes() {
           {() => (
             <AdminGuard>
               <AdminSalesLeads />
+            </AdminGuard>
+          )}
+        </Route>
+        <Route path="/admin/partner-managers">
+          {() => (
+            <AdminGuard>
+              <AdminPartnerManagers />
             </AdminGuard>
           )}
         </Route>
