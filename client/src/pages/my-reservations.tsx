@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { ArrowLeft, Calendar, Clock, Users, CheckCircle, XCircle, Clock3, AlertCircle, CalendarCheck, Store, FileText, Edit, Bell, Trash2 } from "lucide-react";
+import partnerAffiliatesData from "@/data/partner-affiliates.json";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
 import { useTheme } from "@/components/theme-provider";
@@ -25,6 +26,7 @@ interface Reservation {
   customerAction: string | null;
   createdAt: string;
   businessName?: string;
+  partnerId?: string | null;
 }
 
 const STATUS_LABELS: Record<string, { label: string; color: string; icon: typeof CheckCircle }> = {
@@ -221,11 +223,27 @@ export default function MyReservations() {
                   </div>
 
                   {reservation.businessName && (
-                    <div className="flex items-center gap-2 mb-3">
+                    <div className="flex items-center gap-2 mb-2">
                       <Store className="w-4 h-4" style={{ color: primaryColor }} />
                       <span className="font-semibold text-base">{reservation.businessName}</span>
                     </div>
                   )}
+                  {reservation.partnerId && (() => {
+                    const partner = partnerAffiliatesData.partners.find((p: any) => p.id === reservation.partnerId);
+                    if (!partner) return null;
+                    return (
+                      <div className="mb-3">
+                        <span
+                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold text-white"
+                          style={{ backgroundColor: (partner as any).color || "#6C63FF" }}
+                          data-testid={`badge-partner-${reservation.id}`}
+                        >
+                          <img src={(partner as any).image} alt={(partner as any).name} className="w-3.5 h-3.5 rounded-full object-cover" />
+                          {(partner as any).name} 제휴 예약
+                        </span>
+                      </div>
+                    );
+                  })()}
 
                   <div className="space-y-2">
                     <div className="flex items-center gap-2 flex-wrap">
