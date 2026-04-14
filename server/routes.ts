@@ -33,6 +33,17 @@ import { apiCache, CACHE_TTL } from "./api-cache";
 import { bufferAnalyticsEvent } from "./analytics-buffer";
 import { confirmPayment, getClientKey, generateOrderId, isTestMode, TossPaymentStatus } from "./toss-payments";
 import { adPurchases, payments, businessEntryPlans, adPricePlans, pendingOrders, type InsertPayment, type InsertAdPurchase, type InsertPendingOrder } from "@shared/schema";
+import partnerAffiliatesData from "../client/src/data/partner-affiliates.json";
+
+// Helper: 주어진 (businessId, partnerId) 쌍이 실제 제휴 관계인지 서버에서 검증
+function isValidPartnerAffiliate(businessId: string, partnerId: string): boolean {
+  const partner = (partnerAffiliatesData.partners as any[]).find((p: any) => p.id === partnerId);
+  if (!partner) return false;
+  const affiliateIds: string[] = (partner.affiliateBusinessIds || []).map((e: any) =>
+    typeof e === "string" ? e : e.id
+  );
+  return affiliateIds.includes(businessId);
+}
 
 // Cache for exchange rate history
 let exchangeHistoryCache: { data: any; timestamp: number; range: string } | null = null;
@@ -5908,11 +5919,17 @@ ${relationContext}
         return res.status(401).json({ error: "Authentication required" });
       }
 
-      const { businessId, businessOwnerId, customerName, customerPhone, reservationDate, reservationTime, partySize, requestNote, partnerId } = req.body;
+      const { businessId, businessOwnerId, customerName, customerPhone, reservationDate, reservationTime, partySize, requestNote, partnerId: rawPartnerId } = req.body;
 
       if (!businessId || !businessOwnerId || !customerName || !reservationDate || !reservationTime) {
         return res.status(400).json({ error: "Missing required fields" });
       }
+
+      // 서버에서 partnerId 유효성 검증: 해당 업소가 실제로 파트너에 제휴되어 있는지 확인
+      // 위변조 방지: 유효하지 않은 partnerId는 null로 처리 (업소주에게 알림이 정상 발송)
+      const partnerId = rawPartnerId && isValidPartnerAffiliate(businessId, rawPartnerId)
+        ? rawPartnerId
+        : null;
 
       const [reservation] = await db.insert(reservations).values({
         userId: user.id,
@@ -5924,7 +5941,7 @@ ${relationContext}
         reservationTime,
         partySize: partySize || 1,
         requestNote,
-        partnerId: partnerId || null,
+        partnerId,
         status: "pending",
       }).returning();
 
