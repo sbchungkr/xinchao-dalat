@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { AdminGuard } from "@/components/admin-guard";
+import { PremiumMemberGate } from "@/components/premium-member-gate";
 import { PasswordChangeModal } from "@/components/password-change-modal";
 import { ReservationAlertPopup } from "@/components/reservation-alert-popup";
 
@@ -86,6 +87,7 @@ const BusinessDetail = lazy(() => import("@/pages/business-detail"));
 const MyReservations = lazy(() => import("@/pages/my-reservations"));
 const BusinessReservations = lazy(() => import("@/pages/business-reservations"));
 const PartnerReservations = lazy(() => import("@/pages/partner-reservations"));
+const PartnerAffiliatesManager = lazy(() => import("@/pages/partner-affiliates-manager"));
 const Notifications = lazy(() => import("@/pages/notifications"));
 const PartnerBoard = lazy(() => import("@/pages/partner-board"));
 const PartnerBoardDetail = lazy(() => import("@/pages/partner-board-detail"));
@@ -140,7 +142,7 @@ function Routes() {
         <Route path="/community/:category/:postNumber" component={CommunityPostDetail} />
         <Route path="/community/:category" component={CommunityBoard} />
         <Route path="/business-inquiry" component={BusinessInquiry} />
-        <Route path="/itinerary" component={Itinerary} />
+        <Route path="/itinerary">{() => <PremiumMemberGate><Itinerary /></PremiumMemberGate>}</Route>
         <Route path="/communication-cards" component={CommunicationCards} />
         <Route path="/login" component={Login} />
         <Route path="/reset-password" component={ResetPassword} />
@@ -151,6 +153,7 @@ function Routes() {
         <Route path="/business/:id" component={BusinessDetail} />
         <Route path="/partner-board" component={PartnerBoard} />
         <Route path="/partner-board/:id" component={PartnerBoardDetail} />
+        <Route path="/partner-affiliates/:partnerId" component={PartnerAffiliatesManager} />
         <Route path="/payment" component={Payment} />
         <Route path="/payment/success" component={PaymentSuccess} />
         <Route path="/payment/fail" component={PaymentFail} />

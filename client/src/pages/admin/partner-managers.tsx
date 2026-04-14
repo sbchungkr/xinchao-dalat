@@ -15,7 +15,6 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { Trash2, Plus, Users, Shield, Search, CheckCircle } from "lucide-react";
-import partnerAffiliatesData from "@/data/partner-affiliates.json";
 
 interface PartnerManagerEntry {
   id: string;
@@ -45,6 +44,9 @@ export default function AdminPartnerManagers() {
   const { data: managers = [], isLoading } = useQuery<PartnerManagerEntry[]>({
     queryKey: ["/api/partner-managers"],
   });
+
+  const { data: partnerAffiliatesResp } = useQuery<{ partners: any[] }>({ queryKey: ['/api/partner-affiliates'], staleTime: 1000 * 60 * 5 });
+  const allPartners = partnerAffiliatesResp?.partners ?? [];
 
   const searchMutation = useMutation({
     mutationFn: async (email: string) => {
@@ -113,7 +115,7 @@ export default function AdminPartnerManagers() {
   };
 
   const getPartnerInfo = (partnerId: string) => {
-    return partnerAffiliatesData.partners.find((p: any) => p.id === partnerId);
+    return allPartners.find((p: any) => p.id === partnerId);
   };
 
   const alreadyRegistered = (userId: string, partnerId: string) =>
@@ -182,7 +184,7 @@ export default function AdminPartnerManagers() {
                     <SelectValue placeholder="파트너 선택" />
                   </SelectTrigger>
                   <SelectContent>
-                    {partnerAffiliatesData.partners.map((p: any) => (
+                    {allPartners.map((p: any) => (
                       <SelectItem key={p.id} value={p.id}>
                         {p.name} ({p.type})
                       </SelectItem>

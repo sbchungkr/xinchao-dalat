@@ -6,6 +6,7 @@ import {
   payments, subscriptions, couponUsages,
   destinations, restaurants, accommodations, exchangeRates, businessInquiries,
   premiumGuides, businessRegistrations, passwordResetTokens,
+  partnerProfiles, partnerAffiliateBusinesses,
   type User, type InsertUser,
   type Session, type InsertSession,
   type BusinessProfile, type InsertBusinessProfile,
@@ -1034,5 +1035,78 @@ export class DatabaseStorage implements IStorage {
     await db.update(users)
       .set({ passwordChangeRemindedAt: new Date() })
       .where(eq(users.id, userId));
+  }
+
+  // ── Partner Profile methods ──────────────────────────────────────
+  async getPartnerProfiles(): Promise<any[]> {
+    return db.select().from(partnerProfiles).orderBy(asc(partnerProfiles.createdAt));
+  }
+
+  async getPartnerProfile(id: string): Promise<any | undefined> {
+    const [row] = await db.select().from(partnerProfiles).where(eq(partnerProfiles.id, id));
+    return row;
+  }
+
+  async upsertPartnerProfile(data: any): Promise<any> {
+    const [row] = await db
+      .insert(partnerProfiles)
+      .values({ ...data, updatedAt: new Date() })
+      .onConflictDoUpdate({ target: partnerProfiles.id, set: { ...data, updatedAt: new Date() } })
+      .returning();
+    return row;
+  }
+
+  async deletePartnerProfile(id: string): Promise<void> {
+    await db.delete(partnerAffiliateBusinesses).where(eq(partnerAffiliateBusinesses.partnerId, id));
+    await db.delete(partnerProfiles).where(eq(partnerProfiles.id, id));
+  }
+
+  // ── Partner Affiliate Business methods ───────────────────────────
+  async getPartnerAffiliates(partnerId: string): Promise<any[]> {
+    return db.select().from(partnerAffiliateBusinesses)
+      .where(eq(partnerAffiliateBusinesses.partnerId, partnerId))
+      .orderBy(asc(partnerAffiliateBusinesses.id));
+  }
+
+  async addPartnerAffiliate(data: { partnerId: string; businessId: string; discountRate?: string; note?: string; raw?: boolean; badges?: any }): Promise<any> {
+    const [row] = await db.insert(partnerAffiliateBusinesses).values(data).returning();
+    return row;
+  }
+
+  async updatePartnerAffiliate(id: number, data: Partial<{ discountRate: string; note: string; raw: boolean; badges: any }>): Promise<any> {
+    const [row] = await db.update(partnerAffiliateBusinesses).set(data).where(eq(partnerAffiliateBusinesses.id, id)).returning();
+    return row;
+  }
+
+  async deletePartnerAffiliate(id: number): Promise<void> {
+    await db.delete(partnerAffiliateBusinesses).where(eq(partnerAffiliateBusinesses.id, id));
+  }
+
+  async isValidPartnerAffiliate(businessId: string, partnerId: string): Promise<boolean> {
+    const [row] = await db.select({ id: partnerAffiliateBusinesses.id })
+      .from(partnerAffiliateBusinesses)
+      .where(and(
+        eq(partnerAffiliateBusinesses.partnerId, partnerId),
+        eq(partnerAffiliateBusinesses.businessId, businessId)
+      ));
+    return !!row;
+  }
+
+  async getPartnersWithAffiliates(): Promise<any[]> {
+    const profiles = await db.select().from(partnerProfiles).where(eq(partnerProfiles.isActive, true)).orderBy(asc(partnerProfiles.createdAt));
+    const allAffiliates = await db.select().from(partnerAffiliateBusinesses).orderBy(asc(partnerAffiliateBusinesses.id));
+    return profiles.map(p => ({
+      ...p,
+      affiliateBusinessIds: allAffiliates
+        .filter(a => a.partnerId === p.id)
+        .map(a => ({
+          id: a.businessId,
+          discountRate: a.discountRate,
+          note: a.note,
+          raw: a.raw,
+          badges: a.badges,
+          _rowId: a.id,
+        })),
+    }));
   }
 }

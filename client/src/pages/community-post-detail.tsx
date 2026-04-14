@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/page-header";
 import { useAuth } from "@/hooks/use-auth";
+import { PremiumInlineGate } from "@/components/premium-member-gate";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useState, useEffect, useRef, useMemo } from "react";
@@ -556,6 +557,7 @@ export default function CommunityPostDetail() {
           </h3>
 
           {/* Comment Input */}
+          <PremiumInlineGate label="댓글 작성은 씬짜오 다낭 회원만 가능합니다.">
           {isAuthenticated ? (
             <div className="mb-3">
               <Textarea
@@ -582,11 +584,8 @@ export default function CommunityPostDetail() {
                 </Button>
               </div>
             </div>
-          ) : (
-            <div className="mb-6 p-4 bg-muted rounded-lg text-center text-sm text-muted-foreground">
-              댓글을 작성하려면 로그인이 필요합니다
-            </div>
-          )}
+          ) : null}
+          </PremiumInlineGate>
 
           {/* Comments List */}
           {commentsLoading ? (

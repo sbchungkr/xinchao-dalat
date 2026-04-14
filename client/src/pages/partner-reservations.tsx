@@ -15,7 +15,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import partnerAffiliatesData from "@/data/partner-affiliates.json";
 
 interface Reservation {
   id: string;
@@ -71,7 +70,8 @@ export default function PartnerReservations() {
   }>({ isOpen: false, reservation: null });
   const [memoText, setMemoText] = useState("");
 
-  const partner = partnerAffiliatesData.partners.find((p: any) => p.id === partnerId);
+  const { data: partnerData } = useQuery<{ partners: any[] }>({ queryKey: ['/api/partner-affiliates'], staleTime: 1000 * 60 * 5 });
+  const partner = (partnerData?.partners ?? []).find((p: any) => p.id === partnerId);
 
   const { data: myManagement = [] } = useQuery<PartnerManagerEntry[]>({
     queryKey: ["/api/partner-managers/me"],

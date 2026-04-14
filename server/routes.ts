@@ -33,16 +33,9 @@ import { apiCache, CACHE_TTL } from "./api-cache";
 import { bufferAnalyticsEvent } from "./analytics-buffer";
 import { confirmPayment, getClientKey, generateOrderId, isTestMode, TossPaymentStatus } from "./toss-payments";
 import { adPurchases, payments, businessEntryPlans, adPricePlans, pendingOrders, type InsertPayment, type InsertAdPurchase, type InsertPendingOrder } from "@shared/schema";
-import partnerAffiliatesData from "../client/src/data/partner-affiliates.json";
-
-// Helper: 주어진 (businessId, partnerId) 쌍이 실제 제휴 관계인지 서버에서 검증
-function isValidPartnerAffiliate(businessId: string, partnerId: string): boolean {
-  const partner = (partnerAffiliatesData.partners as any[]).find((p: any) => p.id === partnerId);
-  if (!partner) return false;
-  const affiliateIds: string[] = (partner.affiliateBusinessIds || []).map((e: any) =>
-    typeof e === "string" ? e : e.id
-  );
-  return affiliateIds.includes(businessId);
+// Helper: 주어진 (businessId, partnerId) 쌍이 실제 제휴 관계인지 DB에서 검증
+async function isValidPartnerAffiliate(businessId: string, partnerId: string): Promise<boolean> {
+  return storage.isValidPartnerAffiliate(businessId, partnerId);
 }
 
 // Cache for exchange rate history
@@ -5927,7 +5920,7 @@ ${relationContext}
 
       // 서버에서 partnerId 유효성 검증: 해당 업소가 실제로 파트너에 제휴되어 있는지 확인
       // 위변조 방지: 유효하지 않은 partnerId는 null로 처리 (업소주에게 알림이 정상 발송)
-      const partnerId = rawPartnerId && isValidPartnerAffiliate(businessId, rawPartnerId)
+      const partnerId = rawPartnerId && await isValidPartnerAffiliate(businessId, rawPartnerId)
         ? rawPartnerId
         : null;
 
@@ -6365,6 +6358,131 @@ ${relationContext}
     } catch (error) {
       console.error("Failed to delete partner manager:", error);
       res.status(500).json({ error: "Failed to delete partner manager" });
+    }
+  });
+
+  // ==================== PARTNER AFFILIATE API ====================
+
+  // GET /api/partner-affiliates — 공개: 모든 파트너+제휴업소 목록 (DB 기반)
+  app.get("/api/partner-affiliates", async (_req, res: Response) => {
+    try {
+      const partners = await storage.getPartnersWithAffiliates();
+      res.json({ partners });
+    } catch (error) {
+      console.error("Failed to get partner affiliates:", error);
+      res.status(500).json({ error: "Failed to get partner affiliates" });
+    }
+  });
+
+  // GET /api/partner-affiliates/:partnerId — 파트너 관리자: 특정 파트너의 제휴업소
+  app.get("/api/partner-affiliates/:partnerId", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) return res.status(401).json({ error: "Authentication required" });
+      const { partnerId } = req.params;
+      const isAdmin = user.role === "admin" || user.role === "subadmin";
+      if (!isAdmin) {
+        const [myManager] = await db.select().from(partnerManagers)
+          .where(and(eq(partnerManagers.userId, user.id), eq(partnerManagers.partnerId, partnerId)));
+        if (!myManager) return res.status(403).json({ error: "Not authorized" });
+      }
+      const profile = await storage.getPartnerProfile(partnerId);
+      const affiliates = await storage.getPartnerAffiliates(partnerId);
+      res.json({ profile, affiliates });
+    } catch (error) {
+      console.error("Failed to get partner affiliates:", error);
+      res.status(500).json({ error: "Failed to get partner affiliates" });
+    }
+  });
+
+  // POST /api/admin/partner-profiles — 어드민: 파트너 프로필 생성/수정
+  app.post("/api/admin/partner-profiles", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user || (user.role !== "admin" && user.role !== "subadmin")) return res.status(403).json({ error: "Admin only" });
+      const profile = await storage.upsertPartnerProfile(req.body);
+      res.json(profile);
+    } catch (error) {
+      console.error("Failed to upsert partner profile:", error);
+      res.status(500).json({ error: "Failed to upsert partner profile" });
+    }
+  });
+
+  // DELETE /api/admin/partner-profiles/:id — 어드민: 파트너 삭제 (제휴 관계 포함)
+  app.delete("/api/admin/partner-profiles/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user || (user.role !== "admin" && user.role !== "subadmin")) return res.status(403).json({ error: "Admin only" });
+      await storage.deletePartnerProfile(req.params.id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete partner profile:", error);
+      res.status(500).json({ error: "Failed to delete partner profile" });
+    }
+  });
+
+  // POST /api/partner-affiliates/:partnerId/businesses — 파트너 관리자: 제휴업소 추가
+  app.post("/api/partner-affiliates/:partnerId/businesses", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) return res.status(401).json({ error: "Authentication required" });
+      const { partnerId } = req.params;
+      const isAdmin = user.role === "admin" || user.role === "subadmin";
+      if (!isAdmin) {
+        const [myManager] = await db.select().from(partnerManagers)
+          .where(and(eq(partnerManagers.userId, user.id), eq(partnerManagers.partnerId, partnerId)));
+        if (!myManager) return res.status(403).json({ error: "Not authorized" });
+      }
+      const { businessId, discountRate, note, raw, badges } = req.body;
+      if (!businessId) return res.status(400).json({ error: "businessId required" });
+      const row = await storage.addPartnerAffiliate({ partnerId, businessId, discountRate, note, raw, badges });
+      res.json(row);
+    } catch (error) {
+      console.error("Failed to add partner affiliate:", error);
+      res.status(500).json({ error: "Failed to add partner affiliate" });
+    }
+  });
+
+  // PATCH /api/partner-affiliates/:partnerId/businesses/:id — 제휴업소 정보 수정
+  app.patch("/api/partner-affiliates/:partnerId/businesses/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) return res.status(401).json({ error: "Authentication required" });
+      const { partnerId } = req.params;
+      const rowId = parseInt(req.params.id, 10);
+      const isAdmin = user.role === "admin" || user.role === "subadmin";
+      if (!isAdmin) {
+        const [myManager] = await db.select().from(partnerManagers)
+          .where(and(eq(partnerManagers.userId, user.id), eq(partnerManagers.partnerId, partnerId)));
+        if (!myManager) return res.status(403).json({ error: "Not authorized" });
+      }
+      const { discountRate, note, raw, badges } = req.body;
+      const row = await storage.updatePartnerAffiliate(rowId, { discountRate, note, raw, badges });
+      res.json(row);
+    } catch (error) {
+      console.error("Failed to update partner affiliate:", error);
+      res.status(500).json({ error: "Failed to update partner affiliate" });
+    }
+  });
+
+  // DELETE /api/partner-affiliates/:partnerId/businesses/:id — 제휴업소 제거
+  app.delete("/api/partner-affiliates/:partnerId/businesses/:id", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user) return res.status(401).json({ error: "Authentication required" });
+      const { partnerId } = req.params;
+      const rowId = parseInt(req.params.id, 10);
+      const isAdmin = user.role === "admin" || user.role === "subadmin";
+      if (!isAdmin) {
+        const [myManager] = await db.select().from(partnerManagers)
+          .where(and(eq(partnerManagers.userId, user.id), eq(partnerManagers.partnerId, partnerId)));
+        if (!myManager) return res.status(403).json({ error: "Not authorized" });
+      }
+      await storage.deletePartnerAffiliate(rowId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete partner affiliate:", error);
+      res.status(500).json({ error: "Failed to delete partner affiliate" });
     }
   });
 

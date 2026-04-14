@@ -1352,5 +1352,43 @@ export const insertPartnerManagerSchema = createInsertSchema(partnerManagers).om
 export type InsertPartnerManager = z.infer<typeof insertPartnerManagerSchema>;
 export type PartnerManager = typeof partnerManagers.$inferSelect;
 
+// Partner Profiles Table - 파트너 (유튜버, 네이버카페 등)
+export const partnerProfiles = pgTable("partner_profiles", {
+  id: varchar("id").primaryKey(), // e.g. "youtuber-seodori"
+  type: text("type").notNull(), // navercafe | youtuber | etc.
+  name: text("name").notNull(),
+  image: text("image"),
+  color: text("color").default("#6C63FF"),
+  discountRate: text("discount_rate"),
+  discountNote: text("discount_note"),
+  youtubeUrl: text("youtube_url"),
+  subscriberText: text("subscriber_text"), // e.g. "구독자 2.06만명"
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertPartnerProfileSchema = createInsertSchema(partnerProfiles).omit({ createdAt: true, updatedAt: true });
+export type InsertPartnerProfile = z.infer<typeof insertPartnerProfileSchema>;
+export type PartnerProfile = typeof partnerProfiles.$inferSelect;
+
+// Partner Affiliate Businesses Table - 파트너-업소 제휴 관계
+export const partnerAffiliateBusinesses = pgTable("partner_affiliate_businesses", {
+  id: serial("id").primaryKey(),
+  partnerId: varchar("partner_id").notNull(), // FK → partner_profiles.id
+  businessId: varchar("business_id").notNull(), // business_registrations.id or short_id str
+  discountRate: text("discount_rate"),
+  note: text("note"),
+  raw: boolean("raw").default(false), // true이면 discountRate를 그대로 표시
+  badges: jsonb("badges"), // [{label, rate}] 형태
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => ({
+  partnerBusinessIdx: index("partner_affiliate_partner_business_idx").on(table.partnerId, table.businessId),
+}));
+
+export const insertPartnerAffiliateBusinessSchema = createInsertSchema(partnerAffiliateBusinesses).omit({ id: true, createdAt: true });
+export type InsertPartnerAffiliateBusiness = z.infer<typeof insertPartnerAffiliateBusinessSchema>;
+export type PartnerAffiliateBusiness = typeof partnerAffiliateBusinesses.$inferSelect;
+
 // Re-export chat models for OpenAI integration
 export * from "./models/chat";

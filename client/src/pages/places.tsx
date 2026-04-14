@@ -17,7 +17,6 @@ import { parseSearchQuery, EXAMPLE_QUERIES, type ParsedSearchQuery } from "@/lib
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { convertKakaoEmoticons } from "@/lib/kakao-emoticons";
-import partnerAffiliatesData from "@/data/partner-affiliates.json";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 
@@ -1721,16 +1720,12 @@ export default function Places() {
   const [showOpenOnly, setShowOpenOnly] = useState(true);
   const [showDiscountEventOnly, setShowDiscountEventOnly] = useState(false);
   const [selectedPartner, setSelectedPartner] = useState<string | null>(() => {
-    const param = new URLSearchParams(window.location.search).get('partner');
-    const validIds = partnerAffiliatesData.partners.map((p: any) => p.id);
-    return param && validIds.includes(param) ? param : null;
+    return new URLSearchParams(window.location.search).get('partner');
   });
   const [showPartnerPicker, setShowPartnerPicker] = useState(false);
   const [showPartnerQr, setShowPartnerQr] = useState(false);
   const [partnerFilterActive, setPartnerFilterActive] = useState(() => {
-    const param = new URLSearchParams(window.location.search).get('partner');
-    const validIds = partnerAffiliatesData.partners.map((p: any) => p.id);
-    return !!(param && validIds.includes(param));
+    return !!new URLSearchParams(window.location.search).get('partner');
   });
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -2094,6 +2089,13 @@ export default function Places() {
     enabled: !expandedCategory,
   });
 
+  // Partner affiliates from DB
+  const { data: partnerAffiliatesData } = useQuery<{ partners: any[] }>({
+    queryKey: ['/api/partner-affiliates'],
+    staleTime: 1000 * 60 * 5,
+  });
+  const partners = partnerAffiliatesData?.partners ?? [];
+
   // Merge static places with approved businesses
   const places = useMemo(() => {
     const registrations = approvedBusinesses?.businesses || [];
@@ -2448,7 +2450,7 @@ export default function Places() {
     return typeof entry === 'object' && entry.discountRate ? entry.discountRate : partner?.discountRate || '';
   };
   const getPartnerAffiliateIds = (partnerId: string): string[] => {
-    const partner = partnerAffiliatesData.partners.find(p => p.id === partnerId);
+    const partner = partners.find(p => p.id === partnerId);
     return (partner?.affiliateBusinessIds || []).map((e: any) => getAffiliateId(e));
   };
 
@@ -2740,7 +2742,7 @@ export default function Places() {
                   <Store className="w-3 h-3 text-white shrink-0" />
                   <span className="truncate">
                     {selectedPartner
-                      ? partnerAffiliatesData.partners.find(p => p.id === selectedPartner)?.name
+                      ? partners.find(p => p.id === selectedPartner)?.name
                       : '카페/유튜버 제휴업체'
                     }
                   </span>
@@ -2780,7 +2782,7 @@ export default function Places() {
           <div className="mt-1.5 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-lg border border-[#E5E7EB] dark:border-[#404244] p-3 z-50">
             <p className="text-[11px] text-[#999] mb-2 font-medium">제휴 채널 선택</p>
             <div className="flex flex-col gap-1.5">
-              {partnerAffiliatesData.partners.map(partner => (
+              {partners.map(partner => (
                 <button
                   key={partner.id}
                   data-testid={`partner-chip-${partner.id}`}
@@ -2842,7 +2844,7 @@ export default function Places() {
       <main className="px-4 py-2 max-w-lg lg:max-w-7xl mx-auto">
         {/* 제휴업소 파트너 배너 */}
         {selectedPartner && (() => {
-          const partner = partnerAffiliatesData.partners.find(p => p.id === selectedPartner);
+          const partner = partners.find(p => p.id === selectedPartner);
           if (!partner) return null;
           return (
             <div
@@ -3125,7 +3127,7 @@ export default function Places() {
                 const ai = CAT_ORDER.indexOf(a); const bi = CAT_ORDER.indexOf(b);
                 return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
               });
-              const activePartner = partnerAffiliatesData.partners.find(p => p.id === selectedPartner);
+              const activePartner = partners.find(p => p.id === selectedPartner);
               return sortedCats.map(cat => (
                 <div key={cat} className="mb-4">
                   <h3 className="text-base font-bold text-[#555] dark:text-[#AAA] mb-2 px-0.5">
@@ -3360,7 +3362,7 @@ export default function Places() {
                       )}
                       {/* 제휴 할인 배지: 파트너 선택 시에만 표시 */}
                       {selectedPartner && (() => {
-                        const activePartner = partnerAffiliatesData.partners.find(p => {
+                        const activePartner = partners.find(p => {
                           const ids = (p.affiliateBusinessIds || []).map((e: any) => getAffiliateId(e));
                           return ids.includes(place.id) && p.id === selectedPartner;
                         });
@@ -3536,7 +3538,7 @@ export default function Places() {
 
       {/* 파트너 QR 코드 모달 */}
       {showPartnerQr && selectedPartner && (() => {
-        const partner = partnerAffiliatesData.partners.find(p => p.id === selectedPartner);
+        const partner = partners.find(p => p.id === selectedPartner);
         if (!partner) return null;
         const partnerUrl = `https://xinchao.co.kr/places?partner=${partner.id}`;
         return (

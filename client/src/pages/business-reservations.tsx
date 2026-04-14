@@ -11,7 +11,6 @@ import {
   Dialog,
   DialogContent,
 } from "@/components/ui/dialog";
-import partnerAffiliatesData from "@/data/partner-affiliates.json";
 
 interface Reservation {
   id: string;
@@ -77,6 +76,9 @@ export default function BusinessReservations() {
     enabled: !!activePartnerId,
   });
 
+  const { data: partnerAffiliatesResp } = useQuery<{ partners: any[] }>({ queryKey: ['/api/partner-affiliates'], staleTime: 1000 * 60 * 5 });
+  const allPartners = partnerAffiliatesResp?.partners ?? [];
+
   /* ── 파트너 관리 여부 ── */
   const hasPartner = partnerManagerEntries.length > 0;
 
@@ -129,7 +131,7 @@ export default function BusinessReservations() {
     year: "numeric", month: "long", day: "numeric", weekday: "short",
   });
 
-  const activePartner = partnerAffiliatesData.partners.find((p: any) => p.id === activePartnerId);
+  const activePartner = allPartners.find((p: any) => p.id === activePartnerId);
 
   /* ── 예약 카드 렌더 ── */
   const renderCard = (reservation: Reservation, source: "business" | "partner") => {
@@ -235,7 +237,7 @@ export default function BusinessReservations() {
       {partnerManagerEntries.length > 1 && (
         <div className="flex gap-2 mb-3">
           {partnerManagerEntries.map((entry, idx) => {
-            const p = partnerAffiliatesData.partners.find((pp: any) => pp.id === entry.partnerId);
+            const p = allPartners.find((pp: any) => pp.id === entry.partnerId);
             return (
               <Button
                 key={entry.id}

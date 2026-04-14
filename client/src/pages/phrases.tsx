@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
 import phrasesData from "@/data/phrases.json";
+import { PremiumMemberGate } from "@/components/premium-member-gate";
 
 interface Phrase {
   korean: string;
@@ -29,6 +30,7 @@ export default function Phrases() {
   const categoryInfo = phrasesData.categoryInfo[activeCategory as keyof typeof phrasesData.categoryInfo];
 
   return (
+    <PremiumMemberGate>
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader 
         title="상황별 회화"
@@ -114,5 +116,6 @@ export default function Phrases() {
         </div>
       </main>
     </div>
+    </PremiumMemberGate>
   );
 }

@@ -26,6 +26,7 @@ import { useTranslator } from "@/hooks/use-translator";
 import { CATEGORIES, PHRASES_BY_CATEGORY, getCategoryInfo, type PhraseCategory } from "@/lib/translator-data";
 import { PageHeader } from "@/components/page-header";
 import { openAppOrStore, detectMobileOS } from "@/lib/app-launcher";
+import { PremiumInlineGate } from "@/components/premium-member-gate";
 
 const categoryIcons: Record<string, typeof Plane> = {
   "plane": Plane,
@@ -261,9 +262,11 @@ export default function Translator() {
           <BrainCircuit className="w-6 h-6" style={{ color: primaryColor }} />
           한국어-베트남어 AI 번역기
         </h2>
-        <Card className="p-4 mb-3" data-testid="section-ai-translator">
-          <AdvancedTranslator />
-        </Card>
+        <PremiumInlineGate label="AI 번역기는 씬짜오 다낭 회원만 사용하실 수 있습니다.">
+          <Card className="p-4 mb-3" data-testid="section-ai-translator">
+            <AdvancedTranslator />
+          </Card>
+        </PremiumInlineGate>
 
         <div 
           className="flex rounded-2xl p-3 mb-5 items-start"

@@ -141,6 +141,20 @@ export interface IStorage {
     totalReservationClicks: number;
     dailyStats: any[];
   }>;
+
+  // Partner Profile methods
+  getPartnerProfiles(): Promise<any[]>;
+  getPartnerProfile(id: string): Promise<any | undefined>;
+  upsertPartnerProfile(data: any): Promise<any>;
+  deletePartnerProfile(id: string): Promise<void>;
+
+  // Partner Affiliate Business methods
+  getPartnerAffiliates(partnerId: string): Promise<any[]>;
+  addPartnerAffiliate(data: { partnerId: string; businessId: string; discountRate?: string; note?: string; raw?: boolean; badges?: any }): Promise<any>;
+  updatePartnerAffiliate(id: number, data: Partial<{ discountRate: string; note: string; raw: boolean; badges: any }>): Promise<any>;
+  deletePartnerAffiliate(id: number): Promise<void>;
+  isValidPartnerAffiliate(businessId: string, partnerId: string): Promise<boolean>;
+  getPartnersWithAffiliates(): Promise<any[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -1113,6 +1127,18 @@ export class MemStorage implements IStorage {
     this.businessInquiries.set(id, updated);
     return updated;
   }
+
+  // Partner stubs (MemStorage not used in production)
+  async getPartnerProfiles(): Promise<any[]> { return []; }
+  async getPartnerProfile(_id: string): Promise<any> { return undefined; }
+  async upsertPartnerProfile(data: any): Promise<any> { return data; }
+  async deletePartnerProfile(_id: string): Promise<void> {}
+  async getPartnerAffiliates(_partnerId: string): Promise<any[]> { return []; }
+  async addPartnerAffiliate(data: any): Promise<any> { return data; }
+  async updatePartnerAffiliate(_id: number, data: any): Promise<any> { return data; }
+  async deletePartnerAffiliate(_id: number): Promise<void> {}
+  async isValidPartnerAffiliate(_businessId: string, _partnerId: string): Promise<boolean> { return false; }
+  async getPartnersWithAffiliates(): Promise<any[]> { return []; }
 }
 
 import { DatabaseStorage } from "./db-storage";

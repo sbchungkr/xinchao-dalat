@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { ArrowLeft, Calendar, Clock, Users, CheckCircle, XCircle, Clock3, AlertCircle, CalendarCheck, Store, FileText, Edit, Bell, Trash2 } from "lucide-react";
-import partnerAffiliatesData from "@/data/partner-affiliates.json";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
 import { useTheme } from "@/components/theme-provider";
@@ -51,6 +50,9 @@ export default function MyReservations() {
     queryKey: ["/api/reservations/my"],
     enabled: !!user,
   });
+
+  const { data: partnerAffiliatesResp } = useQuery<{ partners: any[] }>({ queryKey: ['/api/partner-affiliates'], staleTime: 1000 * 60 * 5 });
+  const allPartners = partnerAffiliatesResp?.partners ?? [];
 
   const cancelReservation = useMutation({
     mutationFn: async (reservationId: string) => {
@@ -229,7 +231,7 @@ export default function MyReservations() {
                     </div>
                   )}
                   {reservation.partnerId && (() => {
-                    const partner = partnerAffiliatesData.partners.find((p: any) => p.id === reservation.partnerId);
+                    const partner = allPartners.find((p: any) => p.id === reservation.partnerId);
                     if (!partner) return null;
                     return (
                       <div className="mb-3">

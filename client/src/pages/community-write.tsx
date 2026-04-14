@@ -11,6 +11,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Save, Loader2, X, MessageSquare } from "lucide-react";
+import PremiumRequired from "@/pages/premium-required";
 
 const communityLabels: Record<string, string> = {
   free: "자유게시판",
@@ -162,16 +163,11 @@ export default function CommunityWrite() {
 
   const isPending = createMutation.isPending || updateMutation.isPending;
 
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-[#F7F7F7] dark:bg-[#1A1A1A]">
-        <PageHeader title="글쓰기" showBack onBack={() => navigate("/login")} />
-        <main className="container mx-auto px-4 py-8 text-center">
-          <p className="text-muted-foreground mb-4">로그인이 필요합니다</p>
-          <Button onClick={() => navigate("/login")}>로그인</Button>
-        </main>
-      </div>
-    );
+  const canWrite = !!user && (
+    user.tier === "premium" || user.role === "admin" || user.role === "subadmin" || user.role === "business"
+  );
+  if (!isAuthenticated || !canWrite) {
+    return <PremiumRequired />;
   }
 
   return (
