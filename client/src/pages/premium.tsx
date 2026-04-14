@@ -531,7 +531,7 @@ export default function Premium() {
             
             {/* 커뮤니티 게시판 카테고리 탭 - 색상 구분 스타일 */}
             <div className="mb-1">
-              <div className="flex flex-wrap gap-x-0 gap-y-1">
+              <div className="flex flex-wrap gap-x-0.5 gap-y-1">
                 {[{ id: "all", name: "전체" }, ...Object.entries(communityLabels).map(([id, name]) => ({ id, name }))].map((category) => {
                   const categoryEmojis: Record<string, string> = {
                     all: "📋",
@@ -545,7 +545,7 @@ export default function Premium() {
                     finance: "💰",
                     legal: "⚖️",
                     companion: "👥",
-                    fleamarket: "🛒",
+                    fleamarket: "🥕",
                     qna: "❓",
                   };
                   const categoryEmoji = categoryEmojis[category.id] || "💬";
@@ -560,7 +560,7 @@ export default function Premium() {
                           navigate(`/community/${category.id}`);
                         }
                       }}
-                      className={`flex items-center gap-1 text-sm whitespace-nowrap transition-colors border-0 py-1 px-2 rounded-md ${
+                      className={`flex items-center gap-1 text-sm whitespace-nowrap transition-colors border-0 py-1 px-1.5 rounded-md ${
                         isSelected 
                           ? "font-bold text-white" 
                           : "text-[#666666] dark:text-[#BBBBBB] bg-[#F5F5F5] dark:bg-[#353739]"
@@ -594,7 +594,7 @@ export default function Premium() {
                     finance: "💰",
                     legal: "⚖️",
                     companion: "👥",
-                    fleamarket: "🛒",
+                    fleamarket: "🥕",
                     qna: "❓",
                   };
                   return emojis[cat] || "💬";
