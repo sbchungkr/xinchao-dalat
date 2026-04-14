@@ -2053,11 +2053,11 @@ export default function Places() {
   // Fetch businesses per-category (lazy: only when a category is expanded)
   // This avoids loading all 400+ businesses upfront, loading only the selected category instead
   const { data: approvedBusinesses, isLoading: businessesLoading } = useQuery<{ businesses: any[]; total: number }>({
-    queryKey: ['/api/businesses', expandedCategory, partnerFilterActive ? 'partner' : null, businessOriginTab],
+    queryKey: ['/api/businesses', expandedCategory, partnerFilterActive ? 'partner' : null, (partnerFilterActive && !expandedCategory) ? 'all' : businessOriginTab],
     queryFn: async () => {
       // 파트너 필터 모드: 카테고리 없이 전체 업소 로드
       if (partnerFilterActive && !expandedCategory) {
-        const params = new URLSearchParams({ origin: businessOriginTab, skipCount: '1' });
+        const params = new URLSearchParams({ skipCount: '1' });
         const res = await fetch(`/api/businesses?${params}`);
         if (!res.ok) throw new Error('Failed to fetch businesses');
         return res.json();
@@ -2857,9 +2857,10 @@ export default function Places() {
                 <img
                   src={partner.image}
                   alt={partner.name}
-                  className="w-14 h-14 rounded-full object-cover flex-shrink-0 border-2"
+                  className={`w-14 h-14 rounded-full object-cover flex-shrink-0 border-2 ${(partner as any).youtubeUrl ? 'cursor-pointer hover:opacity-80 transition-opacity' : ''}`}
                   style={{ borderColor: partner.color }}
                   onError={e => { (e.target as HTMLImageElement).src = '/category-images/navercafe.svg'; }}
+                  onClick={() => { if ((partner as any).youtubeUrl) window.open((partner as any).youtubeUrl, '_blank'); }}
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5">

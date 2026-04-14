@@ -25,6 +25,7 @@
       "type": "youtuber",
       "name": "서도리",
       "image": "/youtuber-images/seodori.jpg",
+      "youtubeUrl": "https://www.youtube.com/@seo.do_ri",
       "color": "#6C63FF",
       "discountRate": "5~30%",
       "discountNote": "서도리 시청자 방문할인",
