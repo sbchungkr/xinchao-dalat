@@ -437,7 +437,7 @@ export default function BusinessInquiryPage() {
                 />
               </div>
 
-              {selectedCategory === "emergency_notice" && (
+              {(selectedCategory === "emergency_notice" || selectedCategory === "suggestion" || selectedCategory === "report") && (
                 <div>
                   <label className="block text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1.5">
                     사진 첨부 (선택)
