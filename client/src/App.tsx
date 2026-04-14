@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { AdminGuard } from "@/components/admin-guard";
 import { PasswordChangeModal } from "@/components/password-change-modal";
+import { ReservationAlertPopup } from "@/components/reservation-alert-popup";
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -279,6 +280,7 @@ function AppContent() {
       <Routes />
       {!isAdminPage && <BottomTabNav />}
       <PasswordChangeChecker />
+      {!isAdminPage && <ReservationAlertPopup />}
     </div>
   );
 }
