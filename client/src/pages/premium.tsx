@@ -533,22 +533,22 @@ export default function Premium() {
             <div className="mb-1">
               <div className="flex flex-wrap gap-x-0 gap-y-1.5">
                 {[{ id: "all", name: "전체" }, ...Object.entries(communityLabels).map(([id, name]) => ({ id, name }))].map((category) => {
-                  const categoryIcons: Record<string, typeof MessageSquare> = {
-                    all: LayoutGrid,
-                    free: MessageSquare,
-                    travel: Plane,
-                    shopping: ShoppingBag,
-                    living: Store,
-                    health: HeartPulse,
-                    learning: GraduationCap,
-                    festival: PartyPopper,
-                    finance: Wallet,
-                    legal: Scale,
-                    companion: Users2,
-                    fleamarket: Carrot,
-                    qna: HelpCircle,
+                  const categoryEmojis: Record<string, string> = {
+                    all: "📋",
+                    free: "💬",
+                    travel: "✈️",
+                    shopping: "🛍️",
+                    living: "🏠",
+                    health: "💊",
+                    learning: "📚",
+                    festival: "🎊",
+                    finance: "💰",
+                    legal: "⚖️",
+                    companion: "👥",
+                    fleamarket: "🛒",
+                    qna: "❓",
                   };
-                  const Icon = categoryIcons[category.id] || MessageSquare;
+                  const categoryEmoji = categoryEmojis[category.id] || "💬";
                   const isSelected = selectedCommunityTab === category.id;
                   return (
                     <button
@@ -568,7 +568,7 @@ export default function Premium() {
                       style={isSelected ? { backgroundColor: primaryColor } : {}}
                       data-testid={`tab-community-${category.id}`}
                     >
-                      <Icon className="w-3.5 h-3.5" />
+                      <span className="text-sm leading-none">{categoryEmoji}</span>
                       {category.name}
                     </button>
                   );
@@ -581,23 +581,23 @@ export default function Premium() {
               {(() => {
                 const category = selectedCommunityTab;
                 
-                const getCategoryIcon = (cat: string) => {
-                  const icons: Record<string, typeof MessageSquare> = {
-                    all: LayoutGrid,
-                    free: MessageSquare,
-                    travel: Plane,
-                    shopping: ShoppingBag,
-                    living: Home,
-                    health: HeartPulse,
-                    learning: GraduationCap,
-                    festival: PartyPopper,
-                    finance: Wallet,
-                    legal: Scale,
-                    companion: Users2,
-                    fleamarket: Carrot,
-                    qna: HelpCircle,
+                const getCategoryEmoji = (cat: string) => {
+                  const emojis: Record<string, string> = {
+                    all: "📋",
+                    free: "💬",
+                    travel: "✈️",
+                    shopping: "🛍️",
+                    living: "🏠",
+                    health: "💊",
+                    learning: "📚",
+                    festival: "🎊",
+                    finance: "💰",
+                    legal: "⚖️",
+                    companion: "👥",
+                    fleamarket: "🛒",
+                    qna: "❓",
                   };
-                  return icons[cat] || MessageSquare;
+                  return emojis[cat] || "💬";
                 };
                 
                 // "전체" 탭일 경우 각 카테고리별 섹션으로 표시
@@ -609,14 +609,14 @@ export default function Premium() {
                         const catData = communitySummary.summary[catId];
                         if (!catData || catData.total === 0) return null;
                         
-                        const CatIcon = getCategoryIcon(catId);
+                        const catEmoji = getCategoryEmoji(catId);
                         const catPosts = [...catData.pinned, ...catData.recent].slice(0, 5);
                         
                         return (
                           <Card key={catId} className="pl-0 pr-2.5 py-2.5">
                             <div className="flex items-center justify-between mb-2">
                               <div className="flex items-center gap-2">
-                                <CatIcon className="w-4 h-4" style={{ color: primaryColor }} />
+                                <span className="text-base leading-none">{catEmoji}</span>
                                 <h3 className="font-semibold text-[#1A1A1A] dark:text-white">
                                   {communityLabels[catId]}
                                 </h3>
@@ -690,7 +690,7 @@ export default function Premium() {
                   totalCount = categoryData.total;
                 }
                 
-                const CategoryIcon = getCategoryIcon(category);
+                const categoryDisplayEmoji = getCategoryEmoji(category);
                 const pinnedCards = allPosts.filter(p => p.isPinned).slice(0, 2);
                 const listPosts = allPosts.filter(p => !pinnedCards.includes(p)).slice(0, 10);
                 
@@ -699,7 +699,7 @@ export default function Premium() {
                   <Card className="pl-0 pr-2.5 py-2.5">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <CategoryIcon className="w-4 h-4" style={{ color: primaryColor }} />
+                        <span className="text-base leading-none">{categoryDisplayEmoji}</span>
                         <h3 className="font-semibold text-[#1A1A1A] dark:text-white">
                           {communityLabels[category] || category}
                         </h3>
