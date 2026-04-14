@@ -133,7 +133,7 @@ export default function Premium() {
   const { toast } = useToast();
   const isPremium = user?.tier === "premium";
   const isAdmin = user?.role === "admin" || user?.role === "subadmin";
-  const canAccessPremium = isPremium || isAdmin;
+  const canAccessPremium = isAuthenticated;
   const searchString = useSearch();
   const [, navigate] = useLocation();
   const [selectedFilter, setSelectedFilter] = useState("all");
