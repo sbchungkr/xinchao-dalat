@@ -2862,7 +2862,7 @@ export default function Places() {
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-bold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{partner.name}</span>
+                    <span className="font-bold text-base text-[#1A1A1A] dark:text-[#ECEDEE]">{partner.name}</span>
                     <span
                       className="text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white"
                       style={{ backgroundColor: partner.color }}
@@ -2900,6 +2900,22 @@ export default function Places() {
                   </div>
                 );
               })()}
+              {partner.id === "youtuber-seodori" && (
+                <a
+                  href="https://open.kakao.com/o/suhIP45g"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 flex items-center justify-center gap-1.5 w-full py-2 rounded-lg font-bold text-xs"
+                  style={{ backgroundColor: "#FEE500", color: "#3C1E1E" }}
+                  onClick={(e) => e.stopPropagation()}
+                  data-testid="button-kakao-openchat-seodori"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#3C1E1E">
+                    <path d="M12 3C6.477 3 2 6.582 2 11c0 2.9 1.742 5.45 4.38 7.02L5.5 21l3.26-1.87C9.7 19.35 10.84 19.5 12 19.5c5.523 0 10-3.582 10-8s-4.477-8-10-8z"/>
+                  </svg>
+                  서도리 제휴업체 예약문의 카카오톡
+                </a>
+              )}
             </div>
           );
         })()}
