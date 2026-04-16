@@ -5703,6 +5703,26 @@ ${relationContext}
 
   // Get single approved business (public)
   // short_id로 업소 조회 (must be before /api/businesses/:id)
+  // GET /api/businesses/by-ids?ids=id1,id2,id3 — fetch specific businesses by ID list
+  app.get("/api/businesses/by-ids", async (req, res) => {
+    try {
+      const idsParam = req.query.ids as string;
+      if (!idsParam) return res.json({ businesses: [] });
+      const ids = idsParam.split(",").map(s => s.trim()).filter(Boolean);
+      if (ids.length === 0) return res.json({ businesses: [] });
+      const results = await Promise.all(
+        ids.map(id => storage.getBusinessRegistration(id).catch(() => null))
+      );
+      const businesses = results.filter(
+        b => b && b.status === "approved" && b.isActive
+      );
+      res.json({ businesses });
+    } catch (error) {
+      console.error("Failed to fetch businesses by IDs:", error);
+      res.status(500).json({ error: "Failed to fetch businesses" });
+    }
+  });
+
   app.get("/api/businesses/short/:shortId", async (req, res) => {
     try {
       const shortId = parseInt(req.params.shortId, 10);

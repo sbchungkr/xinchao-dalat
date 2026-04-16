@@ -2040,16 +2040,28 @@ export default function Places() {
     }));
   }, [categoriesData]);
 
+  // Partner affiliates from DB (moved before approvedBusinesses so queryFn can reference it)
+  const { data: partnerAffiliatesData } = useQuery<{ partners: any[] }>({
+    queryKey: ['/api/partner-affiliates'],
+    staleTime: 1000 * 60 * 5,
+  });
+  const partners = partnerAffiliatesData?.partners ?? [];
+
   // Fetch businesses per-category (lazy: only when a category is expanded)
   // This avoids loading all 400+ businesses upfront, loading only the selected category instead
   const { data: approvedBusinesses, isLoading: businessesLoading } = useQuery<{ businesses: any[]; total: number }>({
-    queryKey: ['/api/businesses', expandedCategory, partnerFilterActive ? 'partner' : null, (partnerFilterActive && !expandedCategory) ? 'all' : businessOriginTab],
+    queryKey: ['/api/businesses', expandedCategory, partnerFilterActive ? 'partner' : null, (partnerFilterActive && !expandedCategory) ? selectedPartner : businessOriginTab],
     queryFn: async () => {
-      // 파트너 필터 모드: 카테고리 없이 전체 업소 로드
-      if (partnerFilterActive && !expandedCategory) {
-        const params = new URLSearchParams({ skipCount: '1' });
-        const res = await fetch(`/api/businesses?${params}`);
-        if (!res.ok) throw new Error('Failed to fetch businesses');
+      // 파트너 필터 모드: 제휴업소 ID 목록으로 직접 조회 (500개 제한 우회)
+      if (partnerFilterActive && !expandedCategory && selectedPartner) {
+        const partner = partnerAffiliatesData?.partners?.find((p: any) => p.id === selectedPartner);
+        const affiliateIds: string[] = (partner?.affiliateBusinessIds || []).map((e: any) =>
+          typeof e === 'string' ? e : e.id
+        );
+        if (affiliateIds.length === 0) return { businesses: [] };
+        const params = new URLSearchParams({ ids: affiliateIds.join(',') });
+        const res = await fetch(`/api/businesses/by-ids?${params}`);
+        if (!res.ok) throw new Error('Failed to fetch affiliate businesses');
         return res.json();
       }
       if (!expandedCategory) return { businesses: [], total: 0 };
@@ -2081,12 +2093,6 @@ export default function Places() {
     enabled: !expandedCategory,
   });
 
-  // Partner affiliates from DB
-  const { data: partnerAffiliatesData } = useQuery<{ partners: any[] }>({
-    queryKey: ['/api/partner-affiliates'],
-    staleTime: 1000 * 60 * 5,
-  });
-  const partners = partnerAffiliatesData?.partners ?? [];
 
   // Merge static places with approved businesses
   const places = useMemo(() => {
