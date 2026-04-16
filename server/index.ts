@@ -9,8 +9,8 @@ import { startReservationScheduler } from "./reservation-scheduler";
 import { startScheduler } from "./scheduler";
 import { seedPartnerManagers } from "./seed-partner-managers";
 import { db } from "./db";
-import { businessRegistrations } from "@shared/schema";
-import { eq, and, asc } from "drizzle-orm";
+import { businessRegistrations, communityPosts } from "@shared/schema";
+import { eq, and, asc, desc } from "drizzle-orm";
 import { seedPartnerProfiles } from "./seed-partner-profiles";
 
 const app = express();
@@ -54,6 +54,70 @@ app.get("/sitemap.xml", async (_req: Request, res: Response) => {
   } catch (err) {
     console.error("[Sitemap] 생성 오류:", err);
     res.status(500).send("Failed to generate sitemap");
+  }
+});
+
+// ── 동적 RSS 피드 — 네이버 서치어드바이저 RSS 등록용 ──
+app.get("/rss.xml", async (_req: Request, res: Response) => {
+  try {
+    const BASE = "https://xinchao.co.kr";
+    const TITLE = "씬짜오 다낭 | 다낭 여행 커뮤니티";
+    const DESC  = "다낭 한인 커뮤니티 최신 게시글 - 여행팁, 정보공유, 장터, 동행 모집";
+    const now   = new Date().toUTCString();
+
+    // 최근 활성 커뮤니티 게시글 30개
+    const posts = await db
+      .select({
+        id: communityPosts.id,
+        postNumber: communityPosts.postNumber,
+        title: communityPosts.title,
+        content: communityPosts.content,
+        authorName: communityPosts.authorName,
+        category: communityPosts.category,
+        createdAt: communityPosts.createdAt,
+      })
+      .from(communityPosts)
+      .where(eq(communityPosts.isActive, true))
+      .orderBy(desc(communityPosts.createdAt))
+      .limit(30);
+
+    const escape = (s: string) =>
+      s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+    xml += `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n`;
+    xml += `  <channel>\n`;
+    xml += `    <title>${escape(TITLE)}</title>\n`;
+    xml += `    <link>${BASE}/community</link>\n`;
+    xml += `    <description>${escape(DESC)}</description>\n`;
+    xml += `    <language>ko</language>\n`;
+    xml += `    <lastBuildDate>${now}</lastBuildDate>\n`;
+    xml += `    <atom:link href="${BASE}/rss.xml" rel="self" type="application/rss+xml"/>\n`;
+
+    for (const post of posts) {
+      const pubDate = post.createdAt ? new Date(post.createdAt).toUTCString() : now;
+      // 본문 HTML 태그 제거 후 200자 요약
+      const rawContent = (post.content || "").replace(/<[^>]*>/g, "").trim();
+      const summary = escape(rawContent.length > 200 ? rawContent.slice(0, 200) + "…" : rawContent);
+      const link = `${BASE}/community?post=${post.id}`;
+      xml += `    <item>\n`;
+      xml += `      <title>${escape(post.title || "제목 없음")}</title>\n`;
+      xml += `      <link>${link}</link>\n`;
+      xml += `      <guid isPermaLink="true">${link}</guid>\n`;
+      xml += `      <description>${summary}</description>\n`;
+      xml += `      <author>${escape(post.authorName || "익명")}</author>\n`;
+      xml += `      <pubDate>${pubDate}</pubDate>\n`;
+      xml += `    </item>\n`;
+    }
+
+    xml += `  </channel>\n</rss>`;
+
+    res.setHeader("Content-Type", "application/rss+xml; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=1800"); // 30분 캐시
+    res.send(xml);
+  } catch (err) {
+    console.error("[RSS] 생성 오류:", err);
+    res.status(500).send("Failed to generate RSS feed");
   }
 });
 
