@@ -1,0 +1,101 @@
+🔍 검색엔진에 사이트가 안 보이는 이유 & 해결 방법
+1️⃣ 가장 먼저 확인 — 현재 색인(인덱싱) 상태 확인
+구글/네이버 검색창에 아래처럼 검색해 보세요:
+site:xinchao.co.kr
+
+결과가 나온다 → 색인은 됐지만 순위가 낮은 것 (SEO 문제)
+결과가 없다 → 아직 색인 자체가 안 된 것 (등록/크롤링 문제)
+
+
+2️⃣ 구글 Search Console 설정
+① 소유권 인증
+
+Google Search Console 접속
+xinchao.co.kr 속성 추가
+소유권 확인 방법 중 하나 선택:
+
+HTML 태그: <head> 안에 메타태그 삽입
+HTML 파일: 루트에 파일 업로드
+DNS 레코드: 도메인 설정에서 TXT 레코드 추가 (가장 안정적)
+
+
+
+② 사이트맵 제출
+https://xinchao.co.kr/sitemap.xml
+
+Search Console → Sitemaps 메뉴에서 위 URL 제출
+사이트맵이 없다면 직접 생성 필요 (아래 참고)
+
+③ URL 직접 색인 요청
+
+Search Console → URL 검사 → 주소 입력 → 색인 생성 요청 클릭
+메인 페이지, 주요 페이지별로 각각 요청
+
+
+3️⃣ 네이버 Search Advisor 설정
+
+네이버 서치어드바이저 접속
+사이트 등록 후 소유권 확인 (HTML 태그 or 파일 업로드)
+요청 → 웹페이지 수집 에서 URL 직접 수집 요청
+사이트맵 제출 (sitemap.xml)
+RSS 피드 있다면 함께 제출
+
+
+4️⃣ sitemap.xml 생성 (없는 경우)
+사이트 종류에 따라 생성 방법이 다릅니다:
+사이트 종류방법WordPressYoast SEO 플러그인 자동 생성Wix / Squarespace자동 생성됨 (/sitemap.xml)Next.js / Reactnext-sitemap 패키지 사용직접 만든 사이트수동 작성 또는 XML-sitemaps.com 이용
+기본 형식:
+xml<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://xinchao.co.kr/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://xinchao.co.kr/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
+
+5️⃣ robots.txt 확인
+https://xinchao.co.kr/robots.txt 에 접속해서 크롤링이 차단되어 있지 않은지 확인하세요.
+❌ 잘못된 예시 (크롤러 전체 차단):
+User-agent: *
+Disallow: /
+✅ 올바른 예시:
+User-agent: *
+Allow: /
+Sitemap: https://xinchao.co.kr/sitemap.xml
+
+6️⃣ SEO 기본 메타태그 확인
+HTML <head> 안에 아래 태그들이 있어야 합니다:
+html<!-- 기본 SEO -->
+<title>씬짜오 다낭 | 다낭 여행 가이드</title>
+<meta name="description" content="다낭 여행에 필요한 모든 정보를 담은 씬짜오 다낭">
+<meta name="keywords" content="다낭 여행, 다낭 맛집, 다낭 호텔, 베트남 여행">
+
+<!-- Open Graph (카카오/SNS 공유용) -->
+<meta property="og:title" content="씬짜오 다낭">
+<meta property="og:description" content="다낭 여행 가이드">
+<meta property="og:url" content="https://xinchao.co.kr">
+<meta property="og:image" content="https://xinchao.co.kr/og-image.jpg">
+
+<!-- 네이버 검색용 -->
+<meta name="naver-site-verification" content="인증코드">
+
+7️⃣ 색인까지 걸리는 시간
+검색엔진최초 색인 기간구글수일 ~ 4주네이버1 ~ 8주
+
+💡 등록했더라도 자동 노출까지 시간이 걸립니다. Search Console에서 색인 요청을 하면 더 빨라질 수 있습니다.
+
+
+✅ 우선순위 체크리스트
+
+ site:xinchao.co.kr 로 현재 색인 상태 확인
+ robots.txt 크롤링 차단 여부 확인
+ sitemap.xml 생성 및 제출
+ 구글 Search Console에서 URL 색인 요청
+ 네이버 서치어드바이저에서 웹페이지 수집 요청
+ <title>, <meta description> 태그 존재 여부 확인
