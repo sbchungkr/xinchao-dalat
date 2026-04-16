@@ -2727,11 +2727,11 @@ export default function Places() {
                   }
                 }}
                 variant="outline"
-                className={`flex-1 min-w-0 py-1 px-1 h-auto text-sm font-bold border-0 justify-center whitespace-nowrap ${selectedPartner ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-blue-500 text-white hover:bg-blue-600'} ${(partnerFilterActive || selectedPartner) ? 'rounded-r-none' : ''}`}
+                className={`flex-1 min-w-0 py-1 px-1 h-auto text-sm font-semibold border-0 justify-center whitespace-nowrap ${selectedPartner ? 'bg-blue-500 text-white hover:bg-blue-600' : ''} ${(partnerFilterActive || selectedPartner) ? 'rounded-r-none' : ''}`}
                 data-testid="button-partner-filter"
               >
                 <span className="flex items-center gap-0.5 min-w-0">
-                  <Store className="w-3 h-3 text-white shrink-0" />
+                  <Store className={`w-3 h-3 shrink-0 ${selectedPartner ? 'text-white' : 'text-blue-500'}`} />
                   <span className="truncate">
                     {selectedPartner
                       ? partners.find(p => p.id === selectedPartner)?.name
@@ -2743,7 +2743,7 @@ export default function Places() {
               {/* X 버튼: Button 외부에 분리 → 클릭 이벤트 간섭 없음 */}
               {(partnerFilterActive || selectedPartner) && (
                 <button
-                  className={`py-1 px-1.5 h-auto text-white flex items-center rounded-r-md ${selectedPartner ? 'bg-blue-600 hover:bg-blue-700' : 'bg-blue-500 hover:bg-blue-600'}`}
+                  className={`py-1 px-1.5 h-auto flex items-center rounded-r-md ${selectedPartner ? 'bg-blue-500 hover:bg-blue-600 text-white' : 'text-blue-500 hover:bg-muted'}`}
                   onClick={() => {
                     setSelectedPartner(null);
                     setPartnerFilterActive(false);
