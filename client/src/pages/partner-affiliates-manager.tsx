@@ -124,28 +124,45 @@ export default function PartnerAffiliatesManager() {
       <div className="px-4 max-w-lg mx-auto mt-4">
         {/* 파트너 프로필 배너 */}
         {profile && (
-          <div
-            className="rounded-2xl p-4 mb-4 flex items-center gap-3"
-            style={{ backgroundColor: `${profile.color}15`, border: `1.5px solid ${profile.color}30` }}
-          >
-            {profile.image && (
-              <img src={profile.image} alt={profile.name} className="w-10 h-10 rounded-full object-cover" />
-            )}
-            <div>
-              <p className="font-bold text-sm text-[#1A1A1A] dark:text-white">{profile.name}</p>
-              <p className="text-xs text-[#666] dark:text-[#AAA]">{profile.discountNote}</p>
-            </div>
-            <Button
-              size="sm"
-              className="ml-auto text-white border-0 text-xs"
-              style={{ backgroundColor: profile.color }}
-              onClick={() => setShowAddDialog(true)}
-              data-testid="button-add-affiliate"
+          <>
+            <div
+              className="rounded-2xl p-4 mb-2 flex items-center gap-3"
+              style={{ backgroundColor: `${profile.color}15`, border: `1.5px solid ${profile.color}30` }}
             >
-              <Plus className="w-3.5 h-3.5 mr-1" />
-              업소 추가
-            </Button>
-          </div>
+              {profile.image && (
+                <img src={profile.image} alt={profile.name} className="w-10 h-10 rounded-full object-cover" />
+              )}
+              <div>
+                <p className="font-bold text-base text-[#1A1A1A] dark:text-white">{profile.name}</p>
+                <p className="text-xs text-[#666] dark:text-[#AAA]">{profile.discountNote}</p>
+              </div>
+              <Button
+                size="sm"
+                className="ml-auto text-white border-0 text-xs"
+                style={{ backgroundColor: profile.color }}
+                onClick={() => setShowAddDialog(true)}
+                data-testid="button-add-affiliate"
+              >
+                <Plus className="w-3.5 h-3.5 mr-1" />
+                업소 추가
+              </Button>
+            </div>
+            {partnerId === "youtuber-seodori" && (
+              <a
+                href="https://open.kakao.com/o/suhIP45g"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mb-4 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl font-bold text-sm"
+                style={{ backgroundColor: "#FEE500", color: "#3C1E1E" }}
+                data-testid="button-kakao-openchat"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#3C1E1E">
+                  <path d="M12 3C6.477 3 2 6.582 2 11c0 2.9 1.742 5.45 4.38 7.02L5.5 21l3.26-1.87C9.7 19.35 10.84 19.5 12 19.5c5.523 0 10-3.582 10-8s-4.477-8-10-8z"/>
+                </svg>
+                서도리 제휴업체 예약문의 카카오톡
+              </a>
+            )}
+          </>
         )}
 
         {/* 제휴업소 목록 */}
