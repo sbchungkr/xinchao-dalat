@@ -8,12 +8,54 @@ import { runMigrations } from "./migrate";
 import { startReservationScheduler } from "./reservation-scheduler";
 import { startScheduler } from "./scheduler";
 import { seedPartnerManagers } from "./seed-partner-managers";
+import { db } from "./db";
+import { businessRegistrations } from "@shared/schema";
+import { eq, and, asc } from "drizzle-orm";
 import { seedPartnerProfiles } from "./seed-partner-profiles";
 
 const app = express();
 app.set("trust proxy", true);
 app.use(compression());
 const httpServer = createServer(app);
+
+// ── 동적 sitemap.xml — Vite/정적 파일보다 먼저 등록 ──
+app.get("/sitemap.xml", async (_req: Request, res: Response) => {
+  try {
+    const BASE = "https://xinchao.co.kr";
+    const now = new Date().toISOString().split("T")[0];
+    const staticPages = [
+      { loc: "/",              changefreq: "daily",   priority: "1.0" },
+      { loc: "/places",        changefreq: "daily",   priority: "0.9" },
+      { loc: "/currency",      changefreq: "hourly",  priority: "0.8" },
+      { loc: "/guides",        changefreq: "weekly",  priority: "0.8" },
+      { loc: "/community",     changefreq: "daily",   priority: "0.7" },
+      { loc: "/itinerary",     changefreq: "weekly",  priority: "0.6" },
+      { loc: "/communication", changefreq: "monthly", priority: "0.6" },
+    ];
+    const businesses = await db
+      .select({ shortId: businessRegistrations.shortId, updatedAt: businessRegistrations.updatedAt })
+      .from(businessRegistrations)
+      .where(and(eq(businessRegistrations.status, "approved"), eq(businessRegistrations.isActive, true)))
+      .orderBy(asc(businessRegistrations.shortId));
+
+    let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+    for (const page of staticPages) {
+      xml += `  <url>\n    <loc>${BASE}${page.loc}</loc>\n    <changefreq>${page.changefreq}</changefreq>\n    <priority>${page.priority}</priority>\n    <lastmod>${now}</lastmod>\n  </url>\n`;
+    }
+    for (const biz of businesses) {
+      if (!biz.shortId) continue;
+      const lastmod = biz.updatedAt ? new Date(biz.updatedAt).toISOString().split("T")[0] : now;
+      xml += `  <url>\n    <loc>${BASE}/places/${biz.shortId}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n`;
+    }
+    xml += `</urlset>`;
+    res.setHeader("Content-Type", "application/xml; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    res.send(xml);
+  } catch (err) {
+    console.error("[Sitemap] 생성 오류:", err);
+    res.status(500).send("Failed to generate sitemap");
+  }
+});
 
 declare module "http" {
   interface IncomingMessage {
