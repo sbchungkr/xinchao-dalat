@@ -49,7 +49,7 @@ const SHOP_PASSWORDS: Record<string, string> = {
 
 // Shop display names
 const SHOP_NAMES: Record<string, string> = {
-  "kim-gia": "KimGia 환전소(한시장)",
+  "kim-gia": "KimGia환전소(한시장)",
   "kim-yen": "Kim Yen 환전소(한시장)",
   "prime": "Prime 환전소(안트엉)",
   "yes": "Yes 환전소(미케비치)",
@@ -543,9 +543,9 @@ export default function Currency() {
                   data-testid={`live-rate-${rate.id}`}
                 >
                   <div className="mb-2">
-                    <div className="flex items-start gap-1">
+                    <div className="flex items-center gap-1">
                       <div 
-                        className="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5"
+                        className="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0 self-center"
                         style={{ backgroundColor: `${primaryColor}20` }}
                       >
                         <Store className="w-3.5 h-3.5" style={{ color: primaryColor }} />
@@ -554,7 +554,7 @@ export default function Currency() {
                         {rate.shopName}
                       </div>
                     </div>
-                    <div className="flex items-center gap-0.5 text-[10px] text-[#999999] mt-0.5">
+                    <div className="flex items-center gap-0.5 text-xs text-[#999999] mt-0.5">
                       <Calendar className="w-2.5 h-2.5" />
                       <span>{rate.lastUpdated === '미입력' ? '환율 미입력' : `${rate.lastUpdated} 기준`}</span>
                     </div>
