@@ -1657,7 +1657,9 @@ ${relationContext}
       prevStartDate.setDate(prevStartDate.getDate() - days);
 
       // analyticsEvents를 유일한 방문자 소스로 사용 (비회원·관리자·회원 모두 포함)
-      const allEvents = await db.select().from(analyticsEvents);
+      // 성능을 위해 prev 기간부터의 이벤트만 조회
+      const { gte } = await import("drizzle-orm");
+      const allEvents = await db.select().from(analyticsEvents).where(gte(analyticsEvents.createdAt, prevStartDate));
       const allUsers = await db.select().from(users);
 
       const periodEvents = allEvents.filter(e => e.createdAt && new Date(e.createdAt) >= startDate);
@@ -1698,16 +1700,19 @@ ${relationContext}
       const bounceRate = totalVisitors > 0 ? Math.round((singlePageCount / totalVisitors) * 1000) / 10 : 0;
 
       // 평균 세션 시간: 동일 sessionId의 첫·마지막 이벤트 시간 차이
+      const sessionTimes: Record<string, number[]> = {};
+      for (const e of periodPageViews) {
+        if (!e.createdAt) continue;
+        const sid = e.sessionId || e.ipAddress || "unknown";
+        (sessionTimes[sid] = sessionTimes[sid] || []).push(new Date(e.createdAt).getTime());
+      }
       let totalSessionMs = 0;
       let sessionCount = 0;
-      for (const [, count] of Object.entries(sidPageCount)) {
-        if (count >= 2) {
-          const sidEvents = periodPageViews.filter(e => (e.sessionId || e.ipAddress || "unknown") === Object.keys(sidPageCount).find(k => sidPageCount[k] === count));
-          if (sidEvents.length >= 2) {
-            const times = sidEvents.map(e => new Date(e.createdAt!).getTime()).sort((a, b) => a - b);
-            totalSessionMs += times[times.length - 1] - times[0];
-            sessionCount++;
-          }
+      for (const times of Object.values(sessionTimes)) {
+        if (times.length >= 2) {
+          times.sort((a, b) => a - b);
+          totalSessionMs += times[times.length - 1] - times[0];
+          sessionCount++;
         }
       }
       const avgSessionMs = sessionCount > 0 ? totalSessionMs / sessionCount : 0;
@@ -1741,22 +1746,36 @@ ${relationContext}
         });
       }
 
-      // 인기 페이지
+      // 인기 페이지 (상세 경로는 부모 경로로 그룹핑)
+      const normalizePath = (raw: string): string => {
+        const p = raw.split("?")[0].split("#")[0].replace(/\/+$/, "") || "/";
+        if (p === "/") return "/";
+        // /places/123 → /places/:id, /guides/abc → /guides/:id 등
+        const m = p.match(/^(\/[^/]+)\/[^/]+$/);
+        if (m) return `${m[1]}/:id`;
+        return p;
+      };
       const pageCountMap: Record<string, number> = {};
       for (const e of periodPageViews) {
         if (e.metadata) {
           const meta = typeof e.metadata === "string" ? JSON.parse(e.metadata) : e.metadata;
-          const page = (meta as any)?.path || (meta as any)?.page || (meta as any)?.url || "기타";
+          const raw = (meta as any)?.path || (meta as any)?.page || (meta as any)?.url || "기타";
+          const page = normalizePath(String(raw));
           pageCountMap[page] = (pageCountMap[page] || 0) + 1;
         }
       }
       const pageNameMap: Record<string, string> = {
         "/": "홈페이지",
-        "/places": "다낭핫플레이스",
+        "/places": "다낭핫플레이스 (목록)",
+        "/places/:id": "다낭핫플레이스 (상세)",
         "/premium": "공지/뉴스/게시판",
+        "/premium/:id": "공지/뉴스/게시판 (상세)",
+        "/guides": "프리미엄 가이드",
+        "/guides/:id": "프리미엄 가이드 (상세)",
         "/travel-tips": "다낭여행 도우미",
         "/communication-cards": "베트남어 소통카드",
         "/community": "커뮤니티",
+        "/community/:id": "커뮤니티 (게시글)",
         "/itinerary": "일정 플래너",
         "/currency": "환율 정보",
         "/checklist": "체크리스트",
@@ -1765,6 +1784,10 @@ ${relationContext}
         "/spots": "관광코스",
         "/airport": "공항입국가이드",
         "/emergency": "긴급상황",
+        "/my-list": "내 즐겨찾기",
+        "/admin": "관리자 대시보드",
+        "/business-inquiry": "업소 문의",
+        "/business-reservations": "예약 관리",
       };
       const totalPageHits = Math.max(Object.values(pageCountMap).reduce((s, v) => s + v, 0), 1);
       const popularPages = Object.entries(pageCountMap)
