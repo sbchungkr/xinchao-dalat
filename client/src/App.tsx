@@ -130,6 +130,20 @@ function Routes() {
         <Route path="/checklist" component={Checklist} />
         <Route path="/phrases" component={Phrases} />
         <Route path="/travel-tips" component={TravelTips} />
+        <Route path="/guides">
+          {() => {
+            const [, setLocation] = useLocation();
+            useEffect(() => { setLocation("/travel-tips", { replace: true }); }, []);
+            return null;
+          }}
+        </Route>
+        <Route path="/guides/:id">
+          {(params) => {
+            const [, setLocation] = useLocation();
+            useEffect(() => { setLocation(`/premium-guide/${params.id}`, { replace: true }); }, []);
+            return null;
+          }}
+        </Route>
         <Route path="/premium" component={Premium} />
         <Route path="/premium-guide/:id" component={PremiumGuideDetail} />
         <Route path="/weather" component={Weather} />

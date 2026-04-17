@@ -27,7 +27,7 @@ app.get("/sitemap.xml", async (_req: Request, res: Response) => {
       { loc: "/",              changefreq: "daily",   priority: "1.0" },
       { loc: "/places",        changefreq: "daily",   priority: "0.9" },
       { loc: "/currency",      changefreq: "hourly",  priority: "0.8" },
-      { loc: "/guides",        changefreq: "weekly",  priority: "0.8" },
+      { loc: "/travel-tips",   changefreq: "weekly",  priority: "0.8" },
       { loc: "/community",     changefreq: "daily",   priority: "0.7" },
       { loc: "/itinerary",     changefreq: "weekly",  priority: "0.6" },
       { loc: "/communication", changefreq: "monthly", priority: "0.6" },
