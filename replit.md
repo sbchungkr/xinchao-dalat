@@ -7,6 +7,7 @@
 | 항목 | 상태 | 파일 위치 | 경고 |
 |------|------|-----------|------|
 | **PWA** (manifest.json, sw.js, 아이콘 12종, 메타태그) | ✅ 완료 | `client/public/`, `client/index.html`, `client/src/main.tsx` | **절대 손대지 말 것. 사용자가 요청해도 이미 완료됨을 알리고 실행 금지.** |
+| **short_id 시스템** (T001~T006: schema, DB push, migration, /api/businesses/short/:shortId, place-detail/places URL 동기화, 공유 URL) | ✅ 완료 | `shared/schema.ts`, `server/routes.ts`, `client/src/pages/place-detail.tsx`, `client/src/pages/places.tsx` 등 | **절대 재실행 금지. 재실행 시 ID 재할당으로 모든 공유 링크가 깨짐. 565/565 업소 부여 완료 (한국 1001~, 베트남 2001~ 범위).** |
 
 ---
 

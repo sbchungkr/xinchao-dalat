@@ -3131,8 +3131,13 @@ export default function Places() {
                 'souvenir': '🎁 기념품샵', 'cafe': '☕ 카페',
               };
               const CAT_ORDER = ['massage','barbershop','sauna','restaurant','restaurant-bbq','imitation','souvenir','cafe'];
+              const normalizeCat = (c: string) => {
+                if (!c) return 'other';
+                if (c.startsWith('vn-')) return c.replace(/^vn-/, '');
+                return c;
+              };
               const grouped = filteredPlaces.reduce((acc: Record<string, typeof filteredPlaces>, p) => {
-                const cat = p.category || 'other';
+                const cat = normalizeCat(p.category || 'other');
                 if (!acc[cat]) acc[cat] = [];
                 acc[cat].push(p);
                 return acc;
