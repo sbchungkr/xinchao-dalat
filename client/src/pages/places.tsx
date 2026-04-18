@@ -3212,12 +3212,6 @@ export default function Places() {
                 </div>
               ));
             })()}
-            {!businessesLoading && filteredPlaces.length === 0 && (
-              <div className="text-center py-12">
-                <Building2 className="w-12 h-12 mx-auto text-[#CCCCCC] mb-3" />
-                <p className="text-[#999999]">제휴업소가 없습니다</p>
-              </div>
-            )}
             {selectedPartner === "navercafe-danangdokkaebi" && (
               <div className="mt-6">
                 <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2 text-sm">
