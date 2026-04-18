@@ -496,26 +496,6 @@ export default function PlaceDetailPage() {
               </div>
               <p className="text-xs text-[#999999] dark:text-[#888888] mt-0.5">{subcategoryName}</p>
               <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-3 leading-relaxed whitespace-pre-line">{convertKakaoEmoticons(apiBusiness.description)}</p>
-              {apiBusiness.id === "navercafe-danangdokkaebi" && (
-                <div className="mt-4">
-                  <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2 text-sm">
-                    <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                    다낭도깨비 추천 장소 지도
-                  </h3>
-                  <div className="rounded-xl overflow-hidden border border-[#E5E7EB] dark:border-[#2A2C2E]">
-                    <iframe
-                      src="https://www.google.com/maps/d/embed?mid=1_pqN1aZ9I_iznWACM9hTcKiDgPakUpI&ehbc=2E312F"
-                      width="100%"
-                      height="400"
-                      style={{ border: 0 }}
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      title="다낭도깨비 추천 장소 지도"
-                      data-testid="iframe-dokkebi-map"
-                    />
-                  </div>
-                </div>
-              )}
             </div>
 
             {activeAlerts.length > 0 && (
