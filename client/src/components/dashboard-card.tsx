@@ -93,18 +93,20 @@ export function DashboardCard({
                   {badge}
                 </span>
               )}
-              <h3 className="text-base font-bold text-black dark:text-white leading-tight line-clamp-2">
-                {title.includes('\n') ? (
-                  title.split('\n').map((line, i) => (
-                    <span key={i}>
-                      {line}
-                      {i < title.split('\n').length - 1 && <br />}
-                    </span>
-                  ))
-                ) : title}
+              <h3 className="text-base font-bold text-black dark:text-white leading-tight line-clamp-2 flex items-start gap-1.5">
+                <Icon className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: finalIconColor }} />
+                <span>
+                  {title.includes('\n') ? (
+                    title.split('\n').map((line, i) => (
+                      <span key={i}>
+                        {line}
+                        {i < title.split('\n').length - 1 && <br />}
+                      </span>
+                    ))
+                  ) : title}
+                </span>
               </h3>
             </div>
-            <Icon className="hidden" />
           </div>
         )}
       </div>
