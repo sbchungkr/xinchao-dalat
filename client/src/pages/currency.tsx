@@ -817,7 +817,7 @@ export default function Currency() {
                     {/* 카드 내부: 실시간 환전율 */}
                     {rate ? (
                       <div
-                        className="rounded-lg py-1.5 px-1 mb-0 space-y-0.5"
+                        className="rounded-lg pt-1.5 pb-1 px-1 mb-0 space-y-0.5"
                         style={{ backgroundColor: `${primaryColor}10` }}
                         data-testid={`live-rate-${location.id}`}
                       >
@@ -848,7 +848,7 @@ export default function Currency() {
                       </div>
                     ) : (
                       <div
-                        className="rounded-lg py-1.5 px-1 mb-0 space-y-0.5"
+                        className="rounded-lg pt-1.5 pb-1 px-1 mb-0 space-y-0.5"
                         style={{ backgroundColor: `${primaryColor}10` }}
                         data-testid={`live-rate-${location.id}`}
                       >
@@ -879,8 +879,8 @@ export default function Currency() {
           <div className="flex items-center justify-between gap-2 mt-3">
             <div className="flex items-center gap-1.5 flex-1 min-w-0">
               <AlertCircle className="w-3.5 h-3.5 text-[#999] flex-shrink-0" />
-              <span className="text-xs text-[#999999] tracking-tight">
-                환전율은 매일 수차례 업데이트 됩니다. 카드를 눌러 상세정보 확인.
+              <span className="text-xs text-[#999999] tracking-tight truncate">
+                환전율은 매일 수차례 업데이트 됩니다.
               </span>
             </div>
             <button
