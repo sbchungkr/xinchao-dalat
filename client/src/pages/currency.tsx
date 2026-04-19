@@ -761,20 +761,6 @@ export default function Currency() {
               <Store className="w-5 h-5" style={{ color: primaryColor }} />
               실시간 환전소 시세
             </h2>
-            <button
-              onClick={() => setShowAdminModal(true)}
-              className="flex items-center gap-1 px-2 py-1 text-xs rounded-md bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB] hover:bg-[#D0D0D0] dark:hover:bg-[#505254] transition-colors"
-              data-testid="button-admin-rates"
-            >
-              <Settings className="w-3 h-3" />
-              관리
-            </button>
-          </div>
-          <div className="flex items-center gap-1.5 mb-3">
-            <AlertCircle className="w-3.5 h-3.5 text-[#999]" />
-            <span className="text-xs text-[#999999] tracking-tight">
-              환전율은 매일 수차례 업데이트 됩니다. 카드를 눌러 상세정보 확인.
-            </span>
           </div>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {mergedLocations.map((location) => {
@@ -855,8 +841,8 @@ export default function Currency() {
                             <span className="text-[13px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">원화×{transferRaw}동</span>
                           </div>
                         )}
-                        <div className="flex items-center gap-0.5 text-[11px] text-[#999999] pt-0.5">
-                          <Calendar className="w-2.5 h-2.5" />
+                        <div className="flex items-center gap-1 text-[12px] text-[#999999] pt-2">
+                          <Calendar className="w-3 h-3" />
                           <span>{rate.lastUpdated === '미입력' ? '미입력' : `${rate.lastUpdated} 기준`}</span>
                         </div>
                       </div>
@@ -890,6 +876,22 @@ export default function Currency() {
               <div className="w-5 h-5 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
             </div>
           )}
+          <div className="flex items-center justify-between gap-2 mt-3">
+            <div className="flex items-center gap-1.5 flex-1 min-w-0">
+              <AlertCircle className="w-3.5 h-3.5 text-[#999] flex-shrink-0" />
+              <span className="text-xs text-[#999999] tracking-tight">
+                환전율은 매일 수차례 업데이트 됩니다. 카드를 눌러 상세정보 확인.
+              </span>
+            </div>
+            <button
+              onClick={() => setShowAdminModal(true)}
+              className="flex items-center gap-1 px-2 py-1 text-xs rounded-md bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB] hover:bg-[#D0D0D0] dark:hover:bg-[#505254] transition-colors flex-shrink-0"
+              data-testid="button-admin-rates"
+            >
+              <Settings className="w-3 h-3" />
+              관리
+            </button>
+          </div>
         </div>
 
         <div 
