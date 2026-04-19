@@ -644,42 +644,36 @@ export default function PlaceDetailPage() {
               </>
             ) : (
               <>
+                {services.length > 0 && (
                 <div>
                   <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                     <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
                     서비스
                   </h3>
-                  {services.length > 0 ? (
-                    <div className="flex flex-wrap gap-2">
-                      {services.map((service, idx) => (
-                        <span key={idx} className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E0E0E0] dark:border-[#444444] text-[#666666] dark:text-[#BBBBBB] bg-[#F8F9FA] dark:bg-[#333333]">
-                          {service}
-                        </span>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-sm text-[#999999]">서비스 정보 없음</p>
-                  )}
+                  <div className="flex flex-wrap gap-2">
+                    {services.map((service, idx) => (
+                      <span key={idx} className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E0E0E0] dark:border-[#444444] text-[#666666] dark:text-[#BBBBBB] bg-[#F8F9FA] dark:bg-[#333333]">
+                        {service}
+                      </span>
+                    ))}
+                  </div>
                 </div>
+                )}
 
-                {!isTourAgency && !isTransportBooking && (
+                {!isTourAgency && !isTransportBooking && menuItems.length > 0 && (
                 <div>
                   <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                     <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
                     {apiBusiness.menuTitle || "메뉴 가격표"}
                   </h3>
-                  {menuItems.length > 0 ? (
-                    <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl overflow-hidden">
-                      {menuItems.map((item, idx) => (
-                        <div key={idx} className={`flex justify-between items-center px-4 py-3 ${idx !== menuItems.length - 1 ? "border-b border-[#E8E8E8] dark:border-[#333333]" : ""}`}>
-                          <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
-                          <span className="text-sm font-medium" style={{ color: primaryColor }}>{item.price}</span>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-sm text-[#999999]">메뉴 정보 없음</p>
-                  )}
+                  <div className="bg-[#F8F9FA] dark:bg-[#1A1A1A] rounded-xl overflow-hidden">
+                    {menuItems.map((item, idx) => (
+                      <div key={idx} className={`flex justify-between items-center px-4 py-3 ${idx !== menuItems.length - 1 ? "border-b border-[#E8E8E8] dark:border-[#333333]" : ""}`}>
+                        <span className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{item.name}</span>
+                        <span className="text-sm font-medium" style={{ color: primaryColor }}>{item.price}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
                 )}
 
