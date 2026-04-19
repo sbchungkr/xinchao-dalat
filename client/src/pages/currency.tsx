@@ -791,9 +791,6 @@ export default function Currency() {
                         (e.target as HTMLImageElement).src = EXCHANGE_IMAGES[location.id] || 'https://via.placeholder.com/300x120?text=Exchange';
                       }}
                     />
-                    <div className="absolute bottom-2 left-2 bg-black/60 px-2 py-0.5 rounded">
-                      <span className="text-white text-[11px] font-medium">환전소</span>
-                    </div>
                     <button
                       className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/30 flex items-center justify-center border-none cursor-pointer"
                       onClick={(e) => {
