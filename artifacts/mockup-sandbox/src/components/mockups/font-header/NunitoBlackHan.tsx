@@ -16,7 +16,7 @@ export function NunitoBlackHan() {
         setIdx((p) => (p + 1) % titles.length);
         setTimeout(() => setVis(true), 50);
       }, 400);
-    }, 3500);
+    }, 5000);
     return () => clearInterval(t);
   }, []);
 
