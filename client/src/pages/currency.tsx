@@ -39,6 +39,14 @@ const EXCHANGE_BUSINESS_IDS: Record<string, string> = {
   "5": "vn-yes-exchange",
 };
 
+// Mapping from static location IDs to shop keys (for rate lookup)
+const LOCATION_TO_SHOP_KEY: Record<string, string> = {
+  "1": "kim-gia",
+  "2": "kim-yen",
+  "4": "prime",
+  "5": "yes",
+};
+
 // Shop-specific passwords
 const SHOP_PASSWORDS: Record<string, string> = {
   "kim-gia": "1111",
@@ -127,6 +135,22 @@ export default function Currency() {
         };
       });
   }, [exchangeBusinessMap, exchangeFetched]);
+
+  // Build map: location.id → matching live ExchangeRate (so we can render rates inside the location cards)
+  const ratesByLocationId = useMemo(() => {
+    const norm = (s: string) => (s || "").replace(/\s+/g, "").toLowerCase();
+    const normNameToKey: Record<string, string> = {};
+    Object.entries(SHOP_NAMES).forEach(([key, name]) => { normNameToKey[norm(name)] = key; });
+    const keyToLocId: Record<string, string> = {};
+    Object.entries(LOCATION_TO_SHOP_KEY).forEach(([locId, key]) => { keyToLocId[key] = locId; });
+    const map: Record<string, ExchangeRate> = {};
+    liveRates.forEach((rate) => {
+      const key = normNameToKey[norm(rate.shopName)];
+      const locId = key ? keyToLocId[key] : undefined;
+      if (locId) map[locId] = rate;
+    });
+    return map;
+  }, [liveRates]);
 
   // Chart state
   const [chartRange, setChartRange] = useState<"day" | "week" | "month">("week");
@@ -523,7 +547,9 @@ export default function Currency() {
           </span>
         </div>
 
-        <div className="mb-5">
+        {/* (구) 실시간 환전소 시세 섹션은 아래 "환전소 위치" 카드 내부로 통합되었습니다. 관리 기능은 환전소 위치 헤더의 관리 버튼으로 이동. */}
+        {false && (
+          <div className="mb-5">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
             <Store className="w-5 h-5" style={{ color: primaryColor }} />
             실시간 환전소 시세
@@ -607,6 +633,7 @@ export default function Currency() {
             </button>
           </div>
         </div>
+        )}
 
         {/* Kim Gia Exchange Rate History Chart */}
         <div className="mb-5">
@@ -729,17 +756,35 @@ export default function Currency() {
         </div>
 
         <div className="mb-5">
-          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-            <Store className="w-5 h-5" style={{ color: primaryColor }} />
-            환전소 위치
-          </h2>
+          <div className="flex items-center justify-between mb-2">
+            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
+              <Store className="w-5 h-5" style={{ color: primaryColor }} />
+              실시간 환전소
+            </h2>
+            <button
+              onClick={() => setShowAdminModal(true)}
+              className="flex items-center gap-1 px-2 py-1 text-xs rounded-md bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB] hover:bg-[#D0D0D0] dark:hover:bg-[#505254] transition-colors"
+              data-testid="button-admin-rates"
+            >
+              <Settings className="w-3 h-3" />
+              관리
+            </button>
+          </div>
+          <div className="flex items-center gap-1.5 mb-3">
+            <AlertCircle className="w-3.5 h-3.5 text-[#999]" />
+            <span className="text-xs text-[#999999] tracking-tight">
+              환전율은 매일 수차례 업데이트 됩니다. 카드를 눌러 상세정보 확인.
+            </span>
+          </div>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {mergedLocations.map((location) => {
               const hasBusinessPage = EXCHANGE_BUSINESS_IDS[location.id];
+              const rate = ratesByLocationId[location.id];
+              const transferRaw = rate ? ((rate as any).transferRate || "").replace(/원화\s*[\*×]\s*/g, "").replace(/\s*동\s*$/, "").trim() : "";
               return (
                 <div
                   key={location.id}
-                  className="bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all hover:scale-[0.98] hover:opacity-90"
+                  className="bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all hover:scale-[0.98] hover:opacity-90 flex flex-col"
                   onClick={() => {
                     if (hasBusinessPage) {
                       const bizId = EXCHANGE_BUSINESS_IDS[location.id];
@@ -778,11 +823,46 @@ export default function Currency() {
                       />
                     </button>
                   </div>
-                  <div className="p-3">
-                    <div className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 whitespace-pre-line leading-snug">
+                  <div className="p-3 flex flex-col flex-1">
+                    <div className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1.5 whitespace-pre-line leading-snug">
                       {location.name}
                     </div>
-                    <div className="flex items-center gap-1 cursor-pointer">
+
+                    {/* 카드 내부: 실시간 환전율 */}
+                    {rate ? (
+                      <div
+                        className="rounded-lg p-2 mb-2 space-y-1"
+                        style={{ backgroundColor: `${primaryColor}10` }}
+                        data-testid={`live-rate-${location.id}`}
+                      >
+                        {rate.usdToVnd === '미입력' ? (
+                          <div className="text-[11px] text-[#999999] text-center py-1">환율 입력 대기 중</div>
+                        ) : (
+                          <>
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="text-[11px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.usdAmount || 100}달러</span>
+                              <span className="text-[12px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.usdToVnd}동</span>
+                            </div>
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="text-[11px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{(rate.krwAmount || 50000).toLocaleString()}원</span>
+                              <span className="text-[12px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.krwToVnd}동</span>
+                            </div>
+                          </>
+                        )}
+                        {transferRaw && (
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="text-[11px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">계좌이체</span>
+                            <span className="text-[12px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">원화×{transferRaw}동</span>
+                          </div>
+                        )}
+                        <div className="flex items-center gap-0.5 text-[10px] text-[#999999] pt-0.5">
+                          <Calendar className="w-2.5 h-2.5" />
+                          <span>{rate.lastUpdated === '미입력' ? '미입력' : `${rate.lastUpdated} 기준`}</span>
+                        </div>
+                      </div>
+                    ) : null}
+
+                    <div className="flex items-center gap-1 cursor-pointer mt-auto">
                       {hasBusinessPage ? (
                         <>
                           <ChevronRight className="w-3 h-3" style={{ color: primaryColor }} />
@@ -800,6 +880,11 @@ export default function Currency() {
               );
             })}
           </div>
+          {ratesLoading && (
+            <div className="flex items-center justify-center py-3">
+              <div className="w-5 h-5 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
+            </div>
+          )}
         </div>
 
         <div 

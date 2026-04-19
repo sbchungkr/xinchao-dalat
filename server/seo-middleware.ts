@@ -180,6 +180,10 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
 };
 
 export function setupSeoMiddleware(app: Express) {
+  // dev 모드에서는 SEO 주입을 건너뜀 — dist/public/index.html은 빌드 시점의 해시된 번들을 참조해서
+  // dev 서버에선 JS 로드 실패(MIME) 또는 stale 코드를 야기함. Vite dev 미들웨어가 처리하도록 통과.
+  if (process.env.NODE_ENV !== "production") return;
+
   app.get(["/places/:id", "/places/:id/*"], async (req: Request, res: Response, next: NextFunction) => {
     if (req.path.startsWith("/api/") || req.path.match(/\.\w+$/)) return next();
 
