@@ -58,7 +58,7 @@ export default function Weather() {
   const renderCompactCard = (data: WeatherData, index: number) => (
     <div 
       key={index} 
-      className="flex-1 bg-white dark:bg-[#1A1A1A] rounded-2xl p-2.5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
+      className="flex-1 bg-[#F8F8F8] dark:bg-[#252525] rounded-2xl p-2.5"
       data-testid={`card-weather-${data.location}`}
     >
       <div className="mb-1">
@@ -229,26 +229,6 @@ export default function Weather() {
         icon={Cloud}
       />
       <div className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
-        <div className="flex justify-between items-center mb-4">
-          <span className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">실시간 날씨 정보</span>
-          <button
-            className="w-10 h-10 rounded-full flex items-center justify-center transition-opacity"
-            onClick={refetch}
-            disabled={loading}
-            style={{ backgroundColor: `${primaryColor}15` }}
-            data-testid="button-refresh"
-          >
-            {loading ? (
-              <div 
-                className="w-5 h-5 border-2 rounded-full animate-spin"
-                style={{ borderColor: '#E6E6E6', borderTopColor: primaryColor }}
-              />
-            ) : (
-              <FiRefreshCw size={20} style={{ color: primaryColor }} />
-            )}
-          </button>
-        </div>
-
         {loading && weather.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20">
             <div 
@@ -270,10 +250,34 @@ export default function Weather() {
           </div>
         ) : (
           <>
-            <div className="flex gap-2 mb-3">
-              {weather.slice(0, 2).map((data, index) => renderCompactCard(data, index))}
+            <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-realtime-weather">
+              <div className="flex justify-between items-center mb-3">
+                <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
+                  <Cloud className="w-5 h-5" style={{ color: primaryColor }} />
+                  실시간 날씨 정보
+                </span>
+                <button
+                  className="w-8 h-8 rounded-full flex items-center justify-center transition-opacity"
+                  onClick={refetch}
+                  disabled={loading}
+                  style={{ backgroundColor: `${primaryColor}15` }}
+                  data-testid="button-refresh"
+                >
+                  {loading ? (
+                    <div
+                      className="w-4 h-4 border-2 rounded-full animate-spin"
+                      style={{ borderColor: '#E6E6E6', borderTopColor: primaryColor }}
+                    />
+                  ) : (
+                    <FiRefreshCw size={16} style={{ color: primaryColor }} />
+                  )}
+                </button>
+              </div>
+              <div className="flex gap-2 mb-2">
+                {weather.slice(0, 2).map((data, index) => renderCompactCard(data, index))}
+              </div>
+              {danangData && renderDanangCard(danangData)}
             </div>
-            {danangData && renderDanangCard(danangData)}
             {renderTimeBasedOutfit()}
             {danangForecast.length > 0 && renderForecastSection()}
 
