@@ -37,7 +37,7 @@ export function PoppinsNotoSans() {
           >
             <div
               className="text-white leading-tight"
-              style={{ fontFamily: `'${cur.mainFont}', sans-serif`, fontWeight: 800, fontSize: "22px" }}
+              style={{ fontFamily: `'${cur.mainFont}', sans-serif`, fontWeight: 900, fontSize: "22px" }}
             >
               {cur.main}
             </div>
