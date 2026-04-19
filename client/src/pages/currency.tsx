@@ -809,10 +809,10 @@ export default function Currency() {
                     </button>
                   </div>
                   <div className="px-1.5 py-2 flex flex-col flex-1">
-                    <div className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1.5 whitespace-pre-line leading-snug">
+                    <div className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-0.5 whitespace-pre-line leading-snug">
                       {location.name}
                     </div>
-                    <div className="h-px bg-[#E0E0E0] dark:bg-[#404244] mb-1.5" />
+                    <div className="h-px bg-[#E0E0E0] dark:bg-[#404244] mb-0.5" />
 
                     {/* 카드 내부: 실시간 환전율 */}
                     {rate ? (
