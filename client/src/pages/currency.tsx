@@ -154,6 +154,7 @@ export default function Currency() {
 
   // Chart state
   const [chartRange, setChartRange] = useState<"day" | "week" | "month">("week");
+  const [selectedPair, setSelectedPair] = useState<"usd-krw" | "krw-vnd" | "usd-vnd">("usd-krw");
   
   // Exchange rate history query
   const { data: historyData, isLoading: historyLoading } = useQuery<ExchangeHistoryData>({
@@ -347,45 +348,46 @@ export default function Currency() {
       />
 
       <div className="px-4 py-4 max-w-4xl mx-auto">
-        <div 
-          className="rounded-[20px] p-3 mb-5 bg-white dark:bg-[#1A1A1A] shadow-sm"
-          data-testid="rate-header-card"
-        >
-          <div className="flex justify-between items-center mb-3">
-            <div style={{ width: 32 }} />
-            <span className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] text-center flex-1">실시간 기준환율</span>
+        <div className="mb-5" data-testid="rate-header-card">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">실시간 기준환율</span>
             <button
-              className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-7 h-7 rounded-lg flex items-center justify-center border-none cursor-pointer transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
               style={{ backgroundColor: `${primaryColor}20` }}
               onClick={refetch}
               disabled={loading}
               data-testid="button-refresh-rate"
             >
               {loading ? (
-                <div className="w-4 h-4 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
+                <div className="w-3.5 h-3.5 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
               ) : (
-                <RefreshCw className="w-4 h-4" style={{ color: primaryColor }} />
+                <RefreshCw className="w-3.5 h-3.5" style={{ color: primaryColor }} />
               )}
             </button>
           </div>
-          <div className="flex justify-between items-center gap-0.5">
-            <div className="flex-1 text-center px-0.5">
-              <div className="text-xs text-[#999999] mb-0.5">원 - 달러</div>
-              <div className="inline-block px-1 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/30 text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">$1={rateDisplay.krwPerUsd.toLocaleString()}원</div>
-            </div>
-            <div className="w-px h-10 bg-[#E0E0E0] dark:bg-[#404244]" />
-            <div className="flex-1 text-center px-0.5">
-              <div className="text-xs text-[#999999] mb-0.5">원 - 동</div>
-              <div className="inline-block px-1 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/30 text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">1원={rateDisplay.vndPerKrw}동</div>
-            </div>
-            <div className="w-px h-10 bg-[#E0E0E0] dark:bg-[#404244]" />
-            <div className="flex-1 text-center px-0.5">
-              <div className="text-xs text-[#999999] mb-0.5">달러 - 동</div>
-              <div className="inline-block px-1 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/30 text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">$1={rateDisplay.vndPerUsd.toLocaleString()}동</div>
-            </div>
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { key: "usd-krw" as const, label: "원-달러", value: `₩${rateDisplay.krwPerUsd.toLocaleString()}` },
+              { key: "krw-vnd" as const, label: "원-동", value: `₫${rateDisplay.vndPerKrw}` },
+              { key: "usd-vnd" as const, label: "달러-동", value: `₫${rateDisplay.vndPerUsd.toLocaleString()}` },
+            ].map((pair) => {
+              const active = selectedPair === pair.key;
+              return (
+                <button
+                  key={pair.key}
+                  onClick={() => setSelectedPair(pair.key)}
+                  className="rounded-2xl px-2 py-3 bg-white dark:bg-[#1A1A1A] shadow-sm transition-all text-center cursor-pointer"
+                  style={active ? { boxShadow: `0 0 0 2px ${primaryColor}` } : {}}
+                  data-testid={`rate-pair-${pair.key}`}
+                >
+                  <div className="text-[11px] text-[#999999] mb-1">{pair.label}</div>
+                  <div className="text-sm font-bold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{pair.value}</div>
+                </button>
+              );
+            })}
           </div>
           {lastUpdated && (
-            <div className="text-center text-xs text-[#999999] mt-3">마지막 업데이트: {lastUpdated}</div>
+            <div className="text-center text-xs text-[#999999] mt-2">마지막 업데이트: {lastUpdated}</div>
           )}
         </div>
 
@@ -792,7 +794,7 @@ export default function Currency() {
                       }}
                     />
                     <button
-                      className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/30 flex items-center justify-center border-none cursor-pointer"
+                      className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white shadow-md flex items-center justify-center border-none cursor-pointer hover:scale-105 transition-transform"
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleFavorite('exchange', location.id, location.name, location.image || EXCHANGE_IMAGES[location.id], location.mapUrl);
@@ -800,9 +802,9 @@ export default function Currency() {
                       data-testid={`favorite-exchange-${location.id}`}
                     >
                       <Heart 
-                        className="w-5 h-5" 
+                        className="w-4 h-4" 
                         fill={isFavorite(location.id, 'exchange') ? "#FF6B6B" : "none"}
-                        stroke={isFavorite(location.id, 'exchange') ? "#FF6B6B" : "white"}
+                        stroke={isFavorite(location.id, 'exchange') ? "#FF6B6B" : "#999999"}
                       />
                     </button>
                   </div>
