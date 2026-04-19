@@ -371,9 +371,9 @@ export default function Currency() {
             </div>
             <div className="grid grid-cols-3 gap-2">
               {[
-                { key: "usd-krw" as const, label: "원-달러", value: `₩${rateDisplay.krwPerUsd.toLocaleString()}` },
-                { key: "krw-vnd" as const, label: "원-동", value: `₫${rateDisplay.vndPerKrw}` },
-                { key: "usd-vnd" as const, label: "달러-동", value: `₫${rateDisplay.vndPerUsd.toLocaleString()}` },
+                { key: "usd-krw" as const, label: "원 - 달러", value: `$1=${rateDisplay.krwPerUsd.toLocaleString()}원` },
+                { key: "krw-vnd" as const, label: "원 - 동", value: `1원=${rateDisplay.vndPerKrw}동` },
+                { key: "usd-vnd" as const, label: "달러 - 동", value: `$1=${rateDisplay.vndPerUsd.toLocaleString()}동` },
               ].map((pair) => {
                 const active = selectedPair === pair.key;
                 return (
