@@ -1044,16 +1044,20 @@ export default function Currency() {
                 onClick={() => openMap(card.mapUrl)}
                 data-testid={`atm-card-${card.id}`}
               >
-                <div className="flex items-start gap-2 w-full">
+                <div className="flex items-start gap-1 w-full">
                   <div 
-                    className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
+                    className="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0"
                     style={{ backgroundColor: `${primaryColor}20` }}
                   >
-                    <CreditCard className="w-3.5 h-3.5" style={{ color: primaryColor }} />
+                    <CreditCard className="w-3 h-3" style={{ color: primaryColor }} />
                   </div>
-                  <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight flex-1 whitespace-pre-line text-center mt-2">{card.name}</div>
+                  <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight flex-1 text-center mt-1.5 min-w-0">
+                    {card.name.split('\n').map((line, i) => (
+                      <div key={i} className="whitespace-nowrap">{line}</div>
+                    ))}
+                  </div>
                   <button
-                    className="w-6 h-6 flex items-center justify-center border-none bg-transparent cursor-pointer flex-shrink-0"
+                    className="w-5 h-5 flex items-center justify-center border-none bg-transparent cursor-pointer flex-shrink-0"
                     onClick={(e) => {
                       e.stopPropagation();
                       toggleFavorite('card', card.id, card.name.replace('\n', ' '), undefined, card.mapUrl);
