@@ -759,7 +759,7 @@ export default function Currency() {
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
               <Store className="w-5 h-5" style={{ color: primaryColor }} />
-              실시간 환전소
+              실시간 환전소 시세
             </h2>
             <button
               onClick={() => setShowAdminModal(true)}
@@ -831,50 +831,55 @@ export default function Currency() {
                     {/* 카드 내부: 실시간 환전율 */}
                     {rate ? (
                       <div
-                        className="rounded-lg p-2 mb-2 space-y-1"
+                        className="rounded-lg py-2 px-1.5 mb-1 space-y-1"
                         style={{ backgroundColor: `${primaryColor}10` }}
                         data-testid={`live-rate-${location.id}`}
                       >
                         {rate.usdToVnd === '미입력' ? (
-                          <div className="text-[11px] text-[#999999] text-center py-1">환율 입력 대기 중</div>
+                          <div className="text-[12px] text-[#999999] text-center py-1">환율 입력 대기 중</div>
                         ) : (
                           <>
                             <div className="flex items-center justify-between gap-1">
-                              <span className="text-[11px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.usdAmount || 100}달러</span>
-                              <span className="text-[12px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.usdToVnd}동</span>
+                              <span className="text-[12px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.usdAmount || 100}달러</span>
+                              <span className="text-[13px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.usdToVnd}동</span>
                             </div>
                             <div className="flex items-center justify-between gap-1">
-                              <span className="text-[11px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{(rate.krwAmount || 50000).toLocaleString()}원</span>
-                              <span className="text-[12px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.krwToVnd}동</span>
+                              <span className="text-[12px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{(rate.krwAmount || 50000).toLocaleString()}원</span>
+                              <span className="text-[13px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.krwToVnd}동</span>
                             </div>
                           </>
                         )}
                         {transferRaw && (
                           <div className="flex items-center justify-between gap-1">
-                            <span className="text-[11px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">계좌이체</span>
-                            <span className="text-[12px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">원화×{transferRaw}동</span>
+                            <span className="text-[12px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">계좌이체</span>
+                            <span className="text-[13px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">원화×{transferRaw}동</span>
                           </div>
                         )}
-                        <div className="flex items-center gap-0.5 text-[10px] text-[#999999] pt-0.5">
+                        <div className="flex items-center gap-0.5 text-[11px] text-[#999999] pt-0.5">
                           <Calendar className="w-2.5 h-2.5" />
                           <span>{rate.lastUpdated === '미입력' ? '미입력' : `${rate.lastUpdated} 기준`}</span>
                         </div>
                       </div>
-                    ) : null}
-
-                    <div className="flex items-center gap-1 cursor-pointer mt-auto">
-                      {hasBusinessPage ? (
-                        <>
-                          <ChevronRight className="w-3 h-3" style={{ color: primaryColor }} />
-                          <span className="text-[13px] font-medium" style={{ color: primaryColor }}>상세보기</span>
-                        </>
-                      ) : (
-                        <>
-                          <Map className="w-3 h-3" style={{ color: primaryColor }} />
-                          <span className="text-[13px] font-medium" style={{ color: primaryColor }}>지도 보기</span>
-                        </>
-                      )}
-                    </div>
+                    ) : (
+                      <div
+                        className="rounded-lg py-2 px-1.5 mb-1 space-y-1"
+                        style={{ backgroundColor: `${primaryColor}10` }}
+                        data-testid={`live-rate-${location.id}`}
+                      >
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-[12px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">100달러</span>
+                          <span className="text-[13px] font-semibold text-[#999999] whitespace-nowrap">-</span>
+                        </div>
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-[12px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">50,000원</span>
+                          <span className="text-[13px] font-semibold text-[#999999] whitespace-nowrap">-</span>
+                        </div>
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-[12px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">계좌이체</span>
+                          <span className="text-[13px] font-semibold text-[#999999] whitespace-nowrap">-</span>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               );

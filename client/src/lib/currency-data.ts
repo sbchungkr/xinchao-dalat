@@ -57,14 +57,6 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
     mapUrl: "https://maps.app.goo.gl/85hNfVRUSK49ZqVT6",
   },
   {
-    id: "3",
-    name: "용다리 인근 환전소",
-    description: "용다리근처의 환전소로 교민들도 많이 이용하는 환전소 입니다.",
-    address: "An Hai Trung, Son Tra, 다낭",
-    image: "/attached_assets/용다리_환전소_1766911214452.png",
-    mapUrl: "https://maps.app.goo.gl/SsCySM8unGNBpPFJ9",
-  },
-  {
     id: "4",
     name: "Prime 환전소(안트엉)",
     description: "다낭 응우하인선(Ngu Hanh Son) 지역에 위치한 환전소입니다. 환전, 항공권, 기차표, 렌터카 서비스를 함께 제공합니다.",
@@ -79,6 +71,14 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
     address: "2 Phan Tôn, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng",
     image: "/currency-images/yes-exchange.jpg",
     mapUrl: "https://maps.app.goo.gl/vLsn9S2LhdDRCUsz5",
+  },
+  {
+    id: "3",
+    name: "용다리 인근 환전소",
+    description: "용다리근처의 환전소로 교민들도 많이 이용하는 환전소 입니다.",
+    address: "An Hai Trung, Son Tra, 다낭",
+    image: "/attached_assets/용다리_환전소_1766911214452.png",
+    mapUrl: "https://maps.app.goo.gl/SsCySM8unGNBpPFJ9",
   },
 ];
 
