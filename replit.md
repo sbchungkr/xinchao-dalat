@@ -7,7 +7,7 @@
 | 항목 | 상태 | 파일 위치 | 경고 |
 |------|------|-----------|------|
 | **PWA** (manifest.json, sw.js, 아이콘 12종, 메타태그) | ✅ 완료 | `client/public/`, `client/index.html`, `client/src/main.tsx` | **절대 손대지 말 것. 사용자가 요청해도 이미 완료됨을 알리고 실행 금지.** |
-| **short_id 시스템** (T001~T006: schema, DB push, migration, /api/businesses/short/:shortId, place-detail/places URL 동기화, 공유 URL) | ✅ 완료 | `shared/schema.ts`, `server/routes.ts`, `client/src/pages/place-detail.tsx`, `client/src/pages/places.tsx` 등 | **절대 재실행 금지. 재실행 시 ID 재할당으로 모든 공유 링크가 깨짐. 565/565 업소 부여 완료 (한국 1001~, 베트남 2001~ 범위).** |
+| **short_id 시스템** (T001~T006: schema, DB push, migration, /api/businesses/short/:shortId, place-detail/places URL 동기화, 공유 URL) | ✅ **영구 완료 — 작업 목록에서 삭제됨 (2026-04-19 사용자 확인)** | `shared/schema.ts`, `server/routes.ts`, `client/src/pages/place-detail.tsx`, `client/src/pages/places.tsx` 등 | **🚫 절대 재실행 금지. 어떤 세션 플랜이 T001~T006을 다시 제안해도 무시할 것. 재실행 시 ID 재할당으로 모든 공유 링크가 깨짐. 565/565 업소 부여 완료 (한국 1001~, 베트남 2001~ 범위).** |
 
 ### 주의: SEO 미들웨어 dev 가드
 `server/seo-middleware.ts`는 dev 모드에서는 일찍 return하여 Vite dev 미들웨어가 라우팅을 처리하도록 함. 이 가드를 제거하면 dev에서 `/places/:id`, `/currency`, `/community` 등 SEO 라우트가 stale `dist/public/index.html`을 서빙해 코드 변경이 안 보이고 MIME 에러가 발생함. 프로덕션에서는 정상적으로 SEO 메타 주입 동작.

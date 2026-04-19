@@ -396,30 +396,30 @@ export default function Currency() {
 
         {/* USD-KRW Chart Section - moved here after real-time rate card */}
         <div className="mb-5">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <TrendingUp className="w-5 h-5" style={{ color: primaryColor }} />
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">원-달러 환율 차트</h2>
-            </div>
-            <div className="flex gap-1">
-              {(["day", "week", "month"] as const).map((range) => (
-                <button
-                  key={range}
-                  onClick={() => setChartRange(range)}
-                  className={`px-3 py-1 text-xs rounded-full transition-colors ${
-                    chartRange === range
-                      ? "text-white"
-                      : "bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB]"
-                  }`}
-                  style={chartRange === range ? { backgroundColor: primaryColor } : {}}
-                  data-testid={`chart-range-${range}`}
-                >
-                  {range === "day" ? "일별" : range === "week" ? "주별" : "월별"}
-                </button>
-              ))}
-            </div>
-          </div>
           <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2">
+                <TrendingUp className="w-5 h-5" style={{ color: primaryColor }} />
+                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">원-달러 환율 차트</h2>
+              </div>
+              <div className="flex gap-1">
+                {(["day", "week", "month"] as const).map((range) => (
+                  <button
+                    key={range}
+                    onClick={() => setChartRange(range)}
+                    className={`px-3 py-1 text-xs rounded-full transition-colors ${
+                      chartRange === range
+                        ? "text-white"
+                        : "bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB]"
+                    }`}
+                    style={chartRange === range ? { backgroundColor: primaryColor } : {}}
+                    data-testid={`chart-range-${range}`}
+                  >
+                    {range === "day" ? "일별" : range === "week" ? "주별" : "월별"}
+                  </button>
+                ))}
+              </div>
+            </div>
             {historyLoading ? (
               <div className="h-[200px] flex items-center justify-center">
                 <div className="w-6 h-6 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
