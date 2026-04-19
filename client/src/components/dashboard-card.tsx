@@ -18,55 +18,82 @@ interface DashboardCardProps {
   imageHeight?: string;
 }
 
-export function DashboardCard({ 
-  title, 
-  subtitle,
-  subtitleComponent,
-  icon: Icon, 
-  href, 
+export function DashboardCard({
+  title,
+  icon: Icon,
+  href,
   iconColor,
   badge,
   badgeVariant = "default",
   isEmergency = false,
-  titleStyle = "default",
   image,
-  imageHeight = "h-24"
 }: DashboardCardProps) {
   const { primaryColor } = useTheme();
-  
+
   const isPremium = badgeVariant === "premium";
   const finalIconColor = isEmergency ? "#F44336" : (iconColor || primaryColor);
 
+  const renderTitle = () => (
+    <h3
+      className="text-base font-bold text-white leading-tight line-clamp-2"
+      style={{
+        textShadow: '-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 -1px 0 #000, 0 1px 0 #000, -1px 0 0 #000, 1px 0 0 #000'
+      }}
+    >
+      {title.includes('\n') ? (
+        title.split('\n').map((line, i) => (
+          <span key={i}>
+            {line}
+            {i < title.split('\n').length - 1 && <br />}
+          </span>
+        ))
+      ) : title}
+    </h3>
+  );
+
   return (
     <Link href={href}>
-      <div 
-        className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] flex flex-col h-full min-h-[125px]"
+      <div
+        className="relative bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] h-full min-h-[125px]"
         data-testid={`card-${title}`}
       >
         {image ? (
-          <div className={`relative w-full ${imageHeight} overflow-hidden`}>
-            <img 
-              src={image} 
-              alt={title} 
-              className="w-full h-full object-cover"
+          <>
+            <img
+              src={image}
+              alt={title}
+              className="absolute inset-0 w-full h-full object-cover"
               loading="lazy"
               decoding="async"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
-            <div className="absolute top-2 left-2 right-2 flex items-center gap-1.5">
-              <div 
-                className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 bg-white/20 backdrop-blur-sm"
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+            {badge && (
+              <span
+                className="absolute top-2 right-2 inline-block text-xs px-2 py-0.5 rounded-md font-medium text-white shadow"
+                style={{ backgroundColor: primaryColor }}
               >
-                <Icon 
-                  className="w-4 h-4 text-white" 
-                />
-              </div>
-              <h3 
-                className="text-sm font-bold text-white leading-tight line-clamp-2"
-                style={{
-                  textShadow: '-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 -1px 0 #000, 0 1px 0 #000, -1px 0 0 #000, 1px 0 0 #000'
-                }}
-              >
+                {badge}
+              </span>
+            )}
+            <div className="absolute bottom-2 left-2 right-2">
+              {renderTitle()}
+            </div>
+          </>
+        ) : (
+          <div
+            className="absolute inset-0 flex items-end p-3"
+            style={{ backgroundColor: `${finalIconColor}20` }}
+          >
+            <div className="flex flex-col gap-1">
+              {badge && (
+                <span
+                  className="inline-block self-start text-xs px-2 py-0.5 rounded-md font-medium text-white"
+                  style={{ backgroundColor: isPremium ? finalIconColor : primaryColor }}
+                >
+                  {badge}
+                </span>
+              )}
+              <h3 className="text-base font-bold text-black dark:text-white leading-tight line-clamp-2">
                 {title.includes('\n') ? (
                   title.split('\n').map((line, i) => (
                     <span key={i}>
@@ -77,59 +104,9 @@ export function DashboardCard({
                 ) : title}
               </h3>
             </div>
-          </div>
-        ) : (
-          <div className="px-3 py-2.5 flex items-center gap-1.5">
-            <div 
-              className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0"
-              style={{ 
-                backgroundColor: isPremium ? finalIconColor : `${finalIconColor}15`
-              }}
-            >
-              <Icon 
-                className="w-4 h-4" 
-                style={{ color: isPremium ? "#FFFFFF" : finalIconColor }} 
-              />
-            </div>
-            <div className="flex-1 min-w-0">
-              {titleStyle === "themed" ? (
-                <span 
-                  className="inline-block text-sm font-bold px-1.5 py-0.5 rounded-md text-white leading-tight whitespace-nowrap"
-                  style={{ backgroundColor: primaryColor }}
-                >
-                  {title}
-                </span>
-              ) : (
-                <h3 className="text-xs font-bold text-black dark:text-white leading-tight line-clamp-2">
-                  {title.includes('\n') ? (
-                    title.split('\n').map((line, i) => (
-                      <span key={i}>
-                        {line}
-                        {i < title.split('\n').length - 1 && <br />}
-                      </span>
-                    ))
-                  ) : title}
-                </h3>
-              )}
-            </div>
+            <Icon className="hidden" />
           </div>
         )}
-        
-        <div className={`px-3 mt-auto ${image ? 'py-1' : 'py-2'}`}>
-          {badge ? (
-            <span className="inline-block text-xs px-2 py-0.5 rounded-md font-medium text-white"
-              style={{ backgroundColor: primaryColor }}
-            >
-              {badge}
-            </span>
-          ) : subtitleComponent ? (
-            subtitleComponent
-          ) : subtitle ? (
-            <p className="text-xs text-[#1A1A1A] dark:text-[#AAAAAA] leading-tight line-clamp-1">
-              {subtitle}
-            </p>
-          ) : null}
-        </div>
       </div>
     </Link>
   );
