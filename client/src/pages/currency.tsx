@@ -50,8 +50,8 @@ const LOCATION_TO_SHOP_KEY: Record<string, string> = {
 // Shop-specific passwords
 const SHOP_PASSWORDS: Record<string, string> = {
   "kim-gia": "1111",
-  "kim-yen": "2222",
-  "prime": "4444",
+  "kim-yen": "4444",
+  "prime": "2222",
   "yes": "3333",
 };
 
@@ -831,7 +831,7 @@ export default function Currency() {
                     {/* 카드 내부: 실시간 환전율 */}
                     {rate ? (
                       <div
-                        className="rounded-lg py-2 px-1.5 mb-1 space-y-1"
+                        className="rounded-lg py-1.5 px-1 mb-0 space-y-0.5"
                         style={{ backgroundColor: `${primaryColor}10` }}
                         data-testid={`live-rate-${location.id}`}
                       >
@@ -862,7 +862,7 @@ export default function Currency() {
                       </div>
                     ) : (
                       <div
-                        className="rounded-lg py-2 px-1.5 mb-1 space-y-1"
+                        className="rounded-lg py-1.5 px-1 mb-0 space-y-0.5"
                         style={{ backgroundColor: `${primaryColor}10` }}
                         data-testid={`live-rate-${location.id}`}
                       >
