@@ -35,19 +35,28 @@ export function DashboardCard({
 
   const renderTitle = () => (
     <h3
-      className="text-base font-bold text-white leading-tight line-clamp-2"
+      className="text-base font-bold text-white leading-tight line-clamp-2 flex items-start gap-1.5"
       style={{
         textShadow: '-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 -1px 0 #000, 0 1px 0 #000, -1px 0 0 #000, 1px 0 0 #000'
       }}
     >
-      {title.includes('\n') ? (
-        title.split('\n').map((line, i) => (
-          <span key={i}>
-            {line}
-            {i < title.split('\n').length - 1 && <br />}
-          </span>
-        ))
-      ) : title}
+      <Icon
+        className="w-4 h-4 flex-shrink-0 mt-0.5"
+        style={{
+          color: 'white',
+          filter: 'drop-shadow(-1px -1px 0 #000) drop-shadow(1px -1px 0 #000) drop-shadow(-1px 1px 0 #000) drop-shadow(1px 1px 0 #000)'
+        }}
+      />
+      <span>
+        {title.includes('\n') ? (
+          title.split('\n').map((line, i) => (
+            <span key={i}>
+              {line}
+              {i < title.split('\n').length - 1 && <br />}
+            </span>
+          ))
+        ) : title}
+      </span>
     </h3>
   );
 
