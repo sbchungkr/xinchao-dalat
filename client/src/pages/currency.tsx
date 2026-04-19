@@ -381,7 +381,6 @@ export default function Currency() {
                     key={pair.key}
                     onClick={() => setSelectedPair(pair.key)}
                     className="rounded-2xl px-2 py-3 bg-[#F8F8F8] dark:bg-[#2A2A2A] transition-all text-center cursor-pointer"
-                    style={active ? { boxShadow: `0 0 0 2px ${primaryColor}` } : {}}
                     data-testid={`rate-pair-${pair.key}`}
                   >
                     <div className="text-[11px] text-[#999999] mb-1">{pair.label}</div>
