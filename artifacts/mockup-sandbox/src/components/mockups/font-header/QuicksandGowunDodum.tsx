@@ -23,7 +23,7 @@ export function QuicksandGowunDodum() {
   const cur = titles[idx];
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-orange-50 to-rose-50 p-4">
+    <div className="h-full min-h-[280px] flex items-center justify-center bg-gradient-to-br from-orange-50 to-rose-50 p-4">
       <div className="w-full max-w-[400px]">
         <div
           className="relative rounded-2xl px-5 py-4 shadow-lg flex items-center gap-3"
