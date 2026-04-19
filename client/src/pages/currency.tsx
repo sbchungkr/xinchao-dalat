@@ -794,7 +794,7 @@ export default function Currency() {
                       }}
                     />
                     <button
-                      className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white shadow-md flex items-center justify-center border-none cursor-pointer hover:scale-105 transition-transform"
+                      className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/30 flex items-center justify-center border-none cursor-pointer"
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleFavorite('exchange', location.id, location.name, location.image || EXCHANGE_IMAGES[location.id], location.mapUrl);
@@ -802,9 +802,9 @@ export default function Currency() {
                       data-testid={`favorite-exchange-${location.id}`}
                     >
                       <Heart 
-                        className="w-4 h-4" 
+                        className="w-5 h-5" 
                         fill={isFavorite(location.id, 'exchange') ? "#FF6B6B" : "none"}
-                        stroke={isFavorite(location.id, 'exchange') ? "#FF6B6B" : "#999999"}
+                        stroke={isFavorite(location.id, 'exchange') ? "#FF6B6B" : "white"}
                       />
                     </button>
                   </div>
