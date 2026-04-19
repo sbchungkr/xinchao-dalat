@@ -645,17 +645,17 @@ export default function Currency() {
         {/* Kim Gia Exchange Rate History Chart */}
         <div className="mb-5">
           <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <TrendingUp className="w-5 h-5" style={{ color: primaryColor }} />
-                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">환전소 환전율 추이</h2>
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <TrendingUp className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
+                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">환전소 환전율 추이</h2>
               </div>
-              <div className="flex gap-1">
+              <div className="flex gap-0.5 flex-shrink-0">
                 {(["day", "week", "month"] as const).map((range) => (
                   <button
                     key={`kim-gia-${range}`}
                     onClick={() => setKimGiaChartRange(range)}
-                    className={`px-3 py-1 text-xs rounded-full transition-colors ${
+                    className={`px-2 py-1 text-xs rounded-full transition-colors whitespace-nowrap ${
                       kimGiaChartRange === range
                         ? "text-white"
                         : "bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB]"
