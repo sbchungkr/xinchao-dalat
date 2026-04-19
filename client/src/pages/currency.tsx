@@ -350,7 +350,10 @@ export default function Currency() {
       <div className="px-4 py-4 max-w-4xl mx-auto">
         <div className="mb-5" data-testid="rate-header-card">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">실시간 기준환율</span>
+            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
+              <Coins className="w-5 h-5" style={{ color: primaryColor }} />
+              실시간 기준환율
+            </h2>
             <button
               className="w-7 h-7 rounded-lg flex items-center justify-center border-none cursor-pointer transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
               style={{ backgroundColor: `${primaryColor}20` }}
