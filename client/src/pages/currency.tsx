@@ -764,7 +764,6 @@ export default function Currency() {
               실시간 환전소 시세
             </h2>
           </div>
-          <div className="h-0.5 bg-[#C0C0C0] dark:bg-[#505254] mb-3" />
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {mergedLocations.map((location) => {
               const hasBusinessPage = EXCHANGE_BUSINESS_IDS[location.id];
@@ -813,6 +812,7 @@ export default function Currency() {
                     <div className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1.5 whitespace-pre-line leading-snug">
                       {location.name}
                     </div>
+                    <div className="h-px bg-[#E0E0E0] dark:bg-[#404244] mb-1.5" />
 
                     {/* 카드 내부: 실시간 환전율 */}
                     {rate ? (
