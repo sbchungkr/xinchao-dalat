@@ -81,11 +81,16 @@ export function Header() {
                 <img src={mangoLogo} alt="XinChao DaNang" className="w-7 h-7 object-contain" />
               </div>
               <div className="flex flex-col min-w-[100px] gap-0">
-                <span className={`text-sm font-bold leading-none transition-opacity duration-700 ${isFading ? 'opacity-0' : 'opacity-100'}`} data-testid="text-app-name">
+                <span
+                  className={`text-sm font-bold leading-none transition-opacity duration-700 ${isFading ? 'opacity-0' : 'opacity-100'}`}
+                  style={{ fontFamily: /[가-힣]/.test(rotatingTitles[titleIndex].main) ? "'Gowun Dodum', sans-serif" : "'Quicksand', sans-serif" }}
+                  data-testid="text-app-name"
+                >
                   {rotatingTitles[titleIndex].main}
                 </span>
                 <span 
                   className={`text-[10px] text-muted-foreground leading-none transition-opacity duration-700 ${isFading ? 'opacity-0' : 'opacity-100'}`}
+                  style={{ fontFamily: /[가-힣]/.test(rotatingTitles[titleIndex].sub) ? "'Gowun Dodum', sans-serif" : "'Quicksand', sans-serif" }}
                   data-testid="text-app-subtitle"
                 >
                   {rotatingTitles[titleIndex].sub}
