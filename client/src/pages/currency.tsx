@@ -788,7 +788,7 @@ export default function Currency() {
                   }}
                   data-testid={`exchange-card-${location.id}`}
                 >
-                  <div className="relative aspect-video">
+                  <div className="relative h-[100px]">
                     <img
                       src={location.image || EXCHANGE_IMAGES[location.id]}
                       alt={location.name}
