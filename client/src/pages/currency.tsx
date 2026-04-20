@@ -403,7 +403,7 @@ export default function Currency() {
                 <TrendingUp className="w-5 h-5" style={{ color: primaryColor }} />
                 <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">원-달러 환율 차트</h2>
               </div>
-              <div className="flex gap-1">
+              <div className="flex gap-1 -mr-2">
                 {(["day", "week", "month"] as const).map((range) => (
                   <button
                     key={range}
