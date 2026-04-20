@@ -432,7 +432,7 @@ export default function Premium() {
           <div className="mb-6">
             <div className="flex items-center gap-2 mb-2">
               <Landmark className="w-5 h-5" style={{ color: primaryColor }} />
-              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-embassy-section-title">
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white" data-testid="text-embassy-section-title">
                 재외공관 공지
               </h2>
             </div>
@@ -474,7 +474,7 @@ export default function Premium() {
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
-                <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white" data-testid="text-news-section-title">
+                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white" data-testid="text-news-section-title">
                   많이 본 베트남 뉴스
                 </h2>
               </div>
@@ -523,7 +523,7 @@ export default function Premium() {
           <div className="mb-6 -mt-3">
             {/* 다낭 정보광장 타이틀 */}
             <div className="flex items-center mb-3 mt-2">
-              <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-white flex items-center gap-2">
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white flex items-center gap-2">
                 <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
                 다낭 정보광장
               </h2>
