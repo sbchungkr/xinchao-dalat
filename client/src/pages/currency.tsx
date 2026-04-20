@@ -899,11 +899,11 @@ export default function Currency() {
         </div>
 
         <div 
-          className="rounded-[20px] p-4 mb-5" 
-          style={{ backgroundColor: `${primaryColor}10` }}
+          className="rounded-[20px] p-4 mb-5 bg-white dark:bg-[#1A1A1A] shadow-sm" 
           data-testid="tips-card"
         >
-          <div className="flex items-center mb-3">
+          <div className="flex items-center gap-2 mb-3">
+            <Lightbulb className="w-5 h-5" style={{ color: primaryColor }} />
             <span className="text-base font-bold" style={{ color: primaryColor }}>환전 Tip!</span>
           </div>
           {EXCHANGE_TIPS.map((tip, index) => (
