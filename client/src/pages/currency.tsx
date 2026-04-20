@@ -1068,6 +1068,12 @@ export default function Currency() {
                     stroke={isFavorite(card.id, 'card') ? "#FF6B6B" : "#AAA"}
                   />
                 </button>
+                <div
+                  className="absolute top-2 left-2 w-6 h-6 rounded-lg flex items-center justify-center z-10"
+                  style={{ backgroundColor: `${primaryColor}20` }}
+                >
+                  <CreditCard className="w-3 h-3" style={{ color: primaryColor }} />
+                </div>
                 <div className="px-7 w-full">
                   <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight text-center">
                     {card.name.split('\n').map((line, i) => (
