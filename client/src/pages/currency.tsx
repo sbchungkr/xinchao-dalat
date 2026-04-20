@@ -548,7 +548,7 @@ export default function Currency() {
 
         <div className="flex items-center gap-1.5 mb-4">
           <AlertCircle className="w-3.5 h-3.5 text-[#999]" />
-          <span className="text-sm text-[#999999] tracking-tight">
+          <span className="text-xs text-[#999999] tracking-tight">
             위 환율은 기준환율이므로 실제 환전금액과는 차이가 있습니다
           </span>
         </div>
