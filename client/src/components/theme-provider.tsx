@@ -48,6 +48,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     return "teal";
   });
 
+  const [autoColor, setAutoColor] = useState<AppColor>(() => {
+    const colorIds = (Object.keys(colorMap) as AppColor[]).filter((c) => c !== "auto");
+    return colorIds[Math.floor(Math.random() * colorIds.length)];
+  });
+
   const getResolvedTheme = (): "light" | "dark" => {
     if (theme === "system") {
       return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -65,12 +70,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    const colorSet = appColor === "auto" 
-      ? Object.values(colorMap)[Math.floor(Math.random() * (Object.keys(colorMap).length - 1)) + 1]
-      : colorMap[appColor];
+    const colorSet = appColor === "auto" ? colorMap[autoColor] : colorMap[appColor];
     root.style.setProperty("--primary-color", colorSet.primary);
     localStorage.setItem("appColor", appColor);
-  }, [appColor]);
+  }, [appColor, autoColor]);
 
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
@@ -84,8 +87,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setAppColorState(color);
   };
 
-  const primaryColor = appColor === "auto" 
-    ? colorMap.teal.primary 
+  const primaryColor = appColor === "auto"
+    ? colorMap[autoColor].primary
     : colorMap[appColor].primary;
 
   return (
