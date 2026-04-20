@@ -478,7 +478,7 @@ export default function Currency() {
         </div>
 
         <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm mb-2" data-testid="currency-calculator-card">
-          <h2 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
             <Calculator className="w-5 h-5" style={{ color: primaryColor }} />
             환율 계산기
           </h2>
