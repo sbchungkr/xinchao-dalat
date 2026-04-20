@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Cloud, Lightbulb, Sunrise, Sun, Sunset, Play, ExternalLink } from "lucide-react";
+import { Cloud, Lightbulb, Sunrise, Sun, Sunset, Play, ExternalLink, Shirt, CalendarDays, Map, Video } from "lucide-react";
 import { FiClock, FiDroplet, FiWind, FiRefreshCw } from "react-icons/fi";
 import { IoSunnyOutline, IoPartlySunnyOutline, IoCloudyOutline, IoCloudOutline, IoRainyOutline, IoSnowOutline, IoThunderstormOutline } from "react-icons/io5";
 import { PageHeader } from "@/components/page-header";
@@ -145,7 +145,10 @@ export default function Weather() {
     
     return (
       <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-time-outfit">
-        <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] block mb-3">오늘 시간대별 복장 가이드</span>
+        <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+          <Shirt className="w-5 h-5" style={{ color: primaryColor }} />
+          오늘 시간대별 복장 가이드
+        </span>
         
         {weatherTips && (
           <div className="flex items-start gap-2 mb-3 p-3 rounded-xl" style={{ backgroundColor: `${primaryColor}15` }}>
@@ -197,7 +200,10 @@ export default function Weather() {
 
   const renderForecastSection = () => (
     <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-forecast">
-      <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] block mb-3">다낭 7일 예보</span>
+      <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+        <CalendarDays className="w-5 h-5" style={{ color: primaryColor }} />
+        다낭 7일 예보
+      </span>
       <div className="flex flex-col">
         {danangForecast.map((day: ForecastDay, index: number) => (
           <div
@@ -252,7 +258,7 @@ export default function Weather() {
           <>
             <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-realtime-weather">
               <div className="flex justify-between items-center mb-3">
-                <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
+                <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
                   <Cloud className="w-5 h-5" style={{ color: primaryColor }} />
                   실시간 날씨 정보
                 </span>
@@ -283,7 +289,10 @@ export default function Weather() {
 
             <div className="mt-4 bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="section-windy">
               <div className="px-4 py-3" style={{ borderBottom: '1px solid #E6E6E6' }}>
-                <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">다낭 실시간 기상지도</span>
+                <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
+                  <Map className="w-5 h-5" style={{ color: primaryColor }} />
+                  다낭 실시간 기상지도
+                </span>
               </div>
               <a
                 href="https://www.windy.com/ko/-%EB%B9%84-%EB%B2%88%EA%B0%9C-rain?rain,15.942,108.282,10"
@@ -311,7 +320,10 @@ export default function Weather() {
 
             <div className="mt-4 bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="section-cctv">
               <div className="px-4 py-3" style={{ borderBottom: '1px solid #E6E6E6' }}>
-                <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">다낭시내 실시간 CCTV</span>
+                <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
+                  <Video className="w-5 h-5" style={{ color: primaryColor }} />
+                  다낭시내 실시간 CCTV
+                </span>
               </div>
 
               <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
