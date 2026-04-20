@@ -434,7 +434,7 @@ export default function TravelTips() {
               {/* 1. 나만의 여행 일정표 */}
               <Link href="/itinerary?from=travel-tips" className="block">
                 <div
-                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[16/10]"
+                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[21/9]"
                   data-testid="card-itinerary-shortcut"
                 >
                   <img src={itineraryCardThumb} alt="나만의 여행 일정표" className="w-full h-full object-cover" />
@@ -452,7 +452,7 @@ export default function TravelTips() {
               {(() => { const card = CATEGORY_CARDS.find(c => c.id === "airport")!; const IconComponent = card.icon; return (
                 <button
                   onClick={() => selectCategory(card.id)}
-                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[16/10] text-left w-full"
+                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[21/9] text-left w-full"
                   data-testid={`category-card-${card.id}`}
                 >
                   <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
@@ -469,7 +469,7 @@ export default function TravelTips() {
               {/* 3. 베트남어 소통카드 */}
               <Link href="/communication-cards?from=travel-tips" className="block">
                 <div
-                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[16/10]"
+                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[21/9]"
                   data-testid="card-communication-shortcut"
                 >
                   <img src={communicationCardThumb} alt="베트남어 소통카드" className="w-full h-full object-cover" />
@@ -487,7 +487,7 @@ export default function TravelTips() {
               {(() => { const card = CATEGORY_CARDS.find(c => c.id === "tips")!; const IconComponent = card.icon; return (
                 <button
                   onClick={() => selectCategory(card.id)}
-                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[16/10] text-left w-full"
+                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[21/9] text-left w-full"
                   data-testid={`category-card-${card.id}`}
                 >
                   <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
@@ -505,7 +505,7 @@ export default function TravelTips() {
               {(() => { const card = CATEGORY_CARDS.find(c => c.id === "emergency")!; const IconComponent = card.icon; return (
                 <button
                   onClick={() => selectCategory(card.id)}
-                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[16/10] text-left w-full"
+                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[21/9] text-left w-full"
                   data-testid={`category-card-${card.id}`}
                 >
                   <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
@@ -550,7 +550,7 @@ export default function TravelTips() {
                   style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
                   data-testid={`section-card-${section.id}`}
                 >
-                  <div className="relative aspect-[16/10]">
+                  <div className="relative aspect-[21/9]">
                     <img src={sectionImage} alt={section.title} className="w-full h-full object-cover" />
                   </div>
                   <div className="px-2 py-1.5">
@@ -578,7 +578,7 @@ export default function TravelTips() {
                   style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
                   data-testid={`airport-card-${section.id}`}
                 >
-                  <div className="relative aspect-[16/10]">
+                  <div className="relative aspect-[21/9]">
                     <img src={section.image} alt={section.name} className="w-full h-full object-cover" />
                   </div>
                   <div className="px-2 py-1.5">
@@ -604,7 +604,7 @@ export default function TravelTips() {
                     className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer"
                     data-testid={`emergency-card-${card.id}`}
                   >
-                    <div className="relative aspect-[16/10]">
+                    <div className="relative aspect-[21/9]">
                       <img src={card.image} alt={card.title} className="w-full h-full object-cover" />
                     </div>
                     <div className="px-2 py-1.5">
