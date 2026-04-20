@@ -550,7 +550,7 @@ export default function TravelTips() {
                   style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
                   data-testid={`section-card-${section.id}`}
                 >
-                  <div className="relative aspect-[16/9]">
+                  <div className="relative aspect-[16/10]">
                     <img src={sectionImage} alt={section.title} className="w-full h-full object-cover" />
                   </div>
                   <div className="px-2 py-1.5">
@@ -578,7 +578,7 @@ export default function TravelTips() {
                   style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
                   data-testid={`airport-card-${section.id}`}
                 >
-                  <div className="relative aspect-[16/9]">
+                  <div className="relative aspect-[16/10]">
                     <img src={section.image} alt={section.name} className="w-full h-full object-cover" />
                   </div>
                   <div className="px-2 py-1.5">
@@ -604,7 +604,7 @@ export default function TravelTips() {
                     className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer"
                     data-testid={`emergency-card-${card.id}`}
                   >
-                    <div className="relative aspect-[16/9]">
+                    <div className="relative aspect-[16/10]">
                       <img src={card.image} alt={card.title} className="w-full h-full object-cover" />
                     </div>
                     <div className="px-2 py-1.5">
