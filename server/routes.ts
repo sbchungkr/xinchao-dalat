@@ -2328,8 +2328,8 @@ ${relationContext}
       // Shop-specific password check
       const shopPasswords: Record<string, string> = {
         "kim-gia": "1111",
-        "kim-yen": "2222",
-        "prime": "4444",
+        "kim-yen": "4444",
+        "prime": "2222",
         "yes": "3333",
       };
 
