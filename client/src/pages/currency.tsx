@@ -625,7 +625,7 @@ export default function Currency() {
           <div className="flex items-center justify-between mt-2">
             <div className="flex items-center gap-1.5">
               <AlertCircle className="w-3.5 h-3.5 text-[#999]" />
-              <span className="text-sm text-[#999999] tracking-tight">
+              <span className="text-xs text-[#999999] tracking-tight">
                 환전율은 매일 수차례 업데이트 됩니다.
               </span>
             </div>
