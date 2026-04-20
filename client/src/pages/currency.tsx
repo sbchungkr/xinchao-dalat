@@ -914,13 +914,14 @@ export default function Currency() {
           ))}
         </div>
 
-        <div className="mb-5 -mt-5">
-          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1 flex items-center gap-2">
+        <div className="mb-5">
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
             <CreditCard className="w-5 h-5" style={{ color: primaryColor }} />
             트래블 카드별 무료수수료 ATM/인출한도
           </h2>
           <div 
-            className="rounded-xl p-3 mb-1" 
+            className="rounded-xl p-3 mb-2" 
             style={{ backgroundColor: `${primaryColor}10` }}
             data-testid="travel-card-tip"
           >
@@ -1035,7 +1036,12 @@ export default function Currency() {
             </table>
           </div>
 
-          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 mt-5 flex items-center gap-2">
+          </div>
+        </div>
+
+        <div className="mb-5">
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1 flex items-center gap-2">
             <Landmark className="w-5 h-5" style={{ color: primaryColor }} />
             무료 수수료 ATM위치
           </h2>
@@ -1084,6 +1090,7 @@ export default function Currency() {
                 </div>
               </div>
             ))}
+          </div>
           </div>
         </div>
       </div>
