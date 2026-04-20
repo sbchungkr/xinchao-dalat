@@ -649,7 +649,7 @@ export default function Currency() {
                 <TrendingUp className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
                 <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">환전소 환전율 추이</h2>
               </div>
-              <div className="flex gap-0.5 flex-shrink-0">
+              <div className="flex gap-0.5 flex-shrink-0 -mr-2">
                 {(["day", "week", "month"] as const).map((range) => (
                   <button
                     key={`kim-gia-${range}`}
