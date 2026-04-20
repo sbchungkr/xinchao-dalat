@@ -482,7 +482,7 @@ export default function Currency() {
             <Calculator className="w-5 h-5" style={{ color: primaryColor }} />
             환율 계산기
           </h2>
-          <div className="flex items-center justify-between mb-3" data-testid="currency-row-usd">
+          <div className="flex items-center justify-between mb-2" data-testid="currency-row-usd">
             <div className="flex items-center gap-2">
               <span className="text-xl">🇺🇸</span>
               <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">미국달러</span>
@@ -502,8 +502,8 @@ export default function Currency() {
               <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">$</span>
             </div>
           </div>
-          <div className="mx-2 h-px bg-[#E0E0E0] dark:bg-[#404244] mb-3" />
-          <div className="flex items-center justify-between mb-3" data-testid="currency-row-krw">
+          <div className="mx-2 h-px bg-[#E0E0E0] dark:bg-[#404244] mb-2" />
+          <div className="flex items-center justify-between mb-2" data-testid="currency-row-krw">
             <div className="flex items-center gap-2">
               <span className="text-xl">🇰🇷</span>
               <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">한국원</span>
@@ -523,7 +523,7 @@ export default function Currency() {
               <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">₩</span>
             </div>
           </div>
-          <div className="mx-2 h-px bg-[#E0E0E0] dark:bg-[#404244] mb-3" />
+          <div className="mx-2 h-px bg-[#E0E0E0] dark:bg-[#404244] mb-2" />
           <div className="flex items-center justify-between" data-testid="currency-row-vnd">
             <div className="flex items-center gap-2">
               <span className="text-xl">🇻🇳</span>
