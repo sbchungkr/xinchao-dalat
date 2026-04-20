@@ -813,7 +813,7 @@ export default function Currency() {
                     </button>
                   </div>
                   <div className="px-1.5 py-2 flex flex-col flex-1">
-                    <div className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-0.5 whitespace-pre-line leading-snug">
+                    <div className="text-[15px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-0.5 whitespace-pre-line leading-snug">
                       {location.name}
                     </div>
                     <div className="h-px bg-[#E0E0E0] dark:bg-[#404244] mb-0.5" />
@@ -831,18 +831,18 @@ export default function Currency() {
                           <>
                             <div className="flex items-center justify-between gap-1">
                               <span className="text-[13px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.usdAmount || 100}달러</span>
-                              <span className="text-[13px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.usdToVnd}동</span>
+                              <span className="text-[13px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.usdToVnd}동</span>
                             </div>
                             <div className="flex items-center justify-between gap-1">
                               <span className="text-[13px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{(rate.krwAmount || 50000).toLocaleString()}원</span>
-                              <span className="text-[13px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.krwToVnd}동</span>
+                              <span className="text-[13px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.krwToVnd}동</span>
                             </div>
                           </>
                         )}
                         {transferRaw && (
                           <div className="flex items-center justify-between gap-1">
                             <span className="text-[13px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">계좌이체</span>
-                            <span className="text-[13px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">원화×{transferRaw}동</span>
+                            <span className="text-[13px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">원화×{transferRaw}동</span>
                           </div>
                         )}
                         <div className="flex items-center gap-1 text-[12px] text-[#999999] pt-2">
