@@ -408,7 +408,7 @@ export default function Currency() {
                   <button
                     key={range}
                     onClick={() => setChartRange(range)}
-                    className={`px-3 py-1 text-xs rounded-full transition-colors ${
+                    className={`px-5 py-1 text-xs rounded-full transition-colors ${
                       chartRange === range
                         ? "text-white"
                         : "bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB]"
@@ -654,7 +654,7 @@ export default function Currency() {
                   <button
                     key={`kim-gia-${range}`}
                     onClick={() => setKimGiaChartRange(range)}
-                    className={`px-2 py-1 text-xs rounded-full transition-colors whitespace-nowrap ${
+                    className={`px-5 py-1 text-xs rounded-full transition-colors whitespace-nowrap ${
                       kimGiaChartRange === range
                         ? "text-white"
                         : "bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB]"
