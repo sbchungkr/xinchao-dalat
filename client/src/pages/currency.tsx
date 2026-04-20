@@ -1046,22 +1046,22 @@ export default function Currency() {
             무료 수수료 ATM위치
           </h2>
           <div className="text-sm text-[#999999] mb-3">트래블 카드별 수수료 무료 ATM을 지도에서 찾아보세요</div>
-          <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-4 -mx-2">
+          <div className="grid grid-cols-2 gap-1 lg:grid-cols-4 -mx-2">
             {TRAVEL_CARDS.map((card) => (
               <div
                 key={card.id}
-                className="relative bg-white dark:bg-[#1A1A1A] rounded-2xl p-2 flex flex-col gap-2 shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
+                className="relative bg-white dark:bg-[#1A1A1A] rounded-2xl p-1 flex flex-col gap-2 shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
                 onClick={() => openMap(card.mapUrl)}
                 data-testid={`atm-card-${card.id}`}
               >
-                <div className="flex items-center justify-between gap-1.5 w-full">
+                <div className="flex items-center gap-1 w-full">
                   <div
                     className="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0"
                     style={{ backgroundColor: `${primaryColor}20` }}
                   >
                     <CreditCard className="w-3 h-3" style={{ color: primaryColor }} />
                   </div>
-                  <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight text-center flex-1 min-w-0 whitespace-nowrap">
+                  <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight flex-1 min-w-0 whitespace-nowrap">
                     {card.name.split('\n')[0]}
                   </div>
                   <button
