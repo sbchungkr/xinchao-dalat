@@ -1045,7 +1045,7 @@ export default function Currency() {
             <Landmark className="w-5 h-5" style={{ color: primaryColor }} />
             무료 수수료 ATM위치
           </h2>
-          <div className="text-sm text-[#999999] mb-3">트래블 카드별 수수료 무료 ATM을 지도에서 찾아보세요</div>
+          <div className="text-sm text-[#999999] mb-3">트래블 카드 무료수수료 ATM을 지도에서 찾아보세요.</div>
           <div className="grid grid-cols-2 gap-1 lg:grid-cols-4 -mx-2">
             {TRAVEL_CARDS.map((card) => (
               <div
