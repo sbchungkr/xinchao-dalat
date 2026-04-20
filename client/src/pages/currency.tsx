@@ -918,7 +918,7 @@ export default function Currency() {
           <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
             <CreditCard className="w-5 h-5" style={{ color: primaryColor }} />
-            트래블 카드별 무료수수료 ATM/인출한도
+            트래블 카드별 무료수수료 ATM
           </h2>
           <div 
             className="rounded-xl p-3 mb-2" 
@@ -1050,36 +1050,36 @@ export default function Currency() {
             {TRAVEL_CARDS.map((card) => (
               <div
                 key={card.id}
-                className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-2.5 flex flex-col gap-2.5 shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
+                className="relative bg-white dark:bg-[#1A1A1A] rounded-2xl p-2.5 flex flex-col gap-2.5 shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
                 onClick={() => openMap(card.mapUrl)}
                 data-testid={`atm-card-${card.id}`}
               >
-                <div className="flex items-start gap-1 w-full">
+                <button
+                  className="absolute top-2 right-2 w-6 h-6 flex items-center justify-center border-none bg-transparent cursor-pointer z-10"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleFavorite('card', card.id, card.name.replace('\n', ' '), undefined, card.mapUrl);
+                  }}
+                  data-testid={`favorite-atm-${card.id}`}
+                >
+                  <Heart 
+                    className="w-4 h-4" 
+                    fill={isFavorite(card.id, 'card') ? "#FF6B6B" : "none"}
+                    stroke={isFavorite(card.id, 'card') ? "#FF6B6B" : "#AAA"}
+                  />
+                </button>
+                <div className="flex items-start gap-1.5 w-full pr-7">
                   <div 
                     className="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0"
                     style={{ backgroundColor: `${primaryColor}20` }}
                   >
                     <CreditCard className="w-3 h-3" style={{ color: primaryColor }} />
                   </div>
-                  <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight flex-1 text-center mt-1.5 min-w-0">
+                  <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight flex-1 mt-0.5 min-w-0">
                     {card.name.split('\n').map((line, i) => (
                       <div key={i} className="whitespace-nowrap">{line}</div>
                     ))}
                   </div>
-                  <button
-                    className="w-5 h-5 flex items-center justify-center border-none bg-transparent cursor-pointer flex-shrink-0"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleFavorite('card', card.id, card.name.replace('\n', ' '), undefined, card.mapUrl);
-                    }}
-                    data-testid={`favorite-atm-${card.id}`}
-                  >
-                    <Heart 
-                      className="w-4 h-4" 
-                      fill={isFavorite(card.id, 'card') ? "#FF6B6B" : "none"}
-                      stroke={isFavorite(card.id, 'card') ? "#FF6B6B" : "#AAA"}
-                    />
-                  </button>
                 </div>
                 <div 
                   className="w-full h-7 rounded-lg flex items-center justify-center gap-1"
