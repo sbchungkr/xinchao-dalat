@@ -2869,6 +2869,52 @@ ${relationContext}
     }
   });
 
+  // Get today's visitors detail (admin only)
+  app.get("/api/admin/today-visitors", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { sql } = await import("drizzle-orm");
+      const today = new Date().toISOString().split('T')[0];
+      const result: any = await db.execute(sql`
+        SELECT
+          COALESCE(ae.session_id, ae.ip_address, 'unknown') AS visitor_key,
+          ae.session_id AS session_id,
+          MAX(ae.user_id) AS user_id,
+          MAX(u.email) AS email,
+          MAX(u.display_name) AS display_name,
+          MAX(ae.country) AS country,
+          MAX(ae.ip_address) AS ip_address,
+          MAX(ae.user_agent) AS user_agent,
+          COUNT(*) AS page_views,
+          MIN(ae.created_at) AS first_seen,
+          MAX(ae.created_at) AS last_seen
+        FROM analytics_events ae
+        LEFT JOIN users u ON u.id = ae.user_id
+        WHERE ae.event_type = 'page_view'
+          AND DATE(ae.created_at) = ${today}
+        GROUP BY visitor_key, ae.session_id
+        ORDER BY MAX(ae.created_at) DESC
+        LIMIT 500
+      `);
+      const rows = Array.isArray(result) ? result : (result.rows || []);
+      const visitors = rows.map((r: any) => ({
+        sessionId: r.session_id,
+        userId: r.user_id,
+        email: r.email,
+        displayName: r.display_name,
+        country: r.country,
+        ipAddress: r.ip_address,
+        userAgent: r.user_agent,
+        pageViews: Number(r.page_views || 0),
+        firstSeen: r.first_seen,
+        lastSeen: r.last_seen,
+      }));
+      res.json({ visitors });
+    } catch (error) {
+      console.error("Failed to fetch today visitors:", error);
+      res.status(500).json({ error: "Failed to fetch today visitors" });
+    }
+  });
+
   // Get traffic data for charts
   app.get("/api/admin/traffic", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
     try {

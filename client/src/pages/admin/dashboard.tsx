@@ -16,6 +16,7 @@ import {
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useState } from "react";
 import {
   AreaChart,
@@ -83,7 +84,9 @@ function StatCard({
   iconBg,
   prefix = "",
   suffix = "",
-  isLoading = false
+  isLoading = false,
+  onClick,
+  testId,
 }: { 
   title: string;
   value: number;
@@ -93,11 +96,18 @@ function StatCard({
   prefix?: string;
   suffix?: string;
   isLoading?: boolean;
+  onClick?: () => void;
+  testId?: string;
 }) {
   const isPositive = growth >= 0;
+  const clickable = !!onClick;
   
   return (
-    <Card className="p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
+    <Card
+      className={`p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155] ${clickable ? 'cursor-pointer hover:shadow-md hover:border-[#1E3A5F] dark:hover:border-[#3B82F6] transition-all active:scale-[0.99]' : ''}`}
+      onClick={onClick}
+      data-testid={testId}
+    >
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm text-[#64748B] dark:text-[#94A3B8] mb-1">{title}</p>
@@ -171,6 +181,48 @@ export default function AdminDashboard() {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [calendarMonth, setCalendarMonth] = useState(new Date());
+  const [visitorsOpen, setVisitorsOpen] = useState(false);
+
+  interface TodayVisitor {
+    sessionId: string | null;
+    userId: string | null;
+    email: string | null;
+    displayName: string | null;
+    country: string | null;
+    ipAddress: string | null;
+    userAgent: string | null;
+    pageViews: number;
+    firstSeen: string;
+    lastSeen: string;
+  }
+
+  const { data: visitorsData, isLoading: visitorsLoading, isError: visitorsError } = useQuery<{ visitors: TodayVisitor[] }>({
+    queryKey: ["/api/admin/today-visitors"],
+    queryFn: async () => {
+      const response = await fetch("/api/admin/today-visitors", { credentials: "include" });
+      if (!response.ok) throw new Error("Failed to fetch visitors");
+      return response.json();
+    },
+    enabled: visitorsOpen,
+    staleTime: 1000 * 30,
+  });
+
+  const formatTime = (iso: string | null) => {
+    if (!iso) return "-";
+    try {
+      return new Date(iso).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Seoul' });
+    } catch {
+      return "-";
+    }
+  };
+  const maskSession = (sid: string | null) => {
+    if (!sid) return "-";
+    return sid.length > 10 ? `${sid.slice(0, 8)}…` : sid;
+  };
+  const visitorLabel = (v: TodayVisitor) => {
+    if (v.userId) return v.displayName || v.email || v.userId.slice(0, 8);
+    return "게스트";
+  };
   
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -307,6 +359,8 @@ export default function AdminDashboard() {
             iconBg="bg-[#1E3A5F]"
             suffix="명"
             isLoading={isLoading}
+            onClick={() => setVisitorsOpen(true)}
+            testId="card-today-visitors"
           />
           <StatCard
             title="프리미엄 회원"
@@ -526,6 +580,60 @@ export default function AdminDashboard() {
             </div>
           </Card>
         </div>
+
+        <Dialog open={visitorsOpen} onOpenChange={setVisitorsOpen}>
+          <DialogContent className="max-w-3xl max-h-[85vh] overflow-hidden flex flex-col">
+            <DialogHeader>
+              <DialogTitle>오늘 방문자 목록</DialogTitle>
+            </DialogHeader>
+            <div className="overflow-auto flex-1 -mx-6 px-6">
+              {visitorsLoading ? (
+                <div className="py-12 text-center text-sm text-[#64748B]">불러오는 중...</div>
+              ) : visitorsError ? (
+                <div className="py-12 text-center text-sm text-[#EF4444]">목록을 불러오지 못했습니다.</div>
+              ) : !visitorsData || visitorsData.visitors.length === 0 ? (
+                <div className="py-12 text-center text-sm text-[#64748B]" data-testid="text-no-visitors">오늘 방문자가 없습니다</div>
+              ) : (
+                <div className="space-y-2">
+                  <div className="text-xs text-[#64748B] mb-2">총 {visitorsData.visitors.length}명 (마지막 방문 시각 내림차순)</div>
+                  <table className="w-full text-sm">
+                    <thead className="text-xs text-[#64748B] dark:text-[#94A3B8] border-b border-[#E2E8F0] dark:border-[#334155]">
+                      <tr className="text-left">
+                        <th className="py-2 pr-2 font-medium">방문자</th>
+                        <th className="py-2 pr-2 font-medium">세션</th>
+                        <th className="py-2 pr-2 font-medium">국가</th>
+                        <th className="py-2 pr-2 font-medium">IP</th>
+                        <th className="py-2 pr-2 font-medium text-right">PV</th>
+                        <th className="py-2 pr-2 font-medium">첫 방문</th>
+                        <th className="py-2 font-medium">마지막</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {visitorsData.visitors.map((v, idx) => (
+                        <tr
+                          key={`${v.sessionId || v.ipAddress || 'u'}-${idx}`}
+                          className="border-b border-[#F1F5F9] dark:border-[#1E293B] hover:bg-[#F8FAFC] dark:hover:bg-[#0F172A]"
+                          data-testid={`row-visitor-${idx}`}
+                        >
+                          <td className="py-2 pr-2 text-[#0F172A] dark:text-white">
+                            <div className="font-medium" data-testid={`text-visitor-label-${idx}`}>{visitorLabel(v)}</div>
+                            {v.email && <div className="text-xs text-[#64748B]">{v.email}</div>}
+                          </td>
+                          <td className="py-2 pr-2 font-mono text-xs text-[#64748B]" title={v.sessionId || ''} data-testid={`text-session-${idx}`}>{maskSession(v.sessionId)}</td>
+                          <td className="py-2 pr-2 text-[#0F172A] dark:text-white">{v.country || '-'}</td>
+                          <td className="py-2 pr-2 font-mono text-xs text-[#64748B]">{v.ipAddress || '-'}</td>
+                          <td className="py-2 pr-2 text-right text-[#0F172A] dark:text-white">{v.pageViews}</td>
+                          <td className="py-2 pr-2 text-xs text-[#64748B]">{formatTime(v.firstSeen)}</td>
+                          <td className="py-2 text-xs text-[#0F172A] dark:text-white">{formatTime(v.lastSeen)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </AdminLayout>
   );
