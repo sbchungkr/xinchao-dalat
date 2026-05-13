@@ -25,8 +25,8 @@ function PageTracker() {
   const [location] = useLocation();
 
   useEffect(() => {
-    if (typeof (window as any).gtag === 'function') {
-      (window as any).gtag('event', 'page_view', { page_path: location });
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', { page_path: location });
     }
 
     let sid = localStorage.getItem('_xsid');
