@@ -108,6 +108,37 @@ function getCountryFromIp(ip: string): string {
   return "Unknown";
 }
 
+function parseTrafficSource(referrer?: string, utmSource?: string): string {
+  if (utmSource) {
+    const s = utmSource.toLowerCase();
+    if (s.includes('naver')) return '네이버';
+    if (s.includes('google')) return '구글';
+    if (s.includes('kakao')) return '카카오';
+    if (s.includes('instagram')) return '인스타그램';
+    if (s.includes('facebook') || s.includes('fb')) return '페이스북';
+    if (s.includes('youtube')) return '유튜브';
+    if (s.includes('daum')) return '다음';
+    return utmSource;
+  }
+  if (!referrer) return '직접 입력';
+  try {
+    const host = new URL(referrer).hostname.toLowerCase();
+    if (host.includes('naver.com')) return '네이버';
+    if (host.includes('google.')) return '구글';
+    if (host.includes('daum.net')) return '다음';
+    if (host.includes('bing.com')) return '빙';
+    if (host.includes('instagram.com')) return '인스타그램';
+    if (host.includes('facebook.com') || host === 'fb.com') return '페이스북';
+    if (host.includes('youtube.com') || host === 'youtu.be') return '유튜브';
+    if (host.includes('t.co') || host.includes('twitter.com') || host.includes('x.com')) return 'X(트위터)';
+    if (host.includes('kakao.com')) return '카카오';
+    if (host.includes('xinchao.co.kr')) return '내부링크';
+    return host;
+  } catch {
+    return '기타';
+  }
+}
+
 // Extract coordinates from Google Maps URL (short or full URL)
 async function extractCoordinatesFromMapUrl(mapUrl: string): Promise<{ latitude: number; longitude: number } | null> {
   if (!mapUrl) return null;
@@ -1881,6 +1912,56 @@ ${relationContext}
     }
   });
   
+  // Admin: Traffic source (referrer) breakdown
+  app.get("/api/admin/analytics/referrers", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.user || !["admin", "subadmin"].includes(req.user.role)) {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      const { analyticsEvents } = await import("@shared/schema");
+      const { gte } = await import("drizzle-orm");
+      const range = (req.query.range as string) || "7d";
+      let days = 7;
+      if (range === "1d") days = 1;
+      else if (range === "30d") days = 30;
+      else if (range === "90d") days = 90;
+      const startDate = new Date();
+      startDate.setDate(startDate.getDate() - days);
+      startDate.setHours(0, 0, 0, 0);
+
+      const events = await db.select().from(analyticsEvents)
+        .where(gte(analyticsEvents.createdAt, startDate));
+
+      const pageViews = events.filter(e => e.eventType === "page_view");
+      const sourceMap: Record<string, Set<string>> = {};
+      for (const e of pageViews) {
+        const meta = (e.metadata as Record<string, string>) || {};
+        const src = meta.source || parseTrafficSource(meta.referrer, meta.utmSource);
+        const sid = e.sessionId || e.ipAddress || e.id;
+        if (!sourceMap[src]) sourceMap[src] = new Set();
+        sourceMap[src].add(sid);
+      }
+      const total = Math.max(pageViews.length, 1);
+      const sources = Object.entries(sourceMap)
+        .map(([source, sids]) => ({
+          source,
+          visitors: sids.size,
+          pageViews: pageViews.filter(e => {
+            const meta = (e.metadata as Record<string, string>) || {};
+            return (meta.source || parseTrafficSource(meta.referrer, meta.utmSource)) === source;
+          }).length,
+          percentage: Math.round((sids.size / total) * 1000) / 10,
+        }))
+        .sort((a, b) => b.visitors - a.visitors)
+        .slice(0, 10);
+
+      res.json({ sources, total: pageViews.length });
+    } catch (error) {
+      console.error("Referrer analytics error:", error);
+      res.status(500).json({ error: "Failed to fetch referrer data" });
+    }
+  });
+
   // Admin: Get all users
   app.get("/api/admin/users", requireAuth, async (req: AuthenticatedRequest, res) => {
     try {
@@ -1979,24 +2060,31 @@ ${relationContext}
   // Track page view (no auth required — works for all visitors including guests and admins)
   app.post("/api/analytics/pageview", async (req: AuthenticatedRequest, res: Response) => {
     try {
-      const { path: reqPath, sid } = req.body;
+      const { path: reqPath, sid, referrer, utmSource, utmMedium, utmCampaign } = req.body;
       const forwarded = req.headers["x-forwarded-for"];
       const ip = (typeof forwarded === "string" ? forwarded.split(",")[0].trim() : req.ip) || req.socket.remoteAddress || "";
       const userId = req.user?.id || null;
       const userAgent = req.headers["user-agent"] || null;
       const now = new Date();
 
-      // 즉시 응답 후 비동기로 처리 (응답 지연 제거)
       res.json({ success: true });
 
-      // 국가 조회 (동기) + 버퍼 적재
       const country = getCountryFromIp(ip);
+
+      const source = parseTrafficSource(referrer, utmSource);
+      const metadata: Record<string, string> = { path: reqPath || "/" };
+      if (referrer) metadata.referrer = referrer;
+      if (source) metadata.source = source;
+      if (utmSource) metadata.utmSource = utmSource;
+      if (utmMedium) metadata.utmMedium = utmMedium;
+      if (utmCampaign) metadata.utmCampaign = utmCampaign;
+
       bufferAnalyticsEvent({
         eventType: "page_view",
         userId,
         sessionId: sid || null,
         placeId: null,
-        metadata: { path: reqPath || "/" },
+        metadata,
         ipAddress: ip,
         country,
         userAgent,

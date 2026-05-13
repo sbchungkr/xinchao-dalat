@@ -25,16 +25,45 @@ function PageTracker() {
   const [location] = useLocation();
 
   useEffect(() => {
+    if (typeof (window as any).gtag === 'function') {
+      (window as any).gtag('event', 'page_view', { page_path: location });
+    }
+
     let sid = localStorage.getItem('_xsid');
     if (!sid) {
       sid = crypto.randomUUID();
       localStorage.setItem('_xsid', sid);
     }
+
+    let referrer = '';
+    let utmSource = '';
+    let utmMedium = '';
+    let utmCampaign = '';
+    if (!sessionStorage.getItem('_ref_captured')) {
+      referrer = document.referrer || '';
+      const params = new URLSearchParams(window.location.search);
+      utmSource = params.get('utm_source') || '';
+      utmMedium = params.get('utm_medium') || '';
+      utmCampaign = params.get('utm_campaign') || '';
+      sessionStorage.setItem('_ref_captured', '1');
+      if (referrer) sessionStorage.setItem('_referrer', referrer);
+      if (utmSource) sessionStorage.setItem('_utm_source', utmSource);
+    } else {
+      referrer = sessionStorage.getItem('_referrer') || '';
+      utmSource = sessionStorage.getItem('_utm_source') || '';
+    }
+
+    const body: Record<string, string> = { path: location, sid };
+    if (referrer) body.referrer = referrer;
+    if (utmSource) body.utmSource = utmSource;
+    if (utmMedium) body.utmMedium = utmMedium;
+    if (utmCampaign) body.utmCampaign = utmCampaign;
+
     fetch('/api/analytics/pageview', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
-      body: JSON.stringify({ path: location, sid }),
+      body: JSON.stringify(body),
     }).catch(() => {});
   }, [location]);
 

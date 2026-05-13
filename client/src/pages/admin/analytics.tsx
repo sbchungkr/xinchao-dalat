@@ -17,7 +17,9 @@ import {
   Calendar,
   Download,
   User,
-  Loader2
+  Loader2,
+  ArrowUpRight,
+  ExternalLink,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -63,6 +65,30 @@ interface AnalyticsResponse {
   countryData: Array<{ country: string; visitors: number; percentage: number }>;
   userTypeData: Array<{ name: string; value: number; color: string }>;
 }
+
+interface ReferrersResponse {
+  sources: Array<{ source: string; visitors: number; pageViews: number; percentage: number }>;
+  total: number;
+}
+
+const SOURCE_ICONS: Record<string, string> = {
+  '네이버': '🟢',
+  '구글': '🔵',
+  '다음': '🟡',
+  '카카오': '🟠',
+  '인스타그램': '🟣',
+  '페이스북': '🔷',
+  '유튜브': '🔴',
+  'X(트위터)': '⬛',
+  '빙': '🔵',
+  '직접 입력': '🏠',
+  '내부링크': '🔗',
+};
+
+const SOURCE_COLORS = [
+  '#1E3A5F', '#2D5A8F', '#3B6D8F', '#4A80A0', '#5A93B0',
+  '#6AA6C0', '#7AB9D0', '#8ACCE0', '#9ADFEE', '#AAF2FF',
+];
 
 function StatCard({ 
   title, 
@@ -122,6 +148,16 @@ export default function AnalyticsPage() {
     staleTime: 1000 * 60 * 2,
   });
 
+  const { data: refData, isLoading: refLoading } = useQuery<ReferrersResponse>({
+    queryKey: ["/api/admin/analytics/referrers", dateRange],
+    queryFn: async () => {
+      const response = await fetch(`/api/admin/analytics/referrers?range=${dateRange}`, { credentials: "include" });
+      if (!response.ok) throw new Error("Failed to fetch referrer data");
+      return response.json();
+    },
+    staleTime: 1000 * 60 * 2,
+  });
+
   const stats = data?.stats;
   const trafficData = data?.trafficData || [];
   const popularPages = data?.popularPages || [];
@@ -129,6 +165,7 @@ export default function AnalyticsPage() {
   const deviceData = data?.deviceData || [];
   const countryData = data?.countryData || [];
   const userTypeData = data?.userTypeData || [];
+  const sources = refData?.sources || [];
 
   const getUserCountryDisplayName = (country: string | null | undefined): string | null => {
     if (!country) return null;
@@ -495,6 +532,121 @@ export default function AnalyticsPage() {
             )}
           </Card>
         </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <Card className="p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">유입 경로</h3>
+              <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">총 {refData?.total?.toLocaleString() || 0}건</span>
+            </div>
+            {refLoading ? (
+              <div className="flex items-center justify-center py-8">
+                <Loader2 className="w-8 h-8 animate-spin text-[#64748B]" />
+              </div>
+            ) : sources.length > 0 ? (
+              <div className="space-y-3">
+                {sources.map((s, idx) => (
+                  <div key={s.source} className="flex items-center gap-3" data-testid={`row-source-${idx}`}>
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#F1F5F9] dark:bg-[#334155] text-base flex-shrink-0">
+                      {SOURCE_ICONS[s.source] || '🌐'}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-sm font-medium text-[#0F172A] dark:text-white truncate">{s.source}</span>
+                        <span className="text-sm text-[#64748B] ml-2 flex-shrink-0">{s.visitors.toLocaleString()}명</span>
+                      </div>
+                      <div className="h-1.5 bg-[#E2E8F0] dark:bg-[#334155] rounded-full overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-all"
+                          style={{ width: `${Math.min(s.percentage, 100)}%`, backgroundColor: SOURCE_COLORS[idx % SOURCE_COLORS.length] }}
+                        />
+                      </div>
+                    </div>
+                    <span className="text-xs font-bold text-[#64748B] w-10 text-right flex-shrink-0">{s.percentage}%</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="flex flex-col items-center justify-center py-8 gap-2 text-center">
+                <ExternalLink className="w-8 h-8 text-[#CBD5E1]" />
+                <p className="text-sm text-[#64748B]">아직 데이터가 없습니다</p>
+                <p className="text-xs text-[#94A3B8]">오늘부터 유입 경로가 기록되기 시작합니다</p>
+              </div>
+            )}
+          </Card>
+
+          <Card className="p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
+            <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white mb-4">유입 경로 비율</h3>
+            <div className="h-[220px]">
+              {refLoading ? (
+                <div className="w-full h-full flex items-center justify-center">
+                  <Loader2 className="w-8 h-8 animate-spin text-[#64748B]" />
+                </div>
+              ) : sources.length > 0 ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={sources}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={55}
+                      outerRadius={80}
+                      dataKey="visitors"
+                      nameKey="source"
+                      paddingAngle={2}
+                    >
+                      {sources.map((_, idx) => (
+                        <Cell key={idx} fill={SOURCE_COLORS[idx % SOURCE_COLORS.length]} />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      formatter={(value: number, name: string) => [`${value.toLocaleString()}명`, name]}
+                      contentStyle={{ backgroundColor: 'rgba(255,255,255,0.95)', borderRadius: '8px', border: '1px solid #E2E8F0' }}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-[#64748B] text-sm">데이터가 없습니다</div>
+              )}
+            </div>
+            {sources.length > 0 && (
+              <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2">
+                {sources.slice(0, 5).map((s, idx) => (
+                  <div key={s.source} className="flex items-center gap-1.5">
+                    <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: SOURCE_COLORS[idx % SOURCE_COLORS.length] }} />
+                    <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{s.source}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Card>
+        </div>
+
+        <Card className="p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-base font-semibold text-[#0F172A] dark:text-white">GA4 연동 안내</h3>
+            <ArrowUpRight className="w-4 h-4 text-[#64748B]" />
+          </div>
+          {import.meta.env.VITE_GA4_ID ? (
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+              <span className="text-sm text-green-600 dark:text-green-400 font-medium">GA4 연동 완료 — {import.meta.env.VITE_GA4_ID}</span>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-[#F59E0B]" />
+                <span className="text-sm text-[#F59E0B] font-medium">GA4 미연동 — 아래 절차를 따라 설정하세요</span>
+              </div>
+              <ol className="text-xs text-[#64748B] dark:text-[#94A3B8] space-y-1 pl-4 list-decimal">
+                <li><a href="https://analytics.google.com" target="_blank" rel="noopener noreferrer" className="underline text-[#1E3A5F] dark:text-blue-400">analytics.google.com</a> 접속 → 속성 만들기</li>
+                <li>플랫폼: 웹 → 사이트 URL: <span className="font-mono bg-[#F1F5F9] dark:bg-[#334155] px-1 rounded">xinchao.co.kr</span></li>
+                <li>데이터 스트림 생성 후 <span className="font-mono font-bold">측정 ID (G-XXXXXXXXXX)</span> 복사</li>
+                <li>Replit 환경변수에 <span className="font-mono bg-[#F1F5F9] dark:bg-[#334155] px-1 rounded">VITE_GA4_ID = G-XXXXXXXXXX</span> 추가</li>
+                <li>앱 재배포 후 GA4 실시간 보고서에서 확인</li>
+              </ol>
+            </div>
+          )}
+        </Card>
       </div>
     </AdminLayout>
   );
