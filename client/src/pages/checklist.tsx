@@ -460,11 +460,10 @@ export default function Checklist() {
             className="flex flex-col items-center gap-2 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm p-4 hover:shadow-md transition-shadow"
             data-testid="link-icn-departures"
           >
-            <span className="text-2xl">🛫</span>
-            <span className="text-sm font-medium text-center text-[#1A1A1A] dark:text-[#ECEDEE]">인천공항 출발</span>
-            <span className="text-xs text-center text-[#999999]">항공편 조회</span>
-            <span className="flex items-center gap-1 text-xs mt-1" style={{ color: primaryColor }}>
-              바로가기 <ExternalLink className="w-3 h-3" />
+            <img src="https://www.flightradar24.com/favicon.ico" alt="Flightradar24" className="w-8 h-8" />
+            <span className="text-lg font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">인천공항 출발 항공편 조회</span>
+            <span className="flex items-center gap-1 text-sm mt-1" style={{ color: primaryColor }}>
+              Flightradar24 바로가기 <ExternalLink className="w-3.5 h-3.5" />
             </span>
           </a>
           <a
@@ -474,11 +473,10 @@ export default function Checklist() {
             className="flex flex-col items-center gap-2 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm p-4 hover:shadow-md transition-shadow"
             data-testid="link-dad-departures"
           >
-            <span className="text-2xl">🛬</span>
-            <span className="text-sm font-medium text-center text-[#1A1A1A] dark:text-[#ECEDEE]">다낭공항 출발</span>
-            <span className="text-xs text-center text-[#999999]">항공편 조회</span>
-            <span className="flex items-center gap-1 text-xs mt-1" style={{ color: primaryColor }}>
-              바로가기 <ExternalLink className="w-3 h-3" />
+            <img src="https://www.flightradar24.com/favicon.ico" alt="Flightradar24" className="w-8 h-8" />
+            <span className="text-lg font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">다낭공항 출발 항공편 조회</span>
+            <span className="flex items-center gap-1 text-sm mt-1" style={{ color: primaryColor }}>
+              Flightradar24 바로가기 <ExternalLink className="w-3.5 h-3.5" />
             </span>
           </a>
         </div>
