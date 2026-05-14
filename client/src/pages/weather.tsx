@@ -349,7 +349,9 @@ export default function Weather() {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
-                      <SiYoutube className="w-20 h-14 text-[#FF0000] drop-shadow-lg" style={{ width: "5rem", height: "3.5rem" }} />
+                      <div className="relative flex items-center justify-center w-20 h-14 rounded-xl bg-[#FF0000] shadow-lg">
+                        <Play className="w-7 h-7 text-white ml-1" fill="white" />
+                      </div>
                     </div>
                     <div className="absolute bottom-2 left-2 flex items-center gap-1.5 px-2 py-1 rounded-md bg-black/60">
                       <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
