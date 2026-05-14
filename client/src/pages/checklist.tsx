@@ -452,7 +452,12 @@ export default function Checklist() {
           />
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-3" data-testid="flight-links-section">
+        <div className="mt-4" data-testid="flight-links-section">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-lg">✈️</span>
+            <span className="text-[#1A1A1A] dark:text-[#ECEDEE] font-medium">인천공항/다낭공항 항공편 조회</span>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
           <a
             href="https://www.flightradar24.com/airport/icn/departures"
             target="_blank"
@@ -461,7 +466,7 @@ export default function Checklist() {
             data-testid="link-icn-departures"
           >
             <img src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://flightradar24.com&size=64" alt="Flightradar24" className="w-8 h-8" />
-            <span className="text-base font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">인천공항 출발<br />항공편 조회</span>
+            <span className="text-base font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">인천공항 출발</span>
             <span className="flex items-center gap-1 text-sm mt-1" style={{ color: primaryColor }}>
               Flightradar24 <ExternalLink className="w-3.5 h-3.5" />
             </span>
@@ -474,11 +479,12 @@ export default function Checklist() {
             data-testid="link-dad-departures"
           >
             <img src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://flightradar24.com&size=64" alt="Flightradar24" className="w-8 h-8" />
-            <span className="text-base font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">다낭공항 출발<br />항공편 조회</span>
+            <span className="text-base font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">다낭공항 출발</span>
             <span className="flex items-center gap-1 text-sm mt-1" style={{ color: primaryColor }}>
               Flightradar24 <ExternalLink className="w-3.5 h-3.5" />
             </span>
           </a>
+          </div>
         </div>
 
         <div className="mt-4 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden" data-testid="airport-status-section">
