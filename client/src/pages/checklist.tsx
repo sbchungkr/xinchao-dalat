@@ -452,6 +452,37 @@ export default function Checklist() {
           />
         </div>
 
+        <div className="mt-4 grid grid-cols-2 gap-3" data-testid="flight-links-section">
+          <a
+            href="https://www.flightradar24.com/airport/icn/departures"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center gap-2 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm p-4 hover:shadow-md transition-shadow"
+            data-testid="link-icn-departures"
+          >
+            <span className="text-2xl">🛫</span>
+            <span className="text-sm font-medium text-center text-[#1A1A1A] dark:text-[#ECEDEE]">인천공항 출발</span>
+            <span className="text-xs text-center text-[#999999]">항공편 조회</span>
+            <span className="flex items-center gap-1 text-xs mt-1" style={{ color: primaryColor }}>
+              바로가기 <ExternalLink className="w-3 h-3" />
+            </span>
+          </a>
+          <a
+            href="https://www.flightradar24.com/airport/dad/departures"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center gap-2 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm p-4 hover:shadow-md transition-shadow"
+            data-testid="link-dad-departures"
+          >
+            <span className="text-2xl">🛬</span>
+            <span className="text-sm font-medium text-center text-[#1A1A1A] dark:text-[#ECEDEE]">다낭공항 출발</span>
+            <span className="text-xs text-center text-[#999999]">항공편 조회</span>
+            <span className="flex items-center gap-1 text-xs mt-1" style={{ color: primaryColor }}>
+              바로가기 <ExternalLink className="w-3 h-3" />
+            </span>
+          </a>
+        </div>
+
         <div className="mt-4 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden" data-testid="airport-status-section">
           <div className="flex items-center gap-2 px-4 pt-4 pb-3">
             <span className="text-lg">✈️</span>
