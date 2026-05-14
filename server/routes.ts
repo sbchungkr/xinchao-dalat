@@ -2971,7 +2971,7 @@ ${relationContext}
       interface VisitorRow {
         visitor_key: string | null;
         session_id: string | null;
-        user_id: number | null;
+        user_id: string | null;
         email: string | null;
         display_name: string | null;
         country: string | null;
