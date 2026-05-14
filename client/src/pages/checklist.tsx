@@ -492,8 +492,8 @@ export default function Checklist() {
           </div>
         </div>
 
-        <div className="mt-4 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden" data-testid="airport-status-section">
-          <div className="flex items-center gap-2 px-4 pt-4 pb-3">
+        <div className="mt-4" data-testid="airport-status-section">
+          <div className="flex items-center gap-2 mb-3">
             <span className="text-lg">✈️</span>
             <span className="text-lg text-[#1A1A1A] dark:text-[#ECEDEE] font-medium">인천공항 실시간 상황</span>
             <a
@@ -507,6 +507,7 @@ export default function Checklist() {
               <ExternalLink className="w-3 h-3" />
             </a>
           </div>
+          <div className="bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden">
           <iframe
             src="https://airport-now.kr/"
             title="인천공항 실시간 상황"
@@ -515,6 +516,7 @@ export default function Checklist() {
             loading="lazy"
             data-testid="airport-iframe"
           />
+          </div>
         </div>
       </main>
     </div>
