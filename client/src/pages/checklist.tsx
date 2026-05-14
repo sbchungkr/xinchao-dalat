@@ -442,7 +442,7 @@ export default function Checklist() {
             <span className="text-[#1A1A1A] dark:text-[#ECEDEE] font-medium">추가 준비물 메모</span>
           </div>
           <textarea
-            className="w-full min-h-[160px] p-3 rounded-lg border border-[#E8E8E8] dark:border-[#404244] bg-[#F9F9F9] dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#ECEDEE] text-sm resize-none focus:outline-none focus:ring-2 focus:ring-opacity-50 disabled:opacity-50"
+            className="w-full min-h-[80px] p-3 rounded-lg border border-[#E8E8E8] dark:border-[#404244] bg-[#F9F9F9] dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#ECEDEE] text-sm resize-none focus:outline-none focus:ring-2 focus:ring-opacity-50 disabled:opacity-50"
             style={{ focusRingColor: primaryColor } as any}
             placeholder="추가로 챙겨야 할 물품을 메모하세요..."
             value={memo}
@@ -465,7 +465,7 @@ export default function Checklist() {
             className="flex flex-col items-center gap-2 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm p-4 hover:shadow-md transition-shadow"
             data-testid="link-icn-departures"
           >
-            <img src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://flightradar24.com&size=64" alt="Flightradar24" className="w-8 h-8" />
+            <img src="/flightradar24-logo.jpg" alt="Flightradar24" className="w-14 h-14 rounded-xl object-cover" />
             <span className="text-base font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">인천공항 출발</span>
             <span className="flex items-center gap-1 text-sm mt-1" style={{ color: primaryColor }}>
               Flightradar24 <ExternalLink className="w-3.5 h-3.5" />
@@ -478,7 +478,7 @@ export default function Checklist() {
             className="flex flex-col items-center gap-2 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm p-4 hover:shadow-md transition-shadow"
             data-testid="link-dad-departures"
           >
-            <img src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://flightradar24.com&size=64" alt="Flightradar24" className="w-8 h-8" />
+            <img src="/flightradar24-logo.jpg" alt="Flightradar24" className="w-14 h-14 rounded-xl object-cover" />
             <span className="text-base font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">다낭공항 출발</span>
             <span className="flex items-center gap-1 text-sm mt-1" style={{ color: primaryColor }}>
               Flightradar24 <ExternalLink className="w-3.5 h-3.5" />
