@@ -455,7 +455,7 @@ export default function Checklist() {
         <div className="mt-4 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden" data-testid="airport-status-section">
           <div className="flex items-center gap-2 px-4 pt-4 pb-3">
             <span className="text-lg">✈️</span>
-            <span className="text-[#1A1A1A] dark:text-[#ECEDEE] font-medium">인천공항 현재 현황</span>
+            <span className="text-[#1A1A1A] dark:text-[#ECEDEE] font-medium">인천공항 현재상황</span>
             <a
               href="https://airport-now.kr/"
               target="_blank"
@@ -469,7 +469,7 @@ export default function Checklist() {
           </div>
           <iframe
             src="https://airport-now.kr/"
-            title="인천공항 현재 현황"
+            title="인천공항 현재상황"
             className="w-full border-0"
             style={{ height: "600px" }}
             loading="lazy"
