@@ -2968,7 +2968,20 @@ ${relationContext}
       const kstDateStr = nowKst.toISOString().slice(0, 10); // "YYYY-MM-DD" in KST
       const todayStartKst = new Date(`${kstDateStr}T00:00:00+09:00`);
       const todayEndKst = new Date(todayStartKst.getTime() + 24 * 60 * 60 * 1000);
-      const result: any = await db.execute(sql`
+      interface VisitorRow {
+        visitor_key: string | null;
+        session_id: string | null;
+        user_id: number | null;
+        email: string | null;
+        display_name: string | null;
+        country: string | null;
+        ip_address: string | null;
+        user_agent: string | null;
+        page_views: string | number;
+        first_seen: Date | string | null;
+        last_seen: Date | string | null;
+      }
+      const result = await db.execute(sql`
         SELECT
           COALESCE(ae.session_id, ae.ip_address, 'unknown') AS visitor_key,
           ae.session_id AS session_id,
@@ -2990,8 +3003,8 @@ ${relationContext}
         ORDER BY MAX(ae.created_at) DESC
         LIMIT 500
       `);
-      const rows = Array.isArray(result) ? result : (result.rows || []);
-      const visitors = rows.map((r: any) => ({
+      const rows = (Array.isArray(result) ? result : (result.rows ?? [])) as VisitorRow[];
+      const visitors = rows.map((r) => ({
         sessionId: r.session_id,
         userId: r.user_id,
         email: r.email,
