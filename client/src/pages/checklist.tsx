@@ -460,8 +460,8 @@ export default function Checklist() {
             className="flex flex-col items-center gap-2 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm p-4 hover:shadow-md transition-shadow"
             data-testid="link-icn-departures"
           >
-            <img src="https://www.flightradar24.com/favicon.ico" alt="Flightradar24" className="w-8 h-8" />
-            <span className="text-lg font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">인천공항 출발 항공편 조회</span>
+            <img src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://flightradar24.com&size=64" alt="Flightradar24" className="w-8 h-8" />
+            <span className="text-base font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">인천공항 출발 항공편 조회</span>
             <span className="flex items-center gap-1 text-sm mt-1" style={{ color: primaryColor }}>
               Flightradar24 바로가기 <ExternalLink className="w-3.5 h-3.5" />
             </span>
@@ -473,8 +473,8 @@ export default function Checklist() {
             className="flex flex-col items-center gap-2 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm p-4 hover:shadow-md transition-shadow"
             data-testid="link-dad-departures"
           >
-            <img src="https://www.flightradar24.com/favicon.ico" alt="Flightradar24" className="w-8 h-8" />
-            <span className="text-lg font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">다낭공항 출발 항공편 조회</span>
+            <img src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://flightradar24.com&size=64" alt="Flightradar24" className="w-8 h-8" />
+            <span className="text-base font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">다낭공항 출발 항공편 조회</span>
             <span className="flex items-center gap-1 text-sm mt-1" style={{ color: primaryColor }}>
               Flightradar24 바로가기 <ExternalLink className="w-3.5 h-3.5" />
             </span>
