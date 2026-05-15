@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { startAppTour, APP_TOUR_FLAG } from "@/lib/app-tour";
 import { 
   CheckSquare, 
   Cloud, 
@@ -190,6 +191,16 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    if (localStorage.getItem(APP_TOUR_FLAG) === "1") {
+      localStorage.removeItem(APP_TOUR_FLAG);
+      const timer = setTimeout(() => {
+        startAppTour();
+      }, 600);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
       {/* Slide Menu */}
@@ -322,26 +333,6 @@ export default function Home() {
                   <X className="w-3 h-3 text-white" />
                 </button>
               </div>
-            </div>
-            {/* 스크린샷 4장 */}
-            <div className="grid grid-cols-4 gap-0 bg-[#F0F0F0] dark:bg-[#2A2C2E]">
-              {[
-                { src: "/guide-screenshots/places.jpg", label: "업소 찾기" },
-                { src: "/guide-screenshots/currency.jpg", label: "환율 계산" },
-                { src: "/guide-screenshots/checklist.jpg", label: "체크리스트" },
-                { src: "/guide-screenshots/weather.jpg", label: "실시간 날씨" },
-              ].map((item, i) => (
-                <div key={i} className="relative aspect-[9/16] overflow-hidden">
-                  <img
-                    src={item.src}
-                    alt={item.label}
-                    className="w-full h-full object-cover object-top"
-                  />
-                  <div className="absolute bottom-0 left-0 right-0 bg-black/50 px-1 py-0.5 text-center">
-                    <span className="text-white text-[9px] font-medium">{item.label}</span>
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         </Link>

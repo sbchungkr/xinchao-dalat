@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { Link } from "wouter";
-import { Search, DollarSign, CheckSquare, Calendar, Heart, MessageSquare, ChevronRight, BookOpen, MapPin, ArrowRight } from "lucide-react";
+import { Link, useLocation } from "wouter";
+import { Search, DollarSign, CheckSquare, Calendar, Heart, MessageSquare, ChevronRight, BookOpen, MapPin, ArrowRight, Play } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+import { APP_TOUR_FLAG } from "@/lib/app-tour";
 
 function MockupImage({ src, alt, color }: { src: string; alt: string; color: string }) {
   const [failed, setFailed] = useState(false);
@@ -171,6 +172,12 @@ export default function Guide() {
   const [activeTab, setActiveTab] = useState("places");
   const { primaryColor } = useTheme();
   const currentTab = tabs.find((t) => t.id === activeTab) ?? tabs[0];
+  const [, navigate] = useLocation();
+
+  function startTour() {
+    localStorage.setItem(APP_TOUR_FLAG, "1");
+    navigate("/");
+  }
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-24">
@@ -183,7 +190,7 @@ export default function Guide() {
       <main className="max-w-lg lg:max-w-2xl mx-auto px-4 py-5">
         {/* 히어로 섹션 */}
         <div
-          className="rounded-2xl p-5 mb-6 text-white shadow-md"
+          className="rounded-2xl p-5 mb-4 text-white shadow-md"
           style={{ background: `linear-gradient(135deg, ${primaryColor} 0%, ${primaryColor}cc 100%)` }}
           data-testid="guide-hero"
         >
@@ -194,9 +201,18 @@ export default function Guide() {
           <h1 className="text-xl font-bold leading-snug mb-1">
             다낭 여행의 모든 것,<br />씬짜오 다낭 하나로
           </h1>
-          <p className="text-sm text-white/80">
+          <p className="text-sm text-white/80 mb-4">
             업소 찾기 → 환율 계산 → 체크리스트 → 일정표까지
           </p>
+          <button
+            onClick={startTour}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white font-semibold text-sm border-0 transition-opacity hover:opacity-90 active:opacity-80"
+            style={{ color: primaryColor }}
+            data-testid="button-start-tour"
+          >
+            <Play className="w-4 h-4 fill-current" />
+            인터랙티브 투어 시작
+          </button>
         </div>
 
         {/* 탭 네비게이션 */}
