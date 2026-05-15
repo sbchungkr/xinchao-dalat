@@ -2,8 +2,27 @@ import { driver } from "driver.js";
 import "driver.js/dist/driver.css";
 
 export const APP_TOUR_FLAG = "xinchao_tour_start";
+export const TOUR_PAGE_KEY = "xinchao_tour_page";
 
-export function startAppTour() {
+export interface TourPageState {
+  path: string;
+  title: string;
+  description: string;
+  nextHomeStep: number;
+}
+
+const FEATURE_STEP_PAGES: Record<number, Omit<TourPageState, "nextHomeStep">> = {
+  2: { path: "/checklist",       title: "✅ 사전여행 체크리스트", description: "항목을 탭해 준비물을 체크하세요. 진행바로 전체 현황을 한눈에 파악할 수 있으며 서버에 자동 저장됩니다." },
+  3: { path: "/weather",         title: "🌤 실시간 날씨",        description: "다낭 현재 기온·체감온도·강수 확률을 확인하세요. 시간대별·주간 예보로 여행 일정을 미리 준비하세요." },
+  4: { path: "/currency",        title: "💱 환율/환전/ATM",       description: "원화·동화 금액을 입력하면 실시간으로 상대 금액이 계산됩니다. 현지 환전소 위치와 ATM 정보도 확인하세요." },
+  5: { path: "/travel-tips",     title: "💡 다낭여행 도우미",     description: "일정표, 소통카드(베트남어 번역), 공항 입국 팁, 긴급 상황 가이드를 모두 이곳에서 확인하세요." },
+  6: { path: "/spots",           title: "📍 다낭 필수 관광코스",  description: "다낭·호이안 필수 명소를 코스별로 정리했습니다. 바나힐·미케비치·호이안 구시가지를 효율적으로 둘러보세요." },
+  7: { path: "/places",          title: "🏢 다낭 핫플레이스",     description: "한인·베트남 업소를 카테고리별로 탐색하세요. 영업 중 업소는 초록색, 하트로 내 리스트에 저장하세요." },
+  8: { path: "/premium",         title: "📋 공지/뉴스/게시판",    description: "공관 공지, 현지 뉴스, 자유게시판·질문 답변을 이용하세요. 프리미엄 회원은 더 많은 콘텐츠를 이용할 수 있습니다." },
+  9: { path: "/business-inquiry",title: "💼 비즈니스 문의",       description: "업소 입점 문의, 광고, 협업 제안, 앱 개선 제보를 여기서 보내주세요." },
+};
+
+export function startAppTour(navigate: (path: string) => void, startFromStep = 0) {
   const driverObj = driver({
     showProgress: true,
     nextBtnText: "다음 →",
@@ -14,11 +33,28 @@ export function startAppTour() {
     overlayOpacity: 0.6,
     stagePadding: 6,
     popoverOffset: 10,
+    onNextClick: (_el, _step, { driver: d }) => {
+      const idx = d.getActiveIndex() ?? -1;
+      const feature = FEATURE_STEP_PAGES[idx];
+      if (feature) {
+        localStorage.setItem(TOUR_PAGE_KEY, JSON.stringify({
+          ...feature,
+          nextHomeStep: idx + 1,
+        } satisfies TourPageState));
+        driverObj.destroy();
+        navigate(feature.path);
+      } else {
+        driverObj.moveNext();
+      }
+    },
+    onDestroyStarted: () => {
+      driverObj.destroy();
+    },
     steps: [
       {
         popover: {
           title: "🌟 씬짜오 다낭 앱 투어",
-          description: "다낭 여행에 필요한 모든 기능을 화면에서 직접 안내합니다. 다음 버튼을 눌러 시작하세요!",
+          description: "다낭 여행에 필요한 모든 기능을 화면에서 직접 안내합니다. 각 카드를 실제로 보여드릴게요!",
           side: "over",
           align: "center",
         },
@@ -36,7 +72,7 @@ export function startAppTour() {
         element: "[data-testid='dashboard-grid'] > div:nth-child(1)",
         popover: {
           title: "✅ 사전여행 체크리스트",
-          description: "여권·비자·항공권·숙박·환전 등 출발 전 준비물을 항목별로 체크하세요. 로그인 시 모든 기기에서 자동 동기화됩니다.",
+          description: "여권·비자·항공권·숙박·환전 등 출발 전 준비물을 항목별로 체크하세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "bottom",
           align: "start",
         },
@@ -45,7 +81,7 @@ export function startAppTour() {
         element: "[data-testid='dashboard-grid'] > div:nth-child(2)",
         popover: {
           title: "🌤 실시간 날씨",
-          description: "다낭 현지 실시간 기온·습도·강수 확률을 확인하세요. 시간대별·주간 예보로 여행 일정을 미리 준비할 수 있습니다.",
+          description: "다낭 현지 실시간 기온·습도·강수 확률을 확인하세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "bottom",
           align: "start",
         },
@@ -54,7 +90,7 @@ export function startAppTour() {
         element: "[data-testid='dashboard-grid'] > div:nth-child(3)",
         popover: {
           title: "💱 환율/환전/ATM",
-          description: "원-동(KRW↔VND) 실시간 환율 조회 및 즉시 계산. 다낭 현지 환전소 위치·ATM 정보, 환전 수수료 절약 팁도 함께 제공됩니다.",
+          description: "원-동(KRW↔VND) 실시간 환율 조회 및 즉시 계산. 다낭 현지 ATM·환전소 정보도 제공됩니다.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "bottom",
           align: "center",
         },
@@ -63,7 +99,7 @@ export function startAppTour() {
         element: "[data-testid='dashboard-grid'] > div:nth-child(4)",
         popover: {
           title: "💡 다낭여행 도우미",
-          description: "일정표 만들기, 현지 소통카드(베트남어 번역), 공항 입국 팁, 긴급 상황 대처법까지 여행 전 과정을 도와드립니다.",
+          description: "일정표, 소통카드(베트남어 번역), 공항 입국 팁, 긴급 상황 대처법을 여기서 모두 확인하세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "left",
           align: "start",
         },
@@ -72,7 +108,7 @@ export function startAppTour() {
         element: "[data-testid='dashboard-grid'] > div:nth-child(5)",
         popover: {
           title: "📍 다낭 필수 관광코스",
-          description: "다낭·호이안 필수 명소를 코스별로 정리했습니다. 바나힐·미케비치·호이안 구시가지 등 인기 스팟을 효율적으로 둘러보세요.",
+          description: "다낭·호이안 필수 명소를 코스별로 정리했습니다. 바나힐·미케비치·호이안 구시가지를 효율적으로 둘러보세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "left",
           align: "start",
         },
@@ -81,7 +117,7 @@ export function startAppTour() {
         element: "[data-testid='dashboard-grid'] > div:nth-child(6)",
         popover: {
           title: "🏢 다낭 핫플레이스",
-          description: "한인 업소(식당·마사지·마트·병원 등)와 베트남 현지 업소를 카테고리별로 탐색. 영업 중인 업소는 초록색으로 표시됩니다.",
+          description: "한인 업소(식당·마사지·마트·병원 등)와 베트남 현지 업소를 카테고리별로 탐색. 영업 중인 업소는 초록색으로 표시됩니다.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "left",
           align: "start",
         },
@@ -90,7 +126,7 @@ export function startAppTour() {
         element: "[data-testid='dashboard-grid'] > div:nth-child(7)",
         popover: {
           title: "📋 공지/뉴스/게시판",
-          description: "공관 공지, 다낭 현지 뉴스, 자유게시판·질문 답변·맛집 후기 등 커뮤니티를 이용하세요. 프리미엄 회원은 더 많은 콘텐츠를 이용할 수 있습니다.",
+          description: "공관 공지, 다낭 현지 뉴스, 자유게시판·질문 답변·맛집 후기를 이용하세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "top",
           align: "start",
         },
@@ -99,7 +135,7 @@ export function startAppTour() {
         element: "[data-testid='dashboard-grid'] > div:nth-child(8)",
         popover: {
           title: "💼 비즈니스 문의",
-          description: "업소 입점 문의·광고·협업 제안·앱 개선 제보·긴급 공지 요청을 보내실 수 있습니다.",
+          description: "업소 입점 문의·광고·협업 제안·앱 개선 제보·긴급 공지 요청을 보내실 수 있습니다.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "top",
           align: "start",
         },
@@ -132,10 +168,7 @@ export function startAppTour() {
         },
       },
     ],
-    onDestroyStarted: () => {
-      driverObj.destroy();
-    },
   });
 
-  driverObj.drive();
+  driverObj.drive(startFromStep);
 }

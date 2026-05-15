@@ -191,13 +191,15 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (localStorage.getItem(APP_TOUR_FLAG) === "1") {
-      localStorage.removeItem(APP_TOUR_FLAG);
-      const timer = setTimeout(() => {
-        startAppTour();
-      }, 600);
-      return () => clearTimeout(timer);
-    }
+    const flag = localStorage.getItem(APP_TOUR_FLAG);
+    if (flag === null) return;
+    localStorage.removeItem(APP_TOUR_FLAG);
+    const startStep = parseInt(flag, 10);
+    const step = isNaN(startStep) ? 0 : startStep;
+    const timer = setTimeout(() => {
+      startAppTour(navigate, step);
+    }, 600);
+    return () => clearTimeout(timer);
   }, []);
 
   return (

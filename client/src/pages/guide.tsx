@@ -5,23 +5,40 @@ import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { APP_TOUR_FLAG } from "@/lib/app-tour";
 
-function MockupImage({ src, alt, color }: { src: string; alt: string; color: string }) {
+function PhoneScreenshot({ src, alt }: { src: string; alt: string }) {
   const [failed, setFailed] = useState(false);
   useEffect(() => { setFailed(false); }, [src]);
   if (failed) return null;
   return (
-    <div className="flex justify-center py-4 px-5" data-testid="guide-mockup-image">
-      <div
-        className="relative rounded-3xl overflow-hidden shadow-lg"
-        style={{ width: 160, border: `3px solid ${color}30` }}
-      >
+    <div className="flex-shrink-0" data-testid="guide-phone-screenshot">
+      <div className="relative rounded-[18px] overflow-hidden shadow-lg bg-[#111]" style={{ width: 96, border: "2.5px solid #222" }}>
+        {/* 상단 상태바 */}
+        <div className="flex items-center justify-between px-2.5 py-1 bg-[#111]">
+          <span className="text-white text-[7px] font-semibold">9:41</span>
+          <div className="flex items-center gap-0.5">
+            <div className="flex gap-[1.5px] items-end h-2">
+              {[0.4, 0.6, 0.8, 1].map((h, i) => (
+                <div key={i} className="w-[2px] bg-white rounded-sm" style={{ height: `${h * 8}px` }} />
+              ))}
+            </div>
+            <div className="w-3.5 h-2 border border-white rounded-[2px] flex items-center px-0.5 ml-0.5">
+              <div className="flex-1 h-full bg-white rounded-[1px]" />
+            </div>
+          </div>
+        </div>
+        {/* 스크린샷 */}
         <img
           src={src}
           alt={alt}
-          className="w-full h-auto block"
+          className="w-full block"
+          style={{ display: "block" }}
           onError={() => setFailed(true)}
           loading="lazy"
         />
+        {/* 홈 인디케이터 */}
+        <div className="flex justify-center py-1.5 bg-white dark:bg-[#111]">
+          <div className="w-7 h-[3px] rounded-full bg-gray-300" />
+        </div>
       </div>
     </div>
   );
@@ -175,7 +192,7 @@ export default function Guide() {
   const [, navigate] = useLocation();
 
   function startTour() {
-    localStorage.setItem(APP_TOUR_FLAG, "1");
+    localStorage.setItem(APP_TOUR_FLAG, "0");
     navigate("/");
   }
 
@@ -281,31 +298,32 @@ export default function Guide() {
             </div>
           </div>
 
-          {/* 앱 화면 목업 이미지 */}
-          <MockupImage
-            src={currentTab.image}
-            alt={`${currentTab.label} 화면 미리보기`}
-            color={currentTab.color}
-          />
-
-          {/* 단계별 설명 */}
-          <div className="px-5 pb-1 space-y-4">
+          {/* 단계별 설명 (각 단계별 스크린샷 포함) */}
+          <div className="divide-y divide-gray-100 dark:divide-gray-700/50">
             {currentTab.steps.map((step, idx) => (
-              <div key={idx} className="flex gap-3" data-testid={`guide-step-${idx + 1}`}>
-                <div
-                  className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold text-white mt-0.5"
-                  style={{ backgroundColor: currentTab.color }}
-                >
-                  {idx + 1}
+              <div key={idx} className="flex gap-3 px-5 py-4 items-start" data-testid={`guide-step-${idx + 1}`}>
+                {/* 왼쪽: 번호 + 설명 */}
+                <div className="flex gap-3 flex-1 min-w-0 items-start">
+                  <div
+                    className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold text-white mt-0.5"
+                    style={{ backgroundColor: currentTab.color }}
+                  >
+                    {idx + 1}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">
+                      {step.title}
+                    </p>
+                    <p className="text-sm text-[#666666] dark:text-[#AAAAAA] leading-relaxed">
+                      {step.desc}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex-1">
-                  <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1">
-                    {step.title}
-                  </p>
-                  <p className="text-sm text-[#666666] dark:text-[#AAAAAA] leading-relaxed">
-                    {step.desc}
-                  </p>
-                </div>
+                {/* 오른쪽: 폰 스크린샷 */}
+                <PhoneScreenshot
+                  src={currentTab.image}
+                  alt={`${currentTab.label} ${idx + 1}단계 화면`}
+                />
               </div>
             ))}
           </div>

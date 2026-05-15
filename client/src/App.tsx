@@ -10,6 +10,7 @@ import { AdminGuard } from "@/components/admin-guard";
 import { PremiumMemberGate } from "@/components/premium-member-gate";
 import { PasswordChangeModal } from "@/components/password-change-modal";
 import { ReservationAlertPopup } from "@/components/reservation-alert-popup";
+import { TourPageBanner } from "@/components/tour-page-banner";
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -329,6 +330,7 @@ function AppContent() {
       {!isAdminPage && <BottomTabNav />}
       <PasswordChangeChecker />
       {!isAdminPage && <ReservationAlertPopup />}
+      {!isAdminPage && <TourPageBanner />}
     </div>
   );
 }
