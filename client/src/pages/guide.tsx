@@ -1,8 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Search, DollarSign, CheckSquare, Calendar, Heart, MessageSquare, ChevronRight, BookOpen, MapPin, ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
+
+function MockupImage({ src, alt, color }: { src: string; alt: string; color: string }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => { setFailed(false); }, [src]);
+  if (failed) return null;
+  return (
+    <div className="flex justify-center py-4 px-5" data-testid="guide-mockup-image">
+      <div
+        className="relative rounded-3xl overflow-hidden shadow-lg"
+        style={{ width: 160, border: `3px solid ${color}30` }}
+      >
+        <img
+          src={src}
+          alt={alt}
+          className="w-full h-auto block"
+          onError={() => setFailed(true)}
+          loading="lazy"
+        />
+      </div>
+    </div>
+  );
+}
 
 const tabs = [
   {
@@ -12,6 +34,7 @@ const tabs = [
     color: "#5DBDBD",
     href: "/places",
     hrefLabel: "업소 찾기 바로가기",
+    image: "/guide-images/places.svg",
     steps: [
       {
         title: "카테고리 선택",
@@ -34,6 +57,7 @@ const tabs = [
     color: "#4CAF82",
     href: "/currency",
     hrefLabel: "환율 계산 바로가기",
+    image: "/guide-images/currency.svg",
     steps: [
       {
         title: "환율 탭으로 이동",
@@ -56,6 +80,7 @@ const tabs = [
     color: "#F59E0B",
     href: "/checklist",
     hrefLabel: "체크리스트 바로가기",
+    image: "/guide-images/checklist.svg",
     steps: [
       {
         title: "체크리스트 열기",
@@ -78,6 +103,7 @@ const tabs = [
     color: "#8B5CF6",
     href: "/itinerary",
     hrefLabel: "일정표 바로가기",
+    image: "/guide-images/itinerary.svg",
     steps: [
       {
         title: "일정표 만들기",
@@ -100,6 +126,7 @@ const tabs = [
     color: "#EF4444",
     href: "/my-list",
     hrefLabel: "내 리스트 바로가기",
+    image: "/guide-images/mylist.svg",
     steps: [
       {
         title: "업소 저장",
@@ -122,6 +149,7 @@ const tabs = [
     color: "#3B82F6",
     href: "/community",
     hrefLabel: "커뮤니티 바로가기",
+    image: "/guide-images/community.svg",
     steps: [
       {
         title: "커뮤니티 탭 선택",
@@ -240,8 +268,15 @@ export default function Guide() {
             </div>
           </div>
 
+          {/* 앱 화면 목업 이미지 */}
+          <MockupImage
+            src={currentTab.image}
+            alt={`${currentTab.label} 화면 미리보기`}
+            color={currentTab.color}
+          />
+
           {/* 단계별 설명 */}
-          <div className="px-5 py-4 space-y-4">
+          <div className="px-5 pb-1 space-y-4">
             {currentTab.steps.map((step, idx) => (
               <div key={idx} className="flex gap-3" data-testid={`guide-step-${idx + 1}`}>
                 <div
