@@ -126,17 +126,7 @@ interface Notification {
 const GUIDE_BANNER_KEY = "guide_banner_dismissed_at";
 const GUIDE_BANNER_DAYS = 30;
 
-const GUIDE_BANNER_MESSAGES = [
-  { title: "앱 사용 가이드", subtitle: "씬짜오 다낭 100% 활용법 보기" },
-  { title: "새로운 기능이 추가됐어요!", subtitle: "업데이트된 가이드 확인하기" },
-  { title: "다낭 여행, 더 똑똑하게!", subtitle: "가이드로 꿀팁 총정리 보기" },
-  { title: "이 기능 알고 계셨나요?", subtitle: "숨겨진 앱 기능 모두 보기" },
-];
-
-function getGuideBannerMessage() {
-  const weekNumber = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
-  return GUIDE_BANNER_MESSAGES[weekNumber % GUIDE_BANNER_MESSAGES.length];
-}
+const GUIDE_BANNER_MESSAGE = { title: "앱 사용 가이드", subtitle: "씬짜오 다낭 100% 활용법 보기" };
 
 function shouldShowGuideBanner(): boolean {
   const raw = localStorage.getItem(GUIDE_BANNER_KEY);
@@ -157,8 +147,6 @@ export default function Home() {
   const [isSlideMenuOpen, setIsSlideMenuOpen] = useState(false);
   const [showQRModal, setShowQRModal] = useState(false);
   const [showGuideBanner, setShowGuideBanner] = useState(() => shouldShowGuideBanner());
-
-  const guideBannerMessage = getGuideBannerMessage();
 
   function dismissGuideBanner(e: React.MouseEvent) {
     e.preventDefault();
@@ -318,8 +306,8 @@ export default function Home() {
                   <BookOpen className="w-4 h-4 text-white" strokeWidth={2} />
                 </div>
                 <div>
-                  <p className="text-white font-bold text-sm leading-tight">{guideBannerMessage.title}</p>
-                  <p className="text-white/80 text-[11px]">{guideBannerMessage.subtitle}</p>
+                  <p className="text-white font-bold text-sm leading-tight">{GUIDE_BANNER_MESSAGE.title}</p>
+                  <p className="text-white/80 text-[11px]">{GUIDE_BANNER_MESSAGE.subtitle}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">

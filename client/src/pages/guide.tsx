@@ -198,12 +198,9 @@ export default function Guide() {
             <MapPin className="w-3 h-3" />
             앱 사용 가이드
           </span>
-          <h1 className="text-xl font-bold leading-snug mb-1">
-            다낭 여행의 모든 것,<br />씬짜오 다낭 하나로
+          <h1 className="text-xl font-bold leading-snug mb-4">
+            다낭여행의 모든것,<br />씬짜오 다낭
           </h1>
-          <p className="text-sm text-white/80 mb-4">
-            업소 찾기 → 환율 계산 → 체크리스트 → 일정표까지
-          </p>
           <button
             onClick={startTour}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white font-semibold text-sm border-0 transition-opacity hover:opacity-90 active:opacity-80"
@@ -211,7 +208,7 @@ export default function Guide() {
             data-testid="button-start-tour"
           >
             <Play className="w-4 h-4 fill-current" />
-            인터랙티브 투어 시작
+            씬짜오 다낭 앱 투어시작
           </button>
         </div>
 
