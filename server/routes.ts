@@ -1,6 +1,7 @@
 import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import geoipLib from "geoip-lite";
+import { seedCommunityPosts } from "./seed-community-posts";
 import { storage } from "./storage";
 import { db } from "./db";
 import * as fs from "fs";
@@ -1020,6 +1021,19 @@ ${relationContext}
   });
 
   // ============ ADMIN: Generate thumbnails for existing gallery images ============
+  app.post("/api/admin/seed-community-posts", requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (req.user?.role !== 'admin') {
+        return res.status(403).json({ error: "Admin access required" });
+      }
+      await seedCommunityPosts();
+      res.json({ success: true, message: "여행정보 게시글 시딩 완료 (중복 제외)" });
+    } catch (error) {
+      console.error("Seed community posts failed:", error);
+      res.status(500).json({ error: "시딩 실패" });
+    }
+  });
+
   app.post("/api/admin/generate-thumbnails", requireAuth, async (req: AuthenticatedRequest, res) => {
     try {
       // Check if user is admin

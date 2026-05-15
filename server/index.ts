@@ -12,6 +12,7 @@ import { db } from "./db";
 import { businessRegistrations, communityPosts } from "@shared/schema";
 import { eq, and, asc, desc } from "drizzle-orm";
 import { seedPartnerProfiles } from "./seed-partner-profiles";
+import { seedCommunityPosts } from "./seed-community-posts";
 
 const app = express();
 app.set("trust proxy", true);
@@ -195,6 +196,12 @@ app.use((req, res, next) => {
     await seedPartnerProfiles();
   } catch (error) {
     console.error("Partner profile seeding failed, continuing:", error);
+  }
+
+  try {
+    await seedCommunityPosts();
+  } catch (error) {
+    console.error("Community posts seeding failed, continuing:", error);
   }
 
   await registerRoutes(httpServer, app);
