@@ -14,7 +14,9 @@ import {
   Settings,
   Bell,
   QrCode,
-  X
+  X,
+  BookOpen,
+  ChevronRight
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -229,6 +231,31 @@ export default function Home() {
 
       {/* Hero Banner with 5 scrolling images */}
       <HeroBanner />
+
+      {/* Guide Banner */}
+      <div className="px-2 sm:px-3 md:px-4 pt-3">
+        <Link href="/guide">
+          <div
+            className="flex items-center justify-between px-4 py-3 rounded-xl cursor-pointer"
+            style={{ background: `linear-gradient(135deg, ${primaryColor}22 0%, ${primaryColor}10 100%)`, border: `1px solid ${primaryColor}40` }}
+            data-testid="banner-guide"
+          >
+            <div className="flex items-center gap-3">
+              <div
+                className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                style={{ backgroundColor: primaryColor }}
+              >
+                <BookOpen className="w-4 h-4 text-white" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">앱 사용 가이드</p>
+                <p className="text-xs text-[#888888] dark:text-[#AAAAAA]">씬짜오 다낭 100% 활용법 보기</p>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-[#BBBBBB] flex-shrink-0" />
+          </div>
+        </Link>
+      </div>
 
       {/* Dashboard Cards Grid */}
       <main className="px-2 sm:px-3 md:px-4 lg:px-4 py-4 mx-auto -mt-1 lg:mt-2 relative z-10">
