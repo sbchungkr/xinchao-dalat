@@ -121,11 +121,6 @@ interface Notification {
   isRead: boolean;
 }
 
-const GUIDE_BANNER_KEY = "guide_banner_dismissed";
-
-function safeLocalStorage() {
-  return typeof window !== "undefined" ? window.localStorage : null;
-}
 
 export default function Home() {
   const { primaryColor } = useTheme();
@@ -136,15 +131,6 @@ export default function Home() {
   const [isVisible, setIsVisible] = useState(true);
   const [isSlideMenuOpen, setIsSlideMenuOpen] = useState(false);
   const [showQRModal, setShowQRModal] = useState(false);
-  const [showGuideBanner, setShowGuideBanner] = useState(() => {
-    return safeLocalStorage()?.getItem(GUIDE_BANNER_KEY) !== "true";
-  });
-
-  const dismissGuideBanner = () => {
-    safeLocalStorage()?.setItem(GUIDE_BANNER_KEY, "true");
-    setShowGuideBanner(false);
-  };
-
   const { data: notifications = [] } = useQuery<Notification[]>({
     queryKey: ["/api/notifications"],
     enabled: !!user,
@@ -247,47 +233,6 @@ export default function Home() {
       {/* Hero Banner with 5 scrolling images */}
       <HeroBanner />
 
-      {/* Guide Page Entry Banner */}
-      {showGuideBanner && (
-        <div className="px-2 sm:px-3 md:px-4 pt-3 pb-0" data-testid="guide-banner">
-          <div
-            className="relative flex items-center gap-3 rounded-xl px-4 py-3 shadow-sm overflow-hidden"
-            style={{ background: `linear-gradient(135deg, ${primaryColor}18 0%, ${primaryColor}30 100%)`, border: `1.5px solid ${primaryColor}40` }}
-          >
-            <button
-              className="flex items-center gap-3 flex-1 min-w-0 text-left cursor-pointer"
-              data-testid="banner-guide-link"
-              onClick={() => { dismissGuideBanner(); navigate("/guide"); }}
-              aria-label="앱 사용 가이드 보기"
-            >
-              <div
-                className="flex-none flex items-center justify-center w-10 h-10 rounded-full shadow"
-                style={{ backgroundColor: primaryColor }}
-              >
-                <BookOpen className="w-5 h-5 text-white" strokeWidth={2} />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-bold text-[13px] leading-tight text-gray-800 dark:text-gray-100" data-testid="text-guide-banner-title">
-                  앱 사용 가이드 보기
-                </p>
-                <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 truncate" data-testid="text-guide-banner-subtitle">
-                  씬짜오 다낭 100% 활용법을 확인하세요
-                </p>
-              </div>
-              <ChevronRight className="flex-none w-4 h-4 text-gray-400 dark:text-gray-500" />
-            </button>
-            <button
-              className="flex-none ml-1 w-6 h-6 flex items-center justify-center rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 transition-colors"
-              data-testid="button-dismiss-guide-banner"
-              onClick={dismissGuideBanner}
-              aria-label="닫기"
-            >
-              <X className="w-3 h-3 text-gray-600 dark:text-gray-300" />
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Dashboard Cards Grid */}
       <main className="px-2 sm:px-3 md:px-4 lg:px-4 py-4 mx-auto -mt-1 lg:mt-2 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-2.5" data-testid="dashboard-grid">
@@ -308,6 +253,54 @@ export default function Home() {
           ))}
         </div>
       </main>
+
+      {/* Guide Banner with Screenshots */}
+      <div className="px-2 sm:px-3 md:px-4 pb-4" data-testid="guide-banner">
+        <Link href="/guide">
+          <div
+            className="rounded-2xl overflow-hidden shadow-sm cursor-pointer"
+            style={{ border: `1.5px solid ${primaryColor}40` }}
+            data-testid="banner-guide-link"
+          >
+            {/* 헤더 */}
+            <div
+              className="flex items-center justify-between px-4 py-3"
+              style={{ background: `linear-gradient(135deg, ${primaryColor} 0%, ${primaryColor}cc 100%)` }}
+            >
+              <div className="flex items-center gap-2">
+                <div className="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center">
+                  <BookOpen className="w-4 h-4 text-white" strokeWidth={2} />
+                </div>
+                <div>
+                  <p className="text-white font-bold text-sm leading-tight">앱 사용 가이드</p>
+                  <p className="text-white/80 text-[11px]">씬짜오 다낭 100% 활용법 보기</p>
+                </div>
+              </div>
+              <ChevronRight className="w-4 h-4 text-white/80 flex-shrink-0" />
+            </div>
+            {/* 스크린샷 4장 */}
+            <div className="grid grid-cols-4 gap-0 bg-[#F0F0F0] dark:bg-[#2A2C2E]">
+              {[
+                { src: "/guide-screenshots/places.jpg", label: "업소 찾기" },
+                { src: "/guide-screenshots/currency.jpg", label: "환율 계산" },
+                { src: "/guide-screenshots/checklist.jpg", label: "체크리스트" },
+                { src: "/guide-screenshots/weather.jpg", label: "실시간 날씨" },
+              ].map((item, i) => (
+                <div key={i} className="relative aspect-[9/16] overflow-hidden">
+                  <img
+                    src={item.src}
+                    alt={item.label}
+                    className="w-full h-full object-cover object-top"
+                  />
+                  <div className="absolute bottom-0 left-0 right-0 bg-black/50 px-1 py-0.5 text-center">
+                    <span className="text-white text-[9px] font-medium">{item.label}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Link>
+      </div>
 
       <AnnouncementPopup />
 
