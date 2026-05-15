@@ -197,7 +197,7 @@ export default function Guide() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-24">
+    <div className="min-h-screen bg-white dark:bg-[#1A1A1A] pb-24">
       <PageHeader
         title="앱 사용 가이드"
         subtitle="씬짜오 다낭, 이렇게 사용하세요"
