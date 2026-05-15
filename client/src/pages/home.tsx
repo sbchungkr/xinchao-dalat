@@ -232,8 +232,29 @@ export default function Home() {
       {/* Hero Banner with 5 scrolling images */}
       <HeroBanner />
 
+      {/* Dashboard Cards Grid */}
+      <main className="px-2 sm:px-3 md:px-4 lg:px-4 py-4 mx-auto -mt-1 lg:mt-2 relative z-10">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-2.5" data-testid="dashboard-grid">
+          {dashboardCards.map((card) => (
+            <DashboardCard
+              key={card.title}
+              title={card.title}
+              subtitle={card.subtitle}
+              subtitleComponent={card.useWeatherSubtitle ? <WeatherSubtitle /> : undefined}
+              icon={card.icon}
+              href={card.href}
+              badge={card.badge}
+              badgeVariant={card.badgeVariant}
+              isEmergency={card.isEmergency}
+              titleStyle={card.titleStyle}
+              image={card.image}
+            />
+          ))}
+        </div>
+      </main>
+
       {/* Guide Banner */}
-      <div className="px-2 sm:px-3 md:px-4 pt-3">
+      <div className="px-2 sm:px-3 md:px-4 pb-3">
         <Link href="/guide">
           <div
             className="flex items-center justify-between px-4 py-3 rounded-xl cursor-pointer"
@@ -257,27 +278,6 @@ export default function Home() {
         </Link>
       </div>
 
-      {/* Dashboard Cards Grid */}
-      <main className="px-2 sm:px-3 md:px-4 lg:px-4 py-4 mx-auto -mt-1 lg:mt-2 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-2.5" data-testid="dashboard-grid">
-          {dashboardCards.map((card) => (
-            <DashboardCard
-              key={card.title}
-              title={card.title}
-              subtitle={card.subtitle}
-              subtitleComponent={card.useWeatherSubtitle ? <WeatherSubtitle /> : undefined}
-              icon={card.icon}
-              href={card.href}
-              badge={card.badge}
-              badgeVariant={card.badgeVariant}
-              isEmergency={card.isEmergency}
-              titleStyle={card.titleStyle}
-              image={card.image}
-            />
-          ))}
-        </div>
-      </main>
-      
       <AnnouncementPopup />
 
       {/* QR Code Modal */}
