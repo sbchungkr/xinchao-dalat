@@ -34,7 +34,7 @@ const tabs = [
     color: "#5DBDBD",
     href: "/places",
     hrefLabel: "업소 찾기 바로가기",
-    image: "/guide-images/places.svg",
+    image: "/guide-images/places.jpg",
     steps: [
       {
         title: "카테고리 선택",
@@ -57,7 +57,7 @@ const tabs = [
     color: "#4CAF82",
     href: "/currency",
     hrefLabel: "환율 계산 바로가기",
-    image: "/guide-images/currency.svg",
+    image: "/guide-images/currency.jpg",
     steps: [
       {
         title: "환율 탭으로 이동",
@@ -80,7 +80,7 @@ const tabs = [
     color: "#F59E0B",
     href: "/checklist",
     hrefLabel: "체크리스트 바로가기",
-    image: "/guide-images/checklist.svg",
+    image: "/guide-images/checklist.jpg",
     steps: [
       {
         title: "체크리스트 열기",
@@ -103,7 +103,7 @@ const tabs = [
     color: "#8B5CF6",
     href: "/itinerary",
     hrefLabel: "일정표 바로가기",
-    image: "/guide-images/itinerary.svg",
+    image: "/guide-images/itinerary.jpg",
     steps: [
       {
         title: "일정표 만들기",
@@ -126,7 +126,7 @@ const tabs = [
     color: "#EF4444",
     href: "/my-list",
     hrefLabel: "내 리스트 바로가기",
-    image: "/guide-images/mylist.svg",
+    image: "/guide-images/mylist.jpg",
     steps: [
       {
         title: "업소 저장",
@@ -149,7 +149,7 @@ const tabs = [
     color: "#3B82F6",
     href: "/community",
     hrefLabel: "커뮤니티 바로가기",
-    image: "/guide-images/community.svg",
+    image: "/guide-images/community.jpg",
     steps: [
       {
         title: "커뮤니티 탭 선택",
