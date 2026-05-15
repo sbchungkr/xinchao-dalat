@@ -122,6 +122,30 @@ interface Notification {
 }
 
 
+const GUIDE_BANNER_KEY = "guide_banner_dismissed_at";
+const GUIDE_BANNER_DAYS = 30;
+
+const GUIDE_BANNER_MESSAGES = [
+  { title: "앱 사용 가이드", subtitle: "씬짜오 다낭 100% 활용법 보기" },
+  { title: "새로운 기능이 추가됐어요!", subtitle: "업데이트된 가이드 확인하기" },
+  { title: "다낭 여행, 더 똑똑하게!", subtitle: "가이드로 꿀팁 총정리 보기" },
+  { title: "이 기능 알고 계셨나요?", subtitle: "숨겨진 앱 기능 모두 보기" },
+];
+
+function getGuideBannerMessage() {
+  const weekNumber = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
+  return GUIDE_BANNER_MESSAGES[weekNumber % GUIDE_BANNER_MESSAGES.length];
+}
+
+function shouldShowGuideBanner(): boolean {
+  const raw = localStorage.getItem(GUIDE_BANNER_KEY);
+  if (!raw) return true;
+  const dismissedAt = parseInt(raw, 10);
+  if (isNaN(dismissedAt)) return true;
+  const daysSince = (Date.now() - dismissedAt) / (1000 * 60 * 60 * 24);
+  return daysSince >= GUIDE_BANNER_DAYS;
+}
+
 export default function Home() {
   const { primaryColor } = useTheme();
   const { user } = useAuth();
@@ -131,6 +155,16 @@ export default function Home() {
   const [isVisible, setIsVisible] = useState(true);
   const [isSlideMenuOpen, setIsSlideMenuOpen] = useState(false);
   const [showQRModal, setShowQRModal] = useState(false);
+  const [showGuideBanner, setShowGuideBanner] = useState(() => shouldShowGuideBanner());
+
+  const guideBannerMessage = getGuideBannerMessage();
+
+  function dismissGuideBanner(e: React.MouseEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    localStorage.setItem(GUIDE_BANNER_KEY, Date.now().toString());
+    setShowGuideBanner(false);
+  }
   const { data: notifications = [] } = useQuery<Notification[]>({
     queryKey: ["/api/notifications"],
     enabled: !!user,
@@ -255,6 +289,7 @@ export default function Home() {
       </main>
 
       {/* Guide Banner with Screenshots */}
+      {showGuideBanner && (
       <div className="px-2 sm:px-3 md:px-4 pb-4" data-testid="guide-banner">
         <Link href="/guide">
           <div
@@ -272,11 +307,21 @@ export default function Home() {
                   <BookOpen className="w-4 h-4 text-white" strokeWidth={2} />
                 </div>
                 <div>
-                  <p className="text-white font-bold text-sm leading-tight">앱 사용 가이드</p>
-                  <p className="text-white/80 text-[11px]">씬짜오 다낭 100% 활용법 보기</p>
+                  <p className="text-white font-bold text-sm leading-tight">{guideBannerMessage.title}</p>
+                  <p className="text-white/80 text-[11px]">{guideBannerMessage.subtitle}</p>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-white/80 flex-shrink-0" />
+              <div className="flex items-center gap-2">
+                <ChevronRight className="w-4 h-4 text-white/80 flex-shrink-0" />
+                <button
+                  onClick={dismissGuideBanner}
+                  className="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition-colors flex-shrink-0"
+                  data-testid="button-dismiss-guide-banner"
+                  aria-label="가이드 배너 닫기"
+                >
+                  <X className="w-3 h-3 text-white" />
+                </button>
+              </div>
             </div>
             {/* 스크린샷 4장 */}
             <div className="grid grid-cols-4 gap-0 bg-[#F0F0F0] dark:bg-[#2A2C2E]">
@@ -301,6 +346,7 @@ export default function Home() {
           </div>
         </Link>
       </div>
+      )}
 
       <AnnouncementPopup />
 
