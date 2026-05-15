@@ -1,4 +1,4 @@
-import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, ChevronRight, Shield, ShieldCheck, Store, Crown, UserCircle, Calendar } from "lucide-react";
+import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, ChevronRight, Shield, ShieldCheck, Store, Crown, UserCircle, Calendar, BookOpen } from "lucide-react";
 import { Link } from "wouter";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
@@ -333,10 +333,22 @@ export default function Settings() {
               <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">개발자</span>
               <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">XinChao DaNang Team</span>
             </div>
-            <div className="flex justify-between items-center py-2">
+            <div className="flex justify-between items-center py-2 border-b border-[#E0E0E0] dark:border-[#404244]">
               <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">업데이트</span>
               <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">2026.03.03</span>
             </div>
+            <Link href="/guide">
+              <div
+                className="flex justify-between items-center py-2 cursor-pointer"
+                data-testid="link-guide-page"
+              >
+                <div className="flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
+                  <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">앱 사용 가이드</span>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[#BBBBBB]" />
+              </div>
+            </Link>
           </div>
         </div>
       </main>

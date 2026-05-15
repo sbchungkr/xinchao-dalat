@@ -123,6 +123,7 @@ const PartnerBoardDetail = lazy(() => import("@/pages/partner-board-detail"));
 const Payment = lazy(() => import("@/pages/payment"));
 const PaymentSuccess = lazy(() => import("@/pages/payment-success"));
 const PaymentFail = lazy(() => import("@/pages/payment-fail"));
+const Guide = lazy(() => import("@/pages/guide"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 const AdminDashboard = lazy(() => import("@/pages/admin/dashboard"));
@@ -197,6 +198,7 @@ function Routes() {
         <Route path="/partner-board" component={PartnerBoard} />
         <Route path="/partner-board/:id" component={PartnerBoardDetail} />
         <Route path="/partner-affiliates/:partnerId" component={PartnerAffiliatesManager} />
+        <Route path="/guide" component={Guide} />
         <Route path="/payment" component={Payment} />
         <Route path="/payment/success" component={PaymentSuccess} />
         <Route path="/payment/fail" component={PaymentFail} />

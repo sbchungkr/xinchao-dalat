@@ -47,6 +47,7 @@ export function Footer() {
           <div>
             <h3 className="font-semibold mb-4" data-testid="text-footer-support-title">고객 지원</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><a href="/guide" className="hover:text-foreground transition-colors" data-testid="link-support-guide">앱 사용 가이드</a></li>
               <li><a href="#" className="hover:text-foreground transition-colors" data-testid="link-support-faq">자주 묻는 질문</a></li>
               <li><a href="#" className="hover:text-foreground transition-colors" data-testid="link-support-refund">예약 취소/환불</a></li>
               <li><a href="#" className="hover:text-foreground transition-colors" data-testid="link-support-insurance">여행 보험</a></li>
