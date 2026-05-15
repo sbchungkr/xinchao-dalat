@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "BhziXIBkeLIV5bvbXkA-m"
+uri = "file://attached_assets/generated_images/itinerary_mockup.png"
+type = "image"
+title = "itinerary app screen"
+
+[[generated]]
+id = "wVWe4Ril69SnRD0nzD-yS"
+uri = "file://attached_assets/generated_images/mylist_mockup.png"
+type = "image"
+title = "mylist saved places screen"
