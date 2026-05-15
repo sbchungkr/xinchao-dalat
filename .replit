@@ -61,3 +61,7 @@ APP_URL = "https://xinchao.co.kr"
 [userenv.shared]
 FROM_EMAIL = "admin@xinchao.co.kr"
 VITE_GA4_ID = "G-X4QJNPG768"
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
