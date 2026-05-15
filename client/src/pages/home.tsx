@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { DashboardCard } from "@/components/dashboard-card";
@@ -121,14 +121,29 @@ interface Notification {
   isRead: boolean;
 }
 
+const GUIDE_BANNER_KEY = "guide_banner_dismissed";
+
+function safeLocalStorage() {
+  return typeof window !== "undefined" ? window.localStorage : null;
+}
+
 export default function Home() {
   const { primaryColor } = useTheme();
   const { user } = useAuth();
+  const [, navigate] = useLocation();
   const [sloganIndex, setSloganIndex] = useState(0);
   const [titleIndex, setTitleIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
   const [isSlideMenuOpen, setIsSlideMenuOpen] = useState(false);
   const [showQRModal, setShowQRModal] = useState(false);
+  const [showGuideBanner, setShowGuideBanner] = useState(() => {
+    return safeLocalStorage()?.getItem(GUIDE_BANNER_KEY) !== "true";
+  });
+
+  const dismissGuideBanner = () => {
+    safeLocalStorage()?.setItem(GUIDE_BANNER_KEY, "true");
+    setShowGuideBanner(false);
+  };
 
   const { data: notifications = [] } = useQuery<Notification[]>({
     queryKey: ["/api/notifications"],
@@ -232,6 +247,47 @@ export default function Home() {
       {/* Hero Banner with 5 scrolling images */}
       <HeroBanner />
 
+      {/* Guide Page Entry Banner */}
+      {showGuideBanner && (
+        <div className="px-2 sm:px-3 md:px-4 pt-3 pb-0" data-testid="guide-banner">
+          <div
+            className="relative flex items-center gap-3 rounded-xl px-4 py-3 shadow-sm overflow-hidden"
+            style={{ background: `linear-gradient(135deg, ${primaryColor}18 0%, ${primaryColor}30 100%)`, border: `1.5px solid ${primaryColor}40` }}
+          >
+            <button
+              className="flex items-center gap-3 flex-1 min-w-0 text-left cursor-pointer"
+              data-testid="banner-guide-link"
+              onClick={() => { dismissGuideBanner(); navigate("/guide"); }}
+              aria-label="앱 사용 가이드 보기"
+            >
+              <div
+                className="flex-none flex items-center justify-center w-10 h-10 rounded-full shadow"
+                style={{ backgroundColor: primaryColor }}
+              >
+                <BookOpen className="w-5 h-5 text-white" strokeWidth={2} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-bold text-[13px] leading-tight text-gray-800 dark:text-gray-100" data-testid="text-guide-banner-title">
+                  앱 사용 가이드 보기
+                </p>
+                <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 truncate" data-testid="text-guide-banner-subtitle">
+                  씬짜오 다낭 100% 활용법을 확인하세요
+                </p>
+              </div>
+              <ChevronRight className="flex-none w-4 h-4 text-gray-400 dark:text-gray-500" />
+            </button>
+            <button
+              className="flex-none ml-1 w-6 h-6 flex items-center justify-center rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 transition-colors"
+              data-testid="button-dismiss-guide-banner"
+              onClick={dismissGuideBanner}
+              aria-label="닫기"
+            >
+              <X className="w-3 h-3 text-gray-600 dark:text-gray-300" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Dashboard Cards Grid */}
       <main className="px-2 sm:px-3 md:px-4 lg:px-4 py-4 mx-auto -mt-1 lg:mt-2 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-2.5" data-testid="dashboard-grid">
@@ -252,31 +308,6 @@ export default function Home() {
           ))}
         </div>
       </main>
-
-      {/* Guide Banner */}
-      <div className="px-2 sm:px-3 md:px-4 pb-3">
-        <Link href="/guide">
-          <div
-            className="flex items-center justify-between px-4 py-3 rounded-xl cursor-pointer"
-            style={{ background: `linear-gradient(135deg, ${primaryColor}22 0%, ${primaryColor}10 100%)`, border: `1px solid ${primaryColor}40` }}
-            data-testid="banner-guide"
-          >
-            <div className="flex items-center gap-3">
-              <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                style={{ backgroundColor: primaryColor }}
-              >
-                <BookOpen className="w-4 h-4 text-white" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">앱 사용 가이드</p>
-                <p className="text-xs text-[#888888] dark:text-[#AAAAAA]">씬짜오 다낭 100% 활용법 보기</p>
-              </div>
-            </div>
-            <ChevronRight className="w-4 h-4 text-[#BBBBBB] flex-shrink-0" />
-          </div>
-        </Link>
-      </div>
 
       <AnnouncementPopup />
 
