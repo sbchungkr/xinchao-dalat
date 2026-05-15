@@ -184,10 +184,10 @@ export default function Guide() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className="flex-shrink-0 flex flex-col items-center gap-1.5 px-4 py-2.5 rounded-xl border-2 transition-all"
+                className="flex-shrink-0 flex flex-col items-center gap-1.5 px-4 py-2.5 rounded-xl border-2 transition-all bg-white dark:bg-[#2A2C2E]"
                 style={{
                   borderColor: isActive ? tab.color : "transparent",
-                  backgroundColor: isActive ? `${tab.color}15` : "white",
+                  backgroundColor: isActive ? `${tab.color}15` : undefined,
                 }}
                 data-testid={`tab-${tab.id}`}
               >
