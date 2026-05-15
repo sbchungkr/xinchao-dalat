@@ -310,28 +310,25 @@ export default function Home() {
             data-testid="banner-guide-link"
           >
             {/* 헤더 */}
-            <div
-              className="flex items-center justify-between px-4 py-3"
-              style={{ background: `linear-gradient(135deg, ${primaryColor} 0%, ${primaryColor}cc 100%)` }}
-            >
+            <div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-[#2A2C2E]">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center">
-                  <BookOpen className="w-4 h-4 text-white" strokeWidth={2} />
+                <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${primaryColor}20` }}>
+                  <BookOpen className="w-4 h-4" strokeWidth={2} style={{ color: primaryColor }} />
                 </div>
                 <div>
-                  <p className="text-white font-bold text-sm leading-tight">{GUIDE_BANNER_MESSAGE.title}</p>
-                  <p className="text-white/80 text-[11px]">{GUIDE_BANNER_MESSAGE.subtitle}</p>
+                  <p className="font-bold text-sm leading-tight text-[#1A1A1A] dark:text-[#ECEDEE]">{GUIDE_BANNER_MESSAGE.title}</p>
+                  <p className="text-[11px] text-[#888] dark:text-[#AAAAAA]">{GUIDE_BANNER_MESSAGE.subtitle}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <ChevronRight className="w-4 h-4 text-white/80 flex-shrink-0" />
+                <ChevronRight className="w-4 h-4 flex-shrink-0" style={{ color: primaryColor }} />
                 <button
                   onClick={dismissGuideBanner}
-                  className="w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition-colors flex-shrink-0"
+                  className="w-6 h-6 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-[#404244] transition-colors flex-shrink-0 border-0"
                   data-testid="button-dismiss-guide-banner"
                   aria-label="가이드 배너 닫기"
                 >
-                  <X className="w-3 h-3 text-white" />
+                  <X className="w-3 h-3 text-[#888] dark:text-[#AAAAAA]" />
                 </button>
               </div>
             </div>
