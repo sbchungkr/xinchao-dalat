@@ -3047,6 +3047,36 @@ ${relationContext}
     }
   });
 
+  // Get guide banner click/dismiss event counts
+  app.get("/api/admin/analytics/banner-events", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const { analyticsEvents } = await import("@shared/schema");
+      const { sql, gte } = await import("drizzle-orm");
+      const range = (req.query.range as string) || "7d";
+      const days = range === "1d" ? 1 : range === "30d" ? 30 : range === "90d" ? 90 : 7;
+      const startDate = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+
+      const rows = await db
+        .select({
+          eventType: analyticsEvents.eventType,
+          count: sql<number>`count(*)`,
+        })
+        .from(analyticsEvents)
+        .where(
+          sql`event_type IN ('guide_banner_click', 'guide_banner_dismiss') AND created_at >= ${startDate}`
+        )
+        .groupBy(analyticsEvents.eventType);
+
+      const clicks = rows.find(r => r.eventType === "guide_banner_click")?.count || 0;
+      const dismisses = rows.find(r => r.eventType === "guide_banner_dismiss")?.count || 0;
+
+      res.json({ clicks: Number(clicks), dismisses: Number(dismisses) });
+    } catch (error) {
+      console.error("Failed to fetch banner events:", error);
+      res.status(500).json({ error: "Failed to fetch banner events" });
+    }
+  });
+
   // Get user distribution by country
   app.get("/api/admin/distribution", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
     try {

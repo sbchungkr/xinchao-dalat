@@ -148,9 +148,20 @@ export default function Home() {
   const [showQRModal, setShowQRModal] = useState(false);
   const [showGuideBanner, setShowGuideBanner] = useState(() => shouldShowGuideBanner());
 
+  function trackBannerEvent(eventType: string) {
+    fetch("/api/analytics/event", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      keepalive: true,
+      body: JSON.stringify({ eventType }),
+    }).catch(() => {});
+  }
+
   function dismissGuideBanner(e: React.MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
+    trackBannerEvent("guide_banner_dismiss");
     localStorage.setItem(GUIDE_BANNER_KEY, Date.now().toString());
     setShowGuideBanner(false);
   }
@@ -290,7 +301,7 @@ export default function Home() {
       {/* Guide Banner with Screenshots */}
       {showGuideBanner && (
       <div className="px-2 sm:px-3 md:px-4 pb-4" data-testid="guide-banner">
-        <Link href="/guide">
+        <Link href="/guide" onClick={() => trackBannerEvent("guide_banner_click")}>
           <div
             className="rounded-2xl overflow-hidden shadow-sm cursor-pointer"
             style={{ border: `1.5px solid ${primaryColor}40` }}

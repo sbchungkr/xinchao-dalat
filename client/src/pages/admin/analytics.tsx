@@ -158,6 +158,16 @@ export default function AnalyticsPage() {
     staleTime: 1000 * 60 * 2,
   });
 
+  const { data: bannerData, isLoading: bannerLoading } = useQuery<{ clicks: number; dismisses: number }>({
+    queryKey: ["/api/admin/analytics/banner-events", dateRange],
+    queryFn: async () => {
+      const response = await fetch(`/api/admin/analytics/banner-events?range=${dateRange}`, { credentials: "include" });
+      if (!response.ok) throw new Error("Failed to fetch banner events");
+      return response.json();
+    },
+    staleTime: 1000 * 60 * 2,
+  });
+
   const stats = data?.stats;
   const trafficData = data?.trafficData || [];
   const popularPages = data?.popularPages || [];
@@ -620,6 +630,36 @@ export default function AnalyticsPage() {
             )}
           </Card>
         </div>
+
+        <Card className="p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-base font-semibold text-[#0F172A] dark:text-white">가이드 배너 효과</h3>
+            <ExternalLink className="w-4 h-4 text-[#64748B]" />
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="rounded-xl bg-[#F0F7FF] dark:bg-[#1E3A5F]/30 p-4 text-center">
+              {bannerLoading ? (
+                <div className="h-8 w-12 bg-[#E2E8F0] dark:bg-[#334155] rounded animate-pulse mx-auto mb-1" />
+              ) : (
+                <p className="text-2xl font-bold text-[#1E3A5F] dark:text-blue-300" data-testid="banner-click-count">{(bannerData?.clicks || 0).toLocaleString()}</p>
+              )}
+              <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">배너 클릭</p>
+            </div>
+            <div className="rounded-xl bg-[#FFF7ED] dark:bg-[#7C3D00]/20 p-4 text-center">
+              {bannerLoading ? (
+                <div className="h-8 w-12 bg-[#E2E8F0] dark:bg-[#334155] rounded animate-pulse mx-auto mb-1" />
+              ) : (
+                <p className="text-2xl font-bold text-[#C2410C] dark:text-orange-300" data-testid="banner-dismiss-count">{(bannerData?.dismisses || 0).toLocaleString()}</p>
+              )}
+              <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">배너 닫기</p>
+            </div>
+          </div>
+          {!bannerLoading && (bannerData?.clicks || 0) + (bannerData?.dismisses || 0) > 0 && (
+            <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-3 text-center">
+              클릭률: {Math.round(((bannerData?.clicks || 0) / ((bannerData?.clicks || 0) + (bannerData?.dismisses || 0))) * 100)}%
+            </p>
+          )}
+        </Card>
 
         <Card className="p-5 bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
           <div className="flex items-center justify-between mb-3">
