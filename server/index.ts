@@ -7,7 +7,6 @@ import { createServer } from "http";
 import { runMigrations } from "./migrate";
 import { startReservationScheduler } from "./reservation-scheduler";
 import { startScheduler } from "./scheduler";
-import { seedPartnerManagers } from "./seed-partner-managers";
 import { db } from "./db";
 import { businessRegistrations, communityPosts } from "@shared/schema";
 import { eq, and, asc, desc } from "drizzle-orm";
@@ -184,12 +183,6 @@ app.use((req, res, next) => {
     } catch (error) {
       console.error("Migration failed, but continuing with server startup:", error);
     }
-  }
-
-  try {
-    await seedPartnerManagers();
-  } catch (error) {
-    console.error("Partner manager seeding failed, continuing:", error);
   }
 
   try {

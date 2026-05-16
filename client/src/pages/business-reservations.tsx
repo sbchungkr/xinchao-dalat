@@ -1,16 +1,15 @@
-import { useState, useMemo } from "react";
-import { ArrowLeft, Calendar, Clock, Phone, User, CheckCircle, XCircle, Clock3, MessageSquare, Store, Send } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, Calendar, Clock, Phone, User, CheckCircle, XCircle, Clock3, MessageSquare, Send } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { BottomTabNav } from "@/components/bottom-tab-nav";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import {
   Dialog,
   DialogContent,
 } from "@/components/ui/dialog";
+import { BottomTabNav } from "@/components/bottom-tab-nav";
 
 interface Reservation {
   id: string;
@@ -30,12 +29,6 @@ interface Reservation {
   createdAt: string;
 }
 
-interface PartnerManagerEntry {
-  id: string;
-  userId: string;
-  partnerId: string;
-}
-
 const STATUS_LABELS: Record<string, { label: string; color: string; icon: typeof CheckCircle }> = {
   pending: { label: "대기중", color: "text-amber-600 bg-amber-100", icon: Clock3 },
   confirmed: { label: "확정", color: "text-green-600 bg-green-100", icon: CheckCircle },
@@ -48,41 +41,17 @@ export default function BusinessReservations() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const [selectedPartnerIdx, setSelectedPartnerIdx] = useState(0);
   const [bizTab, setBizTab] = useState<"pending" | "confirmed" | "all">("pending");
-  const [ptTab, setPtTab] = useState<"pending" | "confirmed" | "all">("all");
   const [actionDialog, setActionDialog] = useState<{
     isOpen: boolean;
     reservation: Reservation | null;
     action: "confirm" | "cancel" | "complete" | null;
-    source: "business" | "partner";
-  }>({ isOpen: false, reservation: null, action: null, source: "business" });
+  }>({ isOpen: false, reservation: null, action: null });
 
-  /* ── 내 업소 예약 ── */
   const { data: bizReservations = [], isLoading: bizLoading } = useQuery<Reservation[]>({
     queryKey: ["/api/reservations/business"],
   });
 
-  /* ── 파트너 관리 목록 ── */
-  const { data: partnerManagerEntries = [] } = useQuery<PartnerManagerEntry[]>({
-    queryKey: ["/api/partner-managers/me"],
-  });
-
-  /* ── 현재 선택된 파트너 예약 ── */
-  const activePartnerId = partnerManagerEntries[selectedPartnerIdx]?.partnerId ?? null;
-  const { data: ptReservations = [], isLoading: ptLoading } = useQuery<Reservation[]>({
-    queryKey: ["/api/reservations/partner", activePartnerId],
-    queryFn: () => fetch(`/api/reservations/partner/${activePartnerId}`).then(r => r.json()),
-    enabled: !!activePartnerId,
-  });
-
-  const { data: partnerAffiliatesResp } = useQuery<{ partners: any[] }>({ queryKey: ['/api/partner-affiliates'], staleTime: 1000 * 60 * 5 });
-  const allPartners = partnerAffiliatesResp?.partners ?? [];
-
-  /* ── 파트너 관리 여부 ── */
-  const hasPartner = partnerManagerEntries.length > 0;
-
-  /* ── 상태 변경 ── */
   const updateStatus = useMutation({
     mutationFn: async ({ reservationId, status }: { reservationId: string; status: string }) => {
       return apiRequest("PATCH", `/api/reservations/${reservationId}/status`, { status });
@@ -91,16 +60,15 @@ export default function BusinessReservations() {
       const labels = { confirm: "예약이 확정되었습니다", cancel: "예약이 취소되었습니다", complete: "완료 처리되었습니다" };
       toast({ title: "상태 변경 완료", description: labels[actionDialog.action || "confirm"] });
       queryClient.invalidateQueries({ queryKey: ["/api/reservations/business"] });
-      if (activePartnerId) queryClient.invalidateQueries({ queryKey: ["/api/reservations/partner", activePartnerId] });
-      setActionDialog({ isOpen: false, reservation: null, action: null, source: "business" });
+      setActionDialog({ isOpen: false, reservation: null, action: null });
     },
     onError: () => {
       toast({ title: "상태 변경 실패", variant: "destructive" });
     },
   });
 
-  const handleAction = (reservation: Reservation, action: "confirm" | "cancel" | "complete", source: "business" | "partner") => {
-    setActionDialog({ isOpen: true, reservation, action, source });
+  const handleAction = (reservation: Reservation, action: "confirm" | "cancel" | "complete") => {
+    setActionDialog({ isOpen: true, reservation, action });
   };
 
   const confirmAction = () => {
@@ -116,25 +84,15 @@ export default function BusinessReservations() {
     if (bizTab === "confirmed") return r.status === "confirmed" && r.reservationDate >= today;
     return true;
   });
-  const filteredPt = ptReservations.filter(r => {
-    if (ptTab === "pending") return r.status === "pending";
-    if (ptTab === "confirmed") return r.status === "confirmed" && r.reservationDate >= today;
-    return true;
-  });
 
   const bizPendingCount = bizReservations.filter(r => r.status === "pending").length;
   const bizConfirmedCount = bizReservations.filter(r => r.status === "confirmed" && r.reservationDate >= today).length;
-  const ptPendingCount = ptReservations.filter(r => r.status === "pending").length;
-  const ptConfirmedCount = ptReservations.filter(r => r.status === "confirmed" && r.reservationDate >= today).length;
 
   const formatDate = (dateStr: string) => new Date(dateStr).toLocaleDateString("ko-KR", {
     year: "numeric", month: "long", day: "numeric", weekday: "short",
   });
 
-  const activePartner = allPartners.find((p: any) => p.id === activePartnerId);
-
-  /* ── 예약 카드 렌더 ── */
-  const renderCard = (reservation: Reservation, source: "business" | "partner") => {
+  const renderCard = (reservation: Reservation) => {
     const statusInfo = STATUS_LABELS[reservation.status] || STATUS_LABELS.pending;
     const StatusIcon = statusInfo.icon;
     return (
@@ -148,13 +106,6 @@ export default function BusinessReservations() {
             {new Date(reservation.createdAt).toLocaleDateString("ko-KR")} {new Date(reservation.createdAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })} 요청
           </span>
         </div>
-
-        {reservation.businessName && (
-          <div className="flex items-center gap-2 mb-2">
-            <Store className="w-4 h-4" style={{ color: primaryColor }} />
-            <span className="font-semibold text-sm">{reservation.businessName}</span>
-          </div>
-        )}
 
         <div className="space-y-2">
           <div className="flex items-center gap-2">
@@ -185,7 +136,7 @@ export default function BusinessReservations() {
 
         {reservation.status === "pending" && (
           <div className="flex gap-2 mt-4 pt-4 border-t border-border">
-            <Button variant="outline" className="flex-1 border-0 bg-gray-100 dark:bg-gray-800 text-xs" onClick={() => handleAction(reservation, "cancel", source)} data-testid={`button-cancel-${reservation.id}`}>
+            <Button variant="outline" className="flex-1 border-0 bg-gray-100 dark:bg-gray-800 text-xs" onClick={() => handleAction(reservation, "cancel")} data-testid={`button-cancel-${reservation.id}`}>
               <XCircle className="w-3.5 h-3.5 mr-1" />취소
             </Button>
             <Button
@@ -196,14 +147,14 @@ export default function BusinessReservations() {
             >
               <Send className="w-3.5 h-3.5 mr-1" />메시지
             </Button>
-            <Button className="flex-1 border-0 text-xs" style={{ backgroundColor: primaryColor }} onClick={() => handleAction(reservation, "confirm", source)} data-testid={`button-confirm-${reservation.id}`}>
+            <Button className="flex-1 border-0 text-xs" style={{ backgroundColor: primaryColor }} onClick={() => handleAction(reservation, "confirm")} data-testid={`button-confirm-${reservation.id}`}>
               <CheckCircle className="w-3.5 h-3.5 mr-1" />확정
             </Button>
           </div>
         )}
         {reservation.status === "confirmed" && (
           <div className="flex gap-2 mt-4 pt-4 border-t border-border">
-            <Button variant="outline" className="flex-1 border-0 bg-gray-100 dark:bg-gray-800 text-xs" onClick={() => handleAction(reservation, "cancel", source)} data-testid={`button-cancel-${reservation.id}`}>
+            <Button variant="outline" className="flex-1 border-0 bg-gray-100 dark:bg-gray-800 text-xs" onClick={() => handleAction(reservation, "cancel")} data-testid={`button-cancel-${reservation.id}`}>
               <XCircle className="w-3.5 h-3.5 mr-1" />취소
             </Button>
             <Button
@@ -214,7 +165,7 @@ export default function BusinessReservations() {
             >
               <Send className="w-3.5 h-3.5 mr-1" />메시지
             </Button>
-            <Button className="flex-1 border-0 text-xs" style={{ backgroundColor: primaryColor }} onClick={() => handleAction(reservation, "complete", source)} data-testid={`button-complete-${reservation.id}`}>
+            <Button className="flex-1 border-0 text-xs" style={{ backgroundColor: primaryColor }} onClick={() => handleAction(reservation, "complete")} data-testid={`button-complete-${reservation.id}`}>
               <CheckCircle className="w-3.5 h-3.5 mr-1" />완료
             </Button>
           </div>
@@ -230,70 +181,6 @@ export default function BusinessReservations() {
     );
   };
 
-  /* ── 파트너 예약 탭 UI (공용) ── */
-  const renderPartnerContent = () => (
-    <>
-      {/* 다중 파트너인 경우 선택 탭 */}
-      {partnerManagerEntries.length > 1 && (
-        <div className="flex gap-2 mb-3">
-          {partnerManagerEntries.map((entry, idx) => {
-            const p = allPartners.find((pp: any) => pp.id === entry.partnerId);
-            return (
-              <Button
-                key={entry.id}
-                variant={selectedPartnerIdx === idx ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSelectedPartnerIdx(idx)}
-                style={selectedPartnerIdx === idx ? { backgroundColor: primaryColor } : {}}
-              >
-                {p ? (p as any).name : entry.partnerId}
-              </Button>
-            );
-          })}
-        </div>
-      )}
-
-      {/* 파트너 헤더 */}
-      {activePartner && (
-        <div className="flex items-center gap-3 mb-4 px-1">
-          <img src={(activePartner as any).image} alt={(activePartner as any).name} className="w-10 h-10 rounded-full object-cover" />
-          <span className="font-bold text-xl text-[#0F172A] dark:text-white">{(activePartner as any).name} 파트너 예약</span>
-        </div>
-      )}
-
-      {/* 상태 탭 */}
-      <div className="flex gap-2 mb-4">
-        {(["all", "pending", "confirmed"] as const).map(tab => (
-          <Button
-            key={tab}
-            variant={ptTab === tab ? "default" : "outline"}
-            className="flex-1"
-            onClick={() => setPtTab(tab)}
-            style={ptTab === tab ? { backgroundColor: primaryColor } : {}}
-            data-testid={`tab-pt-${tab}`}
-          >
-            {tab === "pending" ? `대기중 (${ptPendingCount})` : tab === "confirmed" ? `확정됨 (${ptConfirmedCount})` : "전체"}
-          </Button>
-        ))}
-      </div>
-
-      {ptLoading ? (
-        <div className="flex items-center justify-center py-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2" style={{ borderColor: primaryColor }} />
-        </div>
-      ) : filteredPt.length === 0 ? (
-        <div className="text-center py-12">
-          <Calendar className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
-          <p className="text-muted-foreground">
-            {ptTab === "pending" ? "대기중인 예약이 없습니다" : ptTab === "confirmed" ? "확정된 예약이 없습니다" : "예약이 없습니다"}
-          </p>
-        </div>
-      ) : (
-        <div className="space-y-4">{filteredPt.map(r => renderCard(r, "partner"))}</div>
-      )}
-    </>
-  );
-
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#121212]">
       <div className="sticky top-0 z-50 shadow-sm" style={{ backgroundColor: primaryColor }}>
@@ -307,56 +194,6 @@ export default function BusinessReservations() {
       </div>
 
       <div className="p-4">
-        {/* 파트너 관리자: 파트너 예약 바로 표시 / 일반 업소 오너: 업소 예약 표시 */}
-        {hasPartner ? renderPartnerContent() : renderBizContent()}
-      </div>
-
-      {/* 액션 다이얼로그 */}
-      <Dialog open={actionDialog.isOpen} onOpenChange={open => !open && setActionDialog({ isOpen: false, reservation: null, action: null, source: "business" })}>
-        <DialogContent className="p-0 overflow-hidden rounded-2xl max-w-[90%] sm:max-w-md">
-          <div className="flex items-center justify-center gap-2 py-4 rounded-t-2xl" style={{ backgroundColor: actionDialog.action === "cancel" ? "#ef4444" : primaryColor }}>
-            {actionDialog.action === "confirm" && <CheckCircle className="w-6 h-6 text-white" />}
-            {actionDialog.action === "cancel" && <XCircle className="w-6 h-6 text-white" />}
-            {actionDialog.action === "complete" && <CheckCircle className="w-6 h-6 text-white" />}
-            <span className="text-lg font-bold text-white">
-              {actionDialog.action === "confirm" && "예약 확정"}
-              {actionDialog.action === "cancel" && "예약 취소"}
-              {actionDialog.action === "complete" && "예약 완료 처리"}
-            </span>
-          </div>
-          <div className="p-4">
-            <p className="text-center text-muted-foreground whitespace-pre-line mb-4">
-              {actionDialog.action === "confirm" && "이 예약을 확정하시겠습니까?\n고객에게 확정 알림이 발송됩니다."}
-              {actionDialog.action === "cancel" && "이 예약을 취소하시겠습니까?\n고객에게 취소 알림이 발송됩니다."}
-              {actionDialog.action === "complete" && "이 예약을 완료 처리하시겠습니까?"}
-            </p>
-            {actionDialog.reservation && (
-              <div className="py-4 space-y-2 border-t border-b border-border">
-                <p><strong>고객:</strong> {actionDialog.reservation.customerName}</p>
-                <p><strong>날짜:</strong> {formatDate(actionDialog.reservation.reservationDate)}</p>
-                <p><strong>시간:</strong> {actionDialog.reservation.reservationTime}</p>
-                <p><strong>인원:</strong> {actionDialog.reservation.partySize}명</p>
-              </div>
-            )}
-            <div className="flex gap-2 mt-4">
-              <Button variant="outline" className="flex-1 border-0 bg-gray-100 dark:bg-gray-800" onClick={() => setActionDialog({ isOpen: false, reservation: null, action: null, source: "business" })}>취소</Button>
-              <Button className="flex-1 border-0" style={{ backgroundColor: actionDialog.action === "cancel" ? "#ef4444" : primaryColor }} onClick={confirmAction} disabled={updateStatus.isPending}>
-                {updateStatus.isPending ? "처리중..." : "확인"}
-              </Button>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      <div className="h-20" />
-      <BottomTabNav />
-    </div>
-  );
-
-  /* ── 내 업소 예약 콘텐츠 ── */
-  function renderBizContent() {
-    return (
-      <>
         <div className="flex gap-2 mb-4">
           {(["pending", "confirmed", "all"] as const).map(tab => (
             <Button
@@ -384,9 +221,48 @@ export default function BusinessReservations() {
             </p>
           </div>
         ) : (
-          <div className="space-y-4">{filteredBiz.map(r => renderCard(r, "business"))}</div>
+          <div className="space-y-4">{filteredBiz.map(r => renderCard(r))}</div>
         )}
-      </>
-    );
-  }
+      </div>
+
+      <Dialog open={actionDialog.isOpen} onOpenChange={open => !open && setActionDialog({ isOpen: false, reservation: null, action: null })}>
+        <DialogContent className="p-0 overflow-hidden rounded-2xl max-w-[90%] sm:max-w-md">
+          <div className="flex items-center justify-center gap-2 py-4 rounded-t-2xl" style={{ backgroundColor: actionDialog.action === "cancel" ? "#ef4444" : primaryColor }}>
+            {actionDialog.action === "confirm" && <CheckCircle className="w-6 h-6 text-white" />}
+            {actionDialog.action === "cancel" && <XCircle className="w-6 h-6 text-white" />}
+            {actionDialog.action === "complete" && <CheckCircle className="w-6 h-6 text-white" />}
+            <span className="text-lg font-bold text-white">
+              {actionDialog.action === "confirm" && "예약 확정"}
+              {actionDialog.action === "cancel" && "예약 취소"}
+              {actionDialog.action === "complete" && "예약 완료 처리"}
+            </span>
+          </div>
+          <div className="p-4">
+            <p className="text-center text-muted-foreground whitespace-pre-line mb-4">
+              {actionDialog.action === "confirm" && "이 예약을 확정하시겠습니까?\n고객에게 확정 알림이 발송됩니다."}
+              {actionDialog.action === "cancel" && "이 예약을 취소하시겠습니까?\n고객에게 취소 알림이 발송됩니다."}
+              {actionDialog.action === "complete" && "이 예약을 완료 처리하시겠습니까?"}
+            </p>
+            {actionDialog.reservation && (
+              <div className="py-4 space-y-2 border-t border-b border-border">
+                <p><strong>고객:</strong> {actionDialog.reservation.customerName}</p>
+                <p><strong>날짜:</strong> {formatDate(actionDialog.reservation.reservationDate)}</p>
+                <p><strong>시간:</strong> {actionDialog.reservation.reservationTime}</p>
+                <p><strong>인원:</strong> {actionDialog.reservation.partySize}명</p>
+              </div>
+            )}
+            <div className="flex gap-2 mt-4">
+              <Button variant="outline" className="flex-1 border-0 bg-gray-100 dark:bg-gray-800" onClick={() => setActionDialog({ isOpen: false, reservation: null, action: null })}>취소</Button>
+              <Button className="flex-1 border-0" style={{ backgroundColor: actionDialog.action === "cancel" ? "#ef4444" : primaryColor }} onClick={confirmAction} disabled={updateStatus.isPending}>
+                {updateStatus.isPending ? "처리중..." : "확인"}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <div className="h-20" />
+      <BottomTabNav />
+    </div>
+  );
 }
