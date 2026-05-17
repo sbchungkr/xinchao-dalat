@@ -897,15 +897,36 @@ async function migrateDanangcutieChannels() {
       SET
         kakao_url         = 'https://open.kakao.com/o/ga0e5Soh',
         kakao_channel_url = 'http://pf.kakao.com/_dxmJxhX/chat',
+        kakao_group_url   = 'kakaoplus://talk/user/add?kakao_id=SUNSPA',
         naver_cafe_url    = 'https://cafe.naver.com/danangcutie',
-        website           = 'https://www.youtube.com/@danangcutie'
+        website           = 'https://www.youtube.com/@danangcutie',
+        zalo_url          = 'mailto:eric7@gmail.com'
       WHERE id = 'youtuber-danangcutie'
-        AND (kakao_channel_url IS NULL OR naver_cafe_url IS NULL)
+        AND (kakao_channel_url IS NULL OR naver_cafe_url IS NULL
+             OR kakao_group_url IS NULL OR zalo_url IS NULL)
     `);
     apiCache.invalidate('businesses:');
     console.log('[migrate] 다낭이쁜이 소통채널 업데이트 완료');
   } catch (e) {
     console.error('[migrate] 다낭이쁜이 소통채널 업데이트 실패:', e);
+  }
+}
+
+async function migratePartnerProfileUrls() {
+  try {
+    await db.execute(sql`
+      UPDATE partner_profiles
+      SET youtube_url = 'https://www.youtube.com/@danangcutie'
+      WHERE id = 'youtuber-danangcutie' AND youtube_url IS NULL
+    `);
+    await db.execute(sql`
+      UPDATE partner_profiles
+      SET youtube_url = 'https://cafe.naver.com/happyibook'
+      WHERE id = 'navercafe-danangdokkaebi' AND youtube_url IS NULL
+    `);
+    console.log('[migrate] 파트너 프로필 URL 업데이트 완료');
+  } catch (e) {
+    console.error('[migrate] 파트너 프로필 URL 업데이트 실패:', e);
   }
 }
 
@@ -1028,6 +1049,7 @@ export async function registerRoutes(
   await seedSunSpaHanmarketIfMissing();
   await seedDamoaMarketIfMissing();
   await migrateDanangcutieChannels();
+  await migratePartnerProfileUrls();
   await seedDanangcutieAffiliates();
   
   // Register object storage routes for file uploads

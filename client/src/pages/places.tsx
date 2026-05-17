@@ -2868,7 +2868,10 @@ export default function Places() {
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-bold text-base text-[#1A1A1A] dark:text-[#ECEDEE]">{partner.name}</span>
+                    <span
+                      className={`font-bold text-base text-[#1A1A1A] dark:text-[#ECEDEE] ${(partner as any).youtubeUrl ? 'cursor-pointer hover:underline' : ''}`}
+                      onClick={() => { if ((partner as any).youtubeUrl) window.open((partner as any).youtubeUrl, '_blank'); }}
+                    >{partner.name}</span>
                     <span
                       className="text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white"
                       style={{ backgroundColor: partner.color }}
