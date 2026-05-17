@@ -918,10 +918,10 @@ export default function PlaceDetailPage() {
                   </a>
                 ) : (
                   <button
-                    className="flex-1 py-3.5 rounded-2xl text-sm font-medium flex items-center justify-center gap-2 text-white opacity-50 cursor-not-allowed"
+                    className="flex-1 py-3.5 rounded-2xl text-sm font-medium flex items-center justify-center gap-2 text-white"
                     style={{ backgroundColor: "#1a237e" }}
-                    disabled
                     data-testid="button-reservation"
+                    onClick={() => { if (!user) { setLocation("/login"); return; } setIsReservationModalOpen(true); }}
                   >
                     <CalendarPlus className="w-4 h-4" />
                     예약문의
@@ -978,19 +978,20 @@ export default function PlaceDetailPage() {
         </div>
       )}
 
-      {(isYoutuber || partnerParam) && apiBusiness && (
+      {apiBusiness && (
         <ReservationModal
           isOpen={isReservationModalOpen}
           onClose={() => setIsReservationModalOpen(false)}
           businessId={apiBusiness.id}
           businessOwnerId={apiBusiness.userId || ""}
           businessName={apiBusiness.name}
-          affiliateBusinesses={(() => {
+          affiliateBusinesses={isYoutuber ? (() => {
             const RESERVABLE_IDS = ["kor-massage-sun-anthong", "kor-massage-sunspa-hanmarket", "kor-souvenir-damoa-market"];
             const reservable = affiliateBusinesses.filter(b => RESERVABLE_IDS.includes(b.id));
             return reservable.length > 0 ? reservable : (affiliateBusinesses.length > 0 ? affiliateBusinesses : undefined);
-          })()}
+          })() : undefined}
           partnerId={partnerParam}
+          subtitle={isYoutuber ? "다낭이쁜이 운영업소" : apiBusiness.name}
         />
       )}
 
