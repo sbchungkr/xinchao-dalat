@@ -519,6 +519,14 @@ async function cleanupOldTimestampSeedIds() {
         WHERE id = 'kr-musoe-salon' AND category_id = 'restaurant-bbq'
       `);
     } catch (_) {}
+
+    // 7. 고깃집/BBQ 업소 전체: category_id 'restaurant-bbq' → 'restaurant' (서브카테고리가 최상위로 잘못 저장된 케이스)
+    try {
+      await db.execute(sqlDrizzle`
+        UPDATE business_registrations SET category_id = 'restaurant'
+        WHERE category_id = 'restaurant-bbq'
+      `);
+    } catch (_) {}
   } catch (e) {
     console.error('[migrate] 구버전 ID 정리 실패:', e);
   }
