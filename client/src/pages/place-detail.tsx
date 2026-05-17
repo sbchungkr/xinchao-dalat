@@ -355,7 +355,7 @@ export default function PlaceDetailPage() {
     queryKey: ["/api/businesses", resolvedBizId, "affiliates"],
     queryFn: () => fetch(`/api/businesses/${resolvedBizId}/affiliates`).then(r => r.json()),
     enabled: !!resolvedBizId && isYoutuber,
-    staleTime: 60000,
+    staleTime: 0,
   });
 
   const { data: bizSearchResults = [] } = useQuery<any[]>({
