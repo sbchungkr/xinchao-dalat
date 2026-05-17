@@ -588,30 +588,73 @@ export default function PlaceDetailPage() {
                     소통채널
                   </h3>
                   <div className="space-y-1">
-                    {kakaoUrl && kakaoUrl.startsWith('http') && (
+                    {/* 카카오톡 단체 오픈채팅방 */}
+                    {kakaoUrl && (
                       <div className="flex items-center gap-3 py-2">
                         <div className="w-5 h-5 shrink-0 rounded-full bg-[#FEE500] flex items-center justify-center">
                           <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
                         </div>
                         <a href={kakaoUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
-                          카카오톡 오픈채팅방
+                          카카오톡 단체 오픈채팅방
                         </a>
                       </div>
                     )}
-                    {kakaoGroupUrl && kakaoGroupUrl.startsWith('http') && (
-                      <div className="flex items-start gap-3 py-2">
-                        <div className="w-5 h-5 shrink-0 mt-0.5 rounded-full bg-[#FEE500] flex items-center justify-center">
-                          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                    {/* 네이버 카페 */}
+                    {naverCafeUrl && (
+                      <div className="flex items-center gap-3 py-2">
+                        <div className="w-5 h-5 shrink-0 rounded-full bg-[#03C75A] flex items-center justify-center">
+                          <svg className="w-3 h-3" viewBox="0 0 24 24" fill="white"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-xs text-[#999999] mb-0.5">제휴업소 예약문의 방</p>
-                          <a href={kakaoGroupUrl} target="_blank" rel="noopener noreferrer" className="text-sm break-all" style={{ color: primaryColor }}>
-                            {kakaoGroupUrl}
-                          </a>
-                        </div>
+                        <a href={naverCafeUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
+                          굿모닝 다낭 네이버카페
+                        </a>
                       </div>
                     )}
-                    {(!kakaoUrl || !kakaoUrl.startsWith('http')) && (!kakaoGroupUrl || !kakaoGroupUrl.startsWith('http')) && (
+                    {/* 카카오플러스 채널 예약 (kakaoplus:// 또는 pf.kakao.com) */}
+                    {kakaoGroupUrl && (
+                      <div className="flex items-center gap-3 py-2">
+                        <div className="w-5 h-5 shrink-0 rounded-full bg-[#FEE500] flex items-center justify-center">
+                          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                        </div>
+                        <a href={kakaoGroupUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
+                          썬스파&amp;네일 안트엉점 예약
+                        </a>
+                      </div>
+                    )}
+                    {/* 카카오톡 채널 (pf.kakao.com) */}
+                    {kakaoChannelUrl && (
+                      <div className="flex items-center gap-3 py-2">
+                        <div className="w-5 h-5 shrink-0 rounded-full bg-[#FEE500] flex items-center justify-center">
+                          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                        </div>
+                        <a href={kakaoChannelUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
+                          썬스파 한시장 본점 예약
+                        </a>
+                      </div>
+                    )}
+                    {/* 이메일/문의 (zaloUrl에 mailto: 저장된 경우) */}
+                    {zaloUrl && zaloUrl.startsWith('mailto:') && (
+                      <div className="flex items-center gap-3 py-2">
+                        <div className="w-5 h-5 shrink-0 rounded-full bg-[#4B5563] flex items-center justify-center">
+                          <svg className="w-3 h-3" viewBox="0 0 24 24" fill="white"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </div>
+                        <a href={zaloUrl} className="text-sm font-medium underline" style={{ color: primaryColor }}>
+                          다낭 단체여행 가이드 문의
+                        </a>
+                      </div>
+                    )}
+                    {/* Zalo 링크 (mailto가 아닌 경우) */}
+                    {zaloUrl && !zaloUrl.startsWith('mailto:') && (
+                      <div className="flex items-center gap-3 py-2">
+                        <div className="w-5 h-5 shrink-0 rounded-full bg-[#0068FF] flex items-center justify-center">
+                          <span className="text-white text-[8px] font-bold">Z</span>
+                        </div>
+                        <a href={zaloUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
+                          Zalo
+                        </a>
+                      </div>
+                    )}
+                    {!kakaoUrl && !kakaoGroupUrl && !kakaoChannelUrl && !naverCafeUrl && !zaloUrl && (
                       <p className="text-sm text-[#999999]">링크 정보 준비 중</p>
                     )}
                   </div>
@@ -625,7 +668,7 @@ export default function PlaceDetailPage() {
                     <div>
                       <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                         <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                        제휴할인 업소
+                        제휴할인/혜택 업체
                       </h3>
                       {partnerPath ? (
                         <button
@@ -633,7 +676,7 @@ export default function PlaceDetailPage() {
                           className="text-sm break-all underline text-left"
                           style={{ color: primaryColor }}
                         >
-                          {"https://xinchao.co.kr" + partnerPath}
+                          다낭이쁜이 파워링 제휴할인업체 보기
                         </button>
                       ) : (
                         <p className="text-sm text-[#999999]">제휴업체 정보 준비 중</p>
