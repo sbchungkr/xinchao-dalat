@@ -56,6 +56,43 @@ function parseSubscriberCount(phone: string | null): number {
   return Math.round(num);
 }
 
+// Extract subscriber count text from YouTube HTML (handles old and new formats)
+function extractSubscriberCount(html: string): string | null {
+  // Strategy 1 (MOST RELIABLE): use "joinedDateText" as anchor
+  // The channel's own about section always has: subscriberCountText → viewCountText → joinedDateText
+  // This avoids picking up related/recommended channel counts in the sidebar
+  const joinedIdx = html.indexOf('"joinedDateText"');
+  if (joinedIdx !== -1) {
+    const segment = html.slice(Math.max(0, joinedIdx - 600), joinedIdx + 50);
+    const subIdx = segment.lastIndexOf('subscriberCountText');
+    if (subIdx !== -1) {
+      const chunk = segment.slice(subIdx, subIdx + 200);
+      // old format: subscriberCountText":"구독자 X만명"
+      const m1 = chunk.match(/subscriberCountText":"(구독자[^"]+)"/);
+      if (m1) return m1[1];
+      // new format: simpleText / content / label
+      const m2 = chunk.match(/"(?:simpleText|content|label)":"(구독자[^"]+)"/);
+      if (m2) return m2[1];
+    }
+  }
+
+  // Strategy 2 (fallback): old format "subscriberCountText":"구독자 X" (first occurrence)
+  const m1 = html.match(/"subscriberCountText":"(구독자[^"]+)"/);
+  if (m1) return m1[1];
+
+  // Strategy 3 (fallback): new accessibility format — chunk from first subscriberCountText
+  const idx = html.indexOf('"subscriberCountText"');
+  if (idx !== -1) {
+    const chunk = html.slice(idx, idx + 400);
+    const m3 = chunk.match(/"simpleText":"(구독자[^"]+)"/);
+    if (m3) return m3[1];
+    const m4 = chunk.match(/"label":"(구독자[^"]+)"/);
+    if (m4) return m4[1];
+  }
+
+  return null;
+}
+
 // Fetch subscriber counts from YouTube for all youtubers and update DB
 async function refreshYoutuberSubscribers() {
   try {
@@ -65,32 +102,68 @@ async function refreshYoutuberSubscribers() {
       .where(and(eq(businessRegistrations.categoryId, 'youtuber'), eq(businessRegistrations.isActive, true)));
 
     let updated = 0;
+    let skipped = 0;
     for (const yt of youtubers) {
-      if (!yt.website) continue;
+      if (!yt.website) { skipped++; continue; }
       try {
-        const url = `${yt.website}/about`;
-        const res = await fetch(url, {
-          headers: {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-            'Accept-Language': 'ko-KR,ko;q=0.9',
-          },
-          signal: AbortSignal.timeout(12000),
+        const url = yt.website;
+        const headers = {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+          'Accept-Language': 'ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7',
+          'Cache-Control': 'no-cache',
+        };
+
+        // Primary: /about URL — joinedDateText anchor guarantees channel-own data (not related channels)
+        const aboutRes = await fetch(`${url}/about`, {
+          headers,
+          signal: AbortSignal.timeout(15000),
+          redirect: 'follow',
         });
-        if (!res.ok) continue;
-        const html = await res.text();
-        const match = html.match(/"subscriberCountText":"([^"]+)"/);
-        if (match) {
+
+        let html = '';
+        let subscriberText: string | null = null;
+
+        if (aboutRes.ok) {
+          html = await aboutRes.text();
+          subscriberText = extractSubscriberCount(html);
+        } else {
+          console.log(`[YouTuber] ${yt.name}: /about HTTP ${aboutRes.status}`);
+        }
+
+        // Fallback: base URL if /about didn't work
+        if (!subscriberText) {
+          await new Promise(r => setTimeout(r, 1500));
+          const baseRes = await fetch(url, {
+            headers,
+            signal: AbortSignal.timeout(15000),
+            redirect: 'follow',
+          });
+          if (baseRes.ok) {
+            const html2 = await baseRes.text();
+            subscriberText = extractSubscriberCount(html2);
+            if (!subscriberText) {
+              console.log(`[YouTuber] ${yt.name}: 구독자 패턴 미매칭 (len=${html2.length}, hasKey=${html2.includes('subscriberCountText')})`);
+            }
+          } else {
+            console.log(`[YouTuber] ${yt.name}: base HTTP ${baseRes.status} — skip`);
+          }
+        }
+
+        if (subscriberText) {
           await db.update(businessRegistrations)
-            .set({ phone: match[1], updatedAt: new Date() })
+            .set({ phone: subscriberText, updatedAt: new Date() })
             .where(eq(businessRegistrations.id, yt.id));
           updated++;
+          console.log(`[YouTuber] ${yt.name}: ${subscriberText}`);
         }
-        await new Promise(r => setTimeout(r, 800)); // Rate limit delay
-      } catch {
-        // Skip individual failures silently
+
+        await new Promise(r => setTimeout(r, 2000)); // Rate limit delay
+      } catch (err: any) {
+        console.log(`[YouTuber] ${yt.name}: 오류 — ${err?.message ?? err}`);
       }
     }
-    console.log(`[YouTuber] Subscriber refresh complete: ${updated}/${youtubers.length} updated`);
+    console.log(`[YouTuber] Subscriber refresh complete: ${updated}/${youtubers.length} updated (${skipped} skipped)`);
     return updated;
   } catch (e) {
     console.error('[YouTuber] Subscriber refresh error:', e);
@@ -923,6 +996,18 @@ async function migratePartnerProfileUrls() {
       UPDATE partner_profiles
       SET youtube_url = 'https://cafe.naver.com/happyibook'
       WHERE id = 'navercafe-danangdokkaebi' AND youtube_url IS NULL
+    `);
+    // Fix 서도리 website (was empty in DB, should be @seo.do_ri)
+    await db.execute(sql`
+      UPDATE business_registrations
+      SET website = 'https://www.youtube.com/@seo.do_ri'
+      WHERE id = 'youtuber-seodori' AND (website IS NULL OR website = '')
+    `);
+    // Fix 꾸기 website (old @ggoogi → 404, correct handle is @playggoogi19)
+    await db.execute(sql`
+      UPDATE business_registrations
+      SET website = 'https://www.youtube.com/@playggoogi19'
+      WHERE id = 'youtuber-ggoogi' AND website = 'https://www.youtube.com/@ggoogi'
     `);
     console.log('[migrate] 파트너 프로필 URL 업데이트 완료');
   } catch (e) {
