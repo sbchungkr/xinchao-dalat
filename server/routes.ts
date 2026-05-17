@@ -811,6 +811,64 @@ async function seedVnShoesBusinesses() {
   console.log('[seed] 크록스/신발 업소 등록 및 mapUrl 수정 완료');
 }
 
+async function seedSunSpaHanmarketIfMissing() {
+  type BizInsert = typeof businessRegistrations.$inferInsert;
+  const row: BizInsert = {
+    id: 'kor-massage-sunspa-hanmarket',
+    name: '썬스파 한시장점',
+    description: '다낭 대형 유튜버 다낭이쁜이가 직접 운영하는 마사지&네일 전문샵입니다. 다낭 한시장 바로 앞 박당 강변도로에 위치해 있어 관광 동선에서 가장 편리하게 방문할 수 있는 곳입니다.\n\n가성비 마사지와 네일 케어를 한 곳에서 경험할 수 있는 복합 뷰티샵으로, 전문 테크니션이 시술하는 젤네일·아트네일부터 전신 마사지·발마사지까지 다양한 메뉴를 합리적인 가격에 즐길 수 있습니다. 수만 명의 구독자가 검증한 다낭이쁜이 유튜버의 직영샵인 만큼 청결한 시설과 위생 관리, 친절한 서비스가 특징입니다.\n\n다낭 한시장 쇼핑 전후로 들러 잠시 쉬어가거나, 여행의 피로를 풀기에 안성맞춤입니다. 한국어 소통 가능.',
+    categoryId: 'massage',
+    subcategoryId: 'massage-value',
+    businessOrigin: 'korean',
+    status: 'approved',
+    isActive: true,
+    shortId: 1251,
+    address: '126 Bạch Đằng, Hải Châu, Đà Nẵng 550000 베트남',
+    latitude: 16.068621691874213,
+    longitude: 108.22474664245046,
+    mapUrl: 'https://maps.app.goo.gl/pykiU8gvshos9b9x5',
+    businessHours: { weekday: '매일 AM 9:00~PM 10:00', holiday: '연중무휴' } as any,
+    mainImage: '/massage-images/sunspa-hanmarket.png',
+    userId: '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3',
+  };
+  try {
+    await db.insert(businessRegistrations).values(row).onConflictDoNothing();
+    apiCache.invalidate('businesses:');
+    console.log('[seed] 썬스파 한시장점 등록 완료 (또는 이미 존재)');
+  } catch (e) {
+    console.error('[seed] 썬스파 한시장점 등록 실패:', e);
+  }
+}
+
+async function seedDamoaMarketIfMissing() {
+  type BizInsert = typeof businessRegistrations.$inferInsert;
+  const row: BizInsert = {
+    id: 'kor-souvenir-damoa-market',
+    name: '다모아마켓',
+    description: '다낭 대형 유튜버 다낭이쁜이가 직접 운영하는 베트남 특산품&기념품 전문 마켓입니다. 팜반동 해변도로에 위치한 넓고 쾌적한 매장으로, 미케비치와 가까워 관광 중 편리하게 들를 수 있습니다.\n\n베트남 커피, 견과류, 과자, 말린 과일, 쌀국수 재료, 코코넛 제품 등 베트남을 대표하는 각종 특산품을 한데 모아 판매합니다. 가격 대비 품질이 검증된 상품들을 엄선하여 구성하였으며, 한국으로 가져가기 좋은 선물 세트와 포장 서비스도 제공합니다. 다낭이쁜이 채널에서 직접 소개하고 추천한 상품들로 구성되어 있어 신뢰도가 높습니다.\n\n여행 마지막 날 기념품을 한 번에 해결하기 좋으며, 한국어 소통 가능한 직원이 상주합니다. 오전 10시부터 밤 11시까지 운영하여 늦은 저녁에도 방문 가능합니다.',
+    categoryId: 'souvenir',
+    subcategoryId: 'souvenir-shop',
+    businessOrigin: 'korean',
+    status: 'approved',
+    isActive: true,
+    shortId: 1252,
+    address: '172 Phạm Văn Đồng, An Hải, Đà Nẵng 550000 베트남',
+    latitude: 16.070436791619375,
+    longitude: 108.23664059834822,
+    mapUrl: 'https://maps.app.goo.gl/4svieSsjpCTviakF9',
+    businessHours: { weekday: '매일 AM 10:00~PM 11:00', holiday: '연중무휴' } as any,
+    mainImage: '/souvenir-images/damoa-market.jpg',
+    userId: '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3',
+  };
+  try {
+    await db.insert(businessRegistrations).values(row).onConflictDoNothing();
+    apiCache.invalidate('businesses:');
+    console.log('[seed] 다모아마켓 등록 완료 (또는 이미 존재)');
+  } catch (e) {
+    console.error('[seed] 다모아마켓 등록 실패:', e);
+  }
+}
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -828,6 +886,8 @@ export async function registerRoutes(
   await seedYesExchangeIfMissing();
   await seedYesExchangeRateIfMissing();
   await seedVnShoesBusinesses();
+  await seedSunSpaHanmarketIfMissing();
+  await seedDamoaMarketIfMissing();
   
   // Register object storage routes for file uploads
   registerObjectStorageRoutes(app);
