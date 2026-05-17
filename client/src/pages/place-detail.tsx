@@ -917,15 +917,27 @@ export default function PlaceDetailPage() {
                     카카오톡
                   </a>
                 ) : (
-                  <button
-                    className="flex-1 py-3.5 rounded-2xl text-sm font-medium flex items-center justify-center gap-2 text-white"
-                    style={{ backgroundColor: "#1a237e" }}
-                    data-testid="button-reservation"
-                    onClick={() => { if (!user) { setLocation("/login"); return; } setIsReservationModalOpen(true); }}
-                  >
-                    <CalendarPlus className="w-4 h-4" />
-                    예약문의
-                  </button>
+                  (apiBusiness as any)?.hasBusinessOwner ? (
+                    <button
+                      className="flex-1 py-3.5 rounded-2xl text-sm font-medium flex items-center justify-center gap-2 text-white"
+                      style={{ backgroundColor: "#1a237e" }}
+                      data-testid="button-reservation"
+                      onClick={() => { if (!user) { setLocation("/login"); return; } setIsReservationModalOpen(true); }}
+                    >
+                      <CalendarPlus className="w-4 h-4" />
+                      예약문의
+                    </button>
+                  ) : (
+                    <button
+                      className="flex-1 py-3.5 rounded-2xl text-sm font-medium flex items-center justify-center gap-2 text-white opacity-50 cursor-not-allowed"
+                      style={{ backgroundColor: "#1a237e" }}
+                      disabled
+                      data-testid="button-reservation"
+                    >
+                      <CalendarPlus className="w-4 h-4" />
+                      예약문의
+                    </button>
+                  )
                 )
               )}
 

@@ -6059,8 +6059,18 @@ ${relationContext}
       
       // Increment view count
       await storage.incrementBusinessViewCount(req.params.id);
-      
-      res.json(registration);
+
+      // 비즈니스 회원 여부 확인 (role = "business"인 소유자가 있으면 true)
+      let hasBusinessOwner = false;
+      if (registration.userId) {
+        const ownerRows = await db.select({ role: users.role })
+          .from(users)
+          .where(eq(users.id, registration.userId))
+          .limit(1);
+        hasBusinessOwner = ownerRows.length > 0 && ownerRows[0].role === "business";
+      }
+
+      res.json({ ...registration, hasBusinessOwner });
     } catch (error) {
       console.error("Failed to fetch business:", error);
       res.status(500).json({ error: "Failed to fetch business" });
