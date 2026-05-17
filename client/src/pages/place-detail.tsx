@@ -867,7 +867,7 @@ export default function PlaceDetailPage() {
                     onClick={() => { if (!user) { setLocation("/login"); return; } setIsReservationModalOpen(true); }}
                   >
                     <CalendarPlus className="w-4 h-4 shrink-0" />
-                    <span className="text-[11px] font-medium whitespace-nowrap">제휴업체예약</span>
+                    <span className="text-[11px] font-medium whitespace-nowrap">업소예약</span>
                   </button>
                   <a
                     href={(kakaoUrl && kakaoUrl.startsWith('http')) ? kakaoUrl : '#'}

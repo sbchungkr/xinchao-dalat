@@ -39,7 +39,7 @@ const BIZ_ICONS: Record<string, string> = {
 const BIZ_SUBTITLES: Record<string, string> = {
   "kor-massage-sun-anthong": "안트엉점 · 스파/마사지",
   "kor-massage-sunspa-hanmarket": "한시장점 · 스파/마사지",
-  "kor-souvenir-damoa-market": "기념품 · 면세품",
+  "kor-souvenir-damoa-market": "기념품",
 };
 
 export function ReservationModal({
@@ -67,7 +67,7 @@ export function ReservationModal({
   const [requestNote, setRequestNote] = useState("");
   const [calendarOpen, setCalendarOpen] = useState(false);
 
-  // affiliateBusinesses 데이터가 로드되면 selectedBizId 초기화
+  // affiliateBusinesses 데이터 로드 시 selectedBizId 초기화
   useEffect(() => {
     if (hasAffiliates && affiliateBusinesses) {
       const isValid = affiliateBusinesses.some(b => b.id === selectedBizId);
@@ -133,89 +133,98 @@ export function ReservationModal({
     <>
       <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm" onClick={onClose} data-testid="reservation-modal-overlay" />
       <div
-        className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-[101] max-w-md mx-auto bg-white dark:bg-[#1C1E20] rounded-3xl shadow-2xl overflow-hidden"
+        className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-[101] max-w-md mx-auto bg-white dark:bg-[#1C1E20] rounded-3xl shadow-2xl max-h-[92vh] overflow-y-auto scrollbar-hide"
         data-testid="reservation-modal"
       >
         {/* 헤더 */}
-        <div className="bg-[#1a237e] px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <CalendarPlus className="w-4 h-4 text-white" />
+        <div className="sticky top-0 z-10 bg-[#1a237e] px-4 py-3 flex items-center justify-between rounded-t-3xl">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+              <CalendarPlus className="w-4 h-4 text-white" />
+            </div>
             <div>
-              <p className="text-white font-bold text-sm leading-tight">예약 문의</p>
-              <p className="text-white/60 text-[10px]">다낭이쁜이 제휴 업소</p>
+              <p className="text-white font-bold text-lg leading-tight">예약문의</p>
+              <p className="text-white/60 text-[11px]">다낭이쁜이 운영업소</p>
             </div>
           </div>
-          <button onClick={onClose} className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center" data-testid="button-close-reservation">
-            <X className="w-3.5 h-3.5 text-white" />
+          <button onClick={onClose} className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center hover:bg-white/25 transition-colors" data-testid="button-close-reservation">
+            <X className="w-4 h-4 text-white" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="px-4 py-3 space-y-3">
+        <form onSubmit={handleSubmit} className="px-4 py-4 space-y-3.5">
 
-          {/* 업체 선택 버튼 타일 */}
+          {/* 업소 선택 드롭다운 */}
           {hasAffiliates ? (
             <div>
-              <p className="text-[11px] font-semibold text-[#888] mb-1.5 uppercase tracking-wide">예약 업소 선택</p>
-              <div className="grid grid-cols-1 gap-1.5">
-                {affiliateBusinesses!.map((biz) => {
-                  const isSelected = selectedBizId === biz.id;
-                  return (
-                    <button
-                      key={biz.id}
-                      type="button"
-                      onClick={() => setSelectedBizId(biz.id)}
-                      data-testid={`button-select-biz-${biz.id}`}
-                      className={`flex items-center gap-2.5 px-3 py-2 rounded-xl border-2 text-left transition-all ${
-                        isSelected
-                          ? "border-[#1a237e] bg-[#1a237e]/5 dark:bg-[#1a237e]/20"
-                          : "border-[#E8E8E8] dark:border-[#333] bg-white dark:bg-[#2A2C2E]"
-                      }`}
-                    >
-                      <span className="text-lg shrink-0">{BIZ_ICONS[biz.id] || "🏪"}</span>
-                      <div className="flex-1 min-w-0">
-                        <p className={`text-[13px] font-semibold truncate ${isSelected ? "text-[#1a237e] dark:text-[#90a4e8]" : "text-[#1A1A1A] dark:text-[#ECEDEE]"}`}>
-                          {biz.name}
-                        </p>
-                        <p className="text-[10px] text-[#999]">{BIZ_SUBTITLES[biz.id] || ""}</p>
-                      </div>
-                      <div className={`w-4 h-4 rounded-full shrink-0 flex items-center justify-center ${isSelected ? "bg-[#1a237e]" : "border-2 border-[#D0D0D0] dark:border-[#555]"}`}>
-                        {isSelected && <Check className="w-2.5 h-2.5 text-white" strokeWidth={3} />}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              <label className="text-[12px] font-semibold text-[#666] dark:text-[#999] mb-1.5 block">예약 업소 선택</label>
+              <Select value={selectedBizId} onValueChange={setSelectedBizId}>
+                <SelectTrigger
+                  className="w-full h-12 rounded-xl border-2 border-[#1a237e]/30 bg-[#F8F9FA] dark:bg-[#2A2C2E] text-sm font-medium"
+                  data-testid="select-affiliate-biz"
+                >
+                  <SelectValue>
+                    {(() => {
+                      const biz = affiliateBusinesses!.find(b => b.id === selectedBizId) || affiliateBusinesses![0];
+                      return biz ? (
+                        <span className="flex items-center gap-2">
+                          <span>{BIZ_ICONS[biz.id] || "🏪"}</span>
+                          <span className="text-[#1A1A1A] dark:text-[#ECEDEE]">{biz.name}</span>
+                          {BIZ_SUBTITLES[biz.id] && (
+                            <span className="text-[11px] text-[#999]">· {BIZ_SUBTITLES[biz.id]}</span>
+                          )}
+                        </span>
+                      ) : <span className="text-[#BBBBBB]">업소를 선택하세요</span>;
+                    })()}
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent className="z-[200] bg-white dark:bg-[#2A2C2E]">
+                  {affiliateBusinesses!.map((biz) => (
+                    <SelectItem key={biz.id} value={biz.id} className="py-2.5">
+                      <span className="flex items-center gap-2">
+                        <span className="text-base">{BIZ_ICONS[biz.id] || "🏪"}</span>
+                        <span>
+                          <span className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{biz.name}</span>
+                          {BIZ_SUBTITLES[biz.id] && (
+                            <span className="ml-1.5 text-[11px] text-[#999]">{BIZ_SUBTITLES[biz.id]}</span>
+                          )}
+                        </span>
+                      </span>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           ) : (
-            <div className="bg-[#F5F5F5] dark:bg-[#2A2C2E] rounded-xl px-3 py-2">
-              <p className="text-[10px] text-[#999]">예약 업소</p>
+            <div className="bg-[#F5F5F5] dark:bg-[#2A2C2E] rounded-xl px-3 py-2.5">
+              <p className="text-[11px] text-[#999]">예약 업소</p>
               <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{resolvedBusinessName}</p>
             </div>
           )}
 
           {/* 이름 + 연락처 (2열) */}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="text-[11px] font-medium text-[#888] mb-1 block">이름 *</label>
-              <Input value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="이름" required
-                className="h-9 rounded-xl border-[#E0E0E0] dark:border-[#444] bg-[#F8F9FA] dark:bg-[#2A2C2E] text-sm placeholder:text-[#BBBBBB]"
+              <label className="text-[12px] font-medium text-[#888] mb-1.5 block">이름 *</label>
+              <Input value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="예약자 이름" required
+                className="h-10 rounded-xl border-[#E0E0E0] dark:border-[#444] bg-[#F8F9FA] dark:bg-[#2A2C2E] text-sm placeholder:text-[#BBBBBB]"
                 data-testid="input-customer-name" />
             </div>
             <div>
-              <label className="text-[11px] font-medium text-[#888] mb-1 block">연락처 <span className="text-[#CCC]">(선택)</span></label>
+              <label className="text-[12px] font-medium text-[#888] mb-1.5 block">연락처 <span className="text-[#CCC] text-[11px]">(선택)</span></label>
               <Input type="tel" value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} placeholder="010-0000-0000"
-                className="h-9 rounded-xl border-[#E0E0E0] dark:border-[#444] bg-[#F8F9FA] dark:bg-[#2A2C2E] text-sm placeholder:text-[#BBBBBB]"
+                className="h-10 rounded-xl border-[#E0E0E0] dark:border-[#444] bg-[#F8F9FA] dark:bg-[#2A2C2E] text-sm placeholder:text-[#BBBBBB]"
                 data-testid="input-customer-phone" />
             </div>
           </div>
 
           {/* 날짜 + 시간 (2열) */}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="text-[11px] font-medium text-[#888] mb-1 block">날짜 *</label>
+              <label className="text-[12px] font-medium text-[#888] mb-1.5 block">날짜 *</label>
               <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
                 <PopoverTrigger asChild>
-                  <Button variant="outline" className="w-full h-9 justify-start text-left font-normal rounded-xl border-[#E0E0E0] dark:border-[#444] bg-[#F8F9FA] dark:bg-[#2A2C2E] text-sm px-3" data-testid="button-select-date">
+                  <Button variant="outline" className="w-full h-10 justify-start text-left font-normal rounded-xl border-[#E0E0E0] dark:border-[#444] bg-[#F8F9FA] dark:bg-[#2A2C2E] text-sm px-3" data-testid="button-select-date">
                     {reservationDate ? format(reservationDate, "MM/dd (E)", { locale: ko }) : <span className="text-[#BBBBBB]">날짜 선택</span>}
                   </Button>
                 </PopoverTrigger>
@@ -228,10 +237,10 @@ export function ReservationModal({
               </Popover>
             </div>
             <div>
-              <label className="text-[11px] font-medium text-[#888] mb-1 block">시간 *</label>
-              <div className="flex gap-1">
+              <label className="text-[12px] font-medium text-[#888] mb-1.5 block">시간 *</label>
+              <div className="flex gap-1.5">
                 <Select value={selectedHour} onValueChange={setSelectedHour}>
-                  <SelectTrigger className="flex-1 h-9 rounded-xl border-[#E0E0E0] dark:border-[#444] bg-[#F8F9FA] dark:bg-[#2A2C2E] text-sm" data-testid="select-hour">
+                  <SelectTrigger className="flex-1 h-10 rounded-xl border-[#E0E0E0] dark:border-[#444] bg-[#F8F9FA] dark:bg-[#2A2C2E] text-sm" data-testid="select-hour">
                     <SelectValue placeholder="시" />
                   </SelectTrigger>
                   <SelectContent className="z-[200] bg-white dark:bg-white max-h-52">
@@ -239,7 +248,7 @@ export function ReservationModal({
                   </SelectContent>
                 </Select>
                 <Select value={selectedMinute} onValueChange={setSelectedMinute}>
-                  <SelectTrigger className="flex-1 h-9 rounded-xl border-[#E0E0E0] dark:border-[#444] bg-[#F8F9FA] dark:bg-[#2A2C2E] text-sm" data-testid="select-minute">
+                  <SelectTrigger className="flex-1 h-10 rounded-xl border-[#E0E0E0] dark:border-[#444] bg-[#F8F9FA] dark:bg-[#2A2C2E] text-sm" data-testid="select-minute">
                     <SelectValue placeholder="분" />
                   </SelectTrigger>
                   <SelectContent className="z-[200] bg-white dark:bg-white">
@@ -250,36 +259,41 @@ export function ReservationModal({
             </div>
           </div>
 
-          {/* 인원 + 요청사항 (2열) */}
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label className="text-[11px] font-medium text-[#888] mb-1 block">인원</label>
-              <div className="flex items-center justify-between bg-[#F8F9FA] dark:bg-[#2A2C2E] rounded-xl px-2 py-1.5 border border-[#E0E0E0] dark:border-[#444] h-9">
-                <button type="button" onClick={() => setPartySize(Math.max(1, partySize - 1))}
-                  className="w-6 h-6 rounded-full bg-white dark:bg-[#3A3C3E] border border-[#E0E0E0] dark:border-[#555] flex items-center justify-center text-base font-medium shadow-sm"
-                  data-testid="button-decrease-party">−</button>
-                <span className="font-bold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">{partySize}명</span>
-                <button type="button" onClick={() => setPartySize(partySize + 1)}
-                  className="w-6 h-6 rounded-full bg-white dark:bg-[#3A3C3E] border border-[#E0E0E0] dark:border-[#555] flex items-center justify-center text-base font-medium shadow-sm"
-                  data-testid="button-increase-party">+</button>
-              </div>
+          {/* 인원 */}
+          <div>
+            <label className="text-[12px] font-medium text-[#888] mb-1.5 block">인원</label>
+            <div className="flex items-center gap-4 bg-[#F8F9FA] dark:bg-[#2A2C2E] rounded-xl px-4 py-2 border border-[#E0E0E0] dark:border-[#444]">
+              <button type="button" onClick={() => setPartySize(Math.max(1, partySize - 1))}
+                className="w-8 h-8 rounded-full bg-white dark:bg-[#3A3C3E] border border-[#E0E0E0] dark:border-[#555] flex items-center justify-center text-lg font-medium shadow-sm"
+                data-testid="button-decrease-party">−</button>
+              <span className="flex-1 text-center font-bold text-base text-[#1A1A1A] dark:text-[#ECEDEE]">{partySize}명</span>
+              <button type="button" onClick={() => setPartySize(partySize + 1)}
+                className="w-8 h-8 rounded-full bg-white dark:bg-[#3A3C3E] border border-[#E0E0E0] dark:border-[#555] flex items-center justify-center text-lg font-medium shadow-sm"
+                data-testid="button-increase-party">+</button>
             </div>
-            <div>
-              <label className="text-[11px] font-medium text-[#888] mb-1 block">요청사항 <span className="text-[#CCC]">(선택)</span></label>
-              <Textarea value={requestNote} onChange={(e) => setRequestNote(e.target.value)}
-                placeholder="요청사항 입력" rows={1}
-                className="rounded-xl border-[#E0E0E0] dark:border-[#444] bg-[#F8F9FA] dark:bg-[#2A2C2E] text-sm resize-none h-9 min-h-[36px] py-2"
-                data-testid="input-request-note" />
-            </div>
+          </div>
+
+          {/* 요청사항 — 전체 폭 */}
+          <div>
+            <label className="text-[12px] font-medium text-[#888] mb-1.5 block">요청사항 <span className="text-[#BBBBBB] text-[11px]">(선택)</span></label>
+            <Textarea value={requestNote} onChange={(e) => setRequestNote(e.target.value)}
+              placeholder="서비스, 메뉴, 알레르기 등 요청사항을 자유롭게 입력해 주세요"
+              rows={3}
+              className="rounded-xl border-[#E0E0E0] dark:border-[#444] bg-[#F8F9FA] dark:bg-[#2A2C2E] text-sm resize-none"
+              data-testid="input-request-note" />
           </div>
 
           {/* 제출 버튼 */}
           <button type="submit" disabled={createReservation.isPending}
-            className="w-full py-3 rounded-2xl bg-[#1a237e] text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60 border-0"
+            className="w-full py-3.5 rounded-2xl bg-[#1a237e] text-white font-bold text-base flex items-center justify-center gap-2 disabled:opacity-60 border-0"
             data-testid="button-submit-reservation">
-            <CalendarPlus className="w-4 h-4" />
+            <CalendarPlus className="w-5 h-5" />
             {createReservation.isPending ? "요청 중..." : "예약 요청하기"}
           </button>
+
+          <p className="text-center text-[11px] text-[#BBBBBB] pb-1">
+            예약 요청 후 업소에서 확인 연락을 드립니다
+          </p>
         </form>
       </div>
     </>

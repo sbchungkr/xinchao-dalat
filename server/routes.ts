@@ -6327,9 +6327,22 @@ ${relationContext}
         return res.status(401).json({ error: "Authentication required" });
       }
 
+      // 내가 소유한 업소 ID 목록 조회 (businessOwnerId와 별개로 직접 소유한 업소도 포함)
+      const ownedBusinesses = await db.select({ id: businessRegistrations.id })
+        .from(businessRegistrations)
+        .where(eq(businessRegistrations.userId, user.id));
+      const ownedBusinessIds = ownedBusinesses.map(b => b.id);
+
       const businessReservations = await db.select()
         .from(reservations)
-        .where(eq(reservations.businessOwnerId, user.id))
+        .where(
+          ownedBusinessIds.length > 0
+            ? or(
+                eq(reservations.businessOwnerId, user.id),
+                inArray(reservations.businessId, ownedBusinessIds)
+              )
+            : eq(reservations.businessOwnerId, user.id)
+        )
         .orderBy(desc(reservations.createdAt));
 
       res.json(businessReservations);
