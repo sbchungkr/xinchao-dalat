@@ -852,7 +852,7 @@ async function seedSunSpaHanmarketIfMissing() {
     businessOrigin: 'korean',
     status: 'approved',
     isActive: true,
-    shortId: 1251,
+    shortId: 1295,
     address: '126 Bạch Đằng, Hải Châu, Đà Nẵng 550000 베트남',
     latitude: 16.068621691874213,
     longitude: 108.22474664245046,
@@ -862,9 +862,29 @@ async function seedSunSpaHanmarketIfMissing() {
     userId: '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3',
   };
   try {
-    await db.insert(businessRegistrations).values(row).onConflictDoNothing();
+    await db.insert(businessRegistrations).values(row)
+      .onConflictDoUpdate({
+        target: businessRegistrations.id,
+        set: {
+          name: row.name,
+          description: row.description,
+          categoryId: row.categoryId,
+          subcategoryId: row.subcategoryId,
+          businessOrigin: row.businessOrigin,
+          status: row.status,
+          isActive: row.isActive,
+          shortId: row.shortId,
+          address: row.address,
+          latitude: row.latitude,
+          longitude: row.longitude,
+          mapUrl: row.mapUrl,
+          businessHours: row.businessHours,
+          mainImage: row.mainImage,
+          userId: row.userId,
+        },
+      });
     apiCache.invalidate('businesses:');
-    console.log('[seed] 썬스파 한시장점 등록 완료 (또는 이미 존재)');
+    console.log('[seed] 썬스파 한시장점 등록/업데이트 완료 (shortId:1295)');
   } catch (e) {
     console.error('[seed] 썬스파 한시장점 등록 실패:', e);
   }
@@ -881,7 +901,7 @@ async function seedDamoaMarketIfMissing() {
     businessOrigin: 'korean',
     status: 'approved',
     isActive: true,
-    shortId: 1252,
+    shortId: 1296,
     address: '172 Phạm Văn Đồng, An Hải, Đà Nẵng 550000 베트남',
     latitude: 16.070436791619375,
     longitude: 108.23664059834822,
@@ -891,9 +911,29 @@ async function seedDamoaMarketIfMissing() {
     userId: '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3',
   };
   try {
-    await db.insert(businessRegistrations).values(row).onConflictDoNothing();
+    await db.insert(businessRegistrations).values(row)
+      .onConflictDoUpdate({
+        target: businessRegistrations.id,
+        set: {
+          name: row.name,
+          description: row.description,
+          categoryId: row.categoryId,
+          subcategoryId: row.subcategoryId,
+          businessOrigin: row.businessOrigin,
+          status: row.status,
+          isActive: row.isActive,
+          shortId: row.shortId,
+          address: row.address,
+          latitude: row.latitude,
+          longitude: row.longitude,
+          mapUrl: row.mapUrl,
+          businessHours: row.businessHours,
+          mainImage: row.mainImage,
+          userId: row.userId,
+        },
+      });
     apiCache.invalidate('businesses:');
-    console.log('[seed] 다모아마켓 등록 완료 (또는 이미 존재)');
+    console.log('[seed] 다모아마켓 등록/업데이트 완료 (shortId:1296)');
   } catch (e) {
     console.error('[seed] 다모아마켓 등록 실패:', e);
   }

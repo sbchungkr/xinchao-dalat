@@ -265,31 +265,42 @@ function getNextTransition(
 }
 
 // Check if today matches holiday text (e.g., "매주 월요일", "첫째 주 월요일", "1, 15일")
+// If text has no day/date pattern and is not an "always open" note (연중무휴 etc.),
+// treat it as an immediate closure notice (e.g. "임시휴무", "공사중 휴무") → always show.
 function isTodayHoliday(holidayText: string, now: Date): boolean {
   if (!holidayText) return false;
-  
+
+  // "연중무휴", "상시영업", "매일 영업" etc. are "always open" notes — not a closure
+  const alwaysOpenPattern = /연중무휴|상시영업|매일\s*영업|365일/;
+  if (alwaysOpenPattern.test(holidayText)) return false;
+
   const dayOfWeek = getDayOfWeek(now);
   const dayOfMonth = now.getDate();
   const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
-  
+
+  let hasScheduledPattern = false;
+
   // Check for specific day patterns like "매주 월요일", "월요일"
   for (const dayName of dayNames) {
-    if (holidayText.includes(dayName) && dayOfWeek === dayName) {
-      return true;
+    if (holidayText.includes(dayName)) {
+      hasScheduledPattern = true;
+      if (dayOfWeek === dayName) return true;
     }
   }
-  
+
   // Check for specific dates like "1일", "15일", "1, 15일"
   const dateMatches = holidayText.match(/(\d{1,2})일/g);
   if (dateMatches) {
+    hasScheduledPattern = true;
     for (const match of dateMatches) {
       const date = parseInt(match.replace('일', ''), 10);
-      if (date === dayOfMonth) {
-        return true;
-      }
+      if (date === dayOfMonth) return true;
     }
   }
-  
+
+  // No day/date pattern found → treat as immediate/temporary closure (임시휴무 etc.) → always show
+  if (!hasScheduledPattern) return true;
+
   return false;
 }
 
