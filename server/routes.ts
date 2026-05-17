@@ -890,6 +890,75 @@ async function seedSunSpaHanmarketIfMissing() {
   }
 }
 
+async function migrateDanangcutieChannels() {
+  try {
+    await db.execute(sql`
+      UPDATE business_registrations
+      SET
+        kakao_url         = 'https://open.kakao.com/o/ga0e5Soh',
+        kakao_channel_url = 'http://pf.kakao.com/_dxmJxhX/chat',
+        naver_cafe_url    = 'https://cafe.naver.com/danangcutie',
+        website           = 'https://www.youtube.com/@danangcutie'
+      WHERE id = 'youtuber-danangcutie'
+        AND (kakao_channel_url IS NULL OR naver_cafe_url IS NULL)
+    `);
+    apiCache.invalidate('businesses:');
+    console.log('[migrate] 다낭이쁜이 소통채널 업데이트 완료');
+  } catch (e) {
+    console.error('[migrate] 다낭이쁜이 소통채널 업데이트 실패:', e);
+  }
+}
+
+async function seedDanangcutieAffiliates() {
+  const PARTNER_ID = 'youtuber-danangcutie';
+  const affiliates = [
+    { businessId: 'kr-blackpearl',                              discountRate: '10%',             note: '식당 10%할인',                                                        raw: false },
+    { businessId: '82cd8da3-419a-41f1-97d4-9b73c066482f',       discountRate: '생수증정',         note: '1인1병 생수증정',                                                     raw: true  },
+    { businessId: 'kr-thit-tot',                                discountRate: '5%',              note: '식당 5%할인',                                                         raw: false },
+    { businessId: 'kr-danang-tower',                            discountRate: '음료 1잔 증정',    note: '식사메뉴 주문시 생맥주·하우스와인·망고스무디 1인1잔 증정',              raw: true  },
+    { businessId: '1f3a8584-1c1d-46f8-8401-20f26b45146e',       discountRate: '10%',             note: '식당 10%할인',                                                        raw: false },
+    { businessId: 'vn-restaurant-phothin',                      discountRate: '10%',             note: '식당 10%할인',                                                        raw: false },
+    { businessId: 'kr-canadian-lobster',                        discountRate: '13%',             note: '13%할인',                                                             raw: false },
+    { businessId: 'b1a2c3d4-0009-4000-a001-000000000009',       discountRate: '10%',             note: '카페 10%할인',                                                        raw: false },
+    { businessId: 'kor-massage-sun-anthong',                    discountRate: '손/발케어 무료',   note: '90분이상 마사지시 손케어 or 발케어 무료',                              raw: true  },
+    { businessId: 'b82df248-b062-40be-bd53-053ff35234b7',       discountRate: '10%+사우나무료',  note: '10%할인, 사우나무료',                                                  raw: true  },
+    { businessId: 'abe488a5-39dc-4494-ab71-d14ea3665348',       discountRate: '5만동 할인',       note: '40만동이상 5만동 할인, 4인이상 이용시 픽/드랍 무료',                   raw: true  },
+    { businessId: '0978eb8f-fc25-4125-ab3a-d9e6b5242ecc',       discountRate: '5만동 할인',       note: '40만동이상 5만동 할인, 4인이상 편도 교통비지원(최대 10만동)',           raw: true  },
+    { businessId: 'ce5f5498-f7fa-4ed4-b94b-8e6d238f17b2',       discountRate: '사은품증정',       note: '금액대별 사은품증정',                                                  raw: true  },
+    { businessId: '43db9bf9-a94a-47ea-bb17-9ba43d7f5555',       discountRate: '10%',             note: '식당 10%할인',                                                        raw: false },
+    { businessId: 'vn-ms-local-heart',                          discountRate: '구독자 선물증정',  note: '구독자 선물증정',                                                      raw: true  },
+    { businessId: 'kor-massage-sunspa-hanmarket',               discountRate: null,              note: null,                                                                   raw: false },
+    { businessId: 'kor-souvenir-damoa-market',                  discountRate: null,              note: null,                                                                   raw: false },
+  ];
+  try {
+    const existing = await db.execute(sql`
+      SELECT business_id FROM partner_affiliate_businesses WHERE partner_id = ${PARTNER_ID}
+    `);
+    const existingIds = new Set((existing.rows as any[]).map((r: any) => r.business_id));
+    let inserted = 0;
+    let updated = 0;
+    for (const aff of affiliates) {
+      if (existingIds.has(aff.businessId)) {
+        await db.execute(sql`
+          UPDATE partner_affiliate_businesses
+          SET discount_rate = ${aff.discountRate}, note = ${aff.note}, raw = ${aff.raw}
+          WHERE partner_id = ${PARTNER_ID} AND business_id = ${aff.businessId}
+        `);
+        updated++;
+      } else {
+        await db.execute(sql`
+          INSERT INTO partner_affiliate_businesses (partner_id, business_id, discount_rate, note, raw)
+          VALUES (${PARTNER_ID}, ${aff.businessId}, ${aff.discountRate}, ${aff.note}, ${aff.raw})
+        `);
+        inserted++;
+      }
+    }
+    console.log(`[seed] 다낭이쁜이 제휴업소 동기화 완료: ${inserted}개 추가, ${updated}개 업데이트`);
+  } catch (e) {
+    console.error('[seed] 다낭이쁜이 제휴업소 동기화 실패:', e);
+  }
+}
+
 async function seedDamoaMarketIfMissing() {
   type BizInsert = typeof businessRegistrations.$inferInsert;
   const row: BizInsert = {
@@ -958,6 +1027,8 @@ export async function registerRoutes(
   await seedVnShoesBusinesses();
   await seedSunSpaHanmarketIfMissing();
   await seedDamoaMarketIfMissing();
+  await migrateDanangcutieChannels();
+  await seedDanangcutieAffiliates();
   
   // Register object storage routes for file uploads
   registerObjectStorageRoutes(app);
