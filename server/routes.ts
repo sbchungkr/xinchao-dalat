@@ -527,6 +527,28 @@ async function cleanupOldTimestampSeedIds() {
         WHERE category_id = 'restaurant-bbq'
       `);
     } catch (_) {}
+
+    // 8. 다낭이쁜이 제휴 예약 업소 3개: affiliate_business_ids 설정 + partner_affiliate_businesses 등록
+    try {
+      // affiliate_business_ids 배열이 비어있으면 3개 업소로 설정
+      await db.execute(sqlDrizzle`
+        UPDATE business_registrations
+        SET affiliate_business_ids = ARRAY['kor-massage-sun-anthong', 'kor-massage-sunspa-hanmarket', 'kor-souvenir-damoa-market']
+        WHERE id = 'youtuber-danangcutie'
+        AND (affiliate_business_ids IS NULL OR array_length(affiliate_business_ids, 1) IS NULL OR array_length(affiliate_business_ids, 1) = 0)
+      `);
+      // partner_affiliate_businesses 테이블에도 등록 (없으면 삽입)
+      for (const bizId of ['kor-massage-sun-anthong', 'kor-massage-sunspa-hanmarket', 'kor-souvenir-damoa-market']) {
+        const exists = await db.execute(sqlDrizzle`
+          SELECT 1 FROM partner_affiliate_businesses WHERE partner_id = 'youtuber-danangcutie' AND business_id = ${bizId}
+        `);
+        if (!exists.rows || exists.rows.length === 0) {
+          await db.execute(sqlDrizzle`
+            INSERT INTO partner_affiliate_businesses (partner_id, business_id) VALUES ('youtuber-danangcutie', ${bizId})
+          `);
+        }
+      }
+    } catch (_) {}
   } catch (e) {
     console.error('[migrate] 구버전 ID 정리 실패:', e);
   }

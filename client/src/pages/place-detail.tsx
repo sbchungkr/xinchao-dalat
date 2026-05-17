@@ -985,7 +985,11 @@ export default function PlaceDetailPage() {
           businessId={apiBusiness.id}
           businessOwnerId={apiBusiness.userId || ""}
           businessName={apiBusiness.name}
-          affiliateBusinesses={affiliateBusinesses.length > 0 ? affiliateBusinesses : undefined}
+          affiliateBusinesses={(() => {
+            const RESERVABLE_IDS = ["kor-massage-sun-anthong", "kor-massage-sunspa-hanmarket", "kor-souvenir-damoa-market"];
+            const reservable = affiliateBusinesses.filter(b => RESERVABLE_IDS.includes(b.id));
+            return reservable.length > 0 ? reservable : (affiliateBusinesses.length > 0 ? affiliateBusinesses : undefined);
+          })()}
           partnerId={partnerParam}
         />
       )}
