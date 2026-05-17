@@ -3188,7 +3188,7 @@ export default function Places() {
                               return (
                                 <div className="absolute bottom-1.5 right-1.5 flex flex-col gap-0.5 items-end">
                                   {entry.badges.map((b: any) => (
-                                    <div key={b.label} className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold shadow leading-tight whitespace-nowrap">
+                                    <div key={b.label} className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[11px] font-bold shadow leading-tight whitespace-nowrap">
                                       {b.label} -{b.rate}↓
                                     </div>
                                   ))}
@@ -3199,7 +3199,7 @@ export default function Places() {
                             const isRaw = entry2 && typeof entry2 !== 'string' && (entry2 as any).raw;
                             const discount = getAffiliateDiscount(activePartner, place.id);
                             return (
-                              <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold shadow leading-tight">
+                              <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-xs font-bold shadow leading-tight">
                                 {isRaw ? discount : `-${discount}↓`}
                               </div>
                             );
@@ -3405,7 +3405,7 @@ export default function Places() {
                           return (
                             <div className="absolute bottom-1.5 right-1.5 flex flex-col gap-0.5 items-end" data-testid={`partner-badge-${place.id}`}>
                               {(entry as any).badges.map((b: any) => (
-                                <div key={b.label} className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold shadow leading-tight whitespace-nowrap">
+                                <div key={b.label} className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[11px] font-bold shadow leading-tight whitespace-nowrap">
                                   {b.label} -{b.rate}↓
                                 </div>
                               ))}
@@ -3416,7 +3416,7 @@ export default function Places() {
                         const discount = getAffiliateDiscount(activePartner, place.id);
                         return (
                           <div
-                            className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold shadow leading-tight"
+                            className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-xs font-bold shadow leading-tight"
                             data-testid={`partner-badge-${place.id}`}
                           >
                             {isRaw2 ? discount : `-${discount}↓`}
