@@ -277,7 +277,7 @@ export function ReservationModal({
           <div>
             <label className="text-[12px] font-medium text-[#888] mb-1.5 block">요청사항 <span className="text-[#BBBBBB] text-[11px]">(선택)</span></label>
             <Textarea value={requestNote} onChange={(e) => setRequestNote(e.target.value)}
-              placeholder="서비스, 메뉴, 알레르기 등 요청사항을 자유롭게 입력해 주세요"
+              placeholder="서비스, 메뉴, 픽업요청등 요청사항을 자유롭게 입력해주세요."
               rows={3}
               className="rounded-xl border-[#E0E0E0] dark:border-[#444] bg-[#F8F9FA] dark:bg-[#2A2C2E] text-sm resize-none"
               data-testid="input-request-note" />
