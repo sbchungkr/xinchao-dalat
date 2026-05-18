@@ -21,11 +21,16 @@ interface UsePwaInstallReturn {
 }
 
 const DISMISS_KEY = "pwa_install_dismiss_expiry";
+const INSTALLED_KEY = "pwa_installed";
 
 function isDismissedRecently(): boolean {
   const expiry = localStorage.getItem(DISMISS_KEY);
   if (!expiry) return false;
   return Date.now() < Number(expiry);
+}
+
+function wasInstalled(): boolean {
+  return localStorage.getItem(INSTALLED_KEY) === "1";
 }
 
 function detectPlatform(): InstallPlatform {
@@ -53,8 +58,13 @@ function detectBrowser(): BrowserType {
 function isRunningStandalone(): boolean {
   return (
     window.matchMedia("(display-mode: standalone)").matches ||
-    (window.navigator as any).standalone === true
+    (window.navigator as any).standalone === true ||
+    wasInstalled()
   );
+}
+
+function markInstalled() {
+  localStorage.setItem(INSTALLED_KEY, "1");
 }
 
 export function usePwaInstall(): UsePwaInstallReturn {
@@ -77,9 +87,16 @@ export function usePwaInstall(): UsePwaInstallReturn {
     };
     window.addEventListener("beforeinstallprompt", handler);
 
+    const onInstalled = () => {
+      markInstalled();
+      setIsInstalled(true);
+      setDeferredPrompt(null);
+    };
+    window.addEventListener("appinstalled", onInstalled);
+
     const mq = window.matchMedia("(display-mode: standalone)");
     const onMqChange = (e: MediaQueryListEvent) => {
-      if (e.matches) setIsInstalled(true);
+      if (e.matches) { markInstalled(); setIsInstalled(true); }
     };
     mq.addEventListener("change", onMqChange);
 
@@ -87,6 +104,7 @@ export function usePwaInstall(): UsePwaInstallReturn {
 
     return () => {
       window.removeEventListener("beforeinstallprompt", handler);
+      window.removeEventListener("appinstalled", onInstalled);
       mq.removeEventListener("change", onMqChange);
       clearTimeout(timer);
     };
@@ -97,6 +115,7 @@ export function usePwaInstall(): UsePwaInstallReturn {
     await deferredPrompt.prompt();
     const result = await deferredPrompt.userChoice;
     if (result.outcome === "accepted") {
+      markInstalled();
       setIsInstalled(true);
       setDeferredPrompt(null);
     }

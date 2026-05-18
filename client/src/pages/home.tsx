@@ -313,7 +313,7 @@ export default function Home() {
             <div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-[#2A2C2E]">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: primaryColor }}>
-                  <BookOpen className="w-4 h-4" strokeWidth={2} style={{ color: "#fff" }} />
+                  <BookOpen className="w-5 h-5" strokeWidth={2} style={{ color: "#fff" }} />
                 </div>
                 <div>
                   <p className="font-bold text-base leading-tight text-[#1A1A1A] dark:text-[#ECEDEE]">{GUIDE_BANNER_MESSAGE.title}</p>
