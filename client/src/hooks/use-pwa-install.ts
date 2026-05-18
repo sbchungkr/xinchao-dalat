@@ -6,11 +6,14 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export type InstallPlatform = "android" | "ios" | "pc" | null;
+export type BrowserType = "chrome" | "samsung" | "firefox" | "edge" | "safari" | "opera" | "other";
 
 interface UsePwaInstallReturn {
   canInstall: boolean;
   platform: InstallPlatform;
+  browserType: BrowserType;
   isInstalled: boolean;
+  hasNativePrompt: boolean;
   triggerInstall: () => Promise<void>;
   dismiss: () => void;
   isDismissed: boolean;
@@ -37,6 +40,17 @@ function detectPlatform(): InstallPlatform {
   return "pc";
 }
 
+function detectBrowser(): BrowserType {
+  const ua = navigator.userAgent;
+  if (/SamsungBrowser/i.test(ua)) return "samsung";
+  if (/Firefox/i.test(ua)) return "firefox";
+  if (/OPR|Opera/i.test(ua)) return "opera";
+  if (/Edg\//i.test(ua)) return "edge";
+  if (/Chrome/i.test(ua)) return "chrome";
+  if (/Safari/i.test(ua)) return "safari";
+  return "other";
+}
+
 function isRunningStandalone(): boolean {
   return (
     window.matchMedia("(display-mode: standalone)").matches ||
@@ -49,7 +63,10 @@ export function usePwaInstall(): UsePwaInstallReturn {
     useState<BeforeInstallPromptEvent | null>(null);
   const [isDismissed, setIsDismissed] = useState(isDismissedRecently);
   const [isInstalled, setIsInstalled] = useState(isRunningStandalone);
+  const [promptChecked, setPromptChecked] = useState(false);
+
   const platform = detectPlatform();
+  const browserType = detectBrowser();
 
   useEffect(() => {
     if (isInstalled) return;
@@ -57,8 +74,8 @@ export function usePwaInstall(): UsePwaInstallReturn {
     const handler = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
+      setPromptChecked(true);
     };
-
     window.addEventListener("beforeinstallprompt", handler);
 
     const mq = window.matchMedia("(display-mode: standalone)");
@@ -67,9 +84,12 @@ export function usePwaInstall(): UsePwaInstallReturn {
     };
     mq.addEventListener("change", onMqChange);
 
+    const timer = setTimeout(() => setPromptChecked(true), 3000);
+
     return () => {
       window.removeEventListener("beforeinstallprompt", handler);
       mq.removeEventListener("change", onMqChange);
+      clearTimeout(timer);
     };
   }, [isInstalled]);
 
@@ -88,7 +108,17 @@ export function usePwaInstall(): UsePwaInstallReturn {
     setIsDismissed(true);
   };
 
-  const canInstall = !isInstalled && !isDismissed && (deferredPrompt !== null || platform === "ios");
+  const hasNativePrompt = deferredPrompt !== null;
 
-  return { canInstall, platform, isInstalled, triggerInstall, dismiss, isDismissed };
+  const canInstall =
+    !isInstalled &&
+    !isDismissed &&
+    promptChecked &&
+    (
+      hasNativePrompt ||
+      platform === "ios" ||
+      (platform === "android" && !hasNativePrompt)
+    );
+
+  return { canInstall, platform, browserType, isInstalled, hasNativePrompt, triggerInstall, dismiss, isDismissed };
 }
