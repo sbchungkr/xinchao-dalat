@@ -312,12 +312,12 @@ export default function Home() {
             {/* 헤더 */}
             <div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-[#2A2C2E]">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${primaryColor}20` }}>
-                  <BookOpen className="w-4 h-4" strokeWidth={2} style={{ color: primaryColor }} />
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: primaryColor }}>
+                  <BookOpen className="w-4 h-4" strokeWidth={2} style={{ color: "#fff" }} />
                 </div>
                 <div>
-                  <p className="font-bold text-sm leading-tight text-[#1A1A1A] dark:text-[#ECEDEE]">{GUIDE_BANNER_MESSAGE.title}</p>
-                  <p className="text-[11px] text-[#888] dark:text-[#AAAAAA]">{GUIDE_BANNER_MESSAGE.subtitle}</p>
+                  <p className="font-bold text-base leading-tight text-[#1A1A1A] dark:text-[#ECEDEE]">{GUIDE_BANNER_MESSAGE.title}</p>
+                  <p className="text-[13px] text-[#888] dark:text-[#AAAAAA]">{GUIDE_BANNER_MESSAGE.subtitle}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">

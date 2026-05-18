@@ -4,7 +4,7 @@ import { usePwaInstall } from "@/hooks/use-pwa-install";
 import type { BrowserType } from "@/hooks/use-pwa-install";
 
 export function PwaInstallBanner() {
-  const { canInstall, platform, browserType, hasNativePrompt, triggerInstall, dismiss } = usePwaInstall();
+  const { canInstall, platform, browserType, hasNativePrompt, triggerInstall, dismiss, dismissForWeek } = usePwaInstall();
   const [showGuide, setShowGuide] = useState(false);
 
   if (!canInstall) return null;
@@ -20,7 +20,7 @@ export function PwaInstallBanner() {
   if (platform === "ios") {
     return (
       <>
-        <MobileBanner onInstall={() => setShowGuide(true)} onDismiss={dismiss} />
+        <MobileBanner onInstall={() => setShowGuide(true)} onDismiss={dismiss} onDismissWeek={dismissForWeek} />
         {showGuide && <IosGuide onClose={() => { setShowGuide(false); dismiss(); }} />}
       </>
     );
@@ -29,60 +29,83 @@ export function PwaInstallBanner() {
   if (platform === "android" && !hasNativePrompt) {
     return (
       <>
-        <MobileBanner onInstall={() => setShowGuide(true)} onDismiss={dismiss} />
+        <MobileBanner onInstall={() => setShowGuide(true)} onDismiss={dismiss} onDismissWeek={dismissForWeek} />
         {showGuide && <AndroidManualGuide browser={browserType} onClose={() => { setShowGuide(false); dismiss(); }} />}
       </>
     );
   }
 
   if (platform === "android" && hasNativePrompt) {
-    return <MobileBanner onInstall={triggerInstall} onDismiss={dismiss} />;
+    return <MobileBanner onInstall={triggerInstall} onDismiss={dismiss} onDismissWeek={dismissForWeek} />;
   }
 
+  /* PC */
   return (
     <div className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-bottom-4 duration-300 w-80">
       <div className="bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-gray-700 rounded-xl shadow-2xl overflow-hidden">
-        <div className="flex items-start gap-3 p-4">
-          <img src="/icon-72x72.png" alt="씬짜오 다낭" className="w-12 h-12 rounded-lg flex-shrink-0 shadow-sm" />
-          <div className="flex-1 min-w-0">
-            <p className="font-semibold text-[15px] text-gray-900 dark:text-white leading-tight">씬짜오 다낭 앱 설치</p>
-            <p className="text-[13px] text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-              홈화면에 추가해서 간편하게 이용하세요.
-            </p>
+        <div className="p-4">
+          <div className="flex items-start gap-3">
+            <img src="/icon-72x72.png" alt="씬짜오 다낭" className="w-12 h-12 rounded-lg flex-shrink-0 shadow-sm" />
+            <div className="flex-1 min-w-0">
+              <p className="font-semibold text-[15px] text-gray-900 dark:text-white leading-tight">씬짜오 다낭 앱 설치</p>
+              <p className="text-[13px] text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
+                홈화면에 추가해서 간편하게 이용하세요.
+              </p>
+            </div>
+            <button onClick={() => dismiss()} className="p-0.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 flex-shrink-0 -mt-0.5">
+              <X size={16} />
+            </button>
+          </div>
+          <div className="flex gap-2 mt-3">
+            <button onClick={dismissForWeek}
+              className="flex-1 text-[13px] font-medium text-gray-500 dark:text-gray-400 py-2 rounded-lg border border-gray-200 dark:border-gray-600 bg-transparent">
+              1주일간 보지않기
+            </button>
             <button onClick={handleInstallClick}
-              className="mt-2.5 bg-[#FF6B35] text-white text-[14px] font-semibold px-5 py-2 rounded-lg flex items-center gap-1.5 border-0">
+              className="flex-1 bg-[#FF6B35] text-white text-[14px] font-semibold py-2 rounded-lg flex items-center justify-center gap-1.5 border-0">
               <Download size={14} />
               설치하기
             </button>
           </div>
-          <button onClick={dismiss} className="p-0.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 flex-shrink-0 -mt-0.5">
-            <X size={16} />
-          </button>
         </div>
       </div>
     </div>
   );
 }
 
-function MobileBanner({ onInstall, onDismiss }: { onInstall: () => void; onDismiss: () => void }) {
+function MobileBanner({ onInstall, onDismiss, onDismissWeek }: {
+  onInstall: () => void;
+  onDismiss: () => void;
+  onDismissWeek: () => void;
+}) {
   return (
     <div className="fixed left-3 right-3 z-50 animate-in slide-in-from-bottom-4 duration-300"
       style={{ bottom: "calc(4rem + 8px)" }}>
       <div className="bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-gray-700 rounded-xl shadow-2xl overflow-hidden max-w-lg mx-auto">
-        <div className="flex items-center gap-3 px-4 py-3">
-          <img src="/icon-72x72.png" alt="씬짜오 다낭" className="w-12 h-12 rounded-lg flex-shrink-0 shadow-sm" />
-          <div className="flex-1 min-w-0">
-            <p className="font-semibold text-[15px] text-gray-900 dark:text-white leading-tight">씬짜오 다낭 앱 설치</p>
-            <p className="text-[13px] text-gray-500 dark:text-gray-400 mt-0.5">홈화면에 추가해서 간편하게 이용하세요.</p>
+        <div className="px-4 pt-3 pb-3">
+          {/* 상단: 아이콘 + 텍스트 + X */}
+          <div className="flex items-center gap-3">
+            <img src="/icon-72x72.png" alt="씬짜오 다낭" className="w-12 h-12 rounded-lg flex-shrink-0 shadow-sm" />
+            <div className="flex-1 min-w-0">
+              <p className="font-semibold text-[15px] text-gray-900 dark:text-white leading-tight">씬짜오 다낭 앱 설치</p>
+              <p className="text-[13px] text-gray-500 dark:text-gray-400 mt-0.5">홈화면에 추가해서 간편하게 이용하세요.</p>
+            </div>
+            <button onClick={onDismiss} className="p-1 text-gray-400 flex-shrink-0 self-start">
+              <X size={16} />
+            </button>
           </div>
-          <button onClick={onInstall}
-            className="bg-[#FF6B35] text-white text-[15px] font-semibold px-5 py-2 rounded-lg flex-shrink-0 flex items-center gap-1.5 border-0">
-            <Download size={15} />
-            설치
-          </button>
-          <button onClick={onDismiss} className="p-1 text-gray-400 flex-shrink-0">
-            <X size={16} />
-          </button>
+          {/* 하단: 두 버튼 */}
+          <div className="flex gap-2 mt-3">
+            <button onClick={onDismissWeek}
+              className="flex-1 text-[13px] font-medium text-gray-500 dark:text-gray-400 py-2 rounded-lg border border-gray-200 dark:border-gray-600 bg-transparent">
+              1주일간 보지않기
+            </button>
+            <button onClick={onInstall}
+              className="flex-1 bg-[#FF6B35] text-white text-[14px] font-semibold py-2 rounded-lg flex items-center justify-center gap-1.5 border-0">
+              <Download size={14} />
+              설치
+            </button>
+          </div>
         </div>
       </div>
     </div>

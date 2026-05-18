@@ -15,18 +15,17 @@ interface UsePwaInstallReturn {
   isInstalled: boolean;
   hasNativePrompt: boolean;
   triggerInstall: () => Promise<void>;
-  dismiss: () => void;
+  dismiss: (days?: number) => void;
+  dismissForWeek: () => void;
   isDismissed: boolean;
 }
 
-const DISMISS_KEY = "pwa_install_dismissed_at";
-const DISMISS_DAYS = 30;
+const DISMISS_KEY = "pwa_install_dismiss_expiry";
 
 function isDismissedRecently(): boolean {
-  const ts = localStorage.getItem(DISMISS_KEY);
-  if (!ts) return false;
-  const days = (Date.now() - Number(ts)) / (1000 * 60 * 60 * 24);
-  return days < DISMISS_DAYS;
+  const expiry = localStorage.getItem(DISMISS_KEY);
+  if (!expiry) return false;
+  return Date.now() < Number(expiry);
 }
 
 function detectPlatform(): InstallPlatform {
@@ -103,10 +102,13 @@ export function usePwaInstall(): UsePwaInstallReturn {
     }
   };
 
-  const dismiss = () => {
-    localStorage.setItem(DISMISS_KEY, String(Date.now()));
+  const dismiss = (days = 30) => {
+    const expiry = Date.now() + days * 24 * 60 * 60 * 1000;
+    localStorage.setItem(DISMISS_KEY, String(expiry));
     setIsDismissed(true);
   };
+
+  const dismissForWeek = () => dismiss(7);
 
   const hasNativePrompt = deferredPrompt !== null;
 
@@ -120,5 +122,5 @@ export function usePwaInstall(): UsePwaInstallReturn {
       (platform === "android" && !hasNativePrompt)
     );
 
-  return { canInstall, platform, browserType, isInstalled, hasNativePrompt, triggerInstall, dismiss, isDismissed };
+  return { canInstall, platform, browserType, isInstalled, hasNativePrompt, triggerInstall, dismiss, dismissForWeek, isDismissed };
 }
