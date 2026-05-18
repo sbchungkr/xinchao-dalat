@@ -41,17 +41,17 @@ export function PwaInstallBanner() {
 
   return (
     <div className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-bottom-4 duration-300 w-80">
-      <div className="bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-gray-700 rounded-2xl shadow-2xl overflow-hidden">
+      <div className="bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-gray-700 rounded-xl shadow-2xl overflow-hidden">
         <div className="flex items-start gap-3 p-4">
-          <img src="/icon-72x72.png" alt="씬짜오 다낭" className="w-12 h-12 rounded-xl flex-shrink-0 shadow-sm" />
+          <img src="/icon-72x72.png" alt="씬짜오 다낭" className="w-12 h-12 rounded-lg flex-shrink-0 shadow-sm" />
           <div className="flex-1 min-w-0">
-            <p className="font-semibold text-[13px] text-gray-900 dark:text-white leading-tight">씬짜오 다낭 앱 설치</p>
-            <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-              PC에 설치하면 앱처럼 빠르게<br />실행할 수 있습니다
+            <p className="font-semibold text-[15px] text-gray-900 dark:text-white leading-tight">씬짜오 다낭 앱 설치</p>
+            <p className="text-[13px] text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
+              홈화면에 추가해서 간편하게 이용하세요.
             </p>
             <button onClick={handleInstallClick}
-              className="mt-2.5 bg-[#FF6B35] text-white text-[12px] font-semibold px-4 py-1.5 rounded-full flex items-center gap-1.5 border-0">
-              <Download size={12} />
+              className="mt-2.5 bg-[#FF6B35] text-white text-[14px] font-semibold px-5 py-2 rounded-lg flex items-center gap-1.5 border-0">
+              <Download size={14} />
               설치하기
             </button>
           </div>
@@ -68,16 +68,16 @@ function MobileBanner({ onInstall, onDismiss }: { onInstall: () => void; onDismi
   return (
     <div className="fixed left-3 right-3 z-50 animate-in slide-in-from-bottom-4 duration-300"
       style={{ bottom: "calc(4rem + 8px)" }}>
-      <div className="bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-gray-700 rounded-2xl shadow-2xl overflow-hidden max-w-lg mx-auto">
+      <div className="bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-gray-700 rounded-xl shadow-2xl overflow-hidden max-w-lg mx-auto">
         <div className="flex items-center gap-3 px-4 py-3">
-          <img src="/icon-72x72.png" alt="씬짜오 다낭" className="w-12 h-12 rounded-xl flex-shrink-0 shadow-sm" />
+          <img src="/icon-72x72.png" alt="씬짜오 다낭" className="w-12 h-12 rounded-lg flex-shrink-0 shadow-sm" />
           <div className="flex-1 min-w-0">
-            <p className="font-semibold text-[13px] text-gray-900 dark:text-white leading-tight">씬짜오 다낭 앱 설치</p>
-            <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">홈 화면에 추가하면 더 빠르게!</p>
+            <p className="font-semibold text-[15px] text-gray-900 dark:text-white leading-tight">씬짜오 다낭 앱 설치</p>
+            <p className="text-[13px] text-gray-500 dark:text-gray-400 mt-0.5">홈화면에 추가해서 간편하게 이용하세요.</p>
           </div>
           <button onClick={onInstall}
-            className="bg-[#FF6B35] text-white text-[13px] font-semibold px-4 py-1.5 rounded-full flex-shrink-0 flex items-center gap-1 border-0">
-            <Download size={13} />
+            className="bg-[#FF6B35] text-white text-[15px] font-semibold px-5 py-2 rounded-lg flex-shrink-0 flex items-center gap-1.5 border-0">
+            <Download size={15} />
             설치
           </button>
           <button onClick={onDismiss} className="p-1 text-gray-400 flex-shrink-0">

@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 const mascotImg = "/mascot-nobg.png";
 
 const SESSION_KEY = "splash_shown";
-const VISIBLE_MS = 1800;
-const FADE_MS = 500;
+const VISIBLE_MS = 1000;
+const FADE_MS = 250;
 
 export function SplashScreen() {
   const [phase, setPhase] = useState<"visible" | "fading" | "done">("visible");
