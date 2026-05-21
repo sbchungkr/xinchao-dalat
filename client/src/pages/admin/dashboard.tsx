@@ -215,13 +215,23 @@ export default function AdminDashboard() {
       return "-";
     }
   };
-  const maskSession = (sid: string | null) => {
-    if (!sid) return "-";
-    return sid.length > 10 ? `${sid.slice(0, 8)}…` : sid;
-  };
   const visitorLabel = (v: TodayVisitor) => {
     if (v.userId) return v.displayName || v.email || v.userId.slice(0, 8);
     return "게스트";
+  };
+  const deviceIcon = (ua: string | null) => {
+    if (!ua) return "🖥️";
+    const u = ua.toLowerCase();
+    if (u.includes("bot") || u.includes("crawler") || u.includes("spider") || u.includes("agent")) return "🤖";
+    if (u.includes("mobile") || u.includes("android") || u.includes("iphone")) return "📱";
+    if (u.includes("tablet") || u.includes("ipad")) return "📲";
+    return "🖥️";
+  };
+  const countryFlag = (code: string | null) => {
+    if (!code || code.length !== 2) return code || "-";
+    const base = 0x1F1E6;
+    const flag = String.fromCodePoint(base + code.charCodeAt(0) - 65, base + code.charCodeAt(1) - 65);
+    return `${flag} ${code}`;
   };
   
   const today = new Date();
@@ -582,7 +592,7 @@ export default function AdminDashboard() {
         </div>
 
         <Dialog open={visitorsOpen} onOpenChange={setVisitorsOpen}>
-          <DialogContent className="max-w-3xl max-h-[85vh] overflow-hidden flex flex-col">
+          <DialogContent className="max-w-2xl max-h-[85vh] overflow-hidden flex flex-col">
             <DialogHeader>
               <DialogTitle>오늘 방문자 목록</DialogTitle>
             </DialogHeader>
@@ -595,38 +605,52 @@ export default function AdminDashboard() {
                 <div className="py-12 text-center text-sm text-[#64748B]" data-testid="text-no-visitors">오늘 방문자가 없습니다</div>
               ) : (
                 <div className="space-y-2">
-                  <div className="text-xs text-[#64748B] mb-2">총 {visitorsData.visitors.length}명 (마지막 방문 시각 내림차순)</div>
+                  <div className="text-xs text-[#64748B] mb-3">
+                    총 <span className="font-semibold text-[#0F172A] dark:text-white">{visitorsData.visitors.length}</span>명
+                    {" · "}
+                    <span className="text-[#10B981]">회원 {visitorsData.visitors.filter(v => v.userId).length}</span>
+                    {" · "}
+                    <span>게스트 {visitorsData.visitors.filter(v => !v.userId).length}</span>
+                  </div>
                   <table className="w-full text-sm">
-                    <thead className="text-xs text-[#64748B] dark:text-[#94A3B8] border-b border-[#E2E8F0] dark:border-[#334155]">
+                    <thead className="text-xs text-[#64748B] dark:text-[#94A3B8] border-b border-[#E2E8F0] dark:border-[#334155] sticky top-0 bg-white dark:bg-[#0F172A]">
                       <tr className="text-left">
-                        <th className="py-2 pr-2 font-medium">방문자</th>
-                        <th className="py-2 pr-2 font-medium">세션</th>
-                        <th className="py-2 pr-2 font-medium">국가</th>
-                        <th className="py-2 pr-2 font-medium">IP</th>
-                        <th className="py-2 pr-2 font-medium text-right">PV</th>
-                        <th className="py-2 pr-2 font-medium">첫 방문</th>
-                        <th className="py-2 font-medium">마지막</th>
+                        <th className="py-2 pr-3 font-medium">방문자</th>
+                        <th className="py-2 pr-3 font-medium">기기</th>
+                        <th className="py-2 pr-3 font-medium">국가</th>
+                        <th className="py-2 pr-3 font-medium">IP</th>
+                        <th className="py-2 pr-3 font-medium text-right">PV</th>
+                        <th className="py-2 font-medium">방문 시각</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {visitorsData.visitors.map((v, idx) => (
-                        <tr
-                          key={`${v.sessionId || v.ipAddress || 'u'}-${idx}`}
-                          className="border-b border-[#F1F5F9] dark:border-[#1E293B] hover:bg-[#F8FAFC] dark:hover:bg-[#0F172A]"
-                          data-testid={`row-visitor-${idx}`}
-                        >
-                          <td className="py-2 pr-2 text-[#0F172A] dark:text-white">
-                            <div className="font-medium" data-testid={`text-visitor-label-${idx}`}>{visitorLabel(v)}</div>
-                            {v.email && <div className="text-xs text-[#64748B]">{v.email}</div>}
-                          </td>
-                          <td className="py-2 pr-2 font-mono text-xs text-[#64748B]" title={v.sessionId || ''} data-testid={`text-session-${idx}`}>{maskSession(v.sessionId)}</td>
-                          <td className="py-2 pr-2 text-[#0F172A] dark:text-white">{v.country || '-'}</td>
-                          <td className="py-2 pr-2 font-mono text-xs text-[#64748B]">{v.ipAddress || '-'}</td>
-                          <td className="py-2 pr-2 text-right text-[#0F172A] dark:text-white">{v.pageViews}</td>
-                          <td className="py-2 pr-2 text-xs text-[#64748B]">{formatTime(v.firstSeen)}</td>
-                          <td className="py-2 text-xs text-[#0F172A] dark:text-white">{formatTime(v.lastSeen)}</td>
-                        </tr>
-                      ))}
+                      {visitorsData.visitors.map((v, idx) => {
+                        const isBot = deviceIcon(v.userAgent) === "🤖";
+                        return (
+                          <tr
+                            key={`${v.sessionId || v.ipAddress || 'u'}-${idx}`}
+                            className={`border-b border-[#F1F5F9] dark:border-[#1E293B] hover:bg-[#F8FAFC] dark:hover:bg-[#0F172A] transition-colors ${isBot ? "opacity-50" : ""}`}
+                            data-testid={`row-visitor-${idx}`}
+                          >
+                            <td className="py-2 pr-3">
+                              <div className={`font-medium ${v.userId ? "text-[#0F172A] dark:text-white" : "text-[#64748B]"}`} data-testid={`text-visitor-label-${idx}`}>
+                                {visitorLabel(v)}
+                              </div>
+                              {v.email && <div className="text-xs text-[#94A3B8] truncate max-w-[140px]">{v.email}</div>}
+                            </td>
+                            <td className="py-2 pr-3 text-base" title={v.userAgent || ''}>{deviceIcon(v.userAgent)}</td>
+                            <td className="py-2 pr-3 text-sm">{countryFlag(v.country)}</td>
+                            <td className="py-2 pr-3 font-mono text-xs text-[#64748B]">{v.ipAddress || '-'}</td>
+                            <td className="py-2 pr-3 text-right font-medium text-[#0F172A] dark:text-white">{v.pageViews}</td>
+                            <td className="py-2 text-xs text-[#64748B]">
+                              <div>{formatTime(v.lastSeen)}</div>
+                              {v.firstSeen !== v.lastSeen && (
+                                <div className="text-[#94A3B8]">첫 {formatTime(v.firstSeen)}</div>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
