@@ -970,14 +970,15 @@ async function migrateDanangcutieChannels() {
       SET
         kakao_url         = 'https://open.kakao.com/o/ga0e5Soh',
         kakao_channel_url = 'http://pf.kakao.com/_dxmJxhX/chat',
-        kakao_group_url   = 'kakaoplus://talk/user/add?kakao_id=SUNSPA',
+        kakao_group_url   = 'https://pf.kakao.com/@SUNSPA/chat',
         naver_cafe_url    = 'https://cafe.naver.com/danangcutie',
         website           = 'https://www.youtube.com/@danangcutie',
         zalo_url          = 'mailto:eric7@gmail.com'
       WHERE id = 'youtuber-danangcutie'
         AND (kakao_channel_url IS NULL OR naver_cafe_url IS NULL
              OR kakao_group_url IS NULL OR zalo_url IS NULL
-             OR kakao_url IS NULL)
+             OR kakao_url IS NULL
+             OR kakao_group_url LIKE 'kakaoplus://%')
     `);
     apiCache.invalidate('businesses:');
     console.log('[migrate] 다낭이쁜이 소통채널 업데이트 완료');
@@ -1085,7 +1086,7 @@ async function seedDamoaMarketIfMissing() {
     businessHours: { weekday: '매일 AM 10:00~PM 11:00', holiday: '연중무휴' } as any,
     mainImage: '/souvenir-images/damoa-market.jpg',
     userId: '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3',
-    kakaoGroupUrl: 'kakaoplus://talk/user/add?kakao_id=damoamarket1',
+    kakaoGroupUrl: 'https://pf.kakao.com/@damoamarket1/chat',
   };
   try {
     await db.insert(businessRegistrations).values(row)
