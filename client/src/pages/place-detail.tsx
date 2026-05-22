@@ -216,6 +216,36 @@ export default function PlaceDetailPage() {
     if (businessHours.breakTime) parts.push(`브레이크: ${businessHours.breakTime}`);
     if (businessHours.holiday) parts.push(`휴무: ${businessHours.holiday}`);
     if (parts.length === 0 && businessHours.text) parts.push(businessHours.text);
+    // {mon:{open,close,isOpen}, tue:...} 형식 처리
+    if (parts.length === 0) {
+      const DAY_KEYS = ["mon","tue","wed","thu","fri","sat","sun"];
+      const openDays = DAY_KEYS.filter(d => businessHours[d]?.isOpen);
+      if (openDays.length > 0) {
+        const firstDay = businessHours[openDays[0]];
+        const allSame = openDays.every(d =>
+          businessHours[d]?.open === firstDay.open && businessHours[d]?.close === firstDay.close
+        );
+        if (allSame && openDays.length === 7) {
+          parts.push(`매일 ${firstDay.open}~${firstDay.close}`);
+        } else {
+          const DAY_LABEL: Record<string, string> = { mon:"월",tue:"화",wed:"수",thu:"목",fri:"금",sat:"토",sun:"일" };
+          const weekdays = ["mon","tue","wed","thu","fri"];
+          const weekends = ["sat","sun"];
+          const wdOpen = weekdays.every(d => businessHours[d]?.isOpen && businessHours[d]?.open === businessHours["mon"]?.open && businessHours[d]?.close === businessHours["mon"]?.close);
+          const weOpen = weekends.every(d => businessHours[d]?.isOpen && businessHours[d]?.open === businessHours["sat"]?.open && businessHours[d]?.close === businessHours["sat"]?.close);
+          if (wdOpen && businessHours["mon"]?.isOpen) {
+            parts.push(`평일 ${businessHours["mon"].open}~${businessHours["mon"].close}`);
+          }
+          if (weOpen && businessHours["sat"]?.isOpen) {
+            const wdStr = businessHours["mon"]?.open === businessHours["sat"]?.open && businessHours["mon"]?.close === businessHours["sat"]?.close ? null : `주말 ${businessHours["sat"].open}~${businessHours["sat"].close}`;
+            if (wdStr) parts.push(wdStr);
+          }
+          if (parts.length === 0) {
+            openDays.forEach(d => parts.push(`${DAY_LABEL[d]} ${businessHours[d].open}~${businessHours[d].close}`));
+          }
+        }
+      }
+    }
     return parts.join(" | ");
   })();
 
