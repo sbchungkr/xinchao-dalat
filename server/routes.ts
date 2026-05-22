@@ -976,7 +976,8 @@ async function migrateDanangcutieChannels() {
         zalo_url          = 'mailto:eric7@gmail.com'
       WHERE id = 'youtuber-danangcutie'
         AND (kakao_channel_url IS NULL OR naver_cafe_url IS NULL
-             OR kakao_group_url IS NULL OR zalo_url IS NULL)
+             OR kakao_group_url IS NULL OR zalo_url IS NULL
+             OR kakao_url IS NULL)
     `);
     apiCache.invalidate('businesses:');
     console.log('[migrate] 다낭이쁜이 소통채널 업데이트 완료');
@@ -1084,6 +1085,7 @@ async function seedDamoaMarketIfMissing() {
     businessHours: { weekday: '매일 AM 10:00~PM 11:00', holiday: '연중무휴' } as any,
     mainImage: '/souvenir-images/damoa-market.jpg',
     userId: '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3',
+    kakaoGroupUrl: 'kakaoplus://talk/user/add?kakao_id=damoamarket1',
   };
   try {
     await db.insert(businessRegistrations).values(row)
@@ -1105,6 +1107,7 @@ async function seedDamoaMarketIfMissing() {
           businessHours: row.businessHours,
           mainImage: row.mainImage,
           userId: row.userId,
+          kakaoGroupUrl: row.kakaoGroupUrl,
         },
       });
     apiCache.invalidate('businesses:');
@@ -6321,6 +6324,7 @@ ${relationContext}
         address: b.address,
         phone: b.phone,
         userId: b.userId,
+        kakaoGroupUrl: b.kakaoGroupUrl,
       })));
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch affiliates" });

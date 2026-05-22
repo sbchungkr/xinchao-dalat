@@ -18,6 +18,7 @@ export interface AffiliateBusiness {
   name: string;
   categoryId?: string;
   userId?: string;
+  kakaoGroupUrl?: string;
 }
 
 interface ReservationModalProps {

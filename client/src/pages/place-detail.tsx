@@ -632,6 +632,21 @@ export default function PlaceDetailPage() {
                         </a>
                       </div>
                     )}
+                    {/* 다모아 마켓 픽업예약 */}
+                    {(() => {
+                      const damoaKakao = affiliateBusinesses.find(b => b.id === 'kor-souvenir-damoa-market')?.kakaoGroupUrl;
+                      if (!damoaKakao) return null;
+                      return (
+                        <div className="flex items-center gap-3 py-2">
+                          <div className="w-5 h-5 shrink-0 rounded-full bg-[#FEE500] flex items-center justify-center">
+                            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                          </div>
+                          <a href={damoaKakao} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
+                            다모아 마켓 픽업예약
+                          </a>
+                        </div>
+                      );
+                    })()}
                     {/* 이메일/문의 (zaloUrl에 mailto: 저장된 경우) */}
                     {zaloUrl && zaloUrl.startsWith('mailto:') && (
                       <div className="flex items-center gap-3 py-2">
