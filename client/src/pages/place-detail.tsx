@@ -596,7 +596,7 @@ export default function PlaceDetailPage() {
                           <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
                         </div>
                         <a href={kakaoUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
-                          카카오톡 단체 오픈채팅방
+                          다낭이쁜이 카카오톡 오픈채팅방
                         </a>
                       </div>
                     )}
@@ -611,17 +611,6 @@ export default function PlaceDetailPage() {
                         </a>
                       </div>
                     )}
-                    {/* 카카오플러스 채널 예약 (kakaoplus:// 또는 pf.kakao.com) */}
-                    {kakaoGroupUrl && (
-                      <div className="flex items-center gap-3 py-2">
-                        <div className="w-5 h-5 shrink-0 rounded-full bg-[#FEE500] flex items-center justify-center">
-                          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
-                        </div>
-                        <button onClick={() => setKakaoIdPopup({ title: '썬스파&네일 안트엉점 예약', kakaoId: 'SUNSPA' })} className="text-sm font-medium underline text-left" style={{ color: primaryColor }}>
-                          썬스파&amp;네일 안트엉점 예약(SUNSPA)
-                        </button>
-                      </div>
-                    )}
                     {/* 카카오톡 채널 (pf.kakao.com) */}
                     {kakaoChannelUrl && (
                       <div className="flex items-center gap-3 py-2">
@@ -631,6 +620,17 @@ export default function PlaceDetailPage() {
                         <a href={kakaoChannelUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
                           썬스파 한시장 본점 예약
                         </a>
+                      </div>
+                    )}
+                    {/* 카카오플러스 채널 예약 (kakaoplus:// 또는 pf.kakao.com) */}
+                    {kakaoGroupUrl && (
+                      <div className="flex items-center gap-3 py-2">
+                        <div className="w-5 h-5 shrink-0 rounded-full bg-[#FEE500] flex items-center justify-center">
+                          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+                        </div>
+                        <button onClick={() => setKakaoIdPopup({ title: '썬스파&네일 안트엉점 예약', kakaoId: 'SUNSPA' })} className="text-sm font-medium underline text-left" style={{ color: primaryColor }}>
+                          썬스파&amp;네일 안트엉점 예약(SUNSPA)
+                        </button>
                       </div>
                     )}
                     {/* 다모아 마켓 픽업예약 */}
