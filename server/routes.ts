@@ -10023,6 +10023,23 @@ ${relationContext}
     setInterval(() => refreshYoutuberSubscribers(), 7 * 24 * 60 * 60 * 1000);
   }, 10 * 60 * 1000);
 
+  // Immediately refresh subscriber count for any youtubers with missing phone (e.g. newly added)
+  setTimeout(async () => {
+    try {
+      const missing = await db.select({ id: businessRegistrations.id })
+        .from(businessRegistrations)
+        .where(and(
+          eq(businessRegistrations.categoryId, 'youtuber'),
+          eq(businessRegistrations.isActive, true),
+          sql`(phone IS NULL OR phone = '' OR phone = '구독자 0명')`
+        ));
+      if (missing.length > 0) {
+        console.log(`[YouTuber] ${missing.length}개 채널 구독자 미등록 → 즉시 갱신 시작`);
+        refreshYoutuberSubscribers();
+      }
+    } catch (e) { /* ignore */ }
+  }, 30 * 1000);
+
   // 기존 analytics_events의 unknown 국가 데이터 geoip로 일회성 업데이트
   (async () => {
     try {
