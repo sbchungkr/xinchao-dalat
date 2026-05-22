@@ -18,7 +18,11 @@
       "color": "#FF6B6B",
       "discountRate": "5~10%",
       "discountNote": "채널 구독자 방문할인",
-      "affiliateBusinessIds": []
+      "affiliateBusinessIds": [
+        { "id": "kor-massage-sun-anthong", "discountRate": "10%", "note": "마사지10%" },
+        { "id": "kor-massage-sunspa-hanmarket", "badges": [{"label": "마사지", "rate": "10%"}, {"label": "네일", "rate": "10%"}], "note": "마사지·네일10%" },
+        { "id": "kor-souvenir-damoa-market", "discountRate": "5%", "note": "기념품5%" }
+      ]
     },
     {
       "id": "youtuber-seodori",
