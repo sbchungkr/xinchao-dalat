@@ -19,9 +19,23 @@
       "discountRate": "5~10%",
       "discountNote": "채널 구독자 방문할인",
       "affiliateBusinessIds": [
-        { "id": "kor-massage-sun-anthong", "discountRate": "10%", "note": "마사지10%" },
-        { "id": "kor-massage-sunspa-hanmarket", "badges": [{"label": "마사지", "rate": "10%"}, {"label": "네일", "rate": "10%"}], "note": "마사지·네일10%" },
-        { "id": "kor-souvenir-damoa-market", "discountRate": "5%", "note": "기념품5%" }
+        { "id": "kor-massage-sun-anthong", "discountRate": "손/발케어 무료", "note": "90분이상 마사지시 손케어 or 발케어 무료", "raw": true },
+        { "id": "kor-massage-sunspa-hanmarket" },
+        { "id": "kor-souvenir-damoa-market" },
+        { "id": "kr-blackpearl", "discountRate": "10%", "note": "식당 10%할인" },
+        { "id": "82cd8da3-419a-41f1-97d4-9b73c066482f", "discountRate": "생수증정", "note": "1인1병 생수증정", "raw": true },
+        { "id": "kr-thit-tot", "discountRate": "5%", "note": "식당 5%할인" },
+        { "id": "kr-danang-tower", "discountRate": "음료 1잔 증정", "note": "식사메뉴 주문시 생맥주·하우스와인·망고스무디 1인1잔 증정", "raw": true },
+        { "id": "1f3a8584-1c1d-46f8-8401-20f26b45146e", "discountRate": "10%", "note": "식당 10%할인" },
+        { "id": "vn-restaurant-phothin", "discountRate": "10%", "note": "식당 10%할인" },
+        { "id": "kr-canadian-lobster", "discountRate": "13%", "note": "13%할인" },
+        { "id": "b1a2c3d4-0009-4000-a001-000000000009", "discountRate": "10%", "note": "카페 10%할인" },
+        { "id": "b82df248-b062-40be-bd53-053ff35234b7", "discountRate": "10%+사우나무료", "note": "10%할인, 사우나무료", "raw": true },
+        { "id": "abe488a5-39dc-4494-ab71-d14ea3665348", "discountRate": "5만동 할인", "note": "40만동이상 5만동 할인, 4인이상 이용시 픽/드랍 무료", "raw": true },
+        { "id": "0978eb8f-fc25-4125-ab3a-d9e6b5242ecc", "discountRate": "5만동 할인", "note": "40만동이상 5만동 할인, 4인이상 편도 교통비지원(최대 10만동)", "raw": true },
+        { "id": "ce5f5498-f7fa-4ed4-b94b-8e6d238f17b2", "discountRate": "사은품증정", "note": "금액대별 사은품증정", "raw": true },
+        { "id": "43db9bf9-a94a-47ea-bb17-9ba43d7f5555", "discountRate": "10%", "note": "식당 10%할인" },
+        { "id": "vn-ms-local-heart", "discountRate": "구독자 선물증정", "note": "구독자 선물증정", "raw": true }
       ]
     },
     {
