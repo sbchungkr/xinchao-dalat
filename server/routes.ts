@@ -480,6 +480,52 @@ async function seedVietnameseBusinessesIfEmpty() {
         }
         console.log(`[seed] korean bank seeding done`);
       }
+
+      // Seed Korean cafe-theme businesses (categoryId: 'cafe', subcategoryId: 'cafe-theme')
+      const korCafeThemeResult = await db.select({ count: sql<number>`count(*)` }).from(businessRegistrations)
+        .where(and(eq(businessRegistrations.categoryId, 'cafe'), eq(businessRegistrations.subcategoryId, 'cafe-theme')));
+      const korCafeThemeCount = Number(korCafeThemeResult[0]?.count || 0);
+      const korCafeThemeBiz = allBiz.filter((b: any) => b.categoryId === 'cafe' && b.subcategoryId === 'cafe-theme');
+
+      if (korCafeThemeCount < korCafeThemeBiz.length) {
+        const existingTheme = await db.select({ id: businessRegistrations.id }).from(businessRegistrations)
+          .where(and(eq(businessRegistrations.categoryId, 'cafe'), eq(businessRegistrations.subcategoryId, 'cafe-theme')));
+        const existingThemeIds = new Set(existingTheme.map((r: any) => r.id));
+        const adminUsersTheme = await db.select().from(users).where(eq(users.role, 'admin')).limit(1);
+        const seedUserIdTheme = adminUsersTheme[0]?.id || '8e38bea9-54f7-4e7f-a5df-4aa1ba90ead3';
+        for (const biz of korCafeThemeBiz) {
+          if (existingThemeIds.has(biz.id)) continue;
+          try {
+            await db.insert(businessRegistrations).values({
+              id: String(biz.id),
+              userId: seedUserIdTheme,
+              name: biz.name,
+              categoryId: biz.categoryId,
+              subcategoryId: biz.subcategoryId || null,
+              description: biz.description || '',
+              businessOrigin: 'korean',
+              mainImage: biz.main_image || null,
+              galleryImages: [],
+              services: [],
+              menuItems: [],
+              menuTitle: '메뉴',
+              phone: biz.phone || null,
+              address: biz.address || null,
+              googleMapUrl: biz.map_url || null,
+              latitude: biz.latitude ? String(biz.latitude) : null,
+              longitude: biz.longitude ? String(biz.longitude) : null,
+              businessHours: biz.business_hours || null,
+              shortId: biz.short_id || null,
+              status: 'approved' as const,
+              isActive: true,
+            }).onConflictDoNothing();
+            console.log(`[seed] Inserted korean cafe-theme: ${biz.name}`);
+          } catch (insertErr: any) {
+            console.error(`[seed] Failed to insert ${biz.name}:`, insertErr.message);
+          }
+        }
+        console.log(`[seed] korean cafe-theme seeding done`);
+      }
     }
   } catch (e) {
     console.error("[seed] Failed to seed Vietnamese businesses:", e);

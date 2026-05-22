@@ -380,6 +380,16 @@
     "businessOrigin": "korean"
   },
   {
+    "id": "cafe-theme",
+    "name": "테마카페",
+    "icon": null,
+    "parentId": "cafe",
+    "level": 2,
+    "sortOrder": 8,
+    "isActive": true,
+    "businessOrigin": "korean"
+  },
+  {
     "id": "clinic-clinic",
     "name": "의원",
     "icon": "Stethoscope",
