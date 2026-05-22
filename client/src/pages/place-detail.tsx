@@ -134,6 +134,7 @@ export default function PlaceDetailPage() {
   const [alertModalOpen, setAlertModalOpen] = useState(false);
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
   const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
+  const [kakaoIdPopup, setKakaoIdPopup] = useState<{ title: string; kakaoId: string } | null>(null);
   const [showAffiliateEdit, setShowAffiliateEdit] = useState(false);
   const [bizSearchQuery, setBizSearchQuery] = useState("");
 
@@ -616,9 +617,9 @@ export default function PlaceDetailPage() {
                         <div className="w-5 h-5 shrink-0 rounded-full bg-[#FEE500] flex items-center justify-center">
                           <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
                         </div>
-                        <a href={kakaoGroupUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
-                          썬스파&amp;네일 안트엉점 예약
-                        </a>
+                        <button onClick={() => setKakaoIdPopup({ title: '썬스파&네일 안트엉점 예약', kakaoId: 'SUNSPA' })} className="text-sm font-medium underline text-left" style={{ color: primaryColor }}>
+                          썬스파&amp;네일 안트엉점 예약(SUNSPA)
+                        </button>
                       </div>
                     )}
                     {/* 카카오톡 채널 (pf.kakao.com) */}
@@ -641,9 +642,9 @@ export default function PlaceDetailPage() {
                           <div className="w-5 h-5 shrink-0 rounded-full bg-[#FEE500] flex items-center justify-center">
                             <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
                           </div>
-                          <a href={damoaKakao} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
-                            다모아 마켓 픽업예약
-                          </a>
+                          <button onClick={() => setKakaoIdPopup({ title: '다모아마켓 픽업예약', kakaoId: 'damoamarket1' })} className="text-sm font-medium underline text-left" style={{ color: primaryColor }}>
+                            다모아마켓 픽업예약(damoamarket1)
+                          </button>
                         </div>
                       );
                     })()}
@@ -1001,6 +1002,60 @@ export default function PlaceDetailPage() {
             </button>
             <h3 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3">{selectedAlert.title}</h3>
             <p className="text-[#666666] dark:text-[#BBBBBB] leading-relaxed whitespace-pre-wrap">{selectedAlert.message}</p>
+          </div>
+        </div>
+      )}
+
+      {/* 카카오톡 ID 친구추가 안내 팝업 */}
+      {kakaoIdPopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={() => setKakaoIdPopup(null)}>
+          <div className="absolute inset-0 bg-black/50" />
+          <div className="relative bg-white dark:bg-[#1A1A1A] rounded-2xl p-6 w-full max-w-sm shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-10 h-10 rounded-full bg-[#FEE500] flex items-center justify-center shrink-0">
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z" /></svg>
+              </div>
+              <div>
+                <p className="text-xs text-[#999] dark:text-[#888]">카카오톡 1:1 채팅</p>
+                <p className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight">{kakaoIdPopup.title}</p>
+              </div>
+            </div>
+            <div className="bg-[#FFFDE7] dark:bg-[#2A2400] rounded-xl p-4 mb-5">
+              <p className="text-xs font-bold text-[#7B6200] dark:text-[#FFEA00] mb-3">카카오톡 친구추가 방법</p>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-[#FEE500] text-[#3A1D1D] text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <p className="text-sm text-[#333] dark:text-[#CCC]">카카오톡 앱 실행</p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-[#FEE500] text-[#3A1D1D] text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <p className="text-sm text-[#333] dark:text-[#CCC]">우측 상단 <span className="font-bold">친구추가(👤+)</span> 아이콘 탭</p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-[#FEE500] text-[#3A1D1D] text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <p className="text-sm text-[#333] dark:text-[#CCC]"><span className="font-bold">카카오톡 ID</span> 탭 선택</p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-[#FEE500] text-[#3A1D1D] text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                  <div>
+                    <p className="text-sm text-[#333] dark:text-[#CCC] mb-1">아래 ID 입력 후 검색 → <span className="font-bold">친구추가</span></p>
+                    <div className="flex items-center gap-2 bg-white dark:bg-[#111] border border-[#E0E0E0] dark:border-[#333] rounded-lg px-3 py-2">
+                      <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex-1 select-all">{kakaoIdPopup.kakaoId}</span>
+                      <button
+                        onClick={() => { navigator.clipboard?.writeText(kakaoIdPopup.kakaoId); }}
+                        className="text-[10px] font-medium text-[#666] dark:text-[#999] bg-[#F0F0F0] dark:bg-[#222] rounded px-1.5 py-0.5 shrink-0"
+                      >복사</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button
+              onClick={() => setKakaoIdPopup(null)}
+              className="w-full py-3 rounded-xl bg-[#FEE500] text-[#3A1D1D] font-bold text-sm"
+            >
+              확인
+            </button>
           </div>
         </div>
       )}
