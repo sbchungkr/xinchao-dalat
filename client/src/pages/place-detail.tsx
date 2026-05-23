@@ -33,6 +33,38 @@ interface Alert {
   isActive: boolean;
 }
 
+const YOUTUBER_OPS_MAP: Record<string, { id: string; name: string; image: string; shortId: number }[]> = {
+  'youtuber-danangcutie': [
+    { id: 'kor-massage-sun-anthong', name: '썬스파 안트엉점', image: '/massage-images/sun-spa.jpg', shortId: 1028 },
+    { id: 'kor-massage-sunspa-hanmarket', name: '썬스파 한시장점', image: '/massage-images/sunspa-hanmarket.png', shortId: 1295 },
+    { id: 'kor-souvenir-damoa-market', name: '다모아마켓', image: '/souvenir-images/damoa-market.jpg', shortId: 1296 },
+  ],
+  'youtuber-viewmory': [
+    { id: '8204106b-a66c-4740-a769-57cc62bfd3ab', name: '뷰모리 다낭', image: '/souvenir-images/viewmory-danang.jpg', shortId: 1153 },
+  ],
+  'youtuber-danangman': [
+    { id: 'ce5f5498-f7fa-4ed4-b94b-8e6d238f17b2', name: '베리굿샵', image: '/souvenir-images/very-good.jpg', shortId: 1155 },
+  ],
+  'youtuber-dolchong': [
+    { id: 'ccb51a7c-1625-47d6-bb37-efc5dede051f', name: '동마켓', image: '/souvenir-images/dong-market.jpg', shortId: 1159 },
+  ],
+  'youtuber-dncolorgirls': [
+    { id: 'vn-guide-giahyy', name: 'Gia Hy (재희) 통역가이드', image: '/guide-images/giahy-interpreter.jpg', shortId: 2173 },
+  ],
+  'youtuber-danangeasy': [
+    { id: 'cafe-theme-illusion', name: '일루전 카페', image: '/cafe-images/illusion-cafe.jpg', shortId: 1297 },
+  ],
+  'youtuber-donquangvu': [
+    { id: 'vn-talkingbar-quality-lounge', name: '퀄리티 토킹바', image: '/talkingbar-images/quality-lounge.jpg', shortId: 2155 },
+  ],
+  'youtuber-danangbossmonkey': [
+    { id: 'b82df248-b062-40be-bd53-053ff35234b7', name: '보스이발소', image: '/restaurant-images/boss-barber.jpg', shortId: 1114 },
+  ],
+  'youtuber-haneul': [
+    { id: 'b1a2c3d4-0016-4000-a001-000000000016', name: '하늘이네 쥬스샵', image: '/cafe-images/haenline.jpg', shortId: 2081 },
+  ],
+};
+
 const PLACE_IMAGES_BY_ID: Record<string, string> = {
   "17": mikazukiImage,
   "18": hotSpringParkImage,
@@ -706,35 +738,35 @@ export default function PlaceDetailPage() {
                   </div>
                 </div>
 
-                {/* 운영업소 섹션 - 다낭이쁜이 직영 업소 이미지 버튼 */}
-                {affiliateBusinesses.some(b => b.id === 'kor-massage-sun-anthong' || b.id === 'kor-massage-sunspa-hanmarket' || b.id === 'kor-souvenir-damoa-market') && (
-                  <div>
-                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                      다낭이쁜이 운영업소
-                    </h3>
-                    <div className="grid grid-cols-2 gap-2">
-                      {[
-                        { id: 'kor-massage-sun-anthong', name: '썬스파 안트엉점', image: '/massage-images/sun-spa.jpg', shortId: 1028 },
-                        { id: 'kor-massage-sunspa-hanmarket', name: '썬스파 한시장점', image: '/massage-images/sunspa-hanmarket.png', shortId: 1295 },
-                        { id: 'kor-souvenir-damoa-market', name: '다모아마켓', image: '/souvenir-images/damoa-market.jpg', shortId: 1296 },
-                      ].filter(b => affiliateBusinesses.some(a => a.id === b.id)).map(biz => (
-                        <button
-                          key={biz.id}
-                          onClick={() => setLocation(`/places/${biz.shortId}`)}
-                          className="rounded-xl overflow-hidden border border-[#E0E0E0] dark:border-[#444444] flex flex-col text-left active:scale-95 transition-transform"
-                        >
-                          <div className="w-full aspect-video overflow-hidden">
-                            <img src={biz.image} alt={biz.name} className="w-full h-full object-cover" />
-                          </div>
-                          <div className="px-2.5 py-2">
-                            <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight line-clamp-2">{biz.name}</p>
-                          </div>
-                        </button>
-                      ))}
+                {/* 운영업소 섹션 - YouTuber별 직영 업소 이미지 버튼 */}
+                {(() => {
+                  const opsBizList = apiBusiness?.id ? YOUTUBER_OPS_MAP[apiBusiness.id] : undefined;
+                  if (!opsBizList || opsBizList.length === 0) return null;
+                  return (
+                    <div>
+                      <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                        <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                        {apiBusiness.name} 운영업소
+                      </h3>
+                      <div className="grid grid-cols-2 gap-2">
+                        {opsBizList.map(biz => (
+                          <button
+                            key={biz.id}
+                            onClick={() => setLocation(`/places/${biz.shortId}`)}
+                            className="rounded-xl overflow-hidden border border-[#E0E0E0] dark:border-[#444444] flex flex-col text-left active:scale-95 transition-transform"
+                          >
+                            <div className="w-full aspect-video overflow-hidden">
+                              <img src={biz.image} alt={biz.name} className="w-full h-full object-cover" />
+                            </div>
+                            <div className="px-2.5 py-2">
+                              <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight line-clamp-2">{biz.name}</p>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
+                  );
+                })()}
 
                 {/* 제휴업체 섹션 - 파트너 URL 표시 */}
                 {(() => {
