@@ -711,7 +711,7 @@ export default function PlaceDetailPage() {
                   <div>
                     <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
                       <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                      운영업소
+                      다낭이쁜이 운영업소
                     </h3>
                     <div className="grid grid-cols-2 gap-2">
                       {[
