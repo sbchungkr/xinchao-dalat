@@ -728,7 +728,7 @@ export default function PlaceDetailPage() {
                             <img src={biz.image} alt={biz.name} className="w-full h-full object-cover" />
                           </div>
                           <div className="px-2.5 py-2">
-                            <p className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight line-clamp-2">{biz.name}</p>
+                            <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight line-clamp-2">{biz.name}</p>
                           </div>
                         </button>
                       ))}
