@@ -442,7 +442,7 @@ export default function TravelTips() {
                   <div className="absolute bottom-0 left-0 right-0 p-3">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
-                      <h3 className="text-base font-bold text-white leading-tight">나만의 여행 일정표</h3>
+                      <h3 className="text-sm font-bold text-white leading-tight">나만의 여행 일정표</h3>
                     </div>
                     <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">다낭 여행 일정을 계획하고 관리해요</p>
                   </div>
@@ -460,7 +460,7 @@ export default function TravelTips() {
                   <div className="absolute bottom-0 left-0 right-0 p-3">
                     <div className="flex items-center gap-2">
                       <IconComponent className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
-                      <h3 className="text-base font-bold text-white leading-tight">{card.label}</h3>
+                      <h3 className="text-sm font-bold text-white leading-tight">{card.label}</h3>
                     </div>
                     <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">{card.sublabel}</p>
                   </div>
@@ -477,7 +477,7 @@ export default function TravelTips() {
                   <div className="absolute bottom-0 left-0 right-0 p-3">
                     <div className="flex items-center gap-2">
                       <MessageCircle className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
-                      <h3 className="text-base font-bold text-white leading-tight">베트남어 소통카드</h3>
+                      <h3 className="text-sm font-bold text-white leading-tight">베트남어 소통카드</h3>
                     </div>
                     <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">현지에서 바로 쓰는 베트남어 소통카드</p>
                   </div>
@@ -495,7 +495,7 @@ export default function TravelTips() {
                   <div className="absolute bottom-0 left-0 right-0 p-3">
                     <div className="flex items-center gap-2">
                       <IconComponent className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
-                      <h3 className="text-base font-bold text-white leading-tight">{card.label}</h3>
+                      <h3 className="text-sm font-bold text-white leading-tight">{card.label}</h3>
                     </div>
                     <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">{card.sublabel}</p>
                   </div>
@@ -513,7 +513,7 @@ export default function TravelTips() {
                   <div className="absolute bottom-0 left-0 right-0 p-3">
                     <div className="flex items-center gap-2">
                       <IconComponent className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
-                      <h3 className="text-base font-bold text-white leading-tight">{card.label}</h3>
+                      <h3 className="text-sm font-bold text-white leading-tight">{card.label}</h3>
                     </div>
                     <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">{card.sublabel}</p>
                   </div>
