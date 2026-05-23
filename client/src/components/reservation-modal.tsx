@@ -129,7 +129,7 @@ export function ReservationModal({
   if (!isOpen) return null;
 
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const hours = Array.from({ length: 24 }, (_, i) => i.toString().padStart(2, "0"));
+  const hours = Array.from({ length: 13 }, (_, i) => (i + 9).toString().padStart(2, "0"));
   const minutes = ["00", "10", "20", "30", "40", "50"];
 
   return (
@@ -235,7 +235,7 @@ export function ReservationModal({
                   <Calendar mode="single" selected={reservationDate}
                     onSelect={(date) => { setReservationDate(date); setCalendarOpen(false); }}
                     disabled={(date) => date < today} locale={ko} initialFocus className="text-gray-900"
-                    classNames={{ day_today: "border-2 border-[#1a237e] text-gray-900 rounded-full bg-transparent", day_selected: "bg-[#1a237e] text-white rounded-full hover:bg-[#1a237e]" }} />
+                    classNames={{ day_today: "bg-red-500 text-white rounded-full font-bold", day_selected: "bg-[#1a237e] text-white rounded-full hover:bg-[#1a237e]" }} />
                 </PopoverContent>
               </Popover>
             </div>
