@@ -748,7 +748,7 @@ export default function PlaceDetailPage() {
                         <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
                         {apiBusiness.name} 운영업소
                       </h3>
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="grid grid-cols-2 gap-1.5 -mx-1">
                         {opsBizList.map(biz => (
                           <button
                             key={biz.id}
@@ -758,7 +758,7 @@ export default function PlaceDetailPage() {
                             <div className="w-full aspect-video overflow-hidden">
                               <img src={biz.image} alt={biz.name} className="w-full h-full object-cover" />
                             </div>
-                            <div className="px-2.5 py-2">
+                            <div className="px-2 py-1">
                               <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight line-clamp-2">{biz.name}</p>
                             </div>
                           </button>
