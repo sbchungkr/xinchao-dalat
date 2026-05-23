@@ -2839,7 +2839,7 @@ export default function Places() {
         )}
       </div>
 
-      <main className="px-4 py-2 max-w-lg lg:max-w-7xl mx-auto">
+      <main className="px-2 py-2 max-w-lg lg:max-w-7xl mx-auto">
         {/* 제휴업소 파트너 배너 */}
         {selectedPartner && (() => {
           const partner = partners.find(p => p.id === selectedPartner);
@@ -3244,7 +3244,7 @@ export default function Places() {
         )}
 
         {!expandedCategory && !nearbyMode && !selectedPartner && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-1.5">
             {categories.map((category) => {
               const IconComponent = CATEGORY_ICONS[category.icon] || Building2;
 
