@@ -706,6 +706,36 @@ export default function PlaceDetailPage() {
                   </div>
                 </div>
 
+                {/* 운영업소 섹션 - 다낭이쁜이 직영 업소 이미지 버튼 */}
+                {affiliateBusinesses.some(b => b.id === 'kor-massage-sun-anthong' || b.id === 'kor-massage-sunspa-hanmarket' || b.id === 'kor-souvenir-damoa-market') && (
+                  <div>
+                    <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
+                      <span className="w-1.5 h-5 rounded-full" style={{ backgroundColor: primaryColor }} />
+                      운영업소
+                    </h3>
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        { id: 'kor-massage-sun-anthong', name: '썬스파 안트엉점', image: '/massage-images/sun-spa.jpg', shortId: 1028 },
+                        { id: 'kor-massage-sunspa-hanmarket', name: '썬스파 한시장점', image: '/massage-images/sunspa-hanmarket.png', shortId: 1295 },
+                        { id: 'kor-souvenir-damoa-market', name: '다모아마켓', image: '/souvenir-images/damoa-market.jpg', shortId: 1296 },
+                      ].filter(b => affiliateBusinesses.some(a => a.id === b.id)).map(biz => (
+                        <button
+                          key={biz.id}
+                          onClick={() => setLocation(`/places/${biz.shortId}`)}
+                          className="rounded-xl overflow-hidden border border-[#E0E0E0] dark:border-[#444444] flex flex-col text-left active:scale-95 transition-transform"
+                        >
+                          <div className="w-full aspect-[4/3] overflow-hidden">
+                            <img src={biz.image} alt={biz.name} className="w-full h-full object-cover" />
+                          </div>
+                          <div className="px-2.5 py-2">
+                            <p className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight line-clamp-2">{biz.name}</p>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {/* 제휴업체 섹션 - 파트너 URL 표시 */}
                 {(() => {
                   const partner = (partnerAffiliatesData.partners as any[]).find(p => p.name === apiBusiness?.name);
@@ -719,9 +749,10 @@ export default function PlaceDetailPage() {
                       {partnerPath ? (
                         <button
                           onClick={() => setLocation(partnerPath)}
-                          className="text-sm break-all underline text-left"
+                          className="flex items-center gap-2 text-sm text-left underline"
                           style={{ color: primaryColor }}
                         >
+                          <img src="/youtuber-images/powering.jpg" alt="파워링" className="w-6 h-6 rounded-full object-cover shrink-0" />
                           다낭이쁜이 파워링 제휴할인업체 보기
                         </button>
                       ) : (
@@ -904,7 +935,7 @@ export default function PlaceDetailPage() {
                     onClick={() => trackInteraction("youtube_click")}
                   >
                     <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                    <span className="text-[11px] font-bold whitespace-nowrap">유튜브 채널</span>
+                    <span className="text-xs font-bold whitespace-nowrap">유튜브 채널</span>
                   </a>
                   <button
                     className="flex-1 py-3.5 rounded-2xl flex flex-row items-center justify-center gap-1.5 text-white min-w-0"
@@ -913,7 +944,7 @@ export default function PlaceDetailPage() {
                     onClick={() => { if (!user) { setLocation("/login"); return; } setIsReservationModalOpen(true); }}
                   >
                     <CalendarPlus className="w-4 h-4 shrink-0" />
-                    <span className="text-[11px] font-medium whitespace-nowrap">운영업소예약</span>
+                    <span className="text-xs font-medium whitespace-nowrap">운영업소예약</span>
                   </button>
                   <a
                     href={(kakaoUrl && kakaoUrl.startsWith('http')) ? kakaoUrl : '#'}
@@ -924,7 +955,7 @@ export default function PlaceDetailPage() {
                     data-testid="button-kakao-openchat"
                   >
                     <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#3A1D1D"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.76 1.77 5.18 4.44 6.6l-.93 3.47a.3.3 0 0 0 .46.32l4.08-2.72c.63.08 1.28.13 1.95.13 5.523 0 10-3.477 10-7.8S17.523 3 12 3z"/></svg>
-                    <span className="text-[11px] font-medium whitespace-nowrap">오픈채팅방</span>
+                    <span className="text-xs font-medium whitespace-nowrap">오픈채팅방</span>
                   </a>
                 </>
               ) : partnerParam ? (
