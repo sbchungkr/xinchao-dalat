@@ -2050,7 +2050,7 @@ export default function Places() {
   // Fetch businesses per-category (lazy: only when a category is expanded)
   // This avoids loading all 400+ businesses upfront, loading only the selected category instead
   const { data: approvedBusinesses, isLoading: businessesLoading } = useQuery<{ businesses: any[]; total: number }>({
-    queryKey: ['/api/businesses', expandedCategory, partnerFilterActive ? 'partner' : null, (partnerFilterActive && !expandedCategory) ? selectedPartner : businessOriginTab],
+    queryKey: ['/api/businesses', expandedCategory, partnerFilterActive ? 'partner' : null, (partnerFilterActive && !expandedCategory) ? selectedPartner : businessOriginTab, partnerFilterActive ? (partnerAffiliatesData ? 'loaded' : 'pending') : null],
     queryFn: async () => {
       // 파트너 필터 모드: 제휴업소 ID 목록으로 직접 조회 (500개 제한 우회)
       if (partnerFilterActive && !expandedCategory && selectedPartner) {
@@ -2075,7 +2075,7 @@ export default function Places() {
       return res.json();
     },
     staleTime: 1000 * 60 * 5, // 5 minutes cache per category
-    enabled: !!expandedCategory || partnerFilterActive,
+    enabled: !!expandedCategory || (partnerFilterActive && !!partnerAffiliatesData),
   });
 
   // Lightweight query for total business count (shown in subtitle when no category expanded)
