@@ -39,9 +39,9 @@ const BIZ_ICONS: Record<string, string> = {
 };
 
 const BIZ_SUBTITLES: Record<string, string> = {
-  "kor-massage-sun-anthong": "안트엉점 · 스파/마사지",
-  "kor-massage-sunspa-hanmarket": "한시장점 · 스파/마사지",
-  "kor-souvenir-damoa-market": "기념품",
+  "kor-massage-sun-anthong": "마사지/네일/발관리",
+  "kor-massage-sunspa-hanmarket": "마사지/이발소/네일",
+  "kor-souvenir-damoa-market": "기념품/견과류/캐리어등",
 };
 
 export function ReservationModal({
