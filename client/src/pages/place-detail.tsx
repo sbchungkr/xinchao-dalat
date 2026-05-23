@@ -724,7 +724,7 @@ export default function PlaceDetailPage() {
                           onClick={() => setLocation(`/places/${biz.shortId}`)}
                           className="rounded-xl overflow-hidden border border-[#E0E0E0] dark:border-[#444444] flex flex-col text-left active:scale-95 transition-transform"
                         >
-                          <div className="w-full aspect-[4/3] overflow-hidden">
+                          <div className="w-full aspect-video overflow-hidden">
                             <img src={biz.image} alt={biz.name} className="w-full h-full object-cover" />
                           </div>
                           <div className="px-2.5 py-2">
