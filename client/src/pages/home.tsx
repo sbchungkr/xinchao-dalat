@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import { DashboardCard } from "@/components/dashboard-card";
 import { HeroBanner } from "@/components/hero-banner";
 import { WeatherSubtitle } from "@/components/weather-subtitle";
+import { AiChatWidget } from "@/components/ai-chat-widget";
 import { useTheme } from "@/components/theme-provider";
 import { SlideMenu } from "@/components/slide-menu";
 import { useAuth } from "@/hooks/use-auth";
@@ -299,6 +300,11 @@ export default function Home() {
           ))}
         </div>
       </main>
+
+      {/* AI 여행 도우미 */}
+      <div className="px-2 sm:px-3 md:px-4 pb-3">
+        <AiChatWidget />
+      </div>
 
       {/* Guide Banner with Screenshots */}
       {showGuideBanner && (

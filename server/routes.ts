@@ -1272,6 +1272,113 @@ ${relationContext}
     }
   });
 
+  // ─── AI 여행 도우미 채팅 ──────────────────────────────────────────────────
+  router.post('/api/ai/chat', async (req, res) => {
+    try {
+      const { messages } = req.body;
+      if (!messages || !Array.isArray(messages)) {
+        return res.status(400).json({ error: 'messages 배열이 필요합니다.' });
+      }
+
+      // 카테고리 컨텍스트 구성 (한인 + 베트남)
+      const allCats = await db.select({
+        id: categories.id,
+        name: categories.name,
+        businessOrigin: categories.businessOrigin,
+        parentId: categories.parentId,
+      }).from(categories).where(sql`parent_id IS NULL`).limit(40);
+
+      const korCats = allCats.filter(c => c.businessOrigin === 'korean');
+      const vnCats  = allCats.filter(c => c.businessOrigin === 'vietnamese');
+
+      const categoryContext = `
+한인업소 카테고리: ${korCats.map(c => `${c.id}(${c.name})`).join(', ')}
+베트남업소 카테고리: ${vnCats.map(c => `${c.id}(${c.name})`).join(', ')}`.trim();
+
+      const systemPrompt = `당신은 씬짜오 다낭(xinchao.co.kr) AI 여행 도우미입니다. 다낭을 방문하는 한국인 여행자를 친근하고 유쾌하게 도와주세요.
+
+${categoryContext}
+
+반드시 다음 JSON 형식으로만 응답하세요 (마크다운 없이 순수 JSON):
+{
+  "type": "chat" | "recommend" | "itinerary" | "navigate",
+  "message": "사용자에게 표시할 한국어 메시지 (이모지 활용 가능, 2-4문장)",
+  "categoryId": "카테고리ID (recommend/navigate 시 필수)",
+  "origin": "korean 또는 vietnamese",
+  "nights": 숫자 (itinerary 시),
+  "days": 숫자 (itinerary 시),
+  "itinerarySuggestions": ["1일차: ...", "2일차: ..."] (itinerary 시),
+  "navigateUrl": "/places?..." (navigate 시)
+}
+
+type 선택 규칙:
+- 업소/맛집/마사지/카페/네일 등 추천 요청 → "recommend"
+- 여행 일정/코스/루트 요청 → "itinerary"
+- 필터/조건 검색(지금 열린 곳, 유튜버 할인 등) → "navigate"
+- 환율/날씨/일반 여행 정보 → "chat"
+
+navigateUrl 예시:
+- 마사지 카테고리: /places (expandedCategory는 클라이언트가 처리)
+- 지금 영업중: /places?openNow=true
+- 유튜버 제휴: /places?partner=youtuber-danangcutie`;
+
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o-mini",
+        messages: [
+          { role: "system", content: systemPrompt },
+          ...messages.slice(-8).map((m: any) => ({ role: m.role, content: m.content })),
+        ],
+        max_completion_tokens: 800,
+        response_format: { type: "json_object" },
+      });
+
+      const raw = response.choices[0]?.message?.content || '{}';
+      let parsed: any = {};
+      try { parsed = JSON.parse(raw); } catch { parsed = { type: 'chat', message: raw }; }
+
+      // recommend 타입: DB에서 업소 목록 조회
+      let businesses: any[] = [];
+      if (parsed.type === 'recommend' && parsed.categoryId) {
+        const conditions = [
+          eq(businessRegistrations.status, 'approved'),
+          eq(businessRegistrations.isActive, true),
+          eq(businessRegistrations.categoryId, parsed.categoryId),
+        ];
+        if (parsed.origin) {
+          conditions.push(eq(businessRegistrations.businessOrigin, parsed.origin));
+        }
+        const rows = await db.select({
+          id: businessRegistrations.id,
+          name: businessRegistrations.name,
+          categoryId: businessRegistrations.categoryId,
+          mainImage: businessRegistrations.mainImage,
+          address: businessRegistrations.address,
+          shortId: businessRegistrations.shortId,
+          businessOrigin: businessRegistrations.businessOrigin,
+        }).from(businessRegistrations)
+          .where(and(...conditions))
+          .orderBy(sql`RANDOM()`)
+          .limit(6);
+        businesses = rows;
+      }
+
+      res.json({
+        type: parsed.type || 'chat',
+        message: parsed.message || '죄송해요, 다시 한번 말씀해주세요.',
+        businesses,
+        categoryId: parsed.categoryId,
+        origin: parsed.origin,
+        nights: parsed.nights,
+        days: parsed.days,
+        itinerarySuggestions: parsed.itinerarySuggestions || [],
+        navigateUrl: parsed.navigateUrl,
+      });
+    } catch (error: any) {
+      console.error('AI chat error:', error);
+      res.status(500).json({ error: 'AI 응답에 실패했습니다. 잠시 후 다시 시도해주세요.' });
+    }
+  });
+
   // File upload endpoint using multer
   const upload = multer({ 
     storage: multer.memoryStorage(),
