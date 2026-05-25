@@ -274,10 +274,10 @@ export default function Currency() {
   
   // 눈금 라벨 매핑
   const tickLabels: Record<number, string> = {
-    0: '0.8M',
-    100: '1.0M',
-    120: '2.5M',
-    220: '2.8M',
+    0: '80K',
+    100: '90K',
+    120: '2.6M',
+    220: '2.7M',
   };
 
   // 차트 데이터를 비선형 스케일로 변환 및 X축 라벨 처리
@@ -384,11 +384,11 @@ export default function Currency() {
               </div>
               <div className="pt-7">
               {historyLoading ? (
-                <div className="h-[200px] flex items-center justify-center">
+                <div className="h-[160px] flex items-center justify-center">
                   <div className="w-6 h-6 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
                 </div>
               ) : historyData?.chartData && historyData.chartData.length > 0 ? (
-                <ResponsiveContainer width="100%" height={200}>
+                <ResponsiveContainer width="100%" height={160}>
                   <AreaChart data={historyData.chartData}>
                     <defs>
                       <linearGradient id="rateGradient" x1="0" y1="0" x2="0" y2="1">
@@ -432,7 +432,7 @@ export default function Currency() {
                   </AreaChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-[200px] flex items-center justify-center text-[#999999]">
+                <div className="h-[160px] flex items-center justify-center text-[#999999]">
                   차트 데이터를 불러올 수 없습니다
                 </div>
               )}
@@ -441,7 +441,7 @@ export default function Currency() {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm mb-2" data-testid="currency-calculator-card">
+        <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-3 shadow-sm mb-2" data-testid="currency-calculator-card">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
             <Calculator className="w-5 h-5" style={{ color: primaryColor }} />
             환율 계산기
@@ -640,7 +640,7 @@ export default function Currency() {
                 <ResponsiveContainer width="100%" height={220}>
                   <AreaChart 
                     data={transformedChartData}
-                    margin={{ top: 5, right: 10, left: 0, bottom: 0 }}
+                    margin={{ top: 5, right: 0, left: -15, bottom: 0 }}
                   >
                     <defs>
                       <linearGradient id="usdGradient" x1="0" y1="0" x2="0" y2="1">
@@ -754,7 +754,7 @@ export default function Currency() {
                   }}
                   data-testid={`exchange-card-${location.id}`}
                 >
-                  <div className="relative h-[100px]">
+                  <div className="relative h-[82px]">
                     <img
                       src={location.image || EXCHANGE_IMAGES[location.id]}
                       alt={location.name}
@@ -954,7 +954,7 @@ export default function Currency() {
                       ATM 은행선택
                     </div>
                     <div className="grid grid-cols-2 gap-1.5">
-                      {BANKS.map((bank) => {
+                      {[...BANKS].sort((a, b) => a.name.localeCompare(b.name, 'ko')).map((bank) => {
                         const feeRow = FEE_MATRIX[bank.id];
                         const status: FeeStatus = cardIdx >= 0 ? (feeRow?.[cardIdx] ?? 'paid') : 'paid';
                         const isSelected = selectedAtmBank === bank.id;
@@ -1067,11 +1067,11 @@ export default function Currency() {
 
                 {/* 참고사항 */}
                 <div className="mt-4 rounded-xl p-3" style={{ backgroundColor: `${primaryColor}08` }}>
-                  <div className="text-xs font-semibold mb-2" style={{ color: primaryColor }}>📌 참고사항</div>
+                  <div className="text-base font-bold mb-2" style={{ color: primaryColor }}>📌 참고사항</div>
                   {ATM_NOTES.map((note, i) => (
                     <div key={i} className="flex items-start gap-1.5 mb-1.5 last:mb-0">
-                      <span className="text-[10px] text-[#999] flex-shrink-0 mt-0.5">{i + 1}.</span>
-                      <span className="text-[10px] text-[#666] dark:text-[#AAA] leading-relaxed">{note}</span>
+                      <span className="text-sm text-[#999] flex-shrink-0 mt-0.5">{i + 1}.</span>
+                      <span className="text-sm text-[#666] dark:text-[#AAA] leading-relaxed">{note}</span>
                     </div>
                   ))}
                 </div>
