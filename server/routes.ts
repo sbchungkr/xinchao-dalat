@@ -2986,16 +2986,16 @@ JSON examples:
       
       switch (range) {
         case "day":
-          startDate.setDate(endDate.getDate() - 7); // Last 7 days for daily view
+          startDate.setMonth(endDate.getMonth() - 1); // 1개월치 (일별)
           break;
         case "week":
-          startDate.setDate(endDate.getDate() - 30); // Last 30 days for weekly view (4 weeks)
+          startDate.setMonth(endDate.getMonth() - 3); // 3개월치 (주별)
           break;
         case "month":
-          startDate.setMonth(endDate.getMonth() - 6); // Last 6 months for monthly view
+          startDate.setFullYear(endDate.getFullYear() - 1); // 1년치 (월별)
           break;
         default:
-          startDate.setDate(endDate.getDate() - 30);
+          startDate.setMonth(endDate.getMonth() - 1);
       }
       
       const history = await db
