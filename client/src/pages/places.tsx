@@ -2667,10 +2667,10 @@ export default function Places() {
             alt="씬짜오 다낭 마스코트"
             className="h-[130px] w-auto object-contain flex-shrink-0"
           />
-          <div className="flex flex-col justify-center gap-1 ml-[10px]">
-            <span className="text-[13px] font-semibold text-[#999]">다낭여행 필수 앱</span>
+          <div className="flex flex-col justify-center gap-1 ml-[5px]">
+            <span className="text-[15px] font-semibold text-[#999]">다낭여행 필수 앱</span>
             <span className="text-[30px] font-black leading-tight" style={{ color: primaryColor }}>씬짜오 다낭</span>
-            <span className="text-[15px] font-medium text-[#555]">다낭여행 이거하나면 끝</span>
+            <span className="text-[17px] font-medium text-[#555]">다낭여행 이거하나면 끝</span>
           </div>
         </div>
       </div>
