@@ -640,7 +640,7 @@ export default function Currency() {
                 <ResponsiveContainer width="100%" height={220}>
                   <AreaChart 
                     data={transformedChartData}
-                    margin={{ top: 5, right: 0, left: -15, bottom: 0 }}
+                    margin={{ top: 5, right: 0, left: 28, bottom: 0 }}
                   >
                     <defs>
                       <linearGradient id="usdGradient" x1="0" y1="0" x2="0" y2="1">
@@ -937,8 +937,8 @@ export default function Currency() {
                         >
                           <CreditCard className="w-4 h-4 flex-shrink-0" />
                           <div className="min-w-0">
-                            <div className="text-sm font-semibold leading-tight truncate">{c.name}</div>
-                            <div className="text-sm opacity-70">{networkLabel(c.subName)}</div>
+                            <div className="text-sm font-bold leading-tight truncate">{c.name}</div>
+                            <div className="text-sm font-bold opacity-80">{networkLabel(c.subName)}</div>
                           </div>
                         </button>
                       );
