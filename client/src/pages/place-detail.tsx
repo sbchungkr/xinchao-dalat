@@ -545,7 +545,23 @@ export default function PlaceDetailPage() {
           </div>
         </div>
 
-        <div className="relative -mt-6 mx-3 bg-white dark:bg-[#2A2C2E] rounded-3xl shadow-2xl pb-6 z-10">
+        {/* 광고 히어로 배너 */}
+        <div className="mx-3 mb-2 rounded-2xl overflow-hidden shadow-md" style={{ background: `linear-gradient(135deg, ${primaryColor}ee 0%, ${primaryColor}cc 100%)` }}>
+          <div className="flex items-center justify-between px-4 py-2.5">
+            <div className="flex flex-col gap-0.5">
+              <span className="text-white text-[11px] font-medium opacity-90">다낭여행 필수 앱</span>
+              <span className="text-white text-[22px] font-black leading-tight tracking-tight">씬짜오 다낭</span>
+              <span className="text-white text-[12px] font-medium opacity-90">다낭여행 이거하나면 끝</span>
+            </div>
+            <img
+              src="/ad-mascot.png"
+              alt="씬짜오 다낭 마스코트"
+              className="h-[90px] w-auto object-contain drop-shadow-lg"
+            />
+          </div>
+        </div>
+
+        <div className="relative mx-3 bg-white dark:bg-[#2A2C2E] rounded-3xl shadow-2xl pb-6 z-10">
           <div className="p-5 space-y-5">
             <div>
               <div className="flex items-start justify-between gap-2">
