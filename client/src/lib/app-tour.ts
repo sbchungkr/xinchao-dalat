@@ -69,7 +69,7 @@ export function startAppTour(navigate: (path: string) => void, startFromStep = 0
         },
       },
       {
-        element: "[data-testid='dashboard-grid'] > div:nth-child(1)",
+        element: "[data-testid='dashboard-grid'] > a:nth-child(1)",
         popover: {
           title: "✅ 사전여행 체크리스트",
           description: "여권·비자·항공권·숙박·환전 등 출발 전 준비물을 항목별로 체크하세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
@@ -78,52 +78,52 @@ export function startAppTour(navigate: (path: string) => void, startFromStep = 0
         },
       },
       {
-        element: "[data-testid='dashboard-grid'] > div:nth-child(2)",
+        element: "[data-testid='dashboard-grid'] > a:nth-child(2)",
         popover: {
           title: "🌤 실시간 날씨",
           description: "다낭 현지 실시간 기온·습도·강수 확률을 확인하세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "bottom",
-          align: "start",
+          align: "end",
         },
       },
       {
-        element: "[data-testid='dashboard-grid'] > div:nth-child(3)",
+        element: "[data-testid='dashboard-grid'] > a:nth-child(3)",
         popover: {
           title: "💱 환율/환전/ATM",
           description: "원화·동화·달러 금액을 입력하면 실시간으로 환전금액이 계산됩니다. 현지 환전소의 실시간 환전율과 환전소 위치, 트래블카드, ATM 정보도 확인하세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "bottom",
-          align: "center",
+          align: "start",
         },
       },
       {
-        element: "[data-testid='dashboard-grid'] > div:nth-child(4)",
+        element: "[data-testid='dashboard-grid'] > a:nth-child(4)",
         popover: {
           title: "💡 다낭여행 도우미",
           description: "일정표, 소통카드(베트남어 번역), 공항 입국 팁, 긴급 상황 대처법을 여기서 모두 확인하세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
-          side: "left",
-          align: "start",
+          side: "bottom",
+          align: "end",
         },
       },
       {
-        element: "[data-testid='dashboard-grid'] > div:nth-child(5)",
+        element: "[data-testid='dashboard-grid'] > a:nth-child(5)",
         popover: {
           title: "📍 다낭 필수 관광코스",
           description: "다낭·호이안 필수 명소를 코스별로 정리했습니다. 바나힐·미케비치·호이안 구시가지를 효율적으로 둘러보세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
-          side: "left",
+          side: "top",
           align: "start",
         },
       },
       {
-        element: "[data-testid='dashboard-grid'] > div:nth-child(6)",
+        element: "[data-testid='dashboard-grid'] > a:nth-child(6)",
         popover: {
           title: "🏢 다낭 핫플레이스",
           description: "한인 업소(식당·마사지·카페·마트·병원 등)와 베트남 현지 업소를 카테고리별로 탐색할 수 있습니다.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
-          side: "left",
-          align: "start",
+          side: "top",
+          align: "end",
         },
       },
       {
-        element: "[data-testid='dashboard-grid'] > div:nth-child(7)",
+        element: "[data-testid='dashboard-grid'] > a:nth-child(7)",
         popover: {
           title: "📋 공지/뉴스/게시판",
           description: "공관공지, 현지뉴스, 자유게시판, 질문답변등 게시판기능을 이용해 보세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
@@ -132,12 +132,12 @@ export function startAppTour(navigate: (path: string) => void, startFromStep = 0
         },
       },
       {
-        element: "[data-testid='dashboard-grid'] > div:nth-child(8)",
+        element: "[data-testid='dashboard-grid'] > a:nth-child(8)",
         popover: {
           title: "💼 비즈니스 문의",
           description: "업소 입점 문의·광고·협업 제안·앱 개선 제보·긴급 공지 요청을 보내실 수 있습니다.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "top",
-          align: "start",
+          align: "end",
         },
       },
       {
