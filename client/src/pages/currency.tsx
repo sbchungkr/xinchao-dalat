@@ -407,17 +407,17 @@ export default function Currency() {
         {/* USD-KRW Chart Section - moved here after real-time rate card */}
         <div className="mb-5">
           <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <TrendingUp className="w-5 h-5" style={{ color: primaryColor }} />
-                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">원-달러 환율 차트</h2>
-              </div>
-              <div className="flex gap-1 -mr-2">
+            <div className="flex items-center gap-2 mb-3">
+              <TrendingUp className="w-5 h-5" style={{ color: primaryColor }} />
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">원-달러 환율 차트</h2>
+            </div>
+            <div className="relative">
+              <div className="absolute top-0 right-0 z-10 flex gap-1">
                 {(["day", "week", "month"] as const).map((range) => (
                   <button
                     key={range}
                     onClick={() => setChartRange(range)}
-                    className={`px-3 py-1 text-xs rounded-full transition-colors ${
+                    className={`px-3 py-1 text-xs rounded-full border-0 transition-colors ${
                       chartRange === range
                         ? "text-white"
                         : "bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB]"
@@ -429,60 +429,60 @@ export default function Currency() {
                   </button>
                 ))}
               </div>
+              {historyLoading ? (
+                <div className="h-[200px] flex items-center justify-center">
+                  <div className="w-6 h-6 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
+                </div>
+              ) : historyData?.chartData && historyData.chartData.length > 0 ? (
+                <ResponsiveContainer width="100%" height={200}>
+                  <AreaChart data={historyData.chartData}>
+                    <defs>
+                      <linearGradient id="rateGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor={primaryColor} stopOpacity={0.4}/>
+                        <stop offset="95%" stopColor={primaryColor} stopOpacity={0.05}/>
+                      </linearGradient>
+                    </defs>
+                    <XAxis 
+                      dataKey="displayDate" 
+                      tick={{ fontSize: 10, fill: '#999' }}
+                      tickLine={false}
+                      axisLine={{ stroke: '#E0E0E0' }}
+                      interval="preserveStartEnd"
+                    />
+                    <YAxis 
+                      domain={['auto', 'auto']}
+                      tick={{ fontSize: 10, fill: '#999' }}
+                      tickLine={false}
+                      axisLine={{ stroke: '#E0E0E0' }}
+                      tickFormatter={(value) => `${Math.round(value).toLocaleString()}`}
+                      width={38}
+                    />
+                    <Tooltip 
+                      contentStyle={{ 
+                        backgroundColor: 'white', 
+                        border: '1px solid #E0E0E0',
+                        borderRadius: '8px',
+                        fontSize: '12px'
+                      }}
+                      formatter={(value: number) => [`${value.toLocaleString()}원`, 'USD/KRW']}
+                      labelFormatter={(label) => label}
+                    />
+                    <Area 
+                      type="monotone" 
+                      dataKey="rate" 
+                      stroke={primaryColor} 
+                      strokeWidth={2}
+                      fill="url(#rateGradient)"
+                      activeDot={{ r: 4, fill: primaryColor }}
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="h-[200px] flex items-center justify-center text-[#999999]">
+                  차트 데이터를 불러올 수 없습니다
+                </div>
+              )}
             </div>
-            {historyLoading ? (
-              <div className="h-[200px] flex items-center justify-center">
-                <div className="w-6 h-6 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
-              </div>
-            ) : historyData?.chartData && historyData.chartData.length > 0 ? (
-              <ResponsiveContainer width="100%" height={200}>
-                <AreaChart data={historyData.chartData}>
-                  <defs>
-                    <linearGradient id="rateGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor={primaryColor} stopOpacity={0.4}/>
-                      <stop offset="95%" stopColor={primaryColor} stopOpacity={0.05}/>
-                    </linearGradient>
-                  </defs>
-                  <XAxis 
-                    dataKey="displayDate" 
-                    tick={{ fontSize: 10, fill: '#999' }}
-                    tickLine={false}
-                    axisLine={{ stroke: '#E0E0E0' }}
-                    interval="preserveStartEnd"
-                  />
-                  <YAxis 
-                    domain={['auto', 'auto']}
-                    tick={{ fontSize: 10, fill: '#999' }}
-                    tickLine={false}
-                    axisLine={{ stroke: '#E0E0E0' }}
-                    tickFormatter={(value) => `${Math.round(value).toLocaleString()}`}
-                    width={38}
-                  />
-                  <Tooltip 
-                    contentStyle={{ 
-                      backgroundColor: 'white', 
-                      border: '1px solid #E0E0E0',
-                      borderRadius: '8px',
-                      fontSize: '12px'
-                    }}
-                    formatter={(value: number) => [`${value.toLocaleString()}원`, 'USD/KRW']}
-                    labelFormatter={(label) => label}
-                  />
-                  <Area 
-                    type="monotone" 
-                    dataKey="rate" 
-                    stroke={primaryColor} 
-                    strokeWidth={2}
-                    fill="url(#rateGradient)"
-                    activeDot={{ r: 4, fill: primaryColor }}
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            ) : (
-              <div className="h-[200px] flex items-center justify-center text-[#999999]">
-                차트 데이터를 불러올 수 없습니다
-              </div>
-            )}
           </div>
         </div>
 
@@ -653,17 +653,17 @@ export default function Currency() {
         {/* Kim Gia Exchange Rate History Chart */}
         <div className="mb-5">
           <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-1.5 min-w-0">
-                <TrendingUp className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
-                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">환전소 환전율 추이</h2>
-              </div>
-              <div className="flex gap-0.5 flex-shrink-0 -mr-2">
+            <div className="flex items-center gap-1.5 mb-3">
+              <TrendingUp className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
+              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">환전소 환전율 추이</h2>
+            </div>
+            <div className="relative">
+              <div className="absolute top-0 right-0 z-10 flex gap-1">
                 {(["day", "week", "month"] as const).map((range) => (
                   <button
                     key={`kim-gia-${range}`}
                     onClick={() => setKimGiaChartRange(range)}
-                    className={`px-3 py-1 text-xs rounded-full transition-colors whitespace-nowrap ${
+                    className={`px-3 py-1 text-xs rounded-full border-0 transition-colors ${
                       kimGiaChartRange === range
                         ? "text-white"
                         : "bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB]"
@@ -675,7 +675,6 @@ export default function Currency() {
                   </button>
                 ))}
               </div>
-            </div>
             {kimGiaHistoryLoading ? (
               <div className="h-[300px] flex items-center justify-center">
                 <div className="w-6 h-6 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
@@ -767,6 +766,7 @@ export default function Currency() {
                 <p className="text-xs mt-1">관리 버튼을 눌러 환율을 입력해주세요</p>
               </div>
             )}
+            </div>
           </div>
         </div>
 
