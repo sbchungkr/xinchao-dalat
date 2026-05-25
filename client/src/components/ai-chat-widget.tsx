@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Sparkles, Send, X, ChevronDown, MapPin, Calendar, RotateCcw } from "lucide-react";
+import { Sparkles, Send, X, MapPin, Calendar, RotateCcw } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useLocation } from "wouter";
 
@@ -44,18 +44,26 @@ export function AiChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
+  const [inlineInput, setInlineInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const inlineInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
         inputRef.current?.focus();
-      }, 100);
+      }, 150);
     }
-  }, [isOpen, messages]);
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen) {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages, isLoading]);
 
   const sendMessage = async (text: string) => {
     const trimmed = text.trim();
@@ -75,13 +83,14 @@ export function AiChatWidget() {
           messages: nextMessages.map(m => ({ role: m.role, content: m.content })),
         }),
       });
-      if (!res.ok) throw new Error("API error");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data: AiResponse = await res.json();
       setMessages(prev => [
         ...prev,
         { role: "assistant", content: data.message, response: data },
       ]);
-    } catch {
+    } catch (err) {
+      console.error("AI chat error:", err);
       setMessages(prev => [
         ...prev,
         { role: "assistant", content: "죄송해요, 잠시 후 다시 시도해주세요. 🙏" },
@@ -89,6 +98,21 @@ export function AiChatWidget() {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const openAndSend = (text: string) => {
+    setIsOpen(true);
+    if (text.trim()) {
+      setTimeout(() => sendMessage(text), 100);
+    }
+  };
+
+  const handleInlineSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!inlineInput.trim()) return;
+    const text = inlineInput;
+    setInlineInput("");
+    openAndSend(text);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -108,25 +132,62 @@ export function AiChatWidget() {
 
   return (
     <>
-      {/* ─── 홈 인라인 트리거 ─── */}
-      <button
-        onClick={() => setIsOpen(true)}
-        className="w-full flex items-center gap-3 bg-white dark:bg-[#2A2C2E] rounded-2xl px-4 py-3.5 shadow-sm hover:shadow-md transition-all duration-200 text-left border border-transparent active:scale-[0.98]"
-        style={{ borderColor: `${primaryColor}30` }}
-        data-testid="button-ai-chat-open"
+      {/* ─── 홈 인라인 검색창 ─── */}
+      <div
+        className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-sm overflow-hidden"
+        style={{ border: `1px solid ${primaryColor}30` }}
       >
+        {/* 헤더 */}
         <div
-          className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
-          style={{ backgroundColor: primaryColor }}
+          className="flex items-center gap-2 px-3 py-2"
+          style={{ backgroundColor: `${primaryColor}12` }}
         >
-          <Sparkles className="w-4 h-4 text-white" />
+          <div
+            className="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0"
+            style={{ backgroundColor: primaryColor }}
+          >
+            <Sparkles className="w-3.5 h-3.5 text-white" />
+          </div>
+          <span className="text-xs font-bold" style={{ color: primaryColor }}>
+            AI 여행 도우미
+          </span>
+          <span className="text-[11px] text-[#999] dark:text-[#666]">· 업소추천 · 일정생성 · 여행정보</span>
         </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">AI 여행 도우미</p>
-          <p className="text-xs text-[#999] dark:text-[#666] truncate">업소추천 · 일정생성 · 여행정보 뭐든 물어보세요</p>
+
+        {/* 입력창 */}
+        <form onSubmit={handleInlineSubmit} className="flex items-center gap-2 px-3 py-2.5">
+          <input
+            ref={inlineInputRef}
+            value={inlineInput}
+            onChange={e => setInlineInput(e.target.value)}
+            placeholder="다낭 여행에 대해 뭐든 물어보세요..."
+            className="flex-1 bg-[#F5F5F5] dark:bg-[#1A1A1A] rounded-xl px-3 py-2 text-sm text-[#1A1A1A] dark:text-[#ECEDEE] placeholder-[#BBB] dark:placeholder-[#555] focus:outline-none"
+            data-testid="input-ai-inline"
+          />
+          <button
+            type="submit"
+            disabled={!inlineInput.trim()}
+            className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 transition-all active:scale-90 disabled:opacity-35"
+            style={{ backgroundColor: primaryColor }}
+            data-testid="button-ai-inline-send"
+          >
+            <Send className="w-3.5 h-3.5 text-white" />
+          </button>
+        </form>
+
+        {/* 예제 질문 칩 */}
+        <div className="flex gap-1.5 px-3 pb-3 overflow-x-auto scrollbar-hide">
+          {SUGGEST_CHIPS.map(chip => (
+            <button
+              key={chip}
+              onClick={() => openAndSend(chip)}
+              className="text-[11px] whitespace-nowrap px-2.5 py-1.5 rounded-full bg-[#F5F5F5] dark:bg-[#1A1A1A] text-[#555] dark:text-[#AAA] hover:bg-[#EEE] dark:hover:bg-[#333] transition-colors flex-shrink-0"
+            >
+              {chip}
+            </button>
+          ))}
         </div>
-        <ChevronDown className="w-4 h-4 text-[#BBB] flex-shrink-0" />
-      </button>
+      </div>
 
       {/* ─── 풀스크린 채팅 모달 ─── */}
       {isOpen && (
@@ -144,7 +205,7 @@ export function AiChatWidget() {
               <p className="text-white/70 text-[11px]">씬짜오 다낭 · 업소추천 · 일정생성</p>
             </div>
             <button
-              onClick={() => { setMessages([]); }}
+              onClick={() => { setMessages([]); setInput(""); }}
               className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
               title="대화 초기화"
             >
@@ -161,7 +222,7 @@ export function AiChatWidget() {
 
           {/* 메시지 영역 */}
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
-            {messages.length === 0 && (
+            {messages.length === 0 && !isLoading && (
               <div className="flex flex-col items-center justify-center py-10 gap-4">
                 <div
                   className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-md"
@@ -191,9 +252,8 @@ export function AiChatWidget() {
 
             {messages.map((msg, idx) => (
               <div key={idx} className={`flex flex-col gap-2 ${msg.role === "user" ? "items-end" : "items-start"}`}>
-                {/* 말풍선 */}
                 <div
-                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
                     msg.role === "user"
                       ? "text-white rounded-br-sm"
                       : "bg-white dark:bg-[#2A2C2E] text-[#1A1A1A] dark:text-[#ECEDEE] shadow-sm rounded-bl-sm"
@@ -204,10 +264,10 @@ export function AiChatWidget() {
                 </div>
 
                 {/* recommend: 업소 카드 */}
-                {msg.role === "assistant" && msg.response?.type === "recommend" && msg.response.businesses && msg.response.businesses.length > 0 && (
+                {msg.role === "assistant" && msg.response?.type === "recommend" && (msg.response.businesses?.length ?? 0) > 0 && (
                   <div className="w-full max-w-[95%]">
                     <div className="grid grid-cols-2 gap-2">
-                      {msg.response.businesses.map(biz => (
+                      {msg.response!.businesses!.map(biz => (
                         <button
                           key={biz.id}
                           onClick={() => setLocation(biz.shortId ? `/places/${biz.shortId}` : `/places`)}
@@ -231,18 +291,20 @@ export function AiChatWidget() {
                         </button>
                       ))}
                     </div>
-                    <button
-                      onClick={() => handleNavigate("/places", msg.response?.categoryId)}
-                      className="mt-2 w-full py-2 rounded-xl text-xs font-semibold text-center transition-all"
-                      style={{ backgroundColor: `${primaryColor}15`, color: primaryColor }}
-                    >
-                      전체 목록 보기 →
-                    </button>
+                    {msg.response?.categoryId && (
+                      <button
+                        onClick={() => handleNavigate("/places", msg.response?.categoryId)}
+                        className="mt-2 w-full py-2 rounded-xl text-xs font-semibold text-center"
+                        style={{ backgroundColor: `${primaryColor}15`, color: primaryColor }}
+                      >
+                        전체 목록 보기 →
+                      </button>
+                    )}
                   </div>
                 )}
 
                 {/* itinerary: 일정 제안 */}
-                {msg.role === "assistant" && msg.response?.type === "itinerary" && msg.response.itinerarySuggestions && msg.response.itinerarySuggestions.length > 0 && (
+                {msg.role === "assistant" && msg.response?.type === "itinerary" && (msg.response.itinerarySuggestions?.length ?? 0) > 0 && (
                   <div className="w-full max-w-[95%] bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden">
                     <div className="px-3 py-2 flex items-center gap-2 border-b border-[#F0F0F0] dark:border-[#3A3C3E]">
                       <Calendar className="w-3.5 h-3.5 flex-shrink-0" style={{ color: primaryColor }} />
@@ -250,8 +312,8 @@ export function AiChatWidget() {
                         {msg.response.nights}박{msg.response.days}일 추천 일정
                       </span>
                     </div>
-                    <div className="p-3 space-y-2">
-                      {msg.response.itinerarySuggestions.map((day, i) => (
+                    <div className="p-3 space-y-1.5">
+                      {msg.response.itinerarySuggestions!.map((day, i) => (
                         <p key={i} className="text-xs text-[#444] dark:text-[#BBBBBB] leading-relaxed">{day}</p>
                       ))}
                     </div>

@@ -1273,7 +1273,7 @@ ${relationContext}
   });
 
   // ─── AI 여행 도우미 채팅 ──────────────────────────────────────────────────
-  router.post('/api/ai/chat', async (req, res) => {
+  app.post('/api/ai/chat', async (req: Request, res: Response) => {
     try {
       const { messages } = req.body;
       if (!messages || !Array.isArray(messages)) {
@@ -1295,32 +1295,34 @@ ${relationContext}
 한인업소 카테고리: ${korCats.map(c => `${c.id}(${c.name})`).join(', ')}
 베트남업소 카테고리: ${vnCats.map(c => `${c.id}(${c.name})`).join(', ')}`.trim();
 
-      const systemPrompt = `당신은 씬짜오 다낭(xinchao.co.kr) AI 여행 도우미입니다. 다낭을 방문하는 한국인 여행자를 친근하고 유쾌하게 도와주세요.
+      const systemPrompt = `You are AI travel assistant for 씬짜오 다낭(xinchao.co.kr). Help Korean tourists visiting Danang, Vietnam in a friendly way. Always respond in Korean.
 
+Available categories:
 ${categoryContext}
 
-반드시 다음 JSON 형식으로만 응답하세요 (마크다운 없이 순수 JSON):
+You MUST respond with valid JSON only (no markdown, no code blocks). The response must be a JSON object with this structure:
 {
   "type": "chat" | "recommend" | "itinerary" | "navigate",
-  "message": "사용자에게 표시할 한국어 메시지 (이모지 활용 가능, 2-4문장)",
-  "categoryId": "카테고리ID (recommend/navigate 시 필수)",
+  "message": "한국어 메시지 (이모지 활용, 2-4문장)",
+  "categoryId": "카테고리ID (recommend/navigate 타입 필수)",
   "origin": "korean 또는 vietnamese",
-  "nights": 숫자 (itinerary 시),
-  "days": 숫자 (itinerary 시),
-  "itinerarySuggestions": ["1일차: ...", "2일차: ..."] (itinerary 시),
-  "navigateUrl": "/places?..." (navigate 시)
+  "nights": 숫자 (itinerary 타입),
+  "days": 숫자 (itinerary 타입),
+  "itinerarySuggestions": ["1일차: ...", "2일차: ..."] (itinerary 타입),
+  "navigateUrl": "/places?..." (navigate 타입)
 }
 
-type 선택 규칙:
-- 업소/맛집/마사지/카페/네일 등 추천 요청 → "recommend"
+type selection rules:
+- 업소/맛집/마사지/카페/네일 등 추천 → "recommend"
 - 여행 일정/코스/루트 요청 → "itinerary"
-- 필터/조건 검색(지금 열린 곳, 유튜버 할인 등) → "navigate"
-- 환율/날씨/일반 여행 정보 → "chat"
+- 필터/조건 검색(지금 열린 곳 등) → "navigate"
+- 환율/날씨/일반 정보 → "chat"
 
-navigateUrl 예시:
-- 마사지 카테고리: /places (expandedCategory는 클라이언트가 처리)
-- 지금 영업중: /places?openNow=true
-- 유튜버 제휴: /places?partner=youtuber-danangcutie`;
+JSON response examples:
+- 마사지 추천: {"type":"recommend","message":"...","categoryId":"massage","origin":"korean"}
+- 일정 요청: {"type":"itinerary","message":"...","nights":2,"days":3,"itinerarySuggestions":["1일차: ...","2일차: ...","3일차: ..."]}
+- 일반 질문: {"type":"chat","message":"..."}`;
+
 
       const response = await openai.chat.completions.create({
         model: "gpt-4o-mini",
@@ -1328,7 +1330,7 @@ navigateUrl 예시:
           { role: "system", content: systemPrompt },
           ...messages.slice(-8).map((m: any) => ({ role: m.role, content: m.content })),
         ],
-        max_completion_tokens: 800,
+        max_tokens: 800,
         response_format: { type: "json_object" },
       });
 
