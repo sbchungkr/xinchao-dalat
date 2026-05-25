@@ -274,8 +274,8 @@ export default function Currency() {
   
   // 눈금 라벨 매핑
   const tickLabels: Record<number, string> = {
-    0: '80K',
-    100: '90K',
+    0: '800K',
+    100: '900K',
     120: '2.6M',
     220: '2.7M',
   };
