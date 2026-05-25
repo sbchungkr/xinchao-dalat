@@ -357,54 +357,7 @@ export default function Currency() {
       />
 
       <div className="px-4 py-4 max-w-4xl mx-auto">
-        <div className="mb-5" data-testid="rate-header-card">
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
-                <Coins className="w-5 h-5" style={{ color: primaryColor }} />
-                실시간 기준환율
-              </h2>
-              <button
-                className="w-7 h-7 rounded-lg flex items-center justify-center border-none cursor-pointer transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
-                style={{ backgroundColor: `${primaryColor}20` }}
-                onClick={refetch}
-                disabled={loading}
-                data-testid="button-refresh-rate"
-              >
-                {loading ? (
-                  <div className="w-3.5 h-3.5 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
-                ) : (
-                  <RefreshCw className="w-3.5 h-3.5" style={{ color: primaryColor }} />
-                )}
-              </button>
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              {[
-                { key: "usd-krw" as const, label: "원 - 달러", value: `$1=${rateDisplay.krwPerUsd.toLocaleString()}원` },
-                { key: "krw-vnd" as const, label: "원 - 동", value: `1원=${rateDisplay.vndPerKrw}동` },
-                { key: "usd-vnd" as const, label: "달러 - 동", value: `$1=${rateDisplay.vndPerUsd.toLocaleString()}동` },
-              ].map((pair) => {
-                const active = selectedPair === pair.key;
-                return (
-                  <button
-                    key={pair.key}
-                    onClick={() => setSelectedPair(pair.key)}
-                    className="rounded-2xl px-2 py-3 bg-[#F8F8F8] dark:bg-[#2A2A2A] transition-all text-center cursor-pointer"
-                    data-testid={`rate-pair-${pair.key}`}
-                  >
-                    <div className="text-[11px] text-[#999999] mb-1">{pair.label}</div>
-                    <div className="text-sm font-bold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{pair.value}</div>
-                  </button>
-                );
-              })}
-            </div>
-            {lastUpdated && (
-              <div className="text-center text-xs text-[#999999] mt-2">마지막 업데이트: {lastUpdated}</div>
-            )}
-          </div>
-        </div>
-
-        {/* USD-KRW Chart Section - moved here after real-time rate card */}
+        {/* USD-KRW Chart Section */}
         <div className="mb-5">
           <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
             <div className="flex items-center gap-2 mb-3">
