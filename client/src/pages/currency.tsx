@@ -1,7 +1,12 @@
 import { useState, useEffect, useMemo } from "react";
-import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar, TrendingUp, Settings, Lock, X, Calculator, Landmark, ChevronRight, Lightbulb } from "lucide-react";
+import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar, TrendingUp, Settings, Lock, X, Calculator, Landmark, ChevronRight, Lightbulb, ChevronDown, Banknote } from "lucide-react";
 import { useCurrency } from "@/hooks/useCurrency";
 import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
+import {
+  TRAVEL_GUIDE_CARDS, BANKS, FEE_MATRIX, CARD_ID_ORDER, CARD_LIMITS,
+  MASTER_ATM_STEPS, UNIONPAY_ATM_STEPS, ATM_NOTES,
+  type FeeStatus,
+} from "@/lib/atm-guide-data";
 import { useTheme } from "@/components/theme-provider";
 import { PageHeader } from "@/components/page-header";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -165,6 +170,10 @@ export default function Currency() {
       return response.json();
     },
   });
+
+  // ATM 가이드 state
+  const [selectedAtmCard, setSelectedAtmCard] = useState<string | null>(null);
+  const [selectedAtmBank, setSelectedAtmBank] = useState<string | null>(null);
 
   // Admin modal state
   const [showAdminModal, setShowAdminModal] = useState(false);
@@ -913,6 +922,205 @@ export default function Currency() {
             </div>
           ))}
         </div>
+
+        {/* ===== ATM 이용 가이드 ===== */}
+        {(() => {
+          const cardIdx = selectedAtmCard ? CARD_ID_ORDER.indexOf(selectedAtmCard) : -1;
+          const card = selectedAtmCard ? TRAVEL_GUIDE_CARDS.find(c => c.id === selectedAtmCard) : null;
+          const limits = selectedAtmCard ? CARD_LIMITS[selectedAtmCard] : null;
+          const bankInfo = selectedAtmBank ? BANKS.find(b => b.id === selectedAtmBank) : null;
+          const atmSteps = selectedAtmBank && card
+            ? (card.network === 'unionpay' ? UNIONPAY_ATM_STEPS[selectedAtmBank] : MASTER_ATM_STEPS[selectedAtmBank]) ?? []
+            : [];
+
+          const feeLabel = (s: FeeStatus) =>
+            s === 'free' ? 'O(무료)' : s === 'limited' ? 'O(무료제한)' : 'X(유료)';
+          const feeBg = (s: FeeStatus) =>
+            s === 'free' ? 'bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-300 dark:border-emerald-700'
+            : s === 'limited' ? 'bg-amber-50 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-700'
+            : 'bg-gray-50 dark:bg-[#2A2C2E] border border-gray-200 dark:border-[#444]';
+          const feeText = (s: FeeStatus) =>
+            s === 'free' ? 'text-emerald-700 dark:text-emerald-400'
+            : s === 'limited' ? 'text-amber-700 dark:text-amber-400'
+            : 'text-gray-400 dark:text-gray-500';
+
+          return (
+            <div className="mb-5">
+              <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1 flex items-center gap-2">
+                  <Banknote className="w-5 h-5" style={{ color: primaryColor }} />
+                  ATM 이용 가이드
+                </h2>
+                <p className="text-xs text-[#999] mb-4">트래블카드 선택 → 무료 ATM 확인 → 사용 방법 안내</p>
+
+                {/* Step 1: 카드 선택 */}
+                <div className="mb-4">
+                  <div className="text-xs font-semibold text-[#666] dark:text-[#AAA] mb-2 flex items-center gap-1">
+                    <span className="w-5 h-5 rounded-full flex items-center justify-center text-white text-[10px] font-bold" style={{ backgroundColor: primaryColor }}>1</span>
+                    내 트래블카드 선택
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {TRAVEL_GUIDE_CARDS.map((c) => {
+                      const isSelected = selectedAtmCard === c.id;
+                      return (
+                        <button
+                          key={c.id}
+                          onClick={() => { setSelectedAtmCard(isSelected ? null : c.id); setSelectedAtmBank(null); }}
+                          className={`flex items-center gap-2 px-3 py-2 rounded-xl border-0 text-left transition-all duration-150 ${
+                            isSelected
+                              ? 'text-white shadow-md'
+                              : 'bg-[#F5F5F5] dark:bg-[#2A2C2E] text-[#333] dark:text-[#DDD]'
+                          }`}
+                          style={isSelected ? { backgroundColor: c.color } : {}}
+                          data-testid={`atm-guide-card-${c.id}`}
+                        >
+                          <CreditCard className="w-4 h-4 flex-shrink-0" />
+                          <div className="min-w-0">
+                            <div className="text-xs font-semibold leading-tight truncate">{c.name}</div>
+                            <div className="text-[10px] opacity-70">({c.subName})</div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Step 2: 출금 한도 + 은행 선택 */}
+                {selectedAtmCard && limits && card && (
+                  <div className="mb-4">
+                    {/* 출금 한도 */}
+                    <div className="text-xs font-semibold text-[#666] dark:text-[#AAA] mb-2 flex items-center gap-1">
+                      <span className="w-5 h-5 rounded-full flex items-center justify-center text-white text-[10px] font-bold" style={{ backgroundColor: primaryColor }}>2</span>
+                      {card.name} ({card.subName}) 출금 한도
+                    </div>
+                    <div className="rounded-xl overflow-hidden mb-3" style={{ border: `1px solid ${primaryColor}30` }}>
+                      <table className="w-full text-xs">
+                        <thead>
+                          <tr style={{ backgroundColor: `${primaryColor}15` }}>
+                            <th className="p-2 text-left font-semibold text-[#555] dark:text-[#AAA]">구분</th>
+                            <th className="p-2 text-center font-semibold text-[#555] dark:text-[#AAA]">1회</th>
+                            <th className="p-2 text-center font-semibold text-[#555] dark:text-[#AAA]">1일</th>
+                            <th className="p-2 text-center font-semibold text-[#555] dark:text-[#AAA]">1월</th>
+                          </tr>
+                        </thead>
+                        <tbody className="text-[#333] dark:text-[#DDD]">
+                          <tr className="border-t border-[#eee] dark:border-[#333]">
+                            <td className="p-2 font-medium">ATM 출금</td>
+                            <td className="p-2 text-center">{limits.atm1time}</td>
+                            <td className="p-2 text-center">{limits.atm1day}</td>
+                            <td className="p-2 text-center">{limits.atm1month}</td>
+                          </tr>
+                          <tr className="border-t border-[#eee] dark:border-[#333]">
+                            <td className="p-2 font-medium">오프라인</td>
+                            <td className="p-2 text-center">—</td>
+                            <td className="p-2 text-center">{limits.offline1day}</td>
+                            <td className="p-2 text-center">{limits.offline1month}</td>
+                          </tr>
+                          <tr className="border-t border-[#eee] dark:border-[#333]">
+                            <td className="p-2 font-medium">외화충전</td>
+                            <td className="p-2 text-center" colSpan={3}>{limits.chargeLimit}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    {/* 은행 선택 */}
+                    <div className="text-xs font-semibold text-[#666] dark:text-[#AAA] mb-2 flex items-center gap-1">
+                      <span className="w-5 h-5 rounded-full flex items-center justify-center text-white text-[10px] font-bold" style={{ backgroundColor: primaryColor }}>3</span>
+                      ATM 사용할 은행 선택
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {BANKS.map((bank) => {
+                        const feeRow = FEE_MATRIX[bank.id];
+                        const status: FeeStatus = cardIdx >= 0 ? (feeRow?.[cardIdx] ?? 'paid') : 'paid';
+                        const isSelected = selectedAtmBank === bank.id;
+                        return (
+                          <button
+                            key={bank.id}
+                            onClick={() => setSelectedAtmBank(isSelected ? null : bank.id)}
+                            className={`flex flex-col gap-0.5 px-3 py-2 rounded-xl border-0 text-left transition-all duration-150 ${feeBg(status)}`}
+                            style={isSelected ? { outline: `2px solid ${primaryColor}`, outlineOffset: '2px' } : {}}
+                            data-testid={`atm-guide-bank-${bank.id}`}
+                          >
+                            <span className={`text-xs font-bold ${feeText(status)}`}>{bank.name}</span>
+                            <span className={`text-[10px] font-medium ${feeText(status)}`}>{feeLabel(status)}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: ATM 사용 단계 */}
+                {selectedAtmBank && bankInfo && (
+                  <div>
+                    <div className="text-xs font-semibold text-[#666] dark:text-[#AAA] mb-2 flex items-center gap-1">
+                      <span className="w-5 h-5 rounded-full flex items-center justify-center text-white text-[10px] font-bold" style={{ backgroundColor: primaryColor }}>4</span>
+                      {bankInfo.name} ATM 사용 방법
+                    </div>
+                    <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${primaryColor}30` }}>
+                      {/* 은행 정보 헤더 */}
+                      <div className="px-3 py-2 flex items-center justify-between" style={{ backgroundColor: `${primaryColor}15` }}>
+                        <div>
+                          <span className="text-xs font-bold text-[#333] dark:text-[#EEE]">{bankInfo.name}</span>
+                          <span className="text-[10px] text-[#888] ml-2">({bankInfo.network === 'unionpay' ? '유니온페이' : '마스터/비자'})</span>
+                        </div>
+                        <span className="text-[10px] text-[#888]">{bankInfo.withdrawInfo}</span>
+                      </div>
+                      <div className="px-3 py-1 bg-[#fffbea] dark:bg-[#2A2800] border-b border-[#eee] dark:border-[#444]">
+                        <span className="text-[10px] text-amber-700 dark:text-amber-400">📍 {bankInfo.atmLocation}</span>
+                      </div>
+                      {atmSteps.length > 0 ? (
+                        <div className="divide-y divide-[#F0F0F0] dark:divide-[#333]">
+                          {atmSteps.map((s) => (
+                            <div key={s.step} className="flex items-start gap-2.5 px-3 py-2.5">
+                              <span className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold mt-0.5 ${
+                                s.step === 0 ? 'bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400'
+                                : 'bg-[#F0F0F0] dark:bg-[#333] text-[#666] dark:text-[#AAA]'
+                              }`}>
+                                {s.step === 0 ? '!' : s.step}
+                              </span>
+                              <span className={`text-xs leading-relaxed flex-1 ${
+                                s.content.startsWith('⚠️')
+                                  ? 'text-red-600 dark:text-red-400 font-medium'
+                                  : 'text-[#333] dark:text-[#DDD]'
+                              }`}>{s.content}</span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="p-4 text-center text-xs text-[#999]">
+                          선택한 카드로 이 은행 ATM 정보가 없습니다.
+                        </div>
+                      )}
+                    </div>
+
+                    {/* 위치 안내 */}
+                    <button
+                      onClick={() => searchATM(`${bankInfo.name} ATM 다낭`)}
+                      className="mt-2 w-full py-2 rounded-xl border-0 flex items-center justify-center gap-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
+                      style={{ backgroundColor: primaryColor }}
+                    >
+                      <MapPin className="w-3.5 h-3.5" />
+                      {bankInfo.name} ATM 지도에서 찾기
+                    </button>
+                  </div>
+                )}
+
+                {/* 참고사항 */}
+                <div className="mt-4 rounded-xl p-3" style={{ backgroundColor: `${primaryColor}08` }}>
+                  <div className="text-xs font-semibold mb-2" style={{ color: primaryColor }}>📌 참고사항</div>
+                  {ATM_NOTES.map((note, i) => (
+                    <div key={i} className="flex items-start gap-1.5 mb-1.5 last:mb-0">
+                      <span className="text-[10px] text-[#999] flex-shrink-0 mt-0.5">{i + 1}.</span>
+                      <span className="text-[10px] text-[#666] dark:text-[#AAA] leading-relaxed">{note}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          );
+        })()}
 
         <div className="mb-5">
           <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
