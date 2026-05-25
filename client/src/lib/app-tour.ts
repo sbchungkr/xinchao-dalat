@@ -22,7 +22,10 @@ const FEATURE_STEP_PAGES: Record<number, Omit<TourPageState, "nextHomeStep">> = 
   9: { path: "/business-inquiry",title: "💼 비즈니스 문의",       description: "업소 입점 문의, 광고, 협업 제안, 앱 개선 제보를 여기서 보내주세요." },
 };
 
-export function startAppTour(navigate: (path: string) => void, startFromStep = 0) {
+export const FIRST_TOUR_KEY = "xinchao_first_tour_done";
+
+export function startAppTour(navigate: (path: string) => void, primaryColor = "#5DBDBD", startFromStep = 0) {
+  document.documentElement.style.setProperty("--driver-tour-color", primaryColor);
   const driverObj = driver({
     showProgress: true,
     nextBtnText: "다음 →",

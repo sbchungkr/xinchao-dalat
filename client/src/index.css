@@ -506,8 +506,15 @@ body.payment-modal-open {
   line-height: 1.6 !important;
 }
 .driver-popover-next-btn,
-.driver-popover-prev-btn,
 .driver-popover-done-btn {
+  font-size: 15px !important;
+  padding: 8px 18px !important;
+  border-radius: 10px !important;
+  background-color: var(--driver-tour-color, #5DBDBD) !important;
+  color: #fff !important;
+  border: none !important;
+}
+.driver-popover-prev-btn {
   font-size: 15px !important;
   padding: 8px 18px !important;
   border-radius: 10px !important;

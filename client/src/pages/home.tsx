@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { startAppTour, APP_TOUR_FLAG } from "@/lib/app-tour";
+import { startAppTour, APP_TOUR_FLAG, FIRST_TOUR_KEY } from "@/lib/app-tour";
 import { 
   CheckSquare, 
   Cloud, 
@@ -198,10 +198,20 @@ export default function Home() {
     const startStep = parseInt(flag, 10);
     const step = isNaN(startStep) ? 0 : startStep;
     const timer = setTimeout(() => {
-      startAppTour(navigate, step);
+      startAppTour(navigate, primaryColor, step);
     }, 600);
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (!user) return;
+    if (localStorage.getItem(FIRST_TOUR_KEY)) return;
+    localStorage.setItem(FIRST_TOUR_KEY, "1");
+    const timer = setTimeout(() => {
+      startAppTour(navigate, primaryColor, 0);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [user?.id]);
 
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
@@ -303,8 +313,8 @@ export default function Home() {
 
       {/* Guide Banner with Screenshots */}
       {showGuideBanner && (
-      <div className="px-2 sm:px-3 md:px-4 pb-4" data-testid="guide-banner">
-        <div onClick={() => { trackBannerEvent("guide_banner_click"); startAppTour(navigate, 0); }}>
+      <div className="px-2 sm:px-3 md:px-4 pb-1" data-testid="guide-banner">
+        <div onClick={() => { trackBannerEvent("guide_banner_click"); startAppTour(navigate, primaryColor, 0); }}>
           <div
             className="rounded-2xl overflow-hidden shadow-sm cursor-pointer"
             style={{ border: `1.5px solid ${primaryColor}40` }}
