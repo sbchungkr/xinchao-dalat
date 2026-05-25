@@ -301,11 +301,6 @@ export default function Home() {
         </div>
       </main>
 
-      {/* AI 여행 도우미 */}
-      <div className="px-2 sm:px-3 md:px-4 pb-3">
-        <AiChatWidget />
-      </div>
-
       {/* Guide Banner with Screenshots */}
       {showGuideBanner && (
       <div className="px-2 sm:px-3 md:px-4 pb-4" data-testid="guide-banner">
