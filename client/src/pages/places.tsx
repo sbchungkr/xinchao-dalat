@@ -2661,16 +2661,16 @@ export default function Places() {
 
       {/* 광고 히어로 배너 */}
       <div className="mx-1 mt-1 mb-0 rounded-xl overflow-hidden shadow-sm bg-white">
-        <div className="flex items-center gap-2 px-2 py-1.5">
+        <div className="flex items-center gap-3 px-4 py-3">
           <img
             src="/ad-mascot.png"
             alt="씬짜오 다낭 마스코트"
-            className="h-[80px] w-auto object-contain flex-shrink-0"
+            className="h-[110px] w-auto object-contain flex-shrink-0"
           />
-          <div className="flex flex-col justify-center gap-0.5">
-            <span className="text-[10px] font-semibold text-[#999]">다낭여행 필수 앱</span>
-            <span className="text-[22px] font-black leading-tight" style={{ color: primaryColor }}>씬짜오 다낭</span>
-            <span className="text-[12px] font-medium text-[#555]">다낭여행 이거하나면 끝</span>
+          <div className="flex flex-col justify-center gap-1">
+            <span className="text-[11px] font-semibold text-[#999]">다낭여행 필수 앱</span>
+            <span className="text-[26px] font-black leading-tight" style={{ color: primaryColor }}>씬짜오 다낭</span>
+            <span className="text-[13px] font-medium text-[#555]">다낭여행 이거하나면 끝</span>
           </div>
         </div>
       </div>
