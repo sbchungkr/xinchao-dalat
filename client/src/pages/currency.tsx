@@ -417,7 +417,7 @@ export default function Currency() {
                   <button
                     key={range}
                     onClick={() => setChartRange(range)}
-                    className={`px-3 py-1 text-xs rounded-full border-0 transition-colors ${
+                    className={`px-2.5 py-0.5 text-xs rounded-full border-0 transition-colors ${
                       chartRange === range
                         ? "text-white"
                         : "bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB]"
@@ -429,6 +429,7 @@ export default function Currency() {
                   </button>
                 ))}
               </div>
+              <div className="pt-7">
               {historyLoading ? (
                 <div className="h-[200px] flex items-center justify-center">
                   <div className="w-6 h-6 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
@@ -482,6 +483,7 @@ export default function Currency() {
                   차트 데이터를 불러올 수 없습니다
                 </div>
               )}
+              </div>
             </div>
           </div>
         </div>
@@ -663,7 +665,7 @@ export default function Currency() {
                   <button
                     key={`kim-gia-${range}`}
                     onClick={() => setKimGiaChartRange(range)}
-                    className={`px-3 py-1 text-xs rounded-full border-0 transition-colors ${
+                    className={`px-2.5 py-0.5 text-xs rounded-full border-0 transition-colors ${
                       kimGiaChartRange === range
                         ? "text-white"
                         : "bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB]"
@@ -675,6 +677,7 @@ export default function Currency() {
                   </button>
                 ))}
               </div>
+              <div className="pt-7">
             {kimGiaHistoryLoading ? (
               <div className="h-[300px] flex items-center justify-center">
                 <div className="w-6 h-6 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
@@ -766,6 +769,7 @@ export default function Currency() {
                 <p className="text-xs mt-1">관리 버튼을 눌러 환율을 입력해주세요</p>
               </div>
             )}
+              </div>
             </div>
           </div>
         </div>
