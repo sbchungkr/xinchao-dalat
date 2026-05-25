@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Sparkles, Send, X, MapPin, Calendar, RotateCcw } from "lucide-react";
+import { Sparkles, Send, X, MapPin, Calendar, RotateCcw, ChevronRight, Loader2 } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useLocation } from "wouter";
 
@@ -34,20 +34,27 @@ interface AiResponse {
 const SUGGEST_CHIPS = [
   "안트엉 마사지 추천해줘 💆",
   "2박3일 커플 일정 짜줘 📅",
-  "한시장 근처 맛집 알려줘 🍽️",
+  "점심메뉴 추천해줘 🍽️",
   "다낭 필수 관광지는? 🗺️",
 ];
 
 export function AiChatWidget() {
   const { primaryColor } = useTheme();
   const [, setLocation] = useLocation();
+
+  // ─── 풀스크린 모달 상태 ───
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
-  const [inlineInput, setInlineInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // ─── 인라인 검색창 상태 ───
+  const [inlineInput, setInlineInput] = useState("");
+  const [inlineLoading, setInlineLoading] = useState(false);
+  const [inlineResult, setInlineResult] = useState<AiResponse | null>(null);
+  const [inlineQuery, setInlineQuery] = useState("");
   const inlineInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -65,6 +72,7 @@ export function AiChatWidget() {
     }
   }, [messages, isLoading]);
 
+  // ─── 모달 내 메시지 전송 ───
   const sendMessage = async (text: string) => {
     const trimmed = text.trim();
     if (!trimmed || isLoading) return;
@@ -100,22 +108,68 @@ export function AiChatWidget() {
     }
   };
 
-  const openAndSend = (text: string) => {
-    setIsOpen(true);
-    if (text.trim()) {
-      setTimeout(() => sendMessage(text), 100);
+  // ─── 인라인 전송: 모달 없이 API 직접 호출 ───
+  const handleInlineSubmit = async (text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed || inlineLoading) return;
+
+    setInlineInput("");
+    setInlineResult(null);
+    setInlineQuery(trimmed);
+    setInlineLoading(true);
+
+    try {
+      const res = await fetch("/api/ai/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: [{ role: "user", content: trimmed }],
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: AiResponse = await res.json();
+
+      if (data.type === "recommend" && (data.businesses?.length ?? 0) > 0) {
+        // recommend 타입 + 업소 있음 → 인라인으로 카드 표시
+        setInlineResult(data);
+      } else {
+        // 다른 타입 → 모달 열고 결과 표시
+        const userMsg: ChatMessage = { role: "user", content: trimmed };
+        const assistantMsg: ChatMessage = { role: "assistant", content: data.message, response: data };
+        setMessages([userMsg, assistantMsg]);
+        setIsOpen(true);
+      }
+    } catch (err) {
+      console.error("Inline AI error:", err);
+      setInlineResult({ type: "chat", message: "죄송해요, 잠시 후 다시 시도해주세요. 🙏" });
+    } finally {
+      setInlineLoading(false);
     }
   };
 
-  const handleInlineSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!inlineInput.trim()) return;
-    const text = inlineInput;
-    setInlineInput("");
-    openAndSend(text);
+  // 칩 클릭 → 인라인 전송
+  const handleChipClick = (chip: string) => {
+    handleInlineSubmit(chip);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  // 모달 열고 현재 인라인 대화 이어가기
+  const openModalWithContext = () => {
+    if (inlineQuery && inlineResult) {
+      const userMsg: ChatMessage = { role: "user", content: inlineQuery };
+      const assistantMsg: ChatMessage = { role: "assistant", content: inlineResult.message, response: inlineResult };
+      setMessages([userMsg, assistantMsg]);
+    }
+    setIsOpen(true);
+  };
+
+  const handleKeyDownInline = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleInlineSubmit(inlineInput);
+    }
+  };
+
+  const handleKeyDownModal = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       sendMessage(input);
@@ -130,9 +184,11 @@ export function AiChatWidget() {
     setLocation(url || "/places");
   };
 
+  const displayedBusinesses = inlineResult?.businesses?.slice(0, 3) ?? [];
+
   return (
     <>
-      {/* ─── 홈 인라인 검색창 ─── */}
+      {/* ─── 홈 인라인 위젯 ─── */}
       <div
         className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-sm overflow-hidden"
         style={{ border: `1px solid ${primaryColor}30` }}
@@ -155,38 +211,131 @@ export function AiChatWidget() {
         </div>
 
         {/* 입력창 */}
-        <form onSubmit={handleInlineSubmit} className="flex items-center gap-2 px-3 py-2.5">
+        <div className="flex items-center gap-2 px-3 py-2.5">
           <input
             ref={inlineInputRef}
             value={inlineInput}
             onChange={e => setInlineInput(e.target.value)}
+            onKeyDown={handleKeyDownInline}
             placeholder="다낭 여행에 대해 뭐든 물어보세요..."
             className="flex-1 bg-[#F5F5F5] dark:bg-[#1A1A1A] rounded-xl px-3 py-2 text-sm text-[#1A1A1A] dark:text-[#ECEDEE] placeholder-[#BBB] dark:placeholder-[#555] focus:outline-none"
+            disabled={inlineLoading}
             data-testid="input-ai-inline"
           />
           <button
-            type="submit"
-            disabled={!inlineInput.trim()}
+            onClick={() => handleInlineSubmit(inlineInput)}
+            disabled={!inlineInput.trim() || inlineLoading}
             className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 transition-all active:scale-90 disabled:opacity-35"
             style={{ backgroundColor: primaryColor }}
             data-testid="button-ai-inline-send"
           >
-            <Send className="w-3.5 h-3.5 text-white" />
+            {inlineLoading
+              ? <Loader2 className="w-3.5 h-3.5 text-white animate-spin" />
+              : <Send className="w-3.5 h-3.5 text-white" />
+            }
           </button>
-        </form>
-
-        {/* 예제 질문 칩 */}
-        <div className="flex gap-1.5 px-3 pb-3 overflow-x-auto scrollbar-hide">
-          {SUGGEST_CHIPS.map(chip => (
-            <button
-              key={chip}
-              onClick={() => openAndSend(chip)}
-              className="text-[11px] whitespace-nowrap px-2.5 py-1.5 rounded-full bg-[#F5F5F5] dark:bg-[#1A1A1A] text-[#555] dark:text-[#AAA] hover:bg-[#EEE] dark:hover:bg-[#333] transition-colors flex-shrink-0"
-            >
-              {chip}
-            </button>
-          ))}
         </div>
+
+        {/* 예제 칩 (결과 없을 때만) */}
+        {!inlineResult && !inlineLoading && (
+          <div className="flex gap-1.5 px-3 pb-3 overflow-x-auto scrollbar-hide">
+            {SUGGEST_CHIPS.map(chip => (
+              <button
+                key={chip}
+                onClick={() => handleChipClick(chip)}
+                className="text-[11px] whitespace-nowrap px-2.5 py-1.5 rounded-full bg-[#F5F5F5] dark:bg-[#1A1A1A] text-[#555] dark:text-[#AAA] hover:bg-[#EEE] dark:hover:bg-[#333] transition-colors flex-shrink-0"
+              >
+                {chip}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* 로딩 인디케이터 */}
+        {inlineLoading && (
+          <div className="px-3 pb-3 flex items-center gap-2">
+            <div className="flex gap-1">
+              {[0, 1, 2].map(i => (
+                <div
+                  key={i}
+                  className="w-1.5 h-1.5 rounded-full animate-bounce"
+                  style={{ backgroundColor: primaryColor, animationDelay: `${i * 0.15}s` }}
+                />
+              ))}
+            </div>
+            <span className="text-xs text-[#999]">AI가 검색 중...</span>
+          </div>
+        )}
+
+        {/* 인라인 결과: recommend 업소카드 */}
+        {inlineResult && inlineResult.type === "recommend" && displayedBusinesses.length > 0 && (
+          <div className="px-3 pb-3">
+            {/* 질문 요약 + 다시 검색 */}
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[11px] text-[#888] dark:text-[#666] truncate max-w-[70%]">
+                "{inlineQuery}"
+              </span>
+              <button
+                onClick={() => { setInlineResult(null); setInlineQuery(""); }}
+                className="text-[11px] text-[#BBB] dark:text-[#555] flex items-center gap-0.5 hover:text-[#999]"
+              >
+                <RotateCcw className="w-2.5 h-2.5" /> 다시
+              </button>
+            </div>
+
+            {/* 업소 카드 가로 스크롤 (3개) */}
+            <div className="grid grid-cols-3 gap-2">
+              {displayedBusinesses.map(biz => (
+                <button
+                  key={biz.id}
+                  onClick={() => setLocation(biz.shortId ? `/places/${biz.shortId}` : `/places`)}
+                  className="bg-[#F8F8F8] dark:bg-[#1A1A1A] rounded-xl overflow-hidden text-left active:scale-[0.96] transition-all"
+                >
+                  <div className="aspect-square overflow-hidden bg-[#E8E8E8] dark:bg-[#2A2A2A]">
+                    {biz.mainImage ? (
+                      <img src={biz.mainImage} alt={biz.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <MapPin className="w-4 h-4 text-[#CCC]" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="px-1.5 py-1.5">
+                    <p className="text-[10px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-2 leading-tight">{biz.name}</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            {/* AI 메시지 + 더보기 */}
+            <div className="mt-2 flex items-start justify-between gap-2">
+              <p className="text-[11px] text-[#666] dark:text-[#999] line-clamp-2 flex-1">{inlineResult.message}</p>
+              <button
+                onClick={openModalWithContext}
+                className="flex-shrink-0 flex items-center gap-0.5 text-[11px] font-semibold whitespace-nowrap"
+                style={{ color: primaryColor }}
+              >
+                더보기 <ChevronRight className="w-3 h-3" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* 인라인 결과: 오류/기타 메시지 (recommend 아닌 경우는 모달로 가지만 오류는 여기서) */}
+        {inlineResult && inlineResult.type === "chat" && !inlineResult.businesses?.length && (
+          <div className="px-3 pb-3">
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-[11px] text-[#888] dark:text-[#666] truncate max-w-[70%]">"{inlineQuery}"</span>
+              <button
+                onClick={() => { setInlineResult(null); setInlineQuery(""); }}
+                className="text-[11px] text-[#BBB] dark:text-[#555] flex items-center gap-0.5"
+              >
+                <RotateCcw className="w-2.5 h-2.5" /> 다시
+              </button>
+            </div>
+            <p className="text-xs text-[#444] dark:text-[#BBB] leading-relaxed">{inlineResult.message}</p>
+          </div>
+        )}
       </div>
 
       {/* ─── 풀스크린 채팅 모달 ─── */}
@@ -232,9 +381,7 @@ export function AiChatWidget() {
                 </div>
                 <div className="text-center">
                   <p className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] text-base">안녕하세요! 👋</p>
-                  <p className="text-sm text-[#666] dark:text-[#999] mt-1">
-                    다낭 여행에 대해 뭐든 물어보세요
-                  </p>
+                  <p className="text-sm text-[#666] dark:text-[#999] mt-1">다낭 여행에 대해 뭐든 물어보세요</p>
                 </div>
                 <div className="flex flex-col gap-2 w-full max-w-sm">
                   {SUGGEST_CHIPS.map(chip => (
@@ -266,32 +413,32 @@ export function AiChatWidget() {
                 {/* recommend: 업소 카드 */}
                 {msg.role === "assistant" && msg.response?.type === "recommend" && (msg.response.businesses?.length ?? 0) > 0 && (
                   <div className="w-full max-w-[95%]">
-                    <div className="grid grid-cols-2 gap-2">
-                      {msg.response!.businesses!.map(biz => (
+                    <div className="grid grid-cols-3 gap-2">
+                      {msg.response!.businesses!.slice(0, 3).map(biz => (
                         <button
                           key={biz.id}
                           onClick={() => setLocation(biz.shortId ? `/places/${biz.shortId}` : `/places`)}
                           className="bg-white dark:bg-[#2A2C2E] rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all text-left active:scale-[0.97]"
                         >
-                          <div className="aspect-[16/9] overflow-hidden bg-[#E0E0E0] dark:bg-[#3A3C3E]">
+                          <div className="aspect-square overflow-hidden bg-[#E0E0E0] dark:bg-[#3A3C3E]">
                             {biz.mainImage ? (
                               <img src={biz.mainImage} alt={biz.name} className="w-full h-full object-cover" />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center">
-                                <MapPin className="w-5 h-5 text-[#BBB]" />
+                                <MapPin className="w-4 h-4 text-[#BBB]" />
                               </div>
                             )}
                           </div>
-                          <div className="px-2 py-1.5">
-                            <p className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">{biz.name}</p>
+                          <div className="px-1.5 py-1.5">
+                            <p className="text-[10px] font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-2 leading-tight">{biz.name}</p>
                             {biz.address && (
-                              <p className="text-[10px] text-[#999] line-clamp-1 mt-0.5">{biz.address}</p>
+                              <p className="text-[9px] text-[#999] line-clamp-1 mt-0.5">{biz.address}</p>
                             )}
                           </div>
                         </button>
                       ))}
                     </div>
-                    {msg.response?.categoryId && (
+                    {(msg.response!.businesses!.length > 3 || msg.response?.categoryId) && (
                       <button
                         onClick={() => handleNavigate("/places", msg.response?.categoryId)}
                         className="mt-2 w-full py-2 rounded-xl text-xs font-semibold text-center"
@@ -368,7 +515,7 @@ export function AiChatWidget() {
                 ref={inputRef}
                 value={input}
                 onChange={e => setInput(e.target.value)}
-                onKeyDown={handleKeyDown}
+                onKeyDown={handleKeyDownModal}
                 placeholder="다낭 여행에 대해 뭐든 물어보세요..."
                 className="flex-1 bg-[#F5F5F5] dark:bg-[#1A1A1A] rounded-xl px-4 py-2.5 text-sm text-[#1A1A1A] dark:text-[#ECEDEE] placeholder-[#BBB] dark:placeholder-[#555] focus:outline-none"
                 disabled={isLoading}

@@ -1300,28 +1300,44 @@ ${relationContext}
 Available categories:
 ${categoryContext}
 
-You MUST respond with valid JSON only (no markdown, no code blocks). The response must be a JSON object with this structure:
+STRICT RULES — You MUST respond with valid JSON only (no markdown, no code blocks):
 {
   "type": "chat" | "recommend" | "itinerary" | "navigate",
   "message": "한국어 메시지 (이모지 활용, 2-4문장)",
-  "categoryId": "카테고리ID (recommend/navigate 타입 필수)",
+  "categoryId": "카테고리ID",
   "origin": "korean 또는 vietnamese",
-  "nights": 숫자 (itinerary 타입),
-  "days": 숫자 (itinerary 타입),
-  "itinerarySuggestions": ["1일차: ...", "2일차: ..."] (itinerary 타입),
-  "navigateUrl": "/places?..." (navigate 타입)
+  "nights": 숫자,
+  "days": 숫자,
+  "itinerarySuggestions": ["1일차: ...", "2일차: ..."],
+  "navigateUrl": "/places?..."
 }
 
-type selection rules:
-- 업소/맛집/마사지/카페/네일 등 추천 → "recommend"
-- 여행 일정/코스/루트 요청 → "itinerary"
-- 필터/조건 검색(지금 열린 곳 등) → "navigate"
-- 환율/날씨/일반 정보 → "chat"
+TYPE SELECTION — 반드시 이 규칙을 따르세요:
+1. 업소/가게/맛집/마사지/카페/네일/식당/음식/메뉴/추천 요청 → type: "recommend" (NEVER use navigate for this)
+2. 여행 일정/코스/루트/스케줄 → type: "itinerary"
+3. 지금 열린 곳/영업중/특정 조건 필터 → type: "navigate"
+4. 환율/날씨/비자/일반 정보 질문 → type: "chat"
 
-JSON response examples:
-- 마사지 추천: {"type":"recommend","message":"...","categoryId":"massage","origin":"korean"}
-- 일정 요청: {"type":"itinerary","message":"...","nights":2,"days":3,"itinerarySuggestions":["1일차: ...","2일차: ...","3일차: ..."]}
-- 일반 질문: {"type":"chat","message":"..."}`;
+CATEGORY-ORIGIN PAIRS (항상 이 쌍을 함께 사용):
+- 한인 마사지샵: categoryId="massage", origin="korean"
+- 베트남 마사지샵(안트엉 등): categoryId="vn-massage", origin="vietnamese"
+- 한식당: categoryId="restaurant", origin="korean"
+- 베트남 식당/현지음식: categoryId="vn-restaurant", origin="vietnamese"
+- 한인 카페: categoryId="cafe", origin="korean"
+- 베트남 카페: categoryId="vn-cafe", origin="vietnamese"
+
+MEAL RULES:
+- 점심메뉴/저녁메뉴/한식 → categoryId="restaurant", origin="korean"
+- 베트남음식/현지음식/쌀국수 → categoryId="vn-restaurant", origin="vietnamese"
+- 안트엉 마사지 → categoryId="vn-massage", origin="vietnamese"
+- 한인 마사지 → categoryId="massage", origin="korean"
+
+JSON examples:
+- 한인 마사지: {"type":"recommend","message":"...","categoryId":"massage","origin":"korean"}
+- 안트엉/베트남 마사지: {"type":"recommend","message":"...","categoryId":"vn-massage","origin":"vietnamese"}
+- 점심/저녁 추천: {"type":"recommend","message":"...","categoryId":"restaurant","origin":"korean"}
+- 일정: {"type":"itinerary","message":"...","nights":2,"days":3,"itinerarySuggestions":["1일차: ...","2일차: ...","3일차: ..."]}
+- 일반 정보: {"type":"chat","message":"..."}`;
 
 
       const response = await openai.chat.completions.create({
