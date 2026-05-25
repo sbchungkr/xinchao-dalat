@@ -640,7 +640,7 @@ export default function Currency() {
                 <ResponsiveContainer width="100%" height={220}>
                   <AreaChart 
                     data={transformedChartData}
-                    margin={{ top: 5, right: 0, left: 28, bottom: 0 }}
+                    margin={{ top: 5, right: 0, left: 5, bottom: 0 }}
                   >
                     <defs>
                       <linearGradient id="usdGradient" x1="0" y1="0" x2="0" y2="1">
