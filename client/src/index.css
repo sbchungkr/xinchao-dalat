@@ -495,3 +495,23 @@ body.payment-modal-open {
     height: 100dvh !important;
   }
 }
+
+/* ─── Driver.js 투어 팝오버 커스텀 스타일 ─── */
+.driver-popover {
+  border-radius: 20px !important;
+  padding: 18px 20px !important;
+}
+.driver-popover-description {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+.driver-popover-next-btn,
+.driver-popover-prev-btn,
+.driver-popover-done-btn {
+  font-size: 15px !important;
+  padding: 8px 18px !important;
+  border-radius: 10px !important;
+}
+.driver-popover-title {
+  font-size: 17px !important;
+}

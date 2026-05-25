@@ -304,7 +304,7 @@ export default function Home() {
       {/* Guide Banner with Screenshots */}
       {showGuideBanner && (
       <div className="px-2 sm:px-3 md:px-4 pb-4" data-testid="guide-banner">
-        <Link href="/guide" onClick={() => trackBannerEvent("guide_banner_click")}>
+        <div onClick={() => { trackBannerEvent("guide_banner_click"); startAppTour(navigate, 0); }}>
           <div
             className="rounded-2xl overflow-hidden shadow-sm cursor-pointer"
             style={{ border: `1.5px solid ${primaryColor}40` }}
@@ -334,7 +334,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </Link>
+        </div>
       </div>
       )}
 
