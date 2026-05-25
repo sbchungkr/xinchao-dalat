@@ -2659,6 +2659,22 @@ export default function Places() {
         onBack={expandedCategory ? handleBackPress : undefined}
       />
 
+      {/* 광고 히어로 배너 */}
+      <div className="mx-4 mt-3 mb-1 rounded-2xl overflow-hidden shadow-sm bg-white">
+        <div className="flex items-center gap-3 px-4 py-3">
+          <img
+            src="/ad-mascot.png"
+            alt="씬짜오 다낭 마스코트"
+            className="h-[110px] w-auto object-contain flex-shrink-0"
+          />
+          <div className="flex flex-col justify-center gap-1">
+            <span className="text-[11px] font-semibold text-[#999]">다낭여행 필수 앱</span>
+            <span className="text-[26px] font-black leading-tight" style={{ color: primaryColor }}>씬짜오 다낭</span>
+            <span className="text-[13px] font-medium text-[#555]">다낭여행 이거하나면 끝</span>
+          </div>
+        </div>
+      </div>
+
       <div className="px-4 pt-4 pb-2 max-w-lg lg:max-w-7xl mx-auto">
         {!nearbyMode && (
           <div className="flex bg-[#E8E8E8] dark:bg-[#2A2C2E] rounded-xl p-1">
