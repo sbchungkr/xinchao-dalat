@@ -2668,14 +2668,14 @@ export default function Places() {
             className="h-[110px] w-auto object-contain flex-shrink-0"
           />
           <div className="flex flex-col justify-center gap-1">
-            <span className="text-[11px] font-semibold text-[#999]">다낭여행 필수 앱</span>
-            <span className="text-[26px] font-black leading-tight" style={{ color: primaryColor }}>씬짜오 다낭</span>
-            <span className="text-[13px] font-medium text-[#555]">다낭여행 이거하나면 끝</span>
+            <span className="text-[13px] font-semibold text-[#999]">다낭여행 필수 앱</span>
+            <span className="text-[30px] font-black leading-tight" style={{ color: primaryColor }}>씬짜오 다낭</span>
+            <span className="text-[15px] font-medium text-[#555]">다낭여행 이거하나면 끝</span>
           </div>
         </div>
       </div>
 
-      <div className="px-4 pt-4 pb-2 max-w-lg lg:max-w-7xl mx-auto">
+      <div className="px-2 pt-2 pb-2 max-w-lg lg:max-w-7xl mx-auto">
         {!nearbyMode && (
           <div className="flex bg-[#E8E8E8] dark:bg-[#2A2C2E] rounded-xl p-1">
             <button
