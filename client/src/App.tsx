@@ -12,7 +12,6 @@ import { PasswordChangeModal } from "@/components/password-change-modal";
 import { ReservationAlertPopup } from "@/components/reservation-alert-popup";
 import { TourPageBanner } from "@/components/tour-page-banner";
 import { PwaInstallBanner } from "@/components/pwa-install-banner";
-import { SplashScreen } from "@/components/splash-screen";
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -330,7 +329,6 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <TooltipProvider>
-          <SplashScreen />
           <Router>
             <AppContent />
           </Router>
