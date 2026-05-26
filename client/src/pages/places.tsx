@@ -2661,7 +2661,7 @@ export default function Places() {
 
       {/* 광고 히어로 배너 */}
       <div className="mx-1 mt-1 mb-0 rounded-xl overflow-hidden shadow-sm bg-white">
-        <div className="flex items-center gap-3 px-4 py-3">
+        <div className="flex items-center justify-center gap-3 px-4 py-3">
           <img
             src="/ad-mascot.png"
             alt="씬짜오 다낭 마스코트"
