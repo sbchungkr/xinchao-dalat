@@ -12,6 +12,12 @@ uri = "file://attached_assets/generated_images/mylist_mockup.png"
 type = "image"
 title = "mylist saved places screen"
 
+[[generated]]
+id = "q-QyE8VWQ4BNFO91q4C--"
+uri = "file://client/public/mascot-nobg-new.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "xRg9hixIF4GTzOaTVQrgr"
 uri = "file://client/public/mascot-nobg.png"
@@ -29,3 +35,9 @@ id = "jCtD1mq6Nt6IWKKr4F5-g"
 uri = "file://client/public/favicon.png"
 type = "image"
 title = "파비콘"
+
+[[outputs]]
+id = "WxxUGHgDgITD5v3z5IaXM"
+uri = "file://client/public/mascot-nobg-new.png"
+type = "image"
+title = "새 마스코트 (베이지 크록스)"
