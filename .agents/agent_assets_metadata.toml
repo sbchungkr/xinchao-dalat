@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "BhziXIBkeLIV5bvbXkA-m"
@@ -12,3 +11,21 @@ id = "wVWe4Ril69SnRD0nzD-yS"
 uri = "file://attached_assets/generated_images/mylist_mockup.png"
 type = "image"
 title = "mylist saved places screen"
+
+[[outputs]]
+id = "xRg9hixIF4GTzOaTVQrgr"
+uri = "file://client/public/mascot-nobg.png"
+type = "image"
+title = "씬짜오다낭 마스코트 (배경 없음)"
+
+[[outputs]]
+id = "PIAU6koTYga09RUyuaAhy"
+uri = "file://client/public/icon-512x512.png"
+type = "image"
+title = "앱 아이콘 512x512 (마스코트+텍스트)"
+
+[[outputs]]
+id = "jCtD1mq6Nt6IWKKr4F5-g"
+uri = "file://client/public/favicon.png"
+type = "image"
+title = "파비콘"
