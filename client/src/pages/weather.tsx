@@ -98,15 +98,18 @@ export default function Weather() {
             <div className="text-right">
               <span className="text-xs text-white/80">습도</span>
               <p className="text-lg font-bold">{data.humidity}%</p>
+              {data.apparentTemp != null && (
+                <div className="mt-0.5">
+                  <span className="text-xs text-white/80">체감</span>
+                  <p className="text-sm font-semibold text-white">{data.apparentTemp}°C</p>
+                </div>
+              )}
             </div>
           </div>
           <div className="mb-0.5">
             <div className="flex items-center gap-2">
               <WeatherIcon icon={data.icon} size={32} color="#FFFFFF" />
               <span className="text-3xl font-bold">{data.temp}°C</span>
-              {data.apparentTemp != null && (
-                <span className="text-sm text-white/80 mt-1">체감 {data.apparentTemp}°C</span>
-              )}
             </div>
             <span className="text-xs text-white/80">{data.condition}</span>
           </div>
