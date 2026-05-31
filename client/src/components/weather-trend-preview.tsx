@@ -5,7 +5,7 @@ import { useTheme } from "@/components/theme-provider";
 const DANANG = { lat: 16.0544, lon: 108.2022 };
 const ARCHIVE_API = "https://archive-api.open-meteo.com/v1/archive";
 const FORECAST_API = "https://api.open-meteo.com/v1/forecast";
-const MSN_URL = "https://www.msn.com/ko-kr/weather/maps/weathertrends?q=Da+Nang%2C+Vietnam";
+const MSN_URL = "https://www.msn.com/ko-kr/weather/forecast/in-%EB%B2%A0%ED%8A%B8%EB%82%A8,%EB%8B%A4%EB%82%AD?loc=eyJsIjoi64uk64KtIiwiciI6IuuLpOuCrSIsImMiOiLrsqDtirjrgqgiLCJpIjoiVk4iLCJ0IjoxMDIsImciOiJrby1rciIsIngiOiIxMDguMjIzOTk5MDIzNDM3NSIsInkiOiIxNi4wNzUxOTkxMjcxOTcyNjYifQ%3D%3D&weadegreetype=C#weathertrends";
 
 interface TrendPoint {
   date: string;

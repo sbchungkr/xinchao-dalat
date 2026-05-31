@@ -48,7 +48,7 @@ export default function Weather() {
   const weatherTips = danangData ? getWeatherTips(danangData.temp, danangWeatherCode) : null;
 
   const renderCompactCard = (data: WeatherData, index: number) => (
-    <div key={index} className="flex-1 bg-[#F8F8F8] dark:bg-[#252525] rounded-2xl p-2.5" data-testid={`card-weather-${data.location}`}>
+    <div key={index} className="flex-1 bg-[#F8F8F8] dark:bg-[#252525] rounded-2xl px-2 py-2" data-testid={`card-weather-${data.location}`}>
       <div className="mb-1">
         <div className="flex justify-between items-center">
           <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">{data.location}</span>
