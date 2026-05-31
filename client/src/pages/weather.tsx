@@ -150,7 +150,7 @@ export default function Weather() {
     const today = danangForecast[0];
 
     return (
-      <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-overview">
+      <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-overview">
         <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
           <Sun className="w-4 h-4" style={{ color: primaryColor }} />
           24시간 기온 추이
@@ -199,7 +199,7 @@ export default function Weather() {
   const renderTimeBasedOutfit = () => {
     if (!timeBasedOutfit) return null;
     return (
-      <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-time-outfit">
+      <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-time-outfit">
         <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
           <Shirt className="w-4 h-4" style={{ color: primaryColor }} />
           오늘 시간대별 복장 가이드
@@ -235,7 +235,7 @@ export default function Weather() {
 
   // ── 날씨추세 (10일) ──────────────────────────────────────────────────
   const renderForecastSection = () => (
-    <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-4 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-forecast">
+    <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-forecast">
       <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
         <CalendarDays className="w-4 h-4" style={{ color: primaryColor }} />
         날씨추세 (10일 예보)
@@ -339,7 +339,7 @@ export default function Weather() {
 
             {/* 기상지도 */}
             <div className="mt-3 bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="section-windy">
-              <div className="px-4 py-3" style={{ borderBottom: '1px solid #E6E6E6' }}>
+              <div className="px-3 py-2.5" style={{ borderBottom: '1px solid #E6E6E6' }}>
                 <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
                   <Map className="w-4 h-4" style={{ color: primaryColor }} />
                   다낭 실시간 기상지도
@@ -356,7 +356,7 @@ export default function Weather() {
                 />
                 <div className="absolute inset-0 z-10" />
               </a>
-              <div className="px-4 py-2.5 flex items-center justify-between">
+              <div className="px-3 py-2 flex items-center justify-between">
                 <p className="text-xs text-[#888888] dark:text-[#999999]">클릭하면 Windy.com에서 상세 기상정보를 확인할 수 있습니다</p>
                 <ExternalLink className="w-4 h-4 flex-shrink-0 text-[#AAAAAA]" />
               </div>
@@ -364,7 +364,7 @@ export default function Weather() {
 
             {/* CCTV */}
             <div className="mt-4 bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="section-cctv">
-              <div className="px-4 py-3" style={{ borderBottom: '1px solid #E6E6E6' }}>
+              <div className="px-3 py-2.5" style={{ borderBottom: '1px solid #E6E6E6' }}>
                 <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
                   <Video className="w-4 h-4" style={{ color: primaryColor }} />
                   다낭시내 실시간 CCTV
@@ -394,7 +394,7 @@ export default function Weather() {
                   </button>
                 )}
               </div>
-              <div className="px-4 py-2.5">
+              <div className="px-3 py-2">
                 <p className="text-xs text-[#888888] dark:text-[#999999]">실시간 영상으로 현재 다낭의 날씨와 거리 상황을 확인하세요</p>
               </div>
             </div>
