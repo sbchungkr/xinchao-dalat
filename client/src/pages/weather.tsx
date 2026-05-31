@@ -3,6 +3,7 @@ import { Cloud, Lightbulb, Sunrise, Sun, Sunset, Play, ExternalLink, Shirt, Cale
 import { FiClock, FiDroplet, FiWind, FiRefreshCw } from "react-icons/fi";
 import { IoSunnyOutline, IoPartlySunnyOutline, IoCloudyOutline, IoCloudOutline, IoRainyOutline, IoSnowOutline, IoThunderstormOutline } from "react-icons/io5";
 import { PageHeader } from "@/components/page-header";
+import { WeatherTrendCard } from "@/components/weather-trend-preview";
 import { useTheme } from "@/components/theme-provider";
 import { useWeather } from "@/hooks/useWeather";
 import { WeatherData, ForecastDay, WEATHER_ICON_COLORS, getLocalTime, WeatherIconName, getWeatherTips } from "@/lib/weather-data";
@@ -333,8 +334,11 @@ export default function Weather() {
             {/* 날씨추세 */}
             {danangForecast.length > 0 && renderForecastSection()}
 
+            {/* 날씨 추세 */}
+            <WeatherTrendCard />
+
             {/* 기상지도 */}
-            <div className="mt-1 bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="section-windy">
+            <div className="mt-3 bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="section-windy">
               <div className="px-4 py-3" style={{ borderBottom: '1px solid #E6E6E6' }}>
                 <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
                   <Map className="w-4 h-4" style={{ color: primaryColor }} />
