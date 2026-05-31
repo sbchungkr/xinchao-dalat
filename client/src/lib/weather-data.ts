@@ -18,7 +18,12 @@ export interface WeatherData {
   icon: WeatherIconName;
   lastUpdated: string;
   windSpeed?: number;
+  windDirection?: number;
   timezone: string;
+  apparentTemp?: number;
+  pressure?: number;
+  visibility?: number;
+  dewPoint?: number;
 }
 
 export interface ForecastDay {
@@ -28,6 +33,19 @@ export interface ForecastDay {
   tempMin: number;
   icon: WeatherIconName;
   condition: string;
+  precipProbability?: number;
+  sunrise?: string;
+  sunset?: string;
+}
+
+export interface HourlyForecastItem {
+  time: string;
+  hour: string;
+  temp: number;
+  weatherCode: number;
+  icon: WeatherIconName;
+  condition: string;
+  precipProbability: number;
 }
 
 export interface LocationConfig {
@@ -87,29 +105,17 @@ export const analyzeWeeklyForecast = (forecast: ForecastDay[]): PackingChecklist
     if (day.tempMax > maxTemp) maxTemp = day.tempMax;
     if (day.tempMin < minTemp) minTemp = day.tempMin;
     
-    // 비 오는 날 (rainy, thunderstorm 아이콘)
     if (day.icon === "rainy-outline" || day.icon === "thunderstorm-outline") {
       rainyDays++;
     }
-    
-    // 더운 날 (30도 이상)
-    if (day.tempMax >= 30) {
-      hotDays++;
-    }
-    
-    // 선선한 날 (최저 22도 이하)
-    if (day.tempMin <= 22) {
-      coolDays++;
-    }
+    if (day.tempMax >= 30) hotDays++;
+    if (day.tempMin <= 22) coolDays++;
   });
   
   const avgTemp = Math.round(totalTemp / forecast.length);
   const essentials: string[] = [];
   
-  // 필수 준비물 결정
-  if (rainyDays > 0) {
-    essentials.push(`우산 (비 ${rainyDays}일)`);
-  }
+  if (rainyDays > 0) essentials.push(`우산 (비 ${rainyDays}일)`);
   if (hotDays >= 3) {
     essentials.push("선크림 SPF50+ (2개)");
     essentials.push("선글라스");
@@ -117,21 +123,12 @@ export const analyzeWeeklyForecast = (forecast: ForecastDay[]): PackingChecklist
   } else if (hotDays > 0) {
     essentials.push("선크림");
   }
-  if (coolDays > 0) {
-    essentials.push("얇은 겉옷");
-  }
-  if (maxTemp >= 28) {
-    essentials.push("휴대용 선풍기");
-  }
-  if (minTemp <= 20) {
-    essentials.push("가디건/재킷");
-  }
-  
-  // 기본 필수품
+  if (coolDays > 0) essentials.push("얇은 겉옷");
+  if (maxTemp >= 28) essentials.push("휴대용 선풍기");
+  if (minTemp <= 20) essentials.push("가디건/재킷");
   essentials.push("물병");
   essentials.push("손수건/물티슈");
   
-  // 요약 생성
   let summary = "";
   if (rainyDays === 0 && hotDays >= 5) {
     summary = "맑고 더운 날씨가 계속돼요. 자외선 차단 필수!";
@@ -145,16 +142,7 @@ export const analyzeWeeklyForecast = (forecast: ForecastDay[]): PackingChecklist
     summary = "다양한 날씨예요. 여벌 옷 준비하세요!";
   }
   
-  return {
-    rainyDays,
-    hotDays,
-    coolDays,
-    avgTemp,
-    maxTemp,
-    minTemp,
-    essentials,
-    summary
-  };
+  return { rainyDays, hotDays, coolDays, avgTemp, maxTemp, minTemp, essentials, summary };
 };
 
 // 시간대별 온도로 복장 추천 생성
@@ -175,94 +163,38 @@ export const getTimeBasedOutfit = (
   };
   
   return {
-    morning: {
-      temp: Math.round(morningTemp),
-      outfit: getOutfitText(morningTemp),
-      icon: getWeatherCondition(morningCode).icon
-    },
-    afternoon: {
-      temp: Math.round(afternoonTemp),
-      outfit: getOutfitText(afternoonTemp),
-      icon: getWeatherCondition(afternoonCode).icon
-    },
-    evening: {
-      temp: Math.round(eveningTemp),
-      outfit: getOutfitText(eveningTemp),
-      icon: getWeatherCondition(eveningCode).icon
-    }
+    morning: { temp: Math.round(morningTemp), outfit: getOutfitText(morningTemp), icon: getWeatherCondition(morningCode).icon },
+    afternoon: { temp: Math.round(afternoonTemp), outfit: getOutfitText(afternoonTemp), icon: getWeatherCondition(afternoonCode).icon },
+    evening: { temp: Math.round(eveningTemp), outfit: getOutfitText(eveningCode), icon: getWeatherCondition(eveningCode).icon }
   };
 };
 
 export const getWeatherTips = (temp: number, weatherCode: number): WeatherTip => {
-  // 더운 날씨 (28도 이상)
   if (temp >= 28) {
     if (weatherCode >= 61 && weatherCode <= 82) {
-      // 비 + 더움
-      return {
-        outfit: ["반팔/민소매", "반바지/치마", "샌들/슬리퍼"],
-        items: ["우산/우비", "방수가방", "여분의 옷"],
-        advice: "습하고 더워요. 가벼운 옷에 우산 필수!"
-      };
+      return { outfit: ["반팔/민소매", "반바지/치마", "샌들/슬리퍼"], items: ["우산/우비", "방수가방", "여분의 옷"], advice: "습하고 더워요. 가벼운 옷에 우산 필수!" };
     }
-    return {
-      outfit: ["반팔/민소매", "반바지/치마", "샌들/슬리퍼", "모자"],
-      items: ["선크림", "선글라스", "휴대용 선풍기", "물"],
-      advice: "자외선이 강해요. 선크림과 모자로 피부를 보호하세요!"
-    };
+    return { outfit: ["반팔/민소매", "반바지/치마", "샌들/슬리퍼", "모자"], items: ["선크림", "선글라스", "휴대용 선풍기", "물"], advice: "자외선이 강해요. 선크림과 모자로 피부를 보호하세요!" };
   }
-  
-  // 따뜻한 날씨 (23-27도)
   if (temp >= 23) {
     if (weatherCode >= 61 && weatherCode <= 82) {
-      return {
-        outfit: ["반팔", "긴바지/반바지", "운동화/샌들"],
-        items: ["우산", "방수 가방커버", "손수건"],
-        advice: "비가 와도 덥습니다. 우산과 가벼운 옷 준비!"
-      };
+      return { outfit: ["반팔", "긴바지/반바지", "운동화/샌들"], items: ["우산", "방수 가방커버", "손수건"], advice: "비가 와도 덥습니다. 우산과 가벼운 옷 준비!" };
     }
-    return {
-      outfit: ["반팔/얇은 긴팔", "긴바지/반바지", "운동화"],
-      items: ["선크림", "얇은 겉옷", "물"],
-      advice: "쾌적한 날씨예요. 저녁에는 살짝 시원할 수 있어요."
-    };
+    return { outfit: ["반팔/얇은 긴팔", "긴바지/반바지", "운동화"], items: ["선크림", "얇은 겉옷", "물"], advice: "쾌적한 날씨예요. 저녁에는 살짝 시원할 수 있어요." };
   }
-  
-  // 선선한 날씨 (18-22도)
   if (temp >= 18) {
     if (weatherCode >= 61 && weatherCode <= 82) {
-      return {
-        outfit: ["긴팔", "긴바지", "방수 재킷"],
-        items: ["우산", "방수 신발", "여분의 양말"],
-        advice: "비 오고 선선해요. 방수 재킷 추천!"
-      };
+      return { outfit: ["긴팔", "긴바지", "방수 재킷"], items: ["우산", "방수 신발", "여분의 양말"], advice: "비 오고 선선해요. 방수 재킷 추천!" };
     }
-    return {
-      outfit: ["긴팔", "가디건/얇은 재킷", "긴바지"],
-      items: ["얇은 겉옷", "스카프"],
-      advice: "아침저녁으로 쌀쌀해요. 겉옷 챙기세요!"
-    };
+    return { outfit: ["긴팔", "가디건/얇은 재킷", "긴바지"], items: ["얇은 겉옷", "스카프"], advice: "아침저녁으로 쌀쌀해요. 겉옷 챙기세요!" };
   }
-  
-  // 쌀쌀한 날씨 (18도 미만)
   if (weatherCode >= 71 && weatherCode <= 86) {
-    return {
-      outfit: ["두꺼운 긴팔", "패딩/코트", "긴바지"],
-      items: ["목도리", "장갑", "핫팩"],
-      advice: "눈이 올 수 있어요. 따뜻하게 입으세요!"
-    };
+    return { outfit: ["두꺼운 긴팔", "패딩/코트", "긴바지"], items: ["목도리", "장갑", "핫팩"], advice: "눈이 올 수 있어요. 따뜻하게 입으세요!" };
   }
   if (weatherCode >= 61 && weatherCode <= 82) {
-    return {
-      outfit: ["긴팔", "방수 재킷/코트", "긴바지"],
-      items: ["우산", "방수 신발", "핫팩"],
-      advice: "춥고 비 와요. 따뜻한 방수 옷 필수!"
-    };
+    return { outfit: ["긴팔", "방수 재킷/코트", "긴바지"], items: ["우산", "방수 신발", "핫팩"], advice: "춥고 비 와요. 따뜻한 방수 옷 필수!" };
   }
-  return {
-    outfit: ["긴팔", "재킷/가디건", "긴바지"],
-    items: ["따뜻한 겉옷", "핫팩"],
-    advice: "쌀쌀해요. 따뜻하게 챙겨 입으세요!"
-  };
+  return { outfit: ["긴팔", "재킷/가디건", "긴바지"], items: ["따뜻한 겉옷", "핫팩"], advice: "쌀쌀해요. 따뜻하게 챙겨 입으세요!" };
 };
 
 // 날씨 코드 → 상태/아이콘 변환
@@ -286,10 +218,24 @@ export const getDayName = (dateStr: string, index: number): string => {
   const day = date.getDate();
   const days = ["일", "월", "화", "수", "목", "금", "토"];
   const dayName = days[date.getDay()];
-  
   if (index === 0) return `${month}/${day} 오늘`;
   if (index === 1) return `${month}/${day} 내일`;
   return `${month}/${day} ${dayName}`;
+};
+
+// 풍향 변환 (도 → 한국어)
+export const getWindDirection = (degrees: number): string => {
+  const dirs = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
+  return dirs[Math.round(degrees / 45) % 8];
+};
+
+// 시간 포맷 (24h index → "오전 9시" 형태)
+export const formatHour = (timeStr: string): string => {
+  const hour = parseInt(timeStr.split('T')[1]?.split(':')[0] ?? '0', 10);
+  if (hour === 0) return '자정';
+  if (hour === 12) return '정오';
+  if (hour < 12) return `오전 ${hour}시`;
+  return `오후 ${hour - 12}시`;
 };
 
 // 아이콘별 색상
