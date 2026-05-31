@@ -283,7 +283,7 @@ export default function Weather() {
   return (
     <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-20">
       <PageHeader title="실시간 날씨" subtitle="실시간 한국, 다낭 날씨" icon={Cloud} />
-      <div className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
+      <div className="px-2 py-4 max-w-lg lg:max-w-4xl mx-auto">
         {loading && weather.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20">
             <div className="w-10 h-10 border-3 rounded-full animate-spin mb-3"
