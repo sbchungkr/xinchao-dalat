@@ -389,7 +389,7 @@ export default function Currency() {
                 </div>
               ) : historyData?.chartData && historyData.chartData.length > 0 ? (
                 <ResponsiveContainer width="100%" height={160}>
-                  <AreaChart data={historyData.chartData}>
+                  <AreaChart data={historyData.chartData} margin={{ top: 5, right: 0, left: 0, bottom: 0 }}>
                     <defs>
                       <linearGradient id="rateGradient" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor={primaryColor} stopOpacity={0.4}/>
@@ -409,7 +409,7 @@ export default function Currency() {
                       tickLine={false}
                       axisLine={{ stroke: '#E0E0E0' }}
                       tickFormatter={(value) => `${Math.round(value).toLocaleString()}`}
-                      width={38}
+                      width={34}
                     />
                     <Tooltip 
                       contentStyle={{ 
@@ -640,7 +640,7 @@ export default function Currency() {
                 <ResponsiveContainer width="100%" height={220}>
                   <AreaChart 
                     data={transformedChartData}
-                    margin={{ top: 5, right: 0, left: 5, bottom: 0 }}
+                    margin={{ top: 5, right: 0, left: 0, bottom: 0 }}
                   >
                     <defs>
                       <linearGradient id="usdGradient" x1="0" y1="0" x2="0" y2="1">
@@ -667,7 +667,7 @@ export default function Currency() {
                       tickLine={{ stroke: '#666' }}
                       axisLine={{ stroke: '#666' }}
                       tickFormatter={(value) => tickLabels[value] || `${(value/100).toFixed(1)}M`}
-                      width={35}
+                      width={30}
                     />
                     <Tooltip 
                       contentStyle={{ backgroundColor: 'white', border: '1px solid #E0E0E0', borderRadius: '8px', fontSize: '12px' }}
