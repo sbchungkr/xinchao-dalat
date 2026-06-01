@@ -2660,7 +2660,7 @@ export default function Places() {
       />
 
       {/* 광고 히어로 배너 */}
-      <div className="mx-1 mt-1 mb-0 rounded-xl overflow-hidden shadow-sm bg-white">
+      <div className="mx-1 mt-1 mb-0 rounded-xl overflow-hidden bg-white" style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.10), 0 0 0 1px rgba(0,0,0,0.04)' }}>
         <div className="flex items-center justify-center gap-2 px-2 py-3">
           <img
             src="/ad-mascot.png"
