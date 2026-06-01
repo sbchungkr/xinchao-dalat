@@ -131,7 +131,7 @@ export default function Weather() {
     const range = maxT - minT || 1;
 
     const W = 340, H = 120;
-    const padL = 28, padR = 8, padT = 8, padB = 24;
+    const padL = 34, padR = 8, padT = 10, padB = 16;
     const cW = W - padL - padR;
     const cH = H - padT - padB;
     const n = temps.length;
@@ -147,7 +147,11 @@ export default function Weather() {
       return ['00:00', '06:00', '12:00', '18:00'].includes(hrStr ?? '');
     });
 
-    const today = danangForecast[0];
+    // Y축 5도 간격 눈금
+    const yStep = 5;
+    const yTickStart = Math.ceil(minT / yStep) * yStep;
+    const yTicks: number[] = [];
+    for (let t = yTickStart; t <= maxT; t += yStep) yTicks.push(t);
 
     return (
       <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-overview">
@@ -158,17 +162,23 @@ export default function Weather() {
 
         <div className="mt-3 w-full overflow-hidden">
           <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height: 120 }}>
-            <text x={padL - 2} y={padT + 4} textAnchor="end" fontSize="9" fill="#AAA">{maxT}°</text>
-            <text x={padL - 2} y={padT + cH} textAnchor="end" fontSize="9" fill="#AAA">{minT}°</text>
-            <line x1={padL} y1={padT} x2={padL + cW} y2={padT} stroke="#E5E7EB" strokeWidth="0.5" strokeDasharray="3,3" />
-            <line x1={padL} y1={padT + cH / 2} x2={padL + cW} y2={padT + cH / 2} stroke="#E5E7EB" strokeWidth="0.5" strokeDasharray="3,3" />
+            {/* Y축 5도 간격 눈금선 + 레이블 */}
+            {yTicks.map(t => {
+              const y = getY(t);
+              return (
+                <g key={t}>
+                  <line x1={padL} y1={y} x2={padL + cW} y2={y} stroke="#E5E7EB" strokeWidth="0.5" strokeDasharray="3,3" />
+                  <text x={padL - 3} y={y + 4} textAnchor="end" fontSize="10" fill="#AAA">{t}°</text>
+                </g>
+              );
+            })}
             <polygon points={areaPts} fill={`${primaryColor}20`} />
             <polyline points={linePts} fill="none" stroke={primaryColor} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
             <circle cx={getX(0)} cy={getY(temps[0])} r="3.5" fill={primaryColor} />
+            {/* X축 시간 레이블 */}
             {labelIndices.map(({ h, i }) => {
               const hrStr = h.time.split('T')[1]?.slice(0, 5) ?? '';
-              const label = hrStr;
-              return <text key={i} x={getX(i)} y={H - 2} textAnchor="middle" fontSize="8" fill="#AAA">{label}</text>;
+              return <text key={i} x={getX(i)} y={H - 2} textAnchor="middle" fontSize="10" fill="#AAA">{hrStr}</text>;
             })}
           </svg>
         </div>
