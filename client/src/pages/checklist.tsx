@@ -307,7 +307,7 @@ export default function Checklist() {
         subtitle="출발 전 꼭 확인하세요"
         icon={ClipboardCheck}
       />
-      <main className="px-4 py-4 max-w-lg lg:max-w-4xl mx-auto">
+      <main className="px-2 py-4 max-w-lg lg:max-w-4xl mx-auto">
         <div className="flex items-center gap-2 mb-4">
           <span className="text-xl">📋</span>
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">여행 준비물 체크</h2>

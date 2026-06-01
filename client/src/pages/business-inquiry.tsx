@@ -341,7 +341,7 @@ export default function BusinessInquiryPage() {
           }}
         />
         
-        <main className="px-4 py-4 max-w-lg lg:max-w-2xl mx-auto">
+        <main className="px-2 py-4 max-w-lg lg:max-w-2xl mx-auto">
           <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
             <div className="flex items-center gap-3 mb-4 pb-4 border-b border-[#E0E0E0] dark:border-[#404244]">
               <div 
@@ -539,7 +539,7 @@ export default function BusinessInquiryPage() {
         showBack
       />
       
-      <main className="px-4 py-4 max-w-lg lg:max-w-2xl mx-auto space-y-4">
+      <main className="px-2 py-4 max-w-lg lg:max-w-2xl mx-auto space-y-4">
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
           <div className="p-4 border-b border-[#E0E0E0] dark:border-[#404244]">
             <h2 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">문의 유형 선택</h2>

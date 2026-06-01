@@ -356,10 +356,10 @@ export default function Currency() {
         icon={Coins}
       />
 
-      <div className="px-4 py-4 max-w-4xl mx-auto">
+      <div className="px-2 py-2 max-w-4xl mx-auto">
         {/* USD-KRW Chart Section */}
-        <div className="mb-5">
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+        <div className="mb-2">
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-3 shadow-sm">
             <div className="flex items-center gap-2 mb-3">
               <TrendingUp className="w-5 h-5" style={{ color: primaryColor }} />
               <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">원-달러 환율 차트</h2>
@@ -519,13 +519,13 @@ export default function Currency() {
 
         {/* (구) 실시간 환전소 시세 섹션은 아래 "환전소 위치" 카드 내부로 통합되었습니다. 관리 기능은 환전소 위치 헤더의 관리 버튼으로 이동. */}
         {false && (
-          <div className="mb-5">
+          <div className="mb-2">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
             <Store className="w-5 h-5" style={{ color: primaryColor }} />
             실시간 환전소 시세
           </h2>
           {ratesLoading ? (
-            <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+            <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-3 shadow-sm">
               <div className="flex items-center justify-center py-4">
                 <div className="w-5 h-5 border-2 border-[#E0E0E0] border-t-[#999] rounded-full animate-spin" />
               </div>
@@ -582,7 +582,7 @@ export default function Currency() {
               ))}
             </div>
           ) : (
-            <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm text-center text-[#999999]">
+            <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-3 shadow-sm text-center text-[#999999]">
               환전시세 정보가 없습니다
             </div>
           )}
@@ -606,8 +606,8 @@ export default function Currency() {
         )}
 
         {/* Kim Gia Exchange Rate History Chart */}
-        <div className="mb-5">
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+        <div className="mb-2">
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-3 shadow-sm">
             <div className="flex items-center gap-1.5 mb-3">
               <TrendingUp className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
               <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">환전소 환전율 추이</h2>
@@ -727,7 +727,7 @@ export default function Currency() {
           </div>
         </div>
 
-        <div className="mb-5">
+        <div className="mb-2">
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
               <Store className="w-5 h-5" style={{ color: primaryColor }} />
@@ -867,7 +867,7 @@ export default function Currency() {
         </div>
 
         <div 
-          className="rounded-[20px] p-4 mb-5 bg-white dark:bg-[#1A1A1A] shadow-sm" 
+          className="rounded-[20px] p-3 mb-2 bg-white dark:bg-[#1A1A1A] shadow-sm" 
           data-testid="tips-card"
         >
           <div className="flex items-center gap-2 mb-3">
@@ -907,8 +907,8 @@ export default function Currency() {
             : 'text-gray-400 dark:text-gray-500';
 
           return (
-            <div className="mb-5">
-              <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+            <div className="mb-2">
+              <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-3 shadow-sm">
                 <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-4 flex items-center gap-2">
                   <Banknote className="w-5 h-5" style={{ color: primaryColor }} />
                   트래블카드 ATM 이용가이드
@@ -1081,7 +1081,7 @@ export default function Currency() {
         })()}
 
         <div className="mb-5 hidden">
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-3 shadow-sm">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
             <CreditCard className="w-5 h-5" style={{ color: primaryColor }} />
             트래블 카드별 무료수수료 ATM
@@ -1205,8 +1205,8 @@ export default function Currency() {
           </div>
         </div>
 
-        <div className="mb-5">
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-4 shadow-sm">
+        <div className="mb-2">
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-3 shadow-sm">
           <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1 flex items-center gap-2">
             <Landmark className="w-5 h-5" style={{ color: primaryColor }} />
             무료 수수료 ATM위치

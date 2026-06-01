@@ -74,7 +74,7 @@ export default function Spots() {
         </div>
       </div>
 
-      <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
+      <main className="px-2 py-4 max-w-lg lg:max-w-7xl mx-auto">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
           {filteredSpots.map((spot) => (
             <Link 
