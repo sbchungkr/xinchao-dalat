@@ -131,7 +131,7 @@ export default function Weather() {
     const range = maxT - minT || 1;
 
     const W = 340, H = 120;
-    const padL = 34, padR = 8, padT = 10, padB = 16;
+    const padL = 28, padR = 8, padT = 10, padB = 16;
     const cW = W - padL - padR;
     const cH = H - padT - padB;
     const n = temps.length;
