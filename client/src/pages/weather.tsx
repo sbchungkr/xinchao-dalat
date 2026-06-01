@@ -130,8 +130,8 @@ export default function Weather() {
     const maxT = Math.max(...temps) + 1;
     const range = maxT - minT || 1;
 
-    const W = 340, H = 80;
-    const padL = 28, padR = 8, padT = 12, padB = 16;
+    const W = 340, H = 120;
+    const padL = 28, padR = 8, padT = 8, padB = 24;
     const cW = W - padL - padR;
     const cH = H - padT - padB;
     const n = temps.length;
@@ -157,7 +157,7 @@ export default function Weather() {
         </span>
 
         <div className="mt-3 w-full overflow-hidden">
-          <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height: 80 }}>
+          <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height: 120 }}>
             <text x={padL - 2} y={padT + 4} textAnchor="end" fontSize="9" fill="#AAA">{maxT}°</text>
             <text x={padL - 2} y={padT + cH} textAnchor="end" fontSize="9" fill="#AAA">{minT}°</text>
             <line x1={padL} y1={padT} x2={padL + cW} y2={padT} stroke="#E5E7EB" strokeWidth="0.5" strokeDasharray="3,3" />
@@ -167,30 +167,12 @@ export default function Weather() {
             <circle cx={getX(0)} cy={getY(temps[0])} r="3.5" fill={primaryColor} />
             {labelIndices.map(({ h, i }) => {
               const hrStr = h.time.split('T')[1]?.slice(0, 5) ?? '';
-              const label = hrStr === '00:00' ? '자정' : hrStr === '06:00' ? '오전6' : hrStr === '12:00' ? '정오' : '오후6';
+              const label = hrStr;
               return <text key={i} x={getX(i)} y={H - 2} textAnchor="middle" fontSize="8" fill="#AAA">{label}</text>;
             })}
           </svg>
         </div>
 
-        {today?.sunrise && today?.sunset && (
-          <div className="flex items-center gap-4 mt-3 pt-3 border-t border-[#F0F0F0] dark:border-[#2A2A2A]">
-            <div className="flex items-center gap-1.5">
-              <Sunrise size={16} className="text-[#F59E0B]" />
-              <div>
-                <span className="text-[10px] text-[#888] block">일출</span>
-                <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{today.sunrise}</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Sunset size={16} className="text-[#F97316]" />
-              <div>
-                <span className="text-[10px] text-[#888] block">일몰</span>
-                <span className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{today.sunset}</span>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     );
   };
@@ -238,13 +220,13 @@ export default function Weather() {
     <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl p-3 mb-3 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]" data-testid="card-forecast">
       <span className="text-base font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
         <CalendarDays className="w-4 h-4" style={{ color: primaryColor }} />
-        날씨추세 (10일 예보)
+        다낭 주간예보 (7일)
       </span>
       <div className="flex flex-col mt-1">
-        {danangForecast.map((day: ForecastDay, index: number) => (
+        {danangForecast.slice(0, 7).map((day: ForecastDay, index: number) => (
           <div
             key={day.date}
-            className={`flex items-center py-2 ${index < danangForecast.length - 1 ? 'border-b border-[#F0F0F0] dark:border-[#2A2A2A]' : ''}`}
+            className={`flex items-center py-2 ${index < Math.min(danangForecast.length, 7) - 1 ? 'border-b border-[#F0F0F0] dark:border-[#2A2A2A]' : ''}`}
           >
             {/* 날짜: 좁게 */}
             <span
@@ -263,7 +245,7 @@ export default function Weather() {
               <span className="text-xs text-[#3B82F6] font-medium flex-shrink-0 w-7 text-right mr-1.5">{day.precipProbability}%</span>
             )}
             {/* 온도 바 */}
-            <div className="flex items-center gap-1 flex-shrink-0">
+            <div className="flex items-center gap-1 flex-shrink-0 ml-auto">
               <span className="text-xs text-[#AAA] w-7 text-right">{day.tempMin}°</span>
               <div className="w-12 h-1.5 rounded-full bg-[#E5E7EB] dark:bg-[#333] overflow-hidden">
                 <div className="h-full rounded-full" style={{
@@ -272,7 +254,7 @@ export default function Weather() {
                   width: `${Math.max(20, ((day.tempMax - day.tempMin) / 20) * 100)}%`,
                 }} />
               </div>
-              <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] w-7">{day.tempMax}°</span>
+              <span className="text-xs font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] w-7 text-right">{day.tempMax}°</span>
             </div>
           </div>
         ))}
