@@ -520,6 +520,32 @@ export default function TravelTips() {
                 </button>
               ); })()}
             </div>
+
+            {/* 한시장 쇼핑팁 */}
+            <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-1.5">
+              <ShoppingBag className="w-5 h-5" style={{ color: primaryColor }} />
+              한시장 쇼핑팁
+            </h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+              {[
+                { src: "/han-market-images/hat-accessory.jpg", title: "모자/악세사리" },
+                { src: "/han-market-images/bag-rattan.jpg", title: "가방/라탄" },
+                { src: "/han-market-images/fruit.jpg", title: "과일" },
+                { src: "/han-market-images/food.jpg", title: "식료품" },
+                { src: "/han-market-images/souvenir.jpg", title: "기념품/기타" },
+                { src: "/han-market-images/crocs.jpg", title: "크록스" },
+                { src: "/han-market-images/brand-shoes.jpg", title: "브랜드 신발" },
+                { src: "/han-market-images/nike-clothing.jpg", title: "나이키/의류" },
+                { src: "/han-market-images/aodai.jpg", title: "아오자이" },
+                { src: "/han-market-images/underwear.jpg", title: "속옷/잠옷" },
+                { src: "/han-market-images/summer-clothing.jpg", title: "여름 의류" },
+                { src: "/han-market-images/luggage.jpg", title: "캐리어" },
+              ].map((item) => (
+                <div key={item.src} className="rounded-xl overflow-hidden shadow-sm">
+                  <img src={item.src} alt={item.title} className="w-full h-auto object-cover" />
+                </div>
+              ))}
+            </div>
           </>
         )}
 
@@ -550,10 +576,10 @@ export default function TravelTips() {
                   style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
                   data-testid={`section-card-${section.id}`}
                 >
-                  <div className="relative aspect-[21/9]">
+                  <div className="relative aspect-[16/9]">
                     <img src={sectionImage} alt={section.title} className="w-full h-full object-cover" />
                   </div>
-                  <div className="px-2 py-1.5">
+                  <div className="px-2 py-1">
                     <div className="flex items-center gap-1.5">
                       <Icon className="w-3.5 h-3.5" style={{ color: primaryColor }} />
                       <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">{section.title}</h3>
