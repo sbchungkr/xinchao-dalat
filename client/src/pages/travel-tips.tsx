@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useSearch } from "wouter";
+import { Link, useSearch, useLocation } from "wouter";
 import {
   ChevronDown, ChevronUp, Lightbulb, Heart, X,
   Car, ClipboardCheck, Smartphone, Banknote, AlertTriangle,
@@ -119,6 +119,8 @@ export default function TravelTips() {
   const { primaryColor } = useTheme();
   const { isItemSaved, toggleItem: toggleSavedItem } = useSavedItems();
   const searchString = useSearch();
+  const [, setLocation] = useLocation();
+  const fromMyList = new URLSearchParams(searchString).get("from") === "my-list";
 
   const [mainCategory, setMainCategory] = useState<MainCategory>(null);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
@@ -128,9 +130,14 @@ export default function TravelTips() {
   useEffect(() => {
     const params = new URLSearchParams(searchString);
     const sectionId = params.get("section");
-    if (sectionId) setExpandedSection(sectionId);
     const cat = params.get("category") as MainCategory | null;
-    if (cat) setMainCategory(cat);
+    if (sectionId) {
+      // 딥링크로 진입 시: tips 카테고리 + 해당 섹션 모달 자동 오픈
+      setMainCategory("tips");
+      setExpandedSection(sectionId);
+    } else if (cat) {
+      setMainCategory(cat);
+    }
   }, [searchString]);
 
   // 카테고리 선택 시 가짜 history 항목 추가 → 뒤로가기가 카테고리 목록으로 복귀
@@ -140,13 +147,16 @@ export default function TravelTips() {
     window.history.pushState({ travelTipsCategory: cat }, "");
   };
 
-  // popstate 인터셉트: 뒤로가기 시 카테고리 목록으로 이동
+  // popstate 인터셉트: selectCategory로 진입한 경우에만 카테고리 목록으로 복귀
+  // 딥링크(내 리스트 등)로 진입한 경우엔 브라우저 기본 뒤로가기를 허용
   useEffect(() => {
-    const handlePopState = () => {
-      if (mainCategory !== null) {
+    const handlePopState = (event: PopStateEvent) => {
+      if (mainCategory !== null && event.state?.travelTipsCategory) {
+        // selectCategory로 진입했다가 뒤로가기 → 5-카드 메인뷰로 복귀
         setMainCategory(null);
         setExpandedSection(null);
       }
+      // state 없으면 브라우저가 자연스럽게 이전 페이지(내 리스트 등)로 이동
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
@@ -528,12 +538,19 @@ export default function TravelTips() {
         {/* 카테고리 선택됐을 때 뒤로가기 버튼 */}
         {mainCategory !== null && (
           <button
-            onClick={() => { setMainCategory(null); setExpandedSection(null); }}
+            onClick={() => {
+              if (fromMyList) {
+                setLocation("/my-list");
+              } else {
+                setMainCategory(null);
+                setExpandedSection(null);
+              }
+            }}
             className="flex items-center gap-1.5 mb-4 text-sm font-medium text-[#666666] dark:text-[#BBBBBB] hover:text-[#1A1A1A] dark:hover:text-[#ECEDEE] transition-colors"
             data-testid="button-back-to-categories"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>{CATEGORY_CARDS.find(c => c.id === mainCategory)?.label ?? "카테고리"} 선택으로 돌아가기</span>
+            <span>{fromMyList ? "내 리스트로 돌아가기" : (CATEGORY_CARDS.find(c => c.id === mainCategory)?.label ?? "카테고리") + " 선택으로 돌아가기"}</span>
           </button>
         )}
 

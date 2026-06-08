@@ -1564,7 +1564,7 @@ export default function MyList() {
                         window.open(item.mapUrl, '_blank');
                       } else if (item.type === 'tip') {
                         saveScrollPosition();
-                        setLocation(`/travel-tips?section=${item.id}`);
+                        setLocation(`/travel-tips?section=${item.id}&from=my-list`);
                       } else if (item.type === 'premium') {
                         saveScrollPosition();
                         if (item.id === 'itinerary') {
