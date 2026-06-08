@@ -521,31 +521,6 @@ export default function TravelTips() {
               ); })()}
             </div>
 
-            {/* 한시장 쇼핑팁 */}
-            <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-1.5">
-              <ShoppingBag className="w-5 h-5" style={{ color: primaryColor }} />
-              한시장 쇼핑팁
-            </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
-              {[
-                { src: "/han-market-images/hat-accessory.jpg", title: "모자/악세사리" },
-                { src: "/han-market-images/bag-rattan.jpg", title: "가방/라탄" },
-                { src: "/han-market-images/fruit.jpg", title: "과일" },
-                { src: "/han-market-images/food.jpg", title: "식료품" },
-                { src: "/han-market-images/souvenir.jpg", title: "기념품/기타" },
-                { src: "/han-market-images/crocs.jpg", title: "크록스" },
-                { src: "/han-market-images/brand-shoes.jpg", title: "브랜드 신발" },
-                { src: "/han-market-images/nike-clothing.jpg", title: "나이키/의류" },
-                { src: "/han-market-images/aodai.jpg", title: "아오자이" },
-                { src: "/han-market-images/underwear.jpg", title: "속옷/잠옷" },
-                { src: "/han-market-images/summer-clothing.jpg", title: "여름 의류" },
-                { src: "/han-market-images/luggage.jpg", title: "캐리어" },
-              ].map((item) => (
-                <div key={item.src} className="rounded-xl overflow-hidden shadow-sm">
-                  <img src={item.src} alt={item.title} className="w-full h-auto object-cover" />
-                </div>
-              ))}
-            </div>
           </>
         )}
 
@@ -588,6 +563,23 @@ export default function TravelTips() {
                 </div>
               );
             })}
+            {/* 한시장 쇼핑팁 카드 */}
+            <div
+              onClick={() => toggleSection("han-market")}
+              className={`bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left cursor-pointer ${expandedSection === "han-market" ? "ring-2" : ""}`}
+              style={{ boxShadow: expandedSection === "han-market" ? `0 0 0 2px ${primaryColor}` : undefined }}
+              data-testid="section-card-han-market"
+            >
+              <div className="relative aspect-[16/9]">
+                <img src="/han-market-images/bag-rattan.jpg" alt="한시장 쇼핑팁" className="w-full h-full object-cover" />
+              </div>
+              <div className="px-2 py-1">
+                <div className="flex items-center gap-1.5">
+                  <ShoppingBag className="w-3.5 h-3.5" style={{ color: primaryColor }} />
+                  <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">한시장 쇼핑팁</h3>
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
@@ -695,6 +687,55 @@ export default function TravelTips() {
                     </button>
                   );
                 })}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 한시장 쇼핑팁 모달 */}
+      {mainCategory === "tips" && expandedSection === "han-market" && (
+        <div
+          className="fixed inset-0 bg-black/50 z-50 flex items-end justify-center"
+          onClick={() => setExpandedSection(null)}
+        >
+          <div
+            className="bg-white dark:bg-[#2A2C2E] w-full max-w-lg rounded-t-3xl max-h-[90vh] overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sticky top-0 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3 flex items-center justify-between z-10">
+              <div className="flex items-center gap-2">
+                <ShoppingBag className="w-5 h-5" style={{ color: primaryColor }} />
+                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">한시장 쇼핑팁</h2>
+              </div>
+              <button
+                onClick={() => setExpandedSection(null)}
+                className="w-8 h-8 rounded-full bg-[#F0F0F0] dark:bg-[#404244] flex items-center justify-center"
+                data-testid="button-close-han-market-modal"
+              >
+                <X className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
+              </button>
+            </div>
+            <div className="overflow-y-auto max-h-[calc(90vh-60px)] pb-8">
+              <div className="p-3 grid grid-cols-2 gap-2">
+                {[
+                  { src: "/han-market-images/hat-accessory.jpg", title: "모자/악세사리" },
+                  { src: "/han-market-images/bag-rattan.jpg", title: "가방/라탄" },
+                  { src: "/han-market-images/fruit.jpg", title: "과일" },
+                  { src: "/han-market-images/food.jpg", title: "식료품" },
+                  { src: "/han-market-images/souvenir.jpg", title: "기념품/기타" },
+                  { src: "/han-market-images/crocs.jpg", title: "크록스" },
+                  { src: "/han-market-images/brand-shoes.jpg", title: "브랜드 신발" },
+                  { src: "/han-market-images/nike-clothing.jpg", title: "나이키/의류" },
+                  { src: "/han-market-images/aodai.jpg", title: "아오자이" },
+                  { src: "/han-market-images/underwear.jpg", title: "속옷/잠옷" },
+                  { src: "/han-market-images/summer-clothing.jpg", title: "여름 의류" },
+                  { src: "/han-market-images/luggage.jpg", title: "캐리어" },
+                ].map((item) => (
+                  <div key={item.src} className="rounded-xl overflow-hidden shadow-sm">
+                    <img src={item.src} alt={item.title} className="w-full h-auto object-cover" />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
