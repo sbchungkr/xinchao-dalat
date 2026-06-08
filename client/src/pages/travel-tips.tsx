@@ -549,6 +549,13 @@ export default function TravelTips() {
             >
               <div className="relative aspect-[16/9]">
                 <img src="/han-market-images/bag-rattan.jpg" alt="한시장 쇼핑팁" className="w-full h-full object-cover" />
+                <button
+                  onClick={(e) => { e.stopPropagation(); toggleSavedItem("han-market", "한시장 쇼핑팁", "tip"); }}
+                  className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/30 flex items-center justify-center"
+                  data-testid="save-han-market"
+                >
+                  <Heart className={`w-3.5 h-3.5 ${isItemSaved("han-market", "tip") ? "fill-red-500 text-red-500" : "text-white"}`} />
+                </button>
               </div>
               <div className="px-2 py-1">
                 <div className="flex items-center gap-1.5">
@@ -571,6 +578,13 @@ export default function TravelTips() {
                 >
                   <div className="relative aspect-[16/9]">
                     <img src={sectionImage} alt={section.title} className="w-full h-full object-cover" />
+                    <button
+                      onClick={(e) => { e.stopPropagation(); toggleSavedItem(section.id, section.title, "tip"); }}
+                      className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/30 flex items-center justify-center"
+                      data-testid={`save-section-${section.id}`}
+                    >
+                      <Heart className={`w-3.5 h-3.5 ${isItemSaved(section.id, "tip") ? "fill-red-500 text-red-500" : "text-white"}`} />
+                    </button>
                   </div>
                   <div className="px-2 py-1">
                     <div className="flex items-center gap-1.5">
