@@ -122,6 +122,7 @@ export default function TravelTips() {
 
   const [mainCategory, setMainCategory] = useState<MainCategory>(null);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
 
   useEffect(() => {
@@ -719,6 +720,12 @@ export default function TravelTips() {
             <div className="overflow-y-auto max-h-[calc(90vh-60px)] pb-8">
               <div className="p-3 grid grid-cols-1 gap-3">
                 {[
+                  { src: "/han-market-images/market-map.jpg", title: "한시장 지도" },
+                  { src: "/han-market-images/price-list.png", title: "한시장 시세표" },
+                  { src: "/han-market-images/bag-accessory.jpg", title: "가방/악세사리" },
+                  { src: "/han-market-images/crocs-shoes.jpg", title: "크록스/신발" },
+                  { src: "/han-market-images/nike-aodai.jpg", title: "나이키/아오자이" },
+                  { src: "/han-market-images/underwear-hawaii.jpg", title: "속옷/하와이안" },
                   { src: "/han-market-images/hat-accessory.jpg", title: "모자/악세사리" },
                   { src: "/han-market-images/bag-rattan.jpg", title: "가방/라탄" },
                   { src: "/han-market-images/fruit.jpg", title: "과일" },
@@ -732,7 +739,11 @@ export default function TravelTips() {
                   { src: "/han-market-images/summer-clothing.jpg", title: "여름 의류" },
                   { src: "/han-market-images/luggage.jpg", title: "캐리어" },
                 ].map((item) => (
-                  <div key={item.src} className="rounded-xl overflow-hidden shadow-sm">
+                  <div
+                    key={item.src}
+                    className="rounded-xl overflow-hidden shadow-sm cursor-pointer active:opacity-90"
+                    onClick={() => setLightboxImage(item.src)}
+                  >
                     <img src={item.src} alt={item.title} className="w-full h-auto object-cover" />
                   </div>
                 ))}
@@ -769,6 +780,27 @@ export default function TravelTips() {
               {renderAirportSectionContent(expandedSection)}
             </div>
           </div>
+        </div>
+      )}
+      {/* 이미지 전체화면 라이트박스 */}
+      {lightboxImage && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center"
+          onClick={() => setLightboxImage(null)}
+        >
+          <button
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 flex items-center justify-center"
+            onClick={() => setLightboxImage(null)}
+            data-testid="button-close-lightbox"
+          >
+            <X className="w-5 h-5 text-white" />
+          </button>
+          <img
+            src={lightboxImage}
+            alt=""
+            className="max-w-full max-h-full object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
         </div>
       )}
     </div>
