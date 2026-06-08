@@ -539,7 +539,7 @@ export default function TravelTips() {
 
         {/* 다낭여행 팁 */}
         {mainCategory === "tips" && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
             {/* 한시장 쇼핑팁 카드 */}
             <div
               onClick={() => toggleSection("han-market")}
