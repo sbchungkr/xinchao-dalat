@@ -717,7 +717,7 @@ export default function TravelTips() {
               </button>
             </div>
             <div className="overflow-y-auto max-h-[calc(90vh-60px)] pb-8">
-              <div className="p-3 grid grid-cols-2 gap-2">
+              <div className="p-3 grid grid-cols-1 gap-3">
                 {[
                   { src: "/han-market-images/hat-accessory.jpg", title: "모자/악세사리" },
                   { src: "/han-market-images/bag-rattan.jpg", title: "가방/라탄" },
