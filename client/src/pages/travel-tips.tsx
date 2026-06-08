@@ -550,7 +550,7 @@ export default function TravelTips() {
               <div className="relative aspect-[16/9]">
                 <img src="/han-market-images/bag-rattan.jpg" alt="한시장 쇼핑팁" className="w-full h-full object-cover" />
                 <button
-                  onClick={(e) => { e.stopPropagation(); toggleSavedItem("han-market", "한시장 쇼핑팁", "tip"); }}
+                  onClick={(e) => { e.stopPropagation(); toggleSavedItem("han-market", "한시장 쇼핑팁", "tip", { image: "/han-market-images/bag-rattan.jpg" }); }}
                   className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/30 flex items-center justify-center"
                   data-testid="save-han-market"
                 >
@@ -579,7 +579,7 @@ export default function TravelTips() {
                   <div className="relative aspect-[16/9]">
                     <img src={sectionImage} alt={section.title} className="w-full h-full object-cover" />
                     <button
-                      onClick={(e) => { e.stopPropagation(); toggleSavedItem(section.id, section.title, "tip"); }}
+                      onClick={(e) => { e.stopPropagation(); toggleSavedItem(section.id, section.title, "tip", { image: sectionImage }); }}
                       className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/30 flex items-center justify-center"
                       data-testid={`save-section-${section.id}`}
                     >

@@ -59,6 +59,28 @@ const EXCHANGE_IMAGES: Record<string, string> = {
   "4": kimMyKimImage,
 };
 
+const TIP_IMAGES: Record<string, string> = {
+  "han-market": "/han-market-images/bag-rattan.jpg",
+  "transport": "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&h=300&fit=crop",
+  "food": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop",
+  "michelin": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=300&fit=crop",
+  "shopping": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=400&h=300&fit=crop",
+  "spa": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&h=300&fit=crop",
+  "health": "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=400&h=300&fit=crop",
+  "cafe": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400&h=300&fit=crop",
+  "restaurant": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop",
+  "golf": "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=400&h=300&fit=crop",
+  "culture": "https://images.unsplash.com/photo-1528127269322-539801943592?w=400&h=300&fit=crop",
+  "payment": "https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=400&h=300&fit=crop",
+  "telecom": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=400&h=300&fit=crop",
+  "weather": "https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=400&h=300&fit=crop",
+  "clothing": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop",
+  "season": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop",
+  "photo": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&h=300&fit=crop",
+  "electric": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=400&h=300&fit=crop",
+  "itinerary": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=300&fit=crop",
+};
+
 const PLACE_IMAGES: Record<string, string> = {
   "마사지": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&h=300&fit=crop",
   "식당": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop",
@@ -1502,6 +1524,8 @@ export default function MyList() {
                       imageUrl = item.image || EMERGENCY_IMAGES[item.id] || emergencyPhoneImage;
                     } else if (item.type === 'airport') {
                       imageUrl = item.image || AIRPORT_IMAGES[item.id] || "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400&h=300&fit=crop";
+                    } else if (item.type === 'tip') {
+                      imageUrl = item.image || TIP_IMAGES[item.id] || "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop";
                     } else if (item.type === 'spot') {
                       imageUrl = getSpotImage(item.id);
                     } else if (item.type === 'custom' && item.category) {
@@ -1740,12 +1764,12 @@ export default function MyList() {
                           <div className="flex items-start justify-between gap-1">
                             <div className="flex-1 min-w-0">
                               {item.type !== 'custom' && (
-                                <h3 className={`font-medium text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 ${item.type === 'tip' ? 'text-base' : 'text-sm'}`}>
+                                <h3 className="font-medium text-sm text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">
                                   {displayName}
                                 </h3>
                               )}
                               {item.category && !isRestaurantType && !isPremiumCommunity && item.type !== 'spot' && (
-                                <Badge variant="secondary" className={`mt-0.5 ${item.type === 'tip' ? 'text-[10px]' : 'text-[9px]'}`}>
+                                <Badge variant="secondary" className="mt-0.5 text-[9px]">
                                   {translateCategory(item.category)}
                                 </Badge>
                               )}
