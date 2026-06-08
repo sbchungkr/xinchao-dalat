@@ -540,6 +540,23 @@ export default function TravelTips() {
         {/* 다낭여행 팁 */}
         {mainCategory === "tips" && (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
+            {/* 한시장 쇼핑팁 카드 */}
+            <div
+              onClick={() => toggleSection("han-market")}
+              className={`bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left cursor-pointer ${expandedSection === "han-market" ? "ring-2" : ""}`}
+              style={{ boxShadow: expandedSection === "han-market" ? `0 0 0 2px ${primaryColor}` : undefined }}
+              data-testid="section-card-han-market"
+            >
+              <div className="relative aspect-[16/9]">
+                <img src="/han-market-images/bag-rattan.jpg" alt="한시장 쇼핑팁" className="w-full h-full object-cover" />
+              </div>
+              <div className="px-2 py-1">
+                <div className="flex items-center gap-1.5">
+                  <ShoppingBag className="w-3.5 h-3.5" style={{ color: primaryColor }} />
+                  <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">한시장 쇼핑팁</h3>
+                </div>
+              </div>
+            </div>
             {travelTipsData.sections.map((section) => {
               const Icon = getIcon(section.icon);
               const sectionImage = SECTION_IMAGES[section.id] || etcImage;
@@ -564,23 +581,6 @@ export default function TravelTips() {
                 </div>
               );
             })}
-            {/* 한시장 쇼핑팁 카드 */}
-            <div
-              onClick={() => toggleSection("han-market")}
-              className={`bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left cursor-pointer ${expandedSection === "han-market" ? "ring-2" : ""}`}
-              style={{ boxShadow: expandedSection === "han-market" ? `0 0 0 2px ${primaryColor}` : undefined }}
-              data-testid="section-card-han-market"
-            >
-              <div className="relative aspect-[16/9]">
-                <img src="/han-market-images/bag-rattan.jpg" alt="한시장 쇼핑팁" className="w-full h-full object-cover" />
-              </div>
-              <div className="px-2 py-1">
-                <div className="flex items-center gap-1.5">
-                  <ShoppingBag className="w-3.5 h-3.5" style={{ color: primaryColor }} />
-                  <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">한시장 쇼핑팁</h3>
-                </div>
-              </div>
-            </div>
           </div>
         )}
 
