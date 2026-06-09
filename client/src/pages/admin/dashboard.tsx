@@ -616,9 +616,9 @@ export default function AdminDashboard() {
                     <thead className="text-xs text-[#64748B] dark:text-[#94A3B8] border-b border-[#E2E8F0] dark:border-[#334155] sticky top-0 bg-white dark:bg-[#0F172A]">
                       <tr className="text-left">
                         <th className="py-2 pr-3 font-medium">방문자</th>
-                        <th className="py-2 pr-3 font-medium">기기</th>
-                        <th className="py-2 pr-3 font-medium">국가</th>
-                        <th className="py-2 pr-3 font-medium">IP</th>
+                        <th className="py-2 pr-3 font-medium hidden sm:table-cell">기기</th>
+                        <th className="py-2 pr-3 font-medium hidden sm:table-cell">국가</th>
+                        <th className="py-2 pr-3 font-medium hidden sm:table-cell">IP</th>
                         <th className="py-2 pr-3 font-medium text-right">PV</th>
                         <th className="py-2 font-medium">방문 시각</th>
                       </tr>
@@ -638,9 +638,9 @@ export default function AdminDashboard() {
                               </div>
                               {v.email && <div className="text-xs text-[#94A3B8] truncate max-w-[140px]">{v.email}</div>}
                             </td>
-                            <td className="py-2 pr-3 text-base" title={v.userAgent || ''}>{deviceIcon(v.userAgent)}</td>
-                            <td className="py-2 pr-3 text-sm">{countryFlag(v.country)}</td>
-                            <td className="py-2 pr-3 font-mono text-xs text-[#64748B]">{v.ipAddress || '-'}</td>
+                            <td className="py-2 pr-3 text-base hidden sm:table-cell" title={v.userAgent || ''}>{deviceIcon(v.userAgent)}</td>
+                            <td className="py-2 pr-3 text-sm hidden sm:table-cell">{countryFlag(v.country)}</td>
+                            <td className="py-2 pr-3 font-mono text-xs text-[#64748B] hidden sm:table-cell">{v.ipAddress || '-'}</td>
                             <td className="py-2 pr-3 text-right font-medium text-[#0F172A] dark:text-white">{v.pageViews}</td>
                             <td className="py-2 text-xs text-[#64748B]">
                               <div>{formatTime(v.lastSeen)}</div>
