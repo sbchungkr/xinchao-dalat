@@ -3458,13 +3458,7 @@ JSON examples:
   app.get("/api/admin/today-visitors", requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
     try {
       const { sql } = await import("drizzle-orm");
-      // KST (UTC+9) 기준 오늘 00:00 ~ 내일 00:00
-      const nowUtc = new Date();
-      const kstOffsetMs = 9 * 60 * 60 * 1000;
-      const nowKst = new Date(nowUtc.getTime() + kstOffsetMs);
-      const kstDateStr = nowKst.toISOString().slice(0, 10); // "YYYY-MM-DD" in KST
-      const todayStartKst = new Date(`${kstDateStr}T00:00:00+09:00`);
-      const todayEndKst = new Date(todayStartKst.getTime() + 24 * 60 * 60 * 1000);
+      // PostgreSQL AT TIME ZONE으로 KST 기준 오늘 00:00 계산 (JS 날짜 계산 오류 방지)
       interface VisitorRow {
         visitor_key: string | null;
         session_id: string | null;
@@ -3494,8 +3488,8 @@ JSON examples:
         FROM analytics_events ae
         LEFT JOIN users u ON u.id = ae.user_id
         WHERE ae.event_type = 'page_view'
-          AND ae.created_at >= ${todayStartKst}
-          AND ae.created_at < ${todayEndKst}
+          AND ae.created_at >= date_trunc('day', now() AT TIME ZONE 'Asia/Seoul') AT TIME ZONE 'Asia/Seoul'
+          AND ae.created_at < date_trunc('day', now() AT TIME ZONE 'Asia/Seoul') AT TIME ZONE 'Asia/Seoul' + interval '1 day'
         GROUP BY visitor_key, ae.session_id
         ORDER BY MAX(ae.created_at) DESC
         LIMIT 500
