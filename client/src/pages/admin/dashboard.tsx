@@ -210,7 +210,9 @@ export default function AdminDashboard() {
   const formatTime = (iso: string | null) => {
     if (!iso) return "-";
     try {
-      return new Date(iso).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Seoul' });
+      // DB에서 타임존 없는 문자열("2026-06-09 06:56:00")로 반환될 경우 UTC임을 명시
+      const utcIso = /[Z+]/.test(iso) ? iso : iso.replace(' ', 'T') + 'Z';
+      return new Date(utcIso).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Seoul' });
     } catch {
       return "-";
     }
