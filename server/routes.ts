@@ -3497,7 +3497,7 @@ JSON examples:
           AND ae.created_at >= ${todayStartKst}
           AND ae.created_at < ${todayEndKst}
         GROUP BY visitor_key, ae.session_id
-        ORDER BY MAX(ae.created_at) ASC
+        ORDER BY MAX(ae.created_at) DESC
         LIMIT 500
       `);
       const rows = (Array.isArray(result) ? result : (result.rows ?? [])) as VisitorRow[];
