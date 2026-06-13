@@ -161,7 +161,7 @@ export default function Weather() {
         </span>
 
         <div className="mt-3 w-full overflow-hidden">
-          <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height: 120 }}>
+          <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height: 120 }} preserveAspectRatio="none">
             {/* Y축 5도 간격 눈금선 + 레이블 */}
             {yTicks.map(t => {
               const y = getY(t);
