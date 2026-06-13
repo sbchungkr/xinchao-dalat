@@ -1255,7 +1255,7 @@ ${relationContext}
 3. 번역 결과만 출력하세요. 설명이나 다른 텍스트 없이 베트남어 번역만 제공하세요.`;
 
       const response = await openai.chat.completions.create({
-        model: "gpt-4o",
+        model: "gpt-5",
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: text }
