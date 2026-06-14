@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { TrendingUp, ExternalLink } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 
@@ -26,6 +26,20 @@ export function WeatherTrendCard() {
   const [points, setPoints] = useState<TrendPoint[]>([]);
   const [todayIdx, setTodayIdx] = useState<number>(0);
   const [loading, setLoading] = useState(true);
+
+  // 차트 컨테이너 너비 측정
+  const chartRef = useRef<HTMLDivElement>(null);
+  const [chartWidth, setChartWidth] = useState(400);
+  useEffect(() => {
+    const el = chartRef.current;
+    if (!el) return;
+    const obs = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect.width;
+      if (w && w > 0) setChartWidth(Math.round(w));
+    });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     const load = async () => {
@@ -100,7 +114,7 @@ export function WeatherTrendCard() {
   }
 
   // ── 차트 계산 ───────────────────────────────────────────────────────
-  const W = 400, H = 130;
+  const W = chartWidth, H = 130;
   const padL = 6, padR = 6, padT = 12, padB = 22;
   const cW = W - padL - padR;
   const cH = H - padT - padB;
@@ -150,8 +164,8 @@ export function WeatherTrendCard() {
         </div>
 
         {/* ── 차트 영역 (다크 배경 유지) ── */}
-        <div className="bg-[#1A1F2E] px-2 pt-2 pb-0">
-          <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height: 130 }} preserveAspectRatio="none">
+        <div ref={chartRef} className="bg-[#1A1F2E] px-2 pt-2 pb-0">
+          <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height: 130 }}>
             <polygon points={maxAreaPts} fill="rgba(220,60,50,0.45)" />
             <polygon points={minAreaPts} fill="rgba(60,120,220,0.55)" />
             <polyline points={maxLinePts} fill="none" stroke="rgba(255,110,100,0.9)" strokeWidth="1.2" strokeLinejoin="round" />

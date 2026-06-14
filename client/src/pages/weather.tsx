@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Cloud, Lightbulb, Sunrise, Sun, Sunset, Play, ExternalLink, Shirt, CalendarDays, Map, Video } from "lucide-react";
 import { FiClock, FiDroplet, FiWind, FiRefreshCw } from "react-icons/fi";
 import { IoSunnyOutline, IoPartlySunnyOutline, IoCloudyOutline, IoCloudOutline, IoRainyOutline, IoSnowOutline, IoThunderstormOutline } from "react-icons/io5";
@@ -43,6 +43,20 @@ export default function Weather() {
   const { primaryColor } = useTheme();
   const { weather, danangForecast, danangHourly, loading, error, currentTime, danangWeatherCode, timeBasedOutfit, refetch } = useWeather();
   const [cctvPlaying, setCctvPlaying] = useState(false);
+
+  // 24시간 기온 추이 차트 컨테이너 너비 측정
+  const overviewRef = useRef<HTMLDivElement>(null);
+  const [overviewWidth, setOverviewWidth] = useState(340);
+  useEffect(() => {
+    const el = overviewRef.current;
+    if (!el) return;
+    const obs = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect.width;
+      if (w && w > 0) setOverviewWidth(Math.round(w));
+    });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const danangData = weather.find(w => w.location === "다낭");
   const weatherTips = danangData ? getWeatherTips(danangData.temp, danangWeatherCode) : null;
@@ -130,7 +144,7 @@ export default function Weather() {
     const maxT = Math.max(...temps) + 1;
     const range = maxT - minT || 1;
 
-    const W = 340, H = 120;
+    const W = overviewWidth, H = 120;
     const padL = 28, padR = 8, padT = 10, padB = 16;
     const cW = W - padL - padR;
     const cH = H - padT - padB;
@@ -160,8 +174,8 @@ export default function Weather() {
           24시간 기온 추이
         </span>
 
-        <div className="mt-3 w-full overflow-hidden">
-          <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height: 120 }} preserveAspectRatio="none">
+        <div ref={overviewRef} className="mt-3 w-full overflow-hidden">
+          <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height: 120 }}>
             {/* Y축 5도 간격 눈금선 + 레이블 */}
             {yTicks.map(t => {
               const y = getY(t);
