@@ -1063,6 +1063,42 @@ async function migratePartnerProfileUrls() {
   }
 }
 
+// 유튜버 운영업소 short_id를 운영 DB 기준값으로 고정 (개발/운영 DB 동기화)
+async function migrateYoutuberOpsShortIds() {
+  // YOUTUBER_OPS_MAP에 하드코딩된 shortId와 운영 DB 실제 shortId가 달라서
+  // 운영 환경에서 링크가 엉뚱한 업소로 연결되는 문제 수정
+  const fixList = [
+    { id: 'kor-massage-sun-anthong',                     shortId: 1045 },
+    { id: '8204106b-a66c-4740-a769-57cc62bfd3ab',        shortId: 1156 },
+    { id: 'ce5f5498-f7fa-4ed4-b94b-8e6d238f17b2',        shortId: 1158 },
+    { id: 'ccb51a7c-1625-47d6-bb37-efc5dede051f',        shortId: 1162 },
+    { id: 'cafe-theme-illusion',                          shortId: 1297 },
+    { id: 'b82df248-b062-40be-bd53-053ff35234b7',        shortId: 1118 },
+    { id: 'b1a2c3d4-0016-4000-a001-000000000016',        shortId: 2080 },
+    { id: 'vn-talkingbar-quality-lounge',                shortId: 2152 },
+    { id: 'vn-guide-giahyy',                             shortId: 2169 },
+  ];
+  try {
+    for (const { id, shortId } of fixList) {
+      // 1) 해당 shortId를 다른 업소가 이미 사용 중이면 null로 해제 (UNIQUE 충돌 방지)
+      await db.execute(sql`
+        UPDATE business_registrations
+        SET short_id = NULL
+        WHERE short_id = ${shortId} AND id != ${id}
+      `);
+      // 2) 대상 업소에 shortId 설정 (이미 올바른 값이면 no-op)
+      await db.execute(sql`
+        UPDATE business_registrations
+        SET short_id = ${shortId}
+        WHERE id = ${id} AND (short_id IS NULL OR short_id != ${shortId})
+      `);
+    }
+    console.log('[migrate] 유튜버 운영업소 short_id 동기화 완료');
+  } catch (e) {
+    console.error('[migrate] 유튜버 운영업소 short_id 동기화 실패:', e);
+  }
+}
+
 async function seedDanangcutieAffiliates() {
   const PARTNER_ID = 'youtuber-danangcutie';
   const affiliates = [
@@ -1185,6 +1221,7 @@ export async function registerRoutes(
   await seedDamoaMarketIfMissing();
   await migrateDanangcutieChannels();
   await migratePartnerProfileUrls();
+  await migrateYoutuberOpsShortIds();
   await seedDanangcutieAffiliates();
   
   // Register object storage routes for file uploads
