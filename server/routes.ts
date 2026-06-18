@@ -1063,6 +1063,38 @@ async function migratePartnerProfileUrls() {
   }
 }
 
+// 유튜버 카카오 오픈채팅방 링크 마이그레이션
+async function migrateYoutuberKakaoUrls() {
+  const updates = [
+    // 서도리: kakao_url 신규, kakao_group_url(구링크) null로 정리
+    { id: 'youtuber-seodori',   kakaoUrl: 'https://open.kakao.com/o/gujrUeSh', clearGroupUrl: true },
+    { id: 'youtuber-dolchong',  kakaoUrl: 'https://open.kakao.com/o/ghHz24ah', clearGroupUrl: false },
+    { id: 'youtuber-hometiger', kakaoUrl: 'https://open.kakao.com/o/gaZp0NHf', clearGroupUrl: false },
+    { id: 'youtuber-haneul',    kakaoUrl: 'https://open.kakao.com/o/gYTzq6ii', clearGroupUrl: false },
+    { id: 'youtuber-vmongtv',   kakaoUrl: 'https://open.kakao.com/o/g9j7ZFog', clearGroupUrl: false },
+  ];
+  try {
+    for (const u of updates) {
+      if (u.clearGroupUrl) {
+        await db.execute(sql`
+          UPDATE business_registrations
+          SET kakao_url = ${u.kakaoUrl}, kakao_group_url = NULL
+          WHERE id = ${u.id}
+        `);
+      } else {
+        await db.execute(sql`
+          UPDATE business_registrations
+          SET kakao_url = ${u.kakaoUrl}
+          WHERE id = ${u.id} AND (kakao_url IS NULL OR kakao_url != ${u.kakaoUrl})
+        `);
+      }
+    }
+    console.log('[migrate] 유튜버 카카오 오픈채팅방 링크 업데이트 완료');
+  } catch (e) {
+    console.error('[migrate] 유튜버 카카오 링크 업데이트 실패:', e);
+  }
+}
+
 // 유튜버 운영업소 short_id를 운영 DB 기준값으로 고정 (개발/운영 DB 동기화)
 async function migrateYoutuberOpsShortIds() {
   // YOUTUBER_OPS_MAP에 하드코딩된 shortId와 운영 DB 실제 shortId가 달라서
@@ -1221,6 +1253,7 @@ export async function registerRoutes(
   await seedDamoaMarketIfMissing();
   await migrateDanangcutieChannels();
   await migratePartnerProfileUrls();
+  await migrateYoutuberKakaoUrls();
   await migrateYoutuberOpsShortIds();
   await seedDanangcutieAffiliates();
   
@@ -10173,10 +10206,10 @@ JSON examples:
     }
   });
 
-  // Schedule weekly YouTuber subscriber refresh (runs every 7 days, with initial 10min delay on startup)
+  // Schedule daily YouTuber subscriber refresh (runs every 24 hours, with initial 10min delay on startup)
   setTimeout(() => {
     refreshYoutuberSubscribers();
-    setInterval(() => refreshYoutuberSubscribers(), 7 * 24 * 60 * 60 * 1000);
+    setInterval(() => refreshYoutuberSubscribers(), 24 * 60 * 60 * 1000);
   }, 10 * 60 * 1000);
 
   // Immediately refresh subscriber count for any youtubers with missing phone (e.g. newly added)
