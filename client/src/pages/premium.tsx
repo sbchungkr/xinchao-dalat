@@ -358,7 +358,7 @@ export default function Premium() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F5F5F7] dark:bg-[#111214] flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2" style={{ borderColor: primaryColor }} />
       </div>
     );
@@ -413,48 +413,48 @@ export default function Premium() {
   const filteredCategories = (selectedFilter === "all" 
     ? (categoriesWithData || [])
     : (categoriesWithData || []).filter(cat => cat.section === selectedFilter)
-  ).filter(cat => cat.id !== "itinerary" && cat.id !== "communication-cards" && cat.id !== "danang-youtubers" && cat.id !== "naver-cafe" && cat.id !== "kakao-chat" && cat.id !== "korean-restaurants" && cat.id !== "barbershops");
+  ).filter(cat => cat.id !== "itinerary" && cat.id !== "communication-cards" && cat.id !== "dalat-youtubers" && cat.id !== "naver-cafe" && cat.id !== "kakao-chat" && cat.id !== "korean-restaurants" && cat.id !== "barbershops");
   
   // 커뮤니티 탭에서 표시할 외부 커뮤니티 카드들
   const communityExternalCards = (categoriesWithData || []).filter(cat => 
-    cat.id === "danang-youtubers" || cat.id === "naver-cafe" || cat.id === "kakao-chat"
+    cat.id === "dalat-youtubers" || cat.id === "naver-cafe" || cat.id === "kakao-chat"
   );
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20 protected-content">
+    <div className="min-h-screen bg-[#F5F5F7] dark:bg-[#111214] pb-20 protected-content">
       <PageHeader 
         title="공지/뉴스/게시판"
         subtitle="공관공지 · 뉴스 · 정보광장 게시판"
         icon={Crown}
       />
-      <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
+      <main className="px-4 py-5 max-w-lg lg:max-w-5xl mx-auto">
         {embassyNotices && embassyNotices.length > 0 && (
           <div className="mb-6">
             <div className="flex items-center gap-2 mb-2">
               <Landmark className="w-5 h-5" style={{ color: primaryColor }} />
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white" data-testid="text-embassy-section-title">
+              <h2 className="text-[21px] font-semibold tracking-normal text-[#1D1D1F] dark:text-[#F5F5F7]" data-testid="text-embassy-section-title">
                 재외공관 공지
               </h2>
             </div>
-            <Card className="overflow-hidden">
-              <div className="divide-y divide-border">
+            <Card className="overflow-hidden rounded-[24px] border border-white/70 dark:border-white/5 bg-white/95 dark:bg-[#1C1C1E] shadow-[0_12px_34px_rgba(0,0,0,0.06)]">
+              <div className="divide-y divide-[#E5E5EA] dark:divide-white/10">
                 {embassyNotices.map((notice) => (
                   <a
                     key={notice.id}
                     href={notice.originalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block pl-0 pr-4 py-1.5 hover:bg-muted/50 transition-colors"
+                    className="block px-4 py-3 hover:bg-[#F5F5F7] dark:hover:bg-white/5 transition-colors"
                     data-testid={`embassy-notice-${notice.id}`}
                   >
                     <div className="flex-1 min-w-0">
                       {notice.isPinned && (
                         <Pin className="w-3 h-3 text-amber-500 mb-1" />
                       )}
-                      <p className="text-base font-medium text-[#1A1A1A] dark:text-white line-clamp-2">
+                      <p className="text-[15px] font-medium leading-snug text-[#1D1D1F] dark:text-[#F5F5F7] line-clamp-2">
                         {notice.title}
                       </p>
-                      <p className="text-xs text-muted-foreground mt-0.5">
+                      <p className="text-xs text-[#86868B] dark:text-[#A1A1A6] mt-1">
                         {new Date(notice.publishedAt).toLocaleDateString("ko-KR", {
                           year: "numeric",
                           month: "long",
@@ -474,12 +474,12 @@ export default function Premium() {
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
-                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white" data-testid="text-news-section-title">
+                <h2 className="text-[21px] font-semibold tracking-normal text-[#1D1D1F] dark:text-[#F5F5F7]" data-testid="text-news-section-title">
                   많이 본 베트남 뉴스
                 </h2>
               </div>
               {newsData[0]?.fetchedAt && (
-                <span className="text-xs text-muted-foreground flex items-center gap-1">
+                <span className="text-xs text-[#86868B] dark:text-[#A1A1A6] flex items-center gap-1">
                   {new Date(newsData[0].fetchedAt).toLocaleDateString("ko-KR", {
                     year: "numeric",
                     month: "2-digit",
@@ -493,25 +493,25 @@ export default function Premium() {
                 </span>
               )}
             </div>
-            <Card className="overflow-hidden">
-              <div className="divide-y divide-border">
+            <Card className="overflow-hidden rounded-[24px] border border-white/70 dark:border-white/5 bg-white/95 dark:bg-[#1C1C1E] shadow-[0_12px_34px_rgba(0,0,0,0.06)]">
+              <div className="divide-y divide-[#E5E5EA] dark:divide-white/10">
                 {newsData.map((article) => (
                   <a
                     key={article.id}
                     href={article.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block pl-0 pr-4 py-1.5 hover:bg-muted/50 transition-colors"
+                    className="block px-4 py-3 hover:bg-[#F5F5F7] dark:hover:bg-white/5 transition-colors"
                     data-testid={`news-article-${article.rank}`}
                   >
-                    <span className="text-base font-medium text-[#1A1A1A] dark:text-white line-clamp-1">
+                    <span className="text-[15px] font-medium leading-snug text-[#1D1D1F] dark:text-[#F5F5F7] line-clamp-1">
                       {article.title}
                     </span>
                   </a>
                 ))}
               </div>
-              <div className="px-4 py-2 bg-muted/30 border-t pt-[0px] pb-[0px]">
-                <p className="text-xs text-muted-foreground text-center">
+              <div className="px-4 py-2 bg-[#F5F5F7]/80 dark:bg-white/5 border-t border-[#E5E5EA] dark:border-white/10">
+                <p className="text-xs text-[#86868B] dark:text-[#A1A1A6] text-center">
                   출처: insidevina.com
                 </p>
               </div>
@@ -521,11 +521,11 @@ export default function Premium() {
 
         {communitySummary && (
           <div className="mb-6 -mt-3">
-            {/* 다낭 정보광장 타이틀 */}
+            {/* 달랏 정보광장 타이틀 */}
             <div className="flex items-center mb-3 mt-2">
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-white flex items-center gap-2">
+              <h2 className="text-[21px] font-semibold tracking-normal text-[#1D1D1F] dark:text-[#F5F5F7] flex items-center gap-2">
                 <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
-                다낭 정보광장
+                달랏 정보광장
               </h2>
             </div>
             
@@ -560,10 +560,10 @@ export default function Premium() {
                           navigate(`/community/${category.id}`);
                         }
                       }}
-                      className={`flex items-center gap-1 text-sm whitespace-nowrap transition-colors border-0 py-1 px-1.5 rounded-md ${
+                      className={`flex items-center gap-1 text-[13px] whitespace-nowrap transition-colors border-0 py-1.5 px-2.5 rounded-full ${
                         isSelected 
                           ? "font-bold text-white" 
-                          : "text-[#666666] dark:text-[#BBBBBB] bg-[#F5F5F5] dark:bg-[#353739]"
+                          : "text-[#424245] dark:text-[#D1D1D6] bg-white/90 dark:bg-[#1C1C1E]"
                       }`}
                       style={isSelected ? { backgroundColor: primaryColor } : {}}
                       data-testid={`tab-community-${category.id}`}
@@ -613,11 +613,11 @@ export default function Premium() {
                         const catPosts = [...catData.pinned, ...catData.recent].slice(0, 5);
                         
                         return (
-                          <Card key={catId} className="pl-0 pr-2.5 py-2.5">
+                          <Card key={catId} className="rounded-[22px] border border-white/70 dark:border-white/5 bg-white/95 dark:bg-[#1C1C1E] px-4 py-3 shadow-[0_10px_28px_rgba(0,0,0,0.05)]">
                             <div className="flex items-center justify-between mb-2">
                               <div className="flex items-center gap-2">
                                 <span className="text-base leading-none">{catEmoji}</span>
-                                <h3 className="font-semibold text-lg text-[#1A1A1A] dark:text-white">
+                                <h3 className="text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                                   {communityLabels[catId]}
                                 </h3>
                                 <span className="text-xs text-muted-foreground">({catData.total})</span>
@@ -632,7 +632,7 @@ export default function Premium() {
                               {catPosts.map((post) => (
                                 <div 
                                   key={post.id}
-                                  className="flex items-center gap-2 py-1.5 hover-elevate cursor-pointer rounded pl-0 pr-1"
+                                  className="flex items-center gap-3 py-2 hover:bg-[#F5F5F7] dark:hover:bg-white/5 cursor-pointer rounded-xl px-2 transition-colors"
                                   data-testid={`link-community-post-${post.id}`}
                                   onClick={() => navigate(`/community/${post.category}/${post.postNumber}`)}
                                 >
@@ -656,14 +656,14 @@ export default function Premium() {
                                   <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-1">
                                       {post.isPinned && <Pin className="w-3 h-3 text-yellow-500 shrink-0" />}
-                                      <span className="text-base text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 font-medium">
+                                      <span className="text-[15px] text-[#1D1D1F] dark:text-[#F5F5F7] line-clamp-1 font-medium">
                                         {post.title}
                                       </span>
                                     </div>
                                     {/* 작성자 날짜.시간 + 조회수/댓글수 */}
                                     <div className="flex items-center justify-between mt-0.5">
                                       <span className="text-[10px] text-muted-foreground">
-                                        {((post as any).authorRole === 'admin' || (post as any).authorRole === 'sub_admin') ? '관리자' : post.authorName} {new Date(post.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false })}
+                                        {((post as any).authorRole === 'admin' || (post as any).authorRole === 'subadmin' || (post as any).authorRole === 'sub_admin') ? '관리자' : post.authorName} {new Date(post.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false })}
                                       </span>
                                       <span className="text-[10px] text-muted-foreground">
                                         조회 {post.viewCount} 댓글 {(post as any).commentCount || 0}
@@ -696,11 +696,11 @@ export default function Premium() {
                 
                 return (
                   <>
-                  <Card className="pl-0 pr-2.5 py-2.5">
+                  <Card className="rounded-[22px] border border-white/70 dark:border-white/5 bg-white/95 dark:bg-[#1C1C1E] px-4 py-3 shadow-[0_10px_28px_rgba(0,0,0,0.05)]">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <span className="text-base leading-none">{categoryDisplayEmoji}</span>
-                        <h3 className="font-semibold text-[#1A1A1A] dark:text-white">
+                        <h3 className="text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                           {communityLabels[category] || category}
                         </h3>
                         <span className="text-xs text-muted-foreground">({totalCount})</span>
@@ -750,7 +750,7 @@ export default function Premium() {
                       {listPosts.map((post) => (
                         <div 
                           key={post.id}
-                          className="flex items-center gap-2 py-1.5 hover-elevate cursor-pointer rounded pl-0 pr-1"
+                          className="flex items-center gap-3 py-2 hover:bg-[#F5F5F7] dark:hover:bg-white/5 cursor-pointer rounded-xl px-2 transition-colors"
                           data-testid={`link-community-post-${post.id}`}
                           onClick={() => navigate(`/community/${post.category}/${post.postNumber}`)}
                         >
@@ -772,13 +772,13 @@ export default function Premium() {
                           </div>
                           {/* 제목 및 메타 정보 */}
                           <div className="flex-1 min-w-0">
-                            <span className="text-base text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1 font-medium">
+                            <span className="text-[15px] text-[#1D1D1F] dark:text-[#F5F5F7] line-clamp-1 font-medium">
                               {post.title}
                             </span>
                             {/* 작성자 날짜.시간 + 조회수/댓글수 */}
                             <div className="flex items-center justify-between mt-0.5">
                               <span className="text-[10px] text-muted-foreground">
-                                {((post as any).authorRole === 'admin' || (post as any).authorRole === 'sub_admin') ? '관리자' : post.authorName} {new Date(post.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false })}
+                                {((post as any).authorRole === 'admin' || (post as any).authorRole === 'subadmin' || (post as any).authorRole === 'sub_admin') ? '관리자' : post.authorName} {new Date(post.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')} {new Date(post.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false })}
                               </span>
                               <span className="text-[10px] text-muted-foreground">
                                 조회 {post.viewCount} 댓글 {(post as any).commentCount || 0}
@@ -786,7 +786,7 @@ export default function Premium() {
                             </div>
                           </div>
                           {/* 관리자 수정/삭제 버튼 */}
-                          {(user?.role === 'admin' || user?.role === 'sub_admin') && (
+                          {(user?.role === 'admin' || user?.role === 'subadmin') && (
                             <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
                               <button
                                 onClick={() => navigate(`/community/${category}/write?edit=${post.id}`)}
@@ -893,7 +893,7 @@ export default function Premium() {
               <div
                 key={category.id}
                 id={`category-${category.id}`}
-                className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden"
+                className="bg-white/95 dark:bg-[#1C1C1E] rounded-[24px] border border-white/70 dark:border-white/5 shadow-[0_12px_34px_rgba(0,0,0,0.06)] overflow-hidden"
                 data-testid={`category-${category.id}`}
               >
                 <div className="flex items-center gap-3 px-4 py-3">
@@ -994,7 +994,7 @@ export default function Premium() {
                             {displayList.map((restaurant: any, idx: number) => (
                               <div
                                 key={idx}
-                                className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3 flex items-center gap-3"
+                                className="bg-[#F5F5F7] dark:bg-[#2C2C2E] rounded-[16px] p-3 flex items-center gap-3"
                                 data-testid={`restaurant-${restaurant.name}`}
                               >
                                 <div 
@@ -1114,7 +1114,7 @@ export default function Premium() {
                               <button
                                 key={idx}
                                 onClick={() => setSelectedCardImage({ cards, index: idx })}
-                                className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl overflow-hidden text-left hover-elevate"
+                                className="bg-[#F5F5F7] dark:bg-[#2C2C2E] rounded-[16px] overflow-hidden text-left hover-elevate"
                                 data-testid={`card-${card.korean}`}
                               >
                                 {card.image && communicationCardImages[card.image] ? (
@@ -1160,7 +1160,7 @@ export default function Premium() {
                             href={itemUrl || undefined}
                             target={itemUrl ? "_blank" : undefined}
                             rel={itemUrl ? "noopener noreferrer" : undefined}
-                            className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-[#F8F9FA] dark:hover:bg-[#353739] transition-colors ${
+                            className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-[#F5F5F7] dark:hover:bg-white/5 transition-colors ${
                               idx < category.items!.length - 1 
                                 ? "border-b border-[#E0E0E0] dark:border-[#404244]" 
                                 : ""

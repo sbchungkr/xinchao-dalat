@@ -289,7 +289,7 @@ export function createItineraryFromTemplate(
   
   const itinerary: UserItinerary = {
     id: generateId(),
-    name: customName || `${targetNights}박 ${targetDays}일 다낭 여행`,
+    name: customName || `${targetNights}박 ${targetDays}일 달랏 여행`,
     templateId: template.id,
     nights: targetNights,
     days: targetDays,
@@ -322,7 +322,7 @@ export function createItineraryFromDates(
   const now = new Date().toISOString();
   const itinerary: UserItinerary = {
     id: generateId(),
-    name: customName || `${duration.nights}박 ${duration.days}일 다낭 여행`,
+    name: customName || `${duration.nights}박 ${duration.days}일 달랏 여행`,
     templateId: "custom",
     nights: duration.nights,
     days: duration.days,

@@ -22,7 +22,7 @@ import {
   ExternalLink
 } from "lucide-react";
 import { useState, useEffect } from "react";
-import logoIcon from "@assets/씬짜오다낭_-_복사본_1768832642456.jpg";
+import logoIcon from "@assets/씬짜오달랏_-_복사본_1768832642456.jpg";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -231,12 +231,12 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             <div className="flex items-center gap-2">
               <img 
                 src={logoIcon} 
-                alt="XinChao DaNang Logo" 
+                alt="XinChao Dalat Logo" 
                 className="w-10 h-10 rounded-lg object-cover flex-shrink-0"
               />
               <div className="min-w-0">
                 <h1 className="text-base font-extrabold tracking-tight text-[#0F172A] dark:text-white truncate">
-                  XinChao DaNang
+                  XinChao Dalat
                 </h1>
                 <p className="text-xs text-[#64748B]">관리자</p>
               </div>
@@ -307,7 +307,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                   {user?.displayName || '관리자'}
                 </p>
                 <p className="text-sm text-[#64748B] truncate">
-                  {user?.role === 'admin' ? '씬짜오 다낭 관리자' : '씬짜오 다낭 부관리자'}
+                  {user?.role === 'admin' ? '씬짜오 달랏 관리자' : '씬짜오 달랏 부관리자'}
                 </p>
               </div>
             </div>

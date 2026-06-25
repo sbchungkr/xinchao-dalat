@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 추천업소 모듈 진입점
+// SmartGuide Dalat v2.0 - 추천업소 모듈 진입점
 // React + Vite 웹앱용
 
 export { default as PlacesPage, PlacesPage as PlacesPageComponent } from './PlacesPage';

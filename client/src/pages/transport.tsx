@@ -6,7 +6,7 @@ const transportOptions = [
     id: "airport",
     icon: Plane,
     title: "공항 교통",
-    description: "다낭 국제공항에서 시내까지 이동하는 방법",
+    description: "달랏 국제공항에서 시내까지 이동하는 방법",
     details: [
       "택시: 약 15-20분, 150,000-200,000 VND",
       "그랩: 앱으로 간편 예약, 비슷한 가격대",
@@ -28,7 +28,7 @@ const transportOptions = [
     id: "bus",
     icon: Bus,
     title: "시내버스",
-    description: "저렴하게 다낭 시내를 둘러보는 방법",
+    description: "저렴하게 달랏 시내를 둘러보는 방법",
     details: [
       "요금: 6,000-8,000 VND",
       "주요 관광지 연결 노선 운행",
@@ -41,7 +41,7 @@ const transportOptions = [
     title: "기차",
     description: "호이안, 후에 등 근교 도시 이동",
     details: [
-      "다낭역에서 후에까지 약 2.5시간",
+      "달랏역에서 후에까지 약 2.5시간",
       "좌석 등급에 따라 가격 상이",
       "온라인 사전 예약 권장",
     ],
@@ -50,7 +50,7 @@ const transportOptions = [
     id: "motorbike",
     icon: Bike,
     title: "오토바이 렌탈",
-    description: "자유롭게 다낭을 탐험하는 방법",
+    description: "자유롭게 달랏을 탐험하는 방법",
     details: [
       "일일 대여료: 100,000-150,000 VND",
       "국제 운전면허증 필요",
@@ -68,7 +68,7 @@ export default function Transport() {
             교통 정보
           </h1>
           <p className="text-muted-foreground">
-            다낭에서 편리하게 이동하는 방법을 알아보세요
+            달랏에서 편리하게 이동하는 방법을 알아보세요
           </p>
         </div>
       </section>

@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 날씨 데이터 훅
+// SmartGuide Dalat v2.0 - 날씨 데이터 훅
 // Open-Meteo API 사용 (최적화 버전)
 
 import { useState, useEffect, useCallback } from 'react';
@@ -18,24 +18,24 @@ import {
 
 interface UseWeatherReturn {
   weather: WeatherData[];
-  danangForecast: ForecastDay[];
-  danangHourly: HourlyForecastItem[];
+  dalatForecast: ForecastDay[];
+  dalatHourly: HourlyForecastItem[];
   loading: boolean;
   error: string | null;
   currentTime: Date;
-  danangWeatherCode: number;
+  dalatWeatherCode: number;
   timeBasedOutfit: TimeBasedOutfit | null;
   refetch: () => Promise<void>;
 }
 
 export function useWeather(): UseWeatherReturn {
   const [weather, setWeather] = useState<WeatherData[]>([]);
-  const [danangForecast, setDanangForecast] = useState<ForecastDay[]>([]);
-  const [danangHourly, setDanangHourly] = useState<HourlyForecastItem[]>([]);
+  const [dalatForecast, setDalatForecast] = useState<ForecastDay[]>([]);
+  const [dalatHourly, setDalatHourly] = useState<HourlyForecastItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [currentTime, setCurrentTime] = useState<Date>(new Date());
-  const [danangWeatherCode, setDanangWeatherCode] = useState<number>(0);
+  const [dalatWeatherCode, setDalatWeatherCode] = useState<number>(0);
   const [timeBasedOutfit, setTimeBasedOutfit] = useState<TimeBasedOutfit | null>(null);
 
   // 1초마다 현재 시간 업데이트
@@ -43,6 +43,25 @@ export function useWeather(): UseWeatherReturn {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
+
+  const getDalatDateParts = () => {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Ho_Chi_Minh",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(new Date());
+
+    const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "00";
+    return {
+      year: get("year"),
+      month: get("month"),
+      day: get("day"),
+      hour: get("hour"),
+    };
+  };
 
   const fetchWeatherData = useCallback(async () => {
     try {
@@ -52,13 +71,13 @@ export function useWeather(): UseWeatherReturn {
       const locations: LocationConfig[] = LOCATIONS;
 
       const weatherPromises = locations.map(loc => {
-        if (loc.name === "다낭") {
+        if (loc.name === "달랏") {
           return fetch(
             `${OPEN_METEO_API}?latitude=${loc.lat}&longitude=${loc.lon}` +
             `&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl,visibility,dew_point_2m` +
             `&hourly=temperature_2m,weather_code,precipitation_probability` +
             `&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max` +
-            `&timezone=Asia/Ho_Chi_Minh&forecast_days=10`
+            `&timezone=Asia/Ho_Chi_Minh&forecast_days=7`
           ).then(res => res.ok ? res.json() : Promise.reject(new Error(`날씨 데이터 조회 실패: ${loc.name}`)));
         }
         return fetch(
@@ -76,10 +95,10 @@ export function useWeather(): UseWeatherReturn {
         const current = data.current;
         const { condition, icon } = getWeatherCondition(current.weather_code);
 
-        if (loc.name === "다낭") {
-          setDanangWeatherCode(current.weather_code);
+        if (loc.name === "달랏") {
+          setDalatWeatherCode(current.weather_code);
 
-          // 10일 예보 생성
+          // 7일 예보 생성
           const daily = data.daily;
           forecastDays = daily.time.map((date: string, idx: number) => {
             const { condition: dayCondition, icon: dayIcon } = getWeatherCondition(daily.weather_code[idx]);
@@ -102,15 +121,13 @@ export function useWeather(): UseWeatherReturn {
           // 시간별 예보 (현재 시간부터 24시간)
           const hourly = data.hourly;
           if (hourly?.time?.length > 0) {
-            // 다낭 현재 시간을 HH 형태로 구하기 (UTC+7)
-            const danangNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
-            const danangDateStr = danangNow.toISOString().split('T')[0].replace('T', '');
             // YYYY-MM-DD 형태로 포맷
             const pad = (n: number) => n.toString().padStart(2, '0');
-            const dnYear = danangNow.getFullYear();
-            const dnMonth = pad(danangNow.getMonth() + 1);
-            const dnDay = pad(danangNow.getDate());
-            const dnHour = pad(danangNow.getHours());
+            const dalatParts = getDalatDateParts();
+            const dnYear = dalatParts.year;
+            const dnMonth = dalatParts.month;
+            const dnDay = dalatParts.day;
+            const dnHour = dalatParts.hour;
             const currentHourStr = `${dnYear}-${dnMonth}-${dnDay}T${dnHour}:00`;
 
             let startIdx = hourly.time.findIndex((t: string) => t >= currentHourStr);
@@ -129,7 +146,7 @@ export function useWeather(): UseWeatherReturn {
                 precipProbability: hourly.precipitation_probability?.[i] ?? 0,
               });
             }
-            setDanangHourly(hourlyItems);
+            setDalatHourly(hourlyItems);
 
             // 시간대별 복장 추천
             const findHourIndex = (targetHour: number): number => {
@@ -186,7 +203,7 @@ export function useWeather(): UseWeatherReturn {
         }
       });
 
-      setDanangForecast(forecastDays);
+      setDalatForecast(forecastDays);
       setWeather(weatherData);
     } catch (err) {
       console.error("날씨 데이터 조회 실패:", err);
@@ -202,12 +219,12 @@ export function useWeather(): UseWeatherReturn {
 
   return {
     weather,
-    danangForecast,
-    danangHourly,
+    dalatForecast,
+    dalatHourly,
     loading,
     error,
     currentTime,
-    danangWeatherCode,
+    dalatWeatherCode,
     timeBasedOutfit,
     refetch: fetchWeatherData,
   };

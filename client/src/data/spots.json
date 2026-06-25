@@ -2,116 +2,132 @@
   "spots": [
     {
       "id": "1",
-      "name": "한시장",
-      "description": "다낭 최대의 관광객 대상 시장",
-      "category": "시장",
-      "mapUrl": "https://maps.google.com/?q=Han+Market+Da+Nang",
-      "image": "han-market.jpg"
+      "name": "쑤언흐엉 호수",
+      "description": "달랏 중심을 감싸는 낭만적인 호수 산책 코스",
+      "category": "자연",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Xuan+Huong+Lake+Dalat",
+      "image": "xuan-huong-lake.jpg"
     },
     {
       "id": "2",
-      "name": "핑크성당",
-      "description": "분홍빛 외관이 아름다운 다낭 대성당",
+      "name": "람비엔 광장",
+      "description": "아티초크와 해바라기 조형물이 있는 달랏 대표 포토존",
       "category": "랜드마크",
-      "mapUrl": "https://maps.google.com/?q=Da+Nang+Cathedral",
-      "image": "pink-cathedral.jpg"
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lam+Vien+Square+Dalat",
+      "image": "lam-vien-square.jpg"
     },
     {
       "id": "3",
-      "name": "용다리",
-      "description": "주말 밤마다 불과 물을 뿜는 다낭의 상징적인 다리",
+      "name": "달랏 대성당",
+      "description": "닭 모양 첨탑으로 유명한 고딕 양식의 프랑스풍 성당",
       "category": "랜드마크",
-      "mapUrl": "https://maps.google.com/?q=Dragon+Bridge+Da+Nang",
-      "image": "dragon-bridge.jpg"
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dalat+Cathedral+Chicken+Church",
+      "image": "dalat-cathedral.jpg"
     },
     {
       "id": "4",
-      "name": "한강 유람선",
-      "description": "야경을 감상하며 한강을 유람하는 로맨틱한 체험",
-      "category": "액티비티",
-      "mapUrl": "https://maps.app.goo.gl/p1UtCt1GCdqK7vhZ9",
-      "image": "han-river-cruise.jpg"
+      "name": "바오다이 여름궁전",
+      "description": "베트남 마지막 황제의 생활 공간을 볼 수 있는 역사 명소",
+      "category": "역사",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bao+Dai+Summer+Palace+Dalat",
+      "image": "bao-dai-palace.jpg"
     },
     {
       "id": "5",
-      "name": "미케 비치",
-      "description": "베트남에서 가장 아름다운 해변 중 하나",
-      "category": "해변",
-      "mapUrl": "https://maps.google.com/?q=My+Khe+Beach+Da+Nang",
-      "image": "my-khe-beach.jpg"
+      "name": "달랏 기차역",
+      "description": "동양에서 가장 아름다운 기차역 중 하나로 꼽히는 빈티지 명소",
+      "category": "랜드마크",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dalat+Railway+Station",
+      "image": "dalat-railway-station.jpg"
     },
     {
       "id": "6",
-      "name": "선짜 야시장",
-      "description": "기념품과 현지음식을 즐길수 있는 야시장",
-      "category": "시장",
-      "mapUrl": "https://maps.google.com/?q=Son+Tra+Night+Market",
-      "image": "son-tra-night-market.jpg"
+      "name": "사랑의 계곡",
+      "description": "호수와 정원, 소나무 숲이 어우러진 달랏의 클래식 코스",
+      "category": "자연",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Valley+of+Love+Dalat",
+      "image": "valley-of-love.jpg"
     },
     {
       "id": "7",
-      "name": "영응사(린응사)",
-      "description": "67m 높이의 해수관음상이 있는 사원",
-      "category": "사원",
-      "mapUrl": "https://maps.google.com/?q=Linh+Ung+Pagoda+Da+Nang",
-      "image": "linh-ung-pagoda.jpg"
+      "name": "랑비앙 산",
+      "description": "달랏 고원과 숲 풍경을 내려다보는 대표 전망 명소",
+      "category": "자연",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Langbiang+Mountain+Dalat",
+      "image": "langbiang-mountain.jpg"
     },
     {
       "id": "8",
-      "name": "바나힐",
-      "description": "구름 위를 걷는 듯한 환상적인 산악 리조트",
-      "category": "테마파크",
-      "mapUrl": "https://maps.google.com/?q=Ba+Na+Hills+Da+Nang",
-      "image": "ba-na-hills.jpg"
+      "name": "죽림선원",
+      "description": "뚜옌럼 호수 전망과 케이블카 동선을 함께 즐기는 사찰",
+      "category": "사원",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Truc+Lam+Zen+Monastery+Dalat",
+      "image": "truc-lam-monastery.jpg"
     },
     {
       "id": "9",
-      "name": "오행산",
-      "description": "동굴과 탑이 있는 다섯 개의 대리석 산",
-      "category": "자연",
-      "mapUrl": "https://maps.google.com/?q=Marble+Mountains+Da+Nang",
-      "image": "marble-mountains.jpg"
+      "name": "달랏 야시장",
+      "description": "쌀쌀한 밤공기 속 길거리 음식과 쇼핑을 즐기는 시내 야시장",
+      "category": "시장",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dalat+Night+Market",
+      "image": "dalat-night-market.jpg"
     },
     {
       "id": "10",
-      "name": "안방 비치",
-      "description": "조용하고 평화로운 로컬 해변",
-      "category": "해변",
-      "mapUrl": "https://maps.google.com/?q=An+Bang+Beach",
-      "image": "an-bang-beach.jpg"
+      "name": "도멘 드 마리 성당",
+      "description": "분홍빛 외관과 정원이 아름다운 달랏의 프랑스풍 성당",
+      "category": "랜드마크",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Domaine+de+Marie+Dalat",
+      "image": "domaine-de-marie.jpg"
     },
     {
       "id": "11",
-      "name": "호이안 바구니배",
-      "description": "전통 바구니배를 타고 코코넛 숲을 탐험",
+      "name": "다딴라 폭포",
+      "description": "알파인 코스터와 폭포 산책을 함께 즐기는 액티비티 명소",
       "category": "액티비티",
-      "mapUrl": "https://maps.google.com/?q=Cam+Thanh+Coconut+Village",
-      "image": "basket-boat.jpg"
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Datanla+Waterfall+Dalat",
+      "image": "datanla-waterfall.jpg"
     },
     {
       "id": "12",
-      "name": "호이안 올드타운",
-      "description": "유네스코 세계문화유산으로 지정된 아름다운 고대 도시",
-      "category": "문화유산",
-      "mapUrl": "https://maps.google.com/?q=Hoi+An+Ancient+Town",
-      "image": "hoi-an-ancient-town.jpg"
+      "name": "뚜옌럼 호수",
+      "description": "소나무 숲과 잔잔한 호수가 어우러진 달랏 남쪽 힐링 코스",
+      "category": "자연",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tuyen+Lam+Lake+Dalat",
+      "image": "tuyen-lam-lake.jpg"
     },
     {
       "id": "13",
-      "name": "호이안 소원배",
-      "description": "호이안 투본강에서 등불을 띄워 소원을 비는 체험",
-      "category": "액티비티",
-      "mapUrl": "https://maps.google.com/?q=Hoi+An+Lantern+Boat",
-      "image": "hoi-an-lantern-boat.jpg"
+      "name": "린푸억 사원",
+      "description": "도자기와 유리 조각 모자이크가 화려한 짜이맛 사원",
+      "category": "사원",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Linh+Phuoc+Pagoda+Dalat",
+      "image": "linh-phuoc-pagoda.jpg"
+    },
+    {
+      "id": "14",
+      "name": "꺼우닷 티힐",
+      "description": "초록빛 차밭과 운해를 만나는 달랏 근교 드라이브 코스",
+      "category": "자연",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cau+Dat+Tea+Hill+Dalat",
+      "image": "cau-dat-tea-hill.jpg"
+    },
+    {
+      "id": "15",
+      "name": "클레이 터널",
+      "description": "달랏의 상징물을 점토 조형물로 표현한 야외 테마 공간",
+      "category": "테마파크",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Clay+Tunnel+Dalat",
+      "image": "clay-tunnel.jpg"
     },
     {
       "id": "16",
-      "name": "미선 유적지",
-      "description": "참파 왕국의 유적지, 유네스코 세계문화유산",
-      "category": "문화유산",
-      "mapUrl": "https://maps.google.com/?q=My+Son+Sanctuary",
-      "image": "my-son-sanctuary.jpg"
+      "name": "퐁구르 폭포",
+      "description": "계단식 바위 위로 물줄기가 펼쳐지는 달랏 근교 대형 폭포",
+      "category": "자연",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pongour+Waterfall+Dalat",
+      "image": "pongour-waterfall.jpg"
     }
   ],
-  "categories": ["시장", "랜드마크", "액티비티", "해변", "사원", "테마파크", "자연", "문화유산"]
+  "categories": ["자연", "랜드마크", "역사", "사원", "시장", "액티비티", "테마파크"]
 }

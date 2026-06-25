@@ -3,7 +3,7 @@
     {
       "id": "1",
       "name": "한시장",
-      "description": "다낭 최대 재래시장, 기념품과 로컬 음식의 천국",
+      "description": "달랏 최대 재래시장, 기념품과 로컬 음식의 천국",
       "category": "시장",
       "mapUrl": "https://maps.google.com/?q=Han+Market+Da+Nang",
       "image": "han-market.jpg"
@@ -11,7 +11,7 @@
     {
       "id": "2",
       "name": "핑크성당",
-      "description": "분홍빛 외관이 아름다운 다낭 대성당",
+      "description": "분홍빛 외관이 아름다운 달랏 대성당",
       "category": "랜드마크",
       "mapUrl": "https://maps.google.com/?q=Da+Nang+Cathedral",
       "image": "pink-cathedral.jpg"
@@ -19,7 +19,7 @@
     {
       "id": "3",
       "name": "용다리",
-      "description": "주말 밤마다 불을 뿜는 다낭의 상징적인 다리",
+      "description": "주말 밤마다 불을 뿜는 달랏의 상징적인 다리",
       "category": "랜드마크",
       "mapUrl": "https://maps.google.com/?q=Dragon+Bridge+Da+Nang",
       "image": "dragon-bridge.jpg"

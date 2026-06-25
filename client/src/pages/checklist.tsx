@@ -59,7 +59,7 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
     expandable: true,
     detailGroups: [
       { text: "시중은행에서 달러환전" },
-      { text: "5만원권 : 다낭 환전소에서 5만원권 → 베트남동으로 환전가능" },
+      { text: "5만원권 : 달랏 환전소에서 5만원권 → 베트남동으로 환전가능" },
       { text: "트래블카드 (하나 트래블로그, 신한 SOL 카드등) 사전발급" },
       { text: "환전율은 2026년 4월 현재 달러 > 5만원권 >= 트래블카드 순으로 좋음" },
       { text: "카드없이 QR로 결제시 GLN어플 설치후 계좌연동" }
@@ -101,7 +101,7 @@ const INITIAL_CHECKLIST: ChecklistItem[] = [
     expandable: true,
     detailGroups: [
       { text: "네이버항공권, 스카이스캐너, 트립닷컴 등에서 항공권 가격 비교 후 예약 (일반적으로 2~3달 전에 예약하는 것이 가장 저렴)" },
-      { text: "국내 저가항공사 이코노미석 기준 다낭왕복 항공권 가격(2026년 1월기준)" },
+      { text: "국내 저가항공사 이코노미석 기준 달랏왕복 항공권 가격(2026년 1월기준)" },
       { text: "비수기(3월~5월, 9월~11월): 20~30만원선", isSubItem: true },
       { text: "성수기(12~2월, 6월~8월): 30~50만원선", isSubItem: true },
       { text: "극성수기(연말연초, 설날연휴, 추석연휴): 50~70만원선", isSubItem: true },
@@ -301,26 +301,31 @@ export default function Checklist() {
   const progressPercent = Math.round((completedCount / totalCount) * 100);
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
+    <div className="min-h-screen bg-[#F5F5F7] dark:bg-[#111214] pb-20">
       <PageHeader 
         title="여행 체크리스트"
         subtitle="출발 전 꼭 확인하세요"
         icon={ClipboardCheck}
       />
-      <main className="px-2 py-4 max-w-lg lg:max-w-4xl mx-auto">
-        <div className="flex items-center gap-2 mb-4">
-          <span className="text-xl">📋</span>
-          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">여행 준비물 체크</h2>
+      <main className="px-4 py-5 max-w-lg lg:max-w-3xl mx-auto">
+        <div className="mb-5">
+          <p className="text-[13px] font-semibold text-[#8E8E93] dark:text-[#98989D]">TRAVEL READY</p>
+          <h2 className="mt-1 text-[28px] leading-tight font-semibold tracking-normal text-[#1D1D1F] dark:text-[#F5F5F7]">여행 준비물 체크</h2>
         </div>
 
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm mb-4 p-4" data-testid="progress-card">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[#1A1A1A] dark:text-[#ECEDEE] font-medium">여행준비 현황</span>
-            <span style={{ color: primaryColor }} className="font-semibold" data-testid="progress-count">
-              {completedCount}/{totalCount} ({progressPercent}%)
+        <div className="bg-white/95 dark:bg-[#1C1C1E] rounded-[28px] shadow-[0_10px_30px_rgba(0,0,0,0.06)] mb-5 p-5 border border-white/70 dark:border-white/5" data-testid="progress-card">
+          <div className="flex items-end justify-between gap-4 mb-4">
+            <div>
+              <span className="text-[13px] font-medium text-[#8E8E93] dark:text-[#98989D]">여행준비 현황</span>
+              <div className="mt-1 text-[34px] leading-none font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]" data-testid="progress-count">
+                {progressPercent}%
+              </div>
+            </div>
+            <span className="px-3 py-1.5 rounded-full text-sm font-semibold" style={{ color: primaryColor, backgroundColor: `${primaryColor}14` }}>
+              {completedCount}/{totalCount} 완료
             </span>
           </div>
-          <div className="w-full h-3 bg-[#E8E8E8] dark:bg-[#404244] rounded-full overflow-hidden" data-testid="progress-bar">
+          <div className="w-full h-2.5 bg-[#E5E5EA] dark:bg-[#2C2C2E] rounded-full overflow-hidden" data-testid="progress-bar">
             <div 
               className="h-full rounded-full transition-all duration-300 ease-out"
               style={{ 
@@ -329,31 +334,29 @@ export default function Checklist() {
               }}
             />
           </div>
-          <div className="flex justify-between mt-2">
-            <span className="text-xs text-[#999999]">0%</span>
-            <span className="text-xs text-[#999999]">100%</span>
-          </div>
         </div>
 
         {isAuthenticated && isLoading && (
-          <div className="flex items-center justify-center py-8 text-[#999999]" data-testid="checklist-loading">
+          <div className="flex items-center justify-center py-8 text-[#8E8E93]" data-testid="checklist-loading">
             <Loader2 className="w-5 h-5 animate-spin mr-2" />
             <span>불러오는 중...</span>
           </div>
         )}
 
-        <div className={`bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden ${isAuthenticated && isLoading ? 'opacity-50 pointer-events-none' : ''}`} data-testid="checklist-card">
+        <div className={`bg-white/95 dark:bg-[#1C1C1E] rounded-[24px] shadow-[0_10px_30px_rgba(0,0,0,0.05)] overflow-hidden border border-white/70 dark:border-white/5 ${isAuthenticated && isLoading ? 'opacity-50 pointer-events-none' : ''}`} data-testid="checklist-card">
           {INITIAL_CHECKLIST.map((item, idx) => (
             <div key={item.id} data-testid={`checklist-item-${item.id}`}>
               <div
-                className="flex items-center gap-3 px-4 py-4 cursor-pointer border-b border-[#E8E8E8] dark:border-[#404244] pt-[12px] pb-[12px]"
+                className={`flex items-center gap-3 px-4 py-3.5 cursor-pointer transition-colors hover:bg-[#F5F5F7] dark:hover:bg-[#242426] ${
+                  idx < INITIAL_CHECKLIST.length - 1 ? "border-b border-[#E5E5EA] dark:border-[#2C2C2E]" : ""
+                }`}
                 onClick={() => toggleCheck(item.id)}
               >
                 <div
-                  className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 transition-colors ${
+                  className={`w-6 h-6 rounded-full border flex items-center justify-center flex-shrink-0 transition-all ${
                     checkedItems[item.id]
                       ? "border-transparent"
-                      : "border-[#D0D0D0] dark:border-[#555555]"
+                      : "border-[#C7C7CC] dark:border-[#48484A] bg-[#F2F2F7] dark:bg-[#2C2C2E]"
                   }`}
                   style={checkedItems[item.id] ? { backgroundColor: primaryColor, borderColor: primaryColor } : {}}
                 >
@@ -363,16 +366,16 @@ export default function Checklist() {
                     </svg>
                   )}
                 </div>
-                <span className={`flex-1 text-[15px] font-medium ${
+                <span className={`flex-1 text-[16px] leading-snug font-medium ${
                   checkedItems[item.id] 
-                    ? "text-[#999999] line-through" 
-                    : "text-[#1A1A1A] dark:text-[#ECEDEE]"
+                    ? "text-[#8E8E93] line-through" 
+                    : "text-[#1D1D1F] dark:text-[#F5F5F7]"
                 }`}>
                   {item.title}
                 </span>
                 {item.expandable && (
                   <button
-                    className={`p-1 text-[#999999] transition-transform ${
+                    className={`w-8 h-8 rounded-full flex items-center justify-center text-[#8E8E93] bg-[#F2F2F7] dark:bg-[#2C2C2E] transition-transform ${
                       expandedId === item.id ? "rotate-180" : ""
                     }`}
                     onClick={(e) => {
@@ -387,32 +390,32 @@ export default function Checklist() {
               </div>
               
               {expandedId === item.id && item.expandable && (
-                <div className={`px-4 pb-4 pt-2 bg-[#F9F9F9] dark:bg-[#232527] ${
-                  idx < INITIAL_CHECKLIST.length - 1 ? "border-b border-[#E8E8E8] dark:border-[#404244]" : ""
+                <div className={`px-4 pb-4 pt-2 bg-[#F9F9FB] dark:bg-[#161618] ${
+                  idx < INITIAL_CHECKLIST.length - 1 ? "border-b border-[#E5E5EA] dark:border-[#2C2C2E]" : ""
                 }`}>
                   {item.detailGroups && item.detailGroups.map((group, groupIdx) => (
                     <div key={groupIdx}>
                       {group.isTip ? (
-                        <div className="flex items-start gap-2 pl-7 py-1 mt-1 p-2 rounded-lg" style={{ backgroundColor: `${primaryColor}10` }}>
+                        <div className="flex items-start gap-2 mt-2 p-3 rounded-2xl" style={{ backgroundColor: `${primaryColor}12` }}>
                           <Lightbulb className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: primaryColor }} />
-                          <span className="text-sm" style={{ color: primaryColor }}>{group.text}</span>
+                          <span className="text-[14px] leading-relaxed" style={{ color: primaryColor }}>{group.text}</span>
                         </div>
                       ) : group.isSubItem ? (
-                        <div className="pl-12 leading-tight">
-                          <span className="text-sm text-[#666666] dark:text-[#AAAAAA]">{group.text}</span>
+                        <div className="pl-9 py-1 leading-tight">
+                          <span className="text-[14px] text-[#6E6E73] dark:text-[#AEAEB2]">{group.text}</span>
                         </div>
                       ) : (
-                        <div className="flex items-start gap-2 pl-7 py-1">
-                          <span className="text-[#999999] leading-[1.4rem]">•</span>
-                          <span className="text-sm text-[#666666] dark:text-[#AAAAAA] leading-[1.4rem]">{group.text}</span>
+                        <div className="flex items-start gap-2 pl-1 py-1.5">
+                          <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#C7C7CC] dark:bg-[#636366] flex-shrink-0" />
+                          <span className="text-[14px] text-[#6E6E73] dark:text-[#AEAEB2] leading-relaxed">{group.text}</span>
                         </div>
                       )}
                       {group.links && group.links.length > 0 && (
-                        <div className="flex flex-wrap gap-2 pl-10 mt-1 mb-2">
+                        <div className="flex flex-wrap gap-2 pl-3 mt-2 mb-2">
                           {group.links.map((link, linkIdx) => (
                             <button
                               key={linkIdx}
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm transition-opacity"
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] font-medium transition-opacity active:opacity-70"
                               style={{ backgroundColor: `${primaryColor}15`, color: primaryColor }}
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -430,9 +433,9 @@ export default function Checklist() {
                   ))}
                   
                   {item.tip && (
-                    <div className="flex items-start gap-2 pl-7 mt-3 p-2 rounded-lg" style={{ backgroundColor: `${primaryColor}10` }}>
+                    <div className="flex items-start gap-2 mt-3 p-3 rounded-2xl" style={{ backgroundColor: `${primaryColor}12` }}>
                       <Lightbulb className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: primaryColor }} />
-                      <span className="text-sm" style={{ color: primaryColor }}>{item.tip}</span>
+                      <span className="text-[14px] leading-relaxed" style={{ color: primaryColor }}>{item.tip}</span>
                     </div>
                   )}
                 </div>
@@ -441,13 +444,13 @@ export default function Checklist() {
           ))}
         </div>
 
-        <div className="mt-4 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm p-4" data-testid="memo-section">
+        <div className="mt-5 bg-white/95 dark:bg-[#1C1C1E] rounded-[24px] shadow-[0_10px_30px_rgba(0,0,0,0.05)] p-4 border border-white/70 dark:border-white/5" data-testid="memo-section">
           <div className="flex items-center gap-2 mb-3">
             <Edit3 className="w-4 h-4" style={{ color: primaryColor }} />
-            <span className="text-[#1A1A1A] dark:text-[#ECEDEE] font-medium">추가 준비물 메모</span>
+            <span className="text-[#1D1D1F] dark:text-[#F5F5F7] font-semibold">추가 준비물 메모</span>
           </div>
           <textarea
-            className="w-full min-h-[80px] p-3 rounded-lg border border-[#E8E8E8] dark:border-[#404244] bg-[#F9F9F9] dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#ECEDEE] text-sm resize-none focus:outline-none focus:ring-2 focus:ring-opacity-50 disabled:opacity-50"
+            className="w-full min-h-[96px] p-4 rounded-2xl border border-[#E5E5EA] dark:border-[#2C2C2E] bg-[#F9F9FB] dark:bg-[#111214] text-[#1D1D1F] dark:text-[#F5F5F7] text-[15px] leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-opacity-50 disabled:opacity-50 placeholder:text-[#8E8E93]"
             style={{ focusRingColor: primaryColor } as any}
             placeholder="추가로 챙겨야 할 물품을 메모하세요..."
             value={memo}
@@ -457,21 +460,20 @@ export default function Checklist() {
           />
         </div>
 
-        <div className="mt-4" data-testid="flight-links-section">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg">✈️</span>
-            <span className="text-lg text-[#1A1A1A] dark:text-[#ECEDEE] font-medium">인천공항/다낭공항 항공편 조회</span>
+        <div className="mt-6" data-testid="flight-links-section">
+          <div className="flex items-center justify-between mb-3 px-1">
+            <span className="text-[17px] text-[#1D1D1F] dark:text-[#F5F5F7] font-semibold">항공편 조회</span>
           </div>
           <div className="grid grid-cols-2 gap-3">
           <a
             href="https://www.flightradar24.com/airport/icn/departures"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center gap-2 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm p-4 hover:shadow-md transition-shadow"
+            className="flex flex-col items-center gap-2 bg-white/95 dark:bg-[#1C1C1E] rounded-[22px] shadow-[0_10px_30px_rgba(0,0,0,0.05)] p-4 border border-white/70 dark:border-white/5 active:scale-[0.99] transition-transform"
             data-testid="link-icn-departures"
           >
             <img src="/flightradar24-logo.jpg" alt="Flightradar24" className="w-14 h-14 rounded-xl object-cover" />
-            <span className="text-base font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">인천공항 출발</span>
+            <span className="text-[15px] font-semibold text-center text-[#1D1D1F] dark:text-[#F5F5F7]">인천공항 출발</span>
             <span className="flex items-center gap-1 text-sm mt-1" style={{ color: primaryColor }}>
               Flightradar24 <ExternalLink className="w-3.5 h-3.5" />
             </span>
@@ -480,11 +482,11 @@ export default function Checklist() {
             href="https://www.flightradar24.com/airport/dad/departures"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center gap-2 bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm p-4 hover:shadow-md transition-shadow"
+            className="flex flex-col items-center gap-2 bg-white/95 dark:bg-[#1C1C1E] rounded-[22px] shadow-[0_10px_30px_rgba(0,0,0,0.05)] p-4 border border-white/70 dark:border-white/5 active:scale-[0.99] transition-transform"
             data-testid="link-dad-departures"
           >
             <img src="/flightradar24-logo.jpg" alt="Flightradar24" className="w-14 h-14 rounded-xl object-cover" />
-            <span className="text-base font-semibold text-center text-[#1A1A1A] dark:text-[#ECEDEE]">다낭공항 출발</span>
+            <span className="text-[15px] font-semibold text-center text-[#1D1D1F] dark:text-[#F5F5F7]">달랏공항 출발</span>
             <span className="flex items-center gap-1 text-sm mt-1" style={{ color: primaryColor }}>
               Flightradar24 <ExternalLink className="w-3.5 h-3.5" />
             </span>
@@ -492,22 +494,21 @@ export default function Checklist() {
           </div>
         </div>
 
-        <div className="mt-4" data-testid="airport-status-section">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg">✈️</span>
-            <span className="text-lg text-[#1A1A1A] dark:text-[#ECEDEE] font-medium">인천공항 실시간 상황</span>
+        <div className="mt-6" data-testid="airport-status-section">
+          <div className="flex items-center gap-2 mb-3 px-1">
+            <span className="text-[17px] text-[#1D1D1F] dark:text-[#F5F5F7] font-semibold">인천공항 실시간 상황</span>
             <a
               href="https://airport-now.kr/"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-auto flex items-center gap-1 text-xs text-[#999999] hover:text-[#666666]"
+              className="ml-auto flex items-center gap-1 text-xs text-[#8E8E93] hover:text-[#6E6E73]"
               data-testid="airport-external-link"
             >
               새 탭에서 열기
               <ExternalLink className="w-3 h-3" />
             </a>
           </div>
-          <div className="bg-white dark:bg-[#2A2C2E] rounded-xl shadow-sm overflow-hidden">
+          <div className="bg-white/95 dark:bg-[#1C1C1E] rounded-[24px] shadow-[0_10px_30px_rgba(0,0,0,0.05)] overflow-hidden border border-white/70 dark:border-white/5">
           <iframe
             src="https://airport-now.kr/"
             title="인천공항 실시간 상황"

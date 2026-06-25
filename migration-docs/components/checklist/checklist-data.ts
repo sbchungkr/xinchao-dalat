@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 체크리스트 데이터 타입 및 초기 데이터
+// SmartGuide Dalat v2.0 - 체크리스트 데이터 타입 및 초기 데이터
 // React + Vite 웹앱용
 
 export interface ChecklistLink {
@@ -199,4 +199,4 @@ export const CHECKLIST_SECTIONS: ChecklistSection[] = [
   },
 ];
 
-export const CHECKLIST_DESCRIPTION = "다낭 여행 전 필수 준비물 체크리스트입니다. 항목을 탭하여 체크하세요!";
+export const CHECKLIST_DESCRIPTION = "달랏 여행 전 필수 준비물 체크리스트입니다. 항목을 탭하여 체크하세요!";

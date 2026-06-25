@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 프리미엄/장기거주자용 정보 데이터
+// SmartGuide Dalat v2.0 - 프리미엄/장기거주자용 정보 데이터
 // React + Vite 웹앱용
 
 export interface CategoryItem {
@@ -47,7 +47,7 @@ export const SECTION_FILTERS: SectionFilter[] = [
 export const CATEGORIES: Category[] = [
   {
     id: "monthly",
-    title: "다낭 한달살기 가이드",
+    title: "달랏 한달살기 가이드",
     icon: "home",
     isPremium: true,
     section: "travel",
@@ -69,7 +69,7 @@ export const CATEGORIES: Category[] = [
       { title: "카페 코스", description: "인스타 감성 카페 투어" },
       { title: "힐링 코스", description: "스파, 마사지, 요가 힐링 여행" },
       { title: "액티비티 코스", description: "서핑, 스쿠버, 패러세일링" },
-      { title: "카지노 코스", description: "다낭 카지노 가이드" },
+      { title: "카지노 코스", description: "달랏 카지노 가이드" },
       { title: "골프 코스", description: "골프장 소개 및 라운딩 팁" },
     ],
   },
@@ -79,9 +79,9 @@ export const CATEGORIES: Category[] = [
     icon: "navigation",
     section: "travel",
     items: [
-      { title: "영응사 해변 드라이브", description: "다낭 → 영응사 → 인터컨티넨탈 해변" },
-      { title: "하이번패스 코스", description: "다낭 → 하이번패스 → 랑코비치" },
-      { title: "핫스프링파크 코스", description: "다낭 → 핫스프링파크 → 로컬마을" },
+      { title: "영응사 해변 드라이브", description: "달랏 → 영응사 → 인터컨티넨탈 해변" },
+      { title: "하이번패스 코스", description: "달랏 → 하이번패스 → 랑코비치" },
+      { title: "핫스프링파크 코스", description: "달랏 → 핫스프링파크 → 로컬마을" },
     ],
   },
   {
@@ -141,7 +141,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: "restaurants",
-    title: "다낭 맛집 TOP 30",
+    title: "달랏 맛집 TOP 30",
     icon: "coffee",
     section: "travel",
     isPremium: true,
@@ -150,13 +150,13 @@ export const CATEGORIES: Category[] = [
       { title: "쌀국수 (퍼) 맛집", description: "퍼홍 (Pho Hong): 40년 전통, 4만동, 새벽부터 현지인 줄. 퍼29: 깔끔한 맛, 관광객 인기. 퍼리엔: 24시간 영업, 야식용. 퍼박: 소뼈 육수 진함, 현지인 단골. 아침 6시 오픈, 점심 전 품절 주의." },
       { title: "반미 맛집", description: "반미바 (Banh Mi Ba): 3만동에 푸짐한 양, 줄 서서 대기. 마담칸: 호이안 반미 퀸, 특제 소스. 반미휀: 속 재료 풍부, 테이크아웃 전용. 반미피닉스: 현지인 입소문, 2만동. 아침 식사로 최고." },
       { title: "분짜 & 분보 맛집", description: "분짜하노이: 숯불향 분짜 5만동, 하노이 스타일 정통. 분보후에: 매콤한 소고기 쌀국수 6만동, 레몬그라스 향. 분보남보: 건면 스타일, 비빔 추천. 분팃느엉: 숯불구이 돼지고기, 7만동. 좌석 좁음, 회전 빠름." },
-      { title: "반쎄오 & 넴르이", description: "반쎄오바즈엉: 정통 베트남 부침개, 1장 4만동, 새우+고기 푸짐. 넴르이다낭: 직접 싸먹는 재미, 세트 8만동. 반꾸온: 쌀종이 말이, 담백한 맛 3만동. 채소와 소스 무한리필." },
-      { title: "미꽝 & 까오라우", description: "미꽝1A: 다낭 대표 쌀국수, 국물 적고 면 쫄깃, 5만동. 미꽝바무이: 50년 전통, 현지인 맛집. 까오라우 (호이안): 호이안 가면 필수, 특유의 면발. 까오라우푸옹: 올드타운 인기, 4만동." },
+      { title: "반쎄오 & 넴르이", description: "반쎄오바즈엉: 정통 베트남 부침개, 1장 4만동, 새우+고기 푸짐. 넴르이달랏: 직접 싸먹는 재미, 세트 8만동. 반꾸온: 쌀종이 말이, 담백한 맛 3만동. 채소와 소스 무한리필." },
+      { title: "미꽝 & 까오라우", description: "미꽝1A: 달랏 대표 쌀국수, 국물 적고 면 쫄깃, 5만동. 미꽝바무이: 50년 전통, 현지인 맛집. 까오라우 (호이안): 호이안 가면 필수, 특유의 면발. 까오라우푸옹: 올드타운 인기, 4만동." },
       { title: "커피 & 카페 맛집", description: "콩카페: 코코넛 커피 필수, 인스타 감성. 하이랜드: 베트남 스타벅스급, 어디서나. 포미커피: 연유라떼 진함, 현지인 선호. 더커피하우스: 에어컨 시원, 노마드 작업용. 쓰어다 (사탕수수 주스) 1만동, 해변가 추천." },
       { title: "디저트 & 빙수", description: "쩨 (Che): 베트남 전통 디저트, 코코넛밀크+팥+젤리 3만동. 쩨바콩가이: 30가지 토핑 선택. 반플랜 (푸딩): 카라멜 풍미, 2만동. 아이스크림: 프랑지파니 고급 젤라또, 5만동. 망고빙수 현지 카페 8만동." },
       { title: "한식당 추천 TOP 5", description: "본가: 삼겹살 세트 25만동, 고기 질 좋음, 한인 1위. 고향집: 김치찌개 8만동, 집밥 느낌. 명동칼국수: 칼국수 7만동, 얼큰한 국물. 서울식당: 제육볶음 10만동. 한마음: 냉면 12만동, 여름 인기. 한인타운 밀집." },
       { title: "고급 레스토랑 TOP 3", description: "La Maison 1888: 미슐랭급 프렌치, 코스 150만동~, 인터컨 내부. Madame Lan: 고급 베트남 요리, 분위기 좋음, 세트 50만동. 논라쿠킹클래스: 요리 체험+식사, 80만동. 예약 필수." },
-      { title: "루프탑 & 바", description: "스카이36: 노보텔 36층, 다낭 최고 전망, 칵테일 15만동~. 브릴리언트탑: 한강 야경, 맥주 5만동. 에덴루프탑: 미케비치 뷰, 선셋 타임 인기. 얼리버드 해피아워 30% 할인." },
+      { title: "루프탑 & 바", description: "스카이36: 노보텔 36층, 달랏 최고 전망, 칵테일 15만동~. 브릴리언트탑: 한강 야경, 맥주 5만동. 에덴루프탑: 미케비치 뷰, 선셋 타임 인기. 얼리버드 해피아워 30% 할인." },
       { title: "야시장 & 길거리 음식", description: "손짜야시장: 해산물 포장마차, 조개구이 1접시 5만동. 헬리오야시장: 관광객용, 다양한 메뉴. 반짱 (라이스페이퍼): 길거리 간식 2만동. 옥수수구이, 망고 스무디 1만동. 현금 준비 필수." },
     ],
   },
@@ -166,8 +166,8 @@ export const CATEGORIES: Category[] = [
     icon: "plus-circle",
     section: "essential",
     items: [
-      { title: "한국어 가능 병원", description: "패밀리메디컬 프랙티스, 빈멕 국제병원 등 한국어 통역 지원 병원. 다낭 패밀리메디컬은 24시간 응급 서비스 제공." },
-      { title: "치과", description: "다낭치과, 스마일치과 등 한국인 전문 치과. 스케일링 30만동, 발치 50만동 수준. 예약 필수." },
+      { title: "한국어 가능 병원", description: "패밀리메디컬 프랙티스, 빈멕 국제병원 등 한국어 통역 지원 병원. 달랏 패밀리메디컬은 24시간 응급 서비스 제공." },
+      { title: "치과", description: "달랏치과, 스마일치과 등 한국인 전문 치과. 스케일링 30만동, 발치 50만동 수준. 예약 필수." },
       { title: "약국 이용법", description: "NHA THUOC (약국) 간판 찾기. 처방전 없이 대부분 약 구매 가능. 영어/한국어 약 이름 준비 권장." },
       { title: "응급상황 대처", description: "응급전화 115, 경찰 113. 빈멕병원 응급실 24시간 운영. 여행자보험 사본 항상 소지 권장." },
       { title: "건강검진 패키지", description: "빈멕, 패밀리메디컬에서 종합검진 가능. 가격 200~500만동. 결과 영문/한글 제공." },
@@ -205,7 +205,7 @@ export const CATEGORIES: Category[] = [
     icon: "shopping-cart",
     section: "essential",
     items: [
-      { title: "한인마트", description: "한인마트 다낭점 (미케비치), K마트 (한강 근처). 라면, 김치, 고추장 등 한국 식품 구비. 한국보다 20~30% 비쌈." },
+      { title: "한인마트", description: "한인마트 달랏점 (미케비치), K마트 (한강 근처). 라면, 김치, 고추장 등 한국 식품 구비. 한국보다 20~30% 비쌈." },
       { title: "배달앱", description: "Grab Food, ShopeeFood, Baemin Vietnam. 한식당 배달 가능. 배달비 1~3만동." },
       { title: "한식당 추천", description: "미케비치 한식거리, 용다리 인근 한식촌. 김치찌개 7~10만동, 삼겹살 세트 30만동 수준." },
       { title: "로컬마트 활용", description: "Big C, Lotte Mart, Go! 마트. 과일, 채소 저렴. Grab으로 대형마트 쇼핑 후 귀가." },
@@ -245,7 +245,7 @@ export const CATEGORIES: Category[] = [
     icon: "scissors",
     section: "essential",
     items: [
-      { title: "한국인 헤어샵", description: "다낭 한인 미용실 다수 운영. 커트 15~25만동, 펌 80~150만동, 염색 50~100만동. 한국어 소통 가능하여 스타일 상담 편리. 미케비치, 한강 인근 집중 분포." },
+      { title: "한국인 헤어샵", description: "달랏 한인 미용실 다수 운영. 커트 15~25만동, 펌 80~150만동, 염색 50~100만동. 한국어 소통 가능하여 스타일 상담 편리. 미케비치, 한강 인근 집중 분포." },
       { title: "로컬 미용실", description: "베트남 로컬샵 커트 5~10만동으로 저렴. 언어 소통 어려움. 사진 준비 필수. 간단한 커트는 로컬샵도 괜찮음." },
       { title: "네일샵", description: "젤네일 20~40만동, 페디큐어 15~25만동. 세트 할인 많음. 위생 상태 확인 필수. 한국인 운영 샵은 50% 정도 비쌈." },
       { title: "피부관리샵", description: "페이셜 케어 30~50만동, 여드름 관리 40~60만동. 한국식 피부관리샵도 있음. 레이저 시술 가능한 클리닉은 별도." },
@@ -263,8 +263,8 @@ export const CATEGORIES: Category[] = [
       { title: "골프장 픽업", description: "골프장 왕복 픽업 50~100만동 (거리별 상이). BRG, 몽고메리 등 주요 골프장 픽업 서비스. 사전 예약 필수. 새벽 티오프도 가능." },
       { title: "렌터카 (자가운전)", description: "4인승 하루 80~120만동, 7인승 120~180만동. 국제면허증 필수. 보험 포함 여부 확인. 베트남 교통법규 숙지 권장. 오토바이 많아 운전 주의." },
       { title: "기사포함 렌터카", description: "기사+차량 하루 150~250만동. 장거리 여행시 추천. 후에, 호이안, 바나힐 투어에 적합. 기사 식사비 별도 또는 포함 협의." },
-      { title: "호이안 투어 차량", description: "다낭-호이안 왕복 차량 대절 80~120만동. 올드타운 드롭 후 자유여행, 지정 시간 픽업. 야시장까지 이용 가능." },
-      { title: "후에 투어 차량", description: "다낭-후에 왕복 200~300만동. 하이번 패스 경유 또는 터널 경유 선택. 왕복 8~10시간 소요. 기사 점심 포함 협의." },
+      { title: "호이안 투어 차량", description: "달랏-호이안 왕복 차량 대절 80~120만동. 올드타운 드롭 후 자유여행, 지정 시간 픽업. 야시장까지 이용 가능." },
+      { title: "후에 투어 차량", description: "달랏-후에 왕복 200~300만동. 하이번 패스 경유 또는 터널 경유 선택. 왕복 8~10시간 소요. 기사 점심 포함 협의." },
     ],
   },
   {
@@ -275,7 +275,7 @@ export const CATEGORIES: Category[] = [
     items: [
       { title: "헬스장", description: "캘리포니아 피트니스, 시티짐, 로컬 헬스장. 월 50~150만동. 장기 등록시 할인 많음." },
       { title: "수영장", description: "호텔 수영장 데이패스 10~20만동. 풀빌라 숙소 이용 추천. 공공 수영장 적음." },
-      { title: "골프장", description: "BRG 다낭, 몽고메리링크스, 바나힐스 골프. 그린피 200~400만동. 캐디비 40~50만동 별도." },
+      { title: "골프장", description: "BRG 달랏, 몽고메리링크스, 바나힐스 골프. 그린피 200~400만동. 캐디비 40~50만동 별도." },
       { title: "조깅코스", description: "미케비치 해변 (5km), 한강 산책로, 썬월드 공원. 이른 아침 또는 저녁 추천." },
       { title: "요가 & 필라테스", description: "외국인 대상 요가원 다수. 드롭인 20~30만동, 월정액 100~200만동." },
       { title: "축구 & 배드민턴", description: "풋살장 1시간 50만동 수준. 배드민턴장 예약 필수. 교민 동호회 활발." },
@@ -303,7 +303,7 @@ export const CATEGORIES: Category[] = [
       { title: "노마드 카페 추천", description: "43 Factory, The Espresso Station, Cong Caphe. WiFi 빠르고 콘센트 많음. 아메리카노 4~6만동." },
       { title: "WiFi 속도", description: "대부분 카페 50~100Mbps. 스타벅스, 하이랜드 안정적. 호텔 라운지 무료 이용도 방법." },
       { title: "노트북 작업 에티켓", description: "피크타임(점심) 피하기. 음료 주문 후 2~3시간 이용 적절. 일부 카페 시간 제한 있음." },
-      { title: "도서관 & 스터디카페", description: "다낭 공공도서관 외국인 이용 가능. 스터디카페 적음. 코워킹 스페이스가 대안." },
+      { title: "도서관 & 스터디카페", description: "달랏 공공도서관 외국인 이용 가능. 스터디카페 적음. 코워킹 스페이스가 대안." },
     ],
   },
   {
@@ -327,7 +327,7 @@ export const CATEGORIES: Category[] = [
     section: "leisure",
     items: [
       { title: "골프장", description: "골프 예약 및 픽업 서비스" },
-      { title: "카지노", description: "다낭 카지노 가이드" },
+      { title: "카지노", description: "달랏 카지노 가이드" },
       { title: "클럽 & 바", description: "나이트라이프 정보" },
       { title: "마사지", description: "VIP 스파 & 마사지" },
       { title: "가라오케", description: "노래방 & 가라오케" },
@@ -367,7 +367,7 @@ export const CATEGORIES: Category[] = [
     items: [
       { title: "거주증 발급", description: "장기 비자 소지자 거주증(TRC) 발급 가능. 이민국 방문 또는 대행. 발급비 약 100만동." },
       { title: "공증 & 번역", description: "공증사무소에서 서류 공증. 번역 공증 1장 10~20만동. 한국 대사관 영사 확인 가능." },
-      { title: "대사관 & 영사관", description: "주호치민 대사관 관할. 다낭 영사관 긴급 여권 발급 가능. 예약 필수 (02-36-357-9876)." },
+      { title: "대사관 & 영사관", description: "주호치민 대사관 관할. 달랏 영사관 긴급 여권 발급 가능. 예약 필수 (02-36-357-9876)." },
       { title: "노동 허가증", description: "베트남 취업시 노동허가증 필수. 발급 2~3개월 소요. 고용주 스폰서 필요." },
       { title: "운전면허 전환", description: "한국 면허증 → 베트남 면허 전환 가능. 건강검진, 서류 준비 후 교통국 방문. 1~2주 소요." },
     ],
@@ -417,7 +417,7 @@ export const CATEGORIES: Category[] = [
     icon: "book-open",
     section: "info",
     items: [
-      { title: "대학교 어학당", description: "다낭대학교 베트남어 과정" },
+      { title: "대학교 어학당", description: "달랏대학교 베트남어 과정" },
       { title: "어학원", description: "한국인 대상 베트남어 학원" },
     ],
   },
@@ -430,7 +430,7 @@ export const CATEGORIES: Category[] = [
       { title: "필수 표현 10가지", description: "Xin chao (씬짜오/안녕), Cam on (깜언/감사), Bao nhieu (바오니에우/얼마), Ngon (응온/맛있다), Khong (콩/아니오)" },
       { title: "숫자 & 가격", description: "Mot(1) Hai(2) Ba(3) Bon(4) Nam(5) Sau(6) Bay(7) Tam(8) Chin(9) Muoi(10). 10만동 = Muoi Ngan" },
       { title: "발음 요령", description: "성조 6개 주의. 글자 그대로 발음하면 통하지 않음. 유튜브 발음 강의 참고 권장." },
-      { title: "베트남어 학원", description: "다낭대 어학당, 한국인 운영 학원 있음. 주 3회 월 200~400만동. 1:1 과외도 가능." },
+      { title: "베트남어 학원", description: "달랏대 어학당, 한국인 운영 학원 있음. 주 3회 월 200~400만동. 1:1 과외도 가능." },
       { title: "학습 앱", description: "Duolingo, Ling, Simply Learn Vietnamese. 기초 학습에 유용. 무료~월 1만원대." },
     ],
   },
@@ -441,7 +441,7 @@ export const CATEGORIES: Category[] = [
     section: "info",
     items: [
       { title: "쇼핑몰", description: "빈컴플라자, 롯데마트, 빅C, 인디라마트. 브랜드 의류, 전자제품, 생활용품 구매 가능." },
-      { title: "면세점", description: "다낭 공항 면세점 규모 작음. 인천공항 면세가 더 저렴한 경우 많음. 담배, 주류 면세 한도 확인." },
+      { title: "면세점", description: "달랏 공항 면세점 규모 작음. 인천공항 면세가 더 저렴한 경우 많음. 담배, 주류 면세 한도 확인." },
       { title: "택스리펀드", description: "200만동 이상 구매시 VAT 환급 가능. 공항 환급 창구 이용. 영수증, 택스리펀드 양식 필요." },
       { title: "로컬 시장", description: "한시장, 꼰시장 기념품 저렴. 흥정 필수 (처음 가격의 50~70% 목표). 현금 준비." },
       { title: "온라인 쇼핑", description: "Shopee, Lazada 베트남 대표 쇼핑앱. 배송 2~5일. 현금결제(COD) 가능." },
@@ -464,8 +464,8 @@ export const CATEGORIES: Category[] = [
     section: "community",
     items: [
       { title: "소셜 앱", description: "틴더, 미프, 헬로톡 활용법" },
-      { title: "다낭 당근마켓", description: "개인 거래 플랫폼 (3일 주기)" },
-      { title: "교민 할인샵", description: "씬짜오 다낭 10~30% 할인" },
+      { title: "달랏 당근마켓", description: "개인 거래 플랫폼 (3일 주기)" },
+      { title: "교민 할인샵", description: "씬짜오 달랏 10~30% 할인" },
     ],
   },
   {
@@ -486,7 +486,7 @@ export const CATEGORIES: Category[] = [
     section: "community",
     items: [
       { title: "펫프렌들리 숙소", description: "일부 아파트, 풀빌라 반려동물 허용. 사전 확인 필수. 추가 보증금 요구 가능." },
-      { title: "동물병원", description: "다낭 펫 클리닉, 아시아펫 등. 예방접종, 건강검진 가능. 검진비 30~50만동." },
+      { title: "동물병원", description: "달랏 펫 클리닉, 아시아펫 등. 예방접종, 건강검진 가능. 검진비 30~50만동." },
       { title: "검역 절차", description: "한국에서 반입시 광견병 항체검사, 건강증명서 필수. 베트남 도착 후 검역소 확인." },
       { title: "펫샵 & 용품", description: "PetMart, 로컬 펫샵 다수. 사료, 간식 한국보다 저렴. 수입 브랜드는 비슷하거나 비쌈." },
       { title: "펫시터 서비스", description: "외국인 대상 펫시터 있음. 하루 30~50만동. 카톡/Zalo로 예약." },

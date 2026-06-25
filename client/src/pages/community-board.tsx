@@ -58,15 +58,15 @@ const categoryIcons: Record<string, typeof MessageSquare> = {
 };
 
 const communityDescriptions: Record<string, string> = {
-  free: "다낭에서의 일상, 생각, 이야기를 자유롭게 나눠보세요",
-  travel: "다낭 여행 팁, 추천 코스, 숨은 명소를 공유해주세요",
+  free: "달랏에서의 일상, 생각, 이야기를 자유롭게 나눠보세요",
+  travel: "달랏 여행 팁, 추천 코스, 숨은 명소를 공유해주세요",
   shopping: "쇼핑 정보, 할인 소식, 구매 후기를 나눠주세요",
-  living: "다낭 생활에 필요한 정보를 공유해주세요",
+  living: "달랏 생활에 필요한 정보를 공유해주세요",
   learning: "어학원, 교육, 학습 관련 정보를 공유해주세요",
   festival: "축제, 이벤트 소식을 알려주세요",
   companion: "비자런, 맛집탐방, 하이킹, 드라이브, 스포츠, 커피모임, 스터디그룹 등 동행을 구해보세요",
   fleamarket: "무료나눔, 중고거래 게시판 입니다",
-  qna: "다낭 생활에 대해 궁금한 점을 질문하고 답변해주세요",
+  qna: "달랏 생활에 대해 궁금한 점을 질문하고 답변해주세요",
 };
 
 interface CommunityPost {
@@ -281,7 +281,7 @@ export default function CommunityBoard() {
   };
 
   const getDisplayAuthorName = (post: any) => {
-    if (post.authorRole === 'admin' || post.authorRole === 'sub_admin') {
+    if (post.authorRole === 'admin' || post.authorRole === 'subadmin' || post.authorRole === 'sub_admin') {
       return '관리자';
     }
     return post.authorName;
@@ -401,9 +401,9 @@ export default function CommunityBoard() {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-bold text-[#1A1A1A] dark:text-white">
-                    {selectedSubcategory === "restaurant" && "다낭 한식 맛집리스트"}
-                    {selectedSubcategory === "cafe" && "다낭 카페리스트"}
-                    {selectedSubcategory === "massage" && "다낭 마사지샵리스트"}
+                    {selectedSubcategory === "restaurant" && "달랏 한식 맛집리스트"}
+                    {selectedSubcategory === "cafe" && "달랏 카페리스트"}
+                    {selectedSubcategory === "massage" && "달랏 마사지샵리스트"}
                   </h3>
                   <p className="text-xs text-muted-foreground">
                     {recommendBusinesses.length}개의 업소

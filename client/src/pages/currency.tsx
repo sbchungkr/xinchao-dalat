@@ -36,6 +36,144 @@ interface ExchangeHistoryData {
   range: string;
 }
 
+type ExchangeHistoryRange = "day" | "week" | "month";
+
+const formatHistoryDate = (date: Date) => date.toISOString().split("T")[0];
+
+const getHistoryStartDate = (range: ExchangeHistoryRange, baseEndDate = new Date()) => {
+  const endDate = new Date(baseEndDate);
+  const startDate = new Date(endDate);
+
+  if (range === "day") {
+    startDate.setDate(endDate.getDate() - 7);
+  } else if (range === "week") {
+    startDate.setDate(endDate.getDate() - 30);
+  } else {
+    startDate.setMonth(endDate.getMonth() - 6);
+  }
+
+  return { startDate, endDate };
+};
+
+async function fetchUsdKrwHistory(range: ExchangeHistoryRange): Promise<ExchangeHistoryData> {
+  try {
+    const localResponse = await fetch(`/api/exchange-history?range=${range}`);
+    const contentType = localResponse.headers.get("content-type") || "";
+
+    if (localResponse.ok && contentType.includes("application/json")) {
+      const localData = await localResponse.json();
+      if (Array.isArray(localData?.chartData) && localData.chartData.length > 0) {
+        return localData;
+      }
+    }
+  } catch {
+    // Fall back to the public APIs below when the Express API is not running.
+  }
+
+  let latestDate = new Date();
+  try {
+    const latestResponse = await fetch("https://api.frankfurter.app/latest?from=USD&to=KRW");
+    if (latestResponse.ok) {
+      const latestData = await latestResponse.json();
+      if (latestData?.date) {
+        latestDate = new Date(`${latestData.date}T12:00:00Z`);
+      }
+    }
+  } catch {
+    // Keep today's date when the latest-date probe is unavailable.
+  }
+
+  const { startDate, endDate } = getHistoryStartDate(range, latestDate);
+  const todayStr = formatHistoryDate(endDate);
+  const frankfurterUrl = `https://api.frankfurter.app/${formatHistoryDate(startDate)}..${todayStr}?from=USD&to=KRW`;
+  const rateMap: Record<string, number> = {};
+
+  try {
+    const frankfurterResponse = await fetch(frankfurterUrl);
+    if (frankfurterResponse.ok) {
+      const frankfurterData = await frankfurterResponse.json();
+      for (const [date, rates] of Object.entries(frankfurterData.rates || {}) as [string, any][]) {
+        if (typeof rates?.KRW === "number") {
+          rateMap[date] = rates.KRW;
+        }
+      }
+    }
+  } catch {
+    // Use the currency-api fallback below.
+  }
+
+  const latestRateDate = Object.keys(rateMap).sort().at(-1);
+  if (latestRateDate) {
+    const cursor = new Date(`${latestRateDate}T12:00:00Z`);
+    cursor.setDate(cursor.getDate() + 1);
+    const gapDays = Math.ceil((endDate.getTime() - cursor.getTime()) / (1000 * 60 * 60 * 24));
+
+    while (gapDays <= 10 && cursor <= endDate) {
+      const dateStr = formatHistoryDate(cursor);
+      try {
+        const dailyResponse = await fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${dateStr}/v1/currencies/usd.min.json`);
+        if (dailyResponse.ok) {
+          const dailyData = await dailyResponse.json();
+          if (typeof dailyData?.usd?.krw === "number") {
+            rateMap[dateStr] = Math.round(dailyData.usd.krw * 100) / 100;
+          }
+        }
+      } catch {
+        // Skip unavailable daily snapshots.
+      }
+      cursor.setDate(cursor.getDate() + 1);
+    }
+  }
+
+  if (Object.keys(rateMap).length === 0) {
+    const cursor = new Date(startDate);
+    const stepDays = range === "month" ? 7 : 1;
+
+    while (cursor <= endDate) {
+      const dateStr = formatHistoryDate(cursor);
+      try {
+        const dailyResponse = await fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${dateStr}/v1/currencies/usd.min.json`);
+        if (dailyResponse.ok) {
+          const dailyData = await dailyResponse.json();
+          if (typeof dailyData?.usd?.krw === "number") {
+            rateMap[dateStr] = Math.round(dailyData.usd.krw * 100) / 100;
+          }
+        }
+      } catch {
+        // Skip unavailable daily snapshots.
+      }
+      cursor.setDate(cursor.getDate() + stepDays);
+    }
+  }
+
+  if (Object.keys(rateMap).length === 0) {
+    const latestResponse = await fetch("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json");
+    if (latestResponse.ok) {
+      const latestData = await latestResponse.json();
+      if (typeof latestData?.usd?.krw === "number") {
+        rateMap[formatHistoryDate(new Date())] = Math.round(latestData.usd.krw * 100) / 100;
+      }
+    }
+  }
+
+  const chartData = Object.entries(rateMap)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, rate]) => ({
+      date,
+      rate,
+      displayDate: new Date(`${date}T12:00:00Z`).toLocaleDateString("ko-KR", {
+        month: "short",
+        day: "numeric",
+      }),
+    }));
+
+  if (chartData.length === 0) {
+    throw new Error("No USD/KRW history data");
+  }
+
+  return { chartData, range };
+}
+
 // Mapping from static location IDs to database business IDs
 const EXCHANGE_BUSINESS_IDS: Record<string, string> = {
   "1": "vn-kim-gia-exchange",
@@ -158,17 +296,14 @@ export default function Currency() {
   }, [liveRates]);
 
   // Chart state
-  const [chartRange, setChartRange] = useState<"day" | "week" | "month">("week");
+  const [chartRange, setChartRange] = useState<ExchangeHistoryRange>("week");
   const [selectedPair, setSelectedPair] = useState<"usd-krw" | "krw-vnd" | "usd-vnd">("usd-krw");
   
   // Exchange rate history query
   const { data: historyData, isLoading: historyLoading } = useQuery<ExchangeHistoryData>({
     queryKey: ['/api/exchange-history', chartRange],
-    queryFn: async () => {
-      const response = await fetch(`/api/exchange-history?range=${chartRange}`);
-      if (!response.ok) throw new Error("Failed to fetch");
-      return response.json();
-    },
+    queryFn: () => fetchUsdKrwHistory(chartRange),
+    staleTime: 1000 * 60 * 30,
   });
 
   // ATM 가이드 state
@@ -345,24 +480,36 @@ export default function Currency() {
 
   const searchATM = (query: string) => {
     const encodedQuery = encodeURIComponent(query);
-    window.open(`https://www.google.com/maps/search/?api=1&query=${encodedQuery}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://www.google.com/maps/search/${encodedQuery}/@11.9404,108.4583,14z`, '_blank', 'noopener,noreferrer');
   };
 
+  const sectionCardClass = "bg-white/95 dark:bg-[#1C1C1E] rounded-[24px] shadow-[0_10px_30px_rgba(0,0,0,0.05)] border border-white/70 dark:border-white/5";
+  const sectionTitleClass = "text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] flex items-center gap-2";
+  const iconBadgeClass = "w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0";
+  const inputClass = "text-[18px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] w-[150px] sm:w-[160px] text-right px-3 py-2.5 rounded-2xl border border-[#E5E5EA] dark:border-[#2C2C2E] bg-[#F5F5F7] dark:bg-[#2C2C2E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-opacity-50";
+
   return (
-    <div className="min-h-screen bg-[#F0F0F0] dark:bg-[#353739] pb-24">
+    <div className="min-h-screen bg-[#F5F5F7] dark:bg-[#111214] pb-24">
       <PageHeader 
         title="환율/환전/ATM"
         subtitle="실시간 환율 정보"
         icon={Coins}
       />
 
-      <div className="px-2 py-2 max-w-4xl mx-auto">
+      <div className="px-4 py-5 max-w-lg lg:max-w-3xl mx-auto">
+        <div className="mb-5">
+          <p className="text-[13px] font-semibold text-[#8E8E93] dark:text-[#98989D]">MONEY & ATM</p>
+          <h1 className="mt-1 text-[28px] leading-tight font-semibold tracking-normal text-[#1D1D1F] dark:text-[#F5F5F7]">환율과 현지 환전</h1>
+        </div>
+
         {/* USD-KRW Chart Section */}
-        <div className="mb-2">
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-3 shadow-sm">
-            <div className="flex items-center gap-2 mb-3">
-              <TrendingUp className="w-5 h-5" style={{ color: primaryColor }} />
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">원-달러 환율 차트</h2>
+        <div className="mb-4">
+          <div className={`${sectionCardClass} p-4`}>
+            <div className="flex items-center gap-2 mb-4">
+              <span className={iconBadgeClass} style={{ backgroundColor: `${primaryColor}14` }}>
+                <TrendingUp className="w-4 h-4" style={{ color: primaryColor }} />
+              </span>
+              <h2 className={sectionTitleClass}>원-달러 환율 차트</h2>
             </div>
             <div className="relative">
               <div className="absolute top-0 right-0 z-10 flex gap-1">
@@ -370,10 +517,10 @@ export default function Currency() {
                   <button
                     key={range}
                     onClick={() => setChartRange(range)}
-                    className={`px-2.5 py-0.5 text-xs rounded-full border-0 transition-colors ${
+                    className={`px-3 py-1 text-xs rounded-full border-0 transition-colors ${
                       chartRange === range
                         ? "text-white"
-                        : "bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB]"
+                        : "bg-[#F2F2F7] dark:bg-[#2C2C2E] text-[#6E6E73] dark:text-[#AEAEB2]"
                     }`}
                     style={chartRange === range ? { backgroundColor: primaryColor } : {}}
                     data-testid={`chart-range-${range}`}
@@ -432,7 +579,7 @@ export default function Currency() {
                   </AreaChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-[160px] flex items-center justify-center text-[#999999]">
+                <div className="h-[160px] flex items-center justify-center text-[#8E8E93]">
                   차트 데이터를 불러올 수 없습니다
                 </div>
               )}
@@ -441,20 +588,23 @@ export default function Currency() {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-3 shadow-sm mb-2" data-testid="currency-calculator-card">
-          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-3 flex items-center gap-2">
-            <Calculator className="w-5 h-5" style={{ color: primaryColor }} />
+        <div className={`${sectionCardClass} p-4 mb-4`} data-testid="currency-calculator-card">
+          <h2 className={`${sectionTitleClass} mb-4`}>
+            <span className={iconBadgeClass} style={{ backgroundColor: `${primaryColor}14` }}>
+              <Calculator className="w-4 h-4" style={{ color: primaryColor }} />
+            </span>
             환율 계산기
           </h2>
-          <div className="flex items-center justify-between mb-1" data-testid="currency-row-usd">
+          <div className="flex items-center justify-between gap-3 py-2" data-testid="currency-row-usd">
             <div className="flex items-center gap-2">
               <span className="text-xl">🇺🇸</span>
-              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">미국달러</span>
+              <span className="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">미국달러</span>
             </div>
             <div className="flex items-center gap-2">
               <input
                 type="text"
-                className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[160px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
+                className={inputClass}
+                style={{ "--tw-ring-color": primaryColor } as any}
                 value={getDisplayValue("usd")}
                 onChange={(e) => handleChangeText("usd", e.target.value)}
                 onFocus={() => handleFocus("usd")}
@@ -463,19 +613,20 @@ export default function Currency() {
                 placeholder="0 또는 100*2"
                 data-testid="input-usd"
               />
-              <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">$</span>
+              <span className="text-lg font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] w-5">$</span>
             </div>
           </div>
-          <div className="border-t border-[#E0E0E0] dark:border-[#404244] mx-2 mb-1" />
-          <div className="flex items-center justify-between mb-1" data-testid="currency-row-krw">
+          <div className="border-t border-[#E5E5EA] dark:border-[#2C2C2E] mx-1" />
+          <div className="flex items-center justify-between gap-3 py-2" data-testid="currency-row-krw">
             <div className="flex items-center gap-2">
               <span className="text-xl">🇰🇷</span>
-              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">한국원</span>
+              <span className="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">한국원</span>
             </div>
             <div className="flex items-center gap-2">
               <input
                 type="text"
-                className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[160px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
+                className={inputClass}
+                style={{ "--tw-ring-color": primaryColor } as any}
                 value={getDisplayValue("krw")}
                 onChange={(e) => handleChangeText("krw", e.target.value)}
                 onFocus={() => handleFocus("krw")}
@@ -484,19 +635,20 @@ export default function Currency() {
                 placeholder="0 또는 50000*3"
                 data-testid="input-krw"
               />
-              <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">₩</span>
+              <span className="text-lg font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] w-5">₩</span>
             </div>
           </div>
-          <div className="border-t border-[#E0E0E0] dark:border-[#404244] mx-2 mb-1" />
-          <div className="flex items-center justify-between" data-testid="currency-row-vnd">
+          <div className="border-t border-[#E5E5EA] dark:border-[#2C2C2E] mx-1" />
+          <div className="flex items-center justify-between gap-3 py-2" data-testid="currency-row-vnd">
             <div className="flex items-center gap-2">
               <span className="text-xl">🇻🇳</span>
-              <span className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">베트남동</span>
+              <span className="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">베트남동</span>
             </div>
             <div className="flex items-center gap-2">
               <input
                 type="text"
-                className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-[160px] text-right px-3 py-2 rounded-lg border border-[#E0E0E0] dark:border-[#404244] bg-[#F8F8F8] dark:bg-[#2A2A2A] outline-none placeholder:text-[#999999]"
+                className={inputClass}
+                style={{ "--tw-ring-color": primaryColor } as any}
                 value={getDisplayValue("vnd")}
                 onChange={(e) => handleChangeText("vnd", e.target.value)}
                 onFocus={() => handleFocus("vnd")}
@@ -505,14 +657,14 @@ export default function Currency() {
                 placeholder="0"
                 data-testid="input-vnd"
               />
-              <span className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] w-5">₫</span>
+              <span className="text-lg font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] w-5">₫</span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 mb-4">
-          <AlertCircle className="w-3.5 h-3.5 text-[#999]" />
-          <span className="text-xs text-[#999999] tracking-tight">
+        <div className="flex items-center gap-1.5 mb-5 px-1">
+          <AlertCircle className="w-3.5 h-3.5 text-[#8E8E93]" />
+          <span className="text-xs text-[#8E8E93] tracking-tight">
             위 환율은 기준환율이므로 실제 환전금액과는 차이가 있습니다
           </span>
         </div>
@@ -606,11 +758,13 @@ export default function Currency() {
         )}
 
         {/* Kim Gia Exchange Rate History Chart */}
-        <div className="mb-2">
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-3 shadow-sm">
-            <div className="flex items-center gap-1.5 mb-3">
-              <TrendingUp className="w-5 h-5 flex-shrink-0" style={{ color: primaryColor }} />
-              <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">환전소 환전율 추이</h2>
+        <div className="mb-4">
+          <div className={`${sectionCardClass} p-4`}>
+            <div className="flex items-center gap-2 mb-4">
+              <span className={iconBadgeClass} style={{ backgroundColor: `${primaryColor}14` }}>
+                <TrendingUp className="w-4 h-4 flex-shrink-0" style={{ color: primaryColor }} />
+              </span>
+              <h2 className={sectionTitleClass}>환전소 환전율 추이</h2>
             </div>
             <div className="relative">
               <div className="absolute top-0 right-0 z-10 flex gap-1">
@@ -618,10 +772,10 @@ export default function Currency() {
                   <button
                     key={`kim-gia-${range}`}
                     onClick={() => setKimGiaChartRange(range)}
-                    className={`px-2.5 py-0.5 text-xs rounded-full border-0 transition-colors ${
+                    className={`px-3 py-1 text-xs rounded-full border-0 transition-colors ${
                       kimGiaChartRange === range
                         ? "text-white"
-                        : "bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB]"
+                        : "bg-[#F2F2F7] dark:bg-[#2C2C2E] text-[#6E6E73] dark:text-[#AEAEB2]"
                     }`}
                     style={kimGiaChartRange === range ? { backgroundColor: primaryColor } : {}}
                     data-testid={`kim-gia-chart-range-${range}`}
@@ -717,9 +871,9 @@ export default function Currency() {
               </div>
             ) : (
               <div className="h-[300px] flex flex-col items-center justify-center text-[#999999]">
-                <Store className="w-12 h-12 mb-2 opacity-50" />
-                <p>환율을 입력하면 차트가 표시됩니다</p>
-                <p className="text-xs mt-1">관리 버튼을 눌러 환율을 입력해주세요</p>
+                  <Store className="w-12 h-12 mb-2 opacity-40" />
+                  <p>환율을 입력하면 차트가 표시됩니다</p>
+                  <p className="text-xs mt-1">관리 버튼을 눌러 환율을 입력해주세요</p>
               </div>
             )}
               </div>
@@ -727,14 +881,16 @@ export default function Currency() {
           </div>
         </div>
 
-        <div className="mb-2">
-          <div className="flex items-center justify-between mb-2">
-            <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
-              <Store className="w-5 h-5" style={{ color: primaryColor }} />
+        <div className="mb-4">
+          <div className="flex items-center justify-between mb-3 px-1">
+            <h2 className={sectionTitleClass}>
+              <span className={iconBadgeClass} style={{ backgroundColor: `${primaryColor}14` }}>
+                <Store className="w-4 h-4" style={{ color: primaryColor }} />
+              </span>
               실시간 환전소 시세
             </h2>
           </div>
-          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {mergedLocations.map((location) => {
               const hasBusinessPage = EXCHANGE_BUSINESS_IDS[location.id];
               const rate = ratesByLocationId[location.id];
@@ -742,7 +898,7 @@ export default function Currency() {
               return (
                 <div
                   key={location.id}
-                  className="bg-white dark:bg-[#1A1A1A] rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all hover:scale-[0.98] hover:opacity-90 flex flex-col"
+                  className="bg-white/95 dark:bg-[#1C1C1E] rounded-[22px] overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.05)] border border-white/70 dark:border-white/5 cursor-pointer transition-all active:scale-[0.99] flex flex-col"
                   onClick={() => {
                     if (hasBusinessPage) {
                       const bizId = EXCHANGE_BUSINESS_IDS[location.id];
@@ -754,7 +910,7 @@ export default function Currency() {
                   }}
                   data-testid={`exchange-card-${location.id}`}
                 >
-                  <div className="relative h-[90px]">
+                  <div className="relative h-[96px]">
                     <img
                       src={location.image || EXCHANGE_IMAGES[location.id]}
                       alt={location.name}
@@ -764,7 +920,7 @@ export default function Currency() {
                       }}
                     />
                     <button
-                      className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/30 flex items-center justify-center border-none cursor-pointer"
+                      className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/35 backdrop-blur flex items-center justify-center border-none cursor-pointer"
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleFavorite('exchange', location.id, location.name, location.image || EXCHANGE_IMAGES[location.id], location.mapUrl);
@@ -778,16 +934,16 @@ export default function Currency() {
                       />
                     </button>
                   </div>
-                  <div className="px-1.5 py-1 flex flex-col flex-1">
-                    <div className="text-[15px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-0.5 whitespace-pre-line leading-snug">
+                  <div className="px-2.5 py-2 flex flex-col flex-1">
+                    <div className="text-[15px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-1 whitespace-pre-line leading-snug">
                       {location.name}
                     </div>
-                    <div className="h-px bg-[#E0E0E0] dark:bg-[#404244] mb-0.5" />
+                    <div className="h-px bg-[#E5E5EA] dark:bg-[#2C2C2E] mb-1.5" />
 
                     {/* 카드 내부: 실시간 환전율 */}
                     {rate ? (
                       <div
-                        className="rounded-lg pt-1.5 pb-1 px-1 mb-0 space-y-0.5"
+                        className="rounded-2xl pt-1.5 pb-1 px-2 mb-0 space-y-0.5"
                         style={{ backgroundColor: `${primaryColor}10` }}
                         data-testid={`live-rate-${location.id}`}
                       >
@@ -796,44 +952,44 @@ export default function Currency() {
                         ) : (
                           <>
                             <div className="flex items-center justify-between gap-1">
-                              <span className="text-[13px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{rate.usdAmount || 100}달러</span>
-                              <span className="text-[13px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.usdToVnd}동</span>
+                              <span className="text-[13px] text-[#6E6E73] dark:text-[#AEAEB2] whitespace-nowrap">{rate.usdAmount || 100}달러</span>
+                              <span className="text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] whitespace-nowrap">{rate.usdToVnd}동</span>
                             </div>
                             <div className="flex items-center justify-between gap-1">
-                              <span className="text-[13px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">{(rate.krwAmount || 50000).toLocaleString()}원</span>
-                              <span className="text-[13px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">{rate.krwToVnd}동</span>
+                              <span className="text-[13px] text-[#6E6E73] dark:text-[#AEAEB2] whitespace-nowrap">{(rate.krwAmount || 50000).toLocaleString()}원</span>
+                              <span className="text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] whitespace-nowrap">{rate.krwToVnd}동</span>
                             </div>
                           </>
                         )}
                         {transferRaw && (
                           <div className="flex items-center justify-between gap-1">
-                            <span className="text-[13px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">계좌이체</span>
-                            <span className="text-[13px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-nowrap">원화×{transferRaw}동</span>
+                            <span className="text-[13px] text-[#6E6E73] dark:text-[#AEAEB2] whitespace-nowrap">계좌이체</span>
+                            <span className="text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] whitespace-nowrap">원화×{transferRaw}동</span>
                           </div>
                         )}
                       </div>
                     ) : (
                       <div
-                        className="rounded-lg pt-1.5 pb-1 px-1 mb-0 space-y-0.5"
+                        className="rounded-2xl pt-1.5 pb-1 px-2 mb-0 space-y-0.5"
                         style={{ backgroundColor: `${primaryColor}10` }}
                         data-testid={`live-rate-${location.id}`}
                       >
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[13px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">100달러</span>
+                           <span className="text-[13px] text-[#6E6E73] dark:text-[#AEAEB2] whitespace-nowrap">100달러</span>
                           <span className="text-[13px] font-semibold text-[#999999] whitespace-nowrap">-</span>
                         </div>
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[13px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">50,000원</span>
+                           <span className="text-[13px] text-[#6E6E73] dark:text-[#AEAEB2] whitespace-nowrap">50,000원</span>
                           <span className="text-[13px] font-semibold text-[#999999] whitespace-nowrap">-</span>
                         </div>
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[13px] text-[#666666] dark:text-[#AAAAAA] whitespace-nowrap">계좌이체</span>
+                           <span className="text-[13px] text-[#6E6E73] dark:text-[#AEAEB2] whitespace-nowrap">계좌이체</span>
                           <span className="text-[13px] font-semibold text-[#999999] whitespace-nowrap">-</span>
                         </div>
                       </div>
                     )}
                     {rate && (
-                      <div className="flex items-center gap-1 text-[12px] text-[#999999] mt-auto pt-2">
+                      <div className="flex items-center gap-1 text-[12px] text-[#8E8E93] mt-auto pt-2">
                         <Calendar className="w-3 h-3" />
                         <span>{rate.lastUpdated === '미입력' ? '미입력' : `${rate.lastUpdated} 기준`}</span>
                       </div>
@@ -850,14 +1006,14 @@ export default function Currency() {
           )}
           <div className="flex items-center justify-between gap-2 mt-3">
             <div className="flex items-center gap-1.5 flex-1 min-w-0">
-              <AlertCircle className="w-3.5 h-3.5 text-[#999] flex-shrink-0" />
-              <span className="text-xs text-[#999999] tracking-tight truncate">
+              <AlertCircle className="w-3.5 h-3.5 text-[#8E8E93] flex-shrink-0" />
+              <span className="text-xs text-[#8E8E93] tracking-tight truncate">
                 환전율은 매일 수차례 업데이트 됩니다.
               </span>
             </div>
             <button
               onClick={() => setShowAdminModal(true)}
-              className="flex items-center gap-1 px-2 py-1 text-xs rounded-md bg-[#E0E0E0] dark:bg-[#404244] text-[#666666] dark:text-[#BBBBBB] hover:bg-[#D0D0D0] dark:hover:bg-[#505254] transition-colors flex-shrink-0"
+              className="flex items-center gap-1 px-3 py-1.5 text-xs rounded-full bg-[#F2F2F7] dark:bg-[#2C2C2E] text-[#6E6E73] dark:text-[#AEAEB2] transition-colors flex-shrink-0"
               data-testid="button-admin-rates"
             >
               <Settings className="w-3 h-3" />
@@ -867,17 +1023,19 @@ export default function Currency() {
         </div>
 
         <div 
-          className="rounded-[20px] p-3 mb-2 bg-white dark:bg-[#1A1A1A] shadow-sm" 
+          className={`${sectionCardClass} p-4 mb-4`} 
           data-testid="tips-card"
         >
           <div className="flex items-center gap-2 mb-3">
-            <Lightbulb className="w-5 h-5" style={{ color: primaryColor }} />
-            <span className="text-base font-bold" style={{ color: primaryColor }}>환전 Tip!</span>
+            <span className={iconBadgeClass} style={{ backgroundColor: `${primaryColor}14` }}>
+              <Lightbulb className="w-4 h-4" style={{ color: primaryColor }} />
+            </span>
+            <span className={sectionTitleClass}>환전 Tip!</span>
           </div>
           {EXCHANGE_TIPS.map((tip, index) => (
             <div key={index} className="flex items-start gap-2 mb-2 last:mb-0">
               <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
-              <span className="flex-1 text-sm text-[#1A1A1A] dark:text-[#ECEDEE] leading-relaxed">{tip}</span>
+              <span className="flex-1 text-[14px] text-[#1D1D1F] dark:text-[#F5F5F7] leading-relaxed">{tip}</span>
             </div>
           ))}
         </div>
@@ -907,38 +1065,40 @@ export default function Currency() {
             : 'text-gray-400 dark:text-gray-500';
 
           return (
-            <div className="mb-2">
-              <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-3 shadow-sm">
-                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-4 flex items-center gap-2">
-                  <Banknote className="w-5 h-5" style={{ color: primaryColor }} />
+            <div className="mb-4">
+              <div className={`${sectionCardClass} p-4`}>
+                <h2 className={`${sectionTitleClass} mb-4`}>
+                  <span className={iconBadgeClass} style={{ backgroundColor: `${primaryColor}14` }}>
+                    <Banknote className="w-4 h-4" style={{ color: primaryColor }} />
+                  </span>
                   트래블카드 ATM 이용가이드
                 </h2>
 
                 {/* Step 1: 카드 선택 */}
                 <div className="mb-4">
-                  <div className="text-base font-semibold text-[#666] dark:text-[#AAA] mb-2 flex items-center gap-1">
-                    <span className="w-5 h-5 rounded-full flex items-center justify-center text-white text-[10px] font-bold" style={{ backgroundColor: primaryColor }}>1</span>
+                  <div className="text-[15px] font-semibold text-[#6E6E73] dark:text-[#AEAEB2] mb-2 flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-full flex items-center justify-center text-white text-[11px] font-semibold" style={{ backgroundColor: primaryColor }}>1</span>
                     트래블카드 선택
                   </div>
-                  <div className="grid grid-cols-2 gap-1.5">
+                  <div className="grid grid-cols-2 gap-2">
                     {TRAVEL_GUIDE_CARDS.map((c) => {
                       const isSelected = selectedAtmCard === c.id;
                       return (
                         <button
                           key={c.id}
                           onClick={() => { setSelectedAtmCard(isSelected ? null : c.id); setSelectedAtmBank(null); }}
-                          className={`flex items-center gap-2 px-3 py-2 rounded-xl border-0 text-left transition-all duration-150 ${
+                          className={`flex items-center gap-2 px-3 py-2.5 rounded-[18px] border-0 text-left transition-all duration-150 ${
                             isSelected
                               ? 'text-white shadow-md'
-                              : 'bg-[#F5F5F5] dark:bg-[#2A2C2E] text-[#333] dark:text-[#DDD]'
+                              : 'bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7]'
                           }`}
                           style={isSelected ? { backgroundColor: c.color } : {}}
                           data-testid={`atm-guide-card-${c.id}`}
                         >
                           <CreditCard className="w-4 h-4 flex-shrink-0" />
                           <div className="min-w-0">
-                            <div className="text-sm font-bold leading-tight truncate">{c.name}</div>
-                            <div className="text-sm font-bold opacity-80">{networkLabel(c.subName)}</div>
+                            <div className="text-sm font-semibold leading-tight truncate">{c.name}</div>
+                            <div className="text-xs font-semibold opacity-80">{networkLabel(c.subName)}</div>
                           </div>
                         </button>
                       );
@@ -949,11 +1109,11 @@ export default function Currency() {
                 {/* Step 2: 은행 선택 */}
                 {selectedAtmCard && card && (
                   <div className="mb-4">
-                    <div className="text-base font-semibold text-[#666] dark:text-[#AAA] mb-2 flex items-center gap-1">
-                      <span className="w-5 h-5 rounded-full flex items-center justify-center text-white text-[10px] font-bold" style={{ backgroundColor: primaryColor }}>2</span>
+                    <div className="text-[15px] font-semibold text-[#6E6E73] dark:text-[#AEAEB2] mb-2 flex items-center gap-2">
+                      <span className="w-6 h-6 rounded-full flex items-center justify-center text-white text-[11px] font-semibold" style={{ backgroundColor: primaryColor }}>2</span>
                       ATM 은행선택
                     </div>
-                    <div className="grid grid-cols-2 gap-1.5">
+                    <div className="grid grid-cols-2 gap-2">
                       {[...BANKS].sort((a, b) => a.name.localeCompare(b.name, 'ko')).map((bank) => {
                         const feeRow = FEE_MATRIX[bank.id];
                         const status: FeeStatus = cardIdx >= 0 ? (feeRow?.[cardIdx] ?? 'paid') : 'paid';
@@ -962,7 +1122,7 @@ export default function Currency() {
                           <button
                             key={bank.id}
                             onClick={() => setSelectedAtmBank(isSelected ? null : bank.id)}
-                            className={`flex flex-col gap-0.5 px-3 py-2 rounded-xl border-0 text-left transition-all duration-150 ${feeBg(status)}`}
+                            className={`flex flex-col gap-0.5 px-3 py-2.5 rounded-[18px] border-0 text-left transition-all duration-150 ${feeBg(status)}`}
                             style={isSelected ? { outline: `2px solid ${primaryColor}`, outlineOffset: '2px' } : {}}
                             data-testid={`atm-guide-bank-${bank.id}`}
                           >
@@ -978,34 +1138,34 @@ export default function Currency() {
                 {/* Step 3: 출금 한도 */}
                 {selectedAtmCard && limits && card && (
                   <div className="mb-4">
-                    <div className="text-base font-semibold text-[#666] dark:text-[#AAA] mb-2 flex items-center gap-1">
-                      <span className="w-5 h-5 rounded-full flex items-center justify-center text-white text-[10px] font-bold" style={{ backgroundColor: primaryColor }}>3</span>
+                    <div className="text-[15px] font-semibold text-[#6E6E73] dark:text-[#AEAEB2] mb-2 flex items-center gap-2">
+                      <span className="w-6 h-6 rounded-full flex items-center justify-center text-white text-[11px] font-semibold" style={{ backgroundColor: primaryColor }}>3</span>
                       {card.name} ({networkLabel(card.subName)}) 출금한도
                     </div>
-                    <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${primaryColor}30` }}>
+                    <div className="rounded-[18px] overflow-hidden border border-[#E5E5EA] dark:border-[#2C2C2E]">
                       <table className="w-full text-xs">
                         <thead>
                           <tr style={{ backgroundColor: `${primaryColor}15` }}>
-                            <th className="p-2 text-left font-semibold text-[#555] dark:text-[#AAA]">구분</th>
-                            <th className="p-2 text-center font-semibold text-[#555] dark:text-[#AAA]">1회</th>
-                            <th className="p-2 text-center font-semibold text-[#555] dark:text-[#AAA]">1일</th>
-                            <th className="p-2 text-center font-semibold text-[#555] dark:text-[#AAA]">1월</th>
+                            <th className="p-2 text-left font-semibold text-[#6E6E73] dark:text-[#AEAEB2]">구분</th>
+                            <th className="p-2 text-center font-semibold text-[#6E6E73] dark:text-[#AEAEB2]">1회</th>
+                            <th className="p-2 text-center font-semibold text-[#6E6E73] dark:text-[#AEAEB2]">1일</th>
+                            <th className="p-2 text-center font-semibold text-[#6E6E73] dark:text-[#AEAEB2]">1월</th>
                           </tr>
                         </thead>
-                        <tbody className="text-[#333] dark:text-[#DDD]">
-                          <tr className="border-t border-[#eee] dark:border-[#333]">
+                        <tbody className="text-[#1D1D1F] dark:text-[#F5F5F7]">
+                          <tr className="border-t border-[#E5E5EA] dark:border-[#2C2C2E]">
                             <td className="p-2 font-medium">ATM 출금</td>
                             <td className="p-2 text-center">{limits.atm1time}</td>
                             <td className="p-2 text-center">{limits.atm1day}</td>
                             <td className="p-2 text-center">{limits.atm1month}</td>
                           </tr>
-                          <tr className="border-t border-[#eee] dark:border-[#333]">
+                          <tr className="border-t border-[#E5E5EA] dark:border-[#2C2C2E]">
                             <td className="p-2 font-medium">오프라인</td>
                             <td className="p-2 text-center">—</td>
                             <td className="p-2 text-center">{limits.offline1day}</td>
                             <td className="p-2 text-center">{limits.offline1month}</td>
                           </tr>
-                          <tr className="border-t border-[#eee] dark:border-[#333]">
+                          <tr className="border-t border-[#E5E5EA] dark:border-[#2C2C2E]">
                             <td className="p-2 font-medium">외화충전</td>
                             <td className="p-2 text-center" colSpan={3}>{limits.chargeLimit}</td>
                           </tr>
@@ -1018,20 +1178,20 @@ export default function Currency() {
                 {/* ATM 사용 단계 */}
                 {selectedAtmBank && bankInfo && (
                   <div>
-                    <div className="text-base font-semibold text-[#666] dark:text-[#AAA] mb-2 flex items-center gap-1">
-                      <span className="w-5 h-5 rounded-full flex items-center justify-center text-white text-[10px] font-bold" style={{ backgroundColor: primaryColor }}>4</span>
+                    <div className="text-[15px] font-semibold text-[#6E6E73] dark:text-[#AEAEB2] mb-2 flex items-center gap-2">
+                      <span className="w-6 h-6 rounded-full flex items-center justify-center text-white text-[11px] font-semibold" style={{ backgroundColor: primaryColor }}>4</span>
                       {bankInfo.name} ATM 사용 방법
                     </div>
-                    <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${primaryColor}30` }}>
+                    <div className="rounded-[18px] overflow-hidden border border-[#E5E5EA] dark:border-[#2C2C2E]">
                       <div className="px-3 py-2 flex items-center justify-between" style={{ backgroundColor: `${primaryColor}15` }}>
                         <div>
-                          <span className="text-xs font-bold text-[#333] dark:text-[#EEE]">{bankInfo.name}</span>
+                          <span className="text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{bankInfo.name}</span>
                           <span className="text-[10px] text-[#888] ml-2">({bankInfo.network === 'unionpay' ? '유니온페이' : '마스터/비자'})</span>
                         </div>
                         <span className="text-[10px] text-[#888]">{bankInfo.withdrawInfo}</span>
                       </div>
                       {atmSteps.length > 0 ? (
-                        <div className="divide-y divide-[#F0F0F0] dark:divide-[#333]">
+                        <div className="divide-y divide-[#E5E5EA] dark:divide-[#2C2C2E]">
                           {atmSteps.map((s) => (
                             <div key={s.step} className="flex items-start gap-2.5 px-3 py-2.5">
                               <span className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold mt-0.5 ${
@@ -1043,7 +1203,7 @@ export default function Currency() {
                               <span className={`text-xs leading-relaxed flex-1 ${
                                 s.content.startsWith('⚠️')
                                   ? 'text-red-600 dark:text-red-400 font-medium'
-                                  : 'text-[#333] dark:text-[#DDD]'
+                                    : 'text-[#1D1D1F] dark:text-[#F5F5F7]'
                               }`}>{s.content}</span>
                             </div>
                           ))}
@@ -1055,8 +1215,8 @@ export default function Currency() {
                       )}
                     </div>
                     <button
-                      onClick={() => searchATM(`${bankInfo.name} ATM 다낭`)}
-                      className="mt-2 w-full py-2 rounded-xl border-0 flex items-center justify-center gap-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
+                      onClick={() => searchATM(`${bankInfo.name} ATM 달랏`)}
+                      className="mt-3 w-full py-2.5 rounded-full border-0 flex items-center justify-center gap-1.5 text-xs font-semibold text-white transition-opacity active:scale-[0.99]"
                       style={{ backgroundColor: primaryColor }}
                     >
                       <MapPin className="w-3.5 h-3.5" />
@@ -1066,12 +1226,12 @@ export default function Currency() {
                 )}
 
                 {/* 참고사항 */}
-                <div className="mt-4 rounded-xl p-3" style={{ backgroundColor: `${primaryColor}08` }}>
-                  <div className="text-base font-bold mb-2" style={{ color: primaryColor }}>📌 참고사항</div>
+                <div className="mt-4 rounded-[18px] p-3" style={{ backgroundColor: `${primaryColor}08` }}>
+                  <div className="text-[15px] font-semibold mb-2" style={{ color: primaryColor }}>참고사항</div>
                   {ATM_NOTES.map((note, i) => (
                     <div key={i} className="flex items-start gap-1.5 mb-1.5 last:mb-0">
-                      <span className="text-sm text-[#999] flex-shrink-0 mt-0.5">{i + 1}.</span>
-                      <span className="text-sm text-[#666] dark:text-[#AAA] leading-relaxed">{note}</span>
+                      <span className="text-sm text-[#8E8E93] flex-shrink-0 mt-0.5">{i + 1}.</span>
+                      <span className="text-sm text-[#6E6E73] dark:text-[#AEAEB2] leading-relaxed">{note}</span>
                     </div>
                   ))}
                 </div>
@@ -1205,29 +1365,31 @@ export default function Currency() {
           </div>
         </div>
 
-        <div className="mb-2">
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-[20px] p-3 shadow-sm">
-          <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-1 flex items-center gap-2">
-            <Landmark className="w-5 h-5" style={{ color: primaryColor }} />
+        <div className="mb-4">
+          <div className={`${sectionCardClass} p-4`}>
+          <h2 className={`${sectionTitleClass} mb-1`}>
+            <span className={iconBadgeClass} style={{ backgroundColor: `${primaryColor}14` }}>
+              <Landmark className="w-4 h-4" style={{ color: primaryColor }} />
+            </span>
             무료 수수료 ATM위치
           </h2>
-          <div className="text-sm text-[#999999] mb-3">트래블 카드 무료수수료 ATM을 지도에서 찾아보세요.</div>
-          <div className="grid grid-cols-2 gap-1 lg:grid-cols-4 -mx-2">
+          <div className="text-sm text-[#8E8E93] mb-3">트래블 카드 무료수수료 ATM을 지도에서 찾아보세요.</div>
+          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
             {TRAVEL_CARDS.map((card) => (
               <div
                 key={card.id}
-                className="relative bg-white dark:bg-[#1A1A1A] rounded-2xl p-1 flex flex-col gap-1 shadow-sm cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
+                className="relative bg-[#F5F5F7] dark:bg-[#2C2C2E] rounded-[20px] p-2 flex flex-col gap-1.5 cursor-pointer transition-all duration-200 active:scale-[0.99]"
                 onClick={() => openMap(card.mapUrl)}
                 data-testid={`atm-card-${card.id}`}
               >
                 <div className="flex items-center gap-1 w-full">
                   <div
-                    className="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0"
+                    className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
                     style={{ backgroundColor: `${primaryColor}20` }}
                   >
                     <CreditCard className="w-3 h-3" style={{ color: primaryColor }} />
                   </div>
-                  <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight flex-1 min-w-0 whitespace-nowrap text-center">
+                  <div className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] leading-tight flex-1 min-w-0 whitespace-nowrap text-center">
                     {card.name.split('\n')[0]}
                   </div>
                   <button
@@ -1245,11 +1407,11 @@ export default function Currency() {
                     />
                   </button>
                 </div>
-                <div className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] leading-tight text-center whitespace-nowrap">
+                <div className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] leading-tight text-center whitespace-nowrap">
                   {card.name.split('\n')[1]}
                 </div>
                 <div 
-                  className="w-full h-7 rounded-lg flex items-center justify-center gap-1"
+                  className="w-full h-8 rounded-full flex items-center justify-center gap-1"
                   style={{ backgroundColor: `${primaryColor}15` }}
                 >
                   <MapPin className="w-3.5 h-3.5" style={{ color: primaryColor }} />

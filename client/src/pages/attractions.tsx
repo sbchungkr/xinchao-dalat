@@ -33,7 +33,7 @@ export default function Attractions() {
             인기 명소
           </h1>
           <p className="text-muted-foreground">
-            다낭에서 꼭 방문해야 할 추천 명소를 만나보세요
+            달랏에서 꼭 방문해야 할 추천 명소를 만나보세요
           </p>
         </div>
       </section>

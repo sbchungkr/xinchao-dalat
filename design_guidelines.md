@@ -1,8 +1,8 @@
-# SmartGuide DaNang v2.0 - 디자인 가이드라인
+# SmartGuide Dalat v2.0 - 디자인 가이드라인
 
 ## 프로젝트 개요
-- **앱 이름**: SmartGuide DaNang (스마트가이드 다낭)
-- **타겟 사용자**: 다낭을 방문하는 한국인 여행자
+- **앱 이름**: SmartGuide Dalat (스마트가이드 달랏)
+- **타겟 사용자**: 달랏을 방문하는 한국인 여행자
 - **언어**: 한국어 (Korean)
 - **디자인 컨셉**: iOS 26 Liquid Glass 스타일 + 터키색(Turquoise) 테마
 

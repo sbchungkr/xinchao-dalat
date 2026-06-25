@@ -37,23 +37,23 @@ export function WeatherSubtitle() {
 
   useEffect(() => {
     const seoul = LOCATIONS.find(l => l.name === "서울")!;
-    const danang = LOCATIONS.find(l => l.name === "다낭")!;
+    const dalat = LOCATIONS.find(l => l.name === "달랏")!;
 
     const fetchWeather = async () => {
       try {
-        const [seoulRes, danangRes] = await Promise.all([
+        const [seoulRes, dalatRes] = await Promise.all([
           fetch(`${OPEN_METEO_API}?latitude=${seoul.lat}&longitude=${seoul.lon}&current=temperature_2m,weather_code&timezone=auto`),
-          fetch(`${OPEN_METEO_API}?latitude=${danang.lat}&longitude=${danang.lon}&current=temperature_2m,weather_code&timezone=auto`),
+          fetch(`${OPEN_METEO_API}?latitude=${dalat.lat}&longitude=${dalat.lon}&current=temperature_2m,weather_code&timezone=auto`),
         ]);
-        const [seoulData, danangData] = await Promise.all([seoulRes.json(), danangRes.json()]);
+        const [seoulData, dalatData] = await Promise.all([seoulRes.json(), dalatRes.json()]);
         setCities([
           { name: "서울", temp: Math.round(seoulData.current.temperature_2m), weatherCode: seoulData.current.weather_code },
-          { name: "다낭", temp: Math.round(danangData.current.temperature_2m), weatherCode: danangData.current.weather_code },
+          { name: "달랏", temp: Math.round(dalatData.current.temperature_2m), weatherCode: dalatData.current.weather_code },
         ]);
       } catch {
         setCities([
           { name: "서울", temp: 0, weatherCode: 0 },
-          { name: "다낭", temp: 0, weatherCode: 0 },
+          { name: "달랏", temp: 0, weatherCode: 0 },
         ]);
       }
     };

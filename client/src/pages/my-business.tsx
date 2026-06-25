@@ -515,7 +515,7 @@ export default function MyBusiness() {
           <Card className="p-8 text-center bg-white dark:bg-[#1E293B] border-[#E2E8F0] dark:border-[#334155]">
             <Store className="w-16 h-16 mx-auto mb-4 text-[#64748B]" />
             <h3 className="font-semibold text-[#0F172A] dark:text-white mb-2">등록된 업소가 없습니다</h3>
-            <p className="text-sm text-[#64748B] mb-4">업소를 등록하여 다낭 여행자들에게 소개해보세요</p>
+            <p className="text-sm text-[#64748B] mb-4">업소를 등록하여 달랏 여행자들에게 소개해보세요</p>
             <Button 
               onClick={handleCreate} 
               className="bg-[#1E3A5F] hover:bg-[#2C4A6E] text-white border-0"

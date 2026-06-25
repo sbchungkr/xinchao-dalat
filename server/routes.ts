@@ -16,8 +16,6 @@ import {
   logout, 
   googleAuthUrl, 
   handleGoogleCallback,
-  kakaoAuthUrl,
-  handleKakaoCallback,
   hashPassword,
   verifyPassword,
   createSessionForUser,
@@ -647,23 +645,23 @@ async function cleanupOldTimestampSeedIds() {
       `);
     } catch (_) {}
 
-    // 8. 다낭이쁜이 제휴 예약 업소 3개: affiliate_business_ids 설정 + partner_affiliate_businesses 등록
+    // 8. 달랏이쁜이 제휴 예약 업소 3개: affiliate_business_ids 설정 + partner_affiliate_businesses 등록
     try {
       // affiliate_business_ids 배열이 비어있으면 3개 업소로 설정
       await db.execute(sqlDrizzle`
         UPDATE business_registrations
         SET affiliate_business_ids = ARRAY['kor-massage-sun-anthong', 'kor-massage-sunspa-hanmarket', 'kor-souvenir-damoa-market']
-        WHERE id = 'youtuber-danangcutie'
+        WHERE id = 'youtuber-dalatcutie'
         AND (affiliate_business_ids IS NULL OR array_length(affiliate_business_ids, 1) IS NULL OR array_length(affiliate_business_ids, 1) = 0)
       `);
       // partner_affiliate_businesses 테이블에도 등록 (없으면 삽입)
       for (const bizId of ['kor-massage-sun-anthong', 'kor-massage-sunspa-hanmarket', 'kor-souvenir-damoa-market']) {
         const exists = await db.execute(sqlDrizzle`
-          SELECT 1 FROM partner_affiliate_businesses WHERE partner_id = 'youtuber-danangcutie' AND business_id = ${bizId}
+          SELECT 1 FROM partner_affiliate_businesses WHERE partner_id = 'youtuber-dalatcutie' AND business_id = ${bizId}
         `);
         if (!exists.rows || exists.rows.length === 0) {
           await db.execute(sqlDrizzle`
-            INSERT INTO partner_affiliate_businesses (partner_id, business_id) VALUES ('youtuber-danangcutie', ${bizId})
+            INSERT INTO partner_affiliate_businesses (partner_id, business_id) VALUES ('youtuber-dalatcutie', ${bizId})
           `);
         }
       }
@@ -681,7 +679,7 @@ async function migrateHairSalonData() {
       {
         name: '마샬 헤어',
         mapUrl: 'https://maps.app.goo.gl/QARhxa4J3kS2JSwL6',
-        address: '3 Phan Bôi, An Hải, Đà Nẵng 550000 베트남',
+        address: '3 Phan Bôi, An Hải, Đà Lạt 550000 베트남',
         latitude: 16.068898366648057,
         longitude: 108.23515383840387,
         businessHours: { weekday: '월~토 오전 10:00~오후 8:00', holiday: '매주 일요일 휴무' },
@@ -689,7 +687,7 @@ async function migrateHairSalonData() {
       {
         name: '몽키헤어',
         mapUrl: 'https://maps.app.goo.gl/J7U19qX8UhzQZKRB6',
-        address: '32 D. Đình Nghệ, An Hải, Đà Nẵng 550000 베트남',
+        address: '32 D. Đình Nghệ, An Hải, Đà Lạt 550000 베트남',
         latitude: 16.06899479705714,
         longitude: 108.23889286664522,
         businessHours: { weekday: '화~일 오전 10:00~오후 8:00', holiday: '매주 월요일 휴무' },
@@ -697,7 +695,7 @@ async function migrateHairSalonData() {
       {
         name: '살롱진',
         mapUrl: 'https://maps.app.goo.gl/bEVDWzgmeG5hCi7v8',
-        address: '65 Tạ Mỹ Duật, An Hải, Đà Nẵng 550000 베트남',
+        address: '65 Tạ Mỹ Duật, An Hải, Đà Lạt 550000 베트남',
         latitude: 16.069534747371097,
         longitude: 108.23558967115721,
         businessHours: { weekday: '월~토 오전 10:30~오후 7:00', holiday: '일요일 휴무' },
@@ -705,7 +703,7 @@ async function migrateHairSalonData() {
       {
         name: '살롱 디',
         mapUrl: 'https://maps.app.goo.gl/qJoHqJLiXVxBpn2w9',
-        address: '187 Chính Hữu, An Hải, Đà Nẵng 550000 베트남',
+        address: '187 Chính Hữu, An Hải, Đà Lạt 550000 베트남',
         latitude: 16.067912888573705,
         longitude: 108.24010528013717,
         businessHours: { weekday: '금~수 오전 10:00~오후 7:30', holiday: '매주 목요일 휴무' },
@@ -713,7 +711,7 @@ async function migrateHairSalonData() {
       {
         name: '리즈헤어',
         mapUrl: 'https://maps.app.goo.gl/JstwzjENb2AAwR1r5',
-        address: '148 D. Đình Nghệ, An Hải, Đà Nẵng 50409 베트남',
+        address: '148 D. Đình Nghệ, An Hải, Đà Lạt 50409 베트남',
         latitude: 16.070001186298988,
         longitude: 108.23573956664531,
         businessHours: { weekday: '매일 오전 10:00~오후 7:00' },
@@ -721,7 +719,7 @@ async function migrateHairSalonData() {
       {
         name: '봉헤어',
         mapUrl: 'https://maps.app.goo.gl/SmP4jieAZAVmfyYz6',
-        address: 'Trần Quang Diệu, An Hải, Đà Nẵng 550000 베트남',
+        address: 'Trần Quang Diệu, An Hải, Đà Lạt 550000 베트남',
         latitude: 16.054822723618862,
         longitude: 108.23309372431702,
         businessHours: { weekday: '월~토 오전 9:00~오후 8:00', holiday: '매주 일요일 휴무' },
@@ -769,7 +767,7 @@ async function seedYesExchangeIfMissing() {
     status: 'approved',
     isActive: true,
     shortId: 2299,
-    address: '2 Phan Tôn, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng 550000 베트남',
+    address: '2 Phan Tôn, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Lạt 550000 베트남',
     latitude: 16.053170596383236,
     longitude: 108.24715855801341,
     mapUrl: 'https://maps.app.goo.gl/vLsn9S2LhdDRCUsz5',
@@ -811,14 +809,14 @@ async function seedKostarClinicIfMissing() {
   const row: BizInsert = {
     id: 'kor-clinic-kostar',
     name: '코스타 (Ko-Star)',
-    description: '코스타(Ko-Star)는 다낭 안트엉 미케비치 해변에 위치한 프리미엄 피부클리닉입니다. 한국식 피부 관리 노하우와 최신 레이저·미용 의료 장비를 결합하여, 다낭에서 한국 수준의 피부 시술을 경험할 수 있습니다. 한국어 상담이 가능하며 편안한 환경에서 시술을 받을 수 있어 여행 중 방문은 물론 장기 거주 한인들에게도 신뢰받는 클리닉입니다. 레이저 토닝, 피부 미백, 색소·잡티 제거, 리프팅, 탄력 케어, 여드름·트러블 치료, 제모 등 다양한 피부 시술을 제공합니다. 밝고 모던한 인테리어로 쾌적한 진료 환경을 갖추고 있습니다.',
+    description: '코스타(Ko-Star)는 달랏 안트엉 미케비치 해변에 위치한 프리미엄 피부클리닉입니다. 한국식 피부 관리 노하우와 최신 레이저·미용 의료 장비를 결합하여, 달랏에서 한국 수준의 피부 시술을 경험할 수 있습니다. 한국어 상담이 가능하며 편안한 환경에서 시술을 받을 수 있어 여행 중 방문은 물론 장기 거주 한인들에게도 신뢰받는 클리닉입니다. 레이저 토닝, 피부 미백, 색소·잡티 제거, 리프팅, 탄력 케어, 여드름·트러블 치료, 제모 등 다양한 피부 시술을 제공합니다. 밝고 모던한 인테리어로 쾌적한 진료 환경을 갖추고 있습니다.',
     categoryId: 'clinic',
     subcategoryId: 'skin',
     businessOrigin: 'korean',
     status: 'approved',
     isActive: true,
     shortId: 1241,
-    address: 'Đỗ Bá/03 Lã Xuân Oai, Ngã Tư Ngũ Hành Sơn, Đà Nẵng 550000 베트남',
+    address: 'Đỗ Bá/03 Lã Xuân Oai, Ngã Tư Ngũ Hành Sơn, Đà Lạt 550000 베트남',
     latitude: 16.05185506645189,
     longitude: 108.24740040304133,
     mapUrl: 'https://maps.app.goo.gl/rYZXfNXbgdYXsUjP9',
@@ -842,14 +840,14 @@ async function seedVnShoesBusinesses() {
     {
       id: 'vn-imitation-tabalo',
       name: '따발로 (TABALO)',
-      description: '다낭 응우옌타이혹 거리에 위치한 이미테이션 전문 아웃도어·스포츠 용품점. 다낭 시내에 총 3개 지점이 있으며, 나이키·아디다스·노스페이스 등 유명 브랜드 스타일의 아웃도어 의류·신발·가방 등을 시장보다 한 단계 높은 품질의 이미테이션 상품으로 판매합니다. 오픈 마켓의 물건보다 마감 처리와 소재가 더 깔끔하여 선물용으로도 인기입니다. 한시장과 가까운 Nguyễn Thái Học 거리 지점이 가장 접근성이 좋습니다.',
+      description: '달랏 응우옌타이혹 거리에 위치한 이미테이션 전문 아웃도어·스포츠 용품점. 달랏 시내에 총 3개 지점이 있으며, 나이키·아디다스·노스페이스 등 유명 브랜드 스타일의 아웃도어 의류·신발·가방 등을 시장보다 한 단계 높은 품질의 이미테이션 상품으로 판매합니다. 오픈 마켓의 물건보다 마감 처리와 소재가 더 깔끔하여 선물용으로도 인기입니다. 한시장과 가까운 Nguyễn Thái Học 거리 지점이 가장 접근성이 좋습니다.',
       categoryId: 'vn-imitation',
       subcategoryId: 'outdoor',
       businessOrigin: 'vietnamese',
       status: 'approved',
       isActive: true,
       shortId: 2300,
-      address: '44 Nguyễn Thái Học, Hải Châu, Đà Nẵng',
+      address: '44 Nguyễn Thái Học, Hải Châu, Đà Lạt',
       latitude: 16.069604229431658,
       longitude: 108.22329216931156,
       mapUrl: 'https://maps.app.goo.gl/JpKQT5s2dTBcVNmt6',
@@ -859,14 +857,14 @@ async function seedVnShoesBusinesses() {
     {
       id: 'vn-imitation-eric',
       name: '에릭슈즈 (Eric Shoes)',
-      description: '다낭 응우옌타이혹 거리에 위치한 이미테이션 스포츠 신발 전문점. 나이키·아디다스·뉴발란스·호카 등 유명 스포츠 브랜드 스타일의 이미테이션 운동화와 스포츠 용품을 판매합니다. 다낭 시내 여러 곳에 지점을 운영하고 있어 접근이 편리하며, 다양한 사이즈와 컬러를 보유하고 있어 원하는 제품을 찾기 쉽습니다. 선물용으로도 인기가 높은 매장입니다.',
+      description: '달랏 응우옌타이혹 거리에 위치한 이미테이션 스포츠 신발 전문점. 나이키·아디다스·뉴발란스·호카 등 유명 스포츠 브랜드 스타일의 이미테이션 운동화와 스포츠 용품을 판매합니다. 달랏 시내 여러 곳에 지점을 운영하고 있어 접근이 편리하며, 다양한 사이즈와 컬러를 보유하고 있어 원하는 제품을 찾기 쉽습니다. 선물용으로도 인기가 높은 매장입니다.',
       categoryId: 'vn-imitation',
       subcategoryId: 'shoes',
       businessOrigin: 'vietnamese',
       status: 'approved',
       isActive: true,
       shortId: 2301,
-      address: '69 Nguyễn Thái Học, Hải Châu, Đà Nẵng',
+      address: '69 Nguyễn Thái Học, Hải Châu, Đà Lạt',
       latitude: 16.06985106013382,
       longitude: 108.22263033860983,
       mapUrl: 'https://maps.app.goo.gl/31LYnQEhs8s2mqip9',
@@ -876,14 +874,14 @@ async function seedVnShoesBusinesses() {
     {
       id: 'vn-imitation-hype',
       name: '하이프 스니커즈 (Hype Sneakers)',
-      description: '다낭 쯔엉누브엉 거리 379번지에 위치한 스니커즈·액세서리 전문 매장. 나이키·아디다스·조던 등 인기 스니커즈 브랜드 스타일의 운동화와 패션 액세서리를 판매하는 하입(Hype) 컬처 감성의 스니커즈 숍입니다. 세련된 블랙 인테리어로 꾸며진 넓은 매장에 다양한 신발 컬렉션을 갖추고 있으며, 스니커즈 컬렉터들 사이에서도 알려진 쇼핑 명소입니다. 전화: 0777.590108.',
+      description: '달랏 쯔엉누브엉 거리 379번지에 위치한 스니커즈·액세서리 전문 매장. 나이키·아디다스·조던 등 인기 스니커즈 브랜드 스타일의 운동화와 패션 액세서리를 판매하는 하입(Hype) 컬처 감성의 스니커즈 숍입니다. 세련된 블랙 인테리어로 꾸며진 넓은 매장에 다양한 신발 컬렉션을 갖추고 있으며, 스니커즈 컬렉터들 사이에서도 알려진 쇼핑 명소입니다. 전화: 0777.590108.',
       categoryId: 'vn-imitation',
       subcategoryId: 'shoes',
       businessOrigin: 'vietnamese',
       status: 'approved',
       isActive: true,
       shortId: 2302,
-      address: '379 Trưng Nữ Vương, Hải Châu 2, Hải Châu, Đà Nẵng',
+      address: '379 Trưng Nữ Vương, Hải Châu 2, Hải Châu, Đà Lạt',
       latitude: 16.050738082493016,
       longitude: 108.21558711534416,
       mapUrl: 'https://maps.app.goo.gl/ShqUeynKav1DMgrb9',
@@ -895,14 +893,14 @@ async function seedVnShoesBusinesses() {
     {
       id: 'vn-imitation-dinas',
       name: '디나스 크록스 (Dinas Shoes)',
-      description: '다낭 박당 강변도로에 위치한 크록스 전문 매장. 한시장의 크록스보다 가격은 조금 높은 편이지만, 귀여운 디자인과 좋은 퀄리티로 현지인과 여행객 모두에게 인기 있는 크록스 쇼핑 명소입니다. 클래식 크록스부터 슬라이드형, 다양한 컬러의 지비츠(장식 액세서리)까지 폭넓은 크록스 관련 제품을 구매할 수 있습니다. 박당 강변도로 인근에 위치해 한강 용다리 산책 동선에서 들르기 편리합니다.',
+      description: '달랏 박당 강변도로에 위치한 크록스 전문 매장. 한시장의 크록스보다 가격은 조금 높은 편이지만, 귀여운 디자인과 좋은 퀄리티로 현지인과 여행객 모두에게 인기 있는 크록스 쇼핑 명소입니다. 클래식 크록스부터 슬라이드형, 다양한 컬러의 지비츠(장식 액세서리)까지 폭넓은 크록스 관련 제품을 구매할 수 있습니다. 박당 강변도로 인근에 위치해 한강 용다리 산책 동선에서 들르기 편리합니다.',
       categoryId: 'vn-imitation',
       subcategoryId: 'crocs',
       businessOrigin: 'vietnamese',
       status: 'approved',
       isActive: true,
       shortId: 2303,
-      address: '216 Bạch Đằng, Phước Ninh, Hải Châu, Đà Nẵng',
+      address: '216 Bạch Đằng, Phước Ninh, Hải Châu, Đà Lạt',
       latitude: 16.067011421881972,
       longitude: 108.22406525635871,
       mapUrl: 'https://maps.app.goo.gl/qqrWxC1pjqP99haY6',
@@ -913,14 +911,14 @@ async function seedVnShoesBusinesses() {
     {
       id: 'vn-shoes-hype',
       name: '하이프 스니커즈 (Hype Sneakers)',
-      description: '다낭 쯔엉누브엉 거리 379번지에 위치한 스니커즈·액세서리 전문 매장. 나이키·아디다스·조던 등 인기 스니커즈 브랜드 스타일의 운동화와 패션 액세서리를 판매하는 하입(Hype) 컬처 감성의 스니커즈 숍입니다. 세련된 블랙 인테리어로 꾸며진 넓은 매장에 다양한 신발 컬렉션을 갖추고 있으며, 스니커즈 컬렉터들 사이에서도 알려진 쇼핑 명소입니다. 전화: 0777.590108.',
+      description: '달랏 쯔엉누브엉 거리 379번지에 위치한 스니커즈·액세서리 전문 매장. 나이키·아디다스·조던 등 인기 스니커즈 브랜드 스타일의 운동화와 패션 액세서리를 판매하는 하입(Hype) 컬처 감성의 스니커즈 숍입니다. 세련된 블랙 인테리어로 꾸며진 넓은 매장에 다양한 신발 컬렉션을 갖추고 있으며, 스니커즈 컬렉터들 사이에서도 알려진 쇼핑 명소입니다. 전화: 0777.590108.',
       categoryId: 'vn-souvenir',
       subcategoryId: 'shoes',
       businessOrigin: 'vietnamese',
       status: 'approved',
       isActive: true,
       shortId: 2304,
-      address: '379 Trưng Nữ Vương, Hải Châu 2, Hải Châu, Đà Nẵng',
+      address: '379 Trưng Nữ Vương, Hải Châu 2, Hải Châu, Đà Lạt',
       latitude: 16.050738082493016,
       longitude: 108.21558711534416,
       mapUrl: 'https://maps.app.goo.gl/ShqUeynKav1DMgrb9',
@@ -965,14 +963,14 @@ async function seedSunSpaHanmarketIfMissing() {
   const row: BizInsert = {
     id: 'kor-massage-sunspa-hanmarket',
     name: '썬스파 한시장점',
-    description: '다낭 대형 유튜버 다낭이쁜이가 직접 운영하는 마사지&네일 전문샵입니다. 다낭 한시장 바로 앞 박당 강변도로에 위치해 있어 관광 동선에서 가장 편리하게 방문할 수 있는 곳입니다.\n\n가성비 마사지와 네일 케어를 한 곳에서 경험할 수 있는 복합 뷰티샵으로, 전문 테크니션이 시술하는 젤네일·아트네일부터 전신 마사지·발마사지까지 다양한 메뉴를 합리적인 가격에 즐길 수 있습니다. 수만 명의 구독자가 검증한 다낭이쁜이 유튜버의 직영샵인 만큼 청결한 시설과 위생 관리, 친절한 서비스가 특징입니다.\n\n다낭 한시장 쇼핑 전후로 들러 잠시 쉬어가거나, 여행의 피로를 풀기에 안성맞춤입니다. 한국어 소통 가능.',
+    description: '달랏 대형 유튜버 달랏이쁜이가 직접 운영하는 마사지&네일 전문샵입니다. 달랏 한시장 바로 앞 박당 강변도로에 위치해 있어 관광 동선에서 가장 편리하게 방문할 수 있는 곳입니다.\n\n가성비 마사지와 네일 케어를 한 곳에서 경험할 수 있는 복합 뷰티샵으로, 전문 테크니션이 시술하는 젤네일·아트네일부터 전신 마사지·발마사지까지 다양한 메뉴를 합리적인 가격에 즐길 수 있습니다. 수만 명의 구독자가 검증한 달랏이쁜이 유튜버의 직영샵인 만큼 청결한 시설과 위생 관리, 친절한 서비스가 특징입니다.\n\n달랏 한시장 쇼핑 전후로 들러 잠시 쉬어가거나, 여행의 피로를 풀기에 안성맞춤입니다. 한국어 소통 가능.',
     categoryId: 'massage',
     subcategoryId: 'massage-value',
     businessOrigin: 'korean',
     status: 'approved',
     isActive: true,
     shortId: 1295,
-    address: '126 Bạch Đằng, Hải Châu, Đà Nẵng 550000 베트남',
+    address: '126 Bạch Đằng, Hải Châu, Đà Lạt 550000 베트남',
     latitude: 16.068621691874213,
     longitude: 108.22474664245046,
     mapUrl: 'https://maps.app.goo.gl/pykiU8gvshos9b9x5',
@@ -1009,7 +1007,7 @@ async function seedSunSpaHanmarketIfMissing() {
   }
 }
 
-async function migrateDanangcutieChannels() {
+async function migrateDalatcutieChannels() {
   try {
     await db.execute(sql`
       UPDATE business_registrations
@@ -1017,19 +1015,19 @@ async function migrateDanangcutieChannels() {
         kakao_url         = 'https://open.kakao.com/o/ga0e5Soh',
         kakao_channel_url = 'http://pf.kakao.com/_dxmJxhX/chat',
         kakao_group_url   = 'https://pf.kakao.com/@SUNSPA/chat',
-        naver_cafe_url    = 'https://cafe.naver.com/danangcutie',
-        website           = 'https://www.youtube.com/@danangcutie',
+        naver_cafe_url    = 'https://cafe.naver.com/dalatcutie',
+        website           = 'https://www.youtube.com/@dalatcutie',
         zalo_url          = 'mailto:eric7@gmail.com'
-      WHERE id = 'youtuber-danangcutie'
+      WHERE id = 'youtuber-dalatcutie'
         AND (kakao_channel_url IS NULL OR naver_cafe_url IS NULL
              OR kakao_group_url IS NULL OR zalo_url IS NULL
              OR kakao_url IS NULL
              OR kakao_group_url LIKE 'kakaoplus://%')
     `);
     apiCache.invalidate('businesses:');
-    console.log('[migrate] 다낭이쁜이 소통채널 업데이트 완료');
+    console.log('[migrate] 달랏이쁜이 소통채널 업데이트 완료');
   } catch (e) {
-    console.error('[migrate] 다낭이쁜이 소통채널 업데이트 실패:', e);
+    console.error('[migrate] 달랏이쁜이 소통채널 업데이트 실패:', e);
   }
 }
 
@@ -1037,13 +1035,13 @@ async function migratePartnerProfileUrls() {
   try {
     await db.execute(sql`
       UPDATE partner_profiles
-      SET youtube_url = 'https://www.youtube.com/@danangcutie'
-      WHERE id = 'youtuber-danangcutie' AND youtube_url IS NULL
+      SET youtube_url = 'https://www.youtube.com/@dalatcutie'
+      WHERE id = 'youtuber-dalatcutie' AND youtube_url IS NULL
     `);
     await db.execute(sql`
       UPDATE partner_profiles
       SET youtube_url = 'https://cafe.naver.com/happyibook'
-      WHERE id = 'navercafe-danangdokkaebi' AND youtube_url IS NULL
+      WHERE id = 'navercafe-dalatdokkaebi' AND youtube_url IS NULL
     `);
     // Fix 서도리 website (was empty in DB, should be @seo.do_ri)
     await db.execute(sql`
@@ -1131,13 +1129,13 @@ async function migrateYoutuberOpsShortIds() {
   }
 }
 
-async function seedDanangcutieAffiliates() {
-  const PARTNER_ID = 'youtuber-danangcutie';
+async function seedDalatcutieAffiliates() {
+  const PARTNER_ID = 'youtuber-dalatcutie';
   const affiliates = [
     { businessId: 'kr-blackpearl',                              discountRate: '10%',             note: '식당 10%할인',                                                        raw: false },
     { businessId: '82cd8da3-419a-41f1-97d4-9b73c066482f',       discountRate: '생수증정',         note: '1인1병 생수증정',                                                     raw: true  },
     { businessId: 'kr-thit-tot',                                discountRate: '5%',              note: '식당 5%할인',                                                         raw: false },
-    { businessId: 'kr-danang-tower',                            discountRate: '음료 1잔 증정',    note: '식사메뉴 주문시 생맥주·하우스와인·망고스무디 1인1잔 증정',              raw: true  },
+    { businessId: 'kr-dalat-tower',                            discountRate: '음료 1잔 증정',    note: '식사메뉴 주문시 생맥주·하우스와인·망고스무디 1인1잔 증정',              raw: true  },
     { businessId: '1f3a8584-1c1d-46f8-8401-20f26b45146e',       discountRate: '10%',             note: '식당 10%할인',                                                        raw: false },
     { businessId: 'vn-restaurant-phothin',                      discountRate: '10%',             note: '식당 10%할인',                                                        raw: false },
     { businessId: 'kr-canadian-lobster',                        discountRate: '13%',             note: '13%할인',                                                             raw: false },
@@ -1175,9 +1173,9 @@ async function seedDanangcutieAffiliates() {
         inserted++;
       }
     }
-    console.log(`[seed] 다낭이쁜이 제휴업소 동기화 완료: ${inserted}개 추가, ${updated}개 업데이트`);
+    console.log(`[seed] 달랏이쁜이 제휴업소 동기화 완료: ${inserted}개 추가, ${updated}개 업데이트`);
   } catch (e) {
-    console.error('[seed] 다낭이쁜이 제휴업소 동기화 실패:', e);
+    console.error('[seed] 달랏이쁜이 제휴업소 동기화 실패:', e);
   }
 }
 
@@ -1186,14 +1184,14 @@ async function seedDamoaMarketIfMissing() {
   const row: BizInsert = {
     id: 'kor-souvenir-damoa-market',
     name: '다모아마켓',
-    description: '다낭 대형 유튜버 다낭이쁜이가 직접 운영하는 베트남 특산품&기념품 전문 마켓입니다. 팜반동 해변도로에 위치한 넓고 쾌적한 매장으로, 미케비치와 가까워 관광 중 편리하게 들를 수 있습니다.\n\n베트남 커피, 견과류, 과자, 말린 과일, 쌀국수 재료, 코코넛 제품 등 베트남을 대표하는 각종 특산품을 한데 모아 판매합니다. 가격 대비 품질이 검증된 상품들을 엄선하여 구성하였으며, 한국으로 가져가기 좋은 선물 세트와 포장 서비스도 제공합니다. 다낭이쁜이 채널에서 직접 소개하고 추천한 상품들로 구성되어 있어 신뢰도가 높습니다.\n\n여행 마지막 날 기념품을 한 번에 해결하기 좋으며, 한국어 소통 가능한 직원이 상주합니다. 오전 10시부터 밤 11시까지 운영하여 늦은 저녁에도 방문 가능합니다.',
+    description: '달랏 대형 유튜버 달랏이쁜이가 직접 운영하는 베트남 특산품&기념품 전문 마켓입니다. 팜반동 해변도로에 위치한 넓고 쾌적한 매장으로, 미케비치와 가까워 관광 중 편리하게 들를 수 있습니다.\n\n베트남 커피, 견과류, 과자, 말린 과일, 쌀국수 재료, 코코넛 제품 등 베트남을 대표하는 각종 특산품을 한데 모아 판매합니다. 가격 대비 품질이 검증된 상품들을 엄선하여 구성하였으며, 한국으로 가져가기 좋은 선물 세트와 포장 서비스도 제공합니다. 달랏이쁜이 채널에서 직접 소개하고 추천한 상품들로 구성되어 있어 신뢰도가 높습니다.\n\n여행 마지막 날 기념품을 한 번에 해결하기 좋으며, 한국어 소통 가능한 직원이 상주합니다. 오전 10시부터 밤 11시까지 운영하여 늦은 저녁에도 방문 가능합니다.',
     categoryId: 'souvenir',
     subcategoryId: 'souvenir-shop',
     businessOrigin: 'korean',
     status: 'approved',
     isActive: true,
     shortId: 1296,
-    address: '172 Phạm Văn Đồng, An Hải, Đà Nẵng 550000 베트남',
+    address: '172 Phạm Văn Đồng, An Hải, Đà Lạt 550000 베트남',
     latitude: 16.070436791619375,
     longitude: 108.23664059834822,
     mapUrl: 'https://maps.app.goo.gl/4svieSsjpCTviakF9',
@@ -1241,21 +1239,38 @@ export async function registerRoutes(
   app.use(cookieParser());
   app.use(authMiddleware);
 
+  const requireAdminAccess = (req: AuthenticatedRequest, res: Response, next: Function) => {
+    if (!req.user) {
+      return res.status(401).json({ error: "Authentication required" });
+    }
+
+    if (!["admin", "subadmin"].includes(req.user.role)) {
+      return res.status(403).json({ error: "Admin access required" });
+    }
+
+    next();
+  };
+
+  app.use("/api/admin", requireAdminAccess);
+
   await seedSalesLeadsIfEmpty();
-  await seedVietnameseBusinessesIfEmpty();
-  await cleanupOldTimestampSeedIds();
-  await migrateHairSalonData();
-  await seedKostarClinicIfMissing();
-  await seedYesExchangeIfMissing();
-  await seedYesExchangeRateIfMissing();
-  await seedVnShoesBusinesses();
-  await seedSunSpaHanmarketIfMissing();
-  await seedDamoaMarketIfMissing();
-  await migrateDanangcutieChannels();
-  await migratePartnerProfileUrls();
-  await migrateYoutuberKakaoUrls();
-  await migrateYoutuberOpsShortIds();
-  await seedDanangcutieAffiliates();
+
+  if (process.env.ENABLE_SAMPLE_BUSINESS_SEEDS === "true") {
+    await seedVietnameseBusinessesIfEmpty();
+    await cleanupOldTimestampSeedIds();
+    await migrateHairSalonData();
+    await seedKostarClinicIfMissing();
+    await seedYesExchangeIfMissing();
+    await seedYesExchangeRateIfMissing();
+    await seedVnShoesBusinesses();
+    await seedSunSpaHanmarketIfMissing();
+    await seedDamoaMarketIfMissing();
+    await migrateDalatcutieChannels();
+    await migratePartnerProfileUrls();
+    await migrateYoutuberKakaoUrls();
+    await migrateYoutuberOpsShortIds();
+    await seedDalatcutieAffiliates();
+  }
   
   // Register object storage routes for file uploads
   registerObjectStorageRoutes(app);
@@ -1324,6 +1339,10 @@ ${relationContext}
 2. 적절한 인칭대명사를 사용하세요.
 3. 번역 결과만 출력하세요. 설명이나 다른 텍스트 없이 베트남어 번역만 제공하세요.`;
 
+      if (!openai) {
+        return res.status(503).json({ error: "AI service is not configured" });
+      }
+
       const response = await openai.chat.completions.create({
         model: "gpt-5",
         messages: [
@@ -1365,7 +1384,7 @@ ${relationContext}
 한인업소 카테고리: ${korCats.map(c => `${c.id}(${c.name})`).join(', ')}
 베트남업소 카테고리: ${vnCats.map(c => `${c.id}(${c.name})`).join(', ')}`.trim();
 
-      const systemPrompt = `You are AI travel assistant for 씬짜오 다낭(xinchao.co.kr). Help Korean tourists visiting Danang, Vietnam in a friendly way. Always respond in Korean.
+      const systemPrompt = `You are AI travel assistant for 씬짜오 달랏(xinchao.co.kr). Help Korean tourists visiting Dalat, Vietnam in a friendly way. Always respond in Korean.
 
 Available categories:
 ${categoryContext}
@@ -1409,6 +1428,10 @@ JSON examples:
 - 일정: {"type":"itinerary","message":"...","nights":2,"days":3,"itinerarySuggestions":["1일차: ...","2일차: ...","3일차: ..."]}
 - 일반 정보: {"type":"chat","message":"..."}`;
 
+
+      if (!openai) {
+        return res.status(503).json({ error: "AI service is not configured" });
+      }
 
       const response = await openai.chat.completions.create({
         model: "gpt-4o-mini",
@@ -1724,21 +1747,21 @@ JSON examples:
   // Get current user (alias for compatibility)
   app.get("/api/auth/me", (req: AuthenticatedRequest, res) => {
     if (!req.user) {
-      return res.status(401).json({ error: "Not authenticated" });
+      return res.json({ user: null, isAuthenticated: false });
     }
-    res.json(req.user);
+    const { password, securityAnswer, ...safeUser } = req.user as any;
+    res.json({ user: safeUser, isAuthenticated: true });
   });
   
   // Logout
+  app.get("/api/auth/logout", logout);
   app.post("/api/auth/logout", logout);
   
   // Get OAuth URLs (for frontend to redirect)
   app.get("/api/auth/urls", (req, res) => {
     res.json({
       google: googleAuthUrl(),
-      kakao: kakaoAuthUrl(),
       googleConfigured: !!process.env.GOOGLE_CLIENT_ID,
-      kakaoConfigured: !!process.env.KAKAO_CLIENT_ID,
       emailConfigured: true,
     });
   });
@@ -1756,6 +1779,22 @@ JSON examples:
     }
     if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
       return { isValid: false, message: "비밀번호에 특수문자가 포함되어야 합니다." };
+    }
+    return { isValid: true, message: "" };
+  };
+
+  const validateAuthPassword = (password: string): { isValid: boolean; message: string } => {
+    if (password.length < 10) {
+      return { isValid: false, message: "비밀번호는 10자 이상이어야 합니다." };
+    }
+    if (!/[a-zA-Z]/.test(password)) {
+      return { isValid: false, message: "비밀번호에는 영문자가 포함되어야 합니다." };
+    }
+    if (!/[0-9]/.test(password)) {
+      return { isValid: false, message: "비밀번호에는 숫자가 포함되어야 합니다." };
+    }
+    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+      return { isValid: false, message: "비밀번호에는 특수문자가 포함되어야 합니다." };
     }
     return { isValid: true, message: "" };
   };
@@ -1779,6 +1818,88 @@ JSON examples:
     res.json({ questions: SECURITY_QUESTIONS });
   });
 
+  // Email registration - normalized handler
+  app.post("/api/auth/register", async (req, res) => {
+    try {
+      const email = String(req.body.email || "").toLowerCase().trim();
+      const password = String(req.body.password || "");
+      const displayName = String(req.body.displayName || "").trim();
+
+      if (!email || !password) {
+        return res.status(400).json({ error: "이메일과 비밀번호를 입력해주세요." });
+      }
+      if (!displayName) {
+        return res.status(400).json({ error: "이름 또는 별명을 입력해주세요." });
+      }
+
+      const passwordValidation = validateAuthPassword(password);
+      if (!passwordValidation.isValid) {
+        return res.status(400).json({ error: passwordValidation.message });
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return res.status(400).json({ error: "올바른 이메일 형식이 아닙니다." });
+      }
+
+      const existingUser = await storage.getUserByEmail(email);
+      if (existingUser) {
+        return res.status(409).json({ error: "이미 가입된 이메일입니다." });
+      }
+
+      const existingDisplayName = await storage.getUserByDisplayName(displayName);
+      if (existingDisplayName) {
+        return res.status(409).json({ error: "이미 사용 중인 이름 또는 별명입니다." });
+      }
+
+      const user = await storage.createUser({
+        email,
+        password: hashPassword(password),
+        displayName,
+        providerType: "email",
+        providerId: null,
+        role: "general",
+        tier: "premium",
+      });
+
+      await createSessionForUser(user, req, res);
+      const { password: _password, securityAnswer, ...safeUser } = user as any;
+      res.json({ success: true, user: safeUser });
+    } catch (error) {
+      console.error("Registration error:", error);
+      res.status(500).json({ error: "회원가입 중 오류가 발생했습니다." });
+    }
+  });
+
+  // Email login - normalized handler
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const email = String(req.body.email || "").toLowerCase().trim();
+      const password = String(req.body.password || "");
+
+      if (!email || !password) {
+        return res.status(400).json({ error: "이메일과 비밀번호를 입력해주세요." });
+      }
+
+      const user = await storage.getUserByEmail(email);
+      if (!user || !user.password || !verifyPassword(password, user.password)) {
+        return res.status(401).json({ error: "이메일 또는 비밀번호가 올바르지 않습니다." });
+      }
+
+      if (user.status !== "active") {
+        return res.status(403).json({ error: "비활성화된 계정입니다. 관리자에게 문의해주세요." });
+      }
+
+      await createSessionForUser(user, req, res);
+      const { password: _password, securityAnswer, ...safeUser } = user as any;
+      res.json({ success: true, user: safeUser });
+    } catch (error) {
+      console.error("Login error:", error);
+      res.status(500).json({ error: "로그인 중 오류가 발생했습니다." });
+    }
+  });
+
+  // Legacy email handlers below are shadowed by the normalized routes above.
   // Email registration
   app.post("/api/auth/register", async (req, res) => {
     try {
@@ -1796,7 +1917,7 @@ JSON examples:
       const email = rawEmail.toLowerCase().trim();
       
       // Strong password validation
-      const passwordValidation = validatePasswordStrength(password);
+      const passwordValidation = validateAuthPassword(password);
       if (!passwordValidation.isValid) {
         return res.status(400).json({ error: passwordValidation.message });
       }
@@ -1877,9 +1998,6 @@ JSON examples:
       res.status(500).json({ error: "로그인 중 오류가 발생했습니다." });
     }
   });
-  
-  // Password reset token storage (in production, use database)
-  const passwordResetTokens = new Map<string, { email: string; expiresAt: Date }>();
   
   // Find ID - Step 1: Get security question by display name
   app.post("/api/auth/find-id/question", async (req, res) => {
@@ -2057,6 +2175,81 @@ JSON examples:
     }
   });
   
+  // Forgot password - DB-backed request reset
+  app.post("/api/auth/forgot-password", async (req, res) => {
+    try {
+      const email = String(req.body.email || "").toLowerCase().trim();
+
+      if (!email) {
+        return res.status(400).json({ error: "이메일을 입력해주세요." });
+      }
+
+      const user = await storage.getUserByEmail(email);
+      if (!user) {
+        return res.json({ success: true, message: "가입된 이메일이면 비밀번호 재설정 링크가 발송됩니다." });
+      }
+
+      const resetToken = crypto.randomBytes(32).toString("hex");
+      const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
+
+      await storage.createPasswordResetToken({
+        userId: user.id,
+        token: resetToken,
+        expiresAt,
+        used: false,
+      });
+
+      const baseUrl = process.env.APP_URL || (process.env.REPLIT_DEV_DOMAIN ? `https://${process.env.REPLIT_DEV_DOMAIN}` : "http://localhost:5000");
+      const emailResult = await sendPasswordResetEmail(email, resetToken, baseUrl);
+      if (!emailResult.success) {
+        console.error(`Failed to send password reset email to ${email}:`, emailResult.error);
+      }
+
+      res.json({ success: true, message: "가입된 이메일이면 비밀번호 재설정 링크가 발송됩니다." });
+    } catch (error) {
+      console.error("Forgot password error:", error);
+      res.status(500).json({ error: "비밀번호 재설정 요청 중 오류가 발생했습니다." });
+    }
+  });
+
+  // Reset password with DB-backed token
+  app.post("/api/auth/reset-password", async (req, res) => {
+    try {
+      const { token, password } = req.body;
+
+      if (!token || !password) {
+        return res.status(400).json({ error: "토큰과 새 비밀번호를 입력해주세요." });
+      }
+
+      const tokenData = await storage.getPasswordResetToken(token);
+      if (!tokenData) {
+        return res.status(400).json({ error: "유효하지 않거나 만료된 재설정 링크입니다." });
+      }
+
+      const passwordValidation = validateAuthPassword(password);
+      if (!passwordValidation.isValid) {
+        return res.status(400).json({ error: passwordValidation.message });
+      }
+
+      const user = await storage.getUser(tokenData.userId);
+      if (!user) {
+        return res.status(400).json({ error: "사용자를 찾을 수 없습니다." });
+      }
+
+      const hashedPassword = hashPassword(password);
+      await storage.updateUserPassword(user.id, hashedPassword);
+      await storage.markPasswordResetTokenUsed(token);
+
+      res.json({ success: true, message: "비밀번호가 성공적으로 변경되었습니다." });
+    } catch (error) {
+      console.error("Reset password error:", error);
+      res.status(500).json({ error: "비밀번호 변경 중 오류가 발생했습니다." });
+    }
+  });
+
+  const passwordResetTokens = new Map<string, { email: string; expiresAt: Date }>();
+
+  // Legacy password reset handlers below are shadowed by the DB-backed routes above.
   // Forgot password - request reset
   app.post("/api/auth/forgot-password", async (req, res) => {
     try {
@@ -2116,7 +2309,7 @@ JSON examples:
       }
       
       // Validate new password
-      const passwordValidation = validatePasswordStrength(password);
+      const passwordValidation = validateAuthPassword(password);
       if (!passwordValidation.isValid) {
         return res.status(400).json({ error: passwordValidation.message });
       }
@@ -2157,25 +2350,6 @@ JSON examples:
     await handleGoogleCallback(code, state, req, res);
   });
   
-  // Kakao OAuth redirect
-  app.get("/api/auth/kakao", (req, res) => {
-    const url = kakaoAuthUrl();
-    if (url === "#") {
-      return res.status(500).json({ error: "Kakao OAuth not configured" });
-    }
-    res.redirect(url);
-  });
-  
-  // Kakao OAuth callback
-  app.get("/api/auth/kakao/callback", async (req, res) => {
-    const code = req.query.code as string;
-    const state = req.query.state as string | undefined;
-    if (!code) {
-      return res.redirect("/login?error=no_code");
-    }
-    await handleKakaoCallback(code, state, req, res);
-  });
-
   // ============ ADMIN ROUTES ============
   
   // Admin: Get dashboard data
@@ -2364,13 +2538,13 @@ JSON examples:
       }
       const pageNameMap: Record<string, string> = {
         "/": "홈페이지",
-        "/places": "다낭핫플레이스 (목록)",
-        "/places/:id": "다낭핫플레이스 (상세)",
+        "/places": "달랏핫플레이스 (목록)",
+        "/places/:id": "달랏핫플레이스 (상세)",
         "/premium": "공지/뉴스/게시판",
         "/premium/:id": "공지/뉴스/게시판 (상세)",
         "/guides": "프리미엄 가이드",
         "/guides/:id": "프리미엄 가이드 (상세)",
-        "/travel-tips": "다낭여행 도우미",
+        "/travel-tips": "달랏여행 도우미",
         "/communication-cards": "베트남어 소통카드",
         "/community": "커뮤니티",
         "/community/:id": "커뮤니티 (게시글)",
@@ -3320,7 +3494,7 @@ JSON examples:
   // Get SNS categories (YouTube, Naver Cafe, Kakao Chat) for community board
   app.get("/api/premium/sns-categories", async (req, res) => {
     try {
-      const snsIds = ['danang-youtubers', 'naver-cafe', 'kakao-chat'];
+      const snsIds = ['dalat-youtubers', 'naver-cafe', 'kakao-chat'];
       const categories = await db.select().from(premiumCategories)
         .where(inArray(premiumCategories.id, snsIds))
         .orderBy(asc(premiumCategories.order));
@@ -3967,23 +4141,9 @@ JSON examples:
     }
   });
 
-  // Temporary route to promote logged-in user to admin (for testing)
+  // Disabled: admin accounts must be created explicitly, never by a logged-in user self-promotion.
   app.post("/api/dev/promote-to-admin", requireAuth, async (req: AuthenticatedRequest, res: Response) => {
-    try {
-      if (!req.user) {
-        return res.status(401).json({ error: "Not authenticated" });
-      }
-      
-      const updatedUser = await storage.updateUser(req.user.id, { role: "admin" });
-      if (!updatedUser) {
-        return res.status(404).json({ error: "User not found" });
-      }
-      
-      res.json({ success: true, message: "User promoted to admin", user: updatedUser });
-    } catch (error) {
-      console.error("Failed to promote user:", error);
-      res.status(500).json({ error: "Failed to promote user" });
-    }
+    res.status(404).json({ error: "Not found" });
   });
 
 
@@ -5900,7 +6060,6 @@ JSON examples:
   // ============================================
 
   // Get approved businesses (public - for places page)
-  // Falls back to JSON file if database has no businesses (e.g., new production deployment)
   app.get("/api/businesses", async (req, res) => {
     try {
       const { categoryId, subcategoryId, featured, origin, page, limit, skipCount } = req.query;
@@ -5933,7 +6092,14 @@ JSON examples:
         return;
       }
       
-      // Fallback: Load from JSON file if database is empty (production first deployment)
+      if (process.env.ENABLE_BUSINESS_JSON_FALLBACK !== "true") {
+        const emptyResult = { businesses: [], total: 0 };
+        apiCache.set(cacheKey, emptyResult, CACHE_TTL.BUSINESSES);
+        res.json(emptyResult);
+        return;
+      }
+
+      // Optional fallback: Load from JSON file if explicitly enabled.
       const placesJsonPath = path.join(process.cwd(), "client/src/data/places.json");
       let jsonPlaces: any[] = [];
       

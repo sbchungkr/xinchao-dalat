@@ -33,7 +33,7 @@ export default function Restaurants() {
             맛집
           </h1>
           <p className="text-muted-foreground">
-            현지인도 인정한 다낭 맛집 리스트
+            현지인도 인정한 달랏 맛집 리스트
           </p>
         </div>
       </section>

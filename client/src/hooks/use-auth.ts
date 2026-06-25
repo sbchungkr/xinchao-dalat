@@ -9,6 +9,9 @@ interface AuthUser {
   providerType: string;
   role: string;
   tier: string;
+  subscriptionStatus?: string | null;
+  createdAt?: string;
+  lastLoginCountry?: string | null;
 }
 
 interface AuthResponse {
@@ -16,38 +19,56 @@ interface AuthResponse {
   isAuthenticated: boolean;
 }
 
-async function fetchUser(): Promise<AuthUser | null> {
-  const response = await fetch("/api/auth/user", {
+async function fetchAuthState(): Promise<AuthResponse> {
+  const response = await fetch("/api/auth/me", {
     credentials: "include",
   });
 
   if (!response.ok) {
-    return null;
+    return { user: null, isAuthenticated: false };
   }
 
   const data: AuthResponse = await response.json();
-  return data.user;
+  return {
+    user: data.isAuthenticated ? data.user : null,
+    isAuthenticated: data.isAuthenticated,
+  };
 }
 
 async function logoutApi(): Promise<void> {
-  await apiRequest("POST", "/api/auth/logout");
-  window.location.href = "/";
+  const response = await fetch("/api/auth/logout", {
+    method: "POST",
+    credentials: "include",
+  });
+
+  if (!response.ok && response.status !== 401) {
+    const text = (await response.text()) || response.statusText;
+    throw new Error(`${response.status}: ${text}`);
+  }
 }
 
 export function useAuth() {
   const queryClient = useQueryClient();
-  const { data: user, isLoading, refetch } = useQuery<AuthUser | null>({
-    queryKey: ["/api/auth/user"],
-    queryFn: fetchUser,
+  const { data, isLoading, refetch } = useQuery<AuthResponse>({
+    queryKey: ["/api/auth/me"],
+    queryFn: fetchAuthState,
     retry: false,
     staleTime: 1000 * 60 * 5,
   });
+  const user = data?.isAuthenticated ? data.user : null;
 
   const logoutMutation = useMutation({
     mutationFn: logoutApi,
-    onSuccess: () => {
-      queryClient.setQueryData(["/api/auth/user"], null);
-      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+    onMutate: async () => {
+      await queryClient.cancelQueries();
+    },
+    onSuccess: async () => {
+      queryClient.clear();
+      queryClient.setQueryData(["/api/auth/me"], { user: null, isAuthenticated: false });
+      queryClient.setQueryData(["/api/auth/user"], { user: null, isAuthenticated: false });
+      await queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
+      await queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      window.location.assign("/login");
     },
   });
 
@@ -55,7 +76,7 @@ export function useAuth() {
     user,
     isLoading,
     isAuthenticated: !!user,
-    logout: logoutMutation.mutate,
+    logout: () => logoutMutation.mutateAsync(),
     isLoggingOut: logoutMutation.isPending,
     refetch,
   };

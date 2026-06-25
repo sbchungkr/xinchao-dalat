@@ -37,7 +37,7 @@
     },
     {
       "id": "food",
-      "title": "다낭 필수 음식",
+      "title": "달랏 필수 음식",
       "icon": "coffee",
       "items": [
         {
@@ -50,7 +50,7 @@
         },
         {
           "title": "분짜(Bun Cha)",
-          "content": "숯불에 구운 돼지고기와 쌀국수.\n느억맘 소스에 찍어 먹음.\n하노이 스타일이지만 다낭에서도 인기."
+          "content": "숯불에 구운 돼지고기와 쌀국수.\n느억맘 소스에 찍어 먹음.\n하노이 스타일이지만 달랏에서도 인기."
         },
         {
           "title": "반쎄오(Banh Xeo)",
@@ -58,7 +58,7 @@
         },
         {
           "title": "까오러우(Cao Lau)",
-          "content": "호이안 전통 국수.\n두꺼운 면에 돼지고기, 채소 토핑.\n다낭 근처 호이안에서 꼭 먹어볼 것!"
+          "content": "호이안 전통 국수.\n두꺼운 면에 돼지고기, 채소 토핑.\n달랏 근처 호이안에서 꼭 먹어볼 것!"
         },
         {
           "title": "해산물",
@@ -73,7 +73,7 @@
       "items": [
         {
           "title": "미슐랭 원스타",
-          "content": "La Maison 1888: 인터콘티넨탈 다낭 선반도 리조트 내 위치.\n프렌치 파인다이닝.\n셰프 Pierre Gagnaire 운영.\n베트남 현지 식재료로 프랑스 정통 요리.\n5-7코스 세트 메뉴.\n사전 예약 필수!"
+          "content": "La Maison 1888: 인터콘티넨탈 달랏 선반도 리조트 내 위치.\n프렌치 파인다이닝.\n셰프 Pierre Gagnaire 운영.\n베트남 현지 식재료로 프랑스 정통 요리.\n5-7코스 세트 메뉴.\n사전 예약 필수!"
         },
         {
           "title": "그린스타 (지속가능성)",
@@ -81,11 +81,11 @@
         },
         {
           "title": "빕구르망 (가성비 맛집)",
-          "content": "[미꽝/국수]\nMi Quang 1A: 다낭 대표 미꽝 맛집. 약 45,000동.\nMy Quang Sua Hong Van: 새우로 우려낸 붉은 국물.\n\n[분/쌀국수]\nBun Thit Nuong Dang Van Bi: 35년 전통 분짓느엉.\nBun Bo Hue Ba Thuong: 후에식 매콤한 쌀국수.\n\n[반쎄오/반깐]\nBanh Xeo 76: 바삭한 베트남식 팬케이크.\nBanh Canh Cua O Xuan Huong: 30년 역사 반깐국수.\n\n[베트남 요리]\nThia Go: 깔끔한 호텔식. 1인 약 8,000원.\nMadame Lan: 전통 요리, 문화와 전통 존중.\nQuan Nhan: 오리죽 전문. 오후 10시~자정.\n\n[퓨전/혁신]\nNu Do Kitchen: 마스터셰프 준우승자 운영.\nRang: 지중해+인도 퓨전.\nQue Xua: 전통 베트남 요리."
+          "content": "[미꽝/국수]\nMi Quang 1A: 달랏 대표 미꽝 맛집. 약 45,000동.\nMy Quang Sua Hong Van: 새우로 우려낸 붉은 국물.\n\n[분/쌀국수]\nBun Thit Nuong Dang Van Bi: 35년 전통 분짓느엉.\nBun Bo Hue Ba Thuong: 후에식 매콤한 쌀국수.\n\n[반쎄오/반깐]\nBanh Xeo 76: 바삭한 베트남식 팬케이크.\nBanh Canh Cua O Xuan Huong: 30년 역사 반깐국수.\n\n[베트남 요리]\nThia Go: 깔끔한 호텔식. 1인 약 8,000원.\nMadame Lan: 전통 요리, 문화와 전통 존중.\nQuan Nhan: 오리죽 전문. 오후 10시~자정.\n\n[퓨전/혁신]\nNu Do Kitchen: 마스터셰프 준우승자 운영.\nRang: 지중해+인도 퓨전.\nQue Xua: 전통 베트남 요리."
         },
         {
           "title": "미슐랭 셀렉티드 (22곳)",
-          "content": "[2025년 신규 3곳]\nBếp Cuốn: 베트남 롤 전문, 남북 정통요리\nBún Riêu Cua 39: 게살 쌀국수, 오전만 영업\nMộc: 신선한 해산물, 랍스터 갈릭버터 추천\n\n[파인다이닝]\nSi Dining: 이탈리아-베트남 퓨전, 서비스상 수상\nLe Comptoir: 프렌치 파인다이닝, 와인 셀렉션\nOlivia's Prime: 프리미엄 스테이크하우스\n\n[베트남 요리]\nLuk Lak: 정통 베트남 요리\nMadame Lân: 전통 베트남 요리, 분위기 좋음\nMỳ Quảng Cô Sáu: 미꽝 전문점\nBếp Hên: 현지식 베트남 요리\n\n[국수/면요리]\nBún Chả Cá Bà Hoa: 분짜까 전문\nMì Quảng 1A: 다낭 대표 미꽝\nPhở Hồng: 베트남 쌀국수\n\n[해산물]\nBé Mặn: 신선한 해산물 요리\nHải Sản Phố: 현지인 맛집\n\n[인도/퓨전]\nGanesh: 인도 정통요리\nBollywood: 인도 레스토랑\n\n[로컬 맛집]\nQuán Bé: 현지 분위기\nBánh Mì Bà Lan: 반미 맛집\nCơm Gà A Hải: 닭고기 덮밥\nNhư Ý: 베트남 가정식"
+          "content": "[2025년 신규 3곳]\nBếp Cuốn: 베트남 롤 전문, 남북 정통요리\nBún Riêu Cua 39: 게살 쌀국수, 오전만 영업\nMộc: 신선한 해산물, 랍스터 갈릭버터 추천\n\n[파인다이닝]\nSi Dining: 이탈리아-베트남 퓨전, 서비스상 수상\nLe Comptoir: 프렌치 파인다이닝, 와인 셀렉션\nOlivia's Prime: 프리미엄 스테이크하우스\n\n[베트남 요리]\nLuk Lak: 정통 베트남 요리\nMadame Lân: 전통 베트남 요리, 분위기 좋음\nMỳ Quảng Cô Sáu: 미꽝 전문점\nBếp Hên: 현지식 베트남 요리\n\n[국수/면요리]\nBún Chả Cá Bà Hoa: 분짜까 전문\nMì Quảng 1A: 달랏 대표 미꽝\nPhở Hồng: 베트남 쌀국수\n\n[해산물]\nBé Mặn: 신선한 해산물 요리\nHải Sản Phố: 현지인 맛집\n\n[인도/퓨전]\nGanesh: 인도 정통요리\nBollywood: 인도 레스토랑\n\n[로컬 맛집]\nQuán Bé: 현지 분위기\nBánh Mì Bà Lan: 반미 맛집\nCơm Gà A Hải: 닭고기 덮밥\nNhư Ý: 베트남 가정식"
         }
       ]
     },
@@ -204,7 +204,7 @@
       "items": [
         {
           "title": "인기 골프장",
-          "content": "바나힐스 골프클럽: 산악 코스, 멋진 경치\n몽고메리 링크스: 해안가, 링크스 스타일\n다낭 골프클럽: 시내 접근성 좋음\nBRG 다낭: 니클라우스 설계"
+          "content": "바나힐스 골프클럽: 산악 코스, 멋진 경치\n몽고메리 링크스: 해안가, 링크스 스타일\n달랏 골프클럽: 시내 접근성 좋음\nBRG 달랏: 니클라우스 설계"
         },
         {
           "title": "그린피 가격대",

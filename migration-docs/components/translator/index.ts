@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 번역 & 통역 모듈 진입점
+// SmartGuide Dalat v2.0 - 번역 & 통역 모듈 진입점
 // React + Vite 웹앱용
 
 export { default as TranslatorPage, TranslatorPage as TranslatorPageComponent } from './TranslatorPage';

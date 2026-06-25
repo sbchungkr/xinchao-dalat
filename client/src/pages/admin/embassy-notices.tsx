@@ -51,7 +51,7 @@ interface EmbassyNotice {
 
 const sourceLabels: Record<string, { label: string; icon: typeof Building2 }> = {
   embassy: { label: "주 베트남 대사관", icon: Landmark },
-  consulate: { label: "주다낭총영사관", icon: Building2 },
+  consulate: { label: "주달랏총영사관", icon: Building2 },
 };
 
 export default function AdminEmbassyNotices() {
@@ -235,7 +235,7 @@ export default function AdminEmbassyNotices() {
                 아래 링크에서 대사관/영사관 공지를 확인하고 필요한 내용을 등록하세요.
               </p>
               <a 
-                href="https://overseas.mofa.go.kr/vn-danang-ko/brd/m_27026/list.do" 
+                href="https://overseas.mofa.go.kr/vn-dalat-ko/brd/m_27026/list.do" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:underline mt-2"
@@ -383,7 +383,7 @@ export default function AdminEmbassyNotices() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="embassy">주 베트남 대사관</SelectItem>
-                  <SelectItem value="consulate">주다낭총영사관</SelectItem>
+                  <SelectItem value="consulate">주달랏총영사관</SelectItem>
                 </SelectContent>
               </Select>
             </div>

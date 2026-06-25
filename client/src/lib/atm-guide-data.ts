@@ -139,11 +139,11 @@ export const BANKS: BankInfo[] = [
   { id: 'exim',    name: 'EXIM BANK',    network: 'master',   withdrawInfo: '1회 3백만동 연속 출금 가능',             atmLocation: 'GO마트 도보 1분' },
   { id: 'viet',    name: 'VIET BANK',    network: 'master',   withdrawInfo: '1회 3백만동 연속 출금 가능',             atmLocation: '한시장, 호이안' },
   { id: 'ocb',     name: 'OCB BANK',     network: 'master',   withdrawInfo: '1회 3백만동 연속 출금 가능',             atmLocation: '반다 호텔 도보 9분' },
-  { id: 'shinhan', name: '신한 은행',     network: 'master',   withdrawInfo: '1회 2백만동 연속 출금 가능',             atmLocation: '반다 호텔, 다낭이지 / 미케비치, 한시장, 호이안' },
+  { id: 'shinhan', name: '신한 은행',     network: 'master',   withdrawInfo: '1회 2백만동 연속 출금 가능',             atmLocation: '반다 호텔, 달랏이지 / 미케비치, 한시장, 호이안' },
   { id: 'ab',      name: 'AB BANK',      network: 'master',   withdrawInfo: '1회 2백만동 연속 출금 가능',             atmLocation: '미케비치, 한시장, 호이안' },
   { id: 'scb',     name: 'SCB BANK',     network: 'master',   withdrawInfo: '1회 2백만동 연속 출금 가능',             atmLocation: '반다 호텔 도보 4분' },
-  { id: 'bidv',    name: 'BIDV BANK',    network: 'unionpay', withdrawInfo: '터치식 ATM기 500만동 가능',              atmLocation: '다낭 공항 도보 1분, 한시장 도보 1분' },
-  { id: 'vietin',  name: 'VIETIN BANK',  network: 'unionpay', withdrawInfo: '1회 3백만동 연속 출금 가능',             atmLocation: '다낭 공항 청사 3층, 핑크 성당 도보 3분' },
+  { id: 'bidv',    name: 'BIDV BANK',    network: 'unionpay', withdrawInfo: '터치식 ATM기 500만동 가능',              atmLocation: '달랏 공항 도보 1분, 한시장 도보 1분' },
+  { id: 'vietin',  name: 'VIETIN BANK',  network: 'unionpay', withdrawInfo: '1회 3백만동 연속 출금 가능',             atmLocation: '달랏 공항 청사 3층, 핑크 성당 도보 3분' },
   { id: 'agri',    name: 'AGRI BANK',    network: 'unionpay', withdrawInfo: '1회 3백만동 연속 출금 가능',             atmLocation: '한시장, 호이안, 바나나 힐 인근' },
 ];
 

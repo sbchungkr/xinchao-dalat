@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 업소 상세 페이지 컴포넌트
+// SmartGuide Dalat v2.0 - 업소 상세 페이지 컴포넌트
 // React + Vite 웹앱용
 
 import React from 'react';
@@ -76,7 +76,7 @@ const PlaceDetailPage: React.FC<PlaceDetailPageProps> = ({
     if (place.mapUrl) {
       window.open(place.mapUrl, '_blank', 'noopener,noreferrer');
     } else {
-      const query = encodeURIComponent(place.name + " Da Nang Vietnam");
+      const query = encodeURIComponent(place.name + " Dalat Vietnam");
       window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank', 'noopener,noreferrer');
     }
   };
@@ -86,7 +86,7 @@ const PlaceDetailPage: React.FC<PlaceDetailPageProps> = ({
   };
 
   const openGrab = () => {
-    const query = encodeURIComponent(place.name + " Da Nang Vietnam");
+    const query = encodeURIComponent(place.name + " Dalat Vietnam");
     window.open(`https://grab.onelink.me/2695613898?af_dp=grab://open?screenType=BOOKING&dropOffAddress=${query}`, '_blank', 'noopener,noreferrer');
   };
 

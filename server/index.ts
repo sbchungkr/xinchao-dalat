@@ -1,3 +1,4 @@
+import "./env";
 import express, { type Request, Response, NextFunction } from "express";
 import compression from "compression";
 import { registerRoutes } from "./routes";
@@ -61,8 +62,8 @@ app.get("/sitemap.xml", async (_req: Request, res: Response) => {
 app.get("/rss.xml", async (_req: Request, res: Response) => {
   try {
     const BASE = "https://xinchao.co.kr";
-    const TITLE = "씬짜오 다낭 | 다낭 여행 커뮤니티";
-    const DESC  = "다낭 한인 커뮤니티 최신 게시글 - 여행팁, 정보공유, 장터, 동행 모집";
+    const TITLE = "씬짜오 달랏 | 달랏 여행 커뮤니티";
+    const DESC  = "달랏 한인 커뮤니티 최신 게시글 - 여행팁, 정보공유, 장터, 동행 모집";
     const now   = new Date().toUTCString();
 
     // 최근 활성 커뮤니티 게시글 30개
@@ -226,14 +227,15 @@ app.use((req, res, next) => {
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
   const port = parseInt(process.env.PORT || "5000", 10);
+  const host = process.env.HOST || (process.env.REPLIT_DEV_DOMAIN ? "0.0.0.0" : "127.0.0.1");
   httpServer.listen(
     {
       port,
-      host: "0.0.0.0",
-      reusePort: true,
+      host,
+      ...(host === "0.0.0.0" ? { reusePort: true } : {}),
     },
     () => {
-      log(`serving on port ${port}`);
+      log(`serving on ${host}:${port}`);
       startReservationScheduler();
       startScheduler();
     },

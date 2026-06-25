@@ -13,10 +13,10 @@ const SEED_POSTS: SeedPost[] = [
   // ── 공항입국 가이드 (5개) ──
   {
     category: "travel",
-    title: "다낭 공항 입국수속 완벽 가이드",
+    title: "달랏 공항 입국수속 완벽 가이드",
     isPinned: false,
-    content: `<h2>다낭 공항 입국수속 순서</h2>
-<p>다낭 국제공항 도착 후 입국 절차를 단계별로 안내합니다.</p>
+    content: `<h2>달랏 공항 입국수속 순서</h2>
+<p>달랏 국제공항 도착 후 입국 절차를 단계별로 안내합니다.</p>
 
 <h3>1단계 — 입국심사 (Immigration)</h3>
 <ul>
@@ -55,9 +55,9 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "travel",
-    title: "다낭공항 그랩(Grab) 완벽 이용 가이드",
+    title: "달랏공항 그랩(Grab) 완벽 이용 가이드",
     isPinned: false,
-    content: `<h2>다낭공항 그랩(Grab) 이용 방법</h2>
+    content: `<h2>달랏공항 그랩(Grab) 이용 방법</h2>
 <p>공항 도착 후 시내까지 가장 안전하고 저렴하게 이동하는 방법입니다.</p>
 
 <h3>그랩 픽업존 위치</h3>
@@ -92,10 +92,10 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "travel",
-    title: "다낭공항 시내 이동방법 총정리",
+    title: "달랏공항 시내 이동방법 총정리",
     isPinned: false,
-    content: `<h2>다낭공항 → 시내 이동 수단 비교</h2>
-<p>다낭 국제공항에서 시내·호텔까지 이동하는 모든 방법을 정리했습니다.</p>
+    content: `<h2>달랏공항 → 시내 이동 수단 비교</h2>
+<p>달랏 국제공항에서 시내·호텔까지 이동하는 모든 방법을 정리했습니다.</p>
 
 <h3>🥇 그랩(Grab) — 가장 추천</h3>
 <ul>
@@ -137,16 +137,16 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "living",
-    title: "다낭 유심(USIM) 완벽 가이드",
+    title: "달랏 유심(USIM) 완벽 가이드",
     isPinned: false,
-    content: `<h2>다낭 유심 구입·교체 완벽 가이드</h2>
+    content: `<h2>달랏 유심 구입·교체 완벽 가이드</h2>
 <p>베트남 도착 직후 데이터를 바로 사용할 수 있도록 유심 준비 방법을 안내합니다.</p>
 
 <h3>유심 구입 방법 4가지</h3>
 <ul>
-  <li><strong>사전 준비 (추천):</strong> 한국에서 클룩·KKday·트립닷컴 등으로 구매 후 인천공항 수령 → 다낭 도착 후 자가 교체</li>
-  <li><strong>공항 수령:</strong> 한국에서 인터넷 구매 → 다낭공항 그랩존 근처 사무실에서 수령 (직원이 교체해 줌)</li>
-  <li><strong>공항 구매:</strong> 다낭공항 로비에서 직접 구매 (약간 비쌈, 직원이 교체해 줌)</li>
+  <li><strong>사전 준비 (추천):</strong> 한국에서 클룩·KKday·트립닷컴 등으로 구매 후 인천공항 수령 → 달랏 도착 후 자가 교체</li>
+  <li><strong>공항 수령:</strong> 한국에서 인터넷 구매 → 달랏공항 그랩존 근처 사무실에서 수령 (직원이 교체해 줌)</li>
+  <li><strong>공항 구매:</strong> 달랏공항 로비에서 직접 구매 (약간 비쌈, 직원이 교체해 줌)</li>
   <li><strong>시내 구매:</strong> 시내 통신사 대리점에서 구매 (가장 저렴, 여권 필요)</li>
 </ul>
 
@@ -183,10 +183,10 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "finance",
-    title: "다낭 공항 환전소·ATM 이용 가이드",
+    title: "달랏 공항 환전소·ATM 이용 가이드",
     isPinned: false,
-    content: `<h2>다낭 공항 환전소 & ATM 위치</h2>
-<p>다낭 공항 도착 직후 현금을 어디서, 어떻게 준비할지 안내합니다.</p>
+    content: `<h2>달랏 공항 환전소 & ATM 위치</h2>
+<p>달랏 공항 도착 직후 현금을 어디서, 어떻게 준비할지 안내합니다.</p>
 
 <h3>환전소 위치 & 운영 시간</h3>
 <ul>
@@ -223,10 +223,10 @@ const SEED_POSTS: SeedPost[] = [
   // ── travel-tips.json 섹션별 (15개) ──
   {
     category: "travel",
-    title: "다낭 교통 완벽 가이드 (Grab·inDrive·XanhSM·오토바이)",
+    title: "달랏 교통 완벽 가이드 (Grab·inDrive·XanhSM·오토바이)",
     isPinned: false,
-    content: `<h2>다낭 교통 수단 총정리</h2>
-<p>다낭에서 이동할 때 가장 많이 사용하는 교통 수단을 비교합니다.</p>
+    content: `<h2>달랏 교통 수단 총정리</h2>
+<p>달랏에서 이동할 때 가장 많이 사용하는 교통 수단을 비교합니다.</p>
 
 <h3>그랩(Grab) — 가장 대중적</h3>
 <ul>
@@ -275,10 +275,10 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "travel",
-    title: "다낭 필수 음식 완전정복 (퍼·반미·반쎄오·해산물)",
+    title: "달랏 필수 음식 완전정복 (퍼·반미·반쎄오·해산물)",
     isPinned: false,
-    content: `<h2>다낭에서 꼭 먹어야 할 음식</h2>
-<p>다낭 여행에서 절대 놓치면 안 되는 현지 음식을 소개합니다.</p>
+    content: `<h2>달랏에서 꼭 먹어야 할 음식</h2>
+<p>달랏 여행에서 절대 놓치면 안 되는 현지 음식을 소개합니다.</p>
 
 <h3>퍼(Pho) — 쌀국수</h3>
 <ul>
@@ -297,7 +297,7 @@ const SEED_POSTS: SeedPost[] = [
 <h3>분짜(Bun Cha)</h3>
 <ul>
   <li>숯불에 구운 돼지고기와 쌀국수, 느억맘 소스에 찍어 먹음</li>
-  <li>하노이 스타일이지만 다낭에서도 인기</li>
+  <li>하노이 스타일이지만 달랏에서도 인기</li>
 </ul>
 
 <h3>반쎄오(Banh Xeo) — 베트남 부침개</h3>
@@ -309,13 +309,13 @@ const SEED_POSTS: SeedPost[] = [
 <h3>까오러우(Cao Lau) — 호이안 전통 국수</h3>
 <ul>
   <li>두꺼운 면에 돼지고기·채소 토핑</li>
-  <li>다낭 근처 호이안에서 꼭 먹어볼 것!</li>
+  <li>달랏 근처 호이안에서 꼭 먹어볼 것!</li>
 </ul>
 
-<h3>미꽝(Mi Quang) — 다낭 대표 국수</h3>
+<h3>미꽝(Mi Quang) — 달랏 대표 국수</h3>
 <ul>
   <li>얇고 넓은 쌀국수 면에 새우·돼지고기·땅콩 토핑</li>
-  <li>다낭 로컬 맛집에서 약 3~5만동</li>
+  <li>달랏 로컬 맛집에서 약 3~5만동</li>
 </ul>
 
 <h3>해산물</h3>
@@ -334,14 +334,14 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "travel",
-    title: "다낭 미슐랭 가이드 맛집 총정리 (2025-2026)",
+    title: "달랏 미슐랭 가이드 맛집 총정리 (2025-2026)",
     isPinned: false,
-    content: `<h2>다낭 미슐랭 가이드 선정 맛집</h2>
-<p>미슐랭 가이드에 선정된 다낭·호이안 지역 레스토랑을 정리했습니다.</p>
+    content: `<h2>달랏 미슐랭 가이드 선정 맛집</h2>
+<p>미슐랭 가이드에 선정된 달랏·호이안 지역 레스토랑을 정리했습니다.</p>
 
 <h3>⭐ 미슐랭 원스타</h3>
 <ul>
-  <li><strong>La Maison 1888:</strong> 인터콘티넨탈 다낭 선반도 리조트 내</li>
+  <li><strong>La Maison 1888:</strong> 인터콘티넨탈 달랏 선반도 리조트 내</li>
   <li>프렌치 파인다이닝, 셰프 Pierre Gagnaire 운영</li>
   <li>베트남 현지 식재료로 만든 프랑스 정통 요리</li>
   <li>5~7코스 세트 메뉴, 사전 예약 필수!</li>
@@ -357,7 +357,7 @@ const SEED_POSTS: SeedPost[] = [
 <h3>🍜 빕구르망 (가성비 맛집)</h3>
 <p><strong>[국수/면요리]</strong></p>
 <ul>
-  <li>Mi Quang 1A — 다낭 대표 미꽝, 약 45,000동</li>
+  <li>Mi Quang 1A — 달랏 대표 미꽝, 약 45,000동</li>
   <li>Bun Thit Nuong Dang Van Bi — 35년 전통 분짓느엉</li>
   <li>Bun Bo Hue Ba Thuong — 후에식 매콤한 쌀국수</li>
 </ul>
@@ -389,10 +389,10 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "travel",
-    title: "다낭 추천 여행 일정 (2박3일·3박4일·4박5일)",
+    title: "달랏 추천 여행 일정 (2박3일·3박4일·4박5일)",
     isPinned: false,
-    content: `<h2>다낭 추천 여행 코스</h2>
-<p>여행 기간별로 최적화된 다낭 일정을 소개합니다.</p>
+    content: `<h2>달랏 추천 여행 코스</h2>
+<p>여행 기간별로 최적화된 달랏 일정을 소개합니다.</p>
 
 <h3>⏱ 2박 3일 — 알짜 코스</h3>
 <ul>
@@ -496,10 +496,10 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "shopping",
-    title: "다낭 쇼핑 & 기념품 완벽 가이드",
+    title: "달랏 쇼핑 & 기념품 완벽 가이드",
     isPinned: false,
-    content: `<h2>다낭 쇼핑 & 기념품 가이드</h2>
-<p>다낭에서 쇼핑할 때 알아두면 유용한 정보를 정리했습니다.</p>
+    content: `<h2>달랏 쇼핑 & 기념품 가이드</h2>
+<p>달랏에서 쇼핑할 때 알아두면 유용한 정보를 정리했습니다.</p>
 
 <h3>🏆 인기 기념품 TOP 5</h3>
 <ul>
@@ -544,10 +544,10 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "travel",
-    title: "다낭 마사지·스파 이용 완벽 가이드",
+    title: "달랏 마사지·스파 이용 완벽 가이드",
     isPinned: false,
-    content: `<h2>다낭 마사지 & 스파 이용 가이드</h2>
-<p>다낭 여행의 백미, 가성비 좋은 마사지를 제대로 즐기는 방법입니다.</p>
+    content: `<h2>달랏 마사지 & 스파 이용 가이드</h2>
+<p>달랏 여행의 백미, 가성비 좋은 마사지를 제대로 즐기는 방법입니다.</p>
 
 <h3>💆 마사지 종류</h3>
 <ul>
@@ -590,17 +590,17 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "travel",
-    title: "다낭 골프 여행 완벽 가이드",
+    title: "달랏 골프 여행 완벽 가이드",
     isPinned: false,
-    content: `<h2>다낭 골프 여행 가이드</h2>
-<p>동남아 골프 성지 다낭에서 즐기는 골프 여행 정보를 정리했습니다.</p>
+    content: `<h2>달랏 골프 여행 가이드</h2>
+<p>동남아 골프 성지 달랏에서 즐기는 골프 여행 정보를 정리했습니다.</p>
 
 <h3>⛳ 주요 골프장</h3>
 <ul>
   <li><strong>바나힐스 골프클럽:</strong> 산악 코스, 멋진 경치, 쾌적한 기온</li>
   <li><strong>몽고메리 링크스:</strong> 해안가 위치, 링크스 스타일, 바다 뷰</li>
-  <li><strong>다낭 골프클럽:</strong> 시내 접근성 좋음, 플랫 코스</li>
-  <li><strong>BRG 다낭:</strong> 니클라우스 설계, 난이도 높음</li>
+  <li><strong>달랏 골프클럽:</strong> 시내 접근성 좋음, 플랫 코스</li>
+  <li><strong>BRG 달랏:</strong> 니클라우스 설계, 난이도 높음</li>
   <li><strong>호이안 하이랜즈:</strong> 호이안 근처, 18홀 챔피언십 코스</li>
 </ul>
 
@@ -622,7 +622,7 @@ const SEED_POSTS: SeedPost[] = [
 <h3>🎒 준비물</h3>
 <ul>
   <li>골프화·장갑은 개인 지참 추천 (렌탈 가능하지만 $30~50 추가)</li>
-  <li>자외선 차단제 필수 (다낭 자외선 강함)</li>
+  <li>자외선 차단제 필수 (달랏 자외선 강함)</li>
   <li>우기철(9~11월)은 우산·우비 반드시 준비</li>
   <li>경기 시작 전 물·음료 충분히 준비</li>
 </ul>
@@ -636,10 +636,10 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "travel",
-    title: "다낭 날씨별 여행 팁 (건기·우기·태풍)",
+    title: "달랏 날씨별 여행 팁 (건기·우기·태풍)",
     isPinned: false,
-    content: `<h2>다낭 날씨 & 계절별 여행 팁</h2>
-<p>다낭은 크게 건기와 우기로 나뉩니다. 시기에 맞는 여행 준비를 안내합니다.</p>
+    content: `<h2>달랏 날씨 & 계절별 여행 팁</h2>
+<p>달랏은 크게 건기와 우기로 나뉩니다. 시기에 맞는 여행 준비를 안내합니다.</p>
 
 <h3>☀️ 건기 (2월~8월)</h3>
 <ul>
@@ -676,14 +676,14 @@ const SEED_POSTS: SeedPost[] = [
 <ul>
   <li>AccuWeather (시간별 예보 정확)</li>
   <li>Windy (태풍·기상 상황 모니터링)</li>
-  <li>다낭 날씨 기상청: <strong>nchmf.gov.vn</strong></li>
+  <li>달랏 날씨 기상청: <strong>nchmf.gov.vn</strong></li>
 </ul>`,
   },
   {
     category: "travel",
-    title: "다낭 여행 복장 가이드 (월별 기온)",
+    title: "달랏 여행 복장 가이드 (월별 기온)",
     isPinned: false,
-    content: `<h2>다낭 월별 기온 & 추천 복장</h2>
+    content: `<h2>달랏 월별 기온 & 추천 복장</h2>
 <p>월별 기온과 날씨에 맞는 옷차림을 안내합니다.</p>
 
 <h3>1~2월 (건기 초반) — 평균 20~25도</h3>
@@ -734,9 +734,9 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "travel",
-    title: "다낭 성수기 & 비수기 완벽 정리",
+    title: "달랏 성수기 & 비수기 완벽 정리",
     isPinned: false,
-    content: `<h2>다낭 성수기 & 비수기 정보</h2>
+    content: `<h2>달랏 성수기 & 비수기 정보</h2>
 <p>여행 시기에 따른 가격 차이와 특징을 정리했습니다.</p>
 
 <h3>🔴 성수기 (Peak Season)</h3>
@@ -780,10 +780,10 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "travel",
-    title: "다낭 인생샷 & 사진 명소 가이드 (TOP 5)",
+    title: "달랏 인생샷 & 사진 명소 가이드 (TOP 5)",
     isPinned: false,
-    content: `<h2>다낭 인생샷 명소 가이드</h2>
-<p>다낭에서 꼭 남겨야 할 인생샷 포인트를 소개합니다.</p>
+    content: `<h2>달랏 인생샷 명소 가이드</h2>
+<p>달랏에서 꼭 남겨야 할 인생샷 포인트를 소개합니다.</p>
 
 <h3>📸 인스타 핫플 TOP 5</h3>
 <ul>
@@ -819,10 +819,10 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "living",
-    title: "다낭 통신·인터넷 완벽 가이드 (유심·eSIM·와이파이)",
+    title: "달랏 통신·인터넷 완벽 가이드 (유심·eSIM·와이파이)",
     isPinned: false,
-    content: `<h2>다낭 통신 & 인터넷 가이드</h2>
-<p>다낭 여행 중 인터넷을 끊김 없이 사용하기 위한 방법을 안내합니다.</p>
+    content: `<h2>달랏 통신 & 인터넷 가이드</h2>
+<p>달랏 여행 중 인터넷을 끊김 없이 사용하기 위한 방법을 안내합니다.</p>
 
 <h3>📍 유심 구매 장소</h3>
 <ul>
@@ -917,9 +917,9 @@ const SEED_POSTS: SeedPost[] = [
   },
   {
     category: "living",
-    title: "다낭 식당·카페 이용 팁 (물수건·계산·베트남어)",
+    title: "달랏 식당·카페 이용 팁 (물수건·계산·베트남어)",
     isPinned: false,
-    content: `<h2>다낭 식당 & 카페 이용 팁</h2>
+    content: `<h2>달랏 식당 & 카페 이용 팁</h2>
 <p>현지 식당과 카페를 더 편리하게 이용하는 팁을 모았습니다.</p>
 
 <h3>🧻 물수건 (Khăn lạnh) 안내</h3>

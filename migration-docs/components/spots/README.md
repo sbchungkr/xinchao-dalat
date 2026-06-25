@@ -1,6 +1,6 @@
 # 추천관광지 페이지 컴포넌트 이관 가이드
 
-SmartGuide DaNang v1 → v2.0 (React + Vite 웹앱) 이관용 파일입니다.
+SmartGuide Dalat v1 → v2.0 (React + Vite 웹앱) 이관용 파일입니다.
 
 ## 파일 구조
 

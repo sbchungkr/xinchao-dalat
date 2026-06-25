@@ -1,4 +1,4 @@
-/* SmartGuide DaNang v2.0 - 날씨 페이지 스타일 */
+/* SmartGuide Dalat v2.0 - 날씨 페이지 스타일 */
 /* React + Vite 웹앱용 */
 
 .weather-page {
@@ -187,8 +187,8 @@
   color: var(--color-text-secondary, #666666);
 }
 
-/* 다낭 카드 (메인) */
-.danang-card {
+/* 달랏 카드 (메인) */
+.dalat-card {
   border-radius: var(--radius-lg, 20px);
   padding: var(--spacing-lg, 16px);
   margin-bottom: var(--spacing-md, 12px);
@@ -196,38 +196,38 @@
   color: #FFFFFF;
 }
 
-.danang-card-header {
+.dalat-card-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: var(--spacing-sm, 8px);
 }
 
-.danang-header-top {
+.dalat-header-top {
   display: flex;
   align-items: center;
   gap: var(--spacing-sm, 8px);
 }
 
-.danang-time-container {
+.dalat-time-container {
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
-.danang-time {
+.dalat-time {
   font-size: 14px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.9);
 }
 
-.danang-text {
+.dalat-text {
   font-size: 20px;
   font-weight: 700;
   color: #FFFFFF;
 }
 
-.danang-subtext {
+.dalat-subtext {
   font-size: 14px;
   color: rgba(255, 255, 255, 0.8);
   margin-top: 2px;
@@ -237,7 +237,7 @@
   text-align: right;
 }
 
-.danang-card-body {
+.dalat-card-body {
   margin-bottom: var(--spacing-xs, 4px);
 }
 
@@ -247,7 +247,7 @@
   margin-bottom: var(--spacing-xs, 4px);
 }
 
-.danang-temp {
+.dalat-temp {
   font-size: 36px;
   font-weight: 700;
   color: #FFFFFF;

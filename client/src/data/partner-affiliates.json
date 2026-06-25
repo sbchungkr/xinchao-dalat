@@ -1,9 +1,9 @@
 {
   "partners": [
     {
-      "id": "navercafe-danangdokkaebi",
+      "id": "navercafe-dalatdokkaebi",
       "type": "navercafe",
-      "name": "다낭도깨비",
+      "name": "달랏도깨비",
       "image": "/category-images/navercafe.svg",
       "color": "#03C75A",
       "discountRate": "5~10%",
@@ -11,10 +11,10 @@
       "affiliateBusinessIds": []
     },
     {
-      "id": "youtuber-danangcutie",
+      "id": "youtuber-dalatcutie",
       "type": "youtuber",
-      "name": "다낭이쁜이",
-      "image": "/youtuber-images/danang-ippeuni.jpg",
+      "name": "달랏이쁜이",
+      "image": "/youtuber-images/dalat-ippeuni.jpg",
       "color": "#FF6B6B",
       "discountRate": "5~10%",
       "discountNote": "채널 구독자 방문할인",
@@ -25,7 +25,7 @@
         { "id": "kr-blackpearl", "discountRate": "10%", "note": "식당 10%할인" },
         { "id": "82cd8da3-419a-41f1-97d4-9b73c066482f", "discountRate": "생수증정", "note": "1인1병 생수증정", "raw": true },
         { "id": "kr-thit-tot", "discountRate": "5%", "note": "식당 5%할인" },
-        { "id": "kr-danang-tower", "discountRate": "음료 1잔 증정", "note": "식사메뉴 주문시 생맥주·하우스와인·망고스무디 1인1잔 증정", "raw": true },
+        { "id": "kr-dalat-tower", "discountRate": "음료 1잔 증정", "note": "식사메뉴 주문시 생맥주·하우스와인·망고스무디 1인1잔 증정", "raw": true },
         { "id": "1f3a8584-1c1d-46f8-8401-20f26b45146e", "discountRate": "10%", "note": "식당 10%할인" },
         { "id": "vn-restaurant-phothin", "discountRate": "10%", "note": "식당 10%할인" },
         { "id": "kr-canadian-lobster", "discountRate": "13%", "note": "13%할인" },

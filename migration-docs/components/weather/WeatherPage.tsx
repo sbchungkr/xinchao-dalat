@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 날씨 페이지 컴포넌트
+// SmartGuide Dalat v2.0 - 날씨 페이지 컴포넌트
 // React + Vite 웹앱용
 
 import React from 'react';
@@ -99,7 +99,7 @@ interface WeatherPageProps {
 }
 
 const WeatherPage: React.FC<WeatherPageProps> = ({ primaryColor = '#5DBDBD' }) => {
-  const { weather, danangForecast, loading, error, currentTime, refetch } = useWeather();
+  const { weather, dalatForecast, loading, error, currentTime, refetch } = useWeather();
 
   // 컴팩트 카드 (서울, 부산)
   const renderCompactCard = (data: WeatherData, index: number) => (
@@ -134,38 +134,38 @@ const WeatherPage: React.FC<WeatherPageProps> = ({ primaryColor = '#5DBDBD' }) =
     </div>
   );
 
-  // 다낭 카드 (메인)
-  const renderDanangCard = (data: WeatherData) => (
-    <div className="danang-card" style={{ backgroundColor: primaryColor }}>
-      <div className="danang-card-header">
+  // 달랏 카드 (메인)
+  const renderDalatCard = (data: WeatherData) => (
+    <div className="dalat-card" style={{ backgroundColor: primaryColor }}>
+      <div className="dalat-card-header">
         <div>
-          <div className="danang-header-top">
-            <span className="danang-text">{data.location}</span>
-            <div className="danang-time-container">
+          <div className="dalat-header-top">
+            <span className="dalat-text">{data.location}</span>
+            <div className="dalat-time-container">
               <span style={{ color: 'rgba(255,255,255,0.9)' }}><Icons.Clock size={12} /></span>
-              <span className="danang-time">{getLocalTime(data.timezone, currentTime)}</span>
+              <span className="dalat-time">{getLocalTime(data.timezone, currentTime)}</span>
             </div>
           </div>
-          <span className="danang-subtext">{data.country}</span>
+          <span className="dalat-subtext">{data.country}</span>
         </div>
         <div className="humidity-container">
-          <span className="danang-subtext">습도</span>
-          <span className="danang-text">{data.humidity}%</span>
+          <span className="dalat-subtext">습도</span>
+          <span className="dalat-text">{data.humidity}%</span>
         </div>
       </div>
-      <div className="danang-card-body">
+      <div className="dalat-card-body">
         <div className="temp-container">
           <WeatherIcon icon={data.icon} size={40} color={WEATHER_ICON_COLORS[data.icon]} />
-          <span className="danang-temp">{data.temp}°C</span>
+          <span className="dalat-temp">{data.temp}°C</span>
         </div>
-        <span className="danang-subtext">{data.condition}</span>
+        <span className="dalat-subtext">{data.condition}</span>
       </div>
       <div className="wind-update-row">
         <div className="wind-container">
           <span style={{ color: 'rgba(255,255,255,0.7)' }}><Icons.Wind size={12} /></span>
-          <span className="danang-subtext">바람: {data.windSpeed} km/h</span>
+          <span className="dalat-subtext">바람: {data.windSpeed} km/h</span>
         </div>
-        <span className="danang-subtext">업데이트: {data.lastUpdated}</span>
+        <span className="dalat-subtext">업데이트: {data.lastUpdated}</span>
       </div>
     </div>
   );
@@ -173,12 +173,12 @@ const WeatherPage: React.FC<WeatherPageProps> = ({ primaryColor = '#5DBDBD' }) =
   // 7일 예보
   const renderForecastSection = () => (
     <div className="forecast-section">
-      <span className="forecast-title">다낭 7일 예보</span>
+      <span className="forecast-title">달랏 7일 예보</span>
       <div className="forecast-list">
-        {danangForecast.map((day, index) => (
+        {dalatForecast.map((day, index) => (
           <div
             key={day.date}
-            className={`forecast-item ${index < danangForecast.length - 1 ? 'forecast-item-border' : ''}`}
+            className={`forecast-item ${index < dalatForecast.length - 1 ? 'forecast-item-border' : ''}`}
           >
             <span className={`forecast-day ${index === 0 ? 'today' : ''}`}>
               {day.dayName}
@@ -230,8 +230,8 @@ const WeatherPage: React.FC<WeatherPageProps> = ({ primaryColor = '#5DBDBD' }) =
           <div className="compact-cards-row">
             {weather.slice(0, 2).map((data, index) => renderCompactCard(data, index))}
           </div>
-          {weather[2] && renderDanangCard(weather[2])}
-          {danangForecast.length > 0 && renderForecastSection()}
+          {weather[2] && renderDalatCard(weather[2])}
+          {dalatForecast.length > 0 && renderForecastSection()}
         </>
       )}
     </div>

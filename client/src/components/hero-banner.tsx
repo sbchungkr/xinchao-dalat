@@ -1,17 +1,17 @@
-import { useState, useEffect, useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 
-import heroImage1 from "@assets/Banahills_1766758965097.jpg";
-import heroImage2 from "@assets/2_142084_02_1766758965096.jpg";
-import heroImage3 from "@assets/2_24360_1766758965095_optimized.jpg";
-import heroImage4 from "@assets/2_142798_02_1766758965097_optimized.jpg";
-import heroImage5 from "@assets/Sealion_1766758965098_optimized.jpg";
+import heroImage1 from "@/assets/images/dalat-hero.png";
+import heroImage2 from "@/assets/images/dalat-hotplace.png";
+import heroImage3 from "@/assets/images/dalat-lake-morning.png";
+import heroImage4 from "@/assets/images/dalat-flower-farm.png";
+import heroImage5 from "@/assets/images/dalat-hillside-cafe.png";
 
 const bannerImages = [
-  { src: heroImage1, alt: "바나힐 골든 브릿지" },
-  { src: heroImage2, alt: "용다리 야경" },
-  { src: heroImage3, alt: "한강 다리 야경" },
-  { src: heroImage4, alt: "미케 해변 일출" },
-  { src: heroImage5, alt: "다낭 잉어상" },
+  { src: heroImage1, alt: "달랏 쑤언흐엉 호수와 고원 풍경" },
+  { src: heroImage2, alt: "달랏 꽃정원과 고원 카페" },
+  { src: heroImage3, alt: "아침 안개가 내려앉은 달랏 쑤언흐엉 호수" },
+  { src: heroImage4, alt: "달랏 고원의 수국 정원과 화훼 농장" },
+  { src: heroImage5, alt: "달랏 언덕 위 카페와 소나무 숲 전망" },
 ];
 
 export function HeroBanner() {
@@ -28,15 +28,15 @@ export function HeroBanner() {
 
   return (
     <div className="relative w-full h-40 sm:h-44 md:h-52 lg:h-60 overflow-hidden -mt-[5px]">
-      <div 
+      <div
         className="flex transition-transform duration-500 ease-in-out h-full"
         style={{ transform: `translateX(-${currentIndex * 100}%)` }}
       >
-        {bannerImages.map((image, index) => (
-          <div key={index} className="w-full h-full flex-shrink-0">
-            <img 
-              src={image.src} 
-              alt={image.alt} 
+        {bannerImages.map((image) => (
+          <div key={image.alt} className="w-full h-full flex-shrink-0">
+            <img
+              src={image.src}
+              alt={image.alt}
               className="w-full h-full object-cover"
             />
           </div>

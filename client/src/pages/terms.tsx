@@ -25,14 +25,14 @@ export default function Terms() {
       <main className="px-4 py-6 max-w-lg mx-auto">
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-lg p-6">
           <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-4">
-            XinChao DaNang 서비스 이용약관
+            XinChao Dalat 서비스 이용약관
           </h2>
           
           <div className="space-y-6 text-sm text-[#666666] dark:text-[#BBBBBB]">
             <section>
               <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">제1조 (목적)</h3>
               <p>
-                이 약관은 XinChao DaNang(이하 "회사")이 제공하는 다낭 여행 정보 서비스(이하 "서비스")의 
+                이 약관은 XinChao Dalat(이하 "회사")이 제공하는 달랏 여행 정보 서비스(이하 "서비스")의 
                 이용과 관련하여 회사와 이용자 간의 권리, 의무 및 책임사항을 규정함을 목적으로 합니다.
               </p>
             </section>
@@ -40,7 +40,7 @@ export default function Terms() {
             <section>
               <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">제2조 (정의)</h3>
               <ul className="list-disc pl-5 space-y-1">
-                <li>"서비스"란 회사가 제공하는 다낭 여행 정보, 업소 정보, 쿠폰, 커뮤니티 등 관련 서비스를 의미합니다.</li>
+                <li>"서비스"란 회사가 제공하는 달랏 여행 정보, 업소 정보, 쿠폰, 커뮤니티 등 관련 서비스를 의미합니다.</li>
                 <li>"이용자"란 이 약관에 따라 회사가 제공하는 서비스를 이용하는 회원 및 비회원을 말합니다.</li>
                 <li>"회원"이란 회사에 개인정보를 제공하여 회원등록을 한 자로서 서비스를 이용하는 자를 말합니다.</li>
               </ul>

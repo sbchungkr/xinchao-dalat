@@ -83,6 +83,17 @@ function PageLoader() {
   );
 }
 
+function Logout() {
+  useEffect(() => {
+    queryClient.clear();
+    queryClient.setQueryData(["/api/auth/me"], null);
+    queryClient.setQueryData(["/api/auth/user"], { user: null, isAuthenticated: false });
+    window.location.replace(`/api/auth/logout?redirect=/login&t=${Date.now()}`);
+  }, []);
+
+  return <PageLoader />;
+}
+
 const Home = lazy(() => import("@/pages/home"));
 const MyList = lazy(() => import("@/pages/my-list"));
 const Search = lazy(() => import("@/pages/search"));
@@ -185,6 +196,7 @@ function Routes() {
         <Route path="/business-inquiry" component={BusinessInquiry} />
         <Route path="/itinerary">{() => <PremiumMemberGate><Itinerary /></PremiumMemberGate>}</Route>
         <Route path="/communication-cards" component={CommunicationCards} />
+        <Route path="/logout" component={Logout} />
         <Route path="/login" component={Login} />
         <Route path="/reset-password" component={ResetPassword} />
         <Route path="/terms" component={Terms} />

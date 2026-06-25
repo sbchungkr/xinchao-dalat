@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 체크리스트 상태 관리 훅
+// SmartGuide Dalat v2.0 - 체크리스트 상태 관리 훅
 // React + Vite 웹앱용 (localStorage 기반)
 
 import { useState, useEffect, useCallback } from 'react';

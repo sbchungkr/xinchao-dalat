@@ -147,7 +147,7 @@ export function ReservationModal({
             </div>
             <div>
               <p className="text-white font-bold text-lg leading-tight">예약문의</p>
-              <p className="text-white/60 text-[11px]">{subtitle ?? "다낭이쁜이 운영업소"}</p>
+              <p className="text-white/60 text-[11px]">{subtitle ?? "달랏이쁜이 운영업소"}</p>
             </div>
           </div>
           <button onClick={onClose} className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center hover:bg-white/25 transition-colors" data-testid="button-close-reservation">

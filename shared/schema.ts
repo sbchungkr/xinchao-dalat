@@ -667,7 +667,7 @@ export const insertCommunicationCardSchema = createInsertSchema(communicationCar
 export type InsertCommunicationCard = z.infer<typeof insertCommunicationCardSchema>;
 export type CommunicationCard = typeof communicationCards.$inferSelect;
 
-// Premium Guides - Text-based content with media (월간 다낭 생활, 여행 코스, 드라이브 루트 등)
+// Premium Guides - Text-based content with media (월간 달랏 생활, 여행 코스, 드라이브 루트 등)
 export const premiumGuides = pgTable("premium_guides", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   authorId: varchar("author_id").references(() => users.id), // Author of the guide
@@ -1020,7 +1020,7 @@ export type EmbassyNoticeSource = typeof embassyNoticeSources[number];
 export const embassyNotices = pgTable("embassy_notices", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   title: text("title").notNull(),
-  source: text("source").notNull(), // embassy (주 베트남 대사관), consulate (주다낭총영사관)
+  source: text("source").notNull(), // embassy (주 베트남 대사관), consulate (주달랏총영사관)
   originalUrl: text("original_url").notNull(), // 외교부 원본 링크
   publishedAt: timestamp("published_at").notNull(), // 원본 공지 게시일
   isPinned: boolean("is_pinned").notNull().default(false), // 상단 고정 여부

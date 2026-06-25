@@ -82,7 +82,7 @@ export async function exportToImage(
   
   ctx.fillStyle = "#666666";
   ctx.font = "14px 'Noto Sans KR', Arial, sans-serif";
-  const tripDurationText = `${itinerary.nights}박 ${itinerary.days}일 다낭 여행`;
+  const tripDurationText = `${itinerary.nights}박 ${itinerary.days}일 달랏 여행`;
   ctx.fillText(tripDurationText, padding, padding + 55);
   
   if (itinerary.startDate && itinerary.endDate) {
@@ -106,7 +106,7 @@ export async function exportToImage(
   ctx.fillStyle = "#1E3A5F";
   ctx.font = "12px 'Noto Sans KR', Arial, sans-serif";
   ctx.textAlign = "right";
-  ctx.fillText("다낭여행의 모든것 씬짜오 다낭(xinchao.co.kr)", totalWidth - padding, headerHeight - 5);
+  ctx.fillText("달랏여행의 모든것 씬짜오 달랏(xinchao.co.kr)", totalWidth - padding, headerHeight - 5);
   ctx.textAlign = "left";
   
   try {
@@ -142,7 +142,7 @@ export async function exportToImage(
   ctx.fillStyle = "#1E3A5F";
   ctx.font = "12px 'Noto Sans KR', Arial, sans-serif";
   ctx.textAlign = "right";
-  ctx.fillText("다낭여행의 시작 신짜오 다낭 (xinchao.co.kr)", totalWidth - padding, footerY);
+  ctx.fillText("달랏여행의 시작 신짜오 달랏 (xinchao.co.kr)", totalWidth - padding, footerY);
   
   canvas.toBlob((blob) => {
     if (blob) {

@@ -33,21 +33,21 @@ import { SlideMenu } from "@/components/slide-menu";
 import { useAuth } from "@/hooks/use-auth";
 
 import { AnnouncementPopup } from "@/components/announcement-popup";
-import mangoLogo from "@/assets/mango-logo.png";
-import checklistImage from "@assets/thumbnails/thumb_01_1768683552434_thumb.webp";
-import weatherImage from "@assets/thumbnails/다운로드_1768686176845_thumb.webp";
-import currencyImage from "@assets/thumbnails/Vietnamese-Currency-1_1768687843245_thumb.webp";
-import landmarksImage from "@assets/thumbnails/b4a12d1d608341cf8f3cfca61fd751a4_1768683413920_thumb.webp";
-import tipsImage from "@assets/thumbnails/travel_planning_map__f5f388b7_thumb.webp";
-import hotplacesImage from "@/assets/images/danang-hotplace.jpg";
-import premiumImage from "@assets/thumbnails/premium_1768685864477_thumb.webp";
+import dalatFlowerLogo from "@/assets/dalat-flower-logo.png";
+import checklistImage from "@/assets/images/home-checklist-infographic.png";
+import weatherImage from "@/assets/images/dalat-weather-card.png";
+import currencyImage from "@/assets/images/home-currency-infographic.png";
+import landmarksImage from "@/assets/images/dalat-landmarks-card.png";
+import tipsImage from "@/assets/images/home-travel-helper.png";
+import hotplacesImage from "@/assets/images/dalat-hotplace.png";
+import premiumImage from "@/assets/images/home-notice-news-board.png";
 import businessImage from "@assets/thumbnails/image_1768686537346_thumb.webp";
 
 const slogans = [
-  "다낭여행, 이거 하나면 끝!",
-  "당신의 똑똑한 다낭여행 파트너",
-  "다낭 여행의 모든것",
-  "쉽고 편한 다낭여행의 시작",
+  "달랏여행, 이거 하나면 끝!",
+  "당신의 똑똑한 달랏여행 파트너",
+  "달랏 여행의 모든것",
+  "쉽고 편한 달랏여행의 시작",
   "내 손안의 스마트한 여행가이드"
 ];
 
@@ -75,7 +75,7 @@ const dashboardCards = [
     image: currencyImage
   },
   {
-    title: "다낭여행 도우미",
+    title: "달랏여행 도우미",
     subtitle: "일정표/소통카드/공항입국팁/긴급상황",
     icon: Lightbulb,
     href: "/travel-tips",
@@ -83,14 +83,14 @@ const dashboardCards = [
     imageHeight: "h-20"
   },
   {
-    title: "다낭 필수 관광코스",
-    subtitle: "다낭/호이안 필수 관광코스",
+    title: "달랏 필수 관광코스",
+    subtitle: "달랏/호이안 필수 관광코스",
     icon: MapPin,
     href: "/spots",
     image: landmarksImage
   },
   {
-    title: "다낭 핫플레이스",
+    title: "달랏 핫플레이스",
     subtitle: "호텔/식당/카페/마사지/기타",
     icon: Building2,
     href: "/places",
@@ -114,8 +114,8 @@ const dashboardCards = [
 ];
 
 const rotatingTitles = [
-  { main: "XinChao DaNang", sub: "씬짜오 다낭" },
-  { main: "씬짜오 다낭", sub: "XinChao DaNang" },
+  { main: "XinChao Dalat", sub: "씬짜오 달랏" },
+  { main: "씬짜오 달랏", sub: "XinChao Dalat" },
 ];
 
 interface Notification {
@@ -127,7 +127,7 @@ interface Notification {
 const GUIDE_BANNER_KEY = "guide_banner_dismissed_at";
 const GUIDE_BANNER_DAYS = 30;
 
-const GUIDE_BANNER_MESSAGE = { title: "앱 사용 가이드", subtitle: "씬짜오 다낭 100% 활용법 보기" };
+const GUIDE_BANNER_MESSAGE = { title: "앱 사용 가이드", subtitle: "씬짜오 달랏 100% 활용법 보기" };
 
 function shouldShowGuideBanner(): boolean {
   const raw = localStorage.getItem(GUIDE_BANNER_KEY);
@@ -237,7 +237,7 @@ export default function Home() {
             className="relative flex items-center justify-center transition-opacity duration-700 ease-in-out"
             style={{ opacity: isVisible ? 1 : 0 }}
           >
-            <img src={mangoLogo} alt="XinChao DaNang" className="absolute -left-8 w-6 h-6 sm:w-7 sm:h-7 object-contain rounded-full" />
+            <img src={dalatFlowerLogo} alt="XinChao Dalat flower" className="absolute -left-8 w-6 h-6 sm:w-7 sm:h-7 object-contain rounded-full translate-y-[2px]" />
             <h1 
               className="text-xl sm:text-2xl font-bold text-white tracking-tight" 
               data-testid="text-app-title"
@@ -364,8 +364,8 @@ export default function Home() {
               </button>
             </div>
             <div className="flex flex-col items-center px-8 pb-4 -mt-1">
-              <img src={mangoLogo} alt="씬짜오 다낭" className="w-10 h-10 rounded-full mb-2 shadow" />
-              <h2 className="text-white font-bold text-xl leading-tight">씬짜오 다낭</h2>
+              <img src={dalatFlowerLogo} alt="씬짜오 달랏" className="w-10 h-10 rounded-full mb-2 shadow" />
+              <h2 className="text-white font-bold text-xl leading-tight">씬짜오 달랏</h2>
               <p className="text-white/80 text-sm mb-5">xinchao.co.kr</p>
               <div className="bg-white rounded-xl p-4 shadow-lg">
                 <QRCodeSVG
@@ -375,7 +375,7 @@ export default function Home() {
                   fgColor="#1A1A1A"
                   level="M"
                   imageSettings={{
-                    src: mangoLogo,
+                    src: dalatFlowerLogo,
                     x: undefined,
                     y: undefined,
                     height: 36,
@@ -386,7 +386,7 @@ export default function Home() {
                 />
               </div>
               <p className="text-white/70 text-xs text-center mt-4 mb-2">
-                QR코드를 스캔하면<br />씬짜오 다낭 앱으로 이동합니다
+                QR코드를 스캔하면<br />씬짜오 달랏 앱으로 이동합니다
               </p>
             </div>
           </div>

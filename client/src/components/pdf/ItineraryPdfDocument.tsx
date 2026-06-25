@@ -164,7 +164,7 @@ export function ItineraryPdfDocument({ itinerary }: ItineraryPdfDocumentProps) {
         <View style={styles.header}>
           <Text style={styles.title}>{itinerary.name}</Text>
           <Text style={styles.subtitle}>
-            {itinerary.nights}박 {itinerary.days}일 다낭 여행
+            {itinerary.nights}박 {itinerary.days}일 달랏 여행
           </Text>
           <Text style={styles.dateRange}>{dateRangeText}</Text>
         </View>
@@ -222,7 +222,7 @@ export function ItineraryPdfDocument({ itinerary }: ItineraryPdfDocumentProps) {
         </View>
 
         <Text style={styles.footer}>
-          다낭여행의 시작 신짜오 다낭 (xinchao.co.kr)
+          달랏여행의 시작 신짜오 달랏 (xinchao.co.kr)
         </Text>
       </Page>
     </Document>

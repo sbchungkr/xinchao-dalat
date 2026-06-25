@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 긴급상황 안내 데이터
+// SmartGuide Dalat v2.0 - 긴급상황 안내 데이터
 // React + Vite 웹앱용
 
 export interface EmergencyContact {
@@ -25,27 +25,27 @@ export const EMERGENCY_NUMBERS = {
 export const HOSPITALS: EmergencyContact[] = [
   {
     name: "Vinmec(빈멕) 국제병원",
-    nameVi: "Vinmec International Hospital Da Nang",
+    nameVi: "Vinmec International Hospital Dalat",
     phone: "+84-236-3711-111",
-    address: "30 Thang 4 Street, Hai Chau District, Da Nang",
+    address: "30 Thang 4 Street, Hai Chau District, Dalat",
     hours: "24시간 응급실 운영",
     hasKorean: true,
     note: "한국어 통역 서비스 제공, 국제 의료진 상주",
   },
   {
     name: "Family(패밀리) 병원",
-    nameVi: "Family Medical Practice Da Nang",
+    nameVi: "Family Medical Practice Dalat",
     phone: "+84-236-3582-699",
-    address: "96-98 Nguyen Van Linh, Hai Chau District, Da Nang",
+    address: "96-98 Nguyen Van Linh, Hai Chau District, Dalat",
     hours: "월-토 08:00-17:00, 응급 24시간",
     hasKorean: true,
     note: "한국어 통역 가능, 외국인 전문 진료",
   },
   {
     name: "Hoan My(환미) 병원",
-    nameVi: "Hoan My Da Nang Hospital",
+    nameVi: "Hoan My Dalat Hospital",
     phone: "+84-236-3650-676",
-    address: "161 Nguyen Van Linh, Thanh Khe District, Da Nang",
+    address: "161 Nguyen Van Linh, Thanh Khe District, Dalat",
     hours: "24시간 응급실 운영",
     hasKorean: true,
     note: "한국어 통역 지원, 종합병원",
@@ -54,11 +54,11 @@ export const HOSPITALS: EmergencyContact[] = [
 
 // 한국인 직원 약국
 export const KOREAN_PHARMACY: EmergencyContact = {
-  name: "다낭 김약국",
-  nameVi: "Kim Pharmacy Da Nang",
+  name: "달랏 김약국",
+  nameVi: "Kim Pharmacy Dalat",
   phone: "+84-905-123-456",
-  address: "123 Nguyen Van Linh, Hai Chau District, Da Nang",
-  kakaoId: "kimdanang",
+  address: "123 Nguyen Van Linh, Hai Chau District, Dalat",
+  kakaoId: "kimdalat",
   hours: "09:00-21:00 (연중무휴)",
   note: "한국인 약사 상주, 한국어 상담 가능",
 };
@@ -92,9 +92,9 @@ export const ACCIDENT_STEPS: string[] = [
 
 // 다사모 커뮤니티 정보
 export const DASAMO_INFO = {
-  name: "다사모 - 다낭을 사랑하는 사람들의 모임",
+  name: "다사모 - 달랏을 사랑하는 사람들의 모임",
   url: "https://open.kakao.com/o/gzAeSaeg",
-  description: "다낭 현지 한인 및 장기거주자 카카오톡 오픈채팅방입니다. 긴급 상황 시 빠른 도움을 받을 수 있습니다.",
+  description: "달랏 현지 한인 및 장기거주자 카카오톡 오픈채팅방입니다. 긴급 상황 시 빠른 도움을 받을 수 있습니다.",
 };
 
 // 팁 메시지

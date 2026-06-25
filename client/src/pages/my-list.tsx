@@ -273,7 +273,7 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "courses": "코스",
   "banahill": "바나힐",
   "hoian": "호이안",
-  "danang-youtubers": "다낭 유튜버",
+  "dalat-youtubers": "달랏 유튜버",
   "vietnamese": "베트남어",
   "business": "비즈니스",
   "community": "커뮤니티",
@@ -285,7 +285,7 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "tailor": "맞춤옷",
   "laundry": "세탁",
   "tour-agency": "투어여행사",
-  "youtuber": "다낭 유튜버",
+  "youtuber": "달랏 유튜버",
   "youtube": "유튜브 채널",
   "navercafe": "네이버카페",
   "clinic": "약국/의원",
@@ -1029,9 +1029,9 @@ export default function MyList() {
     }
     
     if (fallbackAddress) {
-      return fallbackName + " " + fallbackAddress + " Da Nang Vietnam";
+      return fallbackName + " " + fallbackAddress + " Dalat Vietnam";
     }
-    return fallbackName + " Da Nang Vietnam";
+    return fallbackName + " Dalat Vietnam";
   };
 
   const generateGoogleMapsUrl = () => {
@@ -1042,9 +1042,9 @@ export default function MyList() {
         return parseLocationFromUrl(item.mapUrl, item.name, item.address);
       }
       if (item.address) {
-        return item.name + " " + item.address + " Da Nang Vietnam";
+        return item.name + " " + item.address + " Dalat Vietnam";
       }
-      return item.name + " Da Nang Vietnam";
+      return item.name + " Dalat Vietnam";
     });
     
     if (locations.length === 1) {
@@ -1803,10 +1803,10 @@ export default function MyList() {
                               <button
                                 onClick={async (e) => {
                                   e.stopPropagation();
-                                  let locationText = item.address || `${item.name}, Da Nang, Vietnam`;
+                                  let locationText = item.address || `${item.name}, Dalat, Vietnam`;
                                   
                                   const translations: Record<string, string> = {
-                                    '다낭': 'Da Nang',
+                                    '달랏': 'Dalat',
                                     '꽝남성': 'Quang Nam',
                                     '호이안': 'Hoi An',
                                     '거리 선착장': 'Pier',

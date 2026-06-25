@@ -254,7 +254,7 @@ export default function BusinessInquiryPage() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F5F5F7] dark:bg-[#111214] flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2" style={{ borderColor: primaryColor }} />
       </div>
     );
@@ -330,7 +330,7 @@ export default function BusinessInquiryPage() {
     const CategoryIcon = category?.icon || HelpCircle;
 
     return (
-      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
+      <div className="min-h-screen bg-[#F5F5F7] dark:bg-[#111214] pb-20">
         <PageHeader 
           title={category?.title || "문의하기"}
           subtitle="새 문의 작성"
@@ -341,24 +341,24 @@ export default function BusinessInquiryPage() {
           }}
         />
         
-        <main className="px-2 py-4 max-w-lg lg:max-w-2xl mx-auto">
-          <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl p-4 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
-            <div className="flex items-center gap-3 mb-4 pb-4 border-b border-[#E0E0E0] dark:border-[#404244]">
+        <main className="px-4 py-5 max-w-lg lg:max-w-2xl mx-auto">
+          <div className="bg-white/95 dark:bg-[#1C1C1E] rounded-[24px] border border-white/70 dark:border-white/5 p-5 shadow-[0_12px_34px_rgba(0,0,0,0.06)]">
+            <div className="flex items-center gap-3 mb-5 pb-4 border-b border-[#E5E5EA] dark:border-white/10">
               <div 
-                className="w-10 h-10 rounded-xl flex items-center justify-center"
+                className="w-11 h-11 rounded-[16px] flex items-center justify-center"
                 style={{ backgroundColor: `${primaryColor}15` }}
               >
                 <CategoryIcon className="w-5 h-5" style={{ color: primaryColor }} />
               </div>
               <div>
-                <h2 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">{category?.title}</h2>
-                <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">{category?.description}</p>
+                <h2 className="text-[20px] font-semibold tracking-normal text-[#1D1D1F] dark:text-[#F5F5F7]">{category?.title}</h2>
+                <p className="text-[13px] text-[#86868B] dark:text-[#A1A1A6]">{category?.description}</p>
               </div>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1.5">
+                <label className="block text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-2">
                   제목 <span className="text-red-500">*</span>
                 </label>
                 {selectedCategory === "business" ? (
@@ -367,7 +367,7 @@ export default function BusinessInquiryPage() {
                     onValueChange={(value) => setFormData({ ...formData, title: value, content: "" })}
                   >
                     <SelectTrigger 
-                      className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                      className="bg-[#F5F5F7] dark:bg-[#2C2C2E] border-0 rounded-[14px] h-12"
                       data-testid="select-title"
                     >
                       <SelectValue placeholder="문의 유형을 선택하세요" />
@@ -386,7 +386,7 @@ export default function BusinessInquiryPage() {
                     onValueChange={(value) => setFormData({ ...formData, title: value })}
                   >
                     <SelectTrigger 
-                      className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                      className="bg-[#F5F5F7] dark:bg-[#2C2C2E] border-0 rounded-[14px] h-12"
                       data-testid="select-emergency-title"
                     >
                       <SelectValue placeholder="긴급공지 유형을 선택하세요" />
@@ -404,14 +404,14 @@ export default function BusinessInquiryPage() {
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                     placeholder="문의 제목을 입력하세요"
-                    className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                    className="bg-[#F5F5F7] dark:bg-[#2C2C2E] border-0 rounded-[14px] h-12"
                     data-testid="input-title"
                   />
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1.5">
+                <label className="block text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-2">
                   내용 <span className="text-red-500">*</span>
                 </label>
                 <Textarea
@@ -432,14 +432,14 @@ export default function BusinessInquiryPage() {
                         ? "실종/분실 상황을 자세히 작성해주세요\n(인상착의, 장소, 시간, 연락처 등)"
                         : "문의 내용을 자세히 입력해주세요"
                   }
-                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none min-h-[150px]"
+                  className="bg-[#F5F5F7] dark:bg-[#2C2C2E] border-0 rounded-[16px] min-h-[160px]"
                   data-testid="input-content"
                 />
               </div>
 
               {(selectedCategory === "emergency_notice" || selectedCategory === "suggestion" || selectedCategory === "report") && (
                 <div>
-                  <label className="block text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1.5">
+                  <label className="block text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-2">
                     사진 첨부 (선택)
                   </label>
                   <div className="space-y-3">
@@ -461,7 +461,7 @@ export default function BusinessInquiryPage() {
                       </div>
                     )}
                     <label
-                      className={`flex items-center justify-center gap-2 h-12 rounded-xl border-2 border-dashed border-[#D0D0D0] dark:border-[#505254] cursor-pointer transition-colors ${isUploading ? "opacity-50 pointer-events-none" : "hover:border-[#5B7AA2] hover:bg-[#F8F9FA] dark:hover:bg-[#353739]"}`}
+                      className={`flex items-center justify-center gap-2 h-12 rounded-[16px] border border-dashed border-[#D1D1D6] dark:border-white/15 cursor-pointer transition-colors ${isUploading ? "opacity-50 pointer-events-none" : "hover:border-[#5B7AA2] hover:bg-[#F5F5F7] dark:hover:bg-white/5"}`}
                       data-testid="button-upload-photo"
                     >
                       {isUploading ? (
@@ -486,7 +486,7 @@ export default function BusinessInquiryPage() {
               )}
 
               <div>
-                <label className="block text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1.5">
+                <label className="block text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-2">
                   이메일 (선택)
                 </label>
                 <Input
@@ -494,13 +494,13 @@ export default function BusinessInquiryPage() {
                   value={formData.contactEmail}
                   onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
                   placeholder="답변 받으실 이메일"
-                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                  className="bg-[#F5F5F7] dark:bg-[#2C2C2E] border-0 rounded-[14px] h-12"
                   data-testid="input-email"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE] mb-1.5">
+                <label className="block text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-2">
                   연락처 (선택)
                 </label>
                 <Input
@@ -508,14 +508,14 @@ export default function BusinessInquiryPage() {
                   value={formData.contactPhone}
                   onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
                   placeholder="답변 받으실 연락처"
-                  className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
+                  className="bg-[#F5F5F7] dark:bg-[#2C2C2E] border-0 rounded-[14px] h-12"
                   data-testid="input-phone"
                 />
               </div>
 
               <Button 
                 type="submit" 
-                className="w-full text-white border-0"
+                className="w-full h-12 rounded-[14px] text-white border-0 text-[15px] font-semibold"
                 style={{ backgroundColor: "#1E3A5F" }}
                 disabled={createMutation.isPending}
                 data-testid="button-submit"
@@ -531,7 +531,7 @@ export default function BusinessInquiryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
+    <div className="min-h-screen bg-[#F5F5F7] dark:bg-[#111214] pb-20">
       <PageHeader 
         title="비즈니스 문의"
         subtitle="비즈니스 문의, 제안, 제보"
@@ -539,11 +539,11 @@ export default function BusinessInquiryPage() {
         showBack
       />
       
-      <main className="px-2 py-4 max-w-lg lg:max-w-2xl mx-auto space-y-4">
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
-          <div className="p-4 border-b border-[#E0E0E0] dark:border-[#404244]">
-            <h2 className="font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">문의 유형 선택</h2>
-            <p className="text-xs text-[#666666] dark:text-[#BBBBBB] mt-1">
+      <main className="px-4 py-5 max-w-lg lg:max-w-2xl mx-auto space-y-4">
+        <div className="bg-white/95 dark:bg-[#1C1C1E] rounded-[24px] border border-white/70 dark:border-white/5 shadow-[0_12px_34px_rgba(0,0,0,0.06)] overflow-hidden">
+          <div className="p-5 border-b border-[#E5E5EA] dark:border-white/10">
+            <h2 className="text-[20px] font-semibold tracking-normal text-[#1D1D1F] dark:text-[#F5F5F7]">문의 유형 선택</h2>
+            <p className="text-[13px] text-[#86868B] dark:text-[#A1A1A6] mt-1">
               문의 유형을 선택하고 내용을 작성해주세요
             </p>
           </div>
@@ -557,20 +557,20 @@ export default function BusinessInquiryPage() {
                   setSelectedCategory(category.id);
                   setShowForm(true);
                 }}
-                className="w-full flex items-center gap-2 px-2 py-3 hover:bg-[#F8F9FA] dark:hover:bg-[#353739] transition-colors border-b border-[#E0E0E0] dark:border-[#404244] last:border-b-0"
+                className="w-full flex items-center gap-3 px-4 py-3.5 hover:bg-[#F5F5F7] dark:hover:bg-white/5 transition-colors border-b border-[#E5E5EA] dark:border-white/10 last:border-b-0"
                 data-testid={`category-${category.id}`}
               >
                 <div 
-                  className="w-10 h-10 rounded-xl flex items-center justify-center"
+                  className="w-11 h-11 rounded-[16px] flex items-center justify-center"
                   style={{ backgroundColor: `${primaryColor}15` }}
                 >
                   <Icon className="w-5 h-5" style={{ color: primaryColor }} />
                 </div>
                 <div className="flex-1 text-left">
-                  <p className="font-medium text-base text-[#1A1A1A] dark:text-[#ECEDEE]">
+                  <p className="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                     {category.title}
                   </p>
-                  <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">
+                  <p className="text-[13px] text-[#86868B] dark:text-[#A1A1A6]">
                     {category.description}
                   </p>
                 </div>
@@ -580,20 +580,20 @@ export default function BusinessInquiryPage() {
           })}
         </div>
 
-        <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-[0px_2px_4px_rgba(0,0,0,0.08)] overflow-hidden">
+        <div className="bg-white/95 dark:bg-[#1C1C1E] rounded-[24px] border border-white/70 dark:border-white/5 shadow-[0_12px_34px_rgba(0,0,0,0.06)] overflow-hidden">
           <button
             onClick={() => setShowMyInquiries(!showMyInquiries)}
-            className="w-full flex items-center justify-between px-2 py-3"
+            className="w-full flex items-center justify-between px-4 py-3.5"
             data-testid="button-my-inquiries"
           >
             <div className="flex items-center gap-2">
               <div 
-                className="w-10 h-10 rounded-xl flex items-center justify-center"
+                className="w-11 h-11 rounded-[16px] flex items-center justify-center"
                 style={{ backgroundColor: `${primaryColor}15` }}
               >
                 <MessagesSquare className="w-5 h-5" style={{ color: primaryColor }} />
               </div>
-              <span className="font-medium text-base text-[#1A1A1A] dark:text-[#ECEDEE]">
+              <span className="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                 내 문의 내역
               </span>
               <Badge variant="secondary" className="text-[10px]">{inquiries.length}개 문의</Badge>
@@ -606,7 +606,7 @@ export default function BusinessInquiryPage() {
           </button>
 
           {showMyInquiries && (
-            <div className="border-t border-[#E0E0E0] dark:border-[#404244]">
+            <div className="border-t border-[#E5E5EA] dark:border-white/10">
               {isLoading ? (
                 <div className="p-4 text-center text-sm text-[#666666] dark:text-[#BBBBBB]">
                   로딩 중...
@@ -625,11 +625,11 @@ export default function BusinessInquiryPage() {
                   return (
                     <div 
                       key={thread.threadKey}
-                      className="border-b border-[#E0E0E0] dark:border-[#404244] last:border-b-0"
+                      className="border-b border-[#E5E5EA] dark:border-white/10 last:border-b-0"
                     >
                       <button
                         onClick={() => setExpandedThread(isExpanded ? null : thread.threadKey)}
-                        className="w-full flex items-center gap-3 px-4 py-3 hover:bg-[#F8F9FA] dark:hover:bg-[#353739]"
+                        className="w-full flex items-center gap-3 px-4 py-3.5 hover:bg-[#F5F5F7] dark:hover:bg-white/5"
                         data-testid={`thread-${thread.threadKey}`}
                       >
                         <div 
@@ -673,8 +673,8 @@ export default function BusinessInquiryPage() {
                       
                       {isExpanded && (
                         <div className="px-4 pb-4">
-                          <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3 space-y-4">
-                            <div className="flex items-center gap-2 pb-2 border-b border-[#E0E0E0] dark:border-[#404244]">
+                          <div className="bg-[#F5F5F7] dark:bg-[#2C2C2E] rounded-[18px] p-3.5 space-y-4">
+                            <div className="flex items-center gap-2 pb-2 border-b border-[#E5E5EA] dark:border-white/10">
                               <MessagesSquare className="w-4 h-4 text-[#666666]" />
                               <span className="text-xs font-medium text-[#666666] dark:text-[#BBBBBB]">
                                 문의 이력 ({thread.totalCount}건)
@@ -702,7 +702,7 @@ export default function BusinessInquiryPage() {
                                     <p className="text-[10px] text-[#666666] dark:text-[#BBBBBB] mb-1">
                                       {formatDateTime(inquiry.createdAt)}
                                     </p>
-                                    <div className="bg-white dark:bg-[#2A2C2E] rounded-lg p-2">
+                                    <div className="bg-white/95 dark:bg-[#1C1C1E] rounded-[14px] p-3">
                                       <p className="text-sm text-[#1A1A1A] dark:text-[#ECEDEE] whitespace-pre-wrap">
                                         {inquiry.content}
                                       </p>
@@ -741,7 +741,7 @@ export default function BusinessInquiryPage() {
                             ))}
 
                             {canReply && (
-                              <div className="pt-3 border-t border-[#E0E0E0] dark:border-[#404244]">
+                              <div className="pt-3 border-t border-[#E5E5EA] dark:border-white/10">
                                 {replyToThread === thread.threadKey ? (
                                   <div className="space-y-2">
                                     <div className="flex items-center gap-2 mb-2">
@@ -754,7 +754,7 @@ export default function BusinessInquiryPage() {
                                       value={replyContent}
                                       onChange={(e) => setReplyContent(e.target.value)}
                                       placeholder="추가로 문의하실 내용을 입력하세요..."
-                                      className="bg-white dark:bg-[#2A2C2E] border-none min-h-[80px] text-sm"
+                                      className="bg-white/95 dark:bg-[#1C1C1E] border-0 rounded-[14px] min-h-[88px] text-sm"
                                       data-testid={`textarea-reply-${thread.threadKey}`}
                                     />
                                     <div className="flex gap-2 justify-end">

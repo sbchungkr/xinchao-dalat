@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 긴급상황 안내 데이터
+// SmartGuide Dalat v2.0 - 긴급상황 안내 데이터
 
 export interface EmergencyContact {
   name: string;
@@ -22,27 +22,27 @@ export const EMERGENCY_NUMBERS = {
 export const HOSPITALS: EmergencyContact[] = [
   {
     name: "Vinmec(빈멕) 국제병원",
-    nameVi: "Vinmec International Hospital Da Nang",
+    nameVi: "Vinmec International Hospital Dalat",
     phone: "+84-236-3711-111",
-    address: "30 Thang 4 Street, Hai Chau District, Da Nang",
+    address: "30 Thang 4 Street, Hai Chau District, Dalat",
     hours: "24시간 응급실 운영",
     hasKorean: true,
     note: "한국어 통역 서비스 제공, 국제 의료진 상주",
   },
   {
     name: "Family(패밀리) 병원",
-    nameVi: "Family Medical Practice Da Nang",
+    nameVi: "Family Medical Practice Dalat",
     phone: "+84-236-3582-699",
-    address: "96-98 Nguyen Van Linh, Hai Chau District, Da Nang",
+    address: "96-98 Nguyen Van Linh, Hai Chau District, Dalat",
     hours: "월-토 08:00-17:00, 응급 24시간",
     hasKorean: true,
     note: "한국어 통역 가능, 외국인 전문 진료",
   },
   {
     name: "Hoan My(환미) 병원",
-    nameVi: "Hoan My Da Nang Hospital",
+    nameVi: "Hoan My Dalat Hospital",
     phone: "+84-236-3650-676",
-    address: "161 Nguyen Van Linh, Thanh Khe District, Da Nang",
+    address: "161 Nguyen Van Linh, Thanh Khe District, Dalat",
     hours: "24시간 응급실 운영",
     hasKorean: true,
     note: "한국어 통역 지원, 종합병원",
@@ -50,11 +50,11 @@ export const HOSPITALS: EmergencyContact[] = [
 ];
 
 export const KOREAN_PHARMACY: EmergencyContact = {
-  name: "다낭 김약국",
-  nameVi: "Kim Pharmacy Da Nang",
+  name: "달랏 김약국",
+  nameVi: "Kim Pharmacy Dalat",
   phone: "+84-905-123-456",
-  address: "123 Nguyen Van Linh, Hai Chau District, Da Nang",
-  kakaoId: "kimdanang",
+  address: "123 Nguyen Van Linh, Hai Chau District, Dalat",
+  kakaoId: "kimdalat",
   hours: "09:00-21:00 (연중무휴)",
   note: "한국인 약사 상주, 한국어 상담 가능",
 };
@@ -89,8 +89,8 @@ export const PASSPORT_LOSS_DETAILS = {
     ],
   },
   step3: {
-    title: "3. 주 다낭 대한민국 총영사관에 신고",
-    content: "현지 다낭에서도 한국 여권 발급·긴급 증명서 발급 등 전부 도와줍니다.",
+    title: "3. 주 달랏 대한민국 총영사관에 신고",
+    content: "현지 달랏에서도 한국 여권 발급·긴급 증명서 발급 등 전부 도와줍니다.",
   },
   step4: {
     title: "4. 귀국용 문서 발급 받기",
@@ -111,14 +111,14 @@ export const PASSPORT_LOSS_DETAILS = {
       "총영사관에서 발급한 긴급여행증명서",
       "항공권 정보",
     ],
-    warning: "다낭 출입국관리소는 정해진 서류만 찾기 때문에 모든 서류를 정확하게 준비해야 출국이 가능해요. 호텔 또는 총영사관 직원에게 미리 확인 부탁하는 게 안심됩니다.",
+    warning: "달랏 출입국관리소는 정해진 서류만 찾기 때문에 모든 서류를 정확하게 준비해야 출국이 가능해요. 호텔 또는 총영사관 직원에게 미리 확인 부탁하는 게 안심됩니다.",
   },
   consulate: {
-    name: "주다낭 대한민국 총영사관",
-    address: "26HQ+57J, Bùi Tạ Hán, Khuê Mỹ, Ngũ Hành Sơn, Đà Nẵng, 베트남",
+    name: "주달랏 대한민국 총영사관",
+    address: "26HQ+57J, Bùi Tạ Hán, Khuê Mỹ, Ngũ Hành Sơn, Đà Lạt, 베트남",
     phone: "+84-0236-356-6100",
     emergency: "+84-0931-120-404 (여권·사고 등 긴급 상황)",
-    email: "danang@mofa.go.kr",
+    email: "dalat@mofa.go.kr",
   },
 };
 
@@ -178,10 +178,10 @@ export const THEFT_DETAILS = {
       "경위서 (언제, 어디서, 어떻게 도난당했는지)",
     ],
   },
-  warning: "가방 안에 여권도 있었다면, 공안 신고 후 즉시 주다낭 총영사관 방문하여 임시 여권 발급 필요!",
+  warning: "가방 안에 여권도 있었다면, 공안 신고 후 즉시 주달랏 총영사관 방문하여 임시 여권 발급 필요!",
 };
 
-// 다낭 도난 유형
+// 달랏 도난 유형
 export const THEFT_TYPES = [
   {
     title: "오토바이 날치기",
@@ -233,7 +233,7 @@ export const ACCIDENT_DETAILS = {
     items: [
       {
         subtitle: "호텔·리조트 투숙 중이면",
-        content: "무조건 프론트부터 연락! 병원 추천, 구급차 호출, 통역, 보험 서류 도움까지. 다낭에서는 호텔이 사실상 컨트롤타워",
+        content: "무조건 프론트부터 연락! 병원 추천, 구급차 호출, 통역, 보험 서류 도움까지. 달랏에서는 호텔이 사실상 컨트롤타워",
       },
       {
         subtitle: "식당·카페·관광지라면",
@@ -262,12 +262,12 @@ export const ACCIDENT_DETAILS = {
   },
   step6: {
     title: "6. 한국인 여행자라면 추가로 할 것",
-    content: "주다낭 대한민국 총영사관: 사고·입원·사망·연락두절 시 가족 연락, 병원·경찰 협조 도움",
+    content: "주달랏 대한민국 총영사관: 사고·입원·사망·연락두절 시 가족 연락, 병원·경찰 협조 도움",
     tip: "의료 판단은 병원, 행정·연락은 총영사관",
   },
 };
 
-// 다낭 주요 병원 목록
+// 달랏 주요 병원 목록
 export const DANANG_HOSPITALS = [
   {
     name: "패밀리 병원 (Family Hospital)",
@@ -285,7 +285,7 @@ export const DANANG_HOSPITALS = [
     phone: "+84-236-3650-676",
   },
   {
-    name: "다낭 종합병원",
+    name: "달랏 종합병원",
     feature: "규모 가장 큰 공립 병원 (중증 환자는 무조건 여기로 이송)",
     phone: "+84-236-3821-118",
   },
@@ -325,9 +325,9 @@ export const ACCIDENT_CHECKLIST = [
 ];
 
 export const DASAMO_INFO = {
-  name: "다사모 - 다낭을 사랑하는 사람들의 모임",
+  name: "다사모 - 달랏을 사랑하는 사람들의 모임",
   url: "https://open.kakao.com/o/gzAeSaeg",
-  description: "다낭 현지 한인 및 장기거주자 카카오톡 오픈채팅방입니다. 긴급 상황 시 빠른 도움을 받을 수 있습니다.",
+  description: "달랏 현지 한인 및 장기거주자 카카오톡 오픈채팅방입니다. 긴급 상황 시 빠른 도움을 받을 수 있습니다.",
 };
 
 export const TIPS = {
@@ -345,7 +345,7 @@ export const LOST_PERSON_STEPS: string[] = [
   "3. 주변 직원에게 즉시 도움 요청 (호텔/쇼핑몰/해변 관리요원)",
   "4. 최근 사진과 옷 색상, 신발, 가방 특징 공유",
   "5. 호텔 통해 경찰(113) 연락 요청",
-  "6. 씬짜오 다낭 관리자에게 연락하여 전체공지 요청",
+  "6. 씬짜오 달랏 관리자에게 연락하여 전체공지 요청",
   "   ↳ 메인화면 > 비즈니스문의/제안/제보/긴급공지요청 > 긴급공지 요청",
 ];
 
@@ -392,5 +392,5 @@ export const LOST_PERSON_PREVENTION = [
 // 아이/노인 실종 팁
 export const LOST_PERSON_TIPS = [
   "아이/노인의 목걸이나 팔찌에 호텔명 + 보호자 연락처를 적어두고, 튀는 색(형광, 노랑, 빨강) 옷을 입히면 찾기 쉬워요.",
-  "다낭관련 카카오톡 단톡방에 도움 요청하면 의외로 빨리 찾을 수 있어요.",
+  "달랏관련 카카오톡 단톡방에 도움 요청하면 의외로 빨리 찾을 수 있어요.",
 ];

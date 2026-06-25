@@ -12,38 +12,22 @@ interface AdminGuardProps {
 }
 
 export function AdminGuard({ children, allowedRoles = ["admin", "subadmin"] }: AdminGuardProps) {
-  const { user, isLoading, isAuthenticated, refetch } = useAuth();
+  const { user, isLoading, isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
-  const [isPromoting, setIsPromoting] = useState(false);
   const [showAccessDenied, setShowAccessDenied] = useState(false);
 
   useEffect(() => {
-    if (!isLoading) {
-      if (!isAuthenticated) {
-        setLocation("/login?redirect=/admin");
-      } else if (user && !allowedRoles.includes(user.role)) {
-        setShowAccessDenied(true);
-      }
+    if (isLoading) return;
+
+    if (!isAuthenticated) {
+      setLocation("/login?redirect=/admin");
+      return;
+    }
+
+    if (user && !allowedRoles.includes(user.role)) {
+      setShowAccessDenied(true);
     }
   }, [isLoading, isAuthenticated, user, allowedRoles, setLocation]);
-
-  const handlePromoteToAdmin = async () => {
-    setIsPromoting(true);
-    try {
-      const response = await fetch("/api/dev/promote-to-admin", {
-        method: "POST",
-        credentials: "include",
-      });
-      if (response.ok) {
-        await refetch();
-        setShowAccessDenied(false);
-      }
-    } catch (error) {
-      console.error("Failed to promote:", error);
-    } finally {
-      setIsPromoting(false);
-    }
-  };
 
   if (isLoading) {
     return (
@@ -69,22 +53,12 @@ export function AdminGuard({ children, allowedRoles = ["admin", "subadmin"] }: A
             <br />
             현재 역할: <span className="font-medium">{user.role}</span>
           </p>
-          <div className="flex flex-col gap-3">
-            <Button 
-              onClick={handlePromoteToAdmin} 
-              disabled={isPromoting}
-              className="w-full"
-              data-testid="button-promote-admin"
-            >
-              {isPromoting ? "승격 중..." : "관리자로 승격 (개발용)"}
+          <Link href="/">
+            <Button variant="outline" className="w-full gap-2">
+              <ArrowLeft className="w-4 h-4" />
+              홈으로 돌아가기
             </Button>
-            <Link href="/">
-              <Button variant="outline" className="w-full gap-2">
-                <ArrowLeft className="w-4 h-4" />
-                홈으로 돌아가기
-              </Button>
-            </Link>
-          </div>
+          </Link>
         </Card>
       </div>
     );

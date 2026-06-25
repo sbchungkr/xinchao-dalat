@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 날씨 데이터 타입 및 유틸리티
+// SmartGuide Dalat v2.0 - 날씨 데이터 타입 및 유틸리티
 // React + Vite 웹앱용
 
 export type WeatherIconName = 
@@ -43,7 +43,7 @@ export interface LocationConfig {
 export const LOCATIONS: LocationConfig[] = [
   { name: "서울", country: "대한민국", lat: 37.5665, lon: 126.978, timezone: "Asia/Seoul" },
   { name: "부산", country: "대한민국", lat: 35.1795, lon: 129.0756, timezone: "Asia/Seoul" },
-  { name: "다낭", country: "베트남", lat: 16.0544, lon: 108.2022, timezone: "Asia/Ho_Chi_Minh" },
+  { name: "달랏", country: "베트남", lat: 16.0544, lon: 108.2022, timezone: "Asia/Ho_Chi_Minh" },
 ];
 
 // 날씨 코드 → 상태/아이콘 변환

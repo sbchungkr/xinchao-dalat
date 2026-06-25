@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 번역기 훅
+// SmartGuide Dalat v2.0 - 번역기 훅
 // React + Vite 웹앱용
 
 import { useState, useCallback } from 'react';

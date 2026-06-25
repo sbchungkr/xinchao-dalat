@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 환율/환전/ATM 페이지 컴포넌트
+// SmartGuide Dalat v2.0 - 환율/환전/ATM 페이지 컴포넌트
 // React + Vite 웹앱용
 
 import React from 'react';

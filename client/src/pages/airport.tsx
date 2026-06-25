@@ -41,10 +41,10 @@ export default function Airport() {
   ];
 
   const usimTips = [
-    "한국에서 인터넷으로 사전구입 → 다낭도착 후 자가 교체",
-    "한국에서 인터넷으로 유심 구입 후 인천공항 수령 → 다낭도착 후 자가 교체",
-    "한국에서 인터넷(klook, kkday, 트립닷컴 등)으로 유심 구입 → 다낭공항 그랩존 근처 사무실에서 수령(직원이 교체해 줌)",
-    "다낭공항 로비에서 구입 및 교체(직원이 교체해 줌)",
+    "한국에서 인터넷으로 사전구입 → 달랏도착 후 자가 교체",
+    "한국에서 인터넷으로 유심 구입 후 인천공항 수령 → 달랏도착 후 자가 교체",
+    "한국에서 인터넷(klook, kkday, 트립닷컴 등)으로 유심 구입 → 달랏공항 그랩존 근처 사무실에서 수령(직원이 교체해 줌)",
+    "달랏공항 로비에서 구입 및 교체(직원이 교체해 줌)",
     "시내 이동후 대리점에서 구입 및 교체(유심 구입시 여권필요, 직원이 교체해 줌)",
     "유심교체 후 기존유심은 유심트레이 핀과 함께 잘 보관할것"
   ];
@@ -60,7 +60,7 @@ export default function Airport() {
     { id: 'usim', icon: Smartphone, name: '유심', image: usimImage },
     { id: 'exchange', icon: Banknote, name: '공항환전/ATM', image: 'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=400&h=300&fit=crop' },
     { id: 'transport', icon: Car, name: '시내 이동방법', image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&h=300&fit=crop' },
-    { id: 'grab', icon: Car, name: '다낭공항 그랩 가이드', image: grabImage },
+    { id: 'grab', icon: Car, name: '달랏공항 그랩 가이드', image: grabImage },
   ];
 
   const renderSectionContent = (sectionId: string) => {
@@ -349,7 +349,7 @@ export default function Airport() {
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader 
         title="공항 입국 가이드"
-        subtitle="다낭공항 입국 및 시내이동 안내"
+        subtitle="달랏공항 입국 및 시내이동 안내"
         icon={Plane}
       />
 

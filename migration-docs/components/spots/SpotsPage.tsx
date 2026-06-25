@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 추천관광지 리스트 페이지 컴포넌트
+// SmartGuide Dalat v2.0 - 추천관광지 리스트 페이지 컴포넌트
 // React + Vite 웹앱용
 
 import React from 'react';
@@ -97,8 +97,8 @@ const SpotsPage: React.FC<SpotsPageProps> = ({
   return (
     <div className="spots-page">
       <div className="spots-header">
-        <h1 className="spots-header-title">다낭 필수 관광지</h1>
-        <p className="spots-header-subtitle">다낭과 호이안의 인기 명소를 만나보세요</p>
+        <h1 className="spots-header-title">달랏 필수 관광지</h1>
+        <p className="spots-header-subtitle">달랏과 호이안의 인기 명소를 만나보세요</p>
       </div>
 
       <div className="spots-grid">

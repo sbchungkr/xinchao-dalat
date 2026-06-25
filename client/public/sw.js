@@ -1,4 +1,4 @@
-const CACHE_NAME = 'xinchao-danang-v4';
+const CACHE_NAME = 'xinchao-dalat-v5';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_ASSETS = [

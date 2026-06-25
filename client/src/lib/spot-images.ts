@@ -1,40 +1,32 @@
-import hanMarketImage from "@assets/한시장_1766918297380.jpg";
-import pinkCathedralImage from "@assets/핑크성당_1766918317369.webp";
-import dragonBridgeImage from "@assets/용다리_1766918328508.jpg";
-import hanRiverCruiseImage from "@assets/한강유람선_1766918333679.jpg";
-import myKheBeachImage from "@assets/미케비치_1766918344466.webp";
-import sonTraNightMarketImage from "@assets/선짜야시장_1766918356696.jpeg";
-import linhUngPagodaImage from "@assets/영응사_1766918366938.jpg";
-import baNaHillsImage from "@assets/바나힐_1766918371227.jpg";
-import marbleMountainsImage from "@assets/오행산_1766918378345.jpg";
-import anBangBeachImage from "@assets/안방비치_1766918383751.jpg";
-import basketBoatImage from "@assets/바구니배_1766918396528.jpg";
-import hoiAnOldTownImage from "@assets/호이안올드타운_1766918408887.jpg";
-import lanternBoatImage from "@assets/소원배_1766918421058.jpg";
-import mikazukiImage from "@assets/미카즈키온천_1766918427816.jpg";
-import hotSpringParkImage from "@assets/핫스프링파크_1766918431636.jpg";
-import mySonSanctuaryImage from "@assets/미선유적지_1766918441358.jpg";
+import spotValleyOfLoveImage from "@/assets/images/spot-valley-of-love.png";
+import spotLangbiangImage from "@/assets/images/spot-langbiang.png";
+import spotTrucLamImage from "@/assets/images/spot-truc-lam.png";
+import spotDalatNightMarketImage from "@/assets/images/spot-dalat-night-market.png";
+import spotDomaineDeMarieImage from "@/assets/images/spot-domaine-de-marie.png";
+import spotCauDatTeaHillImage from "@/assets/images/spot-cau-dat-tea-hill.png";
+
+const VNA_BASE = "https://www.vietnamairlines.com";
 
 export const SPOT_IMAGES_BY_ID: Record<string, string> = {
-  "1": hanMarketImage,
-  "2": pinkCathedralImage,
-  "3": dragonBridgeImage,
-  "4": hanRiverCruiseImage,
-  "5": myKheBeachImage,
-  "6": sonTraNightMarketImage,
-  "7": linhUngPagodaImage,
-  "8": baNaHillsImage,
-  "9": marbleMountainsImage,
-  "10": anBangBeachImage,
-  "11": basketBoatImage,
-  "12": hoiAnOldTownImage,
-  "13": lanternBoatImage,
-  "14": mikazukiImage,
-  "15": hotSpringParkImage,
-  "16": mySonSanctuaryImage,
+  "1": `${VNA_BASE}/content/dam/legacy-site-assets/SEO-images/2025%20SEO/Traffic%20TV/da-lat-co-gi-choi/ho-xuan-huong-khoac-len-minh-ve-dep-tho-mong.jpg`,
+  "2": `${VNA_BASE}/content/dam/legacy-site-assets/SEO-images/2025%20SEO/Traffic%20TV/da-lat-co-gi-choi/quang-truong-lam-vien-la-dia-diem-check-in-nu-hoa-atiso-khi-den-da-lat.jpg`,
+  "3": `${VNA_BASE}/content/dam/legacy-site-assets/SEO-images/2025%20SEO/Traffic%20TV/da-lat-co-gi-choi/nha-tho-con-ga-noi-bat-voi-kien-truc-gothic-co-kinh.jpg`,
+  "4": `${VNA_BASE}/content/dam/legacy-site-assets/SEO-images/2025%20SEO/Traffic%20TV/da-lat-co-gi-choi/dinh-bao-dai-la-noi-luu-giu-cac-phong-lam-viec-cua-vua-bao-dai.jpg`,
+  "5": `${VNA_BASE}/content/dam/legacy-site-assets/SEO-images/2025%20SEO/Traffic%20TV/da-lat-co-gi-choi/ga-da-lat-la-mot-trong-nhung-nha-ga-co-dep-nhat-dong-duong.jpg`,
+  "6": spotValleyOfLoveImage,
+  "7": spotLangbiangImage,
+  "8": spotTrucLamImage,
+  "9": spotDalatNightMarketImage,
+  "10": spotDomaineDeMarieImage,
+  "11": `${VNA_BASE}/content/dam/legacy-site-assets/SEO-images/2025%20SEO/Traffic%20TV/da-lat-co-gi-choi/thac-datanla-tua-buc-tranh-hung-vi.jpg`,
+  "12": `${VNA_BASE}/content/dam/legacy-site-assets/SEO-images/2025%20SEO/Traffic%20TV/da-lat-co-gi-choi/ho-tuyen-lam-hien-len-nhu-mot-buc-tranh-son-thuy-huu-tinh.jpg`,
+  "13": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Linh_Phuoc_pagoda%2C_Da_Lat.jpg",
+  "14": spotCauDatTeaHillImage,
+  "15": `${VNA_BASE}/content/dam/legacy-site-assets/SEO-images/2025%20SEO/Traffic%20TV/da-lat-co-gi-choi/duong-ham-dat-set-gay-an-tuong-boi-nhieu-cong-trinh-kien-truc-noi-tieng-duoc-hoan-thien-ti-mi-tu-dat-set.jpg`,
+  "16": "https://images.trvl-media.com/place/553248622626023394/c2a62816-c20e-4b0d-847b-fc1f8b03be1f.jpg?h=580&impolicy=fcrop&q=mediumHigh&w=1040",
 };
 
-export const DEFAULT_SPOT_IMAGE = "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=400&h=300&fit=crop";
+export const DEFAULT_SPOT_IMAGE = SPOT_IMAGES_BY_ID["1"];
 
 export function getSpotImage(spotId: string): string {
   return SPOT_IMAGES_BY_ID[spotId] || DEFAULT_SPOT_IMAGE;

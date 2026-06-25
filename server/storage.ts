@@ -15,7 +15,8 @@ import {
   type Subscription, type InsertSubscription,
   type CouponUsage, type InsertCouponUsage,
   type PremiumGuide, type InsertPremiumGuide,
-  type BusinessRegistration, type InsertBusinessRegistration
+  type BusinessRegistration, type InsertBusinessRegistration,
+  type PasswordResetToken, type InsertPasswordResetToken
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -38,6 +39,13 @@ export interface IStorage {
   deleteSession(token: string): Promise<void>;
   deleteUserSessions(userId: string): Promise<void>;
   updateSessionActivity(token: string): Promise<void>;
+
+  // Password reset token methods
+  createPasswordResetToken(data: InsertPasswordResetToken): Promise<PasswordResetToken>;
+  getPasswordResetToken(token: string): Promise<PasswordResetToken | undefined>;
+  markPasswordResetTokenUsed(token: string): Promise<void>;
+  updateUserPassword(userId: string, hashedPassword: string): Promise<User | undefined>;
+  updatePasswordChangeReminder(userId: string): Promise<void>;
   
   // Business Profile methods
   getBusinessProfile(userId: string): Promise<BusinessProfile | undefined>;
@@ -199,25 +207,25 @@ export class MemStorage implements IStorage {
       {
         name: "My Khe Beach",
         nameKo: "미케 비치",
-        description: "다낭에서 가장 유명한 해변으로, 포브스가 선정한 세계 6대 해변 중 하나입니다. 부드러운 백사장과 맑은 물이 특징입니다.",
+        description: "달랏에서 가장 유명한 해변으로, 포브스가 선정한 세계 6대 해변 중 하나입니다. 부드러운 백사장과 맑은 물이 특징입니다.",
         category: "beach",
         imageUrl: "https://images.unsplash.com/photo-1559628233-100c798642d4?w=800&q=80",
         rating: 4.8,
         reviewCount: 2341,
         price: 0,
-        address: "My An, Ngu Hanh Son, Da Nang",
+        address: "My An, Ngu Hanh Son, Dalat",
         featured: true,
       },
       {
         name: "Marble Mountains",
         nameKo: "오행산 (마블 마운틴)",
-        description: "다섯 개의 대리석 산으로 이루어진 명소로, 불교 사원과 동굴이 있습니다. 정상에서 다낭 시내와 해변을 한눈에 볼 수 있습니다.",
+        description: "다섯 개의 대리석 산으로 이루어진 명소로, 불교 사원과 동굴이 있습니다. 정상에서 달랏 시내와 해변을 한눈에 볼 수 있습니다.",
         category: "history",
         imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=800&q=80",
         rating: 4.6,
         reviewCount: 1872,
         price: 40000,
-        address: "Hoa Hai, Ngu Hanh Son, Da Nang",
+        address: "Hoa Hai, Ngu Hanh Son, Dalat",
         featured: true,
       },
       {
@@ -229,31 +237,31 @@ export class MemStorage implements IStorage {
         rating: 4.7,
         reviewCount: 3456,
         price: 850000,
-        address: "An Son, Hoa Ninh, Hoa Vang, Da Nang",
+        address: "An Son, Hoa Ninh, Hoa Vang, Dalat",
         featured: true,
       },
       {
         name: "Dragon Bridge",
         nameKo: "용다리 (드래곤 브릿지)",
-        description: "다낭의 상징인 용 모양 다리. 주말 밤에는 용이 불과 물을 뿜는 쇼가 펼쳐집니다.",
+        description: "달랏의 상징인 용 모양 다리. 주말 밤에는 용이 불과 물을 뿜는 쇼가 펼쳐집니다.",
         category: "nightlife",
         imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=800&q=80",
         rating: 4.5,
         reviewCount: 2156,
         price: 0,
-        address: "An Hai Trung, Son Tra, Da Nang",
+        address: "An Hai Trung, Son Tra, Dalat",
         featured: false,
       },
       {
         name: "Han Market",
         nameKo: "한 시장",
-        description: "다낭 최대의 재래시장으로 현지 음식, 기념품, 의류 등을 구매할 수 있습니다.",
+        description: "달랏 최대의 재래시장으로 현지 음식, 기념품, 의류 등을 구매할 수 있습니다.",
         category: "shopping",
         imageUrl: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80",
         rating: 4.3,
         reviewCount: 1543,
         price: 0,
-        address: "119 Tran Phu, Hai Chau, Da Nang",
+        address: "119 Tran Phu, Hai Chau, Dalat",
         featured: false,
       },
       {
@@ -265,7 +273,7 @@ export class MemStorage implements IStorage {
         rating: 4.6,
         reviewCount: 1234,
         price: 0,
-        address: "Son Tra, Da Nang",
+        address: "Son Tra, Dalat",
         featured: false,
       },
     ];
@@ -280,7 +288,7 @@ export class MemStorage implements IStorage {
         rating: 4.7,
         reviewCount: 856,
         priceRange: "₩₩",
-        address: "4 Bach Dang, Hai Chau, Da Nang",
+        address: "4 Bach Dang, Hai Chau, Dalat",
         featured: true,
       },
       {
@@ -292,19 +300,19 @@ export class MemStorage implements IStorage {
         rating: 4.5,
         reviewCount: 1243,
         priceRange: "₩₩₩",
-        address: "K24/8 Hoang Sa, Son Tra, Da Nang",
+        address: "K24/8 Hoang Sa, Son Tra, Dalat",
         featured: true,
       },
       {
         name: "Bun Cha Ca 109",
         nameKo: "분짜까 109",
-        description: "다낭 스타일의 분짜까(생선 어묵 쌀국수)로 유명한 현지 맛집. 아침 식사로 인기가 많습니다.",
+        description: "달랏 스타일의 분짜까(생선 어묵 쌀국수)로 유명한 현지 맛집. 아침 식사로 인기가 많습니다.",
         cuisine: "베트남 로컬",
         imageUrl: "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=800&q=80",
         rating: 4.4,
         reviewCount: 678,
         priceRange: "₩",
-        address: "109 Nguyen Chi Thanh, Hai Chau, Da Nang",
+        address: "109 Nguyen Chi Thanh, Hai Chau, Dalat",
         featured: true,
       },
       {
@@ -316,34 +324,34 @@ export class MemStorage implements IStorage {
         rating: 4.6,
         reviewCount: 432,
         priceRange: "₩₩₩₩",
-        address: "150 Bach Dang, Hai Chau, Da Nang",
+        address: "150 Bach Dang, Hai Chau, Dalat",
         featured: false,
       },
       {
         name: "Banh Mi Ba Lan",
         nameKo: "반미 바란",
-        description: "다낭에서 가장 유명한 반미 가게. 바삭한 바게트와 다양한 속재료가 특징입니다.",
+        description: "달랏에서 가장 유명한 반미 가게. 바삭한 바게트와 다양한 속재료가 특징입니다.",
         cuisine: "스트리트 푸드",
         imageUrl: "https://images.unsplash.com/photo-1600688640154-9619e002df30?w=800&q=80",
         rating: 4.8,
         reviewCount: 987,
         priceRange: "₩",
-        address: "26 Le Duan, Hai Chau, Da Nang",
+        address: "26 Le Duan, Hai Chau, Dalat",
         featured: false,
       },
     ];
 
     const accommodationsData: InsertAccommodation[] = [
       {
-        name: "InterContinental Danang",
-        nameKo: "인터컨티넨탈 다낭",
+        name: "InterContinental Dalat",
+        nameKo: "인터컨티넨탈 달랏",
         description: "선짜 반도에 위치한 최고급 리조트. 프라이빗 비치와 세계적 수준의 스파를 갖추고 있습니다.",
         type: "리조트",
         imageUrl: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
         rating: 4.9,
         reviewCount: 1567,
         pricePerNight: 450000,
-        address: "Son Tra Peninsula, Da Nang",
+        address: "Son Tra Peninsula, Dalat",
         amenities: ["wifi", "parking", "breakfast", "pool", "spa"],
         featured: true,
       },
@@ -361,28 +369,28 @@ export class MemStorage implements IStorage {
         featured: true,
       },
       {
-        name: "Novotel Danang Premier",
-        nameKo: "노보텔 다낭 프리미어",
+        name: "Novotel Dalat Premier",
+        nameKo: "노보텔 달랏 프리미어",
         description: "한강변에 위치한 모던한 호텔. 드래곤 브릿지 뷰가 인상적이며 시내 접근성이 좋습니다.",
         type: "호텔",
         imageUrl: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
         rating: 4.5,
         reviewCount: 876,
         pricePerNight: 150000,
-        address: "36 Bach Dang, Hai Chau, Da Nang",
+        address: "36 Bach Dang, Hai Chau, Dalat",
         amenities: ["wifi", "parking", "breakfast"],
         featured: true,
       },
       {
-        name: "Fivitel Danang",
-        nameKo: "파이비텔 다낭",
+        name: "Fivitel Dalat",
+        nameKo: "파이비텔 달랏",
         description: "합리적인 가격에 깨끗하고 현대적인 시설을 제공하는 부티크 호텔.",
         type: "호텔",
         imageUrl: "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80",
         rating: 4.3,
         reviewCount: 543,
         pricePerNight: 80000,
-        address: "162 Nguyen Van Linh, Hai Chau, Da Nang",
+        address: "162 Nguyen Van Linh, Hai Chau, Dalat",
         amenities: ["wifi", "breakfast"],
         featured: false,
       },
@@ -395,7 +403,7 @@ export class MemStorage implements IStorage {
         rating: 4.4,
         reviewCount: 432,
         pricePerNight: 25000,
-        address: "7 An Thuong 26, Ngu Hanh Son, Da Nang",
+        address: "7 An Thuong 26, Ngu Hanh Son, Dalat",
         amenities: ["wifi"],
         featured: false,
       },
@@ -1126,6 +1134,32 @@ export class MemStorage implements IStorage {
     };
     this.businessInquiries.set(id, updated);
     return updated;
+  }
+
+  async createPasswordResetToken(data: InsertPasswordResetToken): Promise<PasswordResetToken> {
+    return {
+      id: randomUUID(),
+      ...data,
+      used: data.used ?? false,
+      createdAt: new Date(),
+    };
+  }
+
+  async getPasswordResetToken(_token: string): Promise<PasswordResetToken | undefined> {
+    return undefined;
+  }
+
+  async markPasswordResetTokenUsed(_token: string): Promise<void> {}
+
+  async updateUserPassword(userId: string, hashedPassword: string): Promise<User | undefined> {
+    return this.updateUser(userId, {
+      password: hashedPassword,
+      passwordLastChangedAt: new Date(),
+    });
+  }
+
+  async updatePasswordChangeReminder(userId: string): Promise<void> {
+    await this.updateUser(userId, { passwordChangeRemindedAt: new Date() });
   }
 
   // Partner stubs (MemStorage not used in production)

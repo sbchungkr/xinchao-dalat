@@ -9,34 +9,34 @@ export default function Community() {
   const { primaryColor } = useTheme();
   
   const youtubers = [
-    { name: "다낭이쁜이", subscribers: "20.3만명", desc: "다낭 현지정보, 썬스파 운영", url: "https://www.youtube.com/@danangcutie" },
+    { name: "달랏이쁜이", subscribers: "20.3만명", desc: "달랏 현지정보, 썬스파 운영", url: "https://www.youtube.com/@dalatcutie" },
     { name: "하씨와 박도린이", subscribers: "9.51만명", desc: "한베커플, 에피소드, 현지정보", url: "https://www.youtube.com/@HassiDorin" },
-    { name: "뷰모리", subscribers: "8.4만명", desc: "다낭·나트랑 여행정보, 뷰모리 기념품샵 운영", url: "https://www.youtube.com/@viewmory" },
-    { name: "다낭오가네", subscribers: "7.5만명", desc: "한베커플 가족 에피소드, 골프여행사 운영", url: "https://www.youtube.com/@%EB%8B%A4%EB%82%AD%EC%98%A4%EA%B0%80%EB%84%A4" },
-    { name: "다낭 홈타이거", subscribers: "7.23만명", desc: "베트남 밤문화, 유흥정보 중심", url: "https://www.youtube.com/@jayd3533" },
+    { name: "뷰모리", subscribers: "8.4만명", desc: "달랏·나트랑 여행정보, 뷰모리 기념품샵 운영", url: "https://www.youtube.com/@viewmory" },
+    { name: "달랏오가네", subscribers: "7.5만명", desc: "한베커플 가족 에피소드, 골프여행사 운영", url: "https://www.youtube.com/@%EB%8B%A4%EB%82%AD%EC%98%A4%EA%B0%80%EB%84%A4" },
+    { name: "달랏 홈타이거", subscribers: "7.23만명", desc: "베트남 밤문화, 유흥정보 중심", url: "https://www.youtube.com/@jayd3533" },
     { name: "노는남자 꾸기", subscribers: "6.76만명", desc: "한베커플 생활 에피소드, 유흥업소 소개", url: "https://www.youtube.com/@ggoogi" },
-    { name: "다낭맨", subscribers: "4.12만명", desc: "한베커플 가족 에피소드, 베리굿샵 운영", url: "https://www.youtube.com/@danangman1341" },
+    { name: "달랏맨", subscribers: "4.12만명", desc: "한베커플 가족 에피소드, 베리굿샵 운영", url: "https://www.youtube.com/@dalatman1341" },
     { name: "브이몽TV", subscribers: "4만명", desc: "현지정보, 브이몽 기념품샵 운영", url: "https://www.youtube.com/@vmongtv" },
     { name: "베트남 돌총각", subscribers: "2.63만명", desc: "현지정보, 동마켓 운영", url: "https://www.youtube.com/@dolchonggak-vn" },
     { name: "서도리", subscribers: "2.06만명", desc: "현지정보, 로컬맛집 먹방", url: "https://www.youtube.com/@seo.do_ri" },
-    { name: "다낭스타", subscribers: "8.48천명", desc: "한베커플 현지정보, 여행정보, 로컬맛집", url: "https://www.youtube.com/@danangstar" },
-    { name: "다낭이지", subscribers: "8.45천명", desc: "현지정보, 로컬맛집, 마사지, 카페 정보", url: "https://www.youtube.com/@danangeasy" },
-    { name: "다낭조타낭", subscribers: "8.1천명", desc: "현지정보, 다낭 생활 정보", url: "https://www.youtube.com/@%EB%8B%A4%EB%82%AD%EC%A1%B0%ED%83%80%EB%82%AD" },
+    { name: "달랏스타", subscribers: "8.48천명", desc: "한베커플 현지정보, 여행정보, 로컬맛집", url: "https://www.youtube.com/@dalatstar" },
+    { name: "달랏이지", subscribers: "8.45천명", desc: "현지정보, 로컬맛집, 마사지, 카페 정보", url: "https://www.youtube.com/@dalateasy" },
+    { name: "달랏조타낭", subscribers: "8.1천명", desc: "현지정보, 달랏 생활 정보", url: "https://www.youtube.com/@%EB%8B%A4%EB%82%AD%EC%A1%B0%ED%83%80%EB%82%AD" },
     { name: "망고크루", subscribers: "7.25천명", desc: "생활정보, 쇼핑정보", url: "https://www.youtube.com/@%EB%A7%9D%EA%B3%A0%ED%81%AC%EB%A3%A8_MangoCrew" },
-    { name: "다낭왕 레오", subscribers: "2.71천명", desc: "식당정보 중심", url: "https://www.youtube.com/@danangkingleo" },
-    { name: "다낭 정", subscribers: "1.36천명", desc: "다낭 토박이, 맛집·카페·부동산 정보, 로컬 생활 브이로그", url: "https://www.youtube.com/@danangliving19" }
+    { name: "달랏왕 레오", subscribers: "2.71천명", desc: "식당정보 중심", url: "https://www.youtube.com/@dalatkingleo" },
+    { name: "달랏 정", subscribers: "1.36천명", desc: "달랏 토박이, 맛집·카페·부동산 정보, 로컬 생활 브이로그", url: "https://www.youtube.com/@dalatliving19" }
   ];
 
   const communities = [
     {
       type: "cafe",
-      title: "다낭관련 네이버카페",
+      title: "달랏관련 네이버카페",
       items: [
-        { name: "다낭도깨비", url: "https://cafe.naver.com/happyibook" },
-        { name: "다낭고스트", url: "https://cafe.naver.com/warcraftgamemap" },
+        { name: "달랏도깨비", url: "https://cafe.naver.com/happyibook" },
+        { name: "달랏고스트", url: "https://cafe.naver.com/warcraftgamemap" },
         { name: "베트남보물창고", url: "https://cafe.naver.com/grownman" },
         { name: "다사남", url: "https://cafe.naver.com/luvya" },
-        { name: "다낭아지트", url: "https://cafe.naver.com/fobn" },
+        { name: "달랏아지트", url: "https://cafe.naver.com/fobn" },
         { name: "베트남플레이", url: "https://cafe.naver.com/bnteam1" }
       ]
     },
@@ -44,7 +44,7 @@ export default function Community() {
       type: "kakao",
       title: "카카오톡 단톡방",
       items: [
-        { name: "씬짜오 다낭 여행 가이드", url: "" }
+        { name: "씬짜오 달랏 여행 가이드", url: "" }
       ]
     }
   ];
@@ -82,7 +82,7 @@ export default function Community() {
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader 
-        title="다낭 커뮤니티"
+        title="달랏 커뮤니티"
         subtitle="유튜브/카페/단톡방"
         icon={Users}
       />
@@ -98,7 +98,7 @@ export default function Community() {
                 <Play className="w-5 h-5 text-white fill-white" />
               </div>
               <div>
-                <h2 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">다낭 주재 유튜버</h2>
+                <h2 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">달랏 주재 유튜버</h2>
                 <p className="text-xs text-[#666666] dark:text-[#BBBBBB]">2026년 1월 구독자수 내림차순</p>
               </div>
             </div>

@@ -3,7 +3,7 @@ import { Link, useSearch, useLocation } from "wouter";
 import {
   ChevronDown, ChevronUp, Lightbulb, Heart, X,
   Car, ClipboardCheck, Smartphone, Banknote, AlertTriangle,
-  Wallet, Zap, FileCheck, Luggage, AlertCircle, Shield, CreditCard,
+  Wallet, FileCheck, Luggage, AlertCircle, Shield, CreditCard,
   MapPin, ShoppingBag, Info, Settings, Calendar, MessageCircle,
   Phone, Flag, Compass, ArrowLeft, Plane, Map, type LucideIcon
 } from "lucide-react";
@@ -26,7 +26,7 @@ import golfImage from "@assets/stock_images/golf_course_green_fi_e88abbe9.jpg";
 import weatherImage from "@assets/stock_images/tropical_weather_sun_762f4201.jpg";
 import clothingImage from "@assets/stock_images/summer_clothing_fash_22528b3f.jpg";
 import seasonImage from "@assets/stock_images/beach_sunset_summer__0158e0ea.jpg";
-import photoImage from "@assets/stock_images/danang_photo_spot_new.jpg";
+import photoImage from "@assets/stock_images/dalat_photo_spot_new.jpg";
 import electricImage from "@assets/stock_images/electric_power_outle_27471770.jpg";
 import restaurantImage from "@assets/stock_images/restaurant_tips_new.jpg";
 import cafeImage from "@assets/stock_images/coffee_cafe_latte_ar_244e3f73.jpg";
@@ -73,21 +73,20 @@ const airportSections = [
   { id: "usim", icon: Smartphone, name: "유심", image: usimImage },
   { id: "exchange", icon: Banknote, name: "공항환전/ATM", image: "https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=400&h=300&fit=crop" },
   { id: "transport", icon: Car, name: "시내 이동방법", image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&h=300&fit=crop" },
-  { id: "grab", icon: Car, name: "다낭공항 그랩 가이드", image: grabImage },
+  { id: "grab", icon: Car, name: "달랏공항 택시 가이드", image: grabImage },
 ];
 
 const transportOptions = [
-  { method: "그랩 (Grab)", time: "20-30분", price: "10-15만동", tip: "가장 추천! 바가지 없음" },
-  { method: "택시", time: "20-30분", price: "15-20만동", tip: "비나선/마이린 택시만 이용" },
-  { method: "호텔 픽업", time: "20-30분", price: "무료~유료", tip: "호텔에 사전 요청" },
-  { method: "픽업 서비스", time: "20-30분", price: "20-30만동", tip: "픽업 서비스업체에 미리 예약" },
+  { method: "공항 셔틀/리무진", time: "45-60분", price: "4-6만동", tip: "혼자 이동할 때 가장 저렴" },
+  { method: "라도택시/공항택시", time: "35-45분", price: "25-35만동", tip: "탑승 전 정액요금 확인" },
+  { method: "Grab/Xanh SM 호출", time: "35-50분", price: "앱 표시요금", tip: "배차 취소·대기 가능" },
+  { method: "호텔 픽업/전용차", time: "35-45분", price: "30-50만동", tip: "밤 도착·짐 많을 때 추천" },
 ];
 
 const usimTips = [
-  "한국에서 인터넷으로 사전구입 → 다낭도착 후 자가 교체",
-  "한국에서 인터넷으로 유심 구입 후 인천공항 수령 → 다낭도착 후 자가 교체",
-  "한국에서 인터넷(klook, kkday, 트립닷컴 등)으로 유심 구입 → 다낭공항 그랩존 근처 사무실에서 수령(직원이 교체해 줌)",
-  "다낭공항 로비에서 구입 및 교체(직원이 교체해 줌)",
+  "한국에서 인터넷으로 사전구입 → 달랏도착 후 자가 교체",
+  "한국에서 인터넷으로 유심 구입 후 인천공항 수령 → 달랏도착 후 자가 교체",
+  "달랏공항 로비에서 구입 및 교체(직원이 교체해 줌)",
   "시내 이동후 대리점에서 구입 및 교체(유심 구입시 여권필요, 직원이 교체해 줌)",
   "유심교체 후 기존유심은 유심트레이 핀과 함께 잘 보관할것",
 ];
@@ -110,8 +109,8 @@ const emergencyCards = [
 type MainCategory = "tips" | "airport" | "emergency" | null;
 
 const CATEGORY_CARDS: { id: MainCategory; label: string; sublabel: string; image: string; icon: LucideIcon }[] = [
-  { id: "airport", label: "공항입국 가이드", sublabel: "입국수속·유심·환전·그랩", image: immigrationImage, icon: Plane },
-  { id: "tips", label: "다낭여행 팁", sublabel: "교통·맛집·쇼핑·날씨 등 꿀팁", image: transportImage, icon: Map },
+  { id: "airport", label: "공항입국 가이드", sublabel: "입국수속·유심·환전·택시", image: immigrationImage, icon: Plane },
+  { id: "tips", label: "달랏여행 팁", sublabel: "교통·맛집·쇼핑·날씨 등 꿀팁", image: transportImage, icon: Map },
   { id: "emergency", label: "긴급상황 발생시", sublabel: "긴급전화·여권분실·도난 등", image: emergencyCallImage, icon: AlertTriangle },
 ];
 
@@ -192,20 +191,6 @@ export default function TravelTips() {
       case "immigration":
         return (
           <div className="space-y-4">
-            <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
-              <div className="flex items-center gap-2 mb-2">
-                <Zap className="w-4 h-4" style={{ color: primaryColor }} />
-                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">패스트트랙 (Fast Track)</p>
-              </div>
-              <div className="text-sm text-[#666666] dark:text-[#BBBBBB] leading-relaxed space-y-1">
-                <p>유료 서비스로 입국심사 대기줄을 건너뛰고 VIP 전용 통로로 빠르게 통과 가능</p>
-                <p>성수기·가족 여행 시 대기 시간 대폭 단축(사전 예약 필수)</p>
-                <p>패스트 트랙으로 입국심사는 빠르게 통과해도 위탁수하물 수령시까지 시간이 꽤 걸릴 수 있음</p>
-                <p className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">패스트트랙 비용</p>
-                <p>입국 패스트트랙: 1인당 11,000~13,000원선</p>
-                <p>출국 패스트트랙: 1인당 22,000~23,000원선</p>
-              </div>
-            </div>
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
               <div className="flex items-center gap-2 mb-2">
                 <FileCheck className="w-4 h-4" style={{ color: primaryColor }} />
@@ -298,18 +283,25 @@ export default function TravelTips() {
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
               <div className="flex items-center gap-2 mb-1">
                 <Banknote className="w-4 h-4" style={{ color: primaryColor }} />
-                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">환전소</p>
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">환전 준비</p>
               </div>
-              <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">입국장 바깥쪽에 환전소 있음(새벽까지 운영)</p>
-              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1">5만원권 환전가능 (시내까지 이동시 필요한 소액만 환전추천)</p>
+              <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">리엔크엉 공항은 터미널 규모가 크지 않아 환전 선택지가 제한적입니다.</p>
+              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1">한국에서 소액 베트남동을 준비하거나, 공항에서는 시내 이동비 정도만 소액 환전하는 것을 추천합니다.</p>
             </div>
             <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
               <div className="flex items-center gap-2 mb-1">
                 <CreditCard className="w-4 h-4" style={{ color: primaryColor }} />
-                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">ATM 위치</p>
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">ATM 이용</p>
               </div>
-              <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">입국장을 나와 오른쪽에 BIDV ATM, 출국장 2층에 Vietin ATM 있음</p>
-              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1">두 ATM 모두 하나 트래블로그 유니온페이 카드만 출금 수수료 무료</p>
+              <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">공항 ATM은 위치와 운영 상태가 바뀔 수 있으므로 현장 안내판을 확인하세요.</p>
+              <p className="text-sm text-[#666666] dark:text-[#BBBBBB] mt-1">국제카드 출금은 카드사·ATM 운영사 수수료가 붙을 수 있어 큰 금액은 시내 은행 ATM 이용이 더 안정적입니다.</p>
+            </div>
+            <div className="p-3 bg-[#F8F9FA] dark:bg-[#353739] rounded-xl">
+              <div className="flex items-center gap-2 mb-1">
+                <Wallet className="w-4 h-4" style={{ color: primaryColor }} />
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">현금 사용 팁</p>
+              </div>
+              <p className="text-sm text-[#666666] dark:text-[#BBBBBB]">셔틀버스나 일부 택시는 현금 결제가 편합니다. 5만동, 10만동, 20만동권을 나눠 준비하면 잔돈 문제를 줄일 수 있습니다.</p>
             </div>
           </div>
         );
@@ -336,15 +328,15 @@ export default function TravelTips() {
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <MapPin className="w-4 h-4" style={{ color: primaryColor }} />
-                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">그랩 이용방법</p>
+                <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">달랏공항 택시 이용방법</p>
               </div>
               <ol className="space-y-2">
                 {[
-                  "입국장 출구로 나옴 → 횡단보도 건넌 후 좌측으로 '그랩 픽업존' 표지판 따라 이동",
-                  "Grab 앱에서 목적지 입력, 4인승, 7인승 혹은 고급 차량 호출",
-                  "배정된 차량번호 정확히 확인 후 탑승",
-                  "도움이 필요하면 그랩존에 상주하는 그랩직원의 도움을 받을것",
-                  "차량 도착까지 5-10분 소요(간혹 기사가 Call을 취소하는 경우 시간이 더 소요됨)",
+                  "입국장 밖 공식 택시 승차장 또는 공항 택시 카운터를 먼저 확인",
+                  "라도택시(Lado Taxi), 마이린(Mai Linh), 비나선(Vinasun) 등 회사명과 차량번호 확인",
+                  "시내 호텔까지 정액요금인지 미터요금인지 탑승 전 확인",
+                  "Grab, Xanh SM 등 호출앱은 가능하면 앱에 표시된 차량번호와 요금을 확인 후 탑승",
+                  "앱 호출 차량은 공항 진입·대기 상황에 따라 기사 취소나 픽업 위치 변경이 생길 수 있음",
                 ].map((step, idx) => (
                   <li key={idx} className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
                     <span className="font-medium" style={{ color: primaryColor }}>{idx + 1}.</span>
@@ -359,11 +351,11 @@ export default function TravelTips() {
                 <span className="text-sm font-semibold text-red-600">주의사항</span>
               </div>
               <ul className="space-y-2">
-                {[
-                  "공항 내 호객행위 택시 이용금지 (바가지 위험)",
-                  "Grab을 대신 잡아주겠다고 호객하거나 스마트폰을 보자고 하면 사기꾼이니 피할것",
-                  "그랩 앱 미리 설치 및 결제수단 등록 필수",
-                  "Grab에 미리 결제카드를 등록해 놓은 경우 공항에서 출차시 기사가 톨게이트에 지불하는 주차비도 포함되서 결제되므로 목적지 도착시 현금지급 필요없음",
+                {[ 
+                  "호객 택시는 목적지 도착 후 추가요금을 요구할 수 있으니 피하는 것이 안전",
+                  "기사에게 스마트폰을 넘겨주지 말고 목적지는 직접 지도에서 확인",
+                  "정액 택시는 출발 전 총액과 통화 단위(VND)를 확인",
+                  "앱 호출 시 공항 주차비·대기료가 별도로 붙는지 앱 화면과 기사에게 확인",
                 ].map((note, idx) => (
                   <li key={idx} className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
                     <span className="mt-0.5">•</span>
@@ -379,9 +371,10 @@ export default function TravelTips() {
               </div>
               <div className="space-y-1 text-sm text-[#666666] dark:text-[#BBBBBB]">
                 {[
-                  { dest: "미케비치", price: "약 10-15만동", time: "25분-30분" },
-                  { dest: "한시장", price: "약 8-10만동", time: "15분-20분" },
-                  { dest: "호이안", price: "약 35-45만동", time: "50분-1시간" },
+                  { dest: "달랏 시내/쑤언흐엉 호수", price: "약 25-35만동", time: "35-45분" },
+                  { dest: "야시장/럼비엔 광장", price: "약 25-35만동", time: "35-45분" },
+                  { dest: "뚜옌럼 호수 리조트권", price: "약 30-45만동", time: "35-50분" },
+                  { dest: "셔틀/리무진 버스", price: "약 4-6만동", time: "45-60분" },
                 ].map((r, idx) => (
                   <div key={idx} className="flex items-center justify-between">
                     <span>{r.dest}</span>
@@ -393,7 +386,7 @@ export default function TravelTips() {
                   </div>
                 ))}
               </div>
-              <p className="text-[#999999] mt-2 text-[13px]">그랩요금은 탑승시간, 날씨, 공휴일에 따라 달라질 수 있음</p>
+              <p className="text-[#999999] mt-2 text-[13px]">요금은 시간대, 차량 종류, 공항 대기 상황, 호출앱 수요에 따라 달라질 수 있음</p>
             </div>
             <div className="rounded-xl p-3" style={{ backgroundColor: `${primaryColor}10` }}>
               <div className="flex items-center gap-2 mb-2">
@@ -402,9 +395,10 @@ export default function TravelTips() {
               </div>
               <ul className="space-y-1.5">
                 {[
-                  "유심이 없는경우 공항 와이파이 연결하여 그랩 호출가능",
-                  "현금/카드 결제 모두 가능",
-                  "Grab앱과 비슷한 inDrive앱이나 XanhSM앱을 이용해서 호출 가능",
+                  "혼자 여행이면 공항 셔틀/리무진이 가장 저렴한 선택",
+                  "2인 이상이거나 짐이 많으면 정액 택시나 호텔 픽업이 편함",
+                  "밤 도착 항공편은 셔틀 운행 여부가 제한될 수 있어 호텔 픽업이나 택시를 미리 준비",
+                  "Grab 외에도 Lado Taxi, Xanh SM 등 현지에서 쓰는 앱을 함께 준비하면 배차 실패에 대비 가능",
                 ].map((tip, idx) => (
                   <li key={idx} className="flex items-start gap-2 text-sm text-[#666666] dark:text-[#BBBBBB]">
                     <span className="text-[#999999] mt-0.5">•</span>
@@ -422,40 +416,47 @@ export default function TravelTips() {
 
   const currentTipsSection = travelTipsData.sections.find(s => s.id === expandedSection);
   const currentAirportSection = airportSections.find(s => s.id === expandedSection);
+  const shortcutCardClass = "group relative overflow-hidden rounded-[14px] border border-white/70 dark:border-white/5 bg-white/95 shadow-[0_10px_30px_rgba(0,0,0,0.05)] transition-all duration-200 cursor-pointer active:scale-[0.99] lg:hover:-translate-y-0.5 lg:hover:shadow-[0_16px_38px_rgba(0,0,0,0.08)] aspect-[21/9] lg:aspect-[2/1] text-left w-full";
+  const shortcutSubtitleClass = "text-left text-[12px] text-white/85 mt-1 leading-snug";
+  const gridCardClass = "bg-white/95 dark:bg-[#1C1C1E] rounded-[14px] border border-white/70 dark:border-white/5 overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_16px_38px_rgba(0,0,0,0.08)] transition-all duration-200 text-left cursor-pointer active:scale-[0.99]";
+  const gridImageClass = "relative aspect-[16/10] lg:aspect-[5/3]";
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
+    <div className="min-h-screen bg-[#F5F5F7] dark:bg-[#111214] pb-20">
       <PageHeader
-        title="다낭여행 도우미"
-        subtitle="다낭 여행에 유용한 정보"
+        title="달랏여행 도우미"
+        subtitle="달랏 여행에 유용한 정보"
         icon={Lightbulb}
         showBack={mainCategory !== null}
         onBack={mainCategory !== null ? () => { setMainCategory(null); setExpandedSection(null); } : undefined}
       />
 
-      <main className="px-4 py-4 max-w-lg lg:max-w-7xl mx-auto">
-        {/* 다낭여행 도우미 - 카테고리 미선택 시에만 표시 */}
+      <main className="px-4 py-5 max-w-lg lg:max-w-6xl mx-auto">
+        {/* 달랏여행 도우미 - 카테고리 미선택 시에만 표시 */}
         {mainCategory === null && (
           <>
-            <h2 className="text-[18px] font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-1.5">
-              <Compass className="w-5 h-5" style={{ color: primaryColor }} />
-              다낭여행 도우미
-            </h2>
+            <div className="mb-5">
+              <p className="text-[13px] font-semibold text-[#8E8E93] dark:text-[#98989D]">DALAT TRAVEL HELPER</p>
+              <h2 className="mt-1 text-[28px] leading-tight font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] flex items-center gap-2">
+                <Compass className="w-6 h-6" style={{ color: primaryColor }} />
+                달랏여행 도우미
+              </h2>
+            </div>
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-2 mb-4">
               {/* 1. 나만의 여행 일정표 */}
               <Link href="/itinerary?from=travel-tips" className="block">
                 <div
-                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[21/9]"
+                  className={shortcutCardClass}
                   data-testid="card-itinerary-shortcut"
                 >
                   <img src={itineraryCardThumb} alt="나만의 여행 일정표" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-3">
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
-                      <h3 className="text-base font-bold text-white leading-tight">나만의 여행 일정표</h3>
+                      <h3 className="text-[17px] font-semibold text-white leading-tight">나만의 여행 일정표</h3>
                     </div>
-                    <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">다낭 여행 일정을 계획하고 관리해요</p>
+                    <p className={shortcutSubtitleClass}>달랏 여행 일정을 계획하고 관리해요</p>
                   </div>
                 </div>
               </Link>
@@ -463,52 +464,52 @@ export default function TravelTips() {
               {(() => { const card = CATEGORY_CARDS.find(c => c.id === "airport")!; const IconComponent = card.icon; return (
                 <button
                   onClick={() => selectCategory(card.id)}
-                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[21/9] text-left w-full"
+                  className={shortcutCardClass}
                   data-testid={`category-card-${card.id}`}
                 >
                   <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-3">
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
                     <div className="flex items-center gap-2">
                       <IconComponent className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
-                      <h3 className="text-base font-bold text-white leading-tight">{card.label}</h3>
+                      <h3 className="text-[17px] font-semibold text-white leading-tight">{card.label}</h3>
                     </div>
-                    <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">{card.sublabel}</p>
+                    <p className={shortcutSubtitleClass}>{card.sublabel}</p>
                   </div>
                 </button>
               ); })()}
               {/* 3. 베트남어 소통카드 */}
               <Link href="/communication-cards?from=travel-tips" className="block">
                 <div
-                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[21/9]"
+                  className={shortcutCardClass}
                   data-testid="card-communication-shortcut"
                 >
                   <img src={communicationCardThumb} alt="베트남어 소통카드" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-3">
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
                     <div className="flex items-center gap-2">
                       <MessageCircle className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
-                      <h3 className="text-base font-bold text-white leading-tight">베트남어 소통카드</h3>
+                      <h3 className="text-[17px] font-semibold text-white leading-tight">베트남어 소통카드</h3>
                     </div>
-                    <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">현지에서 바로 쓰는 베트남어 소통카드</p>
+                    <p className={shortcutSubtitleClass}>현지에서 바로 쓰는 베트남어 소통카드</p>
                   </div>
                 </div>
               </Link>
-              {/* 4. 다낭여행 팁 */}
+              {/* 4. 달랏여행 팁 */}
               {(() => { const card = CATEGORY_CARDS.find(c => c.id === "tips")!; const IconComponent = card.icon; return (
                 <button
                   onClick={() => selectCategory(card.id)}
-                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[21/9] text-left w-full"
+                  className={shortcutCardClass}
                   data-testid={`category-card-${card.id}`}
                 >
                   <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-3">
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
                     <div className="flex items-center gap-2">
                       <IconComponent className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
-                      <h3 className="text-base font-bold text-white leading-tight">{card.label}</h3>
+                      <h3 className="text-[17px] font-semibold text-white leading-tight">{card.label}</h3>
                     </div>
-                    <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">{card.sublabel}</p>
+                    <p className={shortcutSubtitleClass}>{card.sublabel}</p>
                   </div>
                 </button>
               ); })()}
@@ -516,17 +517,17 @@ export default function TravelTips() {
               {(() => { const card = CATEGORY_CARDS.find(c => c.id === "emergency")!; const IconComponent = card.icon; return (
                 <button
                   onClick={() => selectCategory(card.id)}
-                  className="relative rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0px_4px_8px_rgba(0,0,0,0.12)] transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] aspect-[21/9] text-left w-full"
+                  className={shortcutCardClass}
                   data-testid={`category-card-${card.id}`}
                 >
                   <img src={card.image} alt={card.label} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-3">
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
                     <div className="flex items-center gap-2">
                       <IconComponent className="w-5 h-5 text-white drop-shadow flex-shrink-0" />
-                      <h3 className="text-base font-bold text-white leading-tight">{card.label}</h3>
+                      <h3 className="text-[17px] font-semibold text-white leading-tight">{card.label}</h3>
                     </div>
-                    <p className="text-[11px] text-white/80 mt-0.5 ml-7 leading-tight">{card.sublabel}</p>
+                    <p className={shortcutSubtitleClass}>{card.sublabel}</p>
                   </div>
                 </button>
               ); })()}
@@ -554,30 +555,30 @@ export default function TravelTips() {
           </button>
         )}
 
-        {/* 다낭여행 팁 */}
+        {/* 달랏여행 팁 */}
         {mainCategory === "tips" && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2">
             {/* 한시장 쇼핑팁 카드 */}
             <div
               onClick={() => toggleSection("han-market")}
-              className={`bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left cursor-pointer ${expandedSection === "han-market" ? "ring-2" : ""}`}
-              style={{ boxShadow: expandedSection === "han-market" ? `0 0 0 2px ${primaryColor}` : undefined }}
+              className={gridCardClass}
+              style={{ boxShadow: expandedSection === "han-market" ? `0 0 0 2px ${primaryColor}, 0 10px 30px rgba(0,0,0,0.05)` : undefined }}
               data-testid="section-card-han-market"
             >
-              <div className="relative aspect-[16/9]">
+              <div className={gridImageClass}>
                 <img src="/han-market-images/bag-rattan.jpg" alt="한시장 쇼핑팁" className="w-full h-full object-cover" />
                 <button
                   onClick={(e) => { e.stopPropagation(); toggleSavedItem("han-market", "한시장 쇼핑팁", "tip", { image: "/han-market-images/bag-rattan.jpg" }); }}
-                  className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/30 flex items-center justify-center"
+                  className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/35 backdrop-blur-sm flex items-center justify-center"
                   data-testid="save-han-market"
                 >
-                  <Heart className={`w-3.5 h-3.5 ${isItemSaved("han-market", "tip") ? "fill-red-500 text-red-500" : "text-white"}`} />
+                  <Heart className={`w-4 h-4 ${isItemSaved("han-market", "tip") ? "fill-red-500 text-red-500" : "text-white"}`} />
                 </button>
               </div>
-              <div className="px-2 py-1">
-                <div className="flex items-center gap-1.5">
-                  <ShoppingBag className="w-3.5 h-3.5" style={{ color: primaryColor }} />
-                  <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">한시장 쇼핑팁</h3>
+              <div className="px-3 py-2.5 lg:px-3.5 lg:py-3">
+                <div className="flex items-center gap-2">
+                  <ShoppingBag className="w-4 h-4" style={{ color: primaryColor }} />
+                  <h3 className="text-[14px] lg:text-[15px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] line-clamp-1">한시장 쇼핑팁</h3>
                 </div>
               </div>
             </div>
@@ -589,24 +590,24 @@ export default function TravelTips() {
                 <div
                   key={section.id}
                   onClick={() => toggleSection(section.id)}
-                  className={`bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-left cursor-pointer ${expandedSection === section.id ? "ring-2" : ""}`}
-                  style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
+                  className={gridCardClass}
+                  style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}, 0 10px 30px rgba(0,0,0,0.05)` : undefined }}
                   data-testid={`section-card-${section.id}`}
                 >
-                  <div className="relative aspect-[16/9]">
+                  <div className={gridImageClass}>
                     <img src={sectionImage} alt={section.title} className="w-full h-full object-cover" />
                     <button
                       onClick={(e) => { e.stopPropagation(); toggleSavedItem(section.id, section.title, "tip", { image: sectionImage }); }}
-                      className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/30 flex items-center justify-center"
+                      className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/35 backdrop-blur-sm flex items-center justify-center"
                       data-testid={`save-section-${section.id}`}
                     >
-                      <Heart className={`w-3.5 h-3.5 ${isItemSaved(section.id, "tip") ? "fill-red-500 text-red-500" : "text-white"}`} />
+                      <Heart className={`w-4 h-4 ${isItemSaved(section.id, "tip") ? "fill-red-500 text-red-500" : "text-white"}`} />
                     </button>
                   </div>
-                  <div className="px-2 py-1">
-                    <div className="flex items-center gap-1.5">
-                      <Icon className="w-3.5 h-3.5" style={{ color: primaryColor }} />
-                      <h3 className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">{section.title}</h3>
+                  <div className="px-3 py-2.5 lg:px-3.5 lg:py-3">
+                    <div className="flex items-center gap-2">
+                      <Icon className="w-4 h-4" style={{ color: primaryColor }} />
+                      <h3 className="text-[14px] lg:text-[15px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] line-clamp-1">{section.title}</h3>
                     </div>
                   </div>
                 </div>
@@ -617,24 +618,24 @@ export default function TravelTips() {
 
         {/* 공항입국 가이드 */}
         {mainCategory === "airport" && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
             {airportSections.map((section) => {
               const IconComponent = section.icon;
               return (
                 <div
                   key={section.id}
                   onClick={() => toggleSection(section.id)}
-                  className={`bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer ${expandedSection === section.id ? "ring-2" : ""}`}
-                  style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}` : undefined }}
+                  className={gridCardClass}
+                  style={{ boxShadow: expandedSection === section.id ? `0 0 0 2px ${primaryColor}, 0 10px 30px rgba(0,0,0,0.05)` : undefined }}
                   data-testid={`airport-card-${section.id}`}
                 >
-                  <div className="relative aspect-[21/9]">
+                  <div className={gridImageClass}>
                     <img src={section.image} alt={section.name} className="w-full h-full object-cover" />
                   </div>
-                  <div className="px-2 py-1.5">
-                    <div className="flex items-center gap-1.5">
-                      <IconComponent className="w-3.5 h-3.5" style={{ color: primaryColor }} />
-                      <h3 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">{section.name}</h3>
+                  <div className="px-3 py-2.5 lg:px-3.5 lg:py-3">
+                    <div className="flex items-center gap-2">
+                      <IconComponent className="w-4 h-4" style={{ color: primaryColor }} />
+                      <h3 className="text-[14px] lg:text-[15px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] line-clamp-1">{section.name}</h3>
                     </div>
                   </div>
                 </div>
@@ -645,22 +646,22 @@ export default function TravelTips() {
 
         {/* 긴급상황 발생시 */}
         {mainCategory === "emergency" && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
             {emergencyCards.map((card) => {
               const IconComponent = card.icon;
               return (
                 <Link href={`/emergency?section=${card.id}&from=travel-tips`} key={card.id}>
                   <div
-                    className="bg-white dark:bg-[#2A2C2E] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                    className={gridCardClass}
                     data-testid={`emergency-card-${card.id}`}
                   >
-                    <div className="relative aspect-[21/9]">
+                    <div className={gridImageClass}>
                       <img src={card.image} alt={card.title} className="w-full h-full object-cover" />
                     </div>
-                    <div className="px-2 py-1.5">
-                      <div className="flex items-center gap-1.5">
-                        <IconComponent className="w-3.5 h-3.5" style={{ color: card.color }} />
-                        <h3 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] line-clamp-1">{card.title}</h3>
+                    <div className="px-3 py-2.5 lg:px-3.5 lg:py-3">
+                      <div className="flex items-center gap-2">
+                        <IconComponent className="w-4 h-4" style={{ color: card.color }} />
+                        <h3 className="text-[14px] lg:text-[15px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] line-clamp-1">{card.title}</h3>
                       </div>
                     </div>
                   </div>
@@ -671,7 +672,7 @@ export default function TravelTips() {
         )}
       </main>
 
-      {/* 다낭여행 팁 모달 */}
+      {/* 달랏여행 팁 모달 */}
       {mainCategory === "tips" && expandedSection && currentTipsSection && (
         <div
           className="fixed inset-0 bg-black/50 z-50 flex items-end justify-center"

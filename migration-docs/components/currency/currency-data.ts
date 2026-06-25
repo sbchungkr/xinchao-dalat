@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 환율/환전/ATM 데이터 타입 및 초기 데이터
+// SmartGuide Dalat v2.0 - 환율/환전/ATM 데이터 타입 및 초기 데이터
 // React + Vite 웹앱용
 
 export interface ExchangeLocation {
@@ -48,8 +48,8 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
   {
     id: "1",
     name: "한시장 환전소",
-    description: "다낭 최대 시장 내 환전소. 경쟁이 많아 환율이 좋습니다.",
-    address: "119 Tran Phu, Hai Chau, 다낭",
+    description: "달랏 최대 시장 내 환전소. 경쟁이 많아 환율이 좋습니다.",
+    address: "119 Tran Phu, Hai Chau, 달랏",
     image: "/images/han-market.jpg",
     mapUrl: "https://maps.google.com/?q=Han+Market+Da+Nang+Exchange",
   },
@@ -57,7 +57,7 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
     id: "2",
     name: "용다리 환전소",
     description: "용다리 근처 환전소들. 관광지라 접근성이 좋습니다.",
-    address: "An Hai Trung, Son Tra, 다낭",
+    address: "An Hai Trung, Son Tra, 달랏",
     image: "/images/dragon-bridge.jpg",
     mapUrl: "https://maps.google.com/?q=Dragon+Bridge+Da+Nang+Exchange",
   },
@@ -65,7 +65,7 @@ export const EXCHANGE_LOCATIONS: ExchangeLocation[] = [
     id: "3",
     name: "안트엉 여행자거리",
     description: "외국인 관광객이 많은 지역으로 영어 소통이 편리합니다.",
-    address: "An Thuong, My An, Ngu Hanh Son, 다낭",
+    address: "An Thuong, My An, Ngu Hanh Son, 달랏",
     image: "/images/an-thuong.jpg",
     mapUrl: "https://maps.google.com/?q=An+Thuong+Walking+Street+Da+Nang",
   },
@@ -78,35 +78,35 @@ export const TRAVEL_CARDS: TravelCard[] = [
     name: "하나 트래블로그 UnionPay 카드",
     network: "UnionPay",
     description: "중국계 ATM에서 수수료 무료",
-    atmSearchQuery: "UnionPay ATM Da Nang Vietnam",
+    atmSearchQuery: "UnionPay ATM Dalat Vietnam",
   },
   {
     id: "2",
     name: "하나 트래블로그 Visa 카드",
     network: "Visa",
     description: "VISA Plus 네트워크 ATM 수수료 무료",
-    atmSearchQuery: "Visa Plus ATM Da Nang Vietnam",
+    atmSearchQuery: "Visa Plus ATM Dalat Vietnam",
   },
   {
     id: "3",
     name: "하나 트래블로그 Master 카드",
     network: "Mastercard",
     description: "Cirrus 네트워크 ATM 수수료 무료",
-    atmSearchQuery: "Mastercard Cirrus ATM Da Nang Vietnam",
+    atmSearchQuery: "Mastercard Cirrus ATM Dalat Vietnam",
   },
   {
     id: "4",
     name: "신한 쏠 트래블 카드",
     network: "Global ATM",
     description: "해외 ATM 출금 수수료 면제",
-    atmSearchQuery: "Shinhan Bank ATM Da Nang Vietnam",
+    atmSearchQuery: "Shinhan Bank ATM Dalat Vietnam",
   },
   {
     id: "5",
     name: "KB 국민 트래블 카드",
     network: "Global ATM",
     description: "해외 ATM 인출 수수료 무료",
-    atmSearchQuery: "KB Bank ATM Da Nang Vietnam",
+    atmSearchQuery: "KB Bank ATM Dalat Vietnam",
   },
 ];
 

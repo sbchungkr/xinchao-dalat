@@ -217,7 +217,7 @@ export default function AdminSalesLeads() {
       <div className="space-y-4">
         <div>
           <h1 className="text-xl font-bold text-[#0F172A] dark:text-white" data-testid="text-page-title">영업 관리</h1>
-          <p className="text-xs text-[#64748B] mt-0.5">다낭 핫플레이스 입점 영업 장부</p>
+          <p className="text-xs text-[#64748B] mt-0.5">달랏 핫플레이스 입점 영업 장부</p>
         </div>
 
         <div className="grid grid-cols-4 gap-2">

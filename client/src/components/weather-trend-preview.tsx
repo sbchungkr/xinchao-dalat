@@ -2,10 +2,10 @@ import { useState, useEffect, useRef } from "react";
 import { TrendingUp, ExternalLink } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 
-const DANANG = { lat: 16.0544, lon: 108.2022 };
+const DALAT = { lat: 11.9404, lon: 108.4583 };
 const ARCHIVE_API = "https://archive-api.open-meteo.com/v1/archive";
 const FORECAST_API = "https://api.open-meteo.com/v1/forecast";
-const MSN_URL = "https://www.msn.com/ko-kr/weather/forecast/in-%EB%B2%A0%ED%8A%B8%EB%82%A8,%EB%8B%A4%EB%82%AD?loc=eyJsIjoi64uk64KtIiwiciI6IuuLpOuCrSIsImMiOiLrsqDtirjrgqgiLCJpIjoiVk4iLCJ0IjoxMDIsImciOiJrby1rciIsIngiOiIxMDguMjIzOTk5MDIzNDM3NSIsInkiOiIxNi4wNzUxOTkxMjcxOTcyNjYifQ%3D%3D&weadegreetype=C#weathertrends";
+const WEATHER_DETAIL_URL = `https://www.windy.com/11.940/108.458?temp,11.940,108.458,11`;
 
 interface TrendPoint {
   date: string;
@@ -53,8 +53,8 @@ export function WeatherTrendCard() {
         archiveStart.setDate(archiveStart.getDate() - 30);
 
         const [archRes, fcastRes] = await Promise.all([
-          fetch(`${ARCHIVE_API}?latitude=${DANANG.lat}&longitude=${DANANG.lon}&start_date=${formatDate(archiveStart)}&end_date=${formatDate(archiveEnd)}&daily=temperature_2m_max,temperature_2m_min&timezone=Asia/Ho_Chi_Minh`),
-          fetch(`${FORECAST_API}?latitude=${DANANG.lat}&longitude=${DANANG.lon}&daily=temperature_2m_max,temperature_2m_min&timezone=Asia/Ho_Chi_Minh&forecast_days=10`),
+          fetch(`${ARCHIVE_API}?latitude=${DALAT.lat}&longitude=${DALAT.lon}&start_date=${formatDate(archiveStart)}&end_date=${formatDate(archiveEnd)}&daily=temperature_2m_max,temperature_2m_min&timezone=Asia/Ho_Chi_Minh`),
+          fetch(`${FORECAST_API}?latitude=${DALAT.lat}&longitude=${DALAT.lon}&daily=temperature_2m_max,temperature_2m_min&timezone=Asia/Ho_Chi_Minh&forecast_days=10`),
         ]);
 
         const [archData, fcastData] = await Promise.all([archRes.json(), fcastRes.json()]);
@@ -89,7 +89,7 @@ export function WeatherTrendCard() {
   // ── 로딩 스켈레톤 ──────────────────────────────────────────────────
   if (loading || points.length < 5) {
     return (
-      <a href={MSN_URL} target="_blank" rel="noopener noreferrer" className="block mb-3">
+      <a href={WEATHER_DETAIL_URL} target="_blank" rel="noopener noreferrer" className="block mb-3">
         <div className="rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] bg-white dark:bg-[#1A1A1A]" data-testid="card-weather-trend">
           {/* 타이틀 */}
           <div className="px-3 py-2.5" style={{ borderBottom: '1px solid #E6E6E6' }}>
@@ -105,7 +105,7 @@ export function WeatherTrendCard() {
           </div>
           {/* 푸터 */}
           <div className="px-3 py-2 flex items-center justify-between" style={{ borderTop: '1px solid #E6E6E6' }}>
-            <p className="text-xs text-[#888888] dark:text-[#999999]">클릭하면 msn.com 상세 기상정보를 확인할 수 있습니다</p>
+            <p className="text-xs text-[#888888] dark:text-[#999999]">클릭하면 Windy.com에서 달랏 상세 기상정보를 확인할 수 있습니다</p>
             <ExternalLink className="w-4 h-4 flex-shrink-0 text-[#AAAAAA]" />
           </div>
         </div>
@@ -145,7 +145,7 @@ export function WeatherTrendCard() {
   const todayX = getX(todayIdx);
 
   return (
-    <a href={MSN_URL} target="_blank" rel="noopener noreferrer" className="block mb-3">
+    <a href={WEATHER_DETAIL_URL} target="_blank" rel="noopener noreferrer" className="block mb-3">
       <div
         className="rounded-2xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.08)] cursor-pointer select-none bg-white dark:bg-[#1A1A1A]"
         data-testid="card-weather-trend"
@@ -199,7 +199,7 @@ export function WeatherTrendCard() {
 
         {/* ── 푸터 영역 (흰색 배경, 기상지도와 동일 구조) ── */}
         <div className="px-3 py-2 flex items-center justify-between" style={{ borderTop: '1px solid #E6E6E6' }}>
-          <p className="text-xs text-[#888888] dark:text-[#999999]">클릭하면 msn.com 상세 기상정보를 확인할 수 있습니다</p>
+          <p className="text-xs text-[#888888] dark:text-[#999999]">클릭하면 Windy.com에서 달랏 상세 기상정보를 확인할 수 있습니다</p>
           <ExternalLink className="w-4 h-4 flex-shrink-0 text-[#AAAAAA]" />
         </div>
       </div>

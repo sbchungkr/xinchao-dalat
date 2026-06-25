@@ -34,15 +34,15 @@ interface Alert {
 }
 
 const YOUTUBER_OPS_MAP: Record<string, { id: string; name: string; image: string; shortId: number }[]> = {
-  'youtuber-danangcutie': [
+  'youtuber-dalatcutie': [
     { id: 'kor-massage-sun-anthong', name: '썬스파 안트엉점', image: '/massage-images/sun-spa.jpg', shortId: 1045 },
     { id: 'kor-massage-sunspa-hanmarket', name: '썬스파 한시장점', image: '/massage-images/sunspa-hanmarket.png', shortId: 1295 },
     { id: 'kor-souvenir-damoa-market', name: '다모아마켓', image: '/souvenir-images/damoa-market.jpg', shortId: 1296 },
   ],
   'youtuber-viewmory': [
-    { id: '8204106b-a66c-4740-a769-57cc62bfd3ab', name: '뷰모리 다낭', image: '/souvenir-images/viewmory-danang.jpg', shortId: 1156 },
+    { id: '8204106b-a66c-4740-a769-57cc62bfd3ab', name: '뷰모리 달랏', image: '/souvenir-images/viewmory-dalat.jpg', shortId: 1156 },
   ],
-  'youtuber-danangman': [
+  'youtuber-dalatman': [
     { id: 'ce5f5498-f7fa-4ed4-b94b-8e6d238f17b2', name: '베리굿샵', image: '/souvenir-images/very-good.jpg', shortId: 1158 },
   ],
   'youtuber-dolchong': [
@@ -51,13 +51,13 @@ const YOUTUBER_OPS_MAP: Record<string, { id: string; name: string; image: string
   'youtuber-dncolorgirls': [
     { id: 'vn-guide-giahyy', name: 'Gia Hy (재희) 통역가이드', image: '/guide-images/giahy-interpreter.jpg', shortId: 2169 },
   ],
-  'youtuber-danangeasy': [
+  'youtuber-dalateasy': [
     { id: 'cafe-theme-illusion', name: '일루전 카페', image: '/cafe-images/illusion-cafe.jpg', shortId: 1297 },
   ],
   'youtuber-donquangvu': [
     { id: 'vn-talkingbar-quality-lounge', name: '퀄리티 토킹바', image: '/talkingbar-images/quality-lounge.jpg', shortId: 2152 },
   ],
-  'youtuber-danangbossmonkey': [
+  'youtuber-dalatbossmonkey': [
     { id: 'b82df248-b062-40be-bd53-053ff35234b7', name: '보스이발소', image: '/restaurant-images/boss-barber.jpg', shortId: 1118 },
   ],
   'youtuber-haneul': [
@@ -83,7 +83,7 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   "entertainment": "엔터테인먼트",
   "motorbike": "바이크렌탈",
   "exchange": "환전소",
-  "youtuber": "다낭 유튜버",
+  "youtuber": "달랏 유튜버",
   "navercafe": "네이버카페",
   "talkingbar": "토킹바",
   "karaoke": "가라오케/노래방",
@@ -319,7 +319,7 @@ export default function PlaceDetailPage() {
     if (mapUrl) {
       window.open(mapUrl, "_blank", "noopener,noreferrer");
     } else if (apiBusiness?.name) {
-      window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(apiBusiness.name + " Da Nang")}`, "_blank");
+      window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(apiBusiness.name + " Dalat")}`, "_blank");
     }
   };
 
@@ -669,7 +669,7 @@ export default function PlaceDetailPage() {
                           <svg className="w-3 h-3" viewBox="0 0 24 24" fill="white"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
                         </div>
                         <a href={naverCafeUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline" style={{ color: primaryColor }}>
-                          굿모닝 다낭 네이버카페
+                          굿모닝 달랏 네이버카페
                         </a>
                       </div>
                     )}
@@ -717,7 +717,7 @@ export default function PlaceDetailPage() {
                           <svg className="w-3 h-3" viewBox="0 0 24 24" fill="white"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
                         </div>
                         <a href={zaloUrl} className="text-sm font-medium underline" style={{ color: primaryColor }}>
-                          다낭 단체여행 가이드 문의
+                          달랏 단체여행 가이드 문의
                         </a>
                       </div>
                     )}
@@ -785,7 +785,7 @@ export default function PlaceDetailPage() {
                           style={{ color: primaryColor }}
                         >
                           <img src="/youtuber-images/powering.jpg" alt="파워링" className="w-6 h-6 rounded-full object-cover shrink-0" />
-                          다낭이쁜이 파워링 제휴할인업체 보기
+                          달랏이쁜이 파워링 제휴할인업체 보기
                         </button>
                       ) : (
                         <p className="text-sm text-[#999999]">제휴업체 정보 준비 중</p>
@@ -1166,7 +1166,7 @@ export default function PlaceDetailPage() {
             return reservable.length > 0 ? reservable : (affiliateBusinesses.length > 0 ? affiliateBusinesses : undefined);
           })() : undefined}
           partnerId={partnerParam}
-          subtitle={isYoutuber ? "다낭이쁜이 운영업소" : apiBusiness.name}
+          subtitle={isYoutuber ? "달랏이쁜이 운영업소" : apiBusiness.name}
         />
       )}
 

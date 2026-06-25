@@ -1,6 +1,6 @@
 # 날씨 페이지 컴포넌트 이관 가이드
 
-SmartGuide DaNang v1 → v2.0 (React + Vite 웹앱) 이관용 파일입니다.
+SmartGuide Dalat v1 → v2.0 (React + Vite 웹앱) 이관용 파일입니다.
 
 ## 파일 구조
 
@@ -18,9 +18,9 @@ weather/
 
 | 기능 | 설명 |
 |-----|------|
-| **실시간 날씨** | 서울, 부산, 다낭 3개 도시 현재 날씨 표시 |
+| **실시간 날씨** | 서울, 부산, 달랏 3개 도시 현재 날씨 표시 |
 | **실시간 시간** | 각 도시의 현지 시간 (1초 간격 업데이트) |
-| **7일 예보** | 다낭 7일간 날씨 예보 |
+| **7일 예보** | 달랏 7일간 날씨 예보 |
 | **자동 새로고침** | 새로고침 버튼으로 데이터 갱신 |
 | **다크모드** | `[data-theme="dark"]` 지원 |
 
@@ -54,7 +54,7 @@ const routes = [
 
 | Prop | Type | Default | 설명 |
 |------|------|---------|------|
-| `primaryColor` | string | `#5DBDBD` | 테마 색상 (다낭 카드 배경, 새로고침 버튼 등) |
+| `primaryColor` | string | `#5DBDBD` | 테마 색상 (달랏 카드 배경, 새로고침 버튼 등) |
 
 ## API 정보
 
@@ -70,7 +70,7 @@ const routes = [
 export const LOCATIONS: LocationConfig[] = [
   { name: "서울", country: "대한민국", lat: 37.5665, lon: 126.978, timezone: "Asia/Seoul" },
   { name: "부산", country: "대한민국", lat: 35.1795, lon: 129.0756, timezone: "Asia/Seoul" },
-  { name: "다낭", country: "베트남", lat: 16.0544, lon: 108.2022, timezone: "Asia/Ho_Chi_Minh" },
+  { name: "달랏", country: "베트남", lat: 16.0544, lon: 108.2022, timezone: "Asia/Ho_Chi_Minh" },
 ];
 ```
 
@@ -89,7 +89,7 @@ import { Sun, Cloud, CloudRain, CloudSnow, CloudLightning } from 'lucide-react';
 | 요소 | 설명 |
 |-----|------|
 | **컴팩트 카드** | 서울, 부산 날씨 (가로 2열 배치) |
-| **다낭 카드** | 메인 카드 (primaryColor 배경) |
+| **달랏 카드** | 메인 카드 (primaryColor 배경) |
 | **7일 예보** | 리스트 형태, 오늘 빨간색 표시 |
 | **로딩 상태** | 스피너 애니메이션 |
 | **에러 처리** | 에러 메시지 + 재시도 버튼 |

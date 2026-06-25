@@ -13,11 +13,11 @@ export interface TourPageState {
 
 const FEATURE_STEP_PAGES: Record<number, Omit<TourPageState, "nextHomeStep">> = {
   2: { path: "/checklist",       title: "✅ 사전여행 체크리스트", description: "항목을 탭해 준비물을 체크하세요. 진행바로 전체 현황을 한눈에 파악할 수 있으며 서버에 자동 저장됩니다." },
-  3: { path: "/weather",         title: "🌤 실시간 날씨",        description: "다낭 현재 기온·체감온도·강수 확률을 확인하세요. 시간대별·주간 예보로 여행 일정을 미리 준비하세요." },
+  3: { path: "/weather",         title: "🌤 실시간 날씨",        description: "달랏 현재 기온·체감온도·강수 확률을 확인하세요. 시간대별·주간 예보로 여행 일정을 미리 준비하세요." },
   4: { path: "/currency",        title: "💱 환율/환전/ATM",       description: "원화·동화·달러 금액을 입력하면 실시간으로 환전금액이 계산됩니다. 현지 환전소의 실시간 환전율과 환전소 위치, 트래블 카드, ATM 정보도 확인하세요." },
-  5: { path: "/travel-tips",     title: "💡 다낭여행 도우미",     description: "일정표, 소통카드(베트남어 번역), 공항 입국 팁, 긴급 상황 가이드를 모두 이곳에서 확인하세요." },
-  6: { path: "/spots",           title: "📍 다낭 필수 관광코스",  description: "다낭·호이안 필수 명소를 코스별로 정리했습니다. 바나힐·미케비치·호이안 구시가지를 효율적으로 둘러보세요." },
-  7: { path: "/places",          title: "🏢 다낭 핫플레이스",     description: "한인·베트남 업소를 카테고리별로 탐색하세요. 업소별 영업여부, 공지사항이나 이벤트, 쿠폰등을 확인할 수 있습니다. 방문을 원하는 업소는 찜버튼으로 내 리스트에 저장하세요." },
+  5: { path: "/travel-tips",     title: "💡 달랏여행 도우미",     description: "일정표, 소통카드(베트남어 번역), 공항 입국 팁, 긴급 상황 가이드를 모두 이곳에서 확인하세요." },
+  6: { path: "/spots",           title: "📍 달랏 명소",  description: "달랏의 대표 명소를 코스별로 정리했습니다. 랑비앙산·죽림선원·달랏 야시장·사랑의 계곡을 효율적으로 둘러보세요." },
+  7: { path: "/places",          title: "🏢 달랏 핫플레이스",     description: "한인·베트남 업소를 카테고리별로 탐색하세요. 업소별 영업여부, 공지사항이나 이벤트, 쿠폰등을 확인할 수 있습니다. 방문을 원하는 업소는 찜버튼으로 내 리스트에 저장하세요." },
   8: { path: "/premium",         title: "📋 공지/뉴스/게시판",    description: "공관 공지, 현지 뉴스, 자유게시판·질문 답변을 이용하세요. 프리미엄 회원은 더 많은 콘텐츠를 이용할 수 있습니다." },
   9: { path: "/business-inquiry",title: "💼 비즈니스 문의",       description: "업소 입점 문의, 광고, 협업 제안, 앱 개선 제보를 여기서 보내주세요." },
 };
@@ -56,8 +56,8 @@ export function startAppTour(navigate: (path: string) => void, primaryColor = "#
     steps: [
       {
         popover: {
-          title: "🌟 씬짜오 다낭 앱 투어",
-          description: "다낭 여행에 필요한 모든 기능을 화면에서 직접 안내합니다. 각 카드를 실제로 보여드릴게요!",
+          title: "🌟 씬짜오 달랏 앱 투어",
+          description: "달랏 여행에 필요한 모든 기능을 화면에서 직접 안내합니다. 각 카드를 실제로 보여드릴게요!",
           side: "over",
           align: "center",
         },
@@ -84,7 +84,7 @@ export function startAppTour(navigate: (path: string) => void, primaryColor = "#
         element: "[data-testid='dashboard-grid'] > a:nth-child(2)",
         popover: {
           title: "🌤 실시간 날씨",
-          description: "다낭 현지 실시간 기온·습도·강수 확률을 확인하세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
+          description: "달랏 현지 실시간 기온·습도·강수 확률을 확인하세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "bottom",
           align: "end",
         },
@@ -101,7 +101,7 @@ export function startAppTour(navigate: (path: string) => void, primaryColor = "#
       {
         element: "[data-testid='dashboard-grid'] > a:nth-child(4)",
         popover: {
-          title: "💡 다낭여행 도우미",
+          title: "💡 달랏여행 도우미",
           description: "일정표, 소통카드(베트남어 번역), 공항 입국 팁, 긴급 상황 대처법을 여기서 모두 확인하세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "bottom",
           align: "end",
@@ -110,8 +110,8 @@ export function startAppTour(navigate: (path: string) => void, primaryColor = "#
       {
         element: "[data-testid='dashboard-grid'] > a:nth-child(5)",
         popover: {
-          title: "📍 다낭 필수 관광코스",
-          description: "다낭·호이안 필수 명소를 코스별로 정리했습니다. 바나힐·미케비치·호이안 구시가지를 효율적으로 둘러보세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
+          title: "📍 달랏 명소",
+          description: "달랏의 대표 명소를 코스별로 정리했습니다. 랑비앙산·죽림선원·달랏 야시장·사랑의 계곡을 효율적으로 둘러보세요.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "top",
           align: "start",
         },
@@ -119,7 +119,7 @@ export function startAppTour(navigate: (path: string) => void, primaryColor = "#
       {
         element: "[data-testid='dashboard-grid'] > a:nth-child(6)",
         popover: {
-          title: "🏢 다낭 핫플레이스",
+          title: "🏢 달랏 핫플레이스",
           description: "한인 업소(식당·마사지·카페·마트·병원 등)와 베트남 현지 업소를 카테고리별로 탐색할 수 있습니다.\n\n다음을 누르면 실제 화면으로 이동합니다! →",
           side: "top",
           align: "end",
@@ -191,7 +191,7 @@ export function startAppTour(navigate: (path: string) => void, primaryColor = "#
       {
         popover: {
           title: "🎉 앱 투어 완료!",
-          description: "앱 투어를 모두 마쳤습니다.\n씬짜오 다낭앱이 즐거운 다낭여행의 파트너가 되길 바랍니다.",
+          description: "앱 투어를 모두 마쳤습니다.\n씬짜오 달랏앱이 즐거운 달랏여행의 파트너가 되길 바랍니다.",
           side: "over",
           align: "center",
         },

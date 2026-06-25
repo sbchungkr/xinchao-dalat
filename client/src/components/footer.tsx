@@ -19,7 +19,7 @@ export function Footer() {
               </div>
             </div>
             <p className="text-sm text-muted-foreground mb-4" data-testid="text-footer-description">
-              다낭 여행의 모든 것을 한눈에. 최고의 여행 경험을 제공합니다.
+              달랏 여행의 모든 것을 한눈에. 최고의 여행 경험을 제공합니다.
             </p>
             <div className="flex items-center gap-2">
               <Button variant="ghost" size="icon" aria-label="Facebook 페이지 방문" data-testid="button-social-facebook">

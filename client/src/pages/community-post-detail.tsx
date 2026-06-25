@@ -139,7 +139,7 @@ function PostContentWithMaps({ content, contentRef }: { content: string; content
   };
 
   return (
-    <div ref={contentRef}>
+    <div ref={contentRef} className="text-[#1D1D1F] dark:text-[#F5F5F7]">
       {contentParts.map((part, index) => {
         if (part.type === 'map' && part.mapIndex !== undefined && googleMapUrls[part.mapIndex]) {
           return <GoogleMapLinkCard key={`map-${index}`} url={googleMapUrls[part.mapIndex]} />;
@@ -150,7 +150,7 @@ function PostContentWithMaps({ content, contentRef }: { content: string; content
         return (
           <div
             key={`html-${index}`}
-            className="prose prose-sm dark:prose-invert max-w-none text-[18px]"
+            className="prose prose-base dark:prose-invert max-w-none text-[16px] leading-7"
             style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
             dangerouslySetInnerHTML={{ __html: part.content }}
           />
@@ -391,7 +391,7 @@ export default function CommunityPostDetail() {
   };
 
   const getDisplayAuthorName = (authorRole?: string, authorName?: string) => {
-    if (authorRole === 'admin' || authorRole === 'sub_admin') {
+    if (authorRole === 'admin' || authorRole === 'subadmin' || authorRole === 'sub_admin') {
       return '관리자';
     }
     return authorName || '';
@@ -405,7 +405,7 @@ export default function CommunityPostDetail() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#F7F7F7] dark:bg-[#1A1A1A] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F5F5F7] dark:bg-[#111214] flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
       </div>
     );
@@ -413,7 +413,7 @@ export default function CommunityPostDetail() {
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-[#F7F7F7] dark:bg-[#1A1A1A]">
+      <div className="min-h-screen bg-[#F5F5F7] dark:bg-[#111214]">
         <PageHeader title="게시글" showBack onBack={() => navigate("/premium")} />
         <main className="container mx-auto px-4 py-8 text-center">
           <MessageSquare className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
@@ -427,17 +427,17 @@ export default function CommunityPostDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F7F7] dark:bg-[#1A1A1A]">
+    <div className="min-h-screen bg-[#F5F5F7] dark:bg-[#111214]">
       <PageHeader 
         title={categoryLabel}
         showBack
         onBack={() => navigate(`/community/${post.category}`)}
       />
       
-      <main className="container mx-auto px-2 py-4 max-w-4xl">
-        <Card className="pt-1 px-1.5 pb-4 md:pt-1.5 md:px-3 md:pb-6">
-          <div className="flex items-center gap-2 mb-1">
-            <h1 className="text-xl md:text-2xl font-bold text-[#1A1A1A] dark:text-white flex-1">
+      <main className="container mx-auto px-4 py-5 max-w-4xl">
+        <Card className="rounded-[24px] border border-white/70 dark:border-white/5 bg-white/95 dark:bg-[#1C1C1E] px-4 py-5 md:px-6 md:py-6 shadow-[0_12px_34px_rgba(0,0,0,0.06)]">
+          <div className="flex items-start gap-3 mb-2">
+            <h1 className="text-[24px] md:text-[30px] font-semibold leading-tight tracking-normal text-[#1D1D1F] dark:text-[#F5F5F7] flex-1">
               {post.title}
             </h1>
             {post.isPinned && (
@@ -448,7 +448,7 @@ export default function CommunityPostDetail() {
             )}
           </div>
 
-          <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
+          <div className="flex items-center justify-between text-[13px] text-[#86868B] dark:text-[#A1A1A6] mb-4">
             <span className="flex items-center gap-1">
               {getDisplayAuthorName(post.authorRole, post.authorName)}
               {' '}{formatDate(post.createdAt)}
@@ -456,7 +456,7 @@ export default function CommunityPostDetail() {
             <span>조회 {post.viewCount} 댓글 {comments.length}</span>
           </div>
 
-          <div className="border-t pt-3 mb-3">
+          <div className="border-t border-[#E5E5EA] dark:border-white/10 pt-4 mb-3">
             {/* Fleamarket type badge and completion status */}
             {post.category === "fleamarket" && (
               <div className="flex items-center gap-2 mb-3">
@@ -527,9 +527,9 @@ export default function CommunityPostDetail() {
             <PostContentWithMaps content={post.content} contentRef={contentRef} />
           )}
           <style>{`
-            .prose p { margin: 0.5em 0; min-height: 1.5em; }
+            .prose p { margin: 0.65em 0; min-height: 1.5em; }
             .prose br { display: block; content: ""; }
-            .prose img { max-width: 100%; height: auto; border-radius: 0.375rem; margin: 0.5rem 0; }
+            .prose img { max-width: 100%; height: auto; border-radius: 0.875rem; margin: 0.75rem 0; }
           `}</style>
 
           {post.images && post.images.length > 0 && (
@@ -539,7 +539,7 @@ export default function CommunityPostDetail() {
                     key={idx}
                     src={img}
                     alt={`이미지 ${idx + 1}`}
-                    className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                    className="w-full h-32 object-cover rounded-[14px] cursor-pointer hover:opacity-90 transition-opacity"
                     onClick={() => { setSelectedImage(img); setZoomLevel(1); }}
                     data-testid={`image-${idx}`}
                   />
@@ -550,21 +550,21 @@ export default function CommunityPostDetail() {
         </Card>
 
         {/* Comments Section */}
-        <Card className="p-3 md:p-4 mt-3">
-          <h3 className="font-semibold text-base mb-2 flex items-center gap-2">
+        <Card className="rounded-[24px] border border-white/70 dark:border-white/5 bg-white/95 dark:bg-[#1C1C1E] p-4 md:p-5 mt-4 shadow-[0_12px_34px_rgba(0,0,0,0.05)]">
+          <h3 className="text-[20px] font-semibold tracking-normal text-[#1D1D1F] dark:text-[#F5F5F7] mb-3 flex items-center gap-2">
             <MessageSquare className="w-4 h-4" />
             댓글 ({comments.length})
           </h3>
 
           {/* Comment Input */}
-          <PremiumInlineGate label="댓글 작성은 씬짜오 다낭 회원만 가능합니다.">
+          <PremiumInlineGate label="댓글 작성은 씬짜오 달랏 회원만 가능합니다.">
           {isAuthenticated ? (
             <div className="mb-3">
               <Textarea
                 placeholder="댓글을 입력하세요..."
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
-                className="mb-2 resize-none"
+                className="mb-2 resize-none rounded-[16px] border-0 bg-[#F5F5F7] dark:bg-[#2C2C2E]"
                 rows={3}
                 data-testid="input-comment"
               />
@@ -572,7 +572,7 @@ export default function CommunityPostDetail() {
                 <Button
                   onClick={handleSubmitComment}
                   disabled={!commentText.trim() || createCommentMutation.isPending}
-                  className="border-0 gap-1 bg-[#1E3A5F] hover:bg-[#2C4A6F] text-white"
+                  className="border-0 gap-1 rounded-[14px] bg-[#1E3A5F] hover:bg-[#2C4A6F] text-white"
                   data-testid="button-submit-comment"
                 >
                   {createCommentMutation.isPending ? (
@@ -599,7 +599,7 @@ export default function CommunityPostDetail() {
           ) : (
             <div className="space-y-2">
               {topLevelComments.map((comment) => (
-                <div key={comment.id} className="border-b pb-2 last:border-0 last:pb-0">
+                <div key={comment.id} className="border-b border-[#E5E5EA] dark:border-white/10 pb-3 last:border-0 last:pb-0">
                   {/* Comment */}
                   <div className="flex gap-2">
                     <div className="w-7 h-7 rounded-full bg-muted flex items-center justify-center shrink-0">

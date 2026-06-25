@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 날씨 데이터 훅
+// SmartGuide Dalat v2.0 - 날씨 데이터 훅
 // React + Vite 웹앱용 (Open-Meteo API 사용)
 
 import { useState, useEffect, useCallback } from 'react';
@@ -13,7 +13,7 @@ import {
 
 interface UseWeatherReturn {
   weather: WeatherData[];
-  danangForecast: ForecastDay[];
+  dalatForecast: ForecastDay[];
   loading: boolean;
   error: string | null;
   currentTime: Date;
@@ -22,7 +22,7 @@ interface UseWeatherReturn {
 
 export function useWeather(): UseWeatherReturn {
   const [weather, setWeather] = useState<WeatherData[]>([]);
-  const [danangForecast, setDanangForecast] = useState<ForecastDay[]>([]);
+  const [dalatForecast, setDalatForecast] = useState<ForecastDay[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [currentTime, setCurrentTime] = useState<Date>(new Date());
@@ -69,14 +69,14 @@ export function useWeather(): UseWeatherReturn {
         });
       }
 
-      // 다낭 7일 예보 조회
-      const danangLoc = LOCATIONS.find(l => l.name === "다낭")!;
+      // 달랏 7일 예보 조회
+      const dalatLoc = LOCATIONS.find(l => l.name === "달랏")!;
       const forecastResponse = await fetch(
-        `${OPEN_METEO_API}?latitude=${danangLoc.lat}&longitude=${danangLoc.lon}&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7`
+        `${OPEN_METEO_API}?latitude=${dalatLoc.lat}&longitude=${dalatLoc.lon}&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7`
       );
       
       if (!forecastResponse.ok) {
-        throw new Error("다낭 예보 데이터 조회 실패");
+        throw new Error("달랏 예보 데이터 조회 실패");
       }
       
       const forecastData = await forecastResponse.json();
@@ -94,7 +94,7 @@ export function useWeather(): UseWeatherReturn {
         };
       });
 
-      setDanangForecast(forecastDays);
+      setDalatForecast(forecastDays);
       setWeather(weatherData);
     } catch (err) {
       console.error("날씨 데이터 조회 실패:", err);
@@ -111,7 +111,7 @@ export function useWeather(): UseWeatherReturn {
 
   return {
     weather,
-    danangForecast,
+    dalatForecast,
     loading,
     error,
     currentTime,

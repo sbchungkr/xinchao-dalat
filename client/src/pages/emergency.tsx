@@ -255,12 +255,12 @@ export default function Emergency() {
             <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3 border-l-3" style={{ borderLeftColor: primaryColor, borderLeftWidth: 3 }}>
               <div className="flex items-center gap-2 mb-2">
                 <Flag className="w-4 h-4" style={{ color: primaryColor }} />
-                <span className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">주 다낭 대한민국 총영사관</span>
+                <span className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">주 달랏 대한민국 총영사관</span>
               </div>
               <div className="space-y-1 text-sm">
                 <div className="flex items-center gap-2">
                   <span className="text-[#666666] dark:text-[#AAAAAA]">홈페이지:</span>
-                  <span className="font-medium cursor-pointer" style={{ color: primaryColor }} onClick={() => window.open('https://danang.mofa.go.kr/vn-danang-ko/index.do', '_blank')}>danang.mofa.go.kr</span>
+                  <span className="font-medium cursor-pointer" style={{ color: primaryColor }} onClick={() => window.open('https://dalat.mofa.go.kr/vn-dalat-ko/index.do', '_blank')}>dalat.mofa.go.kr</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-[#666666] dark:text-[#AAAAAA]">대표전화:</span>
@@ -503,9 +503,9 @@ export default function Emergency() {
               <p className="text-sm text-[#D32F2F]">{THEFT_DETAILS.warning}</p>
             </div>
 
-            {/* 다낭 도난 유형 */}
+            {/* 달랏 도난 유형 */}
             <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
-              <p className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">5. 다낭에서 주의할 도난 유형</p>
+              <p className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">5. 달랏에서 주의할 도난 유형</p>
               {THEFT_TYPES.map((type, index) => (
                 <div key={index} className="mb-2 last:mb-0">
                   <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{type.title}</p>

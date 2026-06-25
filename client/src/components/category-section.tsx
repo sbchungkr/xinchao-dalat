@@ -35,7 +35,7 @@ export function CategorySection({
             카테고리별 탐색
           </h2>
           <p className="text-muted-foreground" data-testid="text-category-subtitle">
-            관심 있는 카테고리를 선택해 다낭의 다양한 경험을 발견하세요
+            관심 있는 카테고리를 선택해 달랏의 다양한 경험을 발견하세요
           </p>
         </div>
 

@@ -72,7 +72,7 @@ const CATEGORY_ID_KO: Record<string, string> = {
   "travel": "여행사",
   "tour-agency": "투어여행사",
   "beauty": "뷰티",
-  "youtuber": "다낭 유튜버",
+  "youtuber": "달랏 유튜버",
   "youtube": "유튜브 채널",
   "navercafe": "네이버카페",
   "vn-massage": "마사지",
@@ -731,7 +731,7 @@ const DiscountCard = ({ placeName, discountRate }: { placeName: string; discount
         {/* 오른쪽 흰색 카드 영역 */}
         <div className="flex-1 bg-white dark:bg-[#2A2C2E] m-2 ml-4 rounded-xl p-4 flex flex-col justify-between">
           <div>
-            <p className="text-[#666666] dark:text-[#BBBBBB] text-xs font-medium">신짜오다낭 회원 할인</p>
+            <p className="text-[#666666] dark:text-[#BBBBBB] text-xs font-medium">신짜오달랏 회원 할인</p>
             <h3 className="text-[#1A1A1A] dark:text-[#ECEDEE] text-base font-bold mt-1 truncate">{placeName}</h3>
           </div>
           
@@ -746,7 +746,7 @@ const DiscountCard = ({ placeName, discountRate }: { placeName: string; discount
             <p className="text-[#999999] text-[10px]">사장님 감사합니다~</p>
             <div className="flex items-center gap-1 bg-[#6B46C1]/10 rounded-full px-2 py-0.5">
               <span className="text-[#6B46C1] text-[10px] font-bold">XinChào</span>
-              <span className="text-[#6B46C1]/70 text-[10px]">다낭</span>
+              <span className="text-[#6B46C1]/70 text-[10px]">달랏</span>
             </div>
           </div>
         </div>
@@ -1622,7 +1622,7 @@ const SAMPLE_IMAGES: Record<string, string> = {
   "exchange": "/category-images/exchange.webp",
   "club": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
   "clinic": "/category-images/clinic.jpg",
-  "sports": "/sports-images/danang-phansurf.jpg",
+  "sports": "/sports-images/dalat-phansurf.jpg",
   "bank": "/bank-images/shinhan-bank.jpg",
   "youtuber": "/youtuber-images/youtube-logo.svg",
   "navercafe": "/category-images/navercafe.svg",
@@ -1652,13 +1652,13 @@ const SAMPLE_IMAGES_VN: Record<string, string> = {
   "vn-motorbike": "/category-images/motorbike.jpg",
   "vn-exchange": "/category-images/exchange.webp",
   "vn-club": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=300&fit=crop",
-  "vn-language": "/category-images/language.jpg",
+  "vn-language": "/category-images/dalat-language-school.png",
   "vn-guide": "/category-images/guide.jpg",
-  "vn-visarun": "/visarun-images/visarun-card.jpg",
-  "vn-clinic": "/clinic-images/vn-vinmec-hospital.jpg",
+  "vn-visarun": "/category-images/dalat-transport-visa.png",
+  "vn-clinic": "/category-images/dalat-clinic-pharmacy.png",
   "vn-electronics": "/electronics-images/thegioidong.jpg",
   "vn-sports": "/sports-images/aurora-sport.jpg",
-  "vn-market": "/시장_1775538879931.jpg",
+  "vn-market": "/category-images/dalat-local-market.png",
 };
 
 // 카테고리 기반 fallback 이미지 가져오기 헬퍼 함수
@@ -2212,7 +2212,7 @@ export default function Places() {
       };
     });
     
-    // 다낭 핫플레이스: 100% 데이터베이스에서만 업소 데이터 가져오기
+    // 달랏 핫플레이스: 100% 데이터베이스에서만 업소 데이터 가져오기
     // exchange(환전소)는 환전/ATM 페이지에서만 표시하므로 여기서 제외
     const featuredBusinesses = businessPlaces.filter((p, i) => 
       p.category !== "exchange" && registrations[i]?.isFeatured
@@ -2653,7 +2653,7 @@ export default function Places() {
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
       <PageHeader 
-        title="다낭 핫플레이스"
+        title="달랏 핫플레이스"
         subtitle={expandedCategory && currentCategory ? `${currentCategory.name} ${getPlacesCount()}곳` : `${categories.length}개 카테고리 ${getTotalPlacesCount()}곳`}
         icon={Building2}
         onBack={expandedCategory ? handleBackPress : undefined}
@@ -2664,13 +2664,13 @@ export default function Places() {
         <div className="flex items-center justify-center gap-2 px-2 py-3">
           <img
             src="/ad-mascot.png"
-            alt="씬짜오 다낭 마스코트"
+            alt="씬짜오 달랏 마스코트"
             className="h-[120px] w-auto object-contain flex-shrink-0"
           />
           <div className="flex flex-col justify-center gap-0.5">
-            <span className="text-[13px] font-semibold text-[#999] whitespace-nowrap">다낭여행 필수 앱</span>
-            <span className="text-[24px] font-black leading-tight whitespace-nowrap" style={{ color: primaryColor }}>씬짜오 다낭</span>
-            <span className="text-[14px] font-medium text-[#555] whitespace-nowrap">다낭여행 이거하나면 끝</span>
+            <span className="text-[13px] font-semibold text-[#999] whitespace-nowrap">달랏여행 필수 앱</span>
+            <span className="text-[24px] font-black leading-tight whitespace-nowrap" style={{ color: primaryColor }}>씬짜오 달랏</span>
+            <span className="text-[14px] font-medium text-[#555] whitespace-nowrap">달랏여행 이거하나면 끝</span>
           </div>
         </div>
       </div>
@@ -3236,11 +3236,11 @@ export default function Places() {
                 </div>
               ));
             })()}
-            {selectedPartner === "navercafe-danangdokkaebi" && (
+            {selectedPartner === "navercafe-dalatdokkaebi" && (
               <div className="mt-6">
                 <h3 className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 flex items-center gap-2 text-sm">
                   <span className="w-1.5 h-5 rounded-full bg-[#22C55E]" />
-                  다낭도깨비 추천 장소 지도
+                  달랏도깨비 추천 장소 지도
                 </h3>
                 <div className="rounded-xl overflow-hidden border border-[#E5E7EB] dark:border-[#2A2C2E]">
                   <iframe
@@ -3250,7 +3250,7 @@ export default function Places() {
                     style={{ border: 0 }}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="다낭도깨비 추천 장소 지도"
+                    title="달랏도깨비 추천 장소 지도"
                     data-testid="iframe-dokkebi-map"
                   />
                 </div>
@@ -3454,7 +3454,7 @@ export default function Places() {
                         )}
                       </div>
                       <p className="text-[11px] text-[#999999] truncate">
-                        {place.category === 'youtuber' ? '다낭 유튜버' : place.category === 'navercafe' ? '네이버 카페' : (currentCategory.subcategories.find(s => s.id === place.subcategory || s.fullId === place.subcategory)?.name || CATEGORY_ID_KO[place.subcategory] || CATEGORY_ID_KO[place.category] || place.subcategory)}
+                        {place.category === 'youtuber' ? '달랏 유튜버' : place.category === 'navercafe' ? '네이버 카페' : (currentCategory.subcategories.find(s => s.id === place.subcategory || s.fullId === place.subcategory)?.name || CATEGORY_ID_KO[place.subcategory] || CATEGORY_ID_KO[place.category] || place.subcategory)}
                       </p>
                     </div>
                   </div>

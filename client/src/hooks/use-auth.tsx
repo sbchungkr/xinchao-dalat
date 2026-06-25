@@ -28,7 +28,6 @@ interface AuthContextType {
   isExchange: boolean;
   canAccessFeature: (feature: string) => boolean;
   loginWithGoogle: () => Promise<void>;
-  loginWithKakao: () => Promise<void>;
   logout: () => Promise<void>;
   refetch: () => void;
 }
@@ -76,10 +75,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     window.location.href = "/api/auth/google";
   };
 
-  const loginWithKakao = async () => {
-    window.location.href = "/api/auth/kakao";
-  };
-
   const value: AuthContextType = {
     user,
     isAuthenticated,
@@ -93,7 +88,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     isExchange: role === "exchange",
     canAccessFeature,
     loginWithGoogle,
-    loginWithKakao,
     logout: async () => {
       await logoutMutation.mutateAsync();
     },

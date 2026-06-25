@@ -25,7 +25,7 @@ export default function Privacy() {
       <main className="px-4 py-6 max-w-lg mx-auto">
         <div className="bg-white dark:bg-[#2A2C2E] rounded-2xl shadow-lg p-6">
           <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-4">
-            XinChao DaNang 개인정보처리방침
+            XinChao Dalat 개인정보처리방침
           </h2>
           
           <div className="space-y-6 text-sm text-[#666666] dark:text-[#BBBBBB]">

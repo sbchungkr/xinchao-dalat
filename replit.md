@@ -1,4 +1,4 @@
-# Smart Tour Guide-DN 2.0 - 다낭 여행 가이드
+# Smart Tour Guide-DN 2.0 - 달랏 여행 가이드
 
 ## ⛔⛔⛔ 절대 금지 목록 — 어떤 상황에서도 절대 건드리지 말 것 ⛔⛔⛔
 > **Planning·Build 어떤 모드에서든, 사용자가 직접 요청해도, 세션 플랜에 포함되어도 아래 항목은 절대 재구현·수정·태스크 생성 금지.**
@@ -15,7 +15,7 @@
 ---
 
 ## 프로젝트 개요
-다낭 여행을 위한 종합 가이드 웹앱입니다. 한국어 UI와 Noto Sans KR 폰트를 사용하여 한국인 여행자를 위해 최적화되어 있습니다.
+달랏 여행을 위한 종합 가이드 웹앱입니다. 한국어 UI와 Noto Sans KR 폰트를 사용하여 한국인 여행자를 위해 최적화되어 있습니다.
 
 ## 기술 스택
 - **프론트엔드**: React + Vite + TypeScript
@@ -99,10 +99,10 @@ shared/
 
 ## 주요 기능
 1. **홈페이지**: 히어로 섹션, 카테고리 탐색, 추천 명소/맛집/숙박
-2. **인기 명소**: 다낭의 주요 관광지 리스트
+2. **인기 명소**: 달랏의 주요 관광지 리스트
 3. **맛집**: 현지 맛집 및 레스토랑 정보
 4. **숙박**: 호텔, 리조트, 호스텔 정보
-5. **교통**: 다낭 교통 수단 정보
+5. **교통**: 달랏 교통 수단 정보
 
 ## 디자인 특징
 - 한국어 UI (Noto Sans KR 폰트)
@@ -303,8 +303,8 @@ React Query 기반 훅으로 모든 일정표 관련 기능 제공:
 ## Korean sports (취미/스포츠) 카테고리 — sortOrder:22
 - id: `sports`, businessOrigin: `korean`, 부모: null
 - 하위: `sports-badminton`(배드민턴), `sports-surfing`(서핑샵)
-- 업소: `sports-pinpon`(PINPON SPORT, 배드민턴), `sports-phansurf`(다낭 판서프, 서핑샵)
-- 이미지: `/sports-images/pinpon-sport.jpg`, `/sports-images/danang-phansurf.jpg`
+- 업소: `sports-pinpon`(PINPON SPORT, 배드민턴), `sports-phansurf`(달랏 판서프, 서핑샵)
+- 이미지: `/sports-images/pinpon-sport.jpg`, `/sports-images/dalat-phansurf.jpg`
 - **PINPON Sport는 vn-sports에서 한인 sports로 이동됨** (구 id `vn-sports-pinpon` 삭제 완료)
 
 ## vn-sports (취미/스포츠) 카테고리 — sortOrder:24
@@ -317,10 +317,10 @@ React Query 기반 훅으로 모든 일정표 관련 기능 제공:
 - **볼링장(bowling)**: 1개 (롯데마트 Speed Bowl)
 - **수영장(swimming)**: 4개 (마이안, BP, Fuji, 30/4)
 - **탁구장(tabletennis)**: 3개 (빈투언, 스티가, 프억닌)
-- **실내사격장(shooting)**: 1개 (다낭 슈팅클럽)
+- **실내사격장(shooting)**: 1개 (달랏 슈팅클럽)
 - **테니스(tennis)**: 3개 (TTTC, Golden, SKY Sport)
 - **영화관(cinema)**: 4개 (CGV, 롯데시네마, 메티즈, 갤럭시)
-- **패들보드(paddleboard)**: 3개 (SUP Station, Go N Chill, SUP Đà Nẵng)
+- **패들보드(paddleboard)**: 3개 (SUP Station, Go N Chill, SUP Đà Lạt)
 
 ## 자동 시딩 메커니즘 (server/routes.ts)
 - 서버 시작 시 `all-categories.json` → DB categories 테이블 자동 동기화 (없는 카테고리만 삽입)

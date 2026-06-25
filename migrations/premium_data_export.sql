@@ -20,14 +20,14 @@ ON CONFLICT (id) DO NOTHING;
 -- ============================================
 INSERT INTO premium_categories (id, section, title, icon, is_special_link, link_to, link_type, is_restaurant_list, restaurant_categories, is_communication_card, card_categories, "order", is_active) VALUES
 ('itinerary', 'travel', '나만의 일정표 만들기', 'calendar', true, '/itinerary', NULL, false, NULL, false, NULL, 0, true),
-('monthly', 'travel', '다낭 한달살기 가이드', 'home', false, NULL, NULL, false, NULL, false, NULL, 1, true),
+('monthly', 'travel', '달랏 한달살기 가이드', 'home', false, NULL, NULL, false, NULL, false, NULL, 1, true),
 ('courses', 'travel', '유형별 여행코스', 'compass', false, NULL, NULL, false, NULL, false, NULL, 2, true),
 ('drive', 'travel', '추천 드라이브 코스', 'navigation', false, NULL, NULL, false, NULL, false, NULL, 3, true),
 ('events', 'travel', '시즌별 이벤트 & 축제', 'calendar', false, NULL, NULL, false, NULL, false, NULL, 4, true),
 ('weather', 'travel', '날씨 & 계절 가이드', 'cloud', false, NULL, NULL, false, NULL, false, NULL, 5, true),
 ('hoian', 'travel', '근교여행 호이안 가이드', 'map-pin', false, NULL, NULL, false, NULL, false, NULL, 6, true),
 ('banahill', 'travel', '바나힐 완벽가이드', 'sun', false, NULL, NULL, false, NULL, false, NULL, 7, true),
-('restaurants', 'travel', '다낭 맛집 TOP 30', 'coffee', false, NULL, NULL, false, NULL, false, NULL, 8, true),
+('restaurants', 'travel', '달랏 맛집 TOP 30', 'coffee', false, NULL, NULL, false, NULL, false, NULL, 8, true),
 ('medical', 'essential', '의료 & 병원 가이드', 'plus-circle', false, NULL, NULL, false, NULL, false, NULL, 9, true),
 ('finance', 'essential', '금융 & 은행', 'credit-card', false, NULL, NULL, false, NULL, false, NULL, 10, true),
 ('telecom', 'essential', '통신 & 인터넷', 'wifi', false, NULL, NULL, false, NULL, false, NULL, 11, true),
@@ -52,12 +52,12 @@ INSERT INTO premium_categories (id, section, title, icon, is_special_link, link_
 ('social', 'community', '소셜 & 커뮤니티', 'users', false, NULL, NULL, false, NULL, false, NULL, 30, true),
 ('guide', 'community', '한국어 여행 가이드/통역', 'user-check', false, NULL, NULL, false, NULL, false, NULL, 31, true),
 ('pets', 'community', '반려동물 동반 가이드', 'heart', false, NULL, NULL, false, NULL, false, NULL, 32, true),
-('danang-youtubers', 'community', '다낭주재 유튜버', 'youtube', false, NULL, 'youtube', false, NULL, false, NULL, 33, true),
-('naver-cafe', 'community', '다낭관련 네이버카페', 'message-square', false, NULL, 'naver', false, NULL, false, NULL, 34, true),
+('dalat-youtubers', 'community', '달랏주재 유튜버', 'youtube', false, NULL, 'youtube', false, NULL, false, NULL, 33, true),
+('naver-cafe', 'community', '달랏관련 네이버카페', 'message-square', false, NULL, 'naver', false, NULL, false, NULL, 34, true),
 ('kakao-chat', 'community', '카카오톡 단톡방', 'message-circle', false, NULL, 'kakao', false, NULL, false, NULL, 35, true),
 ('barbershops', 'travel', '이발관', 'scissors', false, NULL, NULL, true, '{"전체","한국식 이발관","로컬 이발관"}', false, NULL, 36, true),
 ('communication-cards', 'essential', '한국어-베트남어 소통카드', 'message-circle', false, NULL, NULL, false, NULL, true, '{"마사지샵","카페","식당","쇼핑","약국","택시"}', 37, true),
-('korean-restaurants', 'travel', '다낭 한식 맛집 리스트', 'utensils', false, NULL, NULL, true, '{"전체","한식/백반","분식","삼겹살/고기","탕/국물","족발/보쌈","중식","횟집","포차","돈까스/기타"}', false, NULL, 38, true)
+('korean-restaurants', 'travel', '달랏 한식 맛집 리스트', 'utensils', false, NULL, NULL, true, '{"전체","한식/백반","분식","삼겹살/고기","탕/국물","족발/보쌈","중식","횟집","포차","돈까스/기타"}', false, NULL, 38, true)
 ON CONFLICT (id) DO NOTHING;
 
 -- ============================================
@@ -109,19 +109,19 @@ INSERT INTO premium_items (id, category_id, title, description, "order", is_acti
 ('481ac57e-027e-46f1-9921-f2e5f17233b2', 'courses', '액티비티 코스', E'서핑, 스쿠버, 패러세일링.
 미케비치 서핑 레슨 60-100만동.
 참섬 스노클링 투어 인기.', 3, true),
-('a9132782-110a-45ae-b399-c1ff2e72064d', 'courses', '카지노 코스', E'다낭 카지노 가이드.
+('a9132782-110a-45ae-b399-c1ff2e72064d', 'courses', '카지노 코스', E'달랏 카지노 가이드.
 크라운플라자, 하얏트 카지노.
 외국인 전용, 여권 필수.', 4, true),
 ('fe12f678-ea93-4b9f-9931-f56e9ea185b6', 'courses', '골프 코스', E'골프장 소개 및 라운딩 팁.
-BRG 다낭, 몽고메리링크스.
+BRG 달랏, 몽고메리링크스.
 그린피 200-400만동.', 5, true),
-('656a0264-21d6-4e42-9e68-fcd4bc0fcc39', 'drive', '영응사 해변 드라이브', E'다낭 → 영응사 → 인터컨티넨탈 해변.
+('656a0264-21d6-4e42-9e68-fcd4bc0fcc39', 'drive', '영응사 해변 드라이브', E'달랏 → 영응사 → 인터컨티넨탈 해변.
 소요시간 약 1시간.
 해안도로 절경 포인트.', 0, true),
-('e72fe96e-6e85-47ad-a572-12cd2cb34af8', 'drive', '하이번패스 코스', E'다낭 → 하이번패스 → 랑코비치.
+('e72fe96e-6e85-47ad-a572-12cd2cb34af8', 'drive', '하이번패스 코스', E'달랏 → 하이번패스 → 랑코비치.
 베트남 최고 해안도로.
 왕복 4-5시간 소요.', 1, true),
-('5573ac9c-38e7-48ea-b7ab-f8da7c489258', 'drive', '핫스프링파크 코스', E'다낭 → 핫스프링파크 → 로컬마을.
+('5573ac9c-38e7-48ea-b7ab-f8da7c489258', 'drive', '핫스프링파크 코스', E'달랏 → 핫스프링파크 → 로컬마을.
 온천 테마파크 체험.
 자연 속 힐링 코스.', 2, true),
 ('2933b2ed-4d89-4460-8408-bbed3466627d', 'events', '뗏 (Tet) 설날', E'음력 1-2월, 베트남 최대 명절.
@@ -217,9 +217,9 @@ BRG 다낭, 몽고메리링크스.
 분팃느엉: 숯불구이 돼지고기, 7만동.', 3, true),
 ('3ede9199-f439-483d-8a14-539a93ec2ce4', 'restaurants', '반쎄오 & 넴르이', E'반쎄오바즈엉: 정통 베트남 부침개.
 1장 4만동, 새우+고기 푸짐.
-넴르이다낭: 직접 싸먹는 재미, 세트 8만동.
+넴르이달랏: 직접 싸먹는 재미, 세트 8만동.
 채소와 소스 무한리필.', 4, true),
-('aee44045-8a94-4acb-9edc-2e626e7e9008', 'restaurants', '미꽝 & 까오라우', E'미꽝1A: 다낭 대표 쌀국수.
+('aee44045-8a94-4acb-9edc-2e626e7e9008', 'restaurants', '미꽝 & 까오라우', E'미꽝1A: 달랏 대표 쌀국수.
 국물 적고 면 쫄깃, 5만동.
 미꽝바무이: 50년 전통, 현지인 맛집.
 까오라우 (호이안): 호이안 가면 필수.', 5, true),
@@ -239,7 +239,7 @@ BRG 다낭, 몽고메리링크스.
 코스 150만동~, 인터컨 내부.
 Madame Lan: 고급 베트남 요리, 분위기 좋음.
 논라쿠킹클래스: 요리 체험+식사 80만동.', 9, true),
-('47c10e92-9d9e-4bbb-843a-e222e400c7ea', 'restaurants', '루프탑 & 바', E'스카이36: 노보텔 36층, 다낭 최고 전망.
+('47c10e92-9d9e-4bbb-843a-e222e400c7ea', 'restaurants', '루프탑 & 바', E'스카이36: 노보텔 36층, 달랏 최고 전망.
 칵테일 15만동~.
 브릴리언트탑: 한강 야경, 맥주 5만동.
 에덴루프탑: 미케비치 뷰, 선셋 타임 인기.', 10, true),
@@ -250,7 +250,7 @@ Madame Lan: 고급 베트남 요리, 분위기 좋음.
 ('106db8f7-2f5a-4647-b8de-aea642c7190c', 'medical', '한국어 가능 병원', E'패밀리메디컬 프랙티스: 24시간 응급 서비스.
 빈멕 국제병원: 한국어 통역 지원.
 예약 후 방문 권장.', 0, true),
-('c0d96e55-e694-4942-9f46-389a88faea48', 'medical', '치과', E'다낭치과, 스마일치과 등 한국인 전문 치과.
+('c0d96e55-e694-4942-9f46-389a88faea48', 'medical', '치과', E'달랏치과, 스마일치과 등 한국인 전문 치과.
 스케일링 30만동, 발치 50만동 수준.
 예약 필수.', 1, true),
 ('c174aa49-d933-424d-a000-07dbaa376354', 'medical', '약국 이용법', E'NHA THUOC (약국) 간판 찾기.
@@ -292,7 +292,7 @@ Momo, ZaloPay 앱으로 간편 충전 가능.', 1, true),
 ('a59470d3-51cf-490f-b094-da352422ebf8', 'telecom', '공유기 & 속도', E'기본 제공 공유기 성능 낮음.
 별도 구매 권장 (TP-Link 약 50만동).
 100Mbps 기본, 200Mbps 업그레이드 가능.', 3, true),
-('9d499266-86c8-4bfc-8e80-5d31870d4d95', 'koreanfood', '한인마트', E'한인마트 다낭점 (미케비치), K마트 (한강 근처).
+('9d499266-86c8-4bfc-8e80-5d31870d4d95', 'koreanfood', '한인마트', E'한인마트 달랏점 (미케비치), K마트 (한강 근처).
 라면, 김치, 고추장 등 한국 식품 구비.
 한국보다 20-30% 비쌈.', 0, true),
 ('8b6d4884-7752-4cc7-9366-a677a4fc2ba2', 'koreanfood', '배달앱', E'Grab Food, ShopeeFood, Baemin Vietnam.
@@ -320,7 +320,7 @@ Grab으로 픽업/배송 가능한 곳도 있음.', 1, true),
 가구 제작, 리모델링 가능.
 견적 무료.', 4, true),
 ('56184d0a-f851-458c-8058-9a602b89731b', 'living', '대한민국 영사관', E'긴급 연락처 및 위치.
-다낭 영사관: 0236-357-9876.
+달랏 영사관: 0236-357-9876.
 여권 분실, 긴급상황 대처.', 0, true),
 ('26d30f5b-af07-40ef-b007-1aa1687f570f', 'living', '가전제품', E'전자제품 구매처: 디엔메이삭, Nguyen Kim.
 가격 비교 후 구매 권장.
@@ -328,7 +328,7 @@ Grab으로 픽업/배송 가능한 곳도 있음.', 1, true),
 ('dc2db1cc-a773-4767-b810-90568cb3d6a3', 'living', '오토바이 용품', E'헬멧: 30-100만동.
 우의: 10-30만동.
 액세서리 전문점 다수.', 2, true),
-('f132c2f9-d9d4-4382-a587-3c1be43a0e42', 'living', '다이소', E'다이소 다낭점 운영중.
+('f132c2f9-d9d4-4382-a587-3c1be43a0e42', 'living', '다이소', E'다이소 달랏점 운영중.
 생활용품 저렴하게 구매.
 품질은 한국산과 동일.', 3, true),
 ('65206e16-9160-4735-8c12-d5c59becebd3', 'living', '약국', E'상비약 구매 및 처방.
@@ -352,10 +352,10 @@ BRG, 몽고메리 등 주요 골프장 픽업 서비스.
 장거리 여행시 추천.
 후에, 호이안, 바나힐 투어에 적합.
 기사 식사비 별도 또는 포함 협의.', 3, true),
-('6a9d9268-1fac-4866-b404-bd7acbb6af9d', 'rentcar', '호이안 투어 차량', E'다낭-호이안 왕복 차량 대절 80-120만동.
+('6a9d9268-1fac-4866-b404-bd7acbb6af9d', 'rentcar', '호이안 투어 차량', E'달랏-호이안 왕복 차량 대절 80-120만동.
 올드타운 드롭 후 자유여행.
 지정 시간 픽업, 야시장까지 이용 가능.', 4, true),
-('fe64a6f5-6184-4f1e-a8e0-def987b24bfa', 'rentcar', '후에 투어 차량', E'다낭-후에 왕복 200-300만동.
+('fe64a6f5-6184-4f1e-a8e0-def987b24bfa', 'rentcar', '후에 투어 차량', E'달랏-후에 왕복 200-300만동.
 하이번 패스 경유 또는 터널 경유 선택.
 왕복 8-10시간 소요.
 기사 점심 포함 협의.', 5, true),
@@ -365,7 +365,7 @@ BRG, 몽고메리 등 주요 골프장 픽업 서비스.
 ('1f82fb0e-7e5d-45a2-81bc-987af95e4a05', 'fitness', '수영장', E'호텔 수영장 데이패스 10-20만동.
 풀빌라 숙소 이용 추천.
 공공 수영장 적음.', 1, true),
-('9e66c312-d5ca-41ea-87f7-674f27b44a9e', 'fitness', '골프장', E'BRG 다낭, 몽고메리링크스, 바나힐스 골프.
+('9e66c312-d5ca-41ea-87f7-674f27b44a9e', 'fitness', '골프장', E'BRG 달랏, 몽고메리링크스, 바나힐스 골프.
 그린피 200-400만동.
 캐디비 40-50만동 별도.', 2, true),
 ('c1314f0d-793f-4c2b-8722-5870a987e08e', 'fitness', '조깅코스', E'미케비치 해변 (5km).
@@ -399,7 +399,7 @@ WiFi 빠르고 콘센트 많음.
 ('48ce897a-176d-4b92-920d-b82e8f5eccb1', 'cafeworking', '노트북 작업 에티켓', E'피크타임(점심) 피하기.
 음료 주문 후 2-3시간 이용 적절.
 일부 카페 시간 제한 있음.', 2, true),
-('0ef8b8bb-2eaa-4788-a8bc-2c48f8ce4e34', 'cafeworking', '도서관 & 스터디카페', E'다낭 공공도서관 외국인 이용 가능.
+('0ef8b8bb-2eaa-4788-a8bc-2c48f8ce4e34', 'cafeworking', '도서관 & 스터디카페', E'달랏 공공도서관 외국인 이용 가능.
 스터디카페 적음.
 코워킹 스페이스가 대안.', 3, true),
 ('5ee1a0fb-fb12-474b-82d2-4186a51bd1a0', 'dating', '데이트 코스', E'썬월드 바나힐, 미케비치 선셋.
@@ -417,7 +417,7 @@ Madame Lan 분위기 좋음.
 ('99771ffb-fd42-4594-8b13-ee99e8681ebf', 'entertainment', '골프장', E'골프 예약 및 픽업 서비스.
 BRG, 몽고메리, 바나힐스.
 사전 예약 필수.', 0, true),
-('902a09d1-11b1-4851-9988-3bd0169a0e3e', 'entertainment', '카지노', E'다낭 카지노 가이드.
+('902a09d1-11b1-4851-9988-3bd0169a0e3e', 'entertainment', '카지노', E'달랏 카지노 가이드.
 외국인 전용, 여권 필수.
 크라운플라자, 하얏트 카지노.', 1, true),
 ('583c9808-4c1b-445c-bb95-98da555004ca', 'entertainment', '클럽 & 바', E'나이트라이프 정보.
@@ -456,7 +456,7 @@ BRG, 몽고메리, 바나힐스.
 영수증 요청하면 제공.
 불편하면 즉시 말하기.', 5, true),
 ('56fc60ab-5c6e-428f-839a-164e45319f34', 'visa', '라오바오 비자런', E'방법, 소요 시간, 비용 안내.
-다낭에서 육로로 라오스 국경까지.
+달랏에서 육로로 라오스 국경까지.
 당일치기 가능, 왕복 8-10시간.', 0, true),
 ('f46c705a-3965-46de-91b1-716170be81ce', 'visa', '버스 이용', E'대중교통 비자런 가이드.
 현지 버스 이용시 저렴.
@@ -474,7 +474,7 @@ BRG, 몽고메리, 바나힐스.
 번역 공증 1장 10-20만동.
 한국 대사관 영사 확인 가능.', 1, true),
 ('6c14a36f-be89-437a-9d60-59593d638f06', 'legal', '대사관 & 영사관', E'주호치민 대사관 관할.
-다낭 영사관 긴급 여권 발급 가능.
+달랏 영사관 긴급 여권 발급 가능.
 예약 필수 (02-36-357-9876).', 2, true),
 ('bd57f4bb-10ff-47aa-960d-2fa100b894fe', 'legal', '노동 허가증', E'베트남 취업시 노동허가증 필수.
 발급 2-3개월 소요.
@@ -530,7 +530,7 @@ Grab 이용 권장.
 ('7c833dc2-c132-469f-b320-3e99de311f8a', 'insurance', '분실물 대처', E'여권 분실시 영사관 연락.
 카드 분실시 즉시 정지.
 경찰 신고서(Police Report) 발급받기.', 4, true),
-('02590698-1a68-483f-9b53-891036597ede', 'education', '다낭 외국어대 어학원', E'다낭대학교 베트남어 과정.
+('02590698-1a68-483f-9b53-891036597ede', 'education', '달랏 외국어대 어학원', E'달랏대학교 베트남어 과정.
 학기제 운영, 1학기 약 3개월.
 학생 비자 발급 가능.', 0, true),
 ('a282483f-1059-4011-90f6-3be9a2fec994', 'education', '123 어학원', E'📍 모나치아파트 근처
@@ -560,18 +560,18 @@ Grab 이용 권장.
 📞 0384-864-710
 💬 카톡: noni1
 📍 61 Lê Ninh, An Hải Bắc, Sơn Trà', 2, true),
-('c5c08079-018e-42a8-a98e-3d1a710ad5ed', 'education', 'ICLS 다낭', E'📍 다낭대 근처
+('c5c08079-018e-42a8-a98e-3d1a710ad5ed', 'education', 'ICLS 달랏', E'📍 달랏대 근처
 
 [1:1 개인수업]
 • 주 2회 (월 8회) 90분: 200만동/월
 • 주 2회 (월 8회) 60분: 160만동/월
 
 📞 0236-3695-506
-🌐 iclsdanang.net
+🌐 iclsdalat.net
 📍 169 Tố Hữu, Phường Khuê Trung, Quận Cẩm Lệ', 3, true),
 ('00e47431-5d36-474e-8808-aa7eddd8b271', 'shopping', '쇼핑몰', E'빈컴플라자, 롯데마트, Go마트, 인디라마트.
 브랜드 의류, 전자제품, 생활용품 구매 가능.', 0, true),
-('74ff85bf-5a35-4d5f-b663-3fe141ddf18a', 'shopping', '면세점', E'다낭 공항 면세점 규모 작음.
+('74ff85bf-5a35-4d5f-b663-3fe141ddf18a', 'shopping', '면세점', E'달랏 공항 면세점 규모 작음.
 인천공항 면세가 더 저렴한 경우 많음.
 담배, 주류 면세 한도 확인.', 1, true),
 ('3e02ca42-8d40-43a3-9cf2-c5bd1aae1728', 'shopping', '택스리펀드', E'200만동 이상 구매시 VAT 환급 가능.
@@ -584,18 +584,18 @@ Grab 이용 권장.
 배송 2-5일.
 현금결제(COD) 가능.', 4, true),
 ('85d24356-5532-4533-91ed-11f13ec15f65', 'transport', '버스 터미널', E'시외버스 이용 안내.
-다낭 버스 터미널 위치 확인.
+달랏 버스 터미널 위치 확인.
 호이안, 후에, 호치민행 버스.', 0, true),
 ('36a6195a-3597-475c-a0fb-98b91742f4f8', 'transport', '기차 예약', E'vexere.com 이용법.
 온라인 예약 가능.
-다낭역에서 하노이, 호치민행.', 1, true),
+달랏역에서 하노이, 호치민행.', 1, true),
 ('d7b5af73-8607-474c-92f9-fa03944a982c', 'social', '소셜 앱', E'틴더, 미프, 헬로톡 활용법.
 외국인 친구 사귀기 좋음.
 프로필 사진 중요.', 0, true),
-('10f3bf30-5ce3-46cc-9fbe-a9c883f82f42', 'social', '다낭 당근마켓', E'개인 거래 플랫폼 (3일 주기).
+('10f3bf30-5ce3-46cc-9fbe-a9c883f82f42', 'social', '달랏 당근마켓', E'개인 거래 플랫폼 (3일 주기).
 중고물품 거래 활발.
 한인 커뮤니티 활용.', 1, true),
-('a24b722f-0c15-43bb-b60d-bcebc31ca444', 'social', '교민 할인샵', E'씬짜오 다낭 10-30% 할인.
+('a24b722f-0c15-43bb-b60d-bcebc31ca444', 'social', '교민 할인샵', E'씬짜오 달랏 10-30% 할인.
 한인업소 할인 혜택.
 멤버십 가입 필요.', 2, true),
 ('88c22421-12ae-4858-86d5-3d1b38d8453a', 'guide', '베트남인 가이드', E'현지인 가이드 연결.
@@ -610,7 +610,7 @@ Grab 이용 권장.
 ('b86d36c9-a0cb-4bee-83e6-40020b6434c6', 'pets', '펫프렌들리 숙소', E'일부 아파트, 풀빌라 반려동물 허용.
 사전 확인 필수.
 추가 보증금 요구 가능.', 0, true),
-('2a12c46d-95a4-4793-8a85-cb4c0f67bde5', 'pets', '동물병원', E'다낭 펫 클리닉, 아시아펫 등.
+('2a12c46d-95a4-4793-8a85-cb4c0f67bde5', 'pets', '동물병원', E'달랏 펫 클리닉, 아시아펫 등.
 예방접종, 건강검진 가능.
 검진비 30-50만동.', 1, true),
 ('3ad4aaba-a6d5-4a1e-90ff-e01a6b535b9f', 'pets', '검역 절차', E'한국에서 반입시 광견병 항체검사, 건강증명서 필수.
@@ -621,64 +621,64 @@ Grab 이용 권장.
 ('1d91f830-3d4b-476d-ba5c-98eb04101e3d', 'pets', '펫시터 서비스', E'외국인 대상 펫시터 있음.
 하루 30-50만동.
 카톡/Zalo로 예약.', 4, true),
-('bf132dc8-67d9-4fc6-8b48-ab964cd135ef', 'danang-youtubers', '다낭이쁜이', E'구독자 20.3만명
-다낭 현지정보, 썬스파 운영
-https://www.youtube.com/@danangcutie', 0, true),
-('fcffc676-ae52-46ab-affd-cc7e5601ce29', 'danang-youtubers', '하씨와 박도린이', E'구독자 9.51만명
+('bf132dc8-67d9-4fc6-8b48-ab964cd135ef', 'dalat-youtubers', '달랏이쁜이', E'구독자 20.3만명
+달랏 현지정보, 썬스파 운영
+https://www.youtube.com/@dalatcutie', 0, true),
+('fcffc676-ae52-46ab-affd-cc7e5601ce29', 'dalat-youtubers', '하씨와 박도린이', E'구독자 9.51만명
 한베커플, 에피소드, 현지정보
 https://www.youtube.com/@HassiDorin', 1, true),
-('18b83a8d-1b8a-43a9-8f54-6385b2b2edb6', 'danang-youtubers', '뷰모리', E'구독자 8.4만명
-다낭·나트랑 여행정보, 뷰모리 기념품샵 운영
+('18b83a8d-1b8a-43a9-8f54-6385b2b2edb6', 'dalat-youtubers', '뷰모리', E'구독자 8.4만명
+달랏·나트랑 여행정보, 뷰모리 기념품샵 운영
 https://www.youtube.com/@viewmory', 2, true),
-('b86c21c6-437c-445b-8934-70d4cbb066de', 'danang-youtubers', '다낭오가네', E'구독자 7.5만명
+('b86c21c6-437c-445b-8934-70d4cbb066de', 'dalat-youtubers', '달랏오가네', E'구독자 7.5만명
 한베커플 가족 에피소드, 골프여행사 운영
-https://www.youtube.com/@다낭오가네', 3, true),
-('345d5ecf-02a0-447c-b8df-e5f634a018d9', 'danang-youtubers', '다낭 홈타이거', E'구독자 7.23만명
+https://www.youtube.com/@달랏오가네', 3, true),
+('345d5ecf-02a0-447c-b8df-e5f634a018d9', 'dalat-youtubers', '달랏 홈타이거', E'구독자 7.23만명
 베트남 밤문화, 유흥정보 중심
 https://www.youtube.com/@jayd3533', 4, true),
-('af2bafa2-ff91-4ac7-920d-8e1fd6bfa071', 'danang-youtubers', '노는남자 꾸기', E'구독자 6.76만명
+('af2bafa2-ff91-4ac7-920d-8e1fd6bfa071', 'dalat-youtubers', '노는남자 꾸기', E'구독자 6.76만명
 한베커플 생활 에피소드, 유흥업소 소개
 https://www.youtube.com/@ggoogi', 5, true),
-('c789f290-e353-46d4-ae9f-54ba96fd1b71', 'danang-youtubers', '다낭맨', E'구독자 4.12만명
+('c789f290-e353-46d4-ae9f-54ba96fd1b71', 'dalat-youtubers', '달랏맨', E'구독자 4.12만명
 한베커플 가족 에피소드, 베리굿샵 운영
-https://www.youtube.com/@danangman1341', 6, true),
-('b81ac9de-c21b-49d2-8050-412b18980c4c', 'danang-youtubers', '브이몽TV', E'구독자 4만명
+https://www.youtube.com/@dalatman1341', 6, true),
+('b81ac9de-c21b-49d2-8050-412b18980c4c', 'dalat-youtubers', '브이몽TV', E'구독자 4만명
 현지정보, 브이몽 기념품샵 운영
 https://www.youtube.com/@vmongtv', 7, true),
-('a6cd79b3-0827-4137-b3ee-29ac0c10de98', 'danang-youtubers', '베트남 돌총각', E'구독자 2.63만명
+('a6cd79b3-0827-4137-b3ee-29ac0c10de98', 'dalat-youtubers', '베트남 돌총각', E'구독자 2.63만명
 현지정보, 동마켓 운영
 https://www.youtube.com/@dolchonggak-vn', 8, true),
-('ebf13b9b-b4ac-4c9c-a0fa-783dadccb509', 'danang-youtubers', '서도리', E'구독자 1.36만명
+('ebf13b9b-b4ac-4c9c-a0fa-783dadccb509', 'dalat-youtubers', '서도리', E'구독자 1.36만명
 현지정보, 로컬맛집 먹방
 https://www.youtube.com/@seo.do_ri', 9, true),
-('50b30d8d-1448-4b10-8311-48dba1a4df0f', 'danang-youtubers', '다낭스타', E'구독자 8.48천명
+('50b30d8d-1448-4b10-8311-48dba1a4df0f', 'dalat-youtubers', '달랏스타', E'구독자 8.48천명
 한베커플 현지정보, 여행정보, 로컬맛집
-https://www.youtube.com/@danangstar', 10, true),
-('b6ecf662-3d6d-48ce-924b-23443a02cbf1', 'danang-youtubers', '다낭이지', E'구독자 8.45천명
+https://www.youtube.com/@dalatstar', 10, true),
+('b6ecf662-3d6d-48ce-924b-23443a02cbf1', 'dalat-youtubers', '달랏이지', E'구독자 8.45천명
 현지정보, 로컬맛집, 마사지, 카페 정보
-https://www.youtube.com/@danangeasy', 11, true),
-('aaf99f58-9286-4efb-912e-98e946d25bb8', 'danang-youtubers', '다낭조타낭', E'구독자 8.1천명
-현지정보, 다낭 생활 정보
-https://www.youtube.com/@다낭조타낭', 12, true),
-('195bb411-9c6f-43d0-9362-294ba41ec51d', 'danang-youtubers', '망고크루', E'구독자 7.25천명
+https://www.youtube.com/@dalateasy', 11, true),
+('aaf99f58-9286-4efb-912e-98e946d25bb8', 'dalat-youtubers', '달랏조타낭', E'구독자 8.1천명
+현지정보, 달랏 생활 정보
+https://www.youtube.com/@달랏조타낭', 12, true),
+('195bb411-9c6f-43d0-9362-294ba41ec51d', 'dalat-youtubers', '망고크루', E'구독자 7.25천명
 생활정보, 쇼핑정보
 https://www.youtube.com/@망고크루_MangoCrew', 13, true),
-('b020c623-921b-4e54-9fdc-c6c968e7bcaa', 'danang-youtubers', '다낭왕 레오', E'구독자 2.71천명
+('b020c623-921b-4e54-9fdc-c6c968e7bcaa', 'dalat-youtubers', '달랏왕 레오', E'구독자 2.71천명
 식당정보 중심
-https://www.youtube.com/@danangkingleo', 14, true),
-('375107a9-488e-4850-b58a-be00ded01e6f', 'naver-cafe', '다낭도깨비', E'다낭 정보 공유 네이버 카페
+https://www.youtube.com/@dalatkingleo', 14, true),
+('375107a9-488e-4850-b58a-be00ded01e6f', 'naver-cafe', '달랏도깨비', E'달랏 정보 공유 네이버 카페
 https://cafe.naver.com/happyibook', 0, true),
-('986c69c0-c233-47d7-b8a4-84caf52632fa', 'naver-cafe', '다낭고스트', E'다낭 여행 및 생활 정보
+('986c69c0-c233-47d7-b8a4-84caf52632fa', 'naver-cafe', '달랏고스트', E'달랏 여행 및 생활 정보
 https://cafe.naver.com/warcraftgamemap', 1, true),
 ('26e6b276-4ec6-458f-99b6-0c9eac14d30a', 'naver-cafe', '베트남보물창고', E'베트남 전반 정보 공유
 https://cafe.naver.com/grownman', 2, true),
-('bf106cbb-9214-4006-bb73-fdc9884a55d5', 'naver-cafe', '다사남', E'다낭을 사랑하는 남자들
+('bf106cbb-9214-4006-bb73-fdc9884a55d5', 'naver-cafe', '다사남', E'달랏을 사랑하는 남자들
 https://cafe.naver.com/luvya', 3, true),
-('c86529fb-dd01-4a4a-a877-c6c55afe1b7a', 'naver-cafe', '다낭아지트', E'다낭 현지 정보 및 교류
+('c86529fb-dd01-4a4a-a877-c6c55afe1b7a', 'naver-cafe', '달랏아지트', E'달랏 현지 정보 및 교류
 https://cafe.naver.com/fobn', 4, true),
 ('835417cd-9340-436f-94dc-9b076e2f9fdc', 'naver-cafe', '베트남플레이', E'베트남 여행 정보 공유
 https://cafe.naver.com/bnteam1', 5, true),
-('664b5a40-3ec4-4580-b5d8-4c2b9f289cab', 'kakao-chat', '씬짜오 다낭 여행 가이드', E'다낭 여행 정보 공유 카카오톡 오픈채팅
+('664b5a40-3ec4-4580-b5d8-4c2b9f289cab', 'kakao-chat', '씬짜오 달랏 여행 가이드', E'달랏 여행 정보 공유 카카오톡 오픈채팅
 실시간 질문 및 정보 교환 가능', 0, true),
 ('2671adfb-bf55-405c-b5fc-257faac35fad', 'restaurants', '쌀국수 (퍼) 맛집', E'퍼홍: 40년 전통, 4만동.
 새벽부터 현지인 줄.
@@ -728,13 +728,13 @@ INSERT INTO premium_korean_restaurants (id, name, menu, category, map_url, badge
 ('fd00b603-f326-4689-8094-66f9a232a548', '포춘', '고기짜장, 짬뽕, 볶음밥 맛집', '중식', 'https://maps.app.goo.gl/mTN75c4ZhBayecJv6', NULL, 36, true),
 ('22168403-358a-482b-bafc-63021a0c32fc', '어수사', '횟집, 회정식', '횟집', 'https://maps.app.goo.gl/rM8GBZ12JuCE8goQ9', NULL, 37, true),
 ('ed490a61-56bc-41f9-bbec-26069fa50772', '청해수산', '횟집, 회정식', '횟집', 'https://maps.app.goo.gl/xPkXoUojYbd5XqD86', NULL, 38, true),
-('34f66c5f-b8a2-467b-9e9f-42c4d2a76a4a', '다낭만 포차', '포차', '포차', 'https://maps.app.goo.gl/gu8mDMFMgA9zK9Z69', '팜반동', 39, true),
+('34f66c5f-b8a2-467b-9e9f-42c4d2a76a4a', '달랏만 포차', '포차', '포차', 'https://maps.app.goo.gl/gu8mDMFMgA9zK9Z69', '팜반동', 39, true),
 ('9708f053-0f3c-4f92-b08d-d5b091420024', '명동포차', '포차', '포차', 'https://maps.app.goo.gl/fJwho3y4m2zKoJo48', '팜반동', 40, true),
 ('16102434-cb19-4669-8499-7e4437d128b6', '욜로포차', '포차', '포차', 'https://maps.app.goo.gl/LEMbtSMd8N4ek41H6', '팜반동', 41, true),
 ('465a9d16-75f2-4063-970d-d30147fb7c06', '낭만포차', '포차', '포차', 'https://maps.app.goo.gl/ZWeoSUnSRjrwW3HR7', '팜반동', 42, true),
 ('4b233f04-15ad-4b19-9f7b-5e45fb7c5e9f', '퇴근길 포차', '포차', '포차', 'https://maps.app.goo.gl/xGH9q4QmBfEbTy1m7', '팜반동', 43, true),
 ('0190d811-adbb-4a7a-88aa-0b4b1b21c07b', '하니야 포차', '포차', '포차', 'https://maps.app.goo.gl/qKgsPXmm6AR7vf9v8', '팜반동', 44, true),
-('6f7d2b8c-e1bf-42ce-8e3d-bb3bdf3d2e2e', '실비포차 다낭', '포차', '포차', 'https://maps.app.goo.gl/jnmoMPEBBTiFqFwx6', '안트엉', 45, true),
+('6f7d2b8c-e1bf-42ce-8e3d-bb3bdf3d2e2e', '실비포차 달랏', '포차', '포차', 'https://maps.app.goo.gl/jnmoMPEBBTiFqFwx6', '안트엉', 45, true),
 ('e37ad34e-ed65-4f59-9c44-5b384bbe2b61', '뉴 서울 포차', '포차', '포차', 'https://maps.app.goo.gl/my4fgB4hzbG91Yu38', '안트엉', 46, true),
 ('e043baca-387e-479a-9eea-182b3ab9fd57', '화니포차', '포차', '포차', 'https://maps.app.goo.gl/RzTVCT7KcGv8FA1u7', '안트엉', 47, true),
 ('71c076c4-39f4-44ae-9608-74fe957a2e0c', '달빛한잔 포차', '포차', '포차', 'https://maps.app.goo.gl/Y1KhrmF21679KAeU8', '한시장', 48, true),

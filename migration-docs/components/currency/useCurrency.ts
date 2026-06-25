@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 환율 계산기 훅
+// SmartGuide Dalat v2.0 - 환율 계산기 훅
 // React + Vite 웹앱용
 
 import { useState, useEffect, useCallback } from 'react';

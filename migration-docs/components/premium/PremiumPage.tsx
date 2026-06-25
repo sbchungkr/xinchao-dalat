@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 프리미엄/장기거주자용 정보 페이지 컴포넌트
+// SmartGuide Dalat v2.0 - 프리미엄/장기거주자용 정보 페이지 컴포넌트
 // React + Vite 웹앱용
 
 import React, { useState } from 'react';
@@ -321,7 +321,7 @@ const PremiumPage: React.FC<PremiumPageProps> = ({
           <span style={{ color: '#FFFFFF' }}><Icons.Crown size={24} /></span>
           <div className="banner-text-container">
             <span className="banner-title">프리미엄/장기거주자용 정보</span>
-            <span className="banner-subtitle">다낭 현지 생활의 모든 정보를 한눈에</span>
+            <span className="banner-subtitle">달랏 현지 생활의 모든 정보를 한눈에</span>
           </div>
         </div>
       </div>

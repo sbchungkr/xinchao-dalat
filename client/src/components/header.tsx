@@ -10,8 +10,8 @@ import { AdminInquiryAlert } from "@/components/admin-inquiry-alert";
 import mangoLogo from "@/assets/mango-logo.png";
 
 const rotatingTitles = [
-  { main: "XinChao DaNang", sub: "신짜오 다낭" },
-  { main: "신짜오 다낭", sub: "XinChao DaNang" },
+  { main: "XinChao Dalat", sub: "신짜오 달랏" },
+  { main: "신짜오 달랏", sub: "XinChao Dalat" },
 ];
 
 const navItems = [
@@ -29,7 +29,7 @@ export function Header() {
   const { theme, toggleTheme } = useTheme();
   const [titleIndex, setTitleIndex] = useState(0);
   const [isFading, setIsFading] = useState(false);
-  const { user, logout, isLoading } = useAuth();
+  const { user, isLoading } = useAuth();
 
   const { data: unreadData } = useQuery<{ count: number }>({
     queryKey: ["/api/notifications/unread-count"],
@@ -68,7 +68,7 @@ export function Header() {
 
   const handleLogout = () => {
     setIsSlideMenuOpen(false);
-    logout();
+    window.location.assign("/logout");
   };
 
   return (
@@ -78,7 +78,7 @@ export function Header() {
           <div className="flex items-center justify-between h-12">
             <Link href="/" className="flex items-center gap-2">
               <div className="flex items-center justify-center w-7 h-7 rounded-full overflow-hidden">
-                <img src={mangoLogo} alt="XinChao DaNang" className="w-7 h-7 object-contain" />
+                <img src={mangoLogo} alt="XinChao Dalat" className="w-7 h-7 object-contain translate-y-[2px]" />
               </div>
               <div className="flex flex-col min-w-[100px] gap-0">
                 <span
@@ -316,8 +316,8 @@ export function Header() {
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <p className="font-bold text-foreground">XinChao DaNang</p>
-                <p className="text-xs text-muted-foreground">다낭여행의 모든것</p>
+                <p className="font-bold text-foreground">XinChao Dalat</p>
+                <p className="text-xs text-muted-foreground">달랏여행의 모든것</p>
               </div>
             </div>
           </div>

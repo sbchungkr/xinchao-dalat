@@ -262,7 +262,7 @@ export default function Translator() {
           <BrainCircuit className="w-6 h-6" style={{ color: primaryColor }} />
           한국어-베트남어 AI 번역기
         </h2>
-        <PremiumInlineGate label="AI 번역기는 씬짜오 다낭 회원만 사용하실 수 있습니다.">
+        <PremiumInlineGate label="AI 번역기는 씬짜오 달랏 회원만 사용하실 수 있습니다.">
           <Card className="p-4 mb-3" data-testid="section-ai-translator">
             <AdvancedTranslator />
           </Card>

@@ -92,7 +92,7 @@ const tabs = [
       {
         title: "환율 정보 확인",
         image: "/guide-images/currency.jpg",
-        desc: "은행별 환율 비교, 다낭 현지 환전소 위치 정보, 환전 팁까지 한 페이지에서 확인하세요.",
+        desc: "은행별 환율 비교, 달랏 현지 환전소 위치 정보, 환전 팁까지 한 페이지에서 확인하세요.",
       },
     ],
   },
@@ -108,7 +108,7 @@ const tabs = [
       {
         title: "체크리스트 열기",
         image: "/guide-images/checklist.jpg",
-        desc: "홈 화면 또는 설정 메뉴에서 '여행 체크리스트'를 선택하세요. 여권·비자·항공권 등 다낭 여행에 필요한 필수 준비물이 정리되어 있습니다.",
+        desc: "홈 화면 또는 설정 메뉴에서 '여행 체크리스트'를 선택하세요. 여권·비자·항공권 등 달랏 여행에 필요한 필수 준비물이 정리되어 있습니다.",
       },
       {
         title: "항목 체크",
@@ -191,12 +191,12 @@ const tabs = [
       {
         title: "게시글 읽기 & 반응",
         image: "/guide-images/community-board.jpg",
-        desc: "다낭 여행 정보, 꿀팁, 현지 후기를 읽고 좋아요와 댓글로 소통하세요. 최신 순·인기 순으로 정렬해 원하는 정보를 빠르게 찾을 수 있습니다.",
+        desc: "달랏 여행 정보, 꿀팁, 현지 후기를 읽고 좋아요와 댓글로 소통하세요. 최신 순·인기 순으로 정렬해 원하는 정보를 빠르게 찾을 수 있습니다.",
       },
       {
         title: "질문 & 정보 공유",
         image: "/guide-images/community-board.jpg",
-        desc: "'글쓰기' 버튼을 눌러 다낭 여행 중 궁금한 점을 질문하거나 유용한 정보를 공유하세요. 현지 거주자와 선배 여행자들이 빠르게 답변해드립니다.",
+        desc: "'글쓰기' 버튼을 눌러 달랏 여행 중 궁금한 점을 질문하거나 유용한 정보를 공유하세요. 현지 거주자와 선배 여행자들이 빠르게 답변해드립니다.",
       },
     ],
   },
@@ -217,7 +217,7 @@ export default function Guide() {
     <div className="min-h-screen bg-white dark:bg-[#1A1A1A] pb-24">
       <PageHeader
         title="앱 사용 가이드"
-        subtitle="씬짜오 다낭, 이렇게 사용하세요"
+        subtitle="씬짜오 달랏, 이렇게 사용하세요"
         icon={BookOpen}
       />
 
@@ -233,7 +233,7 @@ export default function Guide() {
             앱 사용 가이드
           </span>
           <h1 className="text-xl font-bold leading-snug mb-4">
-            다낭여행의 모든것,<br />씬짜오 다낭
+            달랏여행의 모든것,<br />씬짜오 달랏
           </h1>
           <button
             onClick={startTour}
@@ -242,7 +242,7 @@ export default function Guide() {
             data-testid="button-start-tour"
           >
             <Play className="w-4 h-4 fill-current" />
-            씬짜오 다낭 앱 투어시작
+            씬짜오 달랏 앱 투어시작
           </button>
         </div>
 

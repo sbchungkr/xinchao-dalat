@@ -24,7 +24,7 @@
     },
     {
       "id": "monthly",
-      "title": "다낭 한달살기 가이드",
+      "title": "달랏 한달살기 가이드",
       "icon": "home",
       "section": "travel",
       "items": [
@@ -45,8 +45,8 @@
         { "title": "카페 코스", "description": "인스타 감성 카페 투어.\n43 Factory, Cong Caphe 필수.\n한강변 루프탑 카페 추천." },
         { "title": "힐링 코스", "description": "스파, 마사지, 요가 힐링 여행.\n프리미엄 스파 90분 50만동.\n호텔 스파 이용도 추천." },
         { "title": "액티비티 코스", "description": "서핑, 스쿠버, 패러세일링.\n미케비치 서핑 레슨 60-100만동.\n참섬 스노클링 투어 인기." },
-        { "title": "카지노 코스", "description": "다낭 카지노 가이드.\n크라운플라자, 하얏트 카지노.\n외국인 전용, 여권 필수." },
-        { "title": "골프 코스", "description": "골프장 소개 및 라운딩 팁.\nBRG 다낭, 몽고메리링크스.\n그린피 200-400만동." }
+        { "title": "카지노 코스", "description": "달랏 카지노 가이드.\n크라운플라자, 하얏트 카지노.\n외국인 전용, 여권 필수." },
+        { "title": "골프 코스", "description": "골프장 소개 및 라운딩 팁.\nBRG 달랏, 몽고메리링크스.\n그린피 200-400만동." }
       ]
     },
     {
@@ -55,9 +55,9 @@
       "icon": "navigation",
       "section": "travel",
       "items": [
-        { "title": "영응사 해변 드라이브", "description": "다낭 → 영응사 → 인터컨티넨탈 해변.\n소요시간 약 1시간.\n해안도로 절경 포인트." },
-        { "title": "하이번패스 코스", "description": "다낭 → 하이번패스 → 랑코비치.\n베트남 최고 해안도로.\n왕복 4-5시간 소요." },
-        { "title": "핫스프링파크 코스", "description": "다낭 → 핫스프링파크 → 로컬마을.\n온천 테마파크 체험.\n자연 속 힐링 코스." }
+        { "title": "영응사 해변 드라이브", "description": "달랏 → 영응사 → 인터컨티넨탈 해변.\n소요시간 약 1시간.\n해안도로 절경 포인트." },
+        { "title": "하이번패스 코스", "description": "달랏 → 하이번패스 → 랑코비치.\n베트남 최고 해안도로.\n왕복 4-5시간 소요." },
+        { "title": "핫스프링파크 코스", "description": "달랏 → 핫스프링파크 → 로컬마을.\n온천 테마파크 체험.\n자연 속 힐링 코스." }
       ]
     },
     {
@@ -115,7 +115,7 @@
     },
     {
       "id": "restaurants",
-      "title": "다낭 맛집 TOP 30",
+      "title": "달랏 맛집 TOP 30",
       "icon": "coffee",
       "section": "travel",
       "items": [
@@ -123,13 +123,13 @@
         { "title": "쌀국수 (퍼) 맛집", "description": "퍼홍: 40년 전통, 4만동.\n새벽부터 현지인 줄.\n퍼29: 깔끔한 맛, 관광객 인기.\n퍼리엔: 24시간 영업, 야식용." },
         { "title": "반미 맛집", "description": "반미바: 3만동에 푸짐한 양, 줄 서서 대기.\n마담칸: 호이안 반미 퀸, 특제 소스.\n반미휀: 속 재료 풍부.\n아침 식사로 최고." },
         { "title": "분짜 & 분보 맛집", "description": "분짜하노이: 숯불향 분짜 5만동, 하노이 스타일 정통.\n분보후에: 매콤한 소고기 쌀국수 6만동.\n레몬그라스 향이 특징.\n분팃느엉: 숯불구이 돼지고기, 7만동." },
-        { "title": "반쎄오 & 넴르이", "description": "반쎄오바즈엉: 정통 베트남 부침개.\n1장 4만동, 새우+고기 푸짐.\n넴르이다낭: 직접 싸먹는 재미, 세트 8만동.\n채소와 소스 무한리필." },
-        { "title": "미꽝 & 까오라우", "description": "미꽝1A: 다낭 대표 쌀국수.\n국물 적고 면 쫄깃, 5만동.\n미꽝바무이: 50년 전통, 현지인 맛집.\n까오라우 (호이안): 호이안 가면 필수." },
+        { "title": "반쎄오 & 넴르이", "description": "반쎄오바즈엉: 정통 베트남 부침개.\n1장 4만동, 새우+고기 푸짐.\n넴르이달랏: 직접 싸먹는 재미, 세트 8만동.\n채소와 소스 무한리필." },
+        { "title": "미꽝 & 까오라우", "description": "미꽝1A: 달랏 대표 쌀국수.\n국물 적고 면 쫄깃, 5만동.\n미꽝바무이: 50년 전통, 현지인 맛집.\n까오라우 (호이안): 호이안 가면 필수." },
         { "title": "커피 & 카페 맛집", "description": "콩카페: 코코넛 커피 필수, 인스타 감성.\n하이랜드: 베트남 스타벅스급, 어디서나.\n포미커피: 연유라떼 진함.\n더커피하우스: 에어컨 시원, 노마드 작업용." },
         { "title": "디저트 & 빙수", "description": "쩨 (Che): 베트남 전통 디저트.\n코코넛밀크+팥+젤리 3만동.\n쩨바콩가이: 30가지 토핑 선택.\n망고빙수 현지 카페 8만동." },
         { "title": "한식당 추천 TOP 5", "description": "본가: 삼겹살 세트 25만동, 고기 질 좋음.\n고향집: 김치찌개 8만동, 집밥 느낌.\n명동칼국수: 칼국수 7만동, 얼큰한 국물.\n한마음: 냉면 12만동, 여름 인기." },
         { "title": "고급 레스토랑 TOP 3", "description": "La Maison 1888: 미슐랭급 프렌치.\n코스 150만동~, 인터컨 내부.\nMadame Lan: 고급 베트남 요리, 분위기 좋음.\n논라쿠킹클래스: 요리 체험+식사 80만동." },
-        { "title": "루프탑 & 바", "description": "스카이36: 노보텔 36층, 다낭 최고 전망.\n칵테일 15만동~.\n브릴리언트탑: 한강 야경, 맥주 5만동.\n에덴루프탑: 미케비치 뷰, 선셋 타임 인기." },
+        { "title": "루프탑 & 바", "description": "스카이36: 노보텔 36층, 달랏 최고 전망.\n칵테일 15만동~.\n브릴리언트탑: 한강 야경, 맥주 5만동.\n에덴루프탑: 미케비치 뷰, 선셋 타임 인기." },
         { "title": "야시장 & 길거리 음식", "description": "손짜야시장: 해산물 포장마차.\n조개구이 1접시 5만동.\n헬리오야시장: 관광객용, 다양한 메뉴.\n반짱 (라이스페이퍼) 2만동, 현금 준비 필수." }
       ]
     },
@@ -140,7 +140,7 @@
       "section": "essential",
       "items": [
         { "title": "한국어 가능 병원", "description": "패밀리메디컬 프랙티스: 24시간 응급 서비스.\n빈멕 국제병원: 한국어 통역 지원.\n예약 후 방문 권장." },
-        { "title": "치과", "description": "다낭치과, 스마일치과 등 한국인 전문 치과.\n스케일링 30만동, 발치 50만동 수준.\n예약 필수." },
+        { "title": "치과", "description": "달랏치과, 스마일치과 등 한국인 전문 치과.\n스케일링 30만동, 발치 50만동 수준.\n예약 필수." },
         { "title": "약국 이용법", "description": "NHA THUOC (약국) 간판 찾기.\n처방전 없이 대부분 약 구매 가능.\n영어/한국어 약 이름 준비 권장." },
         { "title": "응급상황 대처", "description": "응급전화 115, 경찰 113.\n빈멕병원 응급실 24시간 운영.\n여행자보험 사본 항상 소지 권장." },
         { "title": "건강검진 패키지", "description": "빈멕, 패밀리메디컬에서 종합검진 가능.\n가격 200-500만동.\n결과 영문/한글 제공." },
@@ -178,7 +178,7 @@
       "icon": "shopping-cart",
       "section": "essential",
       "items": [
-        { "title": "한인마트", "description": "한인마트 다낭점 (미케비치), K마트 (한강 근처).\n라면, 김치, 고추장 등 한국 식품 구비.\n한국보다 20-30% 비쌈." },
+        { "title": "한인마트", "description": "한인마트 달랏점 (미케비치), K마트 (한강 근처).\n라면, 김치, 고추장 등 한국 식품 구비.\n한국보다 20-30% 비쌈." },
         { "title": "배달앱", "description": "Grab Food, ShopeeFood, Baemin Vietnam.\n한식당 배달 가능.\n배달비 1-3만동." },
         { "title": "한식당 추천", "description": "미케비치 한식거리, 용다리 인근 한식촌.\n김치찌개 7-10만동.\n삼겹살 세트 30만동 수준." },
         { "title": "로컬마트 활용", "description": "Big C, Lotte Mart, Go! 마트.\n과일, 채소 저렴.\nGrab으로 대형마트 쇼핑 후 귀가." },
@@ -204,10 +204,10 @@
       "icon": "shopping-bag",
       "section": "essential",
       "items": [
-        { "title": "대한민국 영사관", "description": "긴급 연락처 및 위치.\n다낭 영사관: 0236-357-9876.\n여권 분실, 긴급상황 대처." },
+        { "title": "대한민국 영사관", "description": "긴급 연락처 및 위치.\n달랏 영사관: 0236-357-9876.\n여권 분실, 긴급상황 대처." },
         { "title": "가전제품", "description": "전자제품 구매처: 디엔메이삭, Nguyen Kim.\n가격 비교 후 구매 권장.\n보증 기간 확인 필수." },
         { "title": "오토바이 용품", "description": "헬멧: 30-100만동.\n우의: 10-30만동.\n액세서리 전문점 다수." },
-        { "title": "다이소", "description": "다이소 다낭점 운영중.\n생활용품 저렴하게 구매.\n품질은 한국산과 동일." },
+        { "title": "다이소", "description": "다이소 달랏점 운영중.\n생활용품 저렴하게 구매.\n품질은 한국산과 동일." },
         { "title": "약국", "description": "상비약 구매 및 처방.\n영어 소통 가능한 약국 있음.\n24시간 약국도 일부 운영." },
         { "title": "유심 관리", "description": "기한 확인 및 연장 방법.\n충전 미리미리 해두기.\n기간 만료시 번호 삭제됨." }
       ]
@@ -222,8 +222,8 @@
         { "title": "골프장 픽업", "description": "골프장 왕복 픽업 50-100만동 (거리별 상이).\nBRG, 몽고메리 등 주요 골프장 픽업 서비스.\n사전 예약 필수, 새벽 티오프도 가능." },
         { "title": "렌터카 (자가운전)", "description": "4인승 하루 80-120만동.\n7인승 120-180만동.\n국제면허증 필수.\n보험 포함 여부 확인 필요." },
         { "title": "기사포함 렌터카", "description": "기사+차량 하루 150-250만동.\n장거리 여행시 추천.\n후에, 호이안, 바나힐 투어에 적합.\n기사 식사비 별도 또는 포함 협의." },
-        { "title": "호이안 투어 차량", "description": "다낭-호이안 왕복 차량 대절 80-120만동.\n올드타운 드롭 후 자유여행.\n지정 시간 픽업, 야시장까지 이용 가능." },
-        { "title": "후에 투어 차량", "description": "다낭-후에 왕복 200-300만동.\n하이번 패스 경유 또는 터널 경유 선택.\n왕복 8-10시간 소요.\n기사 점심 포함 협의." }
+        { "title": "호이안 투어 차량", "description": "달랏-호이안 왕복 차량 대절 80-120만동.\n올드타운 드롭 후 자유여행.\n지정 시간 픽업, 야시장까지 이용 가능." },
+        { "title": "후에 투어 차량", "description": "달랏-후에 왕복 200-300만동.\n하이번 패스 경유 또는 터널 경유 선택.\n왕복 8-10시간 소요.\n기사 점심 포함 협의." }
       ]
     },
     {
@@ -234,7 +234,7 @@
       "items": [
         { "title": "헬스장", "description": "캘리포니아 피트니스, 시티짐, 로컬 헬스장.\n월 50-150만동.\n장기 등록시 할인 많음." },
         { "title": "수영장", "description": "호텔 수영장 데이패스 10-20만동.\n풀빌라 숙소 이용 추천.\n공공 수영장 적음." },
-        { "title": "골프장", "description": "BRG 다낭, 몽고메리링크스, 바나힐스 골프.\n그린피 200-400만동.\n캐디비 40-50만동 별도." },
+        { "title": "골프장", "description": "BRG 달랏, 몽고메리링크스, 바나힐스 골프.\n그린피 200-400만동.\n캐디비 40-50만동 별도." },
         { "title": "조깅코스", "description": "미케비치 해변 (5km).\n한강 산책로, 썬월드 공원.\n이른 아침 또는 저녁 추천." },
         { "title": "요가 & 필라테스", "description": "외국인 대상 요가원 다수.\n드롭인 20-30만동.\n월정액 100-200만동." },
         { "title": "축구 & 배드민턴", "description": "풋살장 1시간 50만동 수준.\n배드민턴장 예약 필수.\n교민 동호회 활발." }
@@ -262,7 +262,7 @@
         { "title": "노마드 카페 추천", "description": "43 Factory, The Espresso Station, Cong Caphe.\nWiFi 빠르고 콘센트 많음.\n아메리카노 4-6만동." },
         { "title": "WiFi 속도", "description": "대부분 카페 50-100Mbps.\n스타벅스, 하이랜드 안정적.\n호텔 라운지 무료 이용도 방법." },
         { "title": "노트북 작업 에티켓", "description": "피크타임(점심) 피하기.\n음료 주문 후 2-3시간 이용 적절.\n일부 카페 시간 제한 있음." },
-        { "title": "도서관 & 스터디카페", "description": "다낭 공공도서관 외국인 이용 가능.\n스터디카페 적음.\n코워킹 스페이스가 대안." }
+        { "title": "도서관 & 스터디카페", "description": "달랏 공공도서관 외국인 이용 가능.\n스터디카페 적음.\n코워킹 스페이스가 대안." }
       ]
     },
     {
@@ -285,7 +285,7 @@
       "section": "leisure",
       "items": [
         { "title": "골프장", "description": "골프 예약 및 픽업 서비스.\nBRG, 몽고메리, 바나힐스.\n사전 예약 필수." },
-        { "title": "카지노", "description": "다낭 카지노 가이드.\n외국인 전용, 여권 필수.\n크라운플라자, 하얏트 카지노." },
+        { "title": "카지노", "description": "달랏 카지노 가이드.\n외국인 전용, 여권 필수.\n크라운플라자, 하얏트 카지노." },
         { "title": "클럽 & 바", "description": "나이트라이프 정보.\n한강변, 미케비치 클럽 밀집.\n주말 파티 분위기." },
         { "title": "마사지", "description": "VIP 스파 & 마사지.\n프리미엄 서비스 이용 가능.\n예약 추천." },
         { "title": "가라오케", "description": "노래방 & 가라오케.\n한국식 노래방도 있음.\n시간당 요금제." }
@@ -311,7 +311,7 @@
       "icon": "file-text",
       "section": "longstay",
       "items": [
-        { "title": "라오바오 비자런", "description": "방법, 소요 시간, 비용 안내.\n다낭에서 육로로 라오스 국경까지.\n당일치기 가능, 왕복 8-10시간." },
+        { "title": "라오바오 비자런", "description": "방법, 소요 시간, 비용 안내.\n달랏에서 육로로 라오스 국경까지.\n당일치기 가능, 왕복 8-10시간." },
         { "title": "버스 이용", "description": "대중교통 비자런 가이드.\n현지 버스 이용시 저렴.\n편의성은 떨어짐." },
         { "title": "린비자", "description": "대행 서비스 이용 방법.\n비용 높지만 편리함.\n시간 절약 가능." },
         { "title": "개인 렌트", "description": "직접 차량 렌트 비자런.\n자유로운 일정 가능.\n국제면허증 필요." }
@@ -325,7 +325,7 @@
       "items": [
         { "title": "거주증 발급", "description": "장기 비자 소지자 거주증(TRC) 발급 가능.\n이민국 방문 또는 대행.\n발급비 약 100만동." },
         { "title": "공증 & 번역", "description": "공증사무소에서 서류 공증.\n번역 공증 1장 10-20만동.\n한국 대사관 영사 확인 가능." },
-        { "title": "대사관 & 영사관", "description": "주호치민 대사관 관할.\n다낭 영사관 긴급 여권 발급 가능.\n예약 필수 (02-36-357-9876)." },
+        { "title": "대사관 & 영사관", "description": "주호치민 대사관 관할.\n달랏 영사관 긴급 여권 발급 가능.\n예약 필수 (02-36-357-9876)." },
         { "title": "노동 허가증", "description": "베트남 취업시 노동허가증 필수.\n발급 2-3개월 소요.\n고용주 스폰서 필요." },
         { "title": "운전면허 전환", "description": "한국 면허증 → 베트남 면허 전환 가능.\n건강검진, 서류 준비 후 교통국 방문.\n1-2주 소요." }
       ]
@@ -375,10 +375,10 @@
       "icon": "book-open",
       "section": "info",
       "items": [
-        { "title": "다낭 외국어대 어학원", "description": "다낭대학교 베트남어 과정.\n학기제 운영, 1학기 약 3개월.\n학생 비자 발급 가능." },
+        { "title": "달랏 외국어대 어학원", "description": "달랏대학교 베트남어 과정.\n학기제 운영, 1학기 약 3개월.\n학생 비자 발급 가능." },
         { "title": "123 어학원", "description": "📍 모나치아파트 근처\n\n[그룹반]\n• 기간: 10주 과정\n• 수업: 월·수·금 15:30-17:00 (90분)\n• 비용: 300만동/10주\n\n[1:1 개인수업]\n• 주 2회 90분: 200만동/월\n• 주 3회 90분: 300만동/월\n\n📞 0912-502-846\n💬 카톡: 123vietnamese\n📍 16b Trần Quang Diệu, An Hải Tây, Sơn Trà" },
         { "title": "한강 어학원", "description": "📍 팜반동 근처\n\n[그룹반]\n• 수업: 월·수·금 10:30-12:00 (90분)\n• 비용: 200만동/월\n\n[1:1 개인수업]\n• 수업: 월·수·금 10:30-12:00 (90분)\n• 비용: 360만동/월\n\n📞 0384-864-710\n💬 카톡: noni1\n📍 61 Lê Ninh, An Hải Bắc, Sơn Trà" },
-        { "title": "ICLS 다낭", "description": "📍 다낭대 근처\n\n[1:1 개인수업]\n• 주 2회 (월 8회) 90분: 200만동/월\n• 주 2회 (월 8회) 60분: 160만동/월\n\n📞 0236-3695-506\n🌐 iclsdanang.net\n📍 169 Tố Hữu, Phường Khuê Trung, Quận Cẩm Lệ" }
+        { "title": "ICLS 달랏", "description": "📍 달랏대 근처\n\n[1:1 개인수업]\n• 주 2회 (월 8회) 90분: 200만동/월\n• 주 2회 (월 8회) 60분: 160만동/월\n\n📞 0236-3695-506\n🌐 iclsdalat.net\n📍 169 Tố Hữu, Phường Khuê Trung, Quận Cẩm Lệ" }
       ]
     },
     {
@@ -388,7 +388,7 @@
       "section": "info",
       "items": [
         { "title": "쇼핑몰", "description": "빈컴플라자, 롯데마트, Go마트, 인디라마트.\n브랜드 의류, 전자제품, 생활용품 구매 가능." },
-        { "title": "면세점", "description": "다낭 공항 면세점 규모 작음.\n인천공항 면세가 더 저렴한 경우 많음.\n담배, 주류 면세 한도 확인." },
+        { "title": "면세점", "description": "달랏 공항 면세점 규모 작음.\n인천공항 면세가 더 저렴한 경우 많음.\n담배, 주류 면세 한도 확인." },
         { "title": "택스리펀드", "description": "200만동 이상 구매시 VAT 환급 가능.\n공항 환급 창구 이용.\n영수증, 택스리펀드 양식 필요." },
         { "title": "로컬 시장", "description": "한시장, 꼰시장 기념품 저렴.\n흥정 필수 (처음 가격의 50-70% 목표).\n현금 준비." },
         { "title": "온라인 쇼핑", "description": "Shopee, Lazada 베트남 대표 쇼핑앱.\n배송 2-5일.\n현금결제(COD) 가능." }
@@ -400,8 +400,8 @@
       "icon": "truck",
       "section": "info",
       "items": [
-        { "title": "버스 터미널", "description": "시외버스 이용 안내.\n다낭 버스 터미널 위치 확인.\n호이안, 후에, 호치민행 버스." },
-        { "title": "기차 예약", "description": "vexere.com 이용법.\n온라인 예약 가능.\n다낭역에서 하노이, 호치민행." }
+        { "title": "버스 터미널", "description": "시외버스 이용 안내.\n달랏 버스 터미널 위치 확인.\n호이안, 후에, 호치민행 버스." },
+        { "title": "기차 예약", "description": "vexere.com 이용법.\n온라인 예약 가능.\n달랏역에서 하노이, 호치민행." }
       ]
     },
     {
@@ -411,8 +411,8 @@
       "section": "community",
       "items": [
         { "title": "소셜 앱", "description": "틴더, 미프, 헬로톡 활용법.\n외국인 친구 사귀기 좋음.\n프로필 사진 중요." },
-        { "title": "다낭 당근마켓", "description": "개인 거래 플랫폼 (3일 주기).\n중고물품 거래 활발.\n한인 커뮤니티 활용." },
-        { "title": "교민 할인샵", "description": "씬짜오 다낭 10-30% 할인.\n한인업소 할인 혜택.\n멤버십 가입 필요." }
+        { "title": "달랏 당근마켓", "description": "개인 거래 플랫폼 (3일 주기).\n중고물품 거래 활발.\n한인 커뮤니티 활용." },
+        { "title": "교민 할인샵", "description": "씬짜오 달랏 10-30% 할인.\n한인업소 할인 혜택.\n멤버십 가입 필요." }
       ]
     },
     {
@@ -433,49 +433,49 @@
       "section": "community",
       "items": [
         { "title": "펫프렌들리 숙소", "description": "일부 아파트, 풀빌라 반려동물 허용.\n사전 확인 필수.\n추가 보증금 요구 가능." },
-        { "title": "동물병원", "description": "다낭 펫 클리닉, 아시아펫 등.\n예방접종, 건강검진 가능.\n검진비 30-50만동." },
+        { "title": "동물병원", "description": "달랏 펫 클리닉, 아시아펫 등.\n예방접종, 건강검진 가능.\n검진비 30-50만동." },
         { "title": "검역 절차", "description": "한국에서 반입시 광견병 항체검사, 건강증명서 필수.\n베트남 도착 후 검역소 확인." },
         { "title": "펫샵 & 용품", "description": "PetMart, 로컬 펫샵 다수.\n사료, 간식 한국보다 저렴.\n수입 브랜드는 비슷하거나 비쌈." },
         { "title": "펫시터 서비스", "description": "외국인 대상 펫시터 있음.\n하루 30-50만동.\n카톡/Zalo로 예약." }
       ]
     },
     {
-      "id": "danang-youtubers",
-      "title": "다낭 유튜버",
+      "id": "dalat-youtubers",
+      "title": "달랏 유튜버",
       "icon": "youtube",
       "section": "community",
       "linkType": "youtube",
       "items": [
-        { "title": "다낭이쁜이", "description": "구독자 20.3만명\n다낭 현지정보, 썬스파 운영\nhttps://www.youtube.com/@danangcutie" },
+        { "title": "달랏이쁜이", "description": "구독자 20.3만명\n달랏 현지정보, 썬스파 운영\nhttps://www.youtube.com/@dalatcutie" },
         { "title": "하씨와 박도린이", "description": "구독자 9.51만명\n한베커플, 에피소드, 현지정보\nhttps://www.youtube.com/@HassiDorin" },
-        { "title": "뷰모리", "description": "구독자 8.4만명\n다낭·나트랑 여행정보, 뷰모리 기념품샵 운영\nhttps://www.youtube.com/@viewmory" },
-        { "title": "다낭오가네", "description": "구독자 7.5만명\n한베커플 가족 에피소드, 골프여행사 운영\nhttps://www.youtube.com/@다낭오가네" },
-        { "title": "다낭 홈타이거", "description": "구독자 7.23만명\n베트남 밤문화, 유흥정보 중심\nhttps://www.youtube.com/@jayd3533" },
+        { "title": "뷰모리", "description": "구독자 8.4만명\n달랏·나트랑 여행정보, 뷰모리 기념품샵 운영\nhttps://www.youtube.com/@viewmory" },
+        { "title": "달랏오가네", "description": "구독자 7.5만명\n한베커플 가족 에피소드, 골프여행사 운영\nhttps://www.youtube.com/@달랏오가네" },
+        { "title": "달랏 홈타이거", "description": "구독자 7.23만명\n베트남 밤문화, 유흥정보 중심\nhttps://www.youtube.com/@jayd3533" },
         { "title": "노는남자 꾸기", "description": "구독자 6.76만명\n한베커플 생활 에피소드, 유흥업소 소개\nhttps://www.youtube.com/@ggoogi" },
-        { "title": "다낭맨", "description": "구독자 4.12만명\n한베커플 가족 에피소드, 베리굿샵 운영\nhttps://www.youtube.com/@danangman1341" },
+        { "title": "달랏맨", "description": "구독자 4.12만명\n한베커플 가족 에피소드, 베리굿샵 운영\nhttps://www.youtube.com/@dalatman1341" },
         { "title": "브이몽TV", "description": "구독자 4만명\n현지정보, 브이몽 기념품샵 운영\nhttps://www.youtube.com/@vmongtv" },
         { "title": "베트남 돌총각", "description": "구독자 2.63만명\n현지정보, 동마켓 운영\nhttps://www.youtube.com/@dolchonggak-vn" },
         { "title": "서도리", "description": "구독자 2.06만명\n현지정보, 로컬맛집 먹방\nhttps://www.youtube.com/@seo.do_ri" },
-        { "title": "다낭스타", "description": "구독자 8.48천명\n한베커플 현지정보, 여행정보, 로컬맛집\nhttps://www.youtube.com/@danangstar" },
-        { "title": "다낭이지", "description": "구독자 8.45천명\n현지정보, 로컬맛집, 마사지, 카페 정보\nhttps://www.youtube.com/@danangeasy" },
-        { "title": "다낭조타낭", "description": "구독자 8.1천명\n현지정보, 다낭 생활 정보\nhttps://www.youtube.com/@다낭조타낭" },
+        { "title": "달랏스타", "description": "구독자 8.48천명\n한베커플 현지정보, 여행정보, 로컬맛집\nhttps://www.youtube.com/@dalatstar" },
+        { "title": "달랏이지", "description": "구독자 8.45천명\n현지정보, 로컬맛집, 마사지, 카페 정보\nhttps://www.youtube.com/@dalateasy" },
+        { "title": "달랏조타낭", "description": "구독자 8.1천명\n현지정보, 달랏 생활 정보\nhttps://www.youtube.com/@달랏조타낭" },
         { "title": "망고크루", "description": "구독자 7.25천명\n생활정보, 쇼핑정보\nhttps://www.youtube.com/@망고크루_MangoCrew" },
-        { "title": "다낭왕 레오", "description": "구독자 2.71천명\n식당정보 중심\nhttps://www.youtube.com/@danangkingleo" },
-        { "title": "다낭 정", "description": "구독자 1.36천명\n다낭 토박이, 맛집·카페·부동산 정보, 로컬 생활 브이로그\nhttps://www.youtube.com/@danangliving19" }
+        { "title": "달랏왕 레오", "description": "구독자 2.71천명\n식당정보 중심\nhttps://www.youtube.com/@dalatkingleo" },
+        { "title": "달랏 정", "description": "구독자 1.36천명\n달랏 토박이, 맛집·카페·부동산 정보, 로컬 생활 브이로그\nhttps://www.youtube.com/@dalatliving19" }
       ]
     },
     {
       "id": "naver-cafe",
-      "title": "다낭관련 네이버카페",
+      "title": "달랏관련 네이버카페",
       "icon": "message-square",
       "section": "community",
       "linkType": "naver",
       "items": [
-        { "title": "다낭도깨비", "description": "다낭 정보 공유 네이버 카페\nhttps://cafe.naver.com/happyibook" },
-        { "title": "다낭고스트", "description": "다낭 여행 및 생활 정보\nhttps://cafe.naver.com/warcraftgamemap" },
+        { "title": "달랏도깨비", "description": "달랏 정보 공유 네이버 카페\nhttps://cafe.naver.com/happyibook" },
+        { "title": "달랏고스트", "description": "달랏 여행 및 생활 정보\nhttps://cafe.naver.com/warcraftgamemap" },
         { "title": "베트남보물창고", "description": "베트남 전반 정보 공유\nhttps://cafe.naver.com/grownman" },
-        { "title": "다사남", "description": "다낭을 사랑하는 남자들\nhttps://cafe.naver.com/luvya" },
-        { "title": "다낭아지트", "description": "다낭 현지 정보 및 교류\nhttps://cafe.naver.com/fobn" },
+        { "title": "다사남", "description": "달랏을 사랑하는 남자들\nhttps://cafe.naver.com/luvya" },
+        { "title": "달랏아지트", "description": "달랏 현지 정보 및 교류\nhttps://cafe.naver.com/fobn" },
         { "title": "베트남플레이", "description": "베트남 여행 정보 공유\nhttps://cafe.naver.com/bnteam1" }
       ]
     },
@@ -486,7 +486,7 @@
       "section": "community",
       "linkType": "kakao",
       "items": [
-        { "title": "씬짜오 다낭 여행 가이드", "description": "다낭 여행 정보 공유 카카오톡 오픈채팅\n실시간 질문 및 정보 교환 가능" }
+        { "title": "씬짜오 달랏 여행 가이드", "description": "달랏 여행 정보 공유 카카오톡 오픈채팅\n실시간 질문 및 정보 교환 가능" }
       ]
     },
     {
@@ -498,21 +498,21 @@
       "restaurantCategories": ["전체", "한국식 이발관", "로컬 이발관"],
       "restaurants": [
         { "name": "서울이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/8wpuEZRYuHfX1PK78", "badge": "한시장" },
-        { "name": "다낭이발관 아지트", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/FXUbvvjDrXgeKfLU8", "badge": "한시장" },
+        { "name": "달랏이발관 아지트", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/FXUbvvjDrXgeKfLU8", "badge": "한시장" },
         { "name": "부산이발관 한시장점 원조", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/B4GZuxCt97vs9Ang9", "badge": "한시장" },
-        { "name": "다낭 부산이발관&뷰스파(본점)", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/hVf1RXabGMk7rPbJ9", "badge": "한시장" },
-        { "name": "다낭 88이발관&네일", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/T5VJb9ZSeb6Ce4XB7", "badge": "한시장" },
+        { "name": "달랏 부산이발관&뷰스파(본점)", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/hVf1RXabGMk7rPbJ9", "badge": "한시장" },
+        { "name": "달랏 88이발관&네일", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/T5VJb9ZSeb6Ce4XB7", "badge": "한시장" },
         { "name": "스파필드 네일&이발소", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/zQJYFGCBs19VEDhv5", "badge": "한시장" },
         { "name": "부산이발관 1호점", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/VDsbXupHYrbN3KZp7", "badge": "한시장" },
-        { "name": "다낭 황제 이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/RgA2McKEHDq7XeMdA", "badge": "한시장" },
-        { "name": "다낭 퀸즈네일&이발소", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/pP1nD58r5eoCKuzF8", "badge": "한시장" },
+        { "name": "달랏 황제 이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/RgA2McKEHDq7XeMdA", "badge": "한시장" },
+        { "name": "달랏 퀸즈네일&이발소", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/pP1nD58r5eoCKuzF8", "badge": "한시장" },
         { "name": "하루스파 이발관&네일", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/zQJYFGCBs19VEDhv5", "badge": "한시장" },
-        { "name": "다낭 제일 이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/JrRJ5V2rkQH8eVtp7", "badge": "팜반동" },
-        { "name": "다낭 고향 이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/mGpWcEXkAK5ggeDk7", "badge": "팜반동" },
+        { "name": "달랏 제일 이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/JrRJ5V2rkQH8eVtp7", "badge": "팜반동" },
+        { "name": "달랏 고향 이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/mGpWcEXkAK5ggeDk7", "badge": "팜반동" },
         { "name": "크라운 이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/mSz6hBUQHVMQCrVJ9", "badge": "팜반동" },
-        { "name": "다낭 이발관 & 스파", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/WiFJCSA3Gn9SjpbZ9", "badge": "팜반동" },
+        { "name": "달랏 이발관 & 스파", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/WiFJCSA3Gn9SjpbZ9", "badge": "팜반동" },
         { "name": "문문이발관&네일", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/MnCfN7LYrwQXsUDT8", "badge": "팜반동" },
-        { "name": "다낭 하늘이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/LBmC9n1BvYUk71Wd6", "badge": "팜반동" },
+        { "name": "달랏 하늘이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/LBmC9n1BvYUk71Wd6", "badge": "팜반동" },
         { "name": "보스 이발소&Boss spa", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/iWTiV9HxehYnh1wQ9", "badge": "팜반동" },
         { "name": "낙원 이발관", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/ibRkcRwZFrT2VD4eA", "badge": "안트엉" },
         { "name": "럭셔리 이발소", "menu": "", "category": "한국식 이발관", "mapUrl": "https://maps.app.goo.gl/n5sF9jvhmQjT2ETR9", "badge": "안트엉" },
@@ -594,7 +594,7 @@
     },
     {
       "id": "korean-restaurants",
-      "title": "다낭 한식 맛집 리스트",
+      "title": "달랏 한식 맛집 리스트",
       "icon": "utensils",
       "section": "travel",
       "isRestaurantList": true,
@@ -639,13 +639,13 @@
         { "name": "포춘", "menu": "고기짜장, 짬뽕, 볶음밥 맛집", "category": "중식", "mapUrl": "https://maps.app.goo.gl/mTN75c4ZhBayecJv6" },
         { "name": "어수사", "menu": "횟집, 회정식", "category": "횟집", "mapUrl": "https://maps.app.goo.gl/rM8GBZ12JuCE8goQ9" },
         { "name": "청해수산", "menu": "횟집, 회정식", "category": "횟집", "mapUrl": "https://maps.app.goo.gl/xPkXoUojYbd5XqD86" },
-        { "name": "다낭만 포차", "menu": "포차", "category": "포차", "mapUrl": "https://maps.app.goo.gl/gu8mDMFMgA9zK9Z69", "badge": "팜반동" },
+        { "name": "달랏만 포차", "menu": "포차", "category": "포차", "mapUrl": "https://maps.app.goo.gl/gu8mDMFMgA9zK9Z69", "badge": "팜반동" },
         { "name": "명동포차", "menu": "포차", "category": "포차", "mapUrl": "https://maps.app.goo.gl/fJwho3y4m2zKoJo48", "badge": "팜반동" },
         { "name": "욜로포차", "menu": "포차", "category": "포차", "mapUrl": "https://maps.app.goo.gl/LEMbtSMd8N4ek41H6", "badge": "팜반동" },
         { "name": "낭만포차", "menu": "포차", "category": "포차", "mapUrl": "https://maps.app.goo.gl/ZWeoSUnSRjrwW3HR7", "badge": "팜반동" },
         { "name": "퇴근길 포차", "menu": "포차", "category": "포차", "mapUrl": "https://maps.app.goo.gl/xGH9q4QmBfEbTy1m7", "badge": "팜반동" },
         { "name": "하니야 포차", "menu": "포차", "category": "포차", "mapUrl": "https://maps.app.goo.gl/qKgsPXmm6AR7vf9v8", "badge": "팜반동" },
-        { "name": "실비포차 다낭", "menu": "포차", "category": "포차", "mapUrl": "https://maps.app.goo.gl/jnmoMPEBBTiFqFwx6", "badge": "안트엉" },
+        { "name": "실비포차 달랏", "menu": "포차", "category": "포차", "mapUrl": "https://maps.app.goo.gl/jnmoMPEBBTiFqFwx6", "badge": "안트엉" },
         { "name": "뉴 서울 포차", "menu": "포차", "category": "포차", "mapUrl": "https://maps.app.goo.gl/my4fgB4hzbG91Yu38", "badge": "안트엉" },
         { "name": "화니포차", "menu": "포차", "category": "포차", "mapUrl": "https://maps.app.goo.gl/RzTVCT7KcGv8FA1u7", "badge": "안트엉" },
         { "name": "달빛한잔 포차", "menu": "포차", "category": "포차", "mapUrl": "https://maps.app.goo.gl/Y1KhrmF21679KAeU8", "badge": "한시장" }

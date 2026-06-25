@@ -858,7 +858,7 @@ export default function ItineraryPage() {
           title={`${selectedItinerary.nights}박 ${selectedItinerary.days}일`}
           subtitle={selectedItinerary.startDate && selectedItinerary.endDate 
             ? `${formatDate(selectedItinerary.startDate)} ~ ${formatDate(selectedItinerary.endDate)}`
-            : "다낭 여행"
+            : "달랏 여행"
           }
           onBack={() => {
             setView("list");
@@ -1322,7 +1322,7 @@ export default function ItineraryPage() {
                 <Input
                   value={newItem.title}
                   onChange={(e) => setNewItem({ ...newItem, title: e.target.value })}
-                  placeholder="예: 바나힐 관광"
+                  placeholder="예: 랑비앙산 관광"
                   className="bg-[#F8F9FA] dark:bg-[#353739] border-none"
                   data-testid="input-new-item-title"
                 />

@@ -14,7 +14,7 @@ const cardImages = [
   'stock_images/airport_terminal_arr_0b7ece18.jpg',
   'b4a12d1d608341cf8f3cfca61fd751a4_1768683413920.webp',
   'stock_images/travel_planning_map__f5f388b7.jpg',
-  'da-nang-vietnam-nightlife-09_1686936400_1768687807822.webp',
+  'da-lat-vietnam-nightlife-09_1686936400_1768687807822.webp',
   'premium_1768685864477.jpg',
   'image_1768686255091.png',
   'image_1768686537346.png'

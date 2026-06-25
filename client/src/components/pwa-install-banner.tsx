@@ -45,9 +45,9 @@ export function PwaInstallBanner() {
       <div className="bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-gray-700 rounded-xl shadow-2xl overflow-hidden">
         <div className="p-4">
           <div className="flex items-center gap-3">
-            <img src="/icon-72x72.png" alt="씬짜오 다낭" className="w-12 h-12 rounded-lg flex-shrink-0 shadow-sm" />
+            <img src="/icon-72x72.png" alt="씬짜오 달랏" className="w-12 h-12 rounded-lg flex-shrink-0 shadow-sm" />
             <div className="flex-1 min-w-0">
-              <p className="font-semibold text-[15px] text-gray-900 dark:text-white leading-tight">씬짜오 다낭 앱 설치</p>
+              <p className="font-semibold text-[15px] text-gray-900 dark:text-white leading-tight">씬짜오 달랏 앱 설치</p>
               <p className="text-[13px] text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
                 홈화면에 추가해서 간편하게 이용하세요.
               </p>
@@ -80,9 +80,9 @@ function MobileBanner({ onInstall, onDismissWeek }: {
       <div className="bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-gray-700 rounded-xl shadow-2xl overflow-hidden max-w-lg mx-auto">
         <div className="px-4 pt-3 pb-3">
           <div className="flex items-center gap-3">
-            <img src="/icon-72x72.png" alt="씬짜오 다낭" className="w-12 h-12 rounded-lg flex-shrink-0 shadow-sm" />
+            <img src="/icon-72x72.png" alt="씬짜오 달랏" className="w-12 h-12 rounded-lg flex-shrink-0 shadow-sm" />
             <div className="flex-1 min-w-0">
-              <p className="font-semibold text-[15px] text-gray-900 dark:text-white leading-tight">씬짜오 다낭 앱 설치</p>
+              <p className="font-semibold text-[15px] text-gray-900 dark:text-white leading-tight">씬짜오 달랏 앱 설치</p>
               <p className="text-[13px] text-gray-500 dark:text-gray-400 mt-0.5">홈화면에 추가해서 간편하게 이용하세요.</p>
             </div>
           </div>
@@ -120,7 +120,7 @@ function IosGuide({ onClose }: { onClose: () => void }) {
         icon={<img src="/icon-48x48.png" alt="" className="w-5 h-5 rounded" />}
         iconBg="bg-orange-50 dark:bg-orange-950"
         title='우측 상단 "추가" 탭으로 완료'
-        desc="홈 화면에 씬짜오 다낭 앱 아이콘이 생깁니다" />
+        desc="홈 화면에 씬짜오 달랏 앱 아이콘이 생깁니다" />
       <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl p-3">
         <p className="text-[12px] text-amber-700 dark:text-amber-400 text-center">
           💡 반드시 사파리(Safari) 브라우저에서만 가능합니다
@@ -162,7 +162,7 @@ function AndroidManualGuide({ browser, onClose }: { browser: BrowserType; onClos
         icon={<img src="/icon-48x48.png" alt="" className="w-5 h-5 rounded" />}
         iconBg="bg-orange-50 dark:bg-orange-950"
         title='"추가" 탭으로 완료'
-        desc="홈 화면에 씬짜오 다낭 앱 아이콘이 생깁니다" />
+        desc="홈 화면에 씬짜오 달랏 앱 아이콘이 생깁니다" />
       {isSamsung && (
         <div className="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-xl p-3">
           <p className="text-[12px] text-blue-700 dark:text-blue-400 text-center">
@@ -180,9 +180,9 @@ function GuideModal({ onClose, title, children }: { onClose: () => void; title: 
       <div className="bg-white dark:bg-[#1E1E1E] rounded-t-3xl w-full max-w-md p-6 pb-10 animate-in slide-in-from-bottom-4 duration-300">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <img src="/icon-72x72.png" alt="씬짜오 다낭" className="w-10 h-10 rounded-xl" />
+            <img src="/icon-72x72.png" alt="씬짜오 달랏" className="w-10 h-10 rounded-xl" />
             <div>
-              <p className="font-bold text-[15px] dark:text-white">씬짜오 다낭</p>
+              <p className="font-bold text-[15px] dark:text-white">씬짜오 달랏</p>
               <p className="text-[12px] text-gray-500">{title}</p>
             </div>
           </div>

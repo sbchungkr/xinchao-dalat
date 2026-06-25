@@ -1,4 +1,4 @@
-// SmartGuide DaNang v2.0 - 날씨 데이터 타입 및 유틸리티
+// SmartGuide Dalat v2.0 - 날씨 데이터 타입 및 유틸리티
 
 export type WeatherIconName = 
   | "sunny-outline" 
@@ -60,7 +60,7 @@ export interface LocationConfig {
 export const LOCATIONS: LocationConfig[] = [
   { name: "서울", country: "대한민국", lat: 37.5665, lon: 126.978, timezone: "Asia/Seoul" },
   { name: "부산", country: "대한민국", lat: 35.1796, lon: 129.0756, timezone: "Asia/Seoul" },
-  { name: "다낭", country: "베트남", lat: 16.0544, lon: 108.2022, timezone: "Asia/Ho_Chi_Minh" },
+  { name: "달랏", country: "베트남", lat: 11.9404, lon: 108.4583, timezone: "Asia/Ho_Chi_Minh" },
 ];
 
 // 날씨별 복장 및 준비물 추천
@@ -155,46 +155,46 @@ export const getTimeBasedOutfit = (
   eveningCode: number
 ): TimeBasedOutfit => {
   const getOutfitText = (temp: number): string => {
-    if (temp >= 30) return "반팔 + 반바지, 시원하게!";
-    if (temp >= 26) return "반팔 + 편한 바지";
-    if (temp >= 22) return "얇은 긴팔 or 반팔";
-    if (temp >= 18) return "긴팔 + 얇은 겉옷";
-    return "긴팔 + 재킷/가디건";
+    if (temp >= 28) return "반팔 + 얇은 바지";
+    if (temp >= 24) return "반팔 + 얇은 겉옷";
+    if (temp >= 20) return "얇은 긴팔 + 긴바지";
+    if (temp >= 16) return "긴팔 + 가디건/재킷";
+    return "긴팔 + 따뜻한 겉옷";
   };
   
   return {
     morning: { temp: Math.round(morningTemp), outfit: getOutfitText(morningTemp), icon: getWeatherCondition(morningCode).icon },
     afternoon: { temp: Math.round(afternoonTemp), outfit: getOutfitText(afternoonTemp), icon: getWeatherCondition(afternoonCode).icon },
-    evening: { temp: Math.round(eveningTemp), outfit: getOutfitText(eveningCode), icon: getWeatherCondition(eveningCode).icon }
+    evening: { temp: Math.round(eveningTemp), outfit: getOutfitText(eveningTemp), icon: getWeatherCondition(eveningCode).icon }
   };
 };
 
 export const getWeatherTips = (temp: number, weatherCode: number): WeatherTip => {
   if (temp >= 28) {
     if (weatherCode >= 61 && weatherCode <= 82) {
-      return { outfit: ["반팔/민소매", "반바지/치마", "샌들/슬리퍼"], items: ["우산/우비", "방수가방", "여분의 옷"], advice: "습하고 더워요. 가벼운 옷에 우산 필수!" };
+      return { outfit: ["반팔", "얇은 바지", "편한 신발"], items: ["우산/우비", "방수가방", "얇은 겉옷"], advice: "달랏은 소나기가 잦고 밤에는 식을 수 있어요. 우산과 얇은 겉옷을 같이 챙기세요." };
     }
-    return { outfit: ["반팔/민소매", "반바지/치마", "샌들/슬리퍼", "모자"], items: ["선크림", "선글라스", "휴대용 선풍기", "물"], advice: "자외선이 강해요. 선크림과 모자로 피부를 보호하세요!" };
+    return { outfit: ["반팔", "얇은 바지", "운동화", "모자"], items: ["선크림", "선글라스", "물", "얇은 겉옷"], advice: "낮에는 햇살이 강하지만 고원 도시라 저녁에는 선선합니다. 겉옷 하나를 챙기세요." };
   }
   if (temp >= 23) {
     if (weatherCode >= 61 && weatherCode <= 82) {
-      return { outfit: ["반팔", "긴바지/반바지", "운동화/샌들"], items: ["우산", "방수 가방커버", "손수건"], advice: "비가 와도 덥습니다. 우산과 가벼운 옷 준비!" };
+      return { outfit: ["반팔/얇은 긴팔", "긴바지", "운동화"], items: ["우산", "방수 가방커버", "얇은 재킷"], advice: "달랏 비는 기온을 빠르게 낮춥니다. 우산과 얇은 재킷을 준비하세요." };
     }
-    return { outfit: ["반팔/얇은 긴팔", "긴바지/반바지", "운동화"], items: ["선크림", "얇은 겉옷", "물"], advice: "쾌적한 날씨예요. 저녁에는 살짝 시원할 수 있어요." };
+    return { outfit: ["반팔/얇은 긴팔", "긴바지", "운동화"], items: ["선크림", "얇은 겉옷", "물"], advice: "달랏 여행하기 좋은 기온입니다. 아침저녁 산책에는 얇은 겉옷이 편해요." };
   }
   if (temp >= 18) {
     if (weatherCode >= 61 && weatherCode <= 82) {
-      return { outfit: ["긴팔", "긴바지", "방수 재킷"], items: ["우산", "방수 신발", "여분의 양말"], advice: "비 오고 선선해요. 방수 재킷 추천!" };
+      return { outfit: ["긴팔", "긴바지", "방수 재킷"], items: ["우산", "방수 신발", "여분의 양말"], advice: "비가 오면 체감온도가 낮습니다. 방수 재킷과 긴바지를 추천합니다." };
     }
-    return { outfit: ["긴팔", "가디건/얇은 재킷", "긴바지"], items: ["얇은 겉옷", "스카프"], advice: "아침저녁으로 쌀쌀해요. 겉옷 챙기세요!" };
+    return { outfit: ["긴팔", "가디건/얇은 재킷", "긴바지"], items: ["얇은 겉옷", "스카프"], advice: "달랏다운 선선한 날씨예요. 호수 주변이나 고지대 카페는 더 쌀쌀할 수 있습니다." };
   }
   if (weatherCode >= 71 && weatherCode <= 86) {
     return { outfit: ["두꺼운 긴팔", "패딩/코트", "긴바지"], items: ["목도리", "장갑", "핫팩"], advice: "눈이 올 수 있어요. 따뜻하게 입으세요!" };
   }
   if (weatherCode >= 61 && weatherCode <= 82) {
-    return { outfit: ["긴팔", "방수 재킷/코트", "긴바지"], items: ["우산", "방수 신발", "핫팩"], advice: "춥고 비 와요. 따뜻한 방수 옷 필수!" };
+    return { outfit: ["긴팔", "방수 재킷/코트", "긴바지"], items: ["우산", "방수 신발", "핫팩"], advice: "달랏의 비 오는 날은 꽤 쌀쌀합니다. 따뜻한 방수 겉옷을 챙기세요." };
   }
-  return { outfit: ["긴팔", "재킷/가디건", "긴바지"], items: ["따뜻한 겉옷", "핫팩"], advice: "쌀쌀해요. 따뜻하게 챙겨 입으세요!" };
+  return { outfit: ["긴팔", "재킷/가디건", "긴바지"], items: ["따뜻한 겉옷", "핫팩"], advice: "달랏 아침저녁은 쌀쌀합니다. 겹쳐 입기 좋은 옷차림이 좋아요." };
 };
 
 // 날씨 코드 → 상태/아이콘 변환

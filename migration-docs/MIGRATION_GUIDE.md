@@ -1,11 +1,11 @@
-# SmartGuide DaNang v2.0 웹앱 마이그레이션 가이드
+# SmartGuide Dalat v2.0 웹앱 마이그레이션 가이드
 
 ## 개요
-SmartGuide DaNang v1 (React Native/Expo)에서 v2.0 (웹앱)으로 마이그레이션하기 위한 데이터 및 디자인 가이드 문서입니다.
+SmartGuide Dalat v1 (React Native/Expo)에서 v2.0 (웹앱)으로 마이그레이션하기 위한 데이터 및 디자인 가이드 문서입니다.
 
 ## 프로젝트 정보
-- **앱 이름**: SmartGuide DaNang (스마트가이드 다낭)
-- **타겟 사용자**: 다낭을 방문하는 한국인 여행자
+- **앱 이름**: SmartGuide Dalat (스마트가이드 달랏)
+- **타겟 사용자**: 달랏을 방문하는 한국인 여행자
 - **언어**: 한국어 (Korean)
 - **디자인 컨셉**: iOS 26 Liquid Glass 스타일 + 터키색(Turquoise) 테마
 

@@ -20,7 +20,7 @@ export default function PremiumRequired() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
-      <PageHeader title="씬짜오 다낭 회원 멤버십" icon={Crown} />
+      <PageHeader title="씬짜오 달랏 회원 멤버십" icon={Crown} />
       
       <div className="px-4 py-6">
         <div className="flex flex-col items-center mb-8">
@@ -32,11 +32,11 @@ export default function PremiumRequired() {
           </div>
           
           <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2 text-center">
-            씬짜오 다낭 회원 전용
+            씬짜오 달랏 회원 전용
           </h2>
           
           <p className="text-[#666666] dark:text-[#999999] text-center max-w-sm">
-            씬짜오 다낭 회원에 가입하시면<br />더 많은 혜택을 누리실 수 있습니다.
+            씬짜오 달랏 회원에 가입하시면<br />더 많은 혜택을 누리실 수 있습니다.
           </p>
         </div>
 
@@ -44,7 +44,7 @@ export default function PremiumRequired() {
           <div className="flex flex-col items-start gap-1.5 w-fit mx-auto">
           <h3 className="font-bold text-base text-[#1A1A1A] dark:text-[#ECEDEE] mb-1.5 flex items-center gap-2">
             <Crown className="w-4 h-4" style={{ color: primaryColor }} />
-            씬짜오 다낭 회원 혜택
+            씬짜오 달랏 회원 혜택
           </h3>
             {premiumBenefits.map((benefit, index) => (
               <div key={index} className="flex items-center gap-2">
@@ -62,7 +62,7 @@ export default function PremiumRequired() {
           data-testid="button-subscribe-premium"
         >
           <Crown className="w-5 h-5 mr-2" />
-          씬짜오 다낭 회원 가입하기
+          씬짜오 달랏 회원 가입하기
         </Button>
 
       </div>

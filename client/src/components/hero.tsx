@@ -19,7 +19,7 @@ export function Hero() {
           className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight"
           data-testid="text-hero-title"
         >
-          다낭에서의 완벽한 여행을
+          달랏에서의 완벽한 여행을
           <br />
           시작하세요
         </h1>
@@ -27,7 +27,7 @@ export function Hero() {
           className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto"
           data-testid="text-hero-subtitle"
         >
-          베트남의 숨겨진 보석, 다낭의 아름다운 해변과 역사적인 명소를 탐험해보세요
+          베트남의 숨겨진 보석, 달랏의 아름다운 해변과 역사적인 명소를 탐험해보세요
         </p>
 
         <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 md:p-6 max-w-3xl mx-auto" data-testid="hero-search-box">

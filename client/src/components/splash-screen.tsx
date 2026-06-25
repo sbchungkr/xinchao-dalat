@@ -36,12 +36,12 @@ export function SplashScreen() {
       <div className="flex flex-col items-center justify-center gap-6 px-8 text-center">
         <img
           src={mascotImg}
-          alt="씬짜오 다낭 마스코트"
+          alt="씬짜오 달랏 마스코트"
           className="w-56 h-56 object-contain drop-shadow-xl"
         />
         <div className="flex flex-col gap-1">
-          <p className="text-3xl font-black text-[#FF6B35] tracking-tight">씬짜오 다낭</p>
-          <p className="text-base font-medium text-gray-500">다낭여행 이거하나면 끝</p>
+          <p className="text-3xl font-black text-[#FF6B35] tracking-tight">씬짜오 달랏</p>
+          <p className="text-base font-medium text-gray-500">달랏여행 이거하나면 끝</p>
         </div>
       </div>
     </div>

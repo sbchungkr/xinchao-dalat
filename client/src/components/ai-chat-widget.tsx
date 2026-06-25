@@ -35,7 +35,7 @@ const SUGGEST_CHIPS = [
   "안트엉 마사지 추천해줘 💆",
   "2박3일 커플 일정 짜줘 📅",
   "점심메뉴 추천해줘 🍽️",
-  "다낭 필수 관광지는? 🗺️",
+  "달랏 필수 관광지는? 🗺️",
 ];
 
 export function AiChatWidget() {
@@ -217,7 +217,7 @@ export function AiChatWidget() {
             value={inlineInput}
             onChange={e => setInlineInput(e.target.value)}
             onKeyDown={handleKeyDownInline}
-            placeholder="다낭 여행에 대해 뭐든 물어보세요..."
+            placeholder="달랏 여행에 대해 뭐든 물어보세요..."
             className="flex-1 bg-[#F5F5F5] dark:bg-[#1A1A1A] rounded-xl px-3 py-2 text-sm text-[#1A1A1A] dark:text-[#ECEDEE] placeholder-[#BBB] dark:placeholder-[#555] focus:outline-none"
             disabled={inlineLoading}
             data-testid="input-ai-inline"
@@ -351,7 +351,7 @@ export function AiChatWidget() {
             </div>
             <div className="flex-1">
               <p className="font-bold text-white text-base leading-tight">AI 여행 도우미</p>
-              <p className="text-white/70 text-[11px]">씬짜오 다낭 · 업소추천 · 일정생성</p>
+              <p className="text-white/70 text-[11px]">씬짜오 달랏 · 업소추천 · 일정생성</p>
             </div>
             <button
               onClick={() => { setMessages([]); setInput(""); }}
@@ -381,7 +381,7 @@ export function AiChatWidget() {
                 </div>
                 <div className="text-center">
                   <p className="font-bold text-[#1A1A1A] dark:text-[#ECEDEE] text-base">안녕하세요! 👋</p>
-                  <p className="text-sm text-[#666] dark:text-[#999] mt-1">다낭 여행에 대해 뭐든 물어보세요</p>
+                  <p className="text-sm text-[#666] dark:text-[#999] mt-1">달랏 여행에 대해 뭐든 물어보세요</p>
                 </div>
                 <div className="flex flex-col gap-2 w-full max-w-sm">
                   {SUGGEST_CHIPS.map(chip => (
@@ -516,7 +516,7 @@ export function AiChatWidget() {
                 value={input}
                 onChange={e => setInput(e.target.value)}
                 onKeyDown={handleKeyDownModal}
-                placeholder="다낭 여행에 대해 뭐든 물어보세요..."
+                placeholder="달랏 여행에 대해 뭐든 물어보세요..."
                 className="flex-1 bg-[#F5F5F5] dark:bg-[#1A1A1A] rounded-xl px-4 py-2.5 text-sm text-[#1A1A1A] dark:text-[#ECEDEE] placeholder-[#BBB] dark:placeholder-[#555] focus:outline-none"
                 disabled={isLoading}
                 data-testid="input-ai-chat"

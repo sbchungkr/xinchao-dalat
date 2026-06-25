@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "short_name": "씬짜오 다낭",
-  "name": "씬짜오 다낭 - 다낭 여행 가이드",
-  "description": "다낭 여행의 모든 것을 한눈에. 인기 명소, 맛집, 숙박, 교통 정보를 확인하세요.",
+  "short_name": "씬짜오 달랏",
+  "name": "씬짜오 달랏 - 달랏 여행 가이드",
+  "description": "달랏 여행의 모든 것을 한눈에. 인기 명소, 맛집, 숙박, 교통 정보를 확인하세요.",
   "theme_color": "#FF6B35",
   "background_color": "#FFF9F0",
   "display": "standalone",

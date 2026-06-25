@@ -800,7 +800,7 @@ export default function AdminAnnouncements() {
           <TabsContent value="embassy" className="mt-2 space-y-4">
             <Card className="p-4 bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800">
               <a 
-                href="https://overseas.mofa.go.kr/vn-danang-ko/brd/m_27026/list.do" 
+                href="https://overseas.mofa.go.kr/vn-dalat-ko/brd/m_27026/list.do" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 hover:opacity-80 transition-opacity"
@@ -951,7 +951,7 @@ export default function AdminAnnouncements() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="embassy">주 베트남 대사관</SelectItem>
-                    <SelectItem value="consulate">주다낭총영사관</SelectItem>
+                    <SelectItem value="consulate">주달랏총영사관</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

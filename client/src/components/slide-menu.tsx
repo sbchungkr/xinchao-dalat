@@ -3,8 +3,8 @@ import { useLocation } from "wouter";
 import { X, Settings, User, List, MessageSquare, LogOut, LogIn, ChevronRight, LayoutDashboard, Crown, Shield, ShieldCheck, Briefcase, UserCircle, Store, CalendarCheck, CalendarDays, Megaphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
-import logoImage from "@assets/씬짜오다낭_-_복사본_1768820307425.jpg";
-import logoIcon from "@assets/XinChaoDaNang_1768821167428.png";
+import profileLogo from "@assets/xinchao-dalat-profile-logo.png";
+import menuLogo from "@assets/xinchao-dalat-menu-logo.png";
 
 interface SlideMenuProps {
   isOpen: boolean;
@@ -14,16 +14,16 @@ interface SlideMenuProps {
 function getUserRoleBadge(user: { role: string; tier: string }) {
   if (user.role === 'admin') {
     return { 
-      text: '씬짜오 다낭 관리자', 
+      text: '씬짜오 달랏 관리자', 
       className: 'bg-red-500/10 text-red-600 dark:text-red-400',
       bgColor: 'bg-red-500/20',
       iconColor: 'text-red-600 dark:text-red-400',
       icon: Shield
     };
   }
-  if (user.role === 'sub_admin') {
+  if (user.role === 'subadmin') {
     return { 
-      text: '씬짜오 다낭 부관리자', 
+      text: '씬짜오 달랏 부관리자', 
       className: 'bg-red-500/10 text-red-600 dark:text-red-400',
       bgColor: 'bg-red-500/20',
       iconColor: 'text-red-600 dark:text-red-400',
@@ -60,7 +60,7 @@ function getUserRoleBadge(user: { role: string; tier: string }) {
 
 export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
   const [, setLocation] = useLocation();
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
 
   useEffect(() => {
     if (isOpen) {
@@ -79,12 +79,15 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
   };
 
   const handleLogout = () => {
-    onClose();
-    logout();
+    window.location.assign("/logout");
   };
 
-  const isAdminOrSubAdmin = user?.role === 'admin' || user?.role === 'sub_admin';
+  const isAdminOrSubAdmin = user?.role === 'admin' || user?.role === 'subadmin';
   const roleBadge = user ? getUserRoleBadge(user) : null;
+
+  if (!isOpen) {
+    return null;
+  }
 
   return (
     <>
@@ -109,8 +112,8 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
           <div className="flex items-center justify-between h-[72px] px-4 border-b border-border bg-gray-100 dark:bg-gray-800/50">
             <div className="w-10" />
             <div className="flex-1 text-center">
-              <h2 className="text-xl font-bold text-foreground">씬짜오 다낭</h2>
-              <p className="text-xs text-muted-foreground">다낭여행의 모든것</p>
+              <h2 className="text-xl font-bold text-foreground">씬짜오 달랏</h2>
+              <p className="text-xs text-muted-foreground">달랏여행의 모든것</p>
             </div>
             <button
               onClick={onClose}
@@ -130,7 +133,7 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
                   {user.profileImage ? (
                     <img src={user.profileImage} alt="프로필" className="w-full h-full object-cover" />
                   ) : (
-                    <img src={logoImage} alt="프로필" className="w-full h-full object-cover" />
+                    <img src={profileLogo} alt="씬짜오 달랏 로고" className="w-full h-full object-cover" />
                   )}
                 </div>
                 <div className="w-full">
@@ -154,7 +157,7 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
             ) : (
               <div className="text-center py-2">
                 <div className="w-18 h-18 mx-auto mb-3 rounded-full bg-muted flex items-center justify-center overflow-hidden" style={{ width: '72px', height: '72px' }}>
-                  <img src={logoImage} alt="프로필" className="w-full h-full object-cover" />
+                  <img src={profileLogo} alt="씬짜오 달랏 로고" className="w-full h-full object-cover" />
                 </div>
                 <p className="text-muted-foreground mb-4">로그인이 필요합니다</p>
                 <Button 
@@ -295,11 +298,11 @@ export function SlideMenu({ isOpen, onClose }: SlideMenuProps) {
           <div className="p-4 border-t border-border bg-gray-100 dark:bg-gray-800/50">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
-                <img src={logoIcon} alt="XinChao DaNang" className="w-full h-full object-cover" />
+                <img src={menuLogo} alt="XinChao Dalat" className="w-full h-full object-cover" />
               </div>
               <div>
-                <p className="font-bold text-base text-foreground">XinChao DaNang</p>
-                <p className="text-xs text-muted-foreground">다낭여행의 모든것</p>
+                <p className="font-bold text-base text-foreground">XinChao Dalat</p>
+                <p className="text-xs text-muted-foreground">달랏여행의 모든것</p>
               </div>
             </div>
           </div>

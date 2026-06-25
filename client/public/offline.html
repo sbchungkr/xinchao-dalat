@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>오프라인 - 씬짜오 다낭</title>
+  <title>오프라인 - 씬짜오 달랏</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -64,7 +64,22 @@
     <h1>인터넷 연결 없음</h1>
     <p>현재 오프라인 상태입니다.<br />와이파이나 데이터를 확인한 후 다시 시도해주세요.</p>
     <button class="btn" onclick="location.reload()">다시 시도</button>
-    <p class="logo">씬짜오 다낭</p>
+    <p class="logo">씬짜오 달랏</p>
   </div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations()
+        .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
+        .then(() => {
+          if (navigator.onLine) window.location.replace('/');
+        })
+        .catch(() => {});
+    }
+    if ('caches' in window) {
+      caches.keys()
+        .then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
+        .catch(() => {});
+    }
+  </script>
 </body>
 </html>

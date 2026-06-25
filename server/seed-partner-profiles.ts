@@ -4,9 +4,9 @@ import { eq, sql } from "drizzle-orm";
 
 const PARTNER_SEEDS = [
   {
-    id: "navercafe-danangdokkaebi",
+    id: "navercafe-dalatdokkaebi",
     type: "navercafe",
-    name: "다낭도깨비",
+    name: "달랏도깨비",
     image: "/category-images/navercafe.svg",
     color: "#03C75A",
     discountRate: "5~10%",
@@ -15,10 +15,10 @@ const PARTNER_SEEDS = [
     affiliates: [] as any[],
   },
   {
-    id: "youtuber-danangcutie",
+    id: "youtuber-dalatcutie",
     type: "youtuber",
-    name: "다낭이쁜이",
-    image: "/youtuber-images/danang-ippeuni.jpg",
+    name: "달랏이쁜이",
+    image: "/youtuber-images/dalat-ippeuni.jpg",
     color: "#FF6B6B",
     discountRate: "5~10%",
     discountNote: "채널 구독자 방문할인",

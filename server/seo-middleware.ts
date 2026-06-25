@@ -5,8 +5,8 @@ import { storage } from "./storage";
 
 const BASE_URL = "https://xinchao.co.kr";
 const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`;
-const DEFAULT_TITLE = "씬짜오 다낭 | 다낭 여행 가이드";
-const DEFAULT_DESC = "다낭 여행의 모든 것을 한눈에. 인기 명소, 맛집, 숙박, 교통 정보를 확인하세요.";
+const DEFAULT_TITLE = "씬짜오 달랏 | 달랏 여행 가이드";
+const DEFAULT_DESC = "달랏 여행의 모든 것을 한눈에. 인기 명소, 맛집, 숙박, 교통 정보를 확인하세요.";
 
 // ── 카테고리 → 한국어 라벨 ──────────────────────────────────────────
 const CATEGORY_LABELS: Record<string, string> = {
@@ -163,8 +163,8 @@ function injectMeta(html: string, meta: {
 const WEBSITE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "씬짜오 다낭",
-  "alternateName": "XinChao DaNang",
+  "name": "씬짜오 달랏",
+  "alternateName": "XinChao Dalat",
   "url": BASE_URL,
   "description": DEFAULT_DESC,
   "inLanguage": "ko-KR",
@@ -187,13 +187,13 @@ function buildLocalBusinessJsonLd(biz: any, url: string, categoryId: string): ob
     "@context": "https://schema.org",
     "@type": schemaType,
     "name": biz.name,
-    "description": biz.description || `다낭 ${categoryLabel} ${biz.name}`,
+    "description": biz.description || `달랏 ${categoryLabel} ${biz.name}`,
     "url": url,
     "image": biz.mainImage || DEFAULT_IMAGE,
     "address": {
       "@type": "PostalAddress",
       "streetAddress": biz.address || "",
-      "addressLocality": "Da Nang",
+      "addressLocality": "Dalat",
       "addressCountry": "VN"
     },
     "geo": {
@@ -203,12 +203,12 @@ function buildLocalBusinessJsonLd(biz: any, url: string, categoryId: string): ob
     },
     "areaServed": {
       "@type": "City",
-      "name": "Da Nang"
+      "name": "Dalat"
     },
     "inLanguage": "ko-KR",
     "isPartOf": {
       "@type": "WebSite",
-      "name": "씬짜오 다낭",
+      "name": "씬짜오 달랏",
       "url": BASE_URL
     }
   };
@@ -230,12 +230,12 @@ function buildArticleJsonLd(guide: any, url: string): object {
     "url": url,
     "author": {
       "@type": "Organization",
-      "name": "씬짜오 다낭",
+      "name": "씬짜오 달랏",
       "url": BASE_URL
     },
     "publisher": {
       "@type": "Organization",
-      "name": "씬짜오 다낭",
+      "name": "씬짜오 달랏",
       "url": BASE_URL,
       "logo": {
         "@type": "ImageObject",
@@ -248,7 +248,7 @@ function buildArticleJsonLd(guide: any, url: string): object {
     "inLanguage": "ko-KR",
     "about": {
       "@type": "TouristDestination",
-      "name": "다낭",
+      "name": "달랏",
       "containedInPlace": { "@type": "Country", "name": "베트남" }
     }
   };
@@ -261,8 +261,8 @@ const PAGE_JSON_LD: Record<string, object | object[]> = {
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "다낭 한인 업소 목록",
-      "description": "다낭 한인 맛집, 마사지샵, 숙소, 환전소 등 모든 한인 업소 정보",
+      "name": "달랏 한인 업소 목록",
+      "description": "달랏 한인 맛집, 마사지샵, 숙소, 환전소 등 모든 한인 업소 정보",
       "url": `${BASE_URL}/places`,
       "itemListOrder": "https://schema.org/ItemListOrderAscending"
     }
@@ -275,15 +275,15 @@ const PAGE_JSON_LD: Record<string, object | object[]> = {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "다낭에서 환전하는 가장 좋은 방법은?",
+          "name": "달랏에서 환전하는 가장 좋은 방법은?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "다낭에서는 현지 한인 환전소를 이용하면 은행보다 환율이 유리합니다. 씬짜오 다낭 앱에서 실시간 환율을 확인하고 최적의 환전소를 찾을 수 있습니다."
+            "text": "달랏에서는 현지 한인 환전소를 이용하면 은행보다 환율이 유리합니다. 씬짜오 달랏 앱에서 실시간 환율을 확인하고 최적의 환전소를 찾을 수 있습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "다낭 ATM에서 수수료 없이 출금하는 방법은?",
+          "name": "달랏 ATM에서 수수료 없이 출금하는 방법은?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "BIDV, Agribank ATM에서 트래블월렛 카드나 트래블로그 카드를 사용하면 수수료 없이 베트남 동(VND)을 출금할 수 있습니다."
@@ -294,12 +294,12 @@ const PAGE_JSON_LD: Record<string, object | object[]> = {
           "name": "베트남 동(VND) 1만동은 한국 돈으로 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "베트남 동(VND) 1만동은 한화 약 500~530원 수준입니다. 정확한 실시간 환율은 씬짜오 다낭 환전 페이지에서 확인할 수 있습니다."
+            "text": "베트남 동(VND) 1만동은 한화 약 500~530원 수준입니다. 정확한 실시간 환율은 씬짜오 달랏 환전 페이지에서 확인할 수 있습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "다낭 공항에서 환전해야 하나요?",
+          "name": "달랏 공항에서 환전해야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "공항 환전소는 환율이 불리한 경우가 많습니다. 최소 금액만 환전하거나 ATM을 이용하고, 시내 한인 환전소를 방문하는 것을 추천합니다."
@@ -313,12 +313,12 @@ const PAGE_JSON_LD: Record<string, object | object[]> = {
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      "name": "다낭 여행 가이드",
-      "description": "다낭 필수 관광코스, 여행 준비물, 현지인 추천 맛집 가이드",
+      "name": "달랏 여행 가이드",
+      "description": "달랏 필수 관광코스, 여행 준비물, 현지인 추천 맛집 가이드",
       "url": `${BASE_URL}/guides`,
       "about": {
         "@type": "TouristDestination",
-        "name": "다낭",
+        "name": "달랏",
         "containedInPlace": { "@type": "Country", "name": "베트남" }
       }
     }
@@ -328,8 +328,8 @@ const PAGE_JSON_LD: Record<string, object | object[]> = {
     {
       "@context": "https://schema.org",
       "@type": "DiscussionForumPosting",
-      "name": "다낭 여행 커뮤니티",
-      "description": "다낭 여행자들의 생생한 후기, 꿀팁, 질문을 자유롭게 나누는 커뮤니티",
+      "name": "달랏 여행 커뮤니티",
+      "description": "달랏 여행자들의 생생한 후기, 꿀팁, 질문을 자유롭게 나누는 커뮤니티",
       "url": `${BASE_URL}/community`,
       "inLanguage": "ko-KR"
     }
@@ -342,7 +342,7 @@ const PAGE_JSON_LD: Record<string, object | object[]> = {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "다낭 여행에서 꼭 필요한 베트남어 표현은?",
+          "name": "달랏 여행에서 꼭 필요한 베트남어 표현은?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "씬짜오(Xin chào, 안녕하세요), 깜언(Cảm ơn, 감사합니다), 바오 니에우(Bao nhiêu, 얼마예요?), 몬 나이(Món này, 이것) 등이 기본 필수 표현입니다."
@@ -353,7 +353,7 @@ const PAGE_JSON_LD: Record<string, object | object[]> = {
           "name": "베트남어 발음이 어려운데 현지에서 소통하는 방법은?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "씬짜오 다낭 앱의 베트남어 회화카드를 화면에 보여주면 직접 발음하지 않고도 현지인과 소통할 수 있습니다."
+            "text": "씬짜오 달랏 앱의 베트남어 회화카드를 화면에 보여주면 직접 발음하지 않고도 현지인과 소통할 수 있습니다."
           }
         }
       ]
@@ -367,18 +367,18 @@ const PAGE_JSON_LD: Record<string, object | object[]> = {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "다낭 공항 패스트트랙이란?",
+          "name": "달랏 공항 패스트트랙이란?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "다낭 공항 패스트트랙은 입국심사와 세관을 빠르게 통과할 수 있는 유료 서비스입니다. 한국 여행사나 현지 에이전시를 통해 사전 예약하면 대기 시간을 크게 줄일 수 있습니다."
+            "text": "달랏 공항 패스트트랙은 입국심사와 세관을 빠르게 통과할 수 있는 유료 서비스입니다. 한국 여행사나 현지 에이전시를 통해 사전 예약하면 대기 시간을 크게 줄일 수 있습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "다낭 공항에서 시내까지 가는 방법은?",
+          "name": "달랏 공항에서 시내까지 가는 방법은?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "다낭 공항에서 시내(미케비치, 한강)까지 그랩(Grab) 택시로 약 10~20분, 요금은 5만~10만동 수준입니다. 한인 픽업 서비스도 씬짜오 다낭 앱에서 찾을 수 있습니다."
+            "text": "달랏 공항에서 시내(미케비치, 한강)까지 그랩(Grab) 택시로 약 10~20분, 요금은 5만~10만동 수준입니다. 한인 픽업 서비스도 씬짜오 달랏 앱에서 찾을 수 있습니다."
           }
         }
       ]
@@ -389,8 +389,8 @@ const PAGE_JSON_LD: Record<string, object | object[]> = {
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "다낭 여행 일정 플래너",
-      "description": "다낭 자유여행 일정을 직접 계획하고 저장하는 맞춤 여행 코스 플래너",
+      "name": "달랏 여행 일정 플래너",
+      "description": "달랏 자유여행 일정을 직접 계획하고 저장하는 맞춤 여행 코스 플래너",
       "url": `${BASE_URL}/itinerary`,
       "applicationCategory": "TravelApplication",
       "operatingSystem": "Web",
@@ -405,7 +405,7 @@ const PAGE_JSON_LD: Record<string, object | object[]> = {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "다낭 여행 준비물로 꼭 챙겨야 할 것은?",
+          "name": "달랏 여행 준비물로 꼭 챙겨야 할 것은?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "여권(유효기간 6개월 이상), 여행자 보험, 베트남 동 현금, 선크림(자외선 강함), 모기 기피제, 우기 대비 우산, 편한 샌들이 필수입니다."
@@ -413,7 +413,7 @@ const PAGE_JSON_LD: Record<string, object | object[]> = {
         },
         {
           "@type": "Question",
-          "name": "다낭 여행 시 비자가 필요한가요?",
+          "name": "달랏 여행 시 비자가 필요한가요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "한국 여권 소지자는 베트남 무비자로 45일 체류 가능합니다. 단, 여권 유효기간이 6개월 이상 남아 있어야 합니다."
@@ -430,9 +430,9 @@ const HOME_JSON_LD: object[] = [
   {
     "@context": "https://schema.org",
     "@type": "TouristDestination",
-    "name": "다낭",
-    "alternateName": "Da Nang",
-    "description": "베트남 중부의 대표 해변 도시. 한국인 여행자에게 인기 있는 다낭의 맛집, 마사지, 숙소, 관광지 정보를 씬짜오 다낭에서 확인하세요.",
+    "name": "달랏",
+    "alternateName": "Dalat",
+    "description": "베트남 중부의 대표 해변 도시. 한국인 여행자에게 인기 있는 달랏의 맛집, 마사지, 숙소, 관광지 정보를 씬짜오 달랏에서 확인하세요.",
     "url": BASE_URL,
     "image": DEFAULT_IMAGE,
     "containedInPlace": { "@type": "Country", "name": "베트남", "alternateName": "Vietnam" },
@@ -448,12 +448,12 @@ const HOME_JSON_LD: object[] = [
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "씬짜오 다낭",
-    "alternateName": "XinChao DaNang",
+    "name": "씬짜오 달랏",
+    "alternateName": "XinChao Dalat",
     "url": BASE_URL,
     "logo": `${BASE_URL}/icon-192x192.png`,
     "sameAs": [],
-    "description": "한국인 다낭 여행자를 위한 종합 가이드 앱. 565개 이상의 한인·베트남 업소 정보 제공."
+    "description": "한국인 달랏 여행자를 위한 종합 가이드 앱. 565개 이상의 한인·베트남 업소 정보 제공."
   }
 ];
 
@@ -472,11 +472,11 @@ async function getBusinessMeta(idParam: string): Promise<{ title: string; descri
 
     const categoryId = biz.categoryId || "";
     const categoryLabel = getCategoryLabel(categoryId);
-    const title = `${biz.name} | 다낭 ${categoryLabel} | 씬짜오 다낭`;
+    const title = `${biz.name} | 달랏 ${categoryLabel} | 씬짜오 달랏`;
     const descParts: string[] = [];
     if (biz.description) descParts.push(biz.description);
     if (biz.address) descParts.push(`📍 ${biz.address}`);
-    const description = descParts.join(" · ") || `다낭 ${categoryLabel} ${biz.name} 정보 - 씬짜오 다낭`;
+    const description = descParts.join(" · ") || `달랏 ${categoryLabel} ${biz.name} 정보 - 씬짜오 달랏`;
     const image = biz.mainImage || DEFAULT_IMAGE;
     const urlId = biz.shortId ?? idParam;
     const url = `${BASE_URL}/places/${urlId}`;
@@ -492,8 +492,8 @@ async function getGuideMeta(idParam: string): Promise<{ title: string; descripti
     const guide = await (storage as any).getPremiumGuide(idParam);
     if (!guide || !guide.isActive) return null;
 
-    const title = `${guide.title} | 다낭 가이드 | 씬짜오 다낭`;
-    const description = (guide.summary || guide.description || `다낭 여행 가이드 - ${guide.title}`).slice(0, 160);
+    const title = `${guide.title} | 달랏 가이드 | 씬짜오 달랏`;
+    const description = (guide.summary || guide.description || `달랏 여행 가이드 - ${guide.title}`).slice(0, 160);
     const image = guide.thumbnailUrl || guide.mainImage || DEFAULT_IMAGE;
     const url = `${BASE_URL}/guides/${idParam}`;
 
@@ -506,36 +506,36 @@ async function getGuideMeta(idParam: string): Promise<{ title: string; descripti
 // ── 정적 페이지 메타 ─────────────────────────────────────────────────
 const PAGE_META: Record<string, { title: string; description: string }> = {
   "/places": {
-    title: "다낭 한인 업소 찾기 | 맛집·마사지·숙소·환전 | 씬짜오 다낭",
-    description: "다낭 한인 맛집, 마사지샵, 숙소, 환전소 등 모든 한인 업소 정보를 한눈에. 씬짜오 다낭.",
+    title: "달랏 한인 업소 찾기 | 맛집·마사지·숙소·환전 | 씬짜오 달랏",
+    description: "달랏 한인 맛집, 마사지샵, 숙소, 환전소 등 모든 한인 업소 정보를 한눈에. 씬짜오 달랏.",
   },
   "/currency": {
-    title: "다낭 환전 실시간 환율 · 환전소 · ATM | 씬짜오 다낭",
-    description: "다낭 환전소 실시간 환율, 수수료 없는 ATM 위치, 환전 팁까지 한눈에 확인하세요.",
+    title: "달랏 환전 실시간 환율 · 환전소 · ATM | 씬짜오 달랏",
+    description: "달랏 환전소 실시간 환율, 수수료 없는 ATM 위치, 환전 팁까지 한눈에 확인하세요.",
   },
   "/guides": {
-    title: "다낭 여행 가이드 · 추천 코스 · 여행 팁 | 씬짜오 다낭",
-    description: "다낭 필수 관광코스, 여행 준비물, 현지인 추천 맛집 가이드를 씬짜오 다낭에서 확인하세요.",
+    title: "달랏 여행 가이드 · 추천 코스 · 여행 팁 | 씬짜오 달랏",
+    description: "달랏 필수 관광코스, 여행 준비물, 현지인 추천 맛집 가이드를 씬짜오 달랏에서 확인하세요.",
   },
   "/community": {
-    title: "다낭 여행 커뮤니티 · 정보 공유 | 씬짜오 다낭",
-    description: "다낭 여행자들의 생생한 후기, 꿀팁, 질문을 자유롭게 나눠보세요.",
+    title: "달랏 여행 커뮤니티 · 정보 공유 | 씬짜오 달랏",
+    description: "달랏 여행자들의 생생한 후기, 꿀팁, 질문을 자유롭게 나눠보세요.",
   },
   "/communication": {
-    title: "다낭 베트남어 회화카드 | 씬짜오 다낭",
-    description: "다낭 여행에 꼭 필요한 베트남어 회화 표현을 카드 형식으로 쉽게 배워보세요.",
+    title: "달랏 베트남어 회화카드 | 씬짜오 달랏",
+    description: "달랏 여행에 꼭 필요한 베트남어 회화 표현을 카드 형식으로 쉽게 배워보세요.",
   },
   "/airport": {
-    title: "다낭 공항 정보 · 패스트트랙 · 픽업 | 씬짜오 다낭",
-    description: "다낭 공항 패스트트랙, 픽업 서비스, 공항 이용 꿀팁을 한눈에 확인하세요.",
+    title: "달랏 공항 정보 · 패스트트랙 · 픽업 | 씬짜오 달랏",
+    description: "달랏 공항 패스트트랙, 픽업 서비스, 공항 이용 꿀팁을 한눈에 확인하세요.",
   },
   "/itinerary": {
-    title: "다낭 여행 일정 계획 | 씬짜오 다낭",
-    description: "다낭 자유여행 일정을 직접 계획하고 저장해보세요. 맞춤 여행 코스를 만들어드립니다.",
+    title: "달랏 여행 일정 계획 | 씬짜오 달랏",
+    description: "달랏 자유여행 일정을 직접 계획하고 저장해보세요. 맞춤 여행 코스를 만들어드립니다.",
   },
   "/checklist": {
-    title: "다낭 여행 준비물 체크리스트 | 씬짜오 다낭",
-    description: "다낭 여행 전 꼭 챙겨야 할 준비물 체크리스트. 하나도 빠짐없이 확인하세요.",
+    title: "달랏 여행 준비물 체크리스트 | 씬짜오 달랏",
+    description: "달랏 여행 전 꼭 챙겨야 할 준비물 체크리스트. 하나도 빠짐없이 확인하세요.",
   },
 };
 
@@ -625,7 +625,7 @@ export function setupSeoMiddleware(app: Express) {
         "name": pageMeta.title,
         "description": pageMeta.description,
         "url": pageUrl,
-        "isPartOf": { "@type": "WebSite", "name": "씬짜오 다낭", "url": BASE_URL },
+        "isPartOf": { "@type": "WebSite", "name": "씬짜오 달랏", "url": BASE_URL },
         "inLanguage": "ko-KR"
       }
     ];

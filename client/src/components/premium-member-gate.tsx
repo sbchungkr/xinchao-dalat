@@ -7,7 +7,7 @@ import PremiumRequired from "@/pages/premium-required";
 
 /**
  * 페이지 전체를 감싸는 프리미엄 멤버 전용 게이트.
- * 비회원(미로그인 or 무료 사용자)이면 씬짜오 다낭 회원 가입 페이지를 렌더.
+ * 비회원(미로그인 or 무료 사용자)이면 씬짜오 달랏 회원 가입 페이지를 렌더.
  */
 export function PremiumMemberGate({ children }: { children: React.ReactNode }) {
   const { user, isLoading } = useAuth();
@@ -57,10 +57,10 @@ export function PremiumInlineGate({ children, label }: { children: React.ReactNo
           <Crown className="w-5 h-5" style={{ color: primaryColor }} />
         </div>
         <p className="font-bold text-sm text-[#1A1A1A] dark:text-white mb-1">
-          씬짜오 다낭 회원 전용
+          씬짜오 달랏 회원 전용
         </p>
         <p className="text-xs text-muted-foreground mb-3">
-          {label ?? "이 기능은 씬짜오 다낭 회원 전용입니다."}
+          {label ?? "이 기능은 씬짜오 달랏 회원 전용입니다."}
         </p>
         <Button
           size="sm"
@@ -70,7 +70,7 @@ export function PremiumInlineGate({ children, label }: { children: React.ReactNo
           data-testid="button-inline-premium-upgrade"
         >
           <Crown className="w-3.5 h-3.5 mr-1" />
-          씬짜오 다낭 회원 가입하기
+          씬짜오 달랏 회원 가입하기
         </Button>
       </div>
     );

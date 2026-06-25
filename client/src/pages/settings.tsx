@@ -28,17 +28,17 @@ const displayModes = [
 function getUserTierInfo(user: { role: string; tier: string }) {
   if (user.role === 'admin') {
     return { 
-      text: '씬짜오 다낭 관리자', 
-      badgeText: '씬짜오 다낭 관리자',
+      text: '씬짜오 달랏 관리자', 
+      badgeText: '씬짜오 달랏 관리자',
       className: 'bg-red-500/10 text-red-600 dark:text-red-400', 
       iconColor: 'text-red-500',
       icon: Shield 
     };
   }
-  if (user.role === 'sub_admin') {
+  if (user.role === 'subadmin') {
     return { 
-      text: '씬짜오 다낭 부관리자', 
-      badgeText: '씬짜오 다낭 부관리자',
+      text: '씬짜오 달랏 부관리자', 
+      badgeText: '씬짜오 달랏 부관리자',
       className: 'bg-red-500/10 text-red-600 dark:text-red-400', 
       iconColor: 'text-red-500',
       icon: ShieldCheck 
@@ -75,14 +75,15 @@ export default function Settings() {
   const { theme, setTheme, appColor, setAppColor, primaryColor } = useTheme();
   const { user, isLoading, isAuthenticated } = useAuth();
 
+  const hasUser = isAuthenticated && !!user?.id;
   const displayName = user?.displayName || user?.email || "사용자";
-  const isAdmin = user?.role === 'admin';
-  const isSubAdmin = user?.role === 'sub_admin';
-  const isBusiness = user?.role === 'business';
-  const isPremium = user?.tier === 'premium' && !isBusiness && !isAdmin && !isSubAdmin;
-  const isFree = !isAdmin && !isSubAdmin && !isBusiness && user?.tier !== 'premium';
+  const isAdmin = hasUser && user?.role === 'admin';
+  const isSubAdmin = hasUser && user?.role === 'subadmin';
+  const isBusiness = hasUser && user?.role === 'business';
+  const isPremium = hasUser && user?.tier === 'premium' && !isBusiness && !isAdmin && !isSubAdmin;
+  const isFree = hasUser && !isAdmin && !isSubAdmin && !isBusiness && user?.tier !== 'premium';
 
-  const tierInfo = user ? getUserTierInfo(user) : null;
+  const tierInfo = hasUser && user ? getUserTierInfo(user) : null;
   const TierIcon = tierInfo?.icon || UserCircle;
 
   return (
@@ -103,7 +104,7 @@ export default function Settings() {
             <div className="flex items-center justify-center py-4">
               <div className="w-6 h-6 border-2 border-t-transparent rounded-full animate-spin" style={{ borderColor: primaryColor, borderTopColor: 'transparent' }} />
             </div>
-          ) : isAuthenticated && user ? (
+          ) : hasUser && user ? (
             <div className="space-y-3">
               {/* 계정정보 - 모든 회원 공통 */}
               <div className="flex items-center gap-3 p-3 bg-[#F5F5F5] dark:bg-[#353739] rounded-xl">
@@ -331,7 +332,7 @@ export default function Settings() {
             </div>
             <div className="flex justify-between items-center py-2 border-b border-[#E0E0E0] dark:border-[#404244]">
               <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">개발자</span>
-              <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">XinChao DaNang Team</span>
+              <span className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">XinChao Dalat Team</span>
             </div>
             <div className="flex justify-between items-center py-2 border-b border-[#E0E0E0] dark:border-[#404244]">
               <span className="text-sm text-[#666666] dark:text-[#BBBBBB]">업데이트</span>
