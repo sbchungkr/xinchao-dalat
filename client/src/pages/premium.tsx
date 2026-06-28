@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Store, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, UsersRound, Users2, Compass, HelpCircle, LayoutGrid, RefreshCw, Copy, Plus, Pencil, Trash2, Languages, Plane, Carrot } from "lucide-react";
+import { useState, useEffect, type ComponentType } from "react";
+import { ChevronDown, ChevronUp, Crown, Heart, Play, ExternalLink, MessageCircle, MapPin, Utensils, Scissors, X, ChevronLeft, ChevronRight, Loader2, BookOpen, Car, Calendar, Home, Eye, Clock, ArrowRight, Newspaper, Landmark, Building2, Pin, Search, MessageSquare, Users, ShoppingBag, Store, HeartPulse, GraduationCap, PartyPopper, Wallet, Scale, UsersRound, Users2, Compass, HelpCircle, LayoutGrid, RefreshCw, Copy, Plus, Pencil, Trash2, Languages, Plane, Carrot, ClipboardList } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/page-header";
@@ -16,6 +16,39 @@ import kakaoTalkIcon from "@assets/image_1767018483597.png";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+
+const BOARD_ICON_PALETTES = {
+  notice: { gradient: "linear-gradient(135deg, #FF9F0A 0%, #FF375F 100%)", shadow: "0 8px 18px rgba(255, 55, 95, 0.22)" },
+  news: { gradient: "linear-gradient(135deg, #0A84FF 0%, #5E5CE6 100%)", shadow: "0 8px 18px rgba(10, 132, 255, 0.22)" },
+  board: { gradient: "linear-gradient(135deg, #30D158 0%, #30B0C7 100%)", shadow: "0 8px 18px rgba(48, 176, 199, 0.20)" },
+  post: { gradient: "linear-gradient(135deg, #BF5AF2 0%, #64D2FF 100%)", shadow: "0 8px 18px rgba(191, 90, 242, 0.20)" },
+  guide: { gradient: "linear-gradient(135deg, #8B5CF6 0%, #5E5CE6 100%)", shadow: "0 8px 18px rgba(139, 92, 246, 0.20)" },
+};
+
+type BoardIconPalette = keyof typeof BOARD_ICON_PALETTES;
+
+function BoardIconTile({
+  Icon,
+  palette,
+  size = "md",
+}: {
+  Icon: ComponentType<any>;
+  palette: BoardIconPalette;
+  size?: "sm" | "md" | "lg";
+}) {
+  const iconStyle = BOARD_ICON_PALETTES[palette];
+  const boxClass = size === "sm" ? "w-8 h-8 rounded-[12px]" : size === "lg" ? "w-10 h-10 rounded-[14px]" : "w-9 h-9 rounded-[13px]";
+  const iconClass = size === "sm" ? "w-4 h-4" : size === "lg" ? "w-5 h-5" : "w-[18px] h-[18px]";
+
+  return (
+    <span
+      className={`${boxClass} inline-flex flex-shrink-0 items-center justify-center ring-1 ring-white/45`}
+      style={{ background: iconStyle.gradient, boxShadow: iconStyle.shadow }}
+    >
+      <Icon className={`${iconClass} text-white drop-shadow-sm`} strokeWidth={2.35} />
+    </span>
+  );
+}
 
 const communicationCardImages: Record<string, string> = {
   "batch_전신_마사지_해주세요_1768048947512.jpg": new URL("@assets/batch_전신_마사지_해주세요_1768048947512.jpg", import.meta.url).href,
@@ -397,6 +430,35 @@ export default function Premium() {
     return Icon || LucideIcons.Crown;
   };
 
+  const extractFirstImageFromContent = (content?: string) => {
+    if (!content) return undefined;
+    const patterns = [
+      /<img[^>]+src=["']([^"']+)["']/i,
+      /"src"\s*:\s*"([^"]+)"/i,
+      /!\[[^\]]*]\(([^)\s]+)(?:\s+"[^"]*")?\)/i,
+      /(https?:\/\/[^\s"'<>]+\.(?:png|jpe?g|webp|gif)(?:\?[^\s"'<>]*)?)/i,
+      /(\/(?:uploads|attached_assets|assets)\/[^\s"'<>]+\.(?:png|jpe?g|webp|gif)(?:\?[^\s"'<>]*)?)/i,
+    ];
+
+    for (const pattern of patterns) {
+      const match = content.match(pattern);
+      const url = match?.[1]?.replace(/\\\//g, "/").replace(/&amp;/g, "&").trim();
+      if (url) return url;
+    }
+
+    return undefined;
+  };
+
+  const getCommunityPostThumbnail = (post: CommunityPost) => {
+    return (
+      post.coverImage ||
+      (post as any).thumbnailUrl ||
+      (post as any).imageUrl ||
+      (Array.isArray((post as any).images) ? (post as any).images[0] : undefined) ||
+      extractFirstImageFromContent(post.content)
+    );
+  };
+
   const categoriesWithData = premiumData?.categories?.map(cat => {
     if (cat.id === "barbershops") {
       return { ...cat, restaurants: premiumData.barbershops || [] };
@@ -425,13 +487,13 @@ export default function Premium() {
       <PageHeader 
         title="공지/뉴스/게시판"
         subtitle="공관공지 · 뉴스 · 정보광장 게시판"
-        icon={Crown}
+        icon={Newspaper}
       />
       <main className="px-4 py-5 max-w-lg lg:max-w-5xl mx-auto">
         {embassyNotices && embassyNotices.length > 0 && (
           <div className="mb-6">
             <div className="flex items-center gap-2 mb-2">
-              <Landmark className="w-5 h-5" style={{ color: primaryColor }} />
+              <BoardIconTile Icon={Landmark} palette="notice" />
               <h2 className="text-[21px] font-semibold tracking-normal text-[#1D1D1F] dark:text-[#F5F5F7]" data-testid="text-embassy-section-title">
                 재외공관 공지
               </h2>
@@ -473,7 +535,7 @@ export default function Premium() {
           <div className="mb-6">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
+                <BoardIconTile Icon={Newspaper} palette="news" />
                 <h2 className="text-[21px] font-semibold tracking-normal text-[#1D1D1F] dark:text-[#F5F5F7]" data-testid="text-news-section-title">
                   많이 본 베트남 뉴스
                 </h2>
@@ -524,7 +586,7 @@ export default function Premium() {
             {/* 달랏 정보광장 타이틀 */}
             <div className="flex items-center mb-3 mt-2">
               <h2 className="text-[21px] font-semibold tracking-normal text-[#1D1D1F] dark:text-[#F5F5F7] flex items-center gap-2">
-                <Newspaper className="w-5 h-5" style={{ color: primaryColor }} />
+                <BoardIconTile Icon={ClipboardList} palette="board" />
                 달랏 정보광장
               </h2>
             </div>
@@ -629,7 +691,9 @@ export default function Premium() {
                               </Link>
                             </div>
                             <div className="space-y-1.5">
-                              {catPosts.map((post) => (
+                              {catPosts.map((post) => {
+                                const thumbnail = getCommunityPostThumbnail(post);
+                                return (
                                 <div 
                                   key={post.id}
                                   className="flex items-center gap-3 py-2 hover:bg-[#F5F5F7] dark:hover:bg-white/5 cursor-pointer rounded-xl px-2 transition-colors"
@@ -638,9 +702,9 @@ export default function Premium() {
                                 >
                                   {/* 게시글 이미지 썸네일 */}
                                   <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
-                                    {post.coverImage ? (
+                                    {thumbnail ? (
                                       <img 
-                                        src={post.coverImage} 
+                                        src={thumbnail} 
                                         alt={post.title}
                                         className="w-full h-full object-cover"
                                         loading="lazy"
@@ -671,7 +735,8 @@ export default function Premium() {
                                     </div>
                                   </div>
                                 </div>
-                              ))}
+                              );
+                              })}
                             </div>
                           </Card>
                         );
@@ -715,12 +780,14 @@ export default function Premium() {
                     {/* 고정 카드 (2개) */}
                     {pinnedCards.length > 0 && (
                       <div className="grid grid-cols-2 gap-2 mb-3">
-                        {pinnedCards.map((post) => (
+                        {pinnedCards.map((post) => {
+                          const thumbnail = getCommunityPostThumbnail(post);
+                          return (
                           <Link key={post.id} href={`/community/${post.category}/${post.postNumber}`}>
                             <div className="relative rounded-lg overflow-hidden h-24 bg-muted hover-elevate cursor-pointer">
-                              {post.coverImage ? (
+                              {thumbnail ? (
                                 <img 
-                                  src={post.coverImage} 
+                                  src={thumbnail} 
                                   alt={post.title}
                                   className="w-full h-full object-cover"
                                   loading="lazy"
@@ -728,7 +795,7 @@ export default function Premium() {
                                 />
                               ) : (
                                 <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
-                                  <CategoryIcon className="w-8 h-8" style={{ color: `${primaryColor}50` }} />
+                                  <MessageSquare className="w-8 h-8" style={{ color: `${primaryColor}50` }} />
                                 </div>
                               )}
                               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
@@ -740,14 +807,17 @@ export default function Premium() {
                               </div>
                             </div>
                           </Link>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                   
                   {/* 일반 글 목록 */}
                   {listPosts.length > 0 && (
                     <div className="space-y-1.5">
-                      {listPosts.map((post) => (
+                      {listPosts.map((post) => {
+                        const thumbnail = getCommunityPostThumbnail(post);
+                        return (
                         <div 
                           key={post.id}
                           className="flex items-center gap-3 py-2 hover:bg-[#F5F5F7] dark:hover:bg-white/5 cursor-pointer rounded-xl px-2 transition-colors"
@@ -756,9 +826,9 @@ export default function Premium() {
                         >
                           {/* 게시글 이미지 썸네일 */}
                           <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
-                            {post.coverImage ? (
+                            {thumbnail ? (
                               <img 
-                                src={post.coverImage} 
+                                src={thumbnail} 
                                 alt={post.title}
                                 className="w-full h-full object-cover"
                                 loading="lazy"
@@ -766,7 +836,7 @@ export default function Premium() {
                               />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)` }}>
-                                <CategoryIcon className="w-4 h-4" style={{ color: `${primaryColor}60` }} />
+                                <MessageSquare className="w-4 h-4" style={{ color: `${primaryColor}60` }} />
                               </div>
                             )}
                           </div>
@@ -805,7 +875,8 @@ export default function Premium() {
                             </div>
                           )}
                         </div>
-                      ))}
+                      );
+                      })}
                     </div>
                   )}
                   
@@ -830,12 +901,7 @@ export default function Premium() {
                             data-testid={`button-toggle-${card.id}`}
                           >
                             <div className="flex items-center gap-3">
-                              <div 
-                                className="w-8 h-8 rounded-full flex items-center justify-center"
-                                style={{ backgroundColor: `${primaryColor}15` }}
-                              >
-                                <CardIcon className="w-4 h-4" style={{ color: primaryColor }} />
-                              </div>
+                              <BoardIconTile Icon={CardIcon} palette="board" size="sm" />
                               <span className="font-medium text-sm text-[#1A1A1A] dark:text-white">{card.title}</span>
                             </div>
                             {isCardExpanded ? (
@@ -911,12 +977,7 @@ export default function Premium() {
                     ) : (category as any).linkType === "kakao" ? (
                       <img src={kakaoTalkIcon} alt="KakaoTalk" className="w-10 h-10 rounded-xl object-cover" />
                     ) : (
-                      <div 
-                        className="w-10 h-10 rounded-xl flex items-center justify-center"
-                        style={{ backgroundColor: "#8B5CF615" }}
-                      >
-                        <Icon className="w-5 h-5" style={{ color: "#8B5CF6" }} />
-                      </div>
+                      <BoardIconTile Icon={Icon} palette="guide" size="lg" />
                     )}
                     <div className="flex-1">
                       <h3 className="text-lg font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">
@@ -997,16 +1058,7 @@ export default function Premium() {
                                 className="bg-[#F5F5F7] dark:bg-[#2C2C2E] rounded-[16px] p-3 flex items-center gap-3"
                                 data-testid={`restaurant-${restaurant.name}`}
                               >
-                                <div 
-                                  className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                                  style={{ backgroundColor: `${primaryColor}15` }}
-                                >
-                                  {category.id === "barbershops" ? (
-                                    <Scissors className="w-5 h-5" style={{ color: primaryColor }} />
-                                  ) : (
-                                    <Utensils className="w-5 h-5" style={{ color: primaryColor }} />
-                                  )}
-                                </div>
+                                <BoardIconTile Icon={category.id === "barbershops" ? Scissors : Utensils} palette="guide" size="lg" />
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-2">
                                     <p className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">
@@ -1030,7 +1082,7 @@ export default function Premium() {
                                   data-testid={`button-map-${restaurant.name}`}
                                 >
                                   <Button size="icon" variant="outline" className="h-9 w-9">
-                                    <MapPin className="w-4 h-4" style={{ color: primaryColor }} />
+                                    <MapPin className="w-4 h-4 text-[#30B0C7]" />
                                   </Button>
                                 </a>
                               </div>

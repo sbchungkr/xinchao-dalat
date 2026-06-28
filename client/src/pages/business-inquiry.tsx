@@ -30,6 +30,7 @@ import {
   MessageCircle,
   Plus,
   MessagesSquare,
+  Megaphone,
   Camera,
   X,
   Loader2
@@ -50,11 +51,16 @@ const EMERGENCY_NOTICE_TITLE_OPTIONS = [
 
 
 const INQUIRY_CATEGORIES = [
-  { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "입점문의, 광고문의, 협업제안" },
-  { id: "suggestion", title: "제안", icon: Lightbulb, description: "서비스 개선 아이디어 및 제안" },
-  { id: "report", title: "제보", icon: AlertCircle, description: "정보 오류 신고 및 새로운 정보 제보" },
-  { id: "emergency_notice", title: "긴급공지 요청", icon: AlertCircle, description: "아이/노인 실종, 여권분실 등 긴급 전체공지 요청" },
+  { id: "business", title: "비즈니스 문의", icon: Briefcase, description: "입점문의, 광고문의, 협업제안", gradient: "linear-gradient(135deg, #0A84FF 0%, #5E5CE6 100%)", shadow: "0 10px 22px rgba(10, 132, 255, 0.28)" },
+  { id: "suggestion", title: "제안", icon: Lightbulb, description: "서비스 개선 아이디어 및 제안", gradient: "linear-gradient(135deg, #FFD60A 0%, #FF9F0A 100%)", shadow: "0 10px 22px rgba(255, 159, 10, 0.28)" },
+  { id: "report", title: "제보", icon: AlertCircle, description: "정보 오류 신고 및 새로운 정보 제보", gradient: "linear-gradient(135deg, #32D74B 0%, #30B0C7 100%)", shadow: "0 10px 22px rgba(48, 176, 199, 0.24)" },
+  { id: "emergency_notice", title: "긴급공지 요청", icon: Megaphone, description: "아이/노인 실종, 여권분실 등 긴급 전체공지 요청", gradient: "linear-gradient(135deg, #FF453A 0%, #FF2D55 100%)", shadow: "0 10px 22px rgba(255, 45, 85, 0.28)" },
 ];
+
+const INQUIRY_HISTORY_ICON = {
+  gradient: "linear-gradient(135deg, #BF5AF2 0%, #64D2FF 100%)",
+  shadow: "0 10px 22px rgba(191, 90, 242, 0.24)",
+};
 
 interface InquiryThread {
   threadKey: string;
@@ -345,10 +351,10 @@ export default function BusinessInquiryPage() {
           <div className="bg-white/95 dark:bg-[#1C1C1E] rounded-[24px] border border-white/70 dark:border-white/5 p-5 shadow-[0_12px_34px_rgba(0,0,0,0.06)]">
             <div className="flex items-center gap-3 mb-5 pb-4 border-b border-[#E5E5EA] dark:border-white/10">
               <div 
-                className="w-11 h-11 rounded-[16px] flex items-center justify-center"
-                style={{ backgroundColor: `${primaryColor}15` }}
+                className="w-12 h-12 rounded-[17px] flex items-center justify-center ring-1 ring-white/45"
+                style={{ background: category?.gradient || `linear-gradient(135deg, ${primaryColor} 0%, #64D2FF 100%)`, boxShadow: category?.shadow || "0 10px 22px rgba(0, 0, 0, 0.12)" }}
               >
-                <CategoryIcon className="w-5 h-5" style={{ color: primaryColor }} />
+                <CategoryIcon className="w-6 h-6 text-white drop-shadow-sm" strokeWidth={2.35} />
               </div>
               <div>
                 <h2 className="text-[20px] font-semibold tracking-normal text-[#1D1D1F] dark:text-[#F5F5F7]">{category?.title}</h2>
@@ -561,10 +567,10 @@ export default function BusinessInquiryPage() {
                 data-testid={`category-${category.id}`}
               >
                 <div 
-                  className="w-11 h-11 rounded-[16px] flex items-center justify-center"
-                  style={{ backgroundColor: `${primaryColor}15` }}
+                  className="w-12 h-12 rounded-[17px] flex items-center justify-center ring-1 ring-white/45"
+                  style={{ background: category.gradient, boxShadow: category.shadow }}
                 >
-                  <Icon className="w-5 h-5" style={{ color: primaryColor }} />
+                  <Icon className="w-6 h-6 text-white drop-shadow-sm" strokeWidth={2.35} />
                 </div>
                 <div className="flex-1 text-left">
                   <p className="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
@@ -588,10 +594,10 @@ export default function BusinessInquiryPage() {
           >
             <div className="flex items-center gap-2">
               <div 
-                className="w-11 h-11 rounded-[16px] flex items-center justify-center"
-                style={{ backgroundColor: `${primaryColor}15` }}
+                className="w-12 h-12 rounded-[17px] flex items-center justify-center ring-1 ring-white/45"
+                style={{ background: INQUIRY_HISTORY_ICON.gradient, boxShadow: INQUIRY_HISTORY_ICON.shadow }}
               >
-                <MessagesSquare className="w-5 h-5" style={{ color: primaryColor }} />
+                <MessagesSquare className="w-6 h-6 text-white drop-shadow-sm" strokeWidth={2.35} />
               </div>
               <span className="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                 내 문의 내역
@@ -633,10 +639,10 @@ export default function BusinessInquiryPage() {
                         data-testid={`thread-${thread.threadKey}`}
                       >
                         <div 
-                          className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                          style={{ backgroundColor: `${primaryColor}15` }}
+                          className="w-9 h-9 rounded-[12px] flex items-center justify-center flex-shrink-0 ring-1 ring-white/40"
+                          style={{ background: category?.gradient || `linear-gradient(135deg, ${primaryColor} 0%, #64D2FF 100%)`, boxShadow: "0 6px 14px rgba(0, 0, 0, 0.10)" }}
                         >
-                          <CategoryIcon className="w-4 h-4" style={{ color: primaryColor }} />
+                          <CategoryIcon className="w-[18px] h-[18px] text-white drop-shadow-sm" strokeWidth={2.35} />
                         </div>
                         <div className="flex-1 text-left min-w-0">
                           <div className="flex items-center gap-2">

@@ -1,8 +1,10 @@
-import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, ChevronRight, Shield, ShieldCheck, Store, Crown, UserCircle, Calendar, BookOpen } from "lucide-react";
+import { useState, type CSSProperties } from "react";
+import { Moon, Sun, Monitor, Check, Settings as SettingsIcon, User, ChevronRight, Shield, ShieldCheck, Store, Crown, UserCircle, Calendar, BookOpen, KeyRound, Eye, EyeOff } from "lucide-react";
 import { Link } from "wouter";
 import { PageHeader } from "@/components/page-header";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
+import { useToast } from "@/hooks/use-toast";
 
 const themeColors = [
   { id: "auto", name: "자동", color: "linear-gradient(135deg, #5DBDBD 25%, #F5A3B5 25%, #F5A3B5 50%, #FFA54F 50%, #FFA54F 75%, #5B7AA2 75%)" },
@@ -74,6 +76,14 @@ function getUserTierInfo(user: { role: string; tier: string }) {
 export default function Settings() {
   const { theme, setTheme, appColor, setAppColor, primaryColor } = useTheme();
   const { user, isLoading, isAuthenticated } = useAuth();
+  const { toast } = useToast();
+  const [showPasswordForm, setShowPasswordForm] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
 
   const hasUser = isAuthenticated && !!user?.id;
   const displayName = user?.displayName || user?.email || "사용자";
@@ -85,6 +95,60 @@ export default function Settings() {
 
   const tierInfo = hasUser && user ? getUserTierInfo(user) : null;
   const TierIcon = tierInfo?.icon || UserCircle;
+
+  const validatePassword = (password: string): string | null => {
+    if (password.length < 10) return "비밀번호는 10자 이상이어야 합니다.";
+    if (!/[a-zA-Z]/.test(password)) return "비밀번호에는 영문자가 포함되어야 합니다.";
+    if (!/[0-9]/.test(password)) return "비밀번호에는 숫자가 포함되어야 합니다.";
+    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) return "비밀번호에는 특수문자가 포함되어야 합니다.";
+    return null;
+  };
+
+  const resetPasswordForm = () => {
+    setCurrentPassword("");
+    setNewPassword("");
+    setConfirmPassword("");
+    setShowCurrentPassword(false);
+    setShowNewPassword(false);
+  };
+
+  const handleChangePassword = async () => {
+    if (newPassword !== confirmPassword) {
+      toast({ title: "새 비밀번호가 일치하지 않습니다.", variant: "destructive" });
+      return;
+    }
+
+    const validationMessage = validatePassword(newPassword);
+    if (validationMessage) {
+      toast({ title: validationMessage, variant: "destructive" });
+      return;
+    }
+
+    setIsChangingPassword(true);
+    try {
+      const response = await fetch("/api/auth/change-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || "비밀번호 변경 중 오류가 발생했습니다.");
+      }
+      toast({ title: "비밀번호가 변경되었습니다." });
+      resetPasswordForm();
+      setShowPasswordForm(false);
+    } catch (error) {
+      toast({
+        title: "비밀번호 변경 실패",
+        description: error instanceof Error ? error.message : "다시 시도해주세요.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsChangingPassword(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#1A1A1A] pb-20">
@@ -174,6 +238,122 @@ export default function Settings() {
                   </button>
                 </Link>
               )}
+
+              <div className="mt-4 rounded-xl border border-[#E5E5EA] dark:border-[#3A3A3C] bg-white dark:bg-[#2F3133] overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowPasswordForm((value) => {
+                      if (value) resetPasswordForm();
+                      return !value;
+                    });
+                  }}
+                  className="w-full flex items-center justify-between px-4 py-3 text-left"
+                  data-testid="button-toggle-change-password"
+                >
+                  <div className="flex items-center gap-2">
+                    <KeyRound className="w-5 h-5" style={{ color: primaryColor }} />
+                    <div>
+                      <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]">비밀번호 변경</p>
+                      <p className="text-xs text-[#777777] dark:text-[#BBBBBB]">이메일 로그인 계정의 비밀번호를 변경합니다</p>
+                    </div>
+                  </div>
+                  <ChevronRight className={`w-5 h-5 text-[#BBBBBB] transition-transform ${showPasswordForm ? "rotate-90" : ""}`} />
+                </button>
+
+                {showPasswordForm && (
+                  <div className="px-4 pb-4 space-y-3 border-t border-[#E5E5EA] dark:border-[#3A3A3C]">
+                    <div className="pt-3">
+                      <label htmlFor="settings-current-password" className="block text-xs font-medium text-[#666666] dark:text-[#BBBBBB] mb-1">
+                        현재 비밀번호
+                      </label>
+                      <div className="relative">
+                        <input
+                          id="settings-current-password"
+                          type={showCurrentPassword ? "text" : "password"}
+                          value={currentPassword}
+                          onChange={(event) => setCurrentPassword(event.target.value)}
+                          className="w-full h-11 rounded-xl border border-[#D1D1D6] dark:border-[#4A4C4E] bg-[#F8F9FA] dark:bg-[#252729] px-3 pr-10 text-sm outline-none focus:ring-2"
+                          style={{ "--tw-ring-color": primaryColor } as CSSProperties}
+                          data-testid="input-settings-current-password"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowCurrentPassword((value) => !value)}
+                          className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#777777]"
+                          aria-label="현재 비밀번호 보기"
+                        >
+                          {showCurrentPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="settings-new-password" className="block text-xs font-medium text-[#666666] dark:text-[#BBBBBB] mb-1">
+                        새 비밀번호
+                      </label>
+                      <div className="relative">
+                        <input
+                          id="settings-new-password"
+                          type={showNewPassword ? "text" : "password"}
+                          value={newPassword}
+                          onChange={(event) => setNewPassword(event.target.value)}
+                          placeholder="10자 이상, 영문/숫자/특수문자 포함"
+                          className="w-full h-11 rounded-xl border border-[#D1D1D6] dark:border-[#4A4C4E] bg-[#F8F9FA] dark:bg-[#252729] px-3 pr-10 text-sm outline-none focus:ring-2"
+                          style={{ "--tw-ring-color": primaryColor } as CSSProperties}
+                          data-testid="input-settings-new-password"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowNewPassword((value) => !value)}
+                          className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#777777]"
+                          aria-label="새 비밀번호 보기"
+                        >
+                          {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="settings-confirm-password" className="block text-xs font-medium text-[#666666] dark:text-[#BBBBBB] mb-1">
+                        새 비밀번호 확인
+                      </label>
+                      <input
+                        id="settings-confirm-password"
+                        type="password"
+                        value={confirmPassword}
+                        onChange={(event) => setConfirmPassword(event.target.value)}
+                        className="w-full h-11 rounded-xl border border-[#D1D1D6] dark:border-[#4A4C4E] bg-[#F8F9FA] dark:bg-[#252729] px-3 text-sm outline-none focus:ring-2"
+                        style={{ "--tw-ring-color": primaryColor } as CSSProperties}
+                        data-testid="input-settings-confirm-password"
+                      />
+                    </div>
+
+                    <div className="flex gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          resetPasswordForm();
+                          setShowPasswordForm(false);
+                        }}
+                        className="flex-1 h-11 rounded-xl bg-[#F2F2F7] dark:bg-[#3A3A3C] text-sm font-semibold text-[#1A1A1A] dark:text-[#ECEDEE]"
+                      >
+                        취소
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleChangePassword}
+                        disabled={isChangingPassword || !currentPassword || !newPassword || !confirmPassword}
+                        className="flex-1 h-11 rounded-xl text-sm font-semibold text-white disabled:opacity-50"
+                        style={{ backgroundColor: primaryColor }}
+                        data-testid="button-settings-change-password-submit"
+                      >
+                        {isChangingPassword ? "변경 중..." : "변경하기"}
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
 
               {/* 부관리자: 관리자 대시보드 */}
               {isSubAdmin && (

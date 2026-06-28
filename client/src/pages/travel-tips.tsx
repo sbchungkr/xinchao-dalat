@@ -43,8 +43,10 @@ import theftImage from "@assets/generated_images/theft_prevention_image.png";
 import accidentEmergencyImage from "@assets/generated_images/ambulance_with_red_cross.png";
 import hospitalEmergencyImage from "@assets/generated_images/hospital_with_green_sign.png";
 
-import itineraryCardThumb from "@assets/itinerary-card-compressed.jpg";
-import communicationCardThumb from "@assets/comm-card-v4.jpg";
+import travelHelperItineraryImage from "@/assets/images/travel-helper-itinerary-photo.png";
+import travelHelperAirportImage from "@/assets/images/travel-helper-airport-photo.png";
+import travelHelperCommunicationImage from "@/assets/images/travel-helper-communication-photo.png";
+import travelHelperTipsImage from "@/assets/images/travel-helper-tips-photo.png";
 
 const SECTION_IMAGES: Record<string, string> = {
   transport: transportImage,
@@ -109,8 +111,8 @@ const emergencyCards = [
 type MainCategory = "tips" | "airport" | "emergency" | null;
 
 const CATEGORY_CARDS: { id: MainCategory; label: string; sublabel: string; image: string; icon: LucideIcon }[] = [
-  { id: "airport", label: "공항입국 가이드", sublabel: "입국수속·유심·환전·택시", image: immigrationImage, icon: Plane },
-  { id: "tips", label: "달랏여행 팁", sublabel: "교통·맛집·쇼핑·날씨 등 꿀팁", image: transportImage, icon: Map },
+  { id: "airport", label: "공항입국 가이드", sublabel: "입국수속·유심·환전·택시", image: travelHelperAirportImage, icon: Plane },
+  { id: "tips", label: "달랏여행 팁", sublabel: "교통·맛집·쇼핑·날씨 등 꿀팁", image: travelHelperTipsImage, icon: Map },
   { id: "emergency", label: "긴급상황 발생시", sublabel: "긴급전화·여권분실·도난 등", image: emergencyCallImage, icon: AlertTriangle },
 ];
 
@@ -442,14 +444,14 @@ export default function TravelTips() {
                 달랏여행 도우미
               </h2>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-2 mb-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
               {/* 1. 나만의 여행 일정표 */}
               <Link href="/itinerary?from=travel-tips" className="block">
                 <div
                   className={shortcutCardClass}
                   data-testid="card-itinerary-shortcut"
                 >
-                  <img src={itineraryCardThumb} alt="나만의 여행 일정표" className="w-full h-full object-cover" />
+                  <img src={travelHelperItineraryImage} alt="나만의 여행 일정표" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-4">
                     <div className="flex items-center gap-2">
@@ -484,7 +486,7 @@ export default function TravelTips() {
                   className={shortcutCardClass}
                   data-testid="card-communication-shortcut"
                 >
-                  <img src={communicationCardThumb} alt="베트남어 소통카드" className="w-full h-full object-cover" />
+                  <img src={travelHelperCommunicationImage} alt="베트남어 소통카드" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-4">
                     <div className="flex items-center gap-2">
@@ -557,31 +559,7 @@ export default function TravelTips() {
 
         {/* 달랏여행 팁 */}
         {mainCategory === "tips" && (
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2">
-            {/* 한시장 쇼핑팁 카드 */}
-            <div
-              onClick={() => toggleSection("han-market")}
-              className={gridCardClass}
-              style={{ boxShadow: expandedSection === "han-market" ? `0 0 0 2px ${primaryColor}, 0 10px 30px rgba(0,0,0,0.05)` : undefined }}
-              data-testid="section-card-han-market"
-            >
-              <div className={gridImageClass}>
-                <img src="/han-market-images/bag-rattan.jpg" alt="한시장 쇼핑팁" className="w-full h-full object-cover" />
-                <button
-                  onClick={(e) => { e.stopPropagation(); toggleSavedItem("han-market", "한시장 쇼핑팁", "tip", { image: "/han-market-images/bag-rattan.jpg" }); }}
-                  className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/35 backdrop-blur-sm flex items-center justify-center"
-                  data-testid="save-han-market"
-                >
-                  <Heart className={`w-4 h-4 ${isItemSaved("han-market", "tip") ? "fill-red-500 text-red-500" : "text-white"}`} />
-                </button>
-              </div>
-              <div className="px-3 py-2.5 lg:px-3.5 lg:py-3">
-                <div className="flex items-center gap-2">
-                  <ShoppingBag className="w-4 h-4" style={{ color: primaryColor }} />
-                  <h3 className="text-[14px] lg:text-[15px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] line-clamp-1">한시장 쇼핑팁</h3>
-                </div>
-              </div>
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
             {travelTipsData.sections.map((section) => {
               const Icon = getIcon(section.icon);
               const sectionImage = SECTION_IMAGES[section.id] || etcImage;
@@ -720,65 +698,6 @@ export default function TravelTips() {
                     </button>
                   );
                 })}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* 한시장 쇼핑팁 모달 */}
-      {mainCategory === "tips" && expandedSection === "han-market" && (
-        <div
-          className="fixed inset-0 bg-black/50 z-50 flex items-end justify-center"
-          onClick={() => setExpandedSection(null)}
-        >
-          <div
-            className="bg-white dark:bg-[#2A2C2E] w-full max-w-lg rounded-t-3xl max-h-[90vh] overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="sticky top-0 bg-white dark:bg-[#2A2C2E] border-b border-[#E0E0E0] dark:border-[#404244] px-4 py-3 flex items-center justify-between z-10">
-              <div className="flex items-center gap-2">
-                <ShoppingBag className="w-5 h-5" style={{ color: primaryColor }} />
-                <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">한시장 쇼핑팁</h2>
-              </div>
-              <button
-                onClick={() => setExpandedSection(null)}
-                className="w-8 h-8 rounded-full bg-[#F0F0F0] dark:bg-[#404244] flex items-center justify-center"
-                data-testid="button-close-han-market-modal"
-              >
-                <X className="w-4 h-4 text-[#666666] dark:text-[#BBBBBB]" />
-              </button>
-            </div>
-            <div className="overflow-y-auto max-h-[calc(90vh-60px)] pb-8">
-              <div className="p-3 grid grid-cols-1 gap-3">
-                {[
-                  { src: "/han-market-images/market-map.jpg", title: "한시장 지도" },
-                  { src: "/han-market-images/price-list.png", title: "한시장 시세표" },
-                  { src: "/han-market-images/bag-accessory.jpg", title: "가방/악세사리" },
-                  { src: "/han-market-images/crocs-shoes.jpg", title: "크록스/신발" },
-                  { src: "/han-market-images/nike-aodai.jpg", title: "나이키/아오자이" },
-                  { src: "/han-market-images/underwear-hawaii.jpg", title: "속옷/하와이안" },
-                  { src: "/han-market-images/hat-accessory.jpg", title: "모자/악세사리" },
-                  { src: "/han-market-images/bag-rattan.jpg", title: "가방/라탄" },
-                  { src: "/han-market-images/fruit.jpg", title: "과일" },
-                  { src: "/han-market-images/food.jpg", title: "식료품" },
-                  { src: "/han-market-images/souvenir.jpg", title: "기념품/기타" },
-                  { src: "/han-market-images/crocs.jpg", title: "크록스" },
-                  { src: "/han-market-images/brand-shoes.jpg", title: "브랜드 신발" },
-                  { src: "/han-market-images/nike-clothing.jpg", title: "나이키/의류" },
-                  { src: "/han-market-images/aodai.jpg", title: "아오자이" },
-                  { src: "/han-market-images/underwear.jpg", title: "속옷/잠옷" },
-                  { src: "/han-market-images/summer-clothing.jpg", title: "여름 의류" },
-                  { src: "/han-market-images/luggage.jpg", title: "캐리어" },
-                ].map((item) => (
-                  <div
-                    key={item.src}
-                    className="rounded-xl overflow-hidden shadow-sm cursor-pointer active:opacity-90"
-                    onClick={() => setLightboxImage(item.src)}
-                  >
-                    <img src={item.src} alt={item.title} className="w-full h-auto object-cover" />
-                  </div>
-                ))}
               </div>
             </div>
           </div>

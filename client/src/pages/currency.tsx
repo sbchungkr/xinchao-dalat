@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, type ComponentType } from "react";
 import { RefreshCw, AlertCircle, CheckCircle, Map, MapPin, CreditCard, Coins, Heart, Store, Calendar, TrendingUp, Settings, Lock, X, Calculator, Landmark, ChevronRight, Lightbulb, ChevronDown, Banknote } from "lucide-react";
 import { useCurrency } from "@/hooks/useCurrency";
 import { EXCHANGE_LOCATIONS, TRAVEL_CARDS, EXCHANGE_TIPS } from "@/lib/currency-data";
@@ -23,6 +23,41 @@ import kimGiaImage from "@assets/Kim_Gia_1766911161335.png";
 import kimYenImage from "@assets/Kim_Yen_1766911197811.png";
 import yongdariImage from "@assets/용다리_환전소_1766911214452.png";
 const kimMyKimImage = "/currency-images/prime-exchange.jpg";
+
+const MONEY_ICON_PALETTES = {
+  chart: { gradient: "linear-gradient(135deg, #30D158 0%, #0A84FF 100%)", shadow: "0 8px 18px rgba(48, 209, 88, 0.22)" },
+  calculator: { gradient: "linear-gradient(135deg, #64D2FF 0%, #5E5CE6 100%)", shadow: "0 8px 18px rgba(94, 92, 230, 0.22)" },
+  exchange: { gradient: "linear-gradient(135deg, #FFD60A 0%, #FF9F0A 100%)", shadow: "0 8px 18px rgba(255, 159, 10, 0.24)" },
+  tip: { gradient: "linear-gradient(135deg, #FF9F0A 0%, #FF375F 100%)", shadow: "0 8px 18px rgba(255, 55, 95, 0.22)" },
+  atm: { gradient: "linear-gradient(135deg, #0A84FF 0%, #30B0C7 100%)", shadow: "0 8px 18px rgba(10, 132, 255, 0.22)" },
+  card: { gradient: "linear-gradient(135deg, #BF5AF2 0%, #5E5CE6 100%)", shadow: "0 8px 18px rgba(191, 90, 242, 0.20)" },
+  map: { gradient: "linear-gradient(135deg, #30D158 0%, #30B0C7 100%)", shadow: "0 8px 18px rgba(48, 176, 199, 0.18)" },
+};
+
+type MoneyIconPalette = keyof typeof MONEY_ICON_PALETTES;
+
+function MoneyIconTile({
+  Icon,
+  palette,
+  size = "md",
+}: {
+  Icon: ComponentType<any>;
+  palette: MoneyIconPalette;
+  size?: "sm" | "md";
+}) {
+  const iconStyle = MONEY_ICON_PALETTES[palette];
+  const boxClass = size === "sm" ? "w-7 h-7 rounded-[10px]" : "w-8 h-8 rounded-[12px]";
+  const iconClass = size === "sm" ? "w-3.5 h-3.5" : "w-4 h-4";
+
+  return (
+    <span
+      className={`${boxClass} inline-flex flex-shrink-0 items-center justify-center ring-1 ring-white/45`}
+      style={{ background: iconStyle.gradient, boxShadow: iconStyle.shadow }}
+    >
+      <Icon className={`${iconClass} text-white drop-shadow-sm`} strokeWidth={2.35} />
+    </span>
+  );
+}
 
 const EXCHANGE_IMAGES: Record<string, string> = {
   "1": kimGiaImage,
@@ -485,7 +520,6 @@ export default function Currency() {
 
   const sectionCardClass = "bg-white/95 dark:bg-[#1C1C1E] rounded-[24px] shadow-[0_10px_30px_rgba(0,0,0,0.05)] border border-white/70 dark:border-white/5";
   const sectionTitleClass = "text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] flex items-center gap-2";
-  const iconBadgeClass = "w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0";
   const inputClass = "text-[18px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] w-[150px] sm:w-[160px] text-right px-3 py-2.5 rounded-2xl border border-[#E5E5EA] dark:border-[#2C2C2E] bg-[#F5F5F7] dark:bg-[#2C2C2E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-opacity-50";
 
   return (
@@ -506,9 +540,7 @@ export default function Currency() {
         <div className="mb-4">
           <div className={`${sectionCardClass} p-4`}>
             <div className="flex items-center gap-2 mb-4">
-              <span className={iconBadgeClass} style={{ backgroundColor: `${primaryColor}14` }}>
-                <TrendingUp className="w-4 h-4" style={{ color: primaryColor }} />
-              </span>
+              <MoneyIconTile Icon={TrendingUp} palette="chart" />
               <h2 className={sectionTitleClass}>원-달러 환율 차트</h2>
             </div>
             <div className="relative">
@@ -590,9 +622,7 @@ export default function Currency() {
 
         <div className={`${sectionCardClass} p-4 mb-4`} data-testid="currency-calculator-card">
           <h2 className={`${sectionTitleClass} mb-4`}>
-            <span className={iconBadgeClass} style={{ backgroundColor: `${primaryColor}14` }}>
-              <Calculator className="w-4 h-4" style={{ color: primaryColor }} />
-            </span>
+            <MoneyIconTile Icon={Calculator} palette="calculator" />
             환율 계산기
           </h2>
           <div className="flex items-center justify-between gap-3 py-2" data-testid="currency-row-usd">
@@ -663,7 +693,7 @@ export default function Currency() {
         </div>
 
         <div className="flex items-center gap-1.5 mb-5 px-1">
-          <AlertCircle className="w-3.5 h-3.5 text-[#8E8E93]" />
+          <AlertCircle className="w-3.5 h-3.5 text-[#FF9F0A]" />
           <span className="text-xs text-[#8E8E93] tracking-tight">
             위 환율은 기준환율이므로 실제 환전금액과는 차이가 있습니다
           </span>
@@ -761,9 +791,7 @@ export default function Currency() {
         <div className="mb-4">
           <div className={`${sectionCardClass} p-4`}>
             <div className="flex items-center gap-2 mb-4">
-              <span className={iconBadgeClass} style={{ backgroundColor: `${primaryColor}14` }}>
-                <TrendingUp className="w-4 h-4 flex-shrink-0" style={{ color: primaryColor }} />
-              </span>
+              <MoneyIconTile Icon={TrendingUp} palette="chart" />
               <h2 className={sectionTitleClass}>환전소 환전율 추이</h2>
             </div>
             <div className="relative">
@@ -884,9 +912,7 @@ export default function Currency() {
         <div className="mb-4">
           <div className="flex items-center justify-between mb-3 px-1">
             <h2 className={sectionTitleClass}>
-              <span className={iconBadgeClass} style={{ backgroundColor: `${primaryColor}14` }}>
-                <Store className="w-4 h-4" style={{ color: primaryColor }} />
-              </span>
+              <MoneyIconTile Icon={Store} palette="exchange" />
               실시간 환전소 시세
             </h2>
           </div>
@@ -990,7 +1016,7 @@ export default function Currency() {
                     )}
                     {rate && (
                       <div className="flex items-center gap-1 text-[12px] text-[#8E8E93] mt-auto pt-2">
-                        <Calendar className="w-3 h-3" />
+                        <Calendar className="w-3 h-3 text-[#64D2FF]" />
                         <span>{rate.lastUpdated === '미입력' ? '미입력' : `${rate.lastUpdated} 기준`}</span>
                       </div>
                     )}
@@ -1027,14 +1053,12 @@ export default function Currency() {
           data-testid="tips-card"
         >
           <div className="flex items-center gap-2 mb-3">
-            <span className={iconBadgeClass} style={{ backgroundColor: `${primaryColor}14` }}>
-              <Lightbulb className="w-4 h-4" style={{ color: primaryColor }} />
-            </span>
+            <MoneyIconTile Icon={Lightbulb} palette="tip" />
             <span className={sectionTitleClass}>환전 Tip!</span>
           </div>
           {EXCHANGE_TIPS.map((tip, index) => (
             <div key={index} className="flex items-start gap-2 mb-2 last:mb-0">
-              <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: primaryColor }} />
+              <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#30D158]" />
               <span className="flex-1 text-[14px] text-[#1D1D1F] dark:text-[#F5F5F7] leading-relaxed">{tip}</span>
             </div>
           ))}
@@ -1068,9 +1092,7 @@ export default function Currency() {
             <div className="mb-4">
               <div className={`${sectionCardClass} p-4`}>
                 <h2 className={`${sectionTitleClass} mb-4`}>
-                  <span className={iconBadgeClass} style={{ backgroundColor: `${primaryColor}14` }}>
-                    <Banknote className="w-4 h-4" style={{ color: primaryColor }} />
-                  </span>
+                  <MoneyIconTile Icon={Banknote} palette="atm" />
                   트래블카드 ATM 이용가이드
                 </h2>
 
@@ -1095,7 +1117,7 @@ export default function Currency() {
                           style={isSelected ? { backgroundColor: c.color } : {}}
                           data-testid={`atm-guide-card-${c.id}`}
                         >
-                          <CreditCard className="w-4 h-4 flex-shrink-0" />
+                          <CreditCard className="w-4 h-4 flex-shrink-0" strokeWidth={2.3} />
                           <div className="min-w-0">
                             <div className="text-sm font-semibold leading-tight truncate">{c.name}</div>
                             <div className="text-xs font-semibold opacity-80">{networkLabel(c.subName)}</div>
@@ -1368,9 +1390,7 @@ export default function Currency() {
         <div className="mb-4">
           <div className={`${sectionCardClass} p-4`}>
           <h2 className={`${sectionTitleClass} mb-1`}>
-            <span className={iconBadgeClass} style={{ backgroundColor: `${primaryColor}14` }}>
-              <Landmark className="w-4 h-4" style={{ color: primaryColor }} />
-            </span>
+            <MoneyIconTile Icon={Landmark} palette="atm" />
             무료 수수료 ATM위치
           </h2>
           <div className="text-sm text-[#8E8E93] mb-3">트래블 카드 무료수수료 ATM을 지도에서 찾아보세요.</div>
@@ -1383,12 +1403,7 @@ export default function Currency() {
                 data-testid={`atm-card-${card.id}`}
               >
                 <div className="flex items-center gap-1 w-full">
-                  <div
-                    className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
-                    style={{ backgroundColor: `${primaryColor}20` }}
-                  >
-                    <CreditCard className="w-3 h-3" style={{ color: primaryColor }} />
-                  </div>
+                  <MoneyIconTile Icon={CreditCard} palette="card" size="sm" />
                   <div className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] leading-tight flex-1 min-w-0 whitespace-nowrap text-center">
                     {card.name.split('\n')[0]}
                   </div>
@@ -1410,12 +1425,9 @@ export default function Currency() {
                 <div className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] leading-tight text-center whitespace-nowrap">
                   {card.name.split('\n')[1]}
                 </div>
-                <div 
-                  className="w-full h-8 rounded-full flex items-center justify-center gap-1"
-                  style={{ backgroundColor: `${primaryColor}15` }}
-                >
-                  <MapPin className="w-3.5 h-3.5" style={{ color: primaryColor }} />
-                  <span className="text-xs font-medium" style={{ color: primaryColor }}>지도 보기</span>
+                <div className="w-full h-8 rounded-full flex items-center justify-center gap-1 bg-[#EAFBF2] dark:bg-[#143525]">
+                  <MapPin className="w-3.5 h-3.5 text-[#30B0C7]" strokeWidth={2.4} />
+                  <span className="text-xs font-semibold text-[#138C76] dark:text-[#65D7C2]">지도 보기</span>
                 </div>
               </div>
             ))}

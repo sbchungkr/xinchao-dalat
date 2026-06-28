@@ -166,6 +166,7 @@ export default function CommunityWrite() {
   const canWrite = !!user && (
     user.tier === "premium" || user.role === "admin" || user.role === "subadmin" || user.role === "business"
   );
+  const isAdmin = user?.role === "admin" || user?.role === "subadmin";
   if (!isAuthenticated || !canWrite) {
     return <PremiumRequired />;
   }
@@ -178,7 +179,7 @@ export default function CommunityWrite() {
         onBack={() => navigate(`/community/${category}`)}
       />
       
-      <main className="container mx-auto px-2 py-4 pb-24 max-w-4xl">
+      <main className="container mx-auto px-2 py-4 pb-40 md:pb-24 max-w-4xl">
         <form onSubmit={handleSubmit}>
           <Card className="px-1.5 py-4 md:py-6 space-y-4">
             <div className="space-y-2">
@@ -268,6 +269,7 @@ export default function CommunityWrite() {
               <TipTapEditor
                 content={content}
                 onChange={setContent}
+                isAdmin={isAdmin}
                 placeholder="내용을 입력하세요..."
               />
             </div>

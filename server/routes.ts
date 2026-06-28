@@ -4173,7 +4173,7 @@ JSON examples:
       // Send notification email
       const user = await storage.getUser(userId);
       if (user?.email) {
-        const emailResult = await sendPasswordSetNotification(user.email, user.name || user.email);
+        const emailResult = await sendPasswordSetNotification(user.email, user.displayName || user.email);
         if (!emailResult.success) {
           console.error(`Failed to send password set notification to ${user.email}:`, emailResult.error);
         }
@@ -4257,8 +4257,7 @@ JSON examples:
           return res.status(400).json({ error: "현재 비밀번호를 입력해주세요." });
         }
         
-        const hashedCurrentPassword = hashPassword(currentPassword);
-        if (hashedCurrentPassword !== user.password) {
+        if (!verifyPassword(currentPassword, user.password)) {
           return res.status(401).json({ error: "현재 비밀번호가 올바르지 않습니다." });
         }
       }

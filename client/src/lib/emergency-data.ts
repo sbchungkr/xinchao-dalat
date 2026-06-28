@@ -21,49 +21,49 @@ export const EMERGENCY_NUMBERS = {
 
 export const HOSPITALS: EmergencyContact[] = [
   {
-    name: "Vinmec(빈멕) 국제병원",
-    nameVi: "Vinmec International Hospital Dalat",
-    phone: "+84-236-3711-111",
-    address: "30 Thang 4 Street, Hai Chau District, Dalat",
-    hours: "24시간 응급실 운영",
-    hasKorean: true,
-    note: "한국어 통역 서비스 제공, 국제 의료진 상주",
+    name: "람동성 종합병원",
+    nameVi: "Bệnh viện Đa khoa tỉnh Lâm Đồng",
+    phone: "115",
+    address: "Đà Lạt, Lâm Đồng, Vietnam",
+    hours: "응급은 115 또는 호텔 프론트를 통해 이송 요청",
+    hasKorean: false,
+    note: "달랏·람동 지역의 대표 공공 종합병원입니다. 중증·응급 상황은 먼저 115에 전화하고 현지 직원 도움을 받아 이동하세요.",
   },
   {
-    name: "Family(패밀리) 병원",
-    nameVi: "Family Medical Practice Dalat",
-    phone: "+84-236-3582-699",
-    address: "96-98 Nguyen Van Linh, Hai Chau District, Dalat",
-    hours: "월-토 08:00-17:00, 응급 24시간",
-    hasKorean: true,
-    note: "한국어 통역 가능, 외국인 전문 진료",
+    name: "호안미 달랏 병원",
+    nameVi: "Bệnh viện Hoàn Mỹ Đà Lạt",
+    phone: "115",
+    address: "Đà Lạt, Lâm Đồng, Vietnam",
+    hours: "방문 전 호텔 프론트 또는 보험사에 운영 여부 확인",
+    hasKorean: false,
+    note: "달랏 시내에서 비교적 많이 이용되는 사립 병원입니다. 한국어 통역은 보장되지 않으니 번역앱과 여권·보험증서를 준비하세요.",
   },
   {
-    name: "Hoan My(환미) 병원",
-    nameVi: "Hoan My Dalat Hospital",
-    phone: "+84-236-3650-676",
-    address: "161 Nguyen Van Linh, Thanh Khe District, Dalat",
-    hours: "24시간 응급실 운영",
-    hasKorean: true,
-    note: "한국어 통역 지원, 종합병원",
+    name: "달랏 시내 클리닉/사립병원",
+    nameVi: "Private clinics in Da Lat",
+    phone: "115",
+    address: "Da Lat city center, Lâm Đồng",
+    hours: "경증 진료는 호텔·보험사 추천 병원 확인",
+    hasKorean: false,
+    note: "감기·장염·가벼운 상처는 시내 클리닉을 이용할 수 있지만, 교통사고·호흡곤란·심한 탈수는 바로 115 또는 종합병원으로 이동하세요.",
   },
 ];
 
 export const KOREAN_PHARMACY: EmergencyContact = {
-  name: "달랏 김약국",
-  nameVi: "Kim Pharmacy Dalat",
-  phone: "+84-905-123-456",
-  address: "123 Nguyen Van Linh, Hai Chau District, Dalat",
-  kakaoId: "kimdalat",
-  hours: "09:00-21:00 (연중무휴)",
-  note: "한국인 약사 상주, 한국어 상담 가능",
+  name: "달랏 시내 약국 이용 가이드",
+  nameVi: "Nhà thuốc tại Đà Lạt",
+  phone: "115",
+  address: "Da Lat city center, Lâm Đồng",
+  kakaoId: "",
+  hours: "약국별 상이, 야간에는 호텔 프론트에 문의",
+  note: "한국어 약국 정보는 확인되지 않았습니다. 복용 중인 약은 영문 처방전·성분명을 함께 보여주세요.",
 };
 
 export const PASSPORT_LOSS_STEPS: string[] = [
   "침착 검토 → 여권 위치 재확인",
   "호텔 및 주변 직원 도움 요청",
   "경찰 분실신고서 받기",
-  "총영사관에서 긴급여행증명서 발급",
+  "주호치민 총영사관/영사콜센터에 연락",
   "그 서류로 출국",
 ];
 
@@ -89,8 +89,8 @@ export const PASSPORT_LOSS_DETAILS = {
     ],
   },
   step3: {
-    title: "3. 주 달랏 대한민국 총영사관에 신고",
-    content: "현지 달랏에서도 한국 여권 발급·긴급 증명서 발급 등 전부 도와줍니다.",
+    title: "3. 주호치민 대한민국 총영사관 또는 영사콜센터에 연락",
+    content: "달랏에는 한국 총영사관이 없으므로 여권 분실·사고는 주호치민 총영사관 또는 영사콜센터를 통해 안내를 받는 것이 안전합니다.",
   },
   step4: {
     title: "4. 귀국용 문서 발급 받기",
@@ -102,7 +102,7 @@ export const PASSPORT_LOSS_DETAILS = {
       "항공권 정보",
       "여권 사본 (가능하면)",
     ],
-    note: "총영사관에서 발급부터 설명·도움까지 전 과정 지원합니다.",
+    note: "달랏에서 바로 처리하기 어려운 경우 호치민 이동, 우편/대리 절차, 항공권 변경 여부를 공관과 먼저 확인하세요.",
   },
   step5: {
     title: "5. 출국 시 필수 체크",
@@ -111,14 +111,14 @@ export const PASSPORT_LOSS_DETAILS = {
       "총영사관에서 발급한 긴급여행증명서",
       "항공권 정보",
     ],
-    warning: "달랏 출입국관리소는 정해진 서류만 찾기 때문에 모든 서류를 정확하게 준비해야 출국이 가능해요. 호텔 또는 총영사관 직원에게 미리 확인 부탁하는 게 안심됩니다.",
+    warning: "베트남 출입국·공항 절차는 정해진 서류를 요구하므로 모든 서류를 정확하게 준비해야 합니다. 호텔, 항공사, 공관에 미리 확인하는 것이 안전합니다.",
   },
   consulate: {
-    name: "주달랏 대한민국 총영사관",
-    address: "26HQ+57J, Bùi Tạ Hán, Khuê Mỹ, Ngũ Hành Sơn, Đà Lạt, 베트남",
-    phone: "+84-0236-356-6100",
-    emergency: "+84-0931-120-404 (여권·사고 등 긴급 상황)",
-    email: "dalat@mofa.go.kr",
+    name: "주호치민 대한민국 총영사관 / 영사콜센터",
+    address: "107 Nguyễn Du, District 1, Ho Chi Minh City, Vietnam",
+    phone: "영사콜센터: +82-2-3210-0404",
+    emergency: "긴급 상황은 영사콜센터 또는 총영사관 공식 홈페이지 최신 번호 확인",
+    email: "공식 홈페이지에서 최신 이메일 확인",
   },
 };
 
@@ -126,11 +126,11 @@ export const PASSPORT_LOSS_DETAILS = {
 export const PASSPORT_MONEY_TIPS = [
   {
     title: "💳 돈이 없을 때",
-    tip: "카드 결제나 호텔 보증으로 일시 해결 가능. 가족에게 송금 받을 경우 웨스턴유니온도 현지에서 사용 가능",
+    tip: "카드 결제나 호텔 보증으로 일시 해결 가능. 달랏 시내 은행/송금 취급 지점은 운영 시간이 짧을 수 있어 호텔 프론트에 먼저 문의하세요.",
   },
   {
     title: "🛫 비행기 변경",
-    tip: "여권 분실 사유로 수수료 면제 또는 감면 받기도 합니다. 항공사에 설명 꼭 해주세요.",
+    tip: "달랏공항 출발편 변경이 필요하면 항공사와 공관 안내를 함께 확인하세요. 여권 분실 사유를 설명하면 변경 수수료 안내를 받을 수 있습니다.",
   },
 ];
 
@@ -178,22 +178,22 @@ export const THEFT_DETAILS = {
       "경위서 (언제, 어디서, 어떻게 도난당했는지)",
     ],
   },
-  warning: "가방 안에 여권도 있었다면, 공안 신고 후 즉시 주달랏 총영사관 방문하여 임시 여권 발급 필요!",
+  warning: "가방 안에 여권도 있었다면, 공안 신고 후 즉시 주호치민 총영사관 또는 영사콜센터에 연락해 임시 여행문서 절차를 확인하세요.",
 };
 
 // 달랏 도난 유형
 export const THEFT_TYPES = [
   {
     title: "오토바이 날치기",
-    tip: "길가에서 핸드폰 사용 시 오토바이가 채감. 도로변에서 멀리 떨어져 사용",
+    tip: "달랏 시내는 비교적 조용하지만 야시장·호수 주변 도로에서는 휴대폰을 도로 쪽으로 들고 사용하지 마세요.",
   },
   {
-    title: "카페/식당 소지품",
-    tip: "의자 뒤 가방, 테이블 위 핸드폰은 표적. 항상 몸 가까이에",
+    title: "야시장/카페 소지품",
+    tip: "달랏 야시장, 전망 카페, 식당에서는 의자 뒤 가방과 테이블 위 휴대폰을 항상 몸 가까이에 두세요.",
   },
   {
-    title: "그랩(Grab) 하차 시",
-    tip: "차 안에 핸드폰 두고 내리지 않았는지 반드시 확인",
+    title: "택시/그랩 하차 시",
+    tip: "라라도/마일린/그랩 등 차량에서 내릴 때 휴대폰, 지갑, 여권 사본을 두고 내리지 않았는지 확인하세요.",
   },
 ];
 
@@ -201,7 +201,7 @@ export const THEFT_TYPES = [
 export const THEFT_TIPS = [
   "외출 시 고액 현금과 여권은 호텔 금고에 보관",
   "가방은 항상 앞으로 메고 지퍼 잠금 확인",
-  "핸드폰은 도로변에서 멀리 떨어져 사용",
+  "달랏 야시장·쑤언흐엉 호수 주변에서는 휴대폰과 지갑을 안쪽 주머니에 보관",
 ];
 
 export const ACCIDENT_STEPS: string[] = [
@@ -219,7 +219,7 @@ export const ACCIDENT_DETAILS = {
     items: [
       {
         subtitle: "안전 확보",
-        content: "교통사고·낙상·해변 사고 시 → 2차 사고 위험부터 차단. 도로 → 인도로 이동, 바다 → 구조요원 있는 곳으로 이동",
+        content: "교통사고·낙상·폭포/호수 사고 시 2차 사고 위험부터 차단하세요. 도로에서는 인도로 이동하고, 폭포·호수에서는 물가에서 떨어진 안전한 곳으로 이동하세요.",
       },
       {
         subtitle: "즉시 도움 요청",
@@ -233,11 +233,11 @@ export const ACCIDENT_DETAILS = {
     items: [
       {
         subtitle: "호텔·리조트 투숙 중이면",
-        content: "무조건 프론트부터 연락! 병원 추천, 구급차 호출, 통역, 보험 서류 도움까지. 달랏에서는 호텔이 사실상 컨트롤타워",
+        content: "무조건 프론트부터 연락하세요. 병원 추천, 115 호출, 택시/차량 연결, 번역 도움, 보험 서류 안내까지 달랏에서는 호텔이 가장 빠른 연결 창구가 됩니다.",
       },
       {
         subtitle: "식당·카페·관광지라면",
-        content: "직원에게 바로 도움 요청. 쇼핑몰/해변은 응급 대응 매뉴얼 있음",
+        content: "직원에게 바로 도움 요청. 폭포·케이블카·관광지·카페는 현장 직원이 가장 가까운 병원과 차량 연결을 알고 있는 경우가 많습니다.",
       },
     ],
   },
@@ -262,32 +262,32 @@ export const ACCIDENT_DETAILS = {
   },
   step6: {
     title: "6. 한국인 여행자라면 추가로 할 것",
-    content: "주달랏 대한민국 총영사관: 사고·입원·사망·연락두절 시 가족 연락, 병원·경찰 협조 도움",
+    content: "주호치민 대한민국 총영사관/영사콜센터: 사고·입원·사망·연락두절 시 가족 연락, 병원·경찰 협조 안내",
     tip: "의료 판단은 병원, 행정·연락은 총영사관",
   },
 };
 
 // 달랏 주요 병원 목록
-export const DANANG_HOSPITALS = [
+export const DALAT_HOSPITALS = [
   {
-    name: "패밀리 병원 (Family Hospital)",
-    feature: "한국인 코디네이터 상주, 한국인이 가장 많이 찾는 곳",
-    phone: "+84-236-3632-333",
+    name: "람동성 종합병원",
+    feature: "달랏·람동 지역 대표 공공 종합병원. 중증·응급 상황은 115로 이송 요청",
+    phone: "115",
   },
   {
-    name: "빈멕 국제병원 (Vinmec)",
-    feature: "빈그룹 운영, 시설 우수 (비용 높음)",
-    phone: "+84-236-3711-111",
+    name: "호안미 달랏 병원",
+    feature: "달랏 시내 사립 병원. 운영 시간과 진료 가능 과목은 방문 전 확인",
+    phone: "115",
   },
   {
-    name: "환미 병원 (Hoan My)",
-    feature: "합리적인 비용의 대형 사립 병원",
-    phone: "+84-236-3650-676",
+    name: "시내 클리닉/사립병원",
+    feature: "경증 진료용. 호텔 프론트나 보험사에 영어 가능 여부를 먼저 확인",
+    phone: "호텔 문의",
   },
   {
-    name: "달랏 종합병원",
-    feature: "규모 가장 큰 공립 병원 (중증 환자는 무조건 여기로 이송)",
-    phone: "+84-236-3821-118",
+    name: "호치민 대형 국제병원 후송",
+    feature: "중증·수술·장기 입원이 필요한 경우 보험사와 협의해 호치민 후송을 검토",
+    phone: "보험사/영사콜센터",
   },
 ];
 
@@ -295,19 +295,19 @@ export const DANANG_HOSPITALS = [
 export const ACCIDENT_SITUATION_TIPS = [
   {
     title: "교통사고",
-    tip: "움직일 수 있어도 바로 이동하지 말기. 사진 촬영 (차량, 번호판, 현장). 경찰 호출 + 병원 먼저",
+    tip: "달랏은 언덕과 커브가 많아 오토바이 사고가 잦습니다. 움직일 수 있어도 바로 이동하지 말고 사진 촬영 후 경찰·보험사·병원 순서로 처리하세요.",
   },
   {
     title: "오토바이 사고",
-    tip: "헬멧 벗기지 말 것 (목 부상 위험). 출혈 시 압박 지혈",
+    tip: "목·머리 통증이 있으면 헬멧을 억지로 벗기지 말고 115 또는 주변 직원에게 도움을 요청하세요.",
   },
   {
-    title: "물놀이 사고",
-    tip: "바닷물 먹었으면 병원 권장. 숨 가쁨·기침 지속 → 즉시 진료",
+    title: "폭포/호수 사고",
+    tip: "다딴라·프렌 폭포, 쑤언흐엉 호수 주변에서 미끄러짐·추락이 생기면 현장 직원에게 먼저 알리고 무리하게 이동하지 마세요.",
   },
   {
     title: "식중독·고열",
-    tip: "탈수 매우 흔함. 설사 + 고열 + 무기력 = 병원 바로",
+    tip: "달랏은 아침저녁 기온차가 커 감기·장염 증상이 겹치기 쉽습니다. 설사 + 고열 + 무기력 = 병원 바로",
   },
 ];
 
@@ -327,13 +327,13 @@ export const ACCIDENT_CHECKLIST = [
 export const DASAMO_INFO = {
   name: "다사모 - 달랏을 사랑하는 사람들의 모임",
   url: "https://open.kakao.com/o/gzAeSaeg",
-  description: "달랏 현지 한인 및 장기거주자 카카오톡 오픈채팅방입니다. 긴급 상황 시 빠른 도움을 받을 수 있습니다.",
+  description: "달랏 현지 한인 및 장기거주자 카카오톡 오픈채팅방입니다. 긴급 상황 시 병원·경찰·통역 연결 정보를 물어볼 수 있습니다.",
 };
 
 export const TIPS = {
   passport: "여권 사본과 여권용 사진을 미리 휴대폰에 저장해두면 분실 시 빠른 대처가 가능합니다.",
   theft: "외출 시 고액 현금과 여권은 호텔 금고에 보관하고, 사본만 휴대하세요.",
-  accident: "사고나 응급의료 상황이 발생할 경우를 대비해서 한국어통역 가능 병원의 연락처나 급하게 도움을 청할수 있는 현지 단톡방에 미리 가입해 두세요.",
+  accident: "달랏은 한국어 통역 병원이 제한적이므로, 응급 시 115·호텔 프론트·보험사·영사콜센터 순서로 연결할 수 있게 준비해 두세요.",
   community: "갑작스럽게 위급한 상황에 처하면 경황이 없는 경우가 많으니 이럴땐 먼저 현지 한인 단체 대화방(카카오톡)에 도움을 청해 보세요.",
   lostPerson: "아이/노인의 목걸이나 팔찌에 호텔명 + 보호자 연락처를 적어두고, 튀는 색(형광, 노랑, 빨강) 옷을 입히면 찾기 쉬워요.",
 };
@@ -342,7 +342,7 @@ export const TIPS = {
 export const LOST_PERSON_STEPS: string[] = [
   "1. 마지막으로 본 장소에서 대기 (아이/노인은 되돌아오는 경우 많음)",
   "2. 한 명은 대기, 한 명만 100~200m 이내 주변 탐색",
-  "3. 주변 직원에게 즉시 도움 요청 (호텔/쇼핑몰/해변 관리요원)",
+  "3. 주변 직원에게 즉시 도움 요청 (호텔/야시장/관광지/카페 직원)",
   "4. 최근 사진과 옷 색상, 신발, 가방 특징 공유",
   "5. 호텔 통해 경찰(113) 연락 요청",
   "6. 씬짜오 달랏 관리자에게 연락하여 전체공지 요청",
@@ -352,20 +352,20 @@ export const LOST_PERSON_STEPS: string[] = [
 // 장소별 대응 팁
 export const LOST_PERSON_LOCATION_TIPS = {
   beach: {
-    title: "해변 (미케비치/안방비치)",
-    tip: "해변 관리소나 파라솔 대여 직원에게 먼저 문의. 아이는 소리나 사람 많은 쪽으로 이동하는 경우 많음",
+    title: "달랏 야시장/쑤언흐엉 호수",
+    tip: "가장 마지막으로 본 지점에 한 명이 남고, 다른 한 명은 야시장 입구·호수 산책로·택시 승하차 지점을 순서대로 확인하세요.",
   },
   mall: {
-    title: "쇼핑몰 (Vincom, Lotte Mart 등)",
-    tip: "안내데스크에서 방송 가능. 10~20분 내 발견되는 경우 많음",
+    title: "쇼핑몰/마트 (GO!, Lotte Mart, Vincom 등)",
+    tip: "안내데스크와 보안요원에게 사진을 보여주고 방송·CCTV 확인을 요청하세요.",
   },
   hotel: {
     title: "호텔 안에서",
     tip: "리셉션에서 CCTV 확인 요청. 호텔 직원들이 층별 수색 바로 시작",
   },
   tourist: {
-    title: "관광지 (한시장, 영응사, 호이안 등)",
-    tip: "주위 직원에게 먼저 도움 요청. 주위 한국인에게 도움 요청",
+    title: "관광지 (랑비앙산, 죽림선원, 다딴라 폭포 등)",
+    tip: "입장권 매표소, 셔틀/지프 탑승장, 출구, 주차장 순서로 확인하고 현장 직원에게 사진을 공유하세요.",
   },
 };
 

@@ -1093,7 +1093,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getPartnersWithAffiliates(): Promise<any[]> {
-    const profiles = await db.select().from(partnerProfiles).where(eq(partnerProfiles.isActive, true)).orderBy(asc(partnerProfiles.createdAt));
+    const hiddenPartnerIds = new Set(["youtuber-dalatcutie", "youtuber-seodori"]);
+    const profiles = (await db.select().from(partnerProfiles).where(eq(partnerProfiles.isActive, true)).orderBy(asc(partnerProfiles.createdAt)))
+      .filter((profile) => !hiddenPartnerIds.has(profile.id));
     const allAffiliates = await db.select().from(partnerAffiliateBusinesses).orderBy(asc(partnerAffiliateBusinesses.id));
     return profiles.map(p => ({
       ...p,

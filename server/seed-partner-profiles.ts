@@ -22,7 +22,7 @@ const PARTNER_SEEDS = [
     color: "#FF6B6B",
     discountRate: "5~10%",
     discountNote: "채널 구독자 방문할인",
-    isActive: true,
+    isActive: false,
     affiliates: [] as any[],
   },
   {
@@ -34,7 +34,7 @@ const PARTNER_SEEDS = [
     color: "#6C63FF",
     discountRate: "5~30%",
     discountNote: "서도리 시청자 방문할인",
-    isActive: true,
+    isActive: false,
     affiliates: [
       { id: "kr-kaldi-banh-mi", discountRate: "10%", note: "식당10%" },
       { id: "kor-massage-heaven", discountRate: "30%", note: "마사지30%" },

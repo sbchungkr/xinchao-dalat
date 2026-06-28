@@ -19,7 +19,7 @@ import {
   THEFT_TIPS,
   ACCIDENT_STEPS,
   ACCIDENT_DETAILS,
-  DANANG_HOSPITALS,
+  DALAT_HOSPITALS,
   ACCIDENT_SITUATION_TIPS,
   ACCIDENT_PHRASES,
   ACCIDENT_CHECKLIST,
@@ -94,12 +94,12 @@ interface EmergencySection {
 }
 
 const EMERGENCY_SECTIONS: EmergencySection[] = [
-  { id: "emergency", title: "긴급 전화번호", icon: "phone", color: "#FF4444", image: emergencyCallImage },
+  { id: "emergency", title: "달랏 긴급 전화번호", icon: "phone", color: "#FF4444", image: emergencyCallImage },
   { id: "lostperson", title: "아이/노인 실종", icon: "lostperson", color: "#FF6B6B", image: lostPersonImage },
   { id: "passport", title: "여권분실", icon: "passport", color: "#5B8DEF", image: passportImage },
   { id: "theft", title: "물품도난", icon: "theft", color: "#9B59B6", image: theftImage },
-  { id: "accident", title: "사고/응급 상황", icon: "accident", color: "#E74C3C", image: accidentImage },
-  { id: "hospital", title: "한국어 통역 병원", icon: "hospital", color: "#27AE60", image: hospitalImage },
+  { id: "accident", title: "달랏 사고/응급 상황", icon: "accident", color: "#E74C3C", image: accidentImage },
+  { id: "hospital", title: "달랏 병원/응급 이송", icon: "hospital", color: "#27AE60", image: hospitalImage },
   // { id: "pharmacy", title: "한국인 약국", icon: "pharmacy", color: "#5DADE2", image: pharmacyImage },
 ];
 
@@ -255,20 +255,20 @@ export default function Emergency() {
             <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3 border-l-3" style={{ borderLeftColor: primaryColor, borderLeftWidth: 3 }}>
               <div className="flex items-center gap-2 mb-2">
                 <Flag className="w-4 h-4" style={{ color: primaryColor }} />
-                <span className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">주 달랏 대한민국 총영사관</span>
+                <span className="font-semibold text-sm text-[#1A1A1A] dark:text-[#ECEDEE]">주호치민 대한민국 총영사관 / 영사콜센터</span>
               </div>
               <div className="space-y-1 text-sm">
                 <div className="flex items-center gap-2">
                   <span className="text-[#666666] dark:text-[#AAAAAA]">홈페이지:</span>
-                  <span className="font-medium cursor-pointer" style={{ color: primaryColor }} onClick={() => window.open('https://dalat.mofa.go.kr/vn-dalat-ko/index.do', '_blank')}>dalat.mofa.go.kr</span>
+                  <span className="font-medium cursor-pointer" style={{ color: primaryColor }} onClick={() => window.open('https://overseas.mofa.go.kr/vn-hochiminh-ko/index.do', '_blank')}>주호치민 총영사관</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[#666666] dark:text-[#AAAAAA]">대표전화:</span>
-                  <span className="font-medium cursor-pointer" style={{ color: primaryColor }} onClick={() => handleCall('+84-23-6356-6100')}>+84-23-6356-6100</span>
+                  <span className="text-[#666666] dark:text-[#AAAAAA]">달랏 관할:</span>
+                  <span className="font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">주호치민 총영사관 안내 확인</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[#666666] dark:text-[#AAAAAA]">긴급전화:</span>
-                  <span className="font-medium cursor-pointer" style={{ color: primaryColor }} onClick={() => handleCall('+84-93-112-0404')}>+84-93-112-0404</span>
+                  <span className="text-[#666666] dark:text-[#AAAAAA]">공관 긴급번호:</span>
+                  <span className="font-medium text-[#D32F2F]">공식 홈페이지 최신 번호 확인</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-[#666666] dark:text-[#AAAAAA]">영사콜센터:</span>
@@ -563,7 +563,7 @@ export default function Emergency() {
             {/* 3단계: 국제병원 */}
             <div className="bg-[#F8F9FA] dark:bg-[#353739] rounded-xl p-3">
               <p className="text-base font-semibold text-[#1A1A1A] dark:text-[#ECEDEE] mb-2">{ACCIDENT_DETAILS.step3.title}</p>
-              {DANANG_HOSPITALS.map((hospital, index) => (
+              {DALAT_HOSPITALS.map((hospital, index) => (
                 <div key={index} className="mb-2 last:mb-0">
                   <p className="text-sm font-medium text-[#1A1A1A] dark:text-[#ECEDEE]">{hospital.name}</p>
                   <p className="text-sm text-[#666666] dark:text-[#AAAAAA]">{hospital.feature}</p>

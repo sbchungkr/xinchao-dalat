@@ -1560,6 +1560,7 @@ interface Place {
   userId?: string;
   affiliateBusinessIds?: string[];
   order?: number;
+  isSponsored?: boolean;
   businessOrigin?: 'korean' | 'vietnamese';
   businessHours?: {
     weekday?: string;
@@ -1601,6 +1602,33 @@ const CATEGORY_ICONS: Record<string, any> = {
   "Store": Store,
 };
 
+const HOTPLACE_ACTION_ICON_STYLES = {
+  nearby: "from-sky-400 via-blue-500 to-indigo-500 shadow-blue-500/20",
+  partner: "from-violet-400 via-fuchsia-500 to-pink-500 shadow-fuchsia-500/20",
+  search: "from-emerald-400 via-teal-500 to-cyan-500 shadow-teal-500/20",
+} as const;
+
+function HotplaceActionIcon({
+  Icon,
+  tone,
+  size = "sm",
+}: {
+  Icon: any;
+  tone: keyof typeof HOTPLACE_ACTION_ICON_STYLES;
+  size?: "sm" | "md";
+}) {
+  const boxSize = size === "md" ? "w-8 h-8 rounded-xl" : "w-5 h-5 rounded-lg";
+  const iconSize = size === "md" ? "w-4 h-4" : "w-3 h-3";
+
+  return (
+    <span
+      className={`${boxSize} inline-flex shrink-0 items-center justify-center bg-gradient-to-br ${HOTPLACE_ACTION_ICON_STYLES[tone]} shadow-sm`}
+    >
+      <Icon className={`${iconSize} text-white`} strokeWidth={2.35} />
+    </span>
+  );
+}
+
 const SAMPLE_IMAGES: Record<string, string> = {
   "massage": "/category-images/massage.jpg",
   "restaurant": "/category-images/restaurant.jpg",
@@ -1631,6 +1659,7 @@ const SAMPLE_IMAGES: Record<string, string> = {
 
 const FLAG_KOREAN = "https://flagcdn.com/w40/kr.png";
 const FLAG_VIETNAM = "https://flagcdn.com/w40/vn.png";
+const HIDDEN_PARTNER_IDS = new Set(["youtuber-dalatcutie", "youtuber-seodori"]);
 
 const SAMPLE_IMAGES_VN: Record<string, string> = {
   "vn-massage": "/category-images/massage.jpg",
@@ -1683,6 +1712,28 @@ const readPlacesNavState = () => {
   } catch { return null; }
 };
 
+function seededRandom(value: string): number {
+  let hash = 2166136261;
+  for (let i = 0; i < value.length; i++) {
+    hash ^= value.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0) / 4294967296;
+}
+
+function shufflePlaces<T extends { id: string }>(items: T[], seed: number): T[] {
+  return [...items]
+    .map((item) => ({ item, sortKey: seededRandom(`${seed}:${item.id}`) }))
+    .sort((a, b) => a.sortKey - b.sortKey)
+    .map(({ item }) => item);
+}
+
+function sponsorFirstRandomRest(items: Place[], seed: number): Place[] {
+  const sponsored = items.filter((item) => item.isSponsored);
+  const regular = items.filter((item) => !item.isSponsored);
+  return [...sponsored, ...shufflePlaces(regular, seed)];
+}
+
 export default function Places() {
   const { primaryColor } = useTheme();
   const { toast } = useToast();
@@ -1709,6 +1760,11 @@ export default function Places() {
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [locationLoading, setLocationLoading] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
+  const [showLocationModal, setShowLocationModal] = useState(false);
+  const [manualLocationName, setManualLocationName] = useState("달랏 시내");
+  const [manualLatitude, setManualLatitude] = useState("11.9404");
+  const [manualLongitude, setManualLongitude] = useState("108.4583");
+  const [placesShuffleSeed, setPlacesShuffleSeed] = useState(() => Math.random());
   const [showOpenOnly, setShowOpenOnly] = useState(true);
   const [showDiscountEventOnly, setShowDiscountEventOnly] = useState(false);
   const [selectedPartner, setSelectedPartner] = useState<string | null>(() => {
@@ -1761,6 +1817,10 @@ export default function Places() {
       selectedSubcategory,
     }));
   }, [expandedCategory, businessOriginTab, selectedSubcategory]);
+
+  useEffect(() => {
+    setPlacesShuffleSeed(Math.random());
+  }, [expandedCategory, selectedSubcategory, selectedSubSubcategory, businessOriginTab, selectedPartner, partnerFilterActive]);
 
   // 파트너 선택 시 URL 파라미터 동기화 (?partner=youtuber-seodori)
   useEffect(() => {
@@ -1958,10 +2018,12 @@ export default function Places() {
   const requestLocation = () => {
     setLocationLoading(true);
     setLocationError(null);
+    setShowLocationModal(false);
     
     if (!navigator.geolocation) {
       setLocationError("이 브라우저에서는 위치 서비스를 지원하지 않습니다.");
       setLocationLoading(false);
+      setShowLocationModal(true);
       return;
     }
     
@@ -1978,18 +2040,42 @@ export default function Places() {
       (error) => {
         let message = "위치를 가져올 수 없습니다.";
         if (error.code === error.PERMISSION_DENIED) {
-          message = "위치 권한이 거부되었습니다. 설정에서 권한을 허용해주세요.";
+          message = "위치 권한이 거부되었습니다. 브라우저 주소창의 위치 권한을 허용하거나 아래에서 위치를 직접 설정해주세요.";
         } else if (error.code === error.POSITION_UNAVAILABLE) {
-          message = "위치 정보를 사용할 수 없습니다.";
+          message = "위치 정보를 사용할 수 없습니다. 아래에서 위치를 직접 설정해주세요.";
         } else if (error.code === error.TIMEOUT) {
-          message = "위치 요청 시간이 초과되었습니다.";
+          message = "위치 요청 시간이 초과되었습니다. 다시 시도하거나 위치를 직접 설정해주세요.";
         }
         setLocationError(message);
         setLocationLoading(false);
-        toast({ title: message, variant: "destructive" });
+        setShowLocationModal(true);
+        toast({ title: "위치 설정이 필요합니다", description: message, variant: "destructive" });
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
     );
+  };
+
+  const applyManualLocation = () => {
+    const lat = Number(manualLatitude);
+    const lng = Number(manualLongitude);
+
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+      toast({
+        title: "위치 좌표를 확인해주세요",
+        description: "위도와 경도를 숫자로 입력해주세요.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setUserLocation({ lat, lng });
+    setNearbyMode(true);
+    setLocationError(null);
+    setShowLocationModal(false);
+    toast({
+      title: `${manualLocationName || "선택한 위치"} 기준으로 검색합니다`,
+      description: "내 주변업소 목록을 불러오는 중입니다.",
+    });
   };
 
   // Toggle nearby mode
@@ -1998,7 +2084,7 @@ export default function Places() {
       setNearbyMode(false);
       setUserLocation(null);
     } else {
-      requestLocation();
+      setShowLocationModal(true);
     }
   };
 
@@ -2045,7 +2131,14 @@ export default function Places() {
     queryKey: ['/api/partner-affiliates'],
     staleTime: 1000 * 60 * 5,
   });
-  const partners = partnerAffiliatesData?.partners ?? [];
+  const partners = (partnerAffiliatesData?.partners ?? []).filter((partner: any) => !HIDDEN_PARTNER_IDS.has(partner.id));
+
+  useEffect(() => {
+    if (selectedPartner && HIDDEN_PARTNER_IDS.has(selectedPartner)) {
+      setSelectedPartner(null);
+      setPartnerFilterActive(false);
+    }
+  }, [selectedPartner]);
 
   // Fetch businesses per-category (lazy: only when a category is expanded)
   // This avoids loading all 400+ businesses upfront, loading only the selected category instead
@@ -2207,6 +2300,7 @@ export default function Places() {
         latitude: b.latitude || undefined,
         longitude: b.longitude || undefined,
         userId: b.userId || undefined,
+        isSponsored: Boolean(b.isSponsored ?? b.isFeatured),
         businessOrigin: b.businessOrigin,
         businessHours: b.businessHours ? (typeof b.businessHours === "string" ? JSON.parse(b.businessHours) : b.businessHours) : undefined,
       };
@@ -2221,7 +2315,7 @@ export default function Places() {
       p.category !== "exchange" && !registrations[i]?.isFeatured
     );
     
-    // Featured 업소를 먼저 표시, 그 다음 일반 업소
+    // 스폰서/추천 업소를 먼저 표시하고, 일반 업소는 화면 진입 시점의 랜덤 시드로 섞어서 표시
     return [...featuredBusinesses, ...regularBusinesses];
   }, [approvedBusinesses]);
 
@@ -2456,17 +2550,18 @@ export default function Places() {
     // 제휴업소 필터: 카테고리 없이도 전체 제휴업소 표시
     if (selectedPartner && !expandedCategory) {
       const affiliateIds = getPartnerAffiliateIds(selectedPartner);
-      return places.filter((p: Place) => affiliateIds.includes(p.id));
+      return sponsorFirstRandomRest(places.filter((p: Place) => affiliateIds.includes(p.id)), placesShuffleSeed);
     }
 
     // If discount/event filter is active but no category selected, show all places with discounts/events
     if (showDiscountEventOnly && !expandedCategory) {
-      return places.filter((p: Place) => {
+      const filtered = places.filter((p: Place) => {
         const activeAlerts = p.alerts?.filter((a: PlaceAlert) => a.isActive) || [];
         return activeAlerts.some((a: PlaceAlert) => 
           a.type === 'discount' || a.type === 'event' || a.type === 'coupon'
         );
       });
+      return sponsorFirstRandomRest(filtered, placesShuffleSeed);
     }
     
     if (!expandedCategory) return [];
@@ -2512,13 +2607,15 @@ export default function Places() {
     };
     if (expandedCategory === 'youtuber') {
       filtered = [...filtered].sort((a, b) => parseCountFromPhone(b.phone || '') - parseCountFromPhone(a.phone || ''));
+      return filtered;
     }
     // 네이버카페 카테고리는 수동 order 오름차순 정렬
     if (expandedCategory === 'navercafe') {
       filtered = [...filtered].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      return filtered;
     }
 
-    return filtered;
+    return sponsorFirstRandomRest(filtered, placesShuffleSeed);
   };
 
 
@@ -2727,13 +2824,13 @@ export default function Places() {
               data-testid="button-nearby-mode"
             >
               {locationLoading ? (
-                <span className="flex items-center gap-0.5">
+                <span className="flex items-center gap-1.5">
                   <Loader2 className="w-3 h-3 animate-spin text-blue-500 shrink-0" />
                   <span>확인중...</span>
                 </span>
               ) : (
                 <span className="flex items-center gap-0.5">
-                  <Navigation className="w-3 h-3 text-blue-500 shrink-0" />
+                  <HotplaceActionIcon Icon={Navigation} tone="nearby" />
                   <span>내 주변업소</span>
                 </span>
               )}
@@ -2752,8 +2849,8 @@ export default function Places() {
                 className={`flex-1 min-w-0 py-1 px-1 h-auto text-sm font-semibold border-0 justify-center whitespace-nowrap ${selectedPartner ? 'bg-blue-500 text-white hover:bg-blue-600' : ''} ${(partnerFilterActive || selectedPartner) ? 'rounded-r-none' : ''}`}
                 data-testid="button-partner-filter"
               >
-                <span className="flex items-center gap-0.5 min-w-0">
-                  <Store className={`w-3 h-3 shrink-0 ${selectedPartner ? 'text-white' : 'text-blue-500'}`} />
+                <span className="flex items-center gap-1.5 min-w-0">
+                  <HotplaceActionIcon Icon={Store} tone="partner" />
                   <span className="truncate">
                     {selectedPartner
                       ? partners.find(p => p.id === selectedPartner)?.name
@@ -2783,8 +2880,8 @@ export default function Places() {
               className="flex-[0.7] py-1 px-1 h-auto text-sm font-semibold border-0 justify-center"
               data-testid="button-search-modal"
             >
-              <span className="flex items-center gap-0.5">
-                <Search className="w-3 h-3 text-green-500 shrink-0" />
+              <span className="flex items-center gap-1.5">
+                <HotplaceActionIcon Icon={Search} tone="search" />
                 <span>상세검색</span>
               </span>
             </Button>
@@ -2949,7 +3046,7 @@ export default function Places() {
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
                 <h2 className="text-lg font-bold text-[#1A1A1A] dark:text-[#ECEDEE] flex items-center gap-2">
-                  <Navigation className="w-5 h-5" style={{ color: primaryColor }} />
+                  <HotplaceActionIcon Icon={Navigation} tone="nearby" size="md" />
                   {expandedCategory ? `${getCurrentCategory()?.name || ''} 주변업소` : '내 주변업소'} ({filteredNearbyBusinesses.length}곳)
                 </h2>
                 <button
@@ -3471,6 +3568,135 @@ export default function Places() {
           </div>
         )}
       </main>
+
+      {showLocationModal && (
+        <div
+          className="fixed inset-0 z-[90] flex items-end justify-center bg-black/45 backdrop-blur-sm sm:items-center"
+          onClick={() => setShowLocationModal(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-t-[28px] bg-white p-5 shadow-2xl dark:bg-[#1E2022] sm:mx-4 sm:rounded-[28px]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-start gap-3">
+              <div
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white"
+                style={{ backgroundColor: primaryColor }}
+              >
+                <Navigation className="h-5 w-5" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h2 className="text-xl font-bold text-[#1A1A1A] dark:text-[#ECEDEE]">내 주변업소 위치 설정</h2>
+                <p className="mt-1 text-sm leading-5 text-[#666666] dark:text-[#A8A8A8]">
+                  현재 위치 권한을 허용하거나 달랏의 기준 위치를 직접 설정해 주변 업소를 확인할 수 있습니다.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowLocationModal(false)}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F2F2F7] text-[#555555] dark:bg-[#2C2C2E] dark:text-[#D1D1D6]"
+                aria-label="위치 설정 닫기"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {locationError && (
+              <div className="mb-4 flex gap-2 rounded-2xl bg-red-50 px-3 py-3 text-sm text-red-600 dark:bg-red-950/30 dark:text-red-300">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <p className="leading-5">{locationError}</p>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={requestLocation}
+              disabled={locationLoading}
+              className="mb-4 flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-base font-bold text-white disabled:opacity-70"
+              style={{ backgroundColor: primaryColor }}
+            >
+              {locationLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <MapPin className="h-5 w-5" />}
+              현재 위치 권한 허용하기
+            </button>
+
+            <div className="mb-4">
+              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[#8E8E93]">빠른 위치 선택</p>
+              <div className="grid grid-cols-3 gap-2">
+                {[
+                  { name: "달랏 시내", lat: "11.9404", lng: "108.4583" },
+                  { name: "달랏 야시장", lat: "11.9406", lng: "108.4374" },
+                  { name: "쑤언흐엉 호수", lat: "11.9410", lng: "108.4450" },
+                ].map((preset) => (
+                  <button
+                    key={preset.name}
+                    type="button"
+                    onClick={() => {
+                      setManualLocationName(preset.name);
+                      setManualLatitude(preset.lat);
+                      setManualLongitude(preset.lng);
+                    }}
+                    className="rounded-2xl bg-[#F2F2F7] px-2 py-3 text-center text-sm font-semibold text-[#2C2C2E] transition hover:bg-[#E5E5EA] dark:bg-[#2C2C2E] dark:text-[#F5F5F7] dark:hover:bg-[#3A3A3C]"
+                  >
+                    {preset.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-[#8E8E93]">위치 이름</span>
+                <input
+                  value={manualLocationName}
+                  onChange={(e) => setManualLocationName(e.target.value)}
+                  className="w-full rounded-2xl border border-[#E5E5EA] bg-white px-4 py-3 text-sm font-medium text-[#1A1A1A] outline-none focus:border-[#8E7CC3] dark:border-[#3A3A3C] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]"
+                  placeholder="예: 달랏 시내"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-semibold text-[#8E8E93]">위도</span>
+                  <input
+                    value={manualLatitude}
+                    onChange={(e) => setManualLatitude(e.target.value)}
+                    inputMode="decimal"
+                    className="w-full rounded-2xl border border-[#E5E5EA] bg-white px-4 py-3 text-sm font-medium text-[#1A1A1A] outline-none focus:border-[#8E7CC3] dark:border-[#3A3A3C] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]"
+                    placeholder="11.9404"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-semibold text-[#8E8E93]">경도</span>
+                  <input
+                    value={manualLongitude}
+                    onChange={(e) => setManualLongitude(e.target.value)}
+                    inputMode="decimal"
+                    className="w-full rounded-2xl border border-[#E5E5EA] bg-white px-4 py-3 text-sm font-medium text-[#1A1A1A] outline-none focus:border-[#8E7CC3] dark:border-[#3A3A3C] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]"
+                    placeholder="108.4583"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div className="mt-5 flex gap-2">
+              <button
+                type="button"
+                onClick={() => setShowLocationModal(false)}
+                className="flex-1 rounded-2xl bg-[#F2F2F7] px-4 py-3 text-sm font-bold text-[#3A3A3C] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]"
+              >
+                닫기
+              </button>
+              <button
+                type="button"
+                onClick={applyManualLocation}
+                className="flex-[1.4] rounded-2xl px-4 py-3 text-sm font-bold text-white"
+                style={{ backgroundColor: primaryColor }}
+              >
+                이 위치로 검색
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       
       {selectedPlace && (
         <PlaceDetailView 
